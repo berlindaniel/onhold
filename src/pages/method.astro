@@ -1,0 +1,475 @@
+---
+import Base from '../layouts/Base.astro';
+import Glyph from '../components/Glyph.astro';
+import { REPO_URL, companies, href } from '../lib/data.ts';
+import { MIN_REQUEST_N, REACH_RUBRIC } from '../lib/scoring.ts';
+
+const all = companies();
+const anySample = all.some((c) => c.stats?.sample);
+const withCfpb = all.filter((c) => c.record?.cfpb).length;
+const toc = [
+  ['layers', 'Three layers'],
+  ['reach', 'Reach'],
+  ['front-door', 'What answers first'],
+  ['live', 'Live line status'],
+  ['record', 'Public record'],
+  ['reports', 'Reports'],
+  ['collecting', 'How facts are collected'],
+  ['fairness', 'Corrections and fairness'],
+  ['limits', 'Limits'],
+] as const;
+---
+<Base
+  title="How Onhold works | Onhold"
+  description="How Onhold collects support facts, scores Reach, describes automation, uses official complaint data and handles consumer reports."
+  current="method"
+>
+  <div class="wrap doc">
+    <nav class="doc__toc" aria-label="On this page">
+      <ul>
+        {toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}
+      </ul>
+    </nav>
+
+    <article class="doc__body">
+      <h1>How Onhold works</h1>
+      <p class="lead">
+        Onhold records how a company's customer support is set up and how support requests end. It keeps cited facts,
+        official records and consumer reports apart, and shows where each figure came from.
+      </p>
+
+      <section id="layers">
+        <h2>Three layers that never share a number</h2>
+        <dl class="defs">
+          <div>
+            <dt>Facts</dt>
+            <dd>
+              Phone numbers, hours, chat assistants, routes to a human agent and how to get refunds, changes and
+              cancellations done. Each fact cites a page that says so, with the date we checked it. Reach and the
+              front-door symbols are built from this layer alone.
+            </dd>
+          </div>
+          <div>
+            <dt>Public record</dt>
+            <dd>Figures from official complaint datasets, shown as published. Nothing here is scored or blended.</dd>
+          </div>
+          <div>
+            <dt>Reports</dt>
+            <dd>
+              What consumers tell us about one support contact: what they asked for, who or what handled it, and how it
+              ended. Reports are opinion and experience, so they are counted separately and never change a company's Reach.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="reach">
+        <h2>Reach</h2>
+        <p>
+          Reach is a score from 0 to 100 for one question: how many documented ways are there to get to a person, and how
+          many hours a week are they staffed? It adds up seven checks.
+        </p>
+        <div class="tablewrap">
+          <table class="rubric">
+            <thead>
+              <tr><th scope="col">Check</th><th scope="col">Points</th><th scope="col">How it is earned</th></tr>
+            </thead>
+            <tbody>
+              {REACH_RUBRIC.map((row) => (
+                <tr>
+                  <th scope="row">{row.label}</th>
+                  <td class="num">{row.max}</td>
+                  <td>{row.rule}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>Each check on a company page ends in one of four states:</p>
+        <ul class="states">
+          <li><Glyph kind="met" label="Confirmed" text small /> <span>a cited source confirms it</span></li>
+          <li><Glyph kind="partial" label="Partly" text small /> <span>some of the points, as with limited hours</span></li>
+          <li><Glyph kind="unmet" label="Not found" text small /> <span>we looked and the route does not appear to exist</span></li>
+          <li><Glyph kind="unconfirmed" label="Not confirmed" text small /> <span>no source settles it either way</span></li>
+        </ul>
+        <p>
+          Not confirmed earns no points. A route nobody can find documented is one most customers will not find either.
+          Those open points are drawn as a hatched stretch on the Reach bar, so a low score from thin documentation
+          reads differently from a low score from routes that do not exist. It also means a score can rise when a company publishes more about its support, or when someone
+          <a href={`${REPO_URL}/issues/new?template=correction.yml`}>sends us a source</a>.
+        </p>
+        <p>
+          Reach does not measure how good the help is once you get through, how long you wait, or whether automation is
+          used. Those belong to the other layers.
+        </p>
+      </section>
+
+      <section id="front-door">
+        <h2>What answers first</h2>
+        <p>For the main phone line and for chat, we record what a customer meets first:</p>
+        <ul class="states">
+          <li><Glyph kind="person" label="A person" text small /> <span>a human picks up or replies, with no automated gate</span></li>
+          <li><Glyph kind="menu" label="A menu" text small /> <span>a scripted phone tree or a fixed set of buttons</span></li>
+          <li><Glyph kind="ai" label="An AI assistant" text small /> <span>a conversational assistant that takes free-form speech or text</span></li>
+          <li><Glyph kind="unknown" label="Not confirmed" text small /> <span>no source describes it</span></li>
+        </ul>
+        <p>
+          This describes a setup. It is not a grade. Many requests end faster with a good assistant, and many do not; the
+          reports layer is where that shows. Statements a company has made about AI in its support are listed on its page
+          with dates and sources.
+        </p>
+      </section>
+
+      <section id="live">
+        <h2>Live line status</h2>
+        <p>
+          "Open now" and "Closed now" are worked out in your browser from the hours the company publishes and the clock on
+          your device. Where a company gives hours in "local time", we use your own timezone. Holiday schedules and outages
+          are not known to us, so a line marked open can still be closed.
+        </p>
+      </section>
+
+      <section id="record">
+        <h2>Public record</h2>
+        <p>
+          For financial companies we read the
+          <a href="https://www.consumerfinance.gov/data-research/consumer-complaints/" rel="noopener">CFPB Consumer Complaint Database</a>
+          through its public API and keep four figures for the last twelve complete months: complaints filed, the share
+          answered on time, the share closed with relief, and the share closed with money back. Complaints still in progress
+          are left out of the rates. {withCfpb > 0 && <>{withCfpb} companies on Onhold are covered today.</>}
+        </p>
+        <p>
+          A complaint count mostly tracks a company's size. The CFPB does not verify the facts of each complaint. Read the
+          rates across companies and treat the count as context.
+        </p>
+        <p>
+          For airlines, the US Department of Transportation publishes complaint tables in its Air Travel Consumer Report.
+          Those figures are entered by hand with the report cited, and appear on an airline's page when a current report
+          carries them. Telecom and retail have no official dataset that names companies, so those pages say so.
+        </p>
+        <p>
+          Where a company page shows an ACSI score, it is the American Customer Satisfaction Index figure for the named
+          industry and year, cited to the published study.
+        </p>
+      </section>
+
+      <section id="reports">
+        <h2>Reports</h2>
+        <p>
+          A report covers one contact with one company. It records the request, the channel, how much was handled by
+          automation on a 0 to 100 slider, whether a person was reached and after how long, the outcome, the number of
+          contacts it took, and an ease rating from 1 to 5.
+        </p>
+        <p>
+          Onhold has no server yet, so <a href={href('/report/')}>the report form</a> opens a filled-in public issue on
+          GitHub. A maintainer reads each one for private details and spam before it is published. Every published report
+          links back to its issue.
+        </p>
+        <p>
+          Figures are plain counts and averages over a company's reports, with the number of reports always shown. A
+          request type gets its own resolved rate once it has {MIN_REQUEST_N} reports. Reports are self-selected and skew
+          toward people with something to say, so read them as experience, not as a survey.
+        </p>
+        {anySample && (
+          <div class="callout">
+            <p class="callout__title"><span class="sample">Sample</span> About sample reports</p>
+            <p>
+              Onhold launched before any real report existed. So that the reports section is not empty, each company
+              currently shows synthetic sample reports. They are generated by a script from one random distribution shared
+              by every company, with nothing about the company fed in and the same mix of outcomes dealt to each. Any
+              difference between two companies' sample figures is noise. Every sample report and every figure built
+              from one carries the Sample tag.
+            </p>
+            <p>
+              A company's sample reports disappear the moment its first real report is published.
+              The generator is <a href={`${REPO_URL}/blob/main/pipeline/make-sample-reports.ts`}>in the repository</a>.
+            </p>
+          </div>
+        )}
+      </section>
+
+      <section id="collecting">
+        <h2>How facts are collected</h2>
+        <ol class="pipeline">
+          <li>
+            <h3>The collector reads each company's contact pages</h3>
+            <p>
+              A script fetches a short list of pages per company and extracts phone numbers, hours wording, chat
+              technology fingerprints and signals such as call-back offers. It identifies itself honestly, obeys
+              robots.txt, waits between requests, and treats a refusal as a refusal. It stores observations, never the
+              pages.
+            </p>
+          </li>
+          <li>
+            <h3>A researcher fills in what a crawler cannot read</h3>
+            <p>
+              Hours, who answers first, hand-off to agents and policy details come from reading the company's pages and
+              reputable reporting, following a written checklist. Every item must cite a page that was opened. If no source
+              settles a field it stays "not confirmed".
+            </p>
+          </li>
+          <li>
+            <h3>Official datasets are pulled</h3>
+            <p>Complaint figures come straight from the regulator's API or report, with the query linked.</p>
+          </li>
+          <li>
+            <h3>Everything is validated, then compared</h3>
+            <p>
+              A validator checks every file against a schema and checks that every fact cites a listed source. A drift
+              report compares curated phone numbers with what the collector last saw and flags any that vanished or
+              appeared.
+            </p>
+          </li>
+          <li>
+            <h3>It runs again every week</h3>
+            <p>
+              A scheduled job repeats the collection and opens a pull request with whatever changed, so a person reviews
+              each change before it reaches the site.
+            </p>
+          </li>
+        </ol>
+        <p>
+          The schema, scripts, checklist and all data are public in
+          <a href={REPO_URL}>the repository</a>. The full dataset behind this site is also available as
+          <a href={href('/data.json')}>one JSON file</a>.
+        </p>
+      </section>
+
+      <section id="fairness">
+        <h2>Corrections and fairness</h2>
+        <p>
+          Onhold describes; it does not campaign. Automation is recorded as a fact about a setup, and a company with a
+          capable assistant and an easy hand-off to agents will show exactly that.
+        </p>
+        <p>
+          Anyone, including the companies listed, can
+          <a href={`${REPO_URL}/issues/new?template=correction.yml`}>report an error</a> with a source. Corrections are
+          made in the open, and the change history of every data file is public.
+        </p>
+      </section>
+
+      <section id="limits">
+        <h2>Limits</h2>
+        <ul class="plain">
+          <li>US consumer support only, in English, for {all.length} companies so far.</li>
+          <li>Companies change numbers and hours without notice. Each page shows when its facts were last checked.</li>
+          <li>
+            Some company sites refuse automated readers. Those facts rest on cited sources read by a person. Where a
+            company's own support pages could not be read at all, its page says so and a route we did not find counts as
+            not confirmed.
+          </li>
+          <li>Onhold is independent and has no relationship with any company listed.</li>
+        </ul>
+      </section>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .doc {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--s-7);
+    align-items: start;
+    padding-block: var(--s-6) var(--s-8);
+  }
+  .doc__toc {
+    position: sticky;
+    top: var(--s-5);
+    font-size: var(--t-small);
+  }
+  .doc__toc ul {
+    display: grid;
+    gap: 2px;
+    border-left: 1px solid var(--line);
+  }
+  .doc__toc a {
+    display: block;
+    padding: 6px 14px;
+    margin-left: -1px;
+    border-left: 1px solid transparent;
+    color: var(--bone-2);
+    text-decoration: none;
+  }
+  .doc__toc a:hover {
+    color: var(--bone);
+    border-left-color: var(--bone);
+  }
+  .doc__body {
+    max-width: 72ch;
+  }
+  .lead {
+    margin-top: var(--s-3);
+    color: var(--bone-2);
+    font-size: var(--t-lead);
+  }
+  .doc__body section {
+    margin-top: var(--s-7);
+    scroll-margin-top: var(--s-5);
+  }
+  .doc__body section > * + * {
+    margin-top: var(--s-4);
+  }
+  .doc__body section p,
+  .doc__body section li {
+    color: var(--bone-2);
+  }
+  .doc__body h3 {
+    font-size: var(--t-body);
+    color: var(--bone);
+  }
+
+  .defs {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .defs > div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+  .defs dt {
+    font-weight: 700;
+  }
+  .defs dd {
+    color: var(--bone-2);
+  }
+
+  .tablewrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: var(--r-control);
+    background: var(--ink-1);
+  }
+  .rubric {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    font-size: var(--t-small);
+  }
+  .rubric th,
+  .rubric td {
+    padding: 11px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-top: 1px solid var(--line);
+  }
+  .rubric thead th {
+    border-top: 0;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    font-weight: 600;
+  }
+  .rubric tbody th {
+    width: 34%;
+    font-weight: 600;
+  }
+  .rubric td {
+    color: var(--bone-2);
+  }
+  .rubric td.num {
+    color: var(--bone);
+  }
+
+  .states {
+    display: grid;
+    gap: 10px;
+  }
+  .states li {
+    display: grid;
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: var(--s-3);
+    align-items: center;
+    font-size: var(--t-small);
+  }
+  .states :global(.door) {
+    color: var(--bone);
+  }
+
+  .callout {
+    padding: var(--s-4) var(--s-5);
+    border: 1px dashed var(--bone-3);
+    border-radius: var(--r-control);
+  }
+  .callout > * + * {
+    margin-top: var(--s-3);
+  }
+  .callout__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bone) !important;
+    font-weight: 700;
+  }
+
+  .pipeline {
+    display: grid;
+    gap: var(--s-4);
+    counter-reset: step;
+  }
+  .pipeline li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px var(--s-4);
+    counter-increment: step;
+  }
+  .pipeline li::before {
+    content: counter(step);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--ink-3);
+    color: var(--bone);
+    font-family: var(--mono);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .pipeline h3 {
+    align-self: center;
+  }
+  .pipeline p {
+    grid-column: 2;
+    font-size: var(--t-small);
+  }
+
+  .plain {
+    display: grid;
+    gap: 8px;
+    padding-left: 1.1em;
+    list-style: disc;
+  }
+  .plain li::marker {
+    color: var(--bone-3);
+  }
+
+  @media (max-width: 860px) {
+    .doc {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-5);
+    }
+    .doc__toc {
+      position: static;
+    }
+    .doc__toc ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 0;
+      border-left: 0;
+    }
+    .doc__toc a {
+      padding: 4px 12px 4px 0;
+      border-left: 0;
+      text-decoration: underline;
+    }
+    .defs > div,
+    .states li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 4px;
+    }
+  }
+</style>

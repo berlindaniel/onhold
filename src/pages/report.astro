@@ -1,0 +1,493 @@
+---
+import Base from '../layouts/Base.astro';
+import Glyph from '../components/Glyph.astro';
+import Icon from '../components/Icon.astro';
+import { REPO_URL, companies, href } from '../lib/data.ts';
+
+const list = companies()
+  .map((c) => ({ slug: c.facts.slug, name: c.facts.shortName }))
+  .sort((a, b) => a.name.localeCompare(b.name));
+
+const REQUESTS = [
+  ['refund', 'Refund'], ['change', 'Change'], ['cancel', 'Cancellation'], ['billing', 'Billing'],
+  ['dispute', 'Dispute'], ['technical', 'Technical problem'], ['other', 'Something else'],
+];
+const CHANNELS = [
+  ['phone', 'Phone'], ['chat', 'Chat'], ['app', 'App'], ['sms', 'Text'], ['social', 'Social'], ['email', 'Email'], ['in_person', 'In person'],
+];
+const OUTCOMES = [
+  ['resolved', 'Resolved', 'I got what I asked for'],
+  ['partial', 'Partly resolved', 'Some of it, or still waiting'],
+  ['unresolved', 'Not resolved', 'I did not get it'],
+];
+---
+<Base
+  title="Add a report | Onhold"
+  description="Tell us how one support contact went: what you asked for, who or what handled it, and how it ended."
+  current="report"
+>
+  <div class="wrap page">
+    <header class="page__head">
+      <h1>Add a report</h1>
+      <p class="page__lead muted">One contact with one company. What you asked for, who or what handled it, and how it ended.</p>
+    </header>
+
+    <div class="layout">
+      <form class="form" data-report-form data-repo={REPO_URL} novalidate>
+        <fieldset class="group">
+          <legend>The contact</legend>
+
+          <label class="row" for="company">
+            <span class="row__label">Company</span>
+            <select class="field" id="company" name="company" required>
+              <option value="">Choose a company</option>
+              {list.map((c) => <option value={c.name} data-slug={c.slug}>{c.name}</option>)}
+            </select>
+          </label>
+
+          <div class="row" role="radiogroup" aria-labelledby="request-label">
+            <span class="row__label" id="request-label">What you asked for</span>
+            <div class="chips">
+              {REQUESTS.map(([value, label]) => (
+                <label class="chip"><input type="radio" name="request" value={value} required /><span>{label}</span></label>
+              ))}
+            </div>
+          </div>
+
+          <div class="row" role="radiogroup" aria-labelledby="channel-label">
+            <span class="row__label" id="channel-label">How you contacted them</span>
+            <div class="chips">
+              {CHANNELS.map(([value, label]) => (
+                <label class="chip"><input type="radio" name="channel" value={value} required /><span>{label}</span></label>
+              ))}
+            </div>
+          </div>
+
+          <label class="row" for="date">
+            <span class="row__label">Date of the contact</span>
+            <input class="field field--short" id="date" name="date" type="date" required />
+          </label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Who handled it</legend>
+
+          <div class="row">
+            <label class="row__label" for="aiShare">How much was handled by automation</label>
+            <div class="slide">
+              <output class="slide__value num" for="aiShare" data-out="aiShare">50%</output>
+              <input class="slide__input slide__input--ai" id="aiShare" name="aiShare" type="range" min="0" max="100" step="5" value="50" />
+              <div class="slide__ends">
+                <Glyph kind="person" label="All people" text small />
+                <Glyph kind="ai" label="All automated" text small />
+              </div>
+            </div>
+            <p class="row__hint">Count menus, bots and AI assistants as automation.</p>
+          </div>
+
+          <div class="row" role="radiogroup" aria-labelledby="reached-label">
+            <span class="row__label" id="reached-label">Did you reach a person</span>
+            <div class="chips">
+              <label class="chip"><input type="radio" name="reached" value="yes" required /><span>Yes</span></label>
+              <label class="chip"><input type="radio" name="reached" value="no" required /><span>No</span></label>
+            </div>
+          </div>
+
+          <label class="row" for="minutes" data-minutes-row hidden>
+            <span class="row__label">Minutes until you reached a person</span>
+            <input class="field field--short" id="minutes" name="minutes" type="number" inputmode="numeric" min="0" max="1440" placeholder="e.g. 12" />
+          </label>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>How it ended</legend>
+
+          <div class="row" role="radiogroup" aria-labelledby="outcome-label">
+            <span class="row__label" id="outcome-label">Outcome</span>
+            <div class="choices">
+              {OUTCOMES.map(([value, label, hint]) => (
+                <label class="choice">
+                  <input type="radio" name="outcome" value={value} required />
+                  <span class="choice__body"><span class="choice__label">{label}</span><span class="choice__hint">{hint}</span></span>
+                </label>
+              ))}
+            </div>
+          </div>
+
+          <label class="row" for="contacts">
+            <span class="row__label">How many times you had to contact them</span>
+            <input class="field field--short" id="contacts" name="contacts" type="number" inputmode="numeric" min="1" max="50" value="1" required />
+          </label>
+
+          <div class="row">
+            <label class="row__label" for="ease">How easy it was</label>
+            <div class="slide">
+              <output class="slide__value num" for="ease" data-out="ease">3 of 5</output>
+              <input class="slide__input" id="ease" name="ease" type="range" min="1" max="5" step="1" value="3" />
+              <div class="slide__ends"><span>Very hard</span><span>Very easy</span></div>
+            </div>
+          </div>
+
+          <div class="row">
+            <label class="row__label" for="text">What happened <span class="dim">(optional)</span></label>
+            <textarea class="field" id="text" name="text" maxlength="600" placeholder="The steps you went through and what made the difference."></textarea>
+            <p class="row__hint"><span data-count>0</span> of 600. Reports are public: leave out names, account numbers and anything private.</p>
+          </div>
+        </fieldset>
+
+        <p class="form__error" data-error role="alert" hidden></p>
+
+        <div class="form__actions">
+          <button class="btn btn--call" type="submit">Continue on GitHub <Icon name="out" /></button>
+          <button class="btn btn--quiet" type="button" data-copy-report><Icon name="copy" /> <span data-copy-report-label>Copy report text</span></button>
+        </div>
+      </form>
+
+      <aside class="side">
+        <section class="panel side__card" aria-labelledby="next-title">
+          <h2 id="next-title">What happens next</h2>
+          <ol class="steps">
+            <li><span class="num steps__n">1</span><span>Your report opens as a filled-in public issue on GitHub. You need a GitHub account to post it.</span></li>
+            <li><span class="num steps__n">2</span><span>A maintainer reads it for private details and spam, then approves it.</span></li>
+            <li><span class="num steps__n">3</span><span>It appears on the company's page and counts toward its report figures. A company's first real report replaces its sample data.</span></li>
+          </ol>
+          <p class="side__note muted">
+            No GitHub account? Use Copy report text and send it to someone who has one, or
+            <a href={`${REPO_URL}/issues`}>read the open reports</a>.
+          </p>
+        </section>
+        <p class="side__fine dim">
+          Reports never change a company's Reach score, which is built from cited facts only.
+          <a href={href('/method/#reports')}>How reports are used</a>
+        </p>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const form = document.querySelector<HTMLFormElement>('[data-report-form]')!;
+    const error = form.querySelector<HTMLElement>('[data-error]')!;
+    const minutesRow = form.querySelector<HTMLElement>('[data-minutes-row]')!;
+    const company = form.elements.namedItem('company') as HTMLSelectElement;
+    const date = form.elements.namedItem('date') as HTMLInputElement;
+    const text = form.elements.namedItem('text') as HTMLTextAreaElement;
+
+    // Local date, not UTC, so "today" is the visitor's today.
+    const today = new Date();
+    date.value = new Date(today.getTime() - today.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
+    date.max = date.value;
+
+    const wanted = new URLSearchParams(location.search).get('company');
+    if (wanted) {
+      const option = [...company.options].find((o) => o.dataset.slug === wanted);
+      if (option) company.value = option.value;
+    }
+
+    const value = (name: string) => new FormData(form).get(name)?.toString().trim() ?? '';
+
+    function refresh() {
+      form.querySelector<HTMLElement>('[data-out="aiShare"]')!.textContent = `${value('aiShare')}%`;
+      form.querySelector<HTMLElement>('[data-out="ease"]')!.textContent = `${value('ease')} of 5`;
+      form.querySelector<HTMLElement>('[data-count]')!.textContent = String(text.value.length);
+      minutesRow.hidden = value('reached') !== 'yes';
+    }
+    form.addEventListener('input', refresh);
+    refresh();
+
+    const LABELS: [string, string][] = [
+      ['company', 'Choose the company'],
+      ['request', 'Pick what you asked for'],
+      ['channel', 'Pick how you contacted them'],
+      ['reached', 'Say whether you reached a person'],
+      ['outcome', 'Pick how it ended'],
+    ];
+
+    function compose(): { title: string; body: string } | null {
+      const missing = LABELS.filter(([name]) => !value(name)).map(([, message]) => message);
+      if (!date.value) missing.push('Add the date of the contact');
+      if (missing.length) {
+        error.textContent = `Before you continue: ${missing.join('. ')}.`;
+        error.hidden = false;
+        const first = LABELS.find(([name]) => !value(name))?.[0] ?? 'date';
+        (form.elements.namedItem(first) as HTMLElement | RadioNodeList | null)?.constructor === RadioNodeList
+          ? ((form.elements.namedItem(first) as RadioNodeList)[0] as HTMLElement).focus()
+          : (form.elements.namedItem(first) as HTMLElement).focus();
+        return null;
+      }
+      error.hidden = true;
+      const section = (heading: string, content: string) => `### ${heading}\n\n${content || '_No response_'}\n`;
+      const body = [
+        section('Company', value('company')),
+        section('Request', value('request')),
+        section('Channel', value('channel').replace('_', ' ')),
+        section('Automation share', value('aiShare')),
+        section('Reached a person', value('reached')),
+        section('Minutes to a person', value('reached') === 'yes' ? value('minutes') : ''),
+        section('Outcome', value('outcome')),
+        section('Contacts', value('contacts')),
+        section('Ease', value('ease')),
+        section('Date of contact', value('date')),
+        section('What happened', value('text')),
+      ].join('\n');
+      return { title: `Report: ${value('company')}, ${value('request')} by ${value('channel').replace('_', ' ')}`, body };
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const report = compose();
+      if (!report) return;
+      const url = `${form.dataset.repo}/issues/new?${new URLSearchParams({ title: report.title, body: report.body })}`;
+      window.open(url, '_blank', 'noopener');
+    });
+
+    const copy = form.querySelector<HTMLButtonElement>('[data-copy-report]')!;
+    copy.addEventListener('click', async () => {
+      const report = compose();
+      if (!report) return;
+      const label = copy.querySelector<HTMLElement>('[data-copy-report-label]')!;
+      try {
+        await navigator.clipboard.writeText(`${report.title}\n\n${report.body}`);
+        label.textContent = 'Copied';
+      } catch {
+        label.textContent = 'Copy failed';
+      }
+      setTimeout(() => (label.textContent = 'Copy report text'), 2200);
+    });
+  </script>
+</Base>
+
+<style>
+  .page {
+    padding-bottom: var(--s-8);
+  }
+  .page__head {
+    padding-block: var(--s-6) var(--s-5);
+  }
+  .page__lead {
+    margin-top: var(--s-2);
+    font-size: var(--t-lead);
+    max-width: 60ch;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: var(--s-7);
+    align-items: start;
+  }
+  .form {
+    display: grid;
+    gap: var(--s-6);
+    max-width: 680px;
+  }
+  .group {
+    display: grid;
+    gap: var(--s-5);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  .group legend {
+    width: 100%;
+    padding: 0 0 var(--s-3);
+    margin-bottom: var(--s-2);
+    border-bottom: 1px solid var(--line);
+    font-size: var(--t-h3);
+    font-weight: 700;
+  }
+  .row {
+    display: grid;
+    gap: 8px;
+  }
+  .row[hidden] {
+    display: none;
+  }
+  .row__label {
+    font-size: var(--t-small);
+    font-weight: 600;
+  }
+  .row__hint {
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+  .field--short {
+    max-width: 220px;
+  }
+  input[type="date"].field {
+    color-scheme: dark;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip input,
+  .choice input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--ink-3);
+    border-radius: 11px;
+    background: var(--ink-1);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .chip span:hover {
+    border-color: var(--bone-3);
+    color: var(--bone);
+  }
+  .chip input:checked + span {
+    border-color: var(--bone);
+    background: var(--bone);
+    color: var(--ink-0);
+  }
+  .chip input:focus-visible + span,
+  .choice:has(input:focus-visible) {
+    outline: 2px solid var(--person);
+    outline-offset: 2px;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .choice {
+    position: relative;
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--ink-3);
+    border-radius: var(--r-control);
+    background: var(--ink-1);
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+  }
+  .choice:hover {
+    border-color: var(--bone-3);
+  }
+  .choice:has(input:checked) {
+    border-color: var(--bone);
+    background: var(--ink-2);
+    box-shadow: inset 0 0 0 1px var(--bone);
+  }
+  .choice__label {
+    display: block;
+    font-weight: 700;
+  }
+  .choice__hint {
+    display: block;
+    margin-top: 2px;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+
+  .slide {
+    display: grid;
+    gap: 6px;
+    max-width: 460px;
+  }
+  .slide__value {
+    font-size: var(--t-h2);
+  }
+  .slide__input {
+    width: 100%;
+    height: 28px;
+    margin: 0;
+    accent-color: var(--bone);
+    cursor: pointer;
+  }
+  .slide__input--ai {
+    accent-color: var(--ai);
+  }
+  .slide__ends {
+    display: flex;
+    justify-content: space-between;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+
+  .form__error {
+    padding: 12px 16px;
+    border: 1px solid var(--closed);
+    border-radius: var(--r-control);
+    color: var(--bone);
+    font-size: var(--t-small);
+  }
+  .form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+
+  .side {
+    position: sticky;
+    top: var(--s-5);
+    display: grid;
+    gap: var(--s-4);
+  }
+  .side__card {
+    padding: var(--s-5);
+  }
+  .side__card h2 {
+    font-size: var(--t-h3);
+  }
+  .steps {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-4);
+    font-size: var(--t-small);
+  }
+  .steps li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 12px;
+    color: var(--bone-2);
+  }
+  .steps__n {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--ink-3);
+    color: var(--bone);
+    font-size: var(--t-small);
+  }
+  .side__note {
+    margin-top: var(--s-4);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+    font-size: var(--t-small);
+  }
+  .side__fine {
+    font-size: var(--t-small);
+  }
+
+  @media (max-width: 960px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-6);
+    }
+    .side {
+      position: static;
+    }
+  }
+  @media (max-width: 560px) {
+    .choices {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .form__actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+</style>

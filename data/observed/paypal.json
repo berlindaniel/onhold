@@ -1,0 +1,147 @@
+{
+  "slug": "paypal",
+  "runAt": "2026-12-23T05:33:50.117Z",
+  "pages": [
+    {
+      "url": "https://www.paypal.com/us/cshelp/contact-us",
+      "finalUrl": "https://www.paypal.com/us/cshelp/contact-us",
+      "fetchedAt": "2026-12-23T05:33:43.352Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "PayPal Contact Us | PayPal US",
+      "contentHash": "e993546940ef45f7",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
+      "finalUrl": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
+      "fetchedAt": "2026-12-23T05:33:45.652Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How do I contact PayPal customer service? | PayPal US",
+      "contentHash": "be7dfb9536b68111",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.paypal.com/us/security/report-fraud",
+      "finalUrl": "https://www.paypal.com/us/security/report-suspicious-activity",
+      "fetchedAt": "2026-12-23T05:33:46.784Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report Suspicious Activity | PayPal US",
+      "contentHash": "69264dec3ca21ce9",
+      "phones": [
+        {
+          "number": "+18443734961",
+          "display": "844-373-4961",
+          "via": "text",
+          "context": "l Credit or PayPal Credit Card Call PayPal Credit customer service at (844) 373-4961 or PayPal Credit Card customer service at (844) 209-7457 to report fr"
+        },
+        {
+          "number": "+18442097457",
+          "display": "844-209-7457",
+          "via": "text",
+          "context": "r service at (844) 373-4961 or PayPal Credit Card customer service at (844) 209-7457 to report fraud or an unauthorized transaction. More About PayPal Cre"
+        },
+        {
+          "number": "+18555200991",
+          "display": "855-520-0991",
+          "via": "text",
+          "context": "Cashback Mastercard by calling the number on the back of the card or (855) 520-0991. PayPal Business Debit Card If there’s an unauthorized transaction, o"
+        },
+        {
+          "number": "+18668886080",
+          "display": "866-888-6080",
+          "via": "text",
+          "context": "ed to report a lost or stolen PayPal Business Debit Mastercard®, call (866) 888-6080. How to Report Have a different PayPal card? Find the right Customer"
+        },
+        {
+          "number": "+18774384337",
+          "display": "877-438-4337",
+          "via": "text",
+          "context": "deral Trade Commission Call the Fraud Victim Assistance Department at (877) 438-4337. You can also submit a fraud report or identity theft report. or lear"
+        },
+        {
+          "number": "+18005256285",
+          "display": "800-525-6285",
+          "via": "text",
+          "context": "r two for you. Equifax Call the Fraud Victim Assistance Department at (800) 525-6285 or visit their website. www.equifax.com Transunion Call the Fraud Vic"
+        },
+        {
+          "number": "+18006807289",
+          "display": "800-680-7289",
+          "via": "text",
+          "context": "equifax.com Transunion Call the Fraud Victim Assistance Department at (800) 680-7289 or visit their website. www.transunion.com Experian Call the National"
+        },
+        {
+          "number": "+18883973742",
+          "display": "888-397-3742",
+          "via": "text",
+          "context": "transunion.com Experian Call the National Consumer Assistance line at (888) 397-3742 or visit their website. www.experian.com Secure your accounts and rev"
+        }
+      ],
+      "hoursMentions": [
+        "If you need to speak with someone about your PayPal account, you can call us from 8 AM to 8 PM CST, daily."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072",
+      "finalUrl": "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072",
+      "fetchedAt": "2026-12-23T05:33:48.910Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "What is PayPal Assistant and what can it do? | PayPal US",
+      "contentHash": "e728cecbcbd8efca",
+      "phones": [],
+      "hoursMentions": [
+        "Agents are available every day between 6AM and 6PM"
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

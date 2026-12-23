@@ -1,0 +1,80 @@
+name: Support report
+description: How one contact with one company's support went. Reports are public.
+title: "Report: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One contact with one company. Leave out names, account numbers and anything private: this issue is public.
+        Keep the title starting with `Report:`.
+  - type: input
+    id: company
+    attributes:
+      label: Company
+      description: As listed on the site, e.g. Delta, Chase, Verizon.
+    validations:
+      required: true
+  - type: dropdown
+    id: request
+    attributes:
+      label: Request
+      options: [refund, change, cancel, billing, dispute, technical, other]
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Channel
+      options: [phone, chat, app, sms, social, email, in person]
+    validations:
+      required: true
+  - type: input
+    id: automation-share
+    attributes:
+      label: Automation share
+      description: How much of the contact was handled by menus, bots or AI. A number from 0 (all people) to 100 (all automated).
+    validations:
+      required: true
+  - type: dropdown
+    id: reached
+    attributes:
+      label: Reached a person
+      options: ["yes", "no"]
+    validations:
+      required: true
+  - type: input
+    id: minutes
+    attributes:
+      label: Minutes to a person
+      description: Minutes from first contact until a person was helping you. Leave blank if you never reached one.
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Outcome
+      options: [resolved, partial, unresolved]
+    validations:
+      required: true
+  - type: input
+    id: contacts
+    attributes:
+      label: Contacts
+      description: How many times you had to contact them. A number, 1 or more.
+    validations:
+      required: true
+  - type: input
+    id: ease
+    attributes:
+      label: Ease
+      description: A number from 1 (very hard) to 5 (very easy).
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date of contact
+      description: YYYY-MM-DD
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Optional, up to 600 characters. The steps you went through and what made the difference.

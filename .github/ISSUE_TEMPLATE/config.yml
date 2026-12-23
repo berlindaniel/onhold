@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Add a report from the site
+    url: https://berlindaniel.github.io/onhold/report/
+    about: The site's form has sliders and fills this in for you.

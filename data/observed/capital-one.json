@@ -1,0 +1,146 @@
+{
+  "slug": "capital-one",
+  "runAt": "2026-12-23T05:33:31.826Z",
+  "pages": [
+    {
+      "url": "https://www.capitalone.com/help-center/contact-us/",
+      "finalUrl": "https://www.capitalone.com/help-center/contact-us/",
+      "fetchedAt": "2026-12-23T05:33:25.828Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Call Capital One Customer Service | Capital One Help Center",
+      "contentHash": "eea24797360dbf6a",
+      "phones": [
+        {
+          "number": "+18773834802",
+          "display": "877-383-4802",
+          "via": "tel-link",
+          "context": "Not sure where to start? Call us at 1-877-383-4802 so we can direct your call to the right person."
+        },
+        {
+          "number": "+18002274825",
+          "display": "800-227-4825",
+          "via": "tel-link",
+          "context": "Capital One credit card customer service For servicing of existing Capital One accounts 1-800-CAPITAL (227-4825)"
+        },
+        {
+          "number": "+18049342001",
+          "display": "804-934-2001",
+          "via": "tel-link",
+          "context": "Credit card outside the US, call collect 1-804-934-2001"
+        },
+        {
+          "number": "+18667500873",
+          "display": "866-750-0873",
+          "via": "tel-link",
+          "context": "Credit card online account support 1-866-750-0873"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.capitalone.com/bank/customer-service/",
+      "finalUrl": "https://www.capitalone.com/bank/customer-service/",
+      "fetchedAt": "2026-12-23T05:33:27.293Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Bank Customer Service | Capital One",
+      "contentHash": "884d9a12afc6a63e",
+      "phones": [
+        {
+          "number": "+18006552265",
+          "display": "800-655-2265",
+          "via": "tel-link",
+          "context": "Call 800-655-2265 to talk to us any day of the week from 8 a.m. to 11 p.m. ET."
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
+      "finalUrl": "https://www.capitalone.com/help-center/contact-us/feedback/",
+      "fetchedAt": "2026-12-23T05:33:28.833Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Complaints & feedback | Capital One Help Center",
+      "contentHash": "58cb21b79b481401",
+      "phones": [
+        {
+          "number": "+18443488660",
+          "display": "844-348-8660",
+          "via": "tel-link",
+          "context": "Call Capital One customer support at 1-844-348-8660."
+        },
+        {
+          "number": "+18003472683",
+          "display": "800-347-2683",
+          "via": "tel-link",
+          "context": "Call Discover customer support at 1-800-DISCOVER (1-800-347-2683)."
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.capitalone.com/accessibility/",
+      "finalUrl": "https://www.capitalone.com/accessibility/",
+      "fetchedAt": "2026-12-23T05:33:30.410Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessibility & Accommodations | Capital One",
+      "contentHash": "73579280f7a851f7",
+      "phones": [
+        {
+          "number": "+18339971234",
+          "display": "833-997-1234",
+          "via": "tel-link",
+          "context": "24/7 Call Support 1-833-997-1234"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

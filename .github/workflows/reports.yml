@@ -1,0 +1,113 @@
+name: Reports
+
+# Intake: when an issue titled "Report: ..." is opened or edited, check that it parses and label it.
+# Publish: when a maintainer adds the "report:approved" label, write it into data/reports/ and redeploy.
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+# Least privilege: each job asks for what it needs.
+permissions: {}
+
+concurrency:
+  group: reports
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    if: >-
+      (github.event.action == 'opened' || github.event.action == 'edited') &&
+      startsWith(github.event.issue.title, 'Report:')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check that the report parses
+        id: parse
+        # Issue text is untrusted: it is passed through the environment, never interpolated into the script.
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          ISSUE_CREATED_AT: ${{ github.event.issue.created_at }}
+        run: |
+          if node pipeline/ingest-report.ts --dry-run > result.txt 2>&1; then
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat result.txt
+      - name: Label and reply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          OK: ${{ steps.parse.outputs.ok }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          gh label create "report:pending" --color FFD447 --description "Report waiting for review" --force
+          gh label create "report:approved" --color 4FE08D --description "Report approved for publishing" --force
+          gh label create "report:needs-fix" --color FF8073 --description "Report could not be read" --force
+          if [ "$OK" = "true" ]; then
+            gh issue edit "$NUMBER" --add-label "report:pending" --remove-label "report:needs-fix" || gh issue edit "$NUMBER" --add-label "report:pending"
+            if [ "$ACTION" = "opened" ]; then
+              gh issue comment "$NUMBER" --body "Thanks. This report was read correctly and is waiting for a maintainer to review it. It will appear on the site once approved."
+            fi
+          else
+            gh issue edit "$NUMBER" --add-label "report:needs-fix"
+            {
+              echo "This report could not be read yet. Edit the issue to fix the following and it will be checked again:"
+              echo
+              echo '```'
+              tail -n 20 result.txt
+              echo '```'
+            } > comment.md
+            gh issue comment "$NUMBER" --body-file comment.md
+          fi
+
+  publish:
+    if: github.event.action == 'labeled' && github.event.label.name == 'report:approved'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Write the report into data/reports
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_URL: ${{ github.event.issue.html_url }}
+          ISSUE_CREATED_AT: ${{ github.event.issue.created_at }}
+        run: node pipeline/ingest-report.ts
+      - run: pnpm validate
+      - name: Commit, redeploy and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/reports
+          git commit -m "feat(reports): publish report from #$NUMBER"
+          git push
+          # Pushes made with the workflow token do not trigger other workflows, so start the deploy directly.
+          gh workflow run deploy.yml --ref main
+          gh issue edit "$NUMBER" --remove-label "report:pending" || true
+          gh issue close "$NUMBER" --comment "Published. Thank you for the report."

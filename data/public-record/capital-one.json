@@ -1,0 +1,73 @@
+{
+  "slug": "capital-one",
+  "fetchedAt": "2026-12-23T05:39:56.444Z",
+  "cfpb": {
+    "company": "CAPITAL ONE FINANCIAL CORPORATION",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 36743,
+    "timelyRate": 1,
+    "reliefRate": 0.16684781094111417,
+    "monetaryReliefRate": 0.06172839506172839,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 29896
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 3772
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 2215
+      },
+      {
+        "label": "In progress",
+        "count": 860
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Credit card",
+        "count": 15370
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 10846
+      },
+      {
+        "label": "Checking or savings account",
+        "count": 4652
+      },
+      {
+        "label": "Debt collection",
+        "count": 3921
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Incorrect information on your report",
+        "count": 7306
+      },
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 4945
+      },
+      {
+        "label": "Managing an account",
+        "count": 2928
+      },
+      {
+        "label": "Problem with a company's investigation into an existing problem",
+        "count": 2728
+      },
+      {
+        "label": "Improper use of your report",
+        "count": 2336
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=CAPITAL+ONE+FINANCIAL+CORPORATION&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

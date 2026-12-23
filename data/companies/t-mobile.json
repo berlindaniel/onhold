@@ -1,0 +1,290 @@
+{
+  "slug": "t-mobile",
+  "name": "T-Mobile",
+  "shortName": "T-Mobile",
+  "industry": "telecom",
+  "domain": "t-mobile.com",
+  "hq": "Bellevue, WA",
+  "seeds": [
+    "https://www.t-mobile.com/contact-us",
+    "https://www.t-mobile.com/support/account/cancel-service",
+    "https://www.t-mobile.com/support"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "T-Mobile publishes one customer service number, staffed daily from 4 a.m. to 9 p.m. Pacific, and points customers to its T-Life app first for 24/7 support and live agent chat. Its cancel page asks customers to call.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18009378997",
+      "display": "800-937-8997",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Account and billing",
+        "Technical support"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "04:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "T-Mobile customers can also dial 611 from their T-Mobile phone. Entrepreneur reported in May 2026 that a voice AI answers about half of T-Mobile's customer service calls.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s5",
+        "s1"
+      ]
+    },
+    {
+      "id": "home-internet-support",
+      "label": "5G Home Internet technical support",
+      "number": "+18442759310",
+      "display": "844-275-9310",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Home internet"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "id": "fiber-support",
+      "label": "Fiber technical support",
+      "number": "+18447834237",
+      "display": "844-783-4237",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Fiber internet"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "id": "international",
+      "label": "International customer service",
+      "number": "+15059983793",
+      "display": "505-998-3793",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Calling from abroad"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "app"
+    ],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Los_Angeles",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "open": "04:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "T-Mobile's contact page says to start with 24/7 support in the T-Life app, and that live agent chat is available in T-Life from 4 a.m. until 12 a.m. Pacific Time. A T-Mobile AI engineering director has described an AI chatbot the company launched.",
+    "sources": [
+      "s5",
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "T-Life app",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "T-Mobile's contact page points customers to the T-Life app first for 24/7 support and live agent chat.",
+      "sources": [
+        "s5",
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay service",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": true,
+      "note": "For people who are Deaf, hard of hearing or have a speech disability. T-Mobile says to dial 711 to reach a relay agent.",
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "contact",
+      "url": "https://www.t-mobile.com/support/account/cancel-service",
+      "note": "T-Mobile's cancel page asks customers to call before cancelling and describes no online cancellation. It says cancellations are future dated and typically take effect at the end of the current billing cycle, and that service can be reactivated within 90 days without a new credit check or activation fee.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Press reports say a voice AI answers about half of T-Mobile's customer service calls and that the company runs an AI chatbot. T-Mobile has been building an AI platform called IntentCX with OpenAI and has kept a target of cutting customer service contacts per account by 75%.",
+    "statements": [
+      {
+        "date": "2024-09",
+        "text": "T-Mobile and OpenAI announced a multiyear agreement to build IntentCX, an AI platform for customer care trained on T-Mobile's customer interaction data. T-Mobile said it was testing the platform and planned to bring it into operations in 2025.",
+        "sources": [
+          "s3"
+        ]
+      },
+      {
+        "date": "2026-02-11",
+        "text": "CEO Srini Gopalan said on the Q4 2025 earnings call that IntentCX, built with OpenAI, is meant to personalize service. Reported contacts per account fell from 7 in Q4 2021 to 3.3 in Q4 2025; the target is a 75% reduction.",
+        "sources": [
+          "s2"
+        ]
+      },
+      {
+        "date": "2026-05-05",
+        "text": "T-Mobile's director of AI engineering, Julianne Roberson, discussed its AI chatbot at a conference. Entrepreneur reported that voice AI answers about half of customer service calls and that AI handles over 200,000 conversations a day.",
+        "sources": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Wireless phone service (mobile network operators) 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026: T-Mobile 5G Home Internet",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "'There Were a Lot of Naysayers': Half of T-Mobile's Customer Calls Are Now AI — And That's Just the Beginning",
+      "url": "https://www.entrepreneur.com/business-news/t-mobile-director-says-half-t-mobile-customer-calls-ai",
+      "publisher": "Entrepreneur",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s2": {
+      "title": "T-Mobile CEO says NPS is 'the foundation of everything that we're building'",
+      "url": "https://finance.yahoo.com/news/t-mobile-ceo-says-nps-135954723.html",
+      "publisher": "CX Dive (republished by Yahoo Finance)",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s3": {
+      "title": "T-Mobile, OpenAI to equip customer care agents with AI platform",
+      "url": "https://www.ciodive.com/news/t-mobile-openai-customer-service-agents-generative-ai-intentcx/727593/",
+      "publisher": "CIO Dive",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s4": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-23"
+    },
+    "s5": {
+      "title": "Contact Us",
+      "url": "https://www.t-mobile.com/contact-us",
+      "publisher": "T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s6": {
+      "title": "Cancel service support",
+      "url": "https://www.t-mobile.com/support/account/cancel-service",
+      "publisher": "T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    }
+  }
+}

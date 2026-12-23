@@ -1,0 +1,332 @@
+{
+  "slug": "amazon",
+  "name": "Amazon",
+  "shortName": "Amazon",
+  "industry": "retail-tech",
+  "domain": "amazon.com",
+  "hq": "Seattle, WA",
+  "seeds": [
+    "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
+    "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Amazon routes support through the Customer Service page on its site and app, where an automated assistant answers first and customers can ask for a chat or a phone call with an associate, available 24/7. Amazon's current contact guide prints no phone number; returns and Prime cancellation are done from account pages.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18882804331",
+      "display": "888-280-4331",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Package delivery",
+        "General customer service"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Amazon's current contact guide prints no phone number; this one appears in a 2019 Amazon article and in 2026 press. Business Insider reported in June 2026 that callers speak with a bot before reaching a person and are asked to verify with a code or link sent by text.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "An automated assistant asks about the issue first. Business Insider reported in June 2026 that asking for a representative brings up 'Chat with an associate now' and 'Request a phone call'. Amazon says associates are available 24/7 and that its AI shopping assistant, Alexa for Shopping (formerly Rufus), can also connect customers to a live representative.",
+    "sources": [
+      "s1",
+      "s3",
+      "s10",
+      "s12"
+    ]
+  },
+  "channels": [
+    {
+      "type": "callback",
+      "label": "Request a phone call",
+      "value": null,
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Offered in the Customer Service chat flow after asking for a representative, as described by Business Insider in June 2026. Amazon's own guide says an associate can be reached by phone call 24/7 from the Customer Service page.",
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Customer Service page (site and app)",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Self-service hub for order status, refund status, digital content and subscriptions, and troubleshooting Kindle, Fire TV and Echo devices. It is also the entry point for chat or a phone call with an associate.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@AmazonHelp",
+      "url": "https://x.com/AmazonHelp",
+      "staffedByPeople": null,
+      "note": "Listed by Business Insider, which describes social media as a slower route than chat or phone.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Report a scam or suspicious message",
+      "value": "amazon.com/reportascam",
+      "url": "https://www.amazon.com/reportascam",
+      "staffedByPeople": null,
+      "note": "Amazon also accepts screenshots of suspicious calls, texts or emails at verify@amazon.com, and says it will never call to ask for payment or personal information.",
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Return drop-off locations",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Amazon says free returns can be dropped off at more than 10,000 locations, most without a box or label. Whole Foods Market stores take returns at a Pickup & Return desk or a self-service kiosk.",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return an item for a refund",
+      "path": "online",
+      "url": "https://www.amazon.com/gp/css/order-history",
+      "note": "Returns are started under Your Orders. Most items bought Nov 1 to Dec 31, 2026 can be returned until Jan 31, 2027 (Apple-branded products until Jan 15, 2027); after Amazon issues a refund, funds take 2 to 3 hours for an Amazon Gift Card balance, 3 to 5 business days for credit cards and up to 10 business days for debit cards.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel Prime or a Subscribe & Save subscription",
+      "path": "online",
+      "url": "https://www.aboutamazon.com/news/retail/how-to-cancel-amazon-prime-membership",
+      "note": "Prime is ended under Accounts & Lists, Prime Membership, Manage Membership, End Membership on the web, or under Manage Prime Membership in the app. Subscribe & Save subscriptions can be skipped or cancelled at any time under Manage Your Subscriptions, with no fees.",
+      "sources": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel an order",
+      "path": "unknown",
+      "url": null,
+      "note": "Amazon says its AI assistant, Alexa for Shopping (formerly Rufus), can assist with order modifications and cancellations. The Amazon pages cited here state no order-cancellation deadline.",
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "File an A-to-z Guarantee claim",
+      "path": "mixed",
+      "url": "https://www.aboutamazon.com/news/how-amazon-works/amazon-backs-all-products-in-its-store-with-new-a-to-z-guarantee",
+      "note": "Covers timely delivery and condition of items sold and fulfilled by third-party sellers when the problem cannot be resolved with the seller. A 2022 Amazon article says refund claims are filed under Your Orders ('Problem with order', then 'Request refund') and can take up to one week to review; property-damage or injury claims go through Customer Service.",
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
+      "note": "Amazon's contact guide directs any issue to the Customer Service page, where an associate can be reached by chat or phone call 24/7. The guide lists no separate complaints address or form.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An automated assistant answers the Customer Service chat before an associate, and Amazon's AI shopping assistant, Alexa for Shopping, also answers order, refund and billing questions. Press reporting says phone callers reach a bot before a person.",
+    "statements": [
+      {
+        "date": "2020-02-25",
+        "text": "Amazon said it was phasing in neural-network chat agents on Amazon.com that handle some requests automatically, starting with return refund status and order cancellations, and testing a tool that suggests replies to human agents.",
+        "sources": [
+          "s13"
+        ]
+      },
+      {
+        "date": "2025-06-17",
+        "text": "CEO Andy Jassy wrote that Amazon had rebuilt its Customer Service Chatbot with generative AI, and that he expects generative AI to reduce Amazon's total corporate workforce over the next few years.",
+        "sources": [
+          "s12"
+        ]
+      },
+      {
+        "date": "2025-11-18",
+        "text": "Amazon said its AI shopping assistant Rufus also works as a 24/7 customer service helper: tracking packages, explaining returns and refunds, assisting with cancellations, and connecting customers to a live representative if needed.",
+        "sources": [
+          "s10"
+        ]
+      },
+      {
+        "date": "2026-10-29",
+        "text": "Amazon said Alexa for Shopping, the name given to Rufus in May 2026, gained more than 100 new actions for US customers, including resolving billing questions and checking on refunds by asking.",
+        "sources": [
+          "s10",
+          "s11"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 82,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "How to contact Amazon Customer Service 24/7",
+      "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s2": {
+      "title": "Delivering smiles and Amazon packages (December 13, 2019)",
+      "url": "https://www.aboutamazon.com/news/transportation/delivering-smiles-and-amazon-packages",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s3": {
+      "title": "4 ways to contact Amazon customer service",
+      "url": "https://www.aol.com/articles/4-ways-contact-amazon-customer-194419804.html",
+      "publisher": "Business Insider (via AOL)",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s4": {
+      "title": "What to know about Amazon's holiday return policy",
+      "url": "https://www.aboutamazon.com/news/retail/amazon-holiday-return-policy",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s5": {
+      "title": "How to make an Amazon return at Whole Foods Market in 5 simple steps",
+      "url": "https://www.aboutamazon.com/news/retail/whole-foods-amazon-returns",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s6": {
+      "title": "How to cancel your Prime membership (and why you should reconsider)",
+      "url": "https://www.aboutamazon.com/news/retail/how-to-cancel-amazon-prime-membership",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s7": {
+      "title": "How you can save time and money with Amazon Subscribe & Save",
+      "url": "https://www.aboutamazon.com/news/retail/how-you-can-save-time-and-money-with-amazon-subscribe-save",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s8": {
+      "title": "Amazon backs all products in its store with new A-to-z Guarantee",
+      "url": "https://www.aboutamazon.com/news/how-amazon-works/amazon-backs-all-products-in-its-store-with-new-a-to-z-guarantee",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s9": {
+      "title": "Tips for buying a TV on Prime Day",
+      "url": "https://www.aboutamazon.com/news/retail/tips-for-buying-a-tv-on-prime-day",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s10": {
+      "title": "Amazon Rufus: Amazon's AI shopping assistant gets smarter and more personal",
+      "url": "https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s11": {
+      "title": "Alexa for Shopping adds 100+ new capabilities to make shopping even faster and easier",
+      "url": "https://www.aboutamazon.com/news/retail/alexa-for-shopping-new-capabilities",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s12": {
+      "title": "Message from CEO Andy Jassy: Some thoughts on Generative AI",
+      "url": "https://www.aboutamazon.com/news/company-news/amazon-ceo-andy-jassy-on-generative-ai",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s13": {
+      "title": "Amazon.com tests customer service chatbots",
+      "url": "https://www.amazon.science/blog/amazon-com-tests-customer-service-chatbots",
+      "publisher": "Amazon Science",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s14": {
+      "title": "The latest scam trends from Amazon US: Is that message really from Amazon?",
+      "url": "https://trustworthyshopping.aboutamazon.com/amazon-scam-trends",
+      "publisher": "Amazon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s15": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-23"
+    }
+  }
+}

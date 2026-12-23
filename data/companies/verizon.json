@@ -1,0 +1,480 @@
+{
+  "slug": "verizon",
+  "name": "Verizon",
+  "shortName": "Verizon",
+  "industry": "telecom",
+  "domain": "verizon.com",
+  "hq": "New York, NY",
+  "seeds": [
+    "https://www.verizon.com/support/contact-us/",
+    "https://www.verizon.com/support/disconnect-cancel-mobile/",
+    "https://www.verizon.com/support/residential/account/manage-service/cancel",
+    "https://www.verizon.com/accessibility/"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Verizon splits phone support between mobile (800-922-0204, or *611 from a Verizon phone) and Fios and home services (1-800-VERIZON), with separate accessibility and fraud lines. Chat opens with the AI-based Verizon Assistant and offers live agents around the clock; cancellations go through a call or a chat.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "mobile-customer-service",
+      "label": "Mobile customer service",
+      "number": "+18009220204",
+      "display": "800-922-0204",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Mobile accounts",
+        "Billing",
+        "Payments",
+        "Disconnecting a line"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "local",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "Google Cloud said in April 2025 that Verizon's Gemini-powered virtual agents hold natural-language conversations with customers by phone; the release does not name specific phone numbers.",
+      "callback": true,
+      "humanRoute": null,
+      "sources": [
+        "s1",
+        "s5",
+        "s9"
+      ]
+    },
+    {
+      "id": "fios-home",
+      "label": "Fios and home services",
+      "number": "+18008374966",
+      "display": "800-837-4966",
+      "vanity": "1-800-VERIZON",
+      "primary": false,
+      "handles": [
+        "Fios internet",
+        "Fios TV",
+        "Home phone",
+        "Disconnecting home service"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "accessibility-mobile",
+      "label": "National Accessibility Customer Service (mobile)",
+      "number": "+18882621999",
+      "display": "888-262-1999",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accessibility support for mobile customers"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "accessibility-fios",
+      "label": "Center for Customers with Disabilities, Fios (voice and TTY)",
+      "number": "+18009746006",
+      "display": "800-974-6006",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accessibility support for Fios customers",
+        "TTY"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:30",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "fraud",
+      "label": "Account takeover and unrecognized charges",
+      "number": "+18884837200",
+      "display": "888-483-7200",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Account takeover",
+        "Phone charges you did not make"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Verizon Assistant",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": null,
+    "vendor": "Google Cloud (Gemini)",
+    "note": "Verizon's support pages say chat is available 24/7. Its account security page tells customers to log in and type \"Live Agent\" into the Verizon Chat Assistant to reach 24-hour live chat support.",
+    "sources": [
+      "s1",
+      "s4",
+      "s8",
+      "s9"
+    ]
+  },
+  "channels": [
+    {
+      "type": "callback",
+      "label": "Schedule a call back",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Mobile support pages show a Schedule call back option next to the customer service number.",
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@verizonsupport",
+      "url": "https://x.com/verizonsupport",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Verizon stores",
+      "value": null,
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Verizon said in June 2025 that 93% of the population is within 30 minutes of a store offering in-person support.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "ASL video line (Fios)",
+      "value": "508-251-5301",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed for the Verizon Center for Customers with Disabilities, Monday through Friday, 8:30 a.m. to 5 p.m. Eastern.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "My Verizon app",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Verizon says the app includes the AI-powered Verizon Assistant and that updates on complex issues can arrive through the app, text messages or call backs.",
+      "sources": [
+        "s8"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel mobile or Fios service",
+      "path": "contact",
+      "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
+      "note": "Mobile lines are cancelled by phone or by chat in My Verizon and the cancellation takes effect on the last day of the billing period. Fios is cancelled by phone or chat with a representative; rented equipment is due back within 30 days and an early termination fee of up to $350 can apply under contract.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Dispute a charge",
+      "path": "mixed",
+      "url": "https://www.verizon.com/support/customer-agreement/",
+      "note": "The customer agreement lets postpay customers call to dispute charges, but says they must write to the customer service address on the bill or complete the Notice of Dispute form to keep arbitration or small claims rights, and must keep paying until the dispute is resolved. Eligible late fees can be disputed in My Verizon.",
+      "sources": [
+        "s6",
+        "s5"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a mobile plan",
+      "path": "online",
+      "url": "https://www.verizon.com/support/understand-and-change-your-plan-faqs/",
+      "note": "Plans are changed on the My plan page in My Verizon at no cost. A pending order has to be completed or cancelled before the plan can be changed.",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a Notice of Dispute",
+      "path": "unknown",
+      "url": null,
+      "note": "The customer agreement requires written notice to Verizon's dispute resolution manager, using its Notice of Dispute form, at least 60 days before starting arbitration.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An AI assistant built with Google's Gemini models answers first in chat on the web and in the My Verizon app, with live chat offered around the clock. Verizon and Google Cloud say Gemini-powered virtual agents also handle phone conversations, and service representatives use a Gemini-based assistant.",
+    "statements": [
+      {
+        "date": "2025-04-09",
+        "text": "Verizon consumer CEO Sampath Sowmyanarayan told Reuters that a Google-built AI assistant for its 28,000 service representatives cut call times and that sales through that team rose nearly 40% after it was deployed from July 2024.",
+        "sources": [
+          "s10"
+        ]
+      },
+      {
+        "date": "2025-04-09",
+        "text": "Google Cloud and Verizon said Verizon's customer-facing virtual agents, powered by Gemini, hold natural-language conversations by phone or chat, including in the My Verizon app.",
+        "sources": [
+          "s9"
+        ]
+      },
+      {
+        "date": "2025-06-24",
+        "text": "Verizon announced an AI-powered Verizon Assistant in the My Verizon app, a Customer Champion for complex issues supported by Google's Gemini models, expanded call hours with live agents and new 24/7 live chat support.",
+        "sources": [
+          "s8"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Wireless phone service (mobile network operators) 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (fiber) 2026: Verizon Fios",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026: Verizon 5G Home Internet",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "How to disconnect a mobile line or close your mobile phone account FAQs",
+      "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s2": {
+      "title": "How to disconnect your Verizon Fios service FAQs",
+      "url": "https://www.verizon.com/support/residential/account/manage-service/cancel",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s3": {
+      "title": "Accessibility Resource Center",
+      "url": "https://www.verizon.com/accessibility/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s4": {
+      "title": "Identify and Protect Against Hacks & Fraud",
+      "url": "https://www.verizon.com/about/account-security/overview",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s5": {
+      "title": "Paying your Verizon mobile bill FAQs",
+      "url": "https://www.verizon.com/support/pay-bill-faqs/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s6": {
+      "title": "Verizon Mobile Customer Agreement",
+      "url": "https://www.verizon.com/support/customer-agreement/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s7": {
+      "title": "Understand and change your mobile plan FAQs",
+      "url": "https://www.verizon.com/support/understand-and-change-your-plan-faqs/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s8": {
+      "title": "Verizon, America's Most Reliable 5G Network, Launches Industry-Leading, AI Powered Customer Experience Innovations",
+      "url": "https://www.verizon.com/about/news/verizon-launches-industry-leading-ai-powered-customer-experience",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s9": {
+      "title": "Google Cloud and Verizon Drive Customer Experience Improvements for Verizon Customers with Gemini Integration",
+      "url": "https://www.googlecloudpresscorner.com/2025-04-09-Google-Cloud-and-Verizon-Drive-Customer-Experience-Improvements-for-Verizon-Customers-with-Gemini-Integration",
+      "publisher": "Google Cloud",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s10": {
+      "title": "Verizon says Google AI for customer service agents has led to sales jump",
+      "url": "https://www.aol.com/news/verizon-says-google-ai-customer-120648406.html",
+      "publisher": "Reuters (republished by AOL)",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s12": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-23"
+    }
+  }
+}

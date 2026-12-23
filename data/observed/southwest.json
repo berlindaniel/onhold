@@ -1,0 +1,144 @@
+{
+  "slug": "southwest",
+  "runAt": "2026-12-23T05:33:54.886Z",
+  "pages": [
+    {
+      "url": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
+      "finalUrl": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
+      "fetchedAt": "2026-12-23T05:33:50.649Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": null,
+      "contentHash": "e3b0c44298fc1c14",
+      "phones": [
+        {
+          "number": "+18004359792",
+          "display": "800-435-9792",
+          "via": "json-ld",
+          "context": "ContactPoint: customer service"
+        },
+        {
+          "number": "+18004455764",
+          "display": "800-445-5764",
+          "via": "json-ld",
+          "context": "ContactPoint: Rapid Rewards Customer Service"
+        },
+        {
+          "number": "+18008266667",
+          "display": "800-826-6667",
+          "via": "json-ld",
+          "context": "ContactPoint: baggage tracking"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    },
+    {
+      "url": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
+      "finalUrl": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
+      "fetchedAt": "2026-12-23T05:33:51.855Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": null,
+      "contentHash": "e3b0c44298fc1c14",
+      "phones": [
+        {
+          "number": "+18004359792",
+          "display": "800-435-9792",
+          "via": "json-ld",
+          "context": "ContactPoint: customer service"
+        },
+        {
+          "number": "+18004455764",
+          "display": "800-445-5764",
+          "via": "json-ld",
+          "context": "ContactPoint: Rapid Rewards Customer Service"
+        },
+        {
+          "number": "+18008266667",
+          "display": "800-826-6667",
+          "via": "json-ld",
+          "context": "ContactPoint: baggage tracking"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    },
+    {
+      "url": "https://support.southwest.com/helpcenter/contact-us",
+      "finalUrl": "https://support.southwest.com/helpcenter/contact-us",
+      "fetchedAt": "2026-12-23T05:33:53.437Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": null,
+      "contentHash": "e3b0c44298fc1c14",
+      "phones": [
+        {
+          "number": "+18004359792",
+          "display": "800-435-9792",
+          "via": "json-ld",
+          "context": "ContactPoint: customer service"
+        },
+        {
+          "number": "+18004455764",
+          "display": "800-445-5764",
+          "via": "json-ld",
+          "context": "ContactPoint: Rapid Rewards Customer Service"
+        },
+        {
+          "number": "+18008266667",
+          "display": "800-826-6667",
+          "via": "json-ld",
+          "context": "ContactPoint: baggage tracking"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    }
+  ]
+}

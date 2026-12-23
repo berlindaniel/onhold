@@ -1,0 +1,158 @@
+{
+  "slug": "att",
+  "runAt": "2026-12-23T05:33:17.847Z",
+  "pages": [
+    {
+      "url": "https://www.att.com/support/contact-us/",
+      "finalUrl": "https://www.att.com/support/contact-us/",
+      "fetchedAt": "2026-12-23T05:33:03.279Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "AT&T Customer Service - Phone Numbers & Live Chat",
+      "contentHash": "d03147c9a0aae165",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.att.com/help/notice-of-dispute/",
+      "finalUrl": "https://www.att.com/support/how-to/notice-of-dispute/",
+      "fetchedAt": "2026-12-23T05:33:04.926Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Resolving Issues with AT&T | AT&T Support",
+      "contentHash": "fe3260cf5384c391",
+      "phones": [
+        {
+          "number": "+18003310500",
+          "display": "800-331-0500",
+          "via": "text",
+          "context": "s or talk to a customer service representative online. AT&T Mobility: 800.331.0500* AT&T Prepaid℠: 800.901.9878* Internet, TV, or landline: 800.288.2020"
+        },
+        {
+          "number": "+18009019878",
+          "display": "800-901-9878",
+          "via": "text",
+          "context": "ce representative online. AT&T Mobility: 800.331.0500* AT&T Prepaid℠: 800.901.9878* Internet, TV, or landline: 800.288.2020 *Or 611 from any AT&T phone"
+        },
+        {
+          "number": "+18002882020",
+          "display": "800-288-2020",
+          "via": "text",
+          "context": "800.331.0500* AT&T Prepaid℠: 800.901.9878* Internet, TV, or landline: 800.288.2020 *Or 611 from any AT&T phone See more ways to contact AT&TNeed a littl"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.att.com/support/article/wireless/KM1207497/",
+      "finalUrl": "https://www.att.com/support/article/wireless/KM1207497/",
+      "fetchedAt": "2026-12-23T05:33:06.517Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Support Options for People With Disabilities - AT&T Wireless Customer Support",
+      "contentHash": "1e6a2a53e18980da",
+      "phones": [
+        {
+          "number": "+18002882020",
+          "display": "800-288-2020",
+          "via": "tel-link",
+          "context": "800.288.2020"
+        },
+        {
+          "number": "+18662416568",
+          "display": "866-241-6568",
+          "via": "tel-link",
+          "context": "866.241.6568"
+        },
+        {
+          "number": "+18662416567",
+          "display": "866-241-6567",
+          "via": "tel-link",
+          "context": "866.241.6567"
+        },
+        {
+          "number": "+18004263738",
+          "display": "800-426-3738",
+          "via": "text",
+          "context": "sories that may help with communicating. Get phone support by calling 800.426.3738. TTY-compatible wireless phones Choose from several wireless phones t"
+        }
+      ],
+      "hoursMentions": [
+        "Monday – Friday: 9 a.m."
+      ],
+      "chatVendors": [
+        {
+          "vendor": "Nuance (Microsoft)",
+          "evidence": "e(); }</script><script src=\"https://att.inq.com/chatskins/launch/inqChatLaunch10004119.js\" defer="
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.att.com/support/contact-us/prepaid",
+      "finalUrl": "https://www.att.com/support/prepaid/",
+      "fetchedAt": "2026-12-23T05:33:17.398Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "AT&T Prepaid support for AT&T Prepaid customers - AT&T® Official Site",
+      "contentHash": "2c5edc9f85d3ab01",
+      "phones": [
+        {
+          "number": "+18009019878",
+          "display": "800-901-9878",
+          "via": "tel-link",
+          "context": "800.901.9878 800.901.9878 from any phone"
+        },
+        {
+          "number": "+14089621025",
+          "display": "408-962-1025",
+          "via": "tel-link",
+          "context": "+1.408.962.1025 +1.408.962.1025"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

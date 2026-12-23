@@ -1,0 +1,268 @@
+{
+  "slug": "chase",
+  "name": "JPMorgan Chase",
+  "shortName": "Chase",
+  "industry": "banking",
+  "domain": "chase.com",
+  "hq": "New York, NY",
+  "seeds": [
+    "https://www.chase.com/digital/customer-service",
+    "https://www.chase.com/digital/resources/privacy-security/security/report-fraud",
+    "https://www.chase.com/digital/resources/accessibility",
+    "https://www.chase.com/personal/mortgage/mortgage-contact-us"
+  ],
+  "datasets": { "cfpbCompany": "JPMORGAN CHASE & CO.", "dotCarrier": null },
+  "summary": "Chase runs separate phone lines by product, led by personal banking (800-935-9935) and credit cards (800-432-3117), alongside branches, secure messages and social media. It says account information is available by phone 24 hours a day but does not publish representative hours for the main line; a virtual assistant is available in the mobile app.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "personal-banking",
+      "label": "Personal banking customer service",
+      "number": "+18009359935",
+      "display": "800-935-9935",
+      "vanity": null,
+      "primary": true,
+      "handles": ["Checking and savings", "Debit cards", "Online and mobile banking support", "Fraud reports (option 8)"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "menu",
+      "frontDoorNote": "Chase's pages point callers to numbered options on this line, including option 8 for fraud reports (listed as Mon-Fri 8 AM-midnight ET, Sat-Sun 9 AM-6 PM ET).",
+      "callback": null,
+      "humanRoute": "Chase's accessibility page says to choose option 0 to speak to a representative.",
+      "sources": ["s1", "s2", "s3", "s9"]
+    },
+    {
+      "id": "credit-cards",
+      "label": "Credit card customer service",
+      "number": "+18004323117",
+      "display": "800-432-3117",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Credit cards"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "credit-card-fraud",
+      "label": "Credit card fraud and lost or stolen cards",
+      "number": "+18009559060",
+      "display": "800-955-9060",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Credit card fraud", "Lost or stolen credit card", "Unauthorized use"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "menu",
+      "frontDoorNote": "Chase lists this number with 'opt. 2' for personal and Sapphire credit card fraud reports.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s2", "s5"]
+    },
+    {
+      "id": "home-lending",
+      "label": "Home lending customer service",
+      "number": "+18008489136",
+      "display": "800-848-9136",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Mortgages", "Home equity lines"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "20:00" },
+          { "days": ["sat"], "open": "09:00", "close": "18:00" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s4", "s1"]
+    },
+    {
+      "id": "accessibility",
+      "label": "Chase Accessibility Services",
+      "number": "+18556444561",
+      "display": "855-644-4561",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Disability accommodations", "Operator relay calls accepted"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s3", "s6"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Chase Digital Assistant",
+    "surfaces": ["app"],
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "A virtual assistant in the Chase Mobile app, in English only and not offered on chase.com. If it cannot answer a question, Chase says it may provide a phone number or ask the customer to check back later.",
+    "sources": ["s7"]
+  },
+  "channels": [
+    {
+      "type": "messaging",
+      "label": "Secure Message Center",
+      "value": null,
+      "url": "https://www.chase.com/digital/login-secure-message",
+      "staffedByPeople": null,
+      "note": "Available after signing in to chase.com or the Chase Mobile app.",
+      "sources": ["s8", "s6"]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@ChaseSupport",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Chase asks customers not to include account numbers or personal information.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "social",
+      "label": "Facebook Messenger",
+      "value": null,
+      "url": "https://m.me/chase",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s1"]
+    },
+    {
+      "type": "social",
+      "label": "Instagram",
+      "value": null,
+      "url": "https://www.instagram.com/chase/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s1"]
+    },
+    {
+      "type": "in_person",
+      "label": "Branches and scheduled meetings with a banker",
+      "value": null,
+      "url": "https://www.chase.com/meeting-scheduler/getstarted",
+      "staffedByPeople": true,
+      "note": "Chase reported approximately 5,000 branches as of December 31, 2025.",
+      "sources": ["s1", "s9"]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessibility services",
+      "value": "855-644-4561",
+      "url": "https://www.chase.com/digital/resources/accessibility",
+      "staffedByPeople": null,
+      "note": "Chase says it accepts all telecommunications relay service calls, including video relay, and can provide documents in large print, Braille, audio or data CD.",
+      "sources": ["s3"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (accessibility services)",
+      "value": "Chase Accessibility Services, P.O. Box 182077, Columbus, OH 43218",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s3"]
+    },
+    {
+      "type": "form",
+      "label": "Feedback survey",
+      "value": null,
+      "url": "https://survey.experience.chase.com/jfe/form/SV_0rBuvmGXX6OhYEJ",
+      "staffedByPeople": null,
+      "note": "Linked as 'Give feedback' on the customer service page.",
+      "sources": ["s1"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.chase.com/personal/credit-cards/dispute",
+      "note": "Posted charges can be disputed after signing in at chase.com; pending debit card charges are disputed by phone. Chase says to submit a dispute within 60 days of the charge first appearing on a statement and that resolution may take up to 90 days.",
+      "sources": ["s5"]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a checking or savings account",
+      "path": "contact",
+      "url": "https://www.chase.com/personal/personal-account/faqs/close-account",
+      "note": "Chase says it does not offer self-service account closure online and recommends a branch visit. Closure is also possible by phone in most cases with a $0 balance, or by written request (fax, Secure Message Center or mail) for balances of $100,000 or less, notarized from $1,000.",
+      "sources": ["s6"]
+    },
+    {
+      "task": "refund",
+      "label": "Request a fee refund",
+      "path": "unknown",
+      "url": null,
+      "note": "No Chase page reviewed describes how to request a fee refund. Chase's overdraft FAQ says no $34 Overdraft Fee is charged if the account is overdrawn by $50 or less at the end of the business day, or is brought to that level by 11 PM ET on the next business day.",
+      "sources": ["s10"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.chase.com/digital/customer-service",
+      "note": "Chase's customer service page directs questions, feedback and complaints to its phone line, social media accounts and meetings with a banker. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "sources": ["s1", "s11"]
+    }
+  ],
+  "automation": {
+    "summary": "The Chase Digital Assistant, a virtual assistant in the Chase Mobile app, answers typed questions and handles simple tasks such as locking a card. Chase's own pages refer to numbered menu options on its main phone line.",
+    "statements": [
+      {
+        "date": "2025-05-19",
+        "text": "Consumer banking chief Marianne Lake said better self-service drove a nearly 30% drop in servicing calls per account, adding that AI contributed but much of it was process automation and organizational efficiency.",
+        "sources": ["s12"]
+      },
+      {
+        "date": "2025-05-19",
+        "text": "Lake said the consumer bank's operations team is an early user of new AI tools and that operations headcount is expected to trend down by about 10% over roughly five years while the business grows.",
+        "sources": ["s12"]
+      },
+      {
+        "date": "2026-02-23",
+        "text": "CFO Jeremy Barnum said JPMorgan Chase doubled its number of AI use cases in production over the year and is focusing on high-impact areas such as customer service, including call center efficiency.",
+        "sources": ["s13"]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI National Banks 2026",
+      "value": 80,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": ["s14"]
+    }
+  ],
+  "sources": {
+    "s1": { "title": "Chase Customer Service: We can help you!", "url": "https://www.chase.com/digital/customer-service", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s2": { "title": "How to report fraud", "url": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s3": { "title": "Web Accessibility", "url": "https://www.chase.com/digital/resources/accessibility", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Mortgage Customer Service & Support", "url": "https://www.chase.com/personal/mortgage/mortgage-contact-us", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s5": { "title": "Disputing a Charge", "url": "https://www.chase.com/personal/credit-cards/dispute", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s6": { "title": "Account Closure: Frequently Asked Questions", "url": "https://www.chase.com/personal/personal-account/faqs/close-account", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s7": { "title": "Chase Digital Assistant", "url": "https://www.chase.com/digital/customer-service/digital-assistant", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s8": { "title": "Secure Message Center", "url": "https://www.chase.com/digital/login-secure-message", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s9": { "title": "List of services generally offered as of 12/31/2025 (PDF)", "url": "https://www.chase.com/content/dam/chase-ux/documents/digital/resources/general_products_and_services_offered_at_branches.pdf", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s10": { "title": "Overdraft Services FAQs", "url": "https://www.chase.com/personal/checking/overdraft-services/faqs", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s11": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-23" },
+    "s12": { "title": "2025 Investor Day: Consumer & Community Banking transcript (May 19, 2025)", "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/events/2025/jpmc-2025-investor-day/ccb.pdf", "publisher": "JPMorgan Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s13": { "title": "2026 Company Update transcript (February 23, 2026)", "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2026-company-updates/company-update-full-event-transcript.pdf", "publisher": "JPMorgan Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s14": { "title": "Customer Satisfaction Holds Steady Across Financial Services as Digital and AI Investments Drive Diverging Performance, ACSI Data Show (ACSI Finance Study 2026 press release, syndicated copy)", "url": "https://www.01net.it/customer-satisfaction-holds-steady-across-financial-services-as-digital-and-ai-investments-drive-diverging-performance-acsi-data-show/", "publisher": "American Customer Satisfaction Index, via Business Wire (republished by 01net)", "kind": "research", "checkedAt": "2026-12-23" }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "slug": "example-air",
+  "name": "Example Air Lines",
+  "shortName": "Example",
+  "industry": "airline",
+  "domain": "example.com",
+  "hq": "Springfield, IL",
+  "seeds": ["https://www.example.com/contact", "https://www.example.com/help"],
+  "datasets": { "cfpbCompany": null, "dotCarrier": "Example Air Lines" },
+  "summary": "Example runs one main reservations line open around the clock and a chat assistant in its app that can pass conversations to agents. Most ticket changes and refunds can be started online.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "reservations",
+      "label": "Reservations and customer service",
+      "number": "+18005550100",
+      "display": "800-555-0100",
+      "vanity": null,
+      "primary": true,
+      "handles": ["Bookings", "Changes", "Refunds"],
+      "hours": { "kind": "always" },
+      "frontDoor": "menu",
+      "frontDoorNote": "An automated system asks for the reason for the call before routing.",
+      "callback": true,
+      "humanRoute": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "baggage",
+      "label": "Baggage",
+      "number": "+18005550101",
+      "display": "800-555-0101",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Delayed bags", "Damage claims"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "07:00", "close": "22:00" },
+          { "days": ["sat", "sun"], "open": "08:00", "close": "18:00" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Example Assistant",
+    "surfaces": ["web", "app"],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": { "kind": "always" },
+    "loginRequired": false,
+    "vendor": null,
+    "note": "The assistant answers first and offers an agent when it cannot resolve the request.",
+    "sources": ["s2"]
+  },
+  "channels": [
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@ExampleAssist",
+      "url": "https://x.com/ExampleAssist",
+      "staffedByPeople": true,
+      "note": null,
+      "sources": ["s1"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Refund a ticket",
+      "path": "online",
+      "url": "https://www.example.com/refunds",
+      "note": "Refund requests are submitted through an online form. The company states card refunds are processed within 7 business days.",
+      "sources": ["s3"]
+    }
+  ],
+  "automation": {
+    "summary": "An AI assistant is the first responder in chat. The phone line opens with an automated menu before an agent.",
+    "statements": [
+      {
+        "date": "2025-06",
+        "text": "Example said its assistant resolves about a third of chat conversations without an agent.",
+        "sources": ["s4"]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Airlines 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": ["s5"]
+    }
+  ],
+  "sources": {
+    "s1": { "title": "Contact us", "url": "https://www.example.com/contact", "publisher": "Example Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
+    "s2": { "title": "Chat with us", "url": "https://www.example.com/help/chat", "publisher": "Example Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
+    "s3": { "title": "Refunds", "url": "https://www.example.com/refunds", "publisher": "Example Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Example Air says AI assistant now handles a third of chats", "url": "https://www.reuters.com/example", "publisher": "Reuters", "kind": "press", "checkedAt": "2026-12-23" },
+    "s5": { "title": "ACSI Travel Study 2026", "url": "https://theacsi.org/example", "publisher": "ACSI", "kind": "research", "checkedAt": "2026-12-23" }
+  }
+}

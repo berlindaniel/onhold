@@ -1,0 +1,247 @@
+{
+  "slug": "capital-one",
+  "name": "Capital One",
+  "shortName": "Capital One",
+  "industry": "banking",
+  "domain": "capitalone.com",
+  "hq": "McLean, VA",
+  "seeds": [
+    "https://www.capitalone.com/help-center/contact-us/",
+    "https://www.capitalone.com/bank/customer-service/",
+    "https://www.capitalone.com/help-center/contact-us/feedback/",
+    "https://www.capitalone.com/accessibility/"
+  ],
+  "datasets": { "cfpbCompany": "CAPITAL ONE FINANCIAL CORPORATION", "dotCarrier": null },
+  "summary": "Capital One lists a general routing line plus separate numbers for credit cards, bank accounts, auto loans and fraud; its bank line has live support from 8 a.m. to 11 p.m. ET every day. The Eno digital assistant answers by text, in the app and on the website after sign-in, and branches and Capital One Cafés offer in-person help.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General customer service (call routing)",
+      "number": "+18773834802",
+      "display": "877-383-4802",
+      "vanity": null,
+      "primary": true,
+      "handles": ["Any product, when unsure where to start"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "credit-cards",
+      "label": "Credit card customer service",
+      "number": "+18002274825",
+      "display": "800-227-4825",
+      "vanity": "1-800-CAPITAL",
+      "primary": false,
+      "handles": ["Existing Capital One credit card accounts"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "bank",
+      "label": "Bank account customer service",
+      "number": "+18006552265",
+      "display": "800-655-2265",
+      "vanity": "1-800-655-BANK",
+      "primary": false,
+      "handles": ["Checking and savings", "Closing a bank account"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "08:00", "close": "23:00" }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Capital One says automated services are available 24 hours a day, 7 days a week, with live support from 8 a.m. to 11 p.m. Eastern every day.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1", "s2", "s7"]
+    },
+    {
+      "id": "credit-card-fraud",
+      "label": "Credit card fraud protection",
+      "number": "+18004279428",
+      "display": "800-427-9428",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Credit card fraud"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility requests",
+      "number": "+18339971234",
+      "display": "833-997-1234",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Accommodation requests", "Auxiliary services"],
+      "hours": { "kind": "always" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s4"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Eno",
+    "surfaces": ["app", "web", "sms"],
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Eno is Capital One's digital assistant, reached by text at 227-898, in the mobile app or on the website after signing in. Capital One states that Eno is not a channel for disputes or errors.",
+    "sources": ["s5", "s1"]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text Eno",
+      "value": "227-898",
+      "url": "https://www.capitalone.com/digital/eno/",
+      "staffedByPeople": false,
+      "note": "Customers first sign in and consent to receive automated texts.",
+      "sources": ["s5"]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@AskCapitalOne",
+      "url": "https://x.com/askcapitalone",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s1"]
+    },
+    {
+      "type": "in_person",
+      "label": "Branches and Capital One Cafés",
+      "value": null,
+      "url": "https://locations.capitalone.com/",
+      "staffedByPeople": true,
+      "note": null,
+      "sources": ["s2"]
+    },
+    {
+      "type": "accessibility",
+      "label": "Accessibility requests",
+      "value": "833-997-1234",
+      "url": "https://www.capitalone.com/accessibility/",
+      "staffedByPeople": null,
+      "note": "The accessibility page lists live chat and 24/7 call support for accommodation requests.",
+      "sources": ["s4"]
+    },
+    {
+      "type": "callback",
+      "label": "Auto finance: request a call about an issue or complaint",
+      "value": null,
+      "url": "https://www.capitalone.com/auto-financing/feedback/",
+      "staffedByPeople": null,
+      "note": "Listed under auto financing on the contact page.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (credit card general correspondence)",
+      "value": "Capital One, Attn: General Correspondence, PO Box 30285, Salt Lake City, UT 84130-0285",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Credit card disputes go to Capital One, Attn: Disputes, P.O. Box 30279, Salt Lake City, UT 84130-0279.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (bank accounts)",
+      "value": "Capital One Bank, Attn: Bank by Mail, PO Box 85123, Richmond, VA 23285",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s1"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a credit card charge",
+      "path": "online",
+      "url": "https://www.capitalone.com/help-center/fraud-disputes/dispute-credit-charge/",
+      "note": "Disputes can be filed from the transaction list in the app or on the website, by phone or by mail; pending transactions cannot be disputed. Capital One recommends filing within 60 days of the statement date and says resolution can take up to 90 days.",
+      "sources": ["s6"]
+    },
+    {
+      "task": "close_account",
+      "label": "Close an account",
+      "path": "mixed",
+      "url": "https://www.capitalone.com/help-center/checking-savings/close-your-bank-account/",
+      "note": "Bank accounts are closed by phone at 800-655-2265 and, in some cases, online; credit cards can be closed online, though not all cards. Capital One says it charges no fee to close either type of account.",
+      "sources": ["s7", "s8"]
+    },
+    {
+      "task": "refund",
+      "label": "Request a fee refund",
+      "path": "unknown",
+      "url": null,
+      "note": "No Capital One page reviewed describes how to request a fee refund. Capital One says 360 Checking has no monthly fees and no overdraft fees.",
+      "sources": ["s9"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
+      "note": "Capital One's feedback and complaints page invites customers to call 1-844-348-8660. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "sources": ["s3", "s10"]
+    }
+  ],
+  "automation": {
+    "summary": "Eno, a digital assistant, answers account questions by text, in the app and on the website. The bank phone line offers automated services around the clock with live support during posted hours, and Capital One has described generative AI tools that assist its service agents.",
+    "statements": [
+      {
+        "date": "2025-02-27",
+        "text": "Euromoney, after speaking with chief scientist and head of enterprise AI Prem Natarajan, reported that Capital One's generative AI assistants had been deployed to essentially all of its customer agents, around 20,000 people.",
+        "sources": ["s11"]
+      },
+      {
+        "date": "2025-03-27",
+        "text": "Capital One said its proprietary generative AI agent servicing tool helps its agents find information to resolve customer questions more quickly, such as when a banking customer calls about a declined card transaction.",
+        "sources": ["s12"]
+      },
+      {
+        "date": "2026-09-28",
+        "text": "Rashmi Shetty, Capital One's VP of enterprise AI, told CIO Dive the bank deploys agentic AI internally to improve the customer service journey.",
+        "sources": ["s13"]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": { "title": "Call Capital One Customer Service", "url": "https://www.capitalone.com/help-center/contact-us/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s2": { "title": "Bank Customer Service", "url": "https://www.capitalone.com/bank/customer-service/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s3": { "title": "Complaints & feedback", "url": "https://www.capitalone.com/help-center/contact-us/feedback/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Accessibility & Accommodations", "url": "https://www.capitalone.com/accessibility/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s5": { "title": "Eno, your Capital One assistant", "url": "https://www.capitalone.com/digital/eno/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s6": { "title": "Credit card dispute process", "url": "https://www.capitalone.com/help-center/fraud-disputes/dispute-credit-charge/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s7": { "title": "Close checking or savings account", "url": "https://www.capitalone.com/help-center/checking-savings/close-your-bank-account/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s8": { "title": "How to close a credit card account", "url": "https://www.capitalone.com/help-center/credit-cards/close-your-account/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s9": { "title": "Online Checking Account: No-Fee 360 Checking", "url": "https://www.capitalone.com/bank/checking-accounts/online-checking-account/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s10": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-23" },
+    "s11": { "title": "Prem Natarajan on Capital One's AI stairway to heaven", "url": "https://www.euromoney.com/article/2eh2s01l11023kmxtleyo/fintech/prem-natarajan-on-capital-ones-ai-stairway-to-heaven/", "publisher": "Euromoney", "kind": "press", "checkedAt": "2026-12-23" },
+    "s12": { "title": "How AI is transforming financial services & banking", "url": "https://www.capitalone.com/tech/ai/transforming-financial-services/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-23" },
+    "s13": { "title": "Capital One's agentic AI strategy hinges on data, platform-first mindset", "url": "https://www.ciodive.com/news/capital-one-agentic-ai-strategy/831435/", "publisher": "CIO Dive", "kind": "press", "checkedAt": "2026-12-23" }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "slug": "bank-of-america",
+  "name": "Bank of America",
+  "shortName": "Bank of America",
+  "industry": "banking",
+  "domain": "bankofamerica.com",
+  "hq": "Charlotte, NC",
+  "seeds": [
+    "https://www.bankofamerica.com/customer-service/contact-us/",
+    "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/",
+    "https://www.bankofamerica.com/customer-service/contact-us/credit-card/",
+    "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
+    "https://www.bankofamerica.com/accessible-banking/contact-us/"
+  ],
+  "datasets": { "cfpbCompany": "BANK OF AMERICA, NATIONAL ASSOCIATION", "dotCarrier": null },
+  "summary": "Bank of America lists phone lines by topic, with general account service on 800-432-1000 during posted hours and automated support around the clock. Its Erica virtual assistant in the mobile app can connect customers to a specialist by phone or chat, and appointments, financial centers and social messaging are also offered.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Checking, savings and general account service",
+      "number": "+18004321000",
+      "display": "800-432-1000",
+      "vanity": null,
+      "primary": true,
+      "handles": ["General account information", "Lost or stolen ATM or debit card", "Opening an account"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "23:00" },
+          { "days": ["sat", "sun"], "open": "08:00", "close": "20:00" }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Bank of America lists automated support as available 24/7 on this line, with the posted hours shown alongside it.",
+      "callback": true,
+      "humanRoute": null,
+      "sources": ["s2", "s6", "s10"]
+    },
+    {
+      "id": "credit-cards",
+      "label": "Credit card customer service",
+      "number": "+18007329194",
+      "display": "800-732-9194",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Credit cards", "Lost or stolen credit card"],
+      "hours": { "kind": "always" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s3", "s4"]
+    },
+    {
+      "id": "debit-fraud",
+      "label": "ATM or debit card fraud",
+      "number": "+18773661121",
+      "display": "877-366-1121",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Fraudulent or suspicious ATM or debit charges"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s4"]
+    },
+    {
+      "id": "spanish",
+      "label": "Spanish-language customer service",
+      "number": "+18006886086",
+      "display": "800-688-6086",
+      "vanity": null,
+      "primary": false,
+      "handles": ["General account information in Spanish"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "23:00" },
+          { "days": ["sat", "sun"], "open": "08:00", "close": "20:00" }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Bank of America lists automated support as available 24/7 on this line.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s2", "s6"]
+    },
+    {
+      "id": "international-collect",
+      "label": "International collect",
+      "number": "+13157244022",
+      "display": "315-724-4022",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Calls from outside the U.S.", "Lost or stolen debit card abroad"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "23:00" },
+          { "days": ["sat", "sun"], "open": "08:00", "close": "20:00" }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Bank of America says automated support is available 24/7 and that callers must use their country's operator to call collect.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s5", "s2"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Erica",
+    "surfaces": ["app", "web"],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Erica answers in the Mobile Banking app and can connect customers to a specialist by phone or chat. On the website, a chat link or invitation appears only when agents are available; chat about opening certain new accounts is offered without signing in.",
+    "sources": ["s9", "s10"]
+  },
+  "channels": [
+    {
+      "type": "callback",
+      "label": "Schedule an appointment or a call back",
+      "value": null,
+      "url": "https://secure.bankofamerica.com/mycommunications/public/appointments/getTopics.go",
+      "staffedByPeople": true,
+      "note": "Appointments can be booked on the website or in the mobile app to meet at a financial center or get a call back by phone.",
+      "sources": ["s10", "s1"]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter) direct messages",
+      "value": "@BofA_Help",
+      "url": "https://x.com/@BofA_Help",
+      "staffedByPeople": true,
+      "note": "Bank of America lists representatives as available Mon-Fri 8 a.m.-9 p.m. ET, Sat 9 a.m.-6 p.m. ET and Sun 8 a.m.-5 p.m. ET, and asks customers not to send account or Social Security numbers.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "social",
+      "label": "Facebook private messages",
+      "value": null,
+      "url": "https://www.facebook.com/BankofAmerica",
+      "staffedByPeople": true,
+      "note": "Same representative hours as the X account.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "social",
+      "label": "Instagram private messages",
+      "value": null,
+      "url": "https://www.instagram.com/bankofamerica/",
+      "staffedByPeople": true,
+      "note": "Same representative hours as the X account.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "email",
+      "label": "Email through Online Banking",
+      "value": null,
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Offered only for some topics after signing in. Bank of America says a reply arrives in the Online Banking Message Center within 2-4 business days.",
+      "sources": ["s10"]
+    },
+    {
+      "type": "in_person",
+      "label": "Financial centers",
+      "value": null,
+      "url": "https://locators.bankofamerica.com/",
+      "staffedByPeople": true,
+      "note": "Interpreters can be requested at a financial center at no cost.",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail",
+      "value": "Bank of America, PO Box 25118, Tampa, FL 33622-5118",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s2"]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessible banking",
+      "value": "Dial 711",
+      "url": "https://www.bankofamerica.com/accessible-banking/contact-us/",
+      "staffedByPeople": null,
+      "note": "Bank of America says it accepts calls made through relay services and makes American Sign Language interpreters available at financial centers at no cost.",
+      "sources": ["s7", "s8"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.bankofamerica.com/help/how-to-dispute-a-charge/",
+      "note": "Credit and debit card disputes can be started in the mobile app (including through Erica) or Online Banking, and only posted transactions can be disputed; the bank says most credit card disputes can be submitted online. Most transactions must be disputed within 60 days of the statement date showing the error.",
+      "sources": ["s11", "s3"]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a checking or savings account",
+      "path": "contact",
+      "url": "https://www.bankofamerica.com/help/account-information-faqs/",
+      "note": "Checking and savings accounts are closed at a financial center, by phone at 800-432-1000 or by mailed request, which must be notarized if the balance is over $25,000. Credit card accounts can be closed online, by phone, in person or in writing.",
+      "sources": ["s12"]
+    },
+    {
+      "task": "refund",
+      "label": "Request a fee refund",
+      "path": "unknown",
+      "url": null,
+      "note": "No Bank of America page reviewed describes how to request a fee refund. Its overdraft page lists an Overdraft Item Fee of $10, rising to $15 per item effective February 19, 2027.",
+      "sources": ["s13"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "unknown",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "note": "Bank of America's contact pages list phone, mail and social messaging but do not describe a separate complaint process. The CFPB accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "sources": ["s1", "s14"]
+    }
+  ],
+  "automation": {
+    "summary": "Erica, a virtual assistant in the mobile app, answers first and can pass customers to a specialist by phone or chat. Bank of America says Erica uses natural language processing with pre-defined answers rather than generative AI, and its main phone line offers automated support around the clock.",
+    "statements": [
+      {
+        "date": "2025-08-20",
+        "text": "Bank of America said Erica had passed 3 billion client interactions and that more than 98% of users find the information they need, which it said significantly decreased call center volume.",
+        "sources": ["s15"]
+      },
+      {
+        "date": "2026-03-10",
+        "text": "Bank of America said 20.6 million users interacted with Erica nearly 700 million times in 2025, with total interactions since the 2018 launch above 3.2 billion.",
+        "sources": ["s16"]
+      },
+      {
+        "date": "2026-07-21",
+        "text": "Bank of America added generative AI to EricaAssist, a tool used by more than 18,000 customer service representatives during calls, and said it reduces average call times by nearly one minute.",
+        "sources": ["s17"]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI National Banks 2026",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": ["s18"]
+    }
+  ],
+  "sources": {
+    "s1": { "title": "Bank of America Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s2": { "title": "Checking & Savings Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s3": { "title": "Credit Card Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Privacy & Security Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s5": { "title": "International Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/international/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s6": { "title": "Bank of America About Us (contact page)", "url": "https://www.bankofamerica.com/customer-service/contact-us/about-bank-of-america/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s7": { "title": "Accessible Banking Services: Contact Bank of America", "url": "https://www.bankofamerica.com/accessible-banking/contact-us/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s8": { "title": "Services for People Who Are Deaf & Hard Of Hearing", "url": "https://www.bankofamerica.com/accessible-banking/hearing-services/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s9": { "title": "Erica - Virtual Financial Assistant", "url": "https://promotions.bankofamerica.com/digitalbanking/mobilebanking/erica", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s10": { "title": "How to Contact Bank of America FAQs - Chat, Email, Phone", "url": "https://www.bankofamerica.com/deposits/contact-bank-of-america-faqs/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s11": { "title": "How to Dispute a Charge and Check the Status of Your Claim", "url": "https://www.bankofamerica.com/help/how-to-dispute-a-charge/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s12": { "title": "Bank of America Account Frequently Asked Questions", "url": "https://www.bankofamerica.com/help/account-information-faqs/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s13": { "title": "How to Help Avoid Overdraft Fees: Tips, Tools & Options", "url": "https://promotions.bankofamerica.com/deposits/balanceconnect/overdraft", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s14": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-23" },
+    "s15": { "title": "A Decade of AI Innovation: BofA's Virtual Assistant Erica Surpasses 3 Billion Client Interactions", "url": "https://www.prnewswire.com/news-releases/a-decade-of-ai-innovation-bofas-virtual-assistant-erica-surpasses-3-billion-client-interactions-302533883.html", "publisher": "Bank of America (via PR Newswire)", "kind": "company", "checkedAt": "2026-12-23" },
+    "s16": { "title": "BofA AI and Digital Innovations Fuel 30 Billion Client Interactions", "url": "https://www.prnewswire.com/news-releases/bofa-ai-and-digital-innovations-fuel-30-billion-client-interactions-302709493.html", "publisher": "Bank of America (via PR Newswire)", "kind": "company", "checkedAt": "2026-12-23" },
+    "s17": { "title": "Bank of America Enhances EricaAssist with Generative AI to Help Employees Resolve Client Needs Faster", "url": "https://www.prnewswire.com/news-releases/bank-of-america-enhances-ericaassist-with-generative-ai-to-help-employees-resolve-client-needs-faster-302831047.html", "publisher": "Bank of America (via PR Newswire)", "kind": "company", "checkedAt": "2026-12-23" },
+    "s18": { "title": "Customer Satisfaction Holds Steady Across Financial Services as Digital and AI Investments Drive Diverging Performance, ACSI Data Show (ACSI Finance Study 2026 press release, syndicated copy)", "url": "https://www.01net.it/customer-satisfaction-holds-steady-across-financial-services-as-digital-and-ai-investments-drive-diverging-performance-acsi-data-show/", "publisher": "American Customer Satisfaction Index, via Business Wire (republished by 01net)", "kind": "research", "checkedAt": "2026-12-23" }
+  }
+}

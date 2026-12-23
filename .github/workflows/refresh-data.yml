@@ -1,0 +1,59 @@
+name: Refresh data
+
+# Re-reads every company's contact pages and the official datasets once a week,
+# then opens a pull request with whatever changed. Nothing reaches the site unreviewed.
+on:
+  schedule:
+    - cron: '17 9 * * 1' # Mondays 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Collect contact pages
+        # Set the COLLECTOR_USER_AGENT repository variable to identify this crawler to site owners.
+        env:
+          COLLECTOR_USER_AGENT: ${{ vars.COLLECTOR_USER_AGENT }}
+        run: |
+          if [ -z "$COLLECTOR_USER_AGENT" ]; then unset COLLECTOR_USER_AGENT; fi
+          node pipeline/collect.ts --report drift.md
+
+      - name: Pull official datasets
+        run: node pipeline/public-record.ts
+
+      - name: Validate
+        run: pnpm validate
+
+      - name: Open a pull request if anything changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # fetchedAt/runAt timestamps change on every run; only open a PR for real changes.
+          if git diff --quiet -I'"fetchedAt"' -I'"runAt"' -- data; then
+            echo "No data changes."
+            exit 0
+          fi
+          branch="refresh/$(date -u +%Y-%m-%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add data
+          git commit -m "chore(data): weekly refresh $(date -u +%Y-%m-%d)"
+          git push --set-upstream origin "$branch"
+          gh pr create \
+            --title "Data refresh $(date -u +%Y-%m-%d)" \
+            --body-file drift.md \
+            --base main --head "$branch"

@@ -1,0 +1,471 @@
+{
+  "slug": "apple",
+  "name": "Apple",
+  "shortName": "Apple",
+  "industry": "retail-tech",
+  "domain": "apple.com",
+  "hq": "Cupertino, CA",
+  "seeds": [
+    "https://support.apple.com/en-us/106932",
+    "https://support.apple.com/contact",
+    "https://www.apple.com/contact/",
+    "https://support.apple.com/en-us/111749"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Apple publishes one main US support number and steers most contacts through its support website and the Apple Support app, which offer chat, scheduled calls and repair bookings after a few routing questions. In-person help is available by Genius Bar reservation at Apple Stores and from authorized service providers.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "apple-support",
+      "label": "Apple Support",
+      "number": "+18002752273",
+      "display": "800-275-2273",
+      "vanity": "1-800-APL-CARE",
+      "primary": true,
+      "handles": [
+        "Technical support",
+        "General Apple help"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "MacRumors reported in August 2026 that calls from the US are likely to be answered by a generative-AI voice assistant, which can transfer the caller to a human advisor if it cannot answer or if the caller asks for a person.",
+      "callback": true,
+      "humanRoute": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s4",
+        "s7",
+        "s10",
+        "s22"
+      ]
+    },
+    {
+      "id": "apple-store-online",
+      "label": "Apple Online Store sales and orders",
+      "number": "+18006927753",
+      "display": "800-692-7753",
+      "vanity": "1-800-MY-APPLE",
+      "primary": false,
+      "handles": [
+        "Purchases",
+        "Order status",
+        "Order changes",
+        "Price adjustments"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s3",
+        "s15"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility support (English)",
+      "number": "+18772043930",
+      "display": "877-204-3930",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accessibility features"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "apple-cash",
+      "label": "Apple Cash and person-to-person payments",
+      "number": "+18772338552",
+      "display": "877-233-8552",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Apple Cash"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "frontDoor": "menu",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Apple's support site asks a few questions before offering chat with a representative or a scheduled call. Support Assistant, a generative-AI chat in the Apple Support app, was reported in 2026 to be available to a limited number of users; Apple's terms say an advisor receives the transcript if the customer chooses to consult one.",
+    "sources": [
+      "s4",
+      "s5",
+      "s6",
+      "s7",
+      "s9"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "Apple Support app",
+      "value": null,
+      "url": "https://apps.apple.com/us/app/apple-support/id1130498044",
+      "staffedByPeople": null,
+      "note": "Offers chat, guided troubleshooting and help booking a Genius Bar or service-provider reservation. Apple says the app and some features are available only in select countries or regions.",
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "type": "callback",
+      "label": "Schedule a phone call",
+      "value": null,
+      "url": "https://getsupport.apple.com/",
+      "staffedByPeople": null,
+      "note": "Apple's support site asks a few questions, then selects an option such as chat with a representative or a scheduled phone call.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Genius Bar at Apple Stores",
+      "value": null,
+      "url": "https://www.apple.com/retail/geniusbar/",
+      "staffedByPeople": true,
+      "note": "Apple recommends a reservation and says walk-in help is available when a technician is free. Apple-certified repairs are also done by Apple Authorized Service Providers.",
+      "sources": [
+        "s16",
+        "s18"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "SignTime sign language interpreters",
+      "value": null,
+      "url": "https://www.signtime.apple/applecare/asl",
+      "staffedByPeople": true,
+      "note": "Connects customers to Apple Support through an American Sign Language interpreter in a browser session. Apple also says its accessibility phone line can be dialed through a telecommunications relay service.",
+      "sources": [
+        "s3",
+        "s4",
+        "s21"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Product feedback",
+      "value": null,
+      "url": "https://www.apple.com/feedback/",
+      "staffedByPeople": null,
+      "note": "Apple says it reads all feedback but cannot always respond.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Corporate address",
+      "value": "Apple, One Apple Park Way, Cupertino, CA 95014",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Request a refund for an App Store purchase or subscription",
+      "path": "mixed",
+      "url": "https://reportaproblem.apple.com/",
+      "note": "Sign in at reportaproblem.apple.com, choose 'Request a refund' and a reason; Apple says to wait 24 to 48 hours for an update and to contact Apple Support for refunds that cannot be requested there. Approved refunds may take up to 48 hours to reach an Apple Account balance and up to 30 days to show on a card statement.",
+      "sources": [
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return a product bought from Apple",
+      "path": "unknown",
+      "url": "https://www.apple.com/legal/sales-support/sales-policies/retail_us.html",
+      "note": "Apple's U.S. Sales and Refund Policy allows returns within 14 days of receiving the product, in the country of purchase. Apple says that if a return is approved after inspection, the refund or exchange is issued within 10 business days.",
+      "sources": [
+        "s15"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a subscription billed by Apple",
+      "path": "online",
+      "url": "https://support.apple.com/en-us/118428",
+      "note": "Subscriptions are cancelled in Settings on iPhone or iPad, in the App Store on Mac, or at account.apple.com. Apple says to cancel a free trial at least 24 hours before it ends; subscriptions billed by another company or a carrier must be cancelled with that provider.",
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Get a repair or warranty service",
+      "path": "mixed",
+      "url": "https://support.apple.com/repair",
+      "note": "Repair requests start online with a guided flow, and Apple-certified repairs are carried out by Apple Stores or Apple Authorized Service Providers. Apple's One Year Limited Warranty covers defects for one year from the date of original retail purchase.",
+      "sources": [
+        "s16",
+        "s17"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send feedback or a complaint",
+      "path": "unknown",
+      "url": "https://www.apple.com/feedback/",
+      "note": "Apple's contact page lists product and website feedback forms and says Apple reads all feedback but cannot always respond. The page describes no separate complaints or escalation process.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Apple's terms describe an automated Support Assistant that uses generative AI and is offered online, in-app and by phone. Press reports in 2026 say it answers many calls to the main US support line and is available to a limited number of Apple Support app users, with transfer to human advisors.",
+    "statements": [
+      {
+        "date": "2025-08-05",
+        "text": "Apple began an early preview of Support Assistant, an AI chat assistant in the Apple Support app, for a select number of iPhone users. MacRumors reported that chats can be escalated to Apple support staff.",
+        "sources": [
+          "s8"
+        ]
+      },
+      {
+        "date": "2026-02-03",
+        "text": "MacRumors reported that Apple dropped the 'Early Preview' label from Support Assistant, moved it to an 'Ask' tab and added device diagnostics, while availability remained limited.",
+        "sources": [
+          "s9"
+        ]
+      },
+      {
+        "date": "2026-03",
+        "text": "Apple's Support Assistant terms, effective March 2026, say the automated assistant uses generative AI models, is offered online, in-app and by phone, and is intended for technical support only.",
+        "sources": [
+          "s7"
+        ]
+      },
+      {
+        "date": "2026-08-26",
+        "text": "MacRumors reported that calls to 1-800-APL-CARE from the US and Canada are likely to be answered by a generative-AI voice assistant that can transfer callers to a human advisor. The article included no Apple statement.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Cell Phones 2026",
+      "value": 80,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s19"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Personal Computers 2026",
+      "value": 81,
+      "scale": 100,
+      "industryAverage": 78,
+      "year": 2026,
+      "sources": [
+        "s20"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Apple Support",
+      "url": "https://support.apple.com/en-us/106932",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s2": {
+      "title": "Apple-related support resources (Personal Safety User Guide)",
+      "url": "https://support.apple.com/guide/personal-safety/apple-related-support-resources-ips8f39ce6a8/web",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s3": {
+      "title": "Contacting Apple",
+      "url": "https://www.apple.com/contact/",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s4": {
+      "title": "How to contact Apple for help with accessibility features",
+      "url": "https://support.apple.com/en-us/111749",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s5": {
+      "title": "Contact - Official Apple Support",
+      "url": "https://support.apple.com/contact",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s6": {
+      "title": "Apple Support app (App Store listing)",
+      "url": "https://apps.apple.com/us/app/apple-support/id1130498044",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s7": {
+      "title": "Support Assistant Terms of Use",
+      "url": "https://www.apple.com/legal/sales-support/support-assistant/",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s8": {
+      "title": "Apple Launches Early Preview of ChatGPT-Like Support Assistant",
+      "url": "https://www.macrumors.com/2025/08/05/apple-support-assistant-early-preview/",
+      "publisher": "MacRumors",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s9": {
+      "title": "Apple Continues Improving Apple Support App's AI Assistant",
+      "url": "https://www.macrumors.com/2026/02/03/apple-support-assistant-update/",
+      "publisher": "MacRumors",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s10": {
+      "title": "1-800-APL-CARE Now Connects You With AI Assistant Instead of Human",
+      "url": "https://www.macrumors.com/2026/08/26/1-800-apl-care-ai-assistant/",
+      "publisher": "MacRumors",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s12": {
+      "title": "Request a refund for apps or content that you bought from Apple",
+      "url": "https://support.apple.com/en-us/118223",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s13": {
+      "title": "Check the status of a refund for apps or content that you bought from Apple",
+      "url": "https://support.apple.com/en-us/118224",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s14": {
+      "title": "Cancel a subscription from Apple",
+      "url": "https://support.apple.com/en-us/118428",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s15": {
+      "title": "U.S. Sales and Refund Policy",
+      "url": "https://www.apple.com/legal/sales-support/sales-policies/retail_us.html",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s16": {
+      "title": "Apple Repair",
+      "url": "https://support.apple.com/repair",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s17": {
+      "title": "Apple One (1) Year Limited Warranty",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-document-us.html",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s18": {
+      "title": "Genius Bar Reservation and Apple Support Options",
+      "url": "https://www.apple.com/retail/geniusbar/",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s19": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-23"
+    },
+    "s20": {
+      "title": "Stronger Products Across Appliances and Electronics Can't Offset Service Declines, ACSI Data Show",
+      "url": "https://www.01net.it/stronger-products-across-appliances-and-electronics-cant-offset-service-declines-acsi-data-show/",
+      "publisher": "American Customer Satisfaction Index (Business Wire release, republished by 01net)",
+      "kind": "research",
+      "checkedAt": "2026-12-23"
+    },
+    "s21": {
+      "title": "Accessibility Support",
+      "url": "https://support.apple.com/accessibility",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s22": {
+      "title": "Apple Business Agent Online Store sales policies",
+      "url": "https://store.apple.com/Catalog/US/Images/salespoliciesbizagent.html",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    }
+  }
+}

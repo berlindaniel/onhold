@@ -1,0 +1,78 @@
+---
+/**
+ * The route line: you, what answers first, and whether a person is at the end.
+ * A dashed leg means no source confirms that step.
+ */
+import Icon from './Icon.astro';
+export interface Stop {
+  kind: 'you' | 'person' | 'menu' | 'ai' | 'unknown' | 'none';
+  label: string;
+  sub?: string | null;
+  /** how the leg leading INTO this stop is drawn */
+  leg?: 'solid' | 'dashed';
+}
+interface Props {
+  stops: Stop[];
+  label: string;
+  /** a longer remark about the route, set under the line at full width */
+  note?: string | null;
+}
+const { stops, label, note } = Astro.props;
+const ICON = { you: 'you', person: 'person', menu: 'menu', ai: 'ai', unknown: 'unknown', none: 'no' } as const;
+---
+<ol class="route" aria-label={label}>
+  {stops.map((stop, i) => (
+    <li class="route__stop" data-leg={i === 0 ? undefined : stop.leg ?? 'solid'}>
+      <span class:list={['glyph', stop.kind === 'you' ? 'glyph--yes' : `glyph--${stop.kind}`]}><Icon name={ICON[stop.kind]} /></span>
+      <span class="route__label">{stop.label}</span>
+      {stop.sub && <span class="route__sub">{stop.sub}</span>}
+    </li>
+  ))}
+</ol>
+{note && <p class="route__note">{note}</p>}
+
+<style>
+  .route {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: start;
+  }
+  .route__stop {
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 6px;
+    padding-right: 12px;
+    min-width: 0;
+  }
+  /* the leg into this stop: drawn from the previous glyph's right edge */
+  .route__stop[data-leg]::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    right: calc(100% + 6px);
+    width: calc(100% - 44px);
+    border-top: 2px solid var(--bone-3);
+  }
+  .route__stop[data-leg="dashed"]::before {
+    border-top-style: dashed;
+  }
+  .route__label {
+    font-size: var(--t-small);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .route__sub {
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    line-height: 1.35;
+  }
+  .route__note {
+    margin-top: 12px;
+    max-width: 52ch;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    line-height: 1.45;
+  }
+</style>

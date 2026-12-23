@@ -1,0 +1,52 @@
+{
+  "slug": "amazon",
+  "runAt": "2026-12-23T05:32:54.343Z",
+  "pages": [
+    {
+      "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
+      "finalUrl": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
+      "fetchedAt": "2026-12-23T05:32:51.201Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to contact Amazon customer service: A complete guide",
+      "contentHash": "fd1d9fd0755c8d9c",
+      "phones": [],
+      "hoursMentions": [
+        "You can connect with a friendly Customer Service associate 24/7 to solve any issue, large or small."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V",
+      "finalUrl": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V",
+      "fetchedAt": "2026-12-23T05:32:52.917Z",
+      "status": 403,
+      "outcome": "blocked",
+      "via": "http",
+      "title": null,
+      "contentHash": null,
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "HTTP 403"
+    }
+  ]
+}

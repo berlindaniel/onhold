@@ -1,0 +1,111 @@
+# The data process
+
+How facts get onto a company page, and how they stay current. Everything here is a script or a
+checklist in this repo, so the process is the same whoever runs it.
+
+```
+data/companies/<slug>.json      curated facts, each with a cited source      (research, by hand or agent)
+data/observed/<slug>.json       what the collector saw on the company's pages (pnpm collect)
+data/public-record/<slug>.json  official complaint data                      (pnpm public-record)
+data/reports/<slug>.json        consumer reports                             (GitHub issues, via workflow)
+data/reports-sample/<slug>.json synthetic sample reports                     (pnpm sample-reports)
+```
+
+The site build reads these five layers, validates them against `pipeline/schema.ts`, and computes
+every score in `src/lib/scoring.ts`. No number on the site is typed in by hand.
+
+## The weekly loop
+
+`.github/workflows/refresh-data.yml` runs every Monday and can be started by hand.
+
+1. **Collect** (`pnpm collect`). For each company, fetch the `seeds` URLs in its file and extract:
+   - phone numbers (from `tel:` links, schema.org data and page text, including vanity numbers)
+   - sentences that look like opening hours
+   - chat and contact-centre technology, by script and host fingerprints (`pipeline/lib/extract.ts`)
+   - signals: live chat, virtual assistant, call back, text support, TTY, community forum
+2. **Pull official data** (`pnpm public-record`). CFPB complaint aggregates for the last 12 complete
+   months for every company with `datasets.cfpbCompany`. DOT figures are copied from
+   `data/public-record/_dot.json` when a current report has been entered there.
+3. **Validate** (`pnpm validate`). Schema, source references, one primary line per company, timezones.
+4. **Drift report.** The collector compares curated numbers with what it saw:
+   - `confirmed`: the number is still on the company's page
+   - `NOT SEEN`: a curated number was not on any page that could be read. Check it.
+   - `new number`: a `tel:` link the curated file does not list. Decide whether it belongs.
+5. **Pull request.** If any data changed, the workflow opens a PR with the drift report as its body.
+   A person reviews it. Merging deploys the site.
+
+The collector never edits curated facts. It reports; a person decides.
+
+## Collector rules
+
+- It identifies itself with its own user agent and never imitates a browser. Set the
+  `COLLECTOR_USER_AGENT` repository variable to include a contact URL for site owners.
+- It obeys `robots.txt`.
+- One request per host every 1.5 seconds.
+- A refusal (401, 403, 429, or a challenge page) is recorded as `blocked` and left alone. The last
+  successful observation is kept, with a note.
+- It stores extracted observations and a short context string. Never page HTML.
+
+Many large companies refuse automated readers. That is expected. Their pages show
+"could read 0 of N" and their facts rest on sources read by a researcher.
+
+`pnpm collect --browser` renders pages in a real browser, which helps with JavaScript-built contact
+pages and sees which chat hosts a page calls. It needs `pnpm add -D playwright` and
+`pnpm exec playwright install chromium`. It keeps the same rules and adds the collector token to
+the browser's user agent.
+
+## Adding a company
+
+1. Copy `data/companies/_example.json` to `data/companies/<slug>.json`.
+2. Follow [RESEARCH-BRIEF.md](RESEARCH-BRIEF.md) field by field. Every item cites a page you opened.
+   `pnpm read-page <url> [pattern]` prints a page's text the way the collector reads it.
+3. `pnpm validate`
+4. `pnpm collect <slug>` and read the drift report. Fix anything it contradicts.
+5. `pnpm public-record <slug>` if a dataset covers the company.
+6. `pnpm sample-reports` if sample data is still in use (see below).
+7. `pnpm dev`, read the page, open a pull request.
+
+The research brief works as a prompt for an AI agent as written. Give the agent the brief, the
+schema and the example file, and review its "could not confirm" list before merging. An agent's
+output gets the same review as a person's.
+
+## Refreshing a company by hand
+
+Re-open each cited source, update what changed, set `checkedAt` on the file and on each source you
+re-read. The validator warns when a file is more than 120 days old.
+
+## Consumer reports
+
+1. A visitor fills in the form at `/report/`. It opens a prefilled public GitHub issue titled `Report: ...`.
+2. `.github/workflows/reports.yml` parses the issue (`pipeline/ingest-report.ts --dry-run`), labels it
+   `report:pending`, and comments if a field cannot be read.
+3. A maintainer reads it for private details and spam, then adds the `report:approved` label.
+4. The workflow writes it to `data/reports/<slug>.json`, commits, redeploys and closes the issue.
+
+To try the parser locally without touching data:
+
+```sh
+node pipeline/ingest-report.ts --dry-run --file path/to/issue-body.md
+```
+
+## Sample reports
+
+Until real reports exist, `data/reports-sample/` holds synthetic ones so the interface is populated.
+
+- Generated by `pipeline/make-sample-reports.ts` from one distribution shared by every company. The
+  only per-company input is a random seed taken from the slug, and every company is dealt the same mix
+  of outcomes, so differences between companies are noise.
+- Every record has `sample: true`. The site tags every figure built from them.
+- A company's sample reports are ignored as soon as it has one real report.
+- `pnpm sample-reports --clear` deletes them all.
+
+## Scores
+
+| Score | Source | Defined in |
+| --- | --- | --- |
+| Reach, 0 to 100 | curated facts only | `reach()` in `src/lib/scoring.ts` |
+| What answers first | curated facts only | `frontDoor()` |
+| Report figures | reports, or sample reports | `reportStats()` |
+| Public record | CFPB / DOT as published | `pipeline/public-record.ts` |
+
+Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`) together.

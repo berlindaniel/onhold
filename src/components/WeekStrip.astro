@@ -1,0 +1,93 @@
+---
+/**
+ * Opening hours drawn to scale: seven rows, each 24 hours wide, filled where the line is staffed.
+ * The browser script adds a "now" marker in the line's own timezone.
+ */
+import { DAYS, hoursSummary, weekIntervals, type Hours } from '../lib/hours.ts';
+interface Props {
+  hours: Hours;
+}
+const { hours } = Astro.props;
+const LETTER = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const intervals = weekIntervals(hours);
+const rows = DAYS.map((_, day) => {
+  const start = day * 1440;
+  const end = start + 1440;
+  return intervals
+    .filter(([a, b]) => a < end && b > start)
+    .map(([a, b]) => ({ left: ((Math.max(a, start) - start) / 1440) * 100, width: ((Math.min(b, end) - Math.max(a, start)) / 1440) * 100 }));
+});
+const tz = hours.kind === 'weekly' ? hours.tz : 'local';
+---
+{hours.kind !== 'unknown' && (
+  <div class="week" role="img" aria-label={`Staffed hours: ${hoursSummary(hours)}`} data-week-tz={tz}>
+    {rows.map((segments, day) => (
+      <div class="week__row" data-day={day}>
+        <span class="week__day" aria-hidden="true">{LETTER[day]}</span>
+        <span class="week__track">
+          {segments.map((s) => <span class="week__open" style={`left:${s.left.toFixed(2)}%;width:${s.width.toFixed(2)}%`}></span>)}
+        </span>
+      </div>
+    ))}
+    <div class="week__axis" aria-hidden="true">
+      <span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>
+    </div>
+  </div>
+)}
+
+<style>
+  .week {
+    --row: 7px;
+    display: grid;
+    gap: 3px;
+    max-width: 340px;
+  }
+  .week__row {
+    display: grid;
+    grid-template-columns: 14px 1fr;
+    align-items: center;
+    gap: 8px;
+  }
+  .week__day {
+    color: var(--bone-3);
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+  }
+  .week__row[data-today] .week__day {
+    color: var(--bone);
+  }
+  .week__track {
+    position: relative;
+    height: var(--row);
+    border-radius: 2px;
+    background: var(--ink-3);
+  }
+  .week__open {
+    position: absolute;
+    inset-block: 0;
+    border-radius: 2px;
+    background: var(--bone-2);
+  }
+  .week__row[data-today] .week__open {
+    background: var(--bone);
+  }
+  .week__track :global(.week__now) {
+    position: absolute;
+    inset-block: -3px;
+    width: 2px;
+    margin-left: -1px;
+    border-radius: 1px;
+    background: var(--person);
+  }
+  .week__axis {
+    display: flex;
+    justify-content: space-between;
+    margin-left: 22px;
+    padding-top: 2px;
+    color: var(--bone-3);
+    font-family: var(--mono);
+    font-size: 0.625rem;
+  }
+</style>

@@ -1,0 +1,30 @@
+/**
+ * Everything the site shows, as one JSON file: curated facts, computed scores,
+ * public record and report statistics. Built with the site, so it is always in step.
+ */
+import type { APIRoute } from 'astro';
+import { companies } from '../lib/data.ts';
+
+export const GET: APIRoute = () => {
+  const body = {
+    generatedAt: new Date().toISOString(),
+    license: 'Facts are sourced as cited per company. Sample reports are synthetic and marked sample: true.',
+    companies: companies().map((c) => ({
+      ...c.facts,
+      scores: {
+        reach: c.reach.score,
+        reachChecks: c.reach.checks.map(({ id, points, max, status, detail }) => ({ id, points, max, status, detail })),
+        frontDoor: c.door,
+      },
+      collector: {
+        lastRun: c.observed?.runAt ?? null,
+        pagesRead: c.verification.pagesRead,
+        pagesTotal: c.verification.pagesTotal,
+        numbersConfirmed: [...c.verification.seen.keys()],
+      },
+      publicRecord: c.record,
+      reportStats: c.stats,
+    })),
+  };
+  return new Response(JSON.stringify(body, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8' } });
+};

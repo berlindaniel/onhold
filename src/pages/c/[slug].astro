@@ -1,0 +1,1417 @@
+---
+import Base from '../../layouts/Base.astro';
+import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
+import Icon from '../../components/Icon.astro';
+import LineStatus from '../../components/LineStatus.astro';
+import Route, { type Stop } from '../../components/Route.astro';
+import SourceKeys from '../../components/SourceKeys.astro';
+import WeekStrip from '../../components/WeekStrip.astro';
+import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../lib/data.ts';
+import { hoursSummary, type Hours } from '../../lib/hours.ts';
+import { MIN_REQUEST_N } from '../../lib/scoring.ts';
+
+export function getStaticPaths() {
+  return companies().map((c) => ({ params: { slug: c.facts.slug } }));
+}
+
+const c = companies().find((x) => x.facts.slug === Astro.params.slug)!;
+const f = c.facts;
+const primary = f.phones.find((p) => p.primary) ?? null;
+const otherLines = f.phones.filter((p) => !p.primary);
+const sourceIds = Object.keys(f.sources).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+
+const DOOR = {
+  person: { label: 'A person', long: 'A person answers first' },
+  menu: { label: 'A menu', long: 'A scripted menu answers first' },
+  ai: { label: 'An AI assistant', long: 'An AI assistant answers first' },
+  unknown: { label: 'Not confirmed', long: 'No source describes what answers first' },
+  none: { label: 'No channel', long: 'No such channel' },
+} as const;
+
+/* ---- route lines ---- */
+const phoneRoute: Stop[] | null = primary && (() => {
+  const stops: Stop[] = [{ kind: 'you', label: 'You call' }];
+  if (primary.frontDoor === 'person') {
+    stops.push({ kind: 'person', label: 'A person answers' });
+    return stops;
+  }
+  stops.push({
+    kind: primary.frontDoor,
+    label: primary.frontDoor === 'unknown' ? 'First step not confirmed' : `${DOOR[primary.frontDoor].label} answers`,
+    leg: primary.frontDoor === 'unknown' ? 'dashed' : 'solid',
+  });
+  const staffed = primary.hours.kind !== 'unknown' || Boolean(primary.humanRoute);
+  stops.push({
+    kind: 'person',
+    label: 'Agent',
+    sub: primary.humanRoute ?? (staffed ? null : 'Staffing not confirmed'),
+    leg: staffed ? 'solid' : 'dashed',
+  });
+  return stops;
+})();
+
+const chatRoute: Stop[] | null = f.chat.available ? (() => {
+  const stops: Stop[] = [{ kind: 'you', label: 'You open chat' }];
+  const door = f.chat.frontDoor;
+  if (door === 'person') {
+    stops.push({ kind: 'person', label: 'An agent answers' });
+    return stops;
+  }
+  stops.push({
+    kind: door,
+    label: door === 'unknown' ? 'First step not confirmed' : door === 'ai' ? (f.chat.name ?? 'AI assistant') : 'Menu',
+    sub: door === 'ai' && f.chat.name ? 'AI assistant' : null,
+    leg: door === 'unknown' ? 'dashed' : 'solid',
+  });
+  if (f.chat.humanHandoff === true) stops.push({ kind: 'person', label: 'Agent', sub: f.chat.humanHours.kind === 'unknown' ? null : hoursSummary(f.chat.humanHours as Hours) });
+  else if (f.chat.humanHandoff === null) stops.push({ kind: 'unknown', label: 'Agent not confirmed', leg: 'dashed' });
+  else stops.push({ kind: 'none', label: 'No agent in chat' });
+  return stops;
+})() : null;
+
+/* ---- front door zones ---- */
+const zones = (['person', 'menu', 'ai'] as const).map((zone) => ({
+  zone,
+  title: { person: 'People first', menu: 'Menu first', ai: 'AI first' }[zone],
+  channels: [
+    c.door.phone === zone ? { icon: 'phone' as const, label: 'Phone' } : null,
+    c.door.chat === zone ? { icon: 'chat' as const, label: 'Chat' } : null,
+  ].filter((x) => x !== null),
+}));
+const unplaced = [
+  c.door.phone === 'unknown' ? 'Phone' : null,
+  c.door.chat === 'unknown' ? 'Chat' : null,
+].filter(Boolean);
+const absent = [c.door.phone === 'none' ? 'phone line' : null, c.door.chat === 'none' ? 'chat' : null].filter(Boolean);
+
+const PATH = {
+  online: { kind: 'yes' as GlyphKind, label: 'Online, start to finish' },
+  mixed: { kind: 'partial' as GlyphKind, label: 'Starts online, may need an agent' },
+  contact: { kind: 'person' as GlyphKind, label: 'Needs a call, chat or visit' },
+  unknown: { kind: 'unknown' as GlyphKind, label: 'Not confirmed' },
+};
+const CHANNEL_TYPE: Record<string, string> = {
+  sms: 'Text', messaging: 'Messaging', email: 'Email', form: 'Web form', social: 'Social', community: 'Community',
+  callback: 'Call back', in_person: 'In person', mail: 'Mail', accessibility: 'Accessibility', app: 'App',
+};
+const REQUEST: Record<string, string> = {
+  refund: 'Refund', change: 'Change', cancel: 'Cancellation', dispute: 'Dispute', billing: 'Billing', technical: 'Technical problem', other: 'Other',
+};
+const VIA: Record<string, string> = { phone: 'by phone', chat: 'in chat', app: 'in the app', sms: 'by text', social: 'on social', email: 'by email', in_person: 'in person' };
+const OUTCOME = {
+  resolved: { kind: 'yes' as GlyphKind, label: 'Resolved' },
+  partial: { kind: 'partial' as GlyphKind, label: 'Partly resolved' },
+  unresolved: { kind: 'no' as GlyphKind, label: 'Not resolved' },
+};
+const REGULATOR = {
+  airline: { name: 'US Department of Transportation', url: 'https://airconsumer.dot.gov/consumer/s/oacp-form', what: 'an air travel complaint' },
+  banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', what: 'a complaint about a financial product' },
+  telecom: { name: 'Federal Communications Commission', url: 'https://consumercomplaints.fcc.gov/', what: 'a complaint about phone, internet or TV service' },
+  'retail-tech': { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', what: 'a report about a business practice' },
+}[f.industry];
+
+const cfpb = c.record?.cfpb ?? null;
+const dot = c.record?.dot ?? null;
+const issueMax = cfpb ? Math.max(...cfpb.topIssues.map((i) => i.count)) : 1;
+const stats = c.stats;
+const written = c.reports.filter((r) => r.text).slice(0, 6);
+const pagesRead = c.verification.pagesRead;
+const collectorDate = c.observed?.runAt.slice(0, 10) ?? null;
+const statusWord = { met: 'Confirmed', partial: 'Partly', unmet: 'Not found', unconfirmed: 'Not confirmed' } as const;
+const sections = [
+  ['lines', 'Phone lines'],
+  ['chat', 'Chat and other channels'],
+  ['front-door', 'What answers first'],
+  ['tasks', 'Getting it done'],
+  ['record', 'Public record'],
+  ['reports', 'Reports'],
+  ['sources', 'Sources'],
+] as const;
+---
+<Base
+  title={`${f.shortName} customer service: phone number, hours and how to reach a person | Onhold`}
+  description={`${f.name} support at a glance: ${primary ? `call ${primary.display}, ` : ''}what answers first on phone and chat, routes to a human agent, and how requests end. Reach score ${c.reach.score} of 100.`}
+>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href={href('/')}>Companies</a>
+      <span aria-hidden="true">/</span>
+      <span>{INDUSTRIES[f.industry].label}</span>
+    </nav>
+
+    <header class="hero">
+      <div class="hero__main">
+        <h1>{f.name}</h1>
+        <p class="hero__summary">{f.summary}</p>
+        {f.coverageNote && <p class="hero__coverage"><Glyph kind="unknown" label="Limited coverage" small /> <span>{f.coverageNote}</span></p>}
+
+        <section class="panel call" aria-labelledby="call-title">
+          {primary ? (
+            <>
+              <h2 class="call__title" id="call-title">
+                {primary.label} <SourceKeys refs={primary.sources} />
+              </h2>
+              <a class="call__number num" href={`tel:${primary.number}`}>{primary.display}</a>
+              {primary.vanity && <p class="call__vanity muted">Also written {primary.vanity}</p>}
+              <div class="call__now">
+                <LineStatus hours={primary.hours as Hours} />
+                <WeekStrip hours={primary.hours as Hours} />
+              </div>
+              <div class="call__actions">
+                <a class="btn btn--call" href={`tel:${primary.number}`}><Icon name="phone" /> Call {primary.display}</a>
+                <button class="btn btn--quiet" type="button" data-copy={primary.display}><Icon name="copy" /> <span data-copy-label>Copy number</span></button>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2 class="call__title" id="call-title">No phone number published</h2>
+              <p class="muted call__none">
+                We found no customer service number on {f.shortName}'s own pages. The routes below are the documented ways in.
+              </p>
+              <div class="call__actions">
+                <a class="btn btn--call" href={f.seeds[0]} rel="noopener">Open {f.shortName}'s contact page <Icon name="out" /></a>
+              </div>
+            </>
+          )}
+
+          <div class="routes">
+            {phoneRoute && (
+              <div class="routes__item">
+                <h3 class="routes__title"><Icon name="phone" /> On the phone</h3>
+                <Route stops={phoneRoute} label="What happens when you call" note={primary?.frontDoorNote} />
+              </div>
+            )}
+            {chatRoute && (
+              <div class="routes__item">
+                <h3 class="routes__title"><Icon name="chat" /> In chat</h3>
+                <Route stops={chatRoute} label="What happens when you open chat" />
+              </div>
+            )}
+          </div>
+        </section>
+      </div>
+
+      <aside class="panel reachcard" aria-labelledby="reach-title">
+        <h2 class="reachcard__title" id="reach-title">Reach</h2>
+        <p class="reachcard__score"><span class="num">{c.reach.score}</span><span class="reachcard__of">of 100</span></p>
+        <div class="rail" style={`--value:${c.reach.score}; --open:${c.reach.open}`}></div>
+        <p class="reachcard__note muted">
+          Documented ways to get to a person.
+          {c.reach.open > 0
+            ? ` No source settles ${c.reach.checks.length - c.reach.confirmed} of ${c.reach.checks.length} checks, worth ${c.reach.open} points. They are hatched on the bar and not counted.`
+            : ` All ${c.reach.checks.length} checks could be settled from sources.`}
+        </p>
+        <ul class="checks">
+          {c.reach.checks.map((check) => (
+            <li class="check">
+              <Glyph kind={check.status} label={statusWord[check.status]} small />
+              <span class="check__body">
+                <span class="check__label">{check.label} <SourceKeys refs={check.sources} /></span>
+                <span class="check__detail">{check.detail}</span>
+              </span>
+              <span class="check__points num">{check.points}<span class="dim">/{check.max}</span></span>
+            </li>
+          ))}
+        </ul>
+        <a class="reachcard__link" href={href('/method/#reach')}>How Reach is scored</a>
+      </aside>
+    </header>
+  </div>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap subnav__inner">
+      {sections.map(([id, label]) => <a href={`#${id}`}>{label}</a>)}
+    </div>
+  </nav>
+
+  <div class="wrap sections">
+    <section id="lines" aria-labelledby="lines-title">
+      <h2 id="lines-title">Phone lines</h2>
+      {f.phones.length === 0 ? (
+        <p class="prose">No phone numbers are published on {f.shortName}'s own pages.</p>
+      ) : (
+        <ul class="lines">
+          {f.phones.map((line) => {
+            const seen = c.verification.seen.get(line.number);
+            return (
+              <li class="line">
+                <div class="line__id">
+                  <h3 class="line__label">{line.label} <SourceKeys refs={line.sources} /></h3>
+                  <a class="line__number num" href={`tel:${line.number}`}>{line.display}</a>
+                  {line.handles.length > 0 && (
+                    <ul class="line__tags">{line.handles.map((h) => <li class="tag">{h}</li>)}</ul>
+                  )}
+                </div>
+                <div class="line__hours">
+                  <LineStatus hours={line.hours as Hours} />
+                  {line.hours.kind === 'weekly' && <span class="line__summary">{hoursSummary(line.hours as Hours)}</span>}
+                </div>
+                <dl class="line__facts">
+                  <div>
+                    <dt>Answers first</dt>
+                    <dd><Glyph kind={line.frontDoor} label={DOOR[line.frontDoor].label} text small /></dd>
+                  </div>
+                  <div>
+                    <dt>Call back</dt>
+                    <dd>
+                      {line.callback === true ? <Glyph kind="yes" label="Offered" text small />
+                        : line.callback === false ? <Glyph kind="no" label="Not offered" text small />
+                        : <Glyph kind="unknown" label="Not confirmed" text small />}
+                    </dd>
+                  </div>
+                </dl>
+                {(line.frontDoorNote || line.humanRoute || seen) && (
+                  <div class="line__notes">
+                    {line.frontDoorNote && <p>{line.frontDoorNote}</p>}
+                    {line.humanRoute && <p><span class="tag tag--sign">To reach a person</span> {line.humanRoute}</p>}
+                    {seen && <p class="line__seen">Our collector saw this number on {f.shortName}'s site on {formatDate(seen.date)}.</p>}
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </section>
+
+    <section id="chat" aria-labelledby="chat-title">
+      <h2 id="chat-title">Chat and other channels</h2>
+      <div class="split">
+        <div class="panel chatcard">
+          <h3 class="chatcard__title">
+            <Icon name="chat" />
+            {f.chat.available ? (f.chat.name ?? 'Chat') : 'No chat channel found'}
+            <SourceKeys refs={f.chat.sources} />
+          </h3>
+          {f.chat.available ? (
+            <dl class="facts">
+              <div>
+                <dt>Answers first</dt>
+                <dd><Glyph kind={f.chat.frontDoor} label={DOOR[f.chat.frontDoor].label} text small /></dd>
+              </div>
+              <div>
+                <dt>Human agent</dt>
+                <dd>
+                  {f.chat.humanHandoff === true ? <Glyph kind="yes" label="Reachable in chat" text small />
+                    : f.chat.humanHandoff === false ? <Glyph kind="no" label="Not available in chat" text small />
+                    : <Glyph kind="unknown" label="Not confirmed" text small />}
+                </dd>
+              </div>
+              <div>
+                <dt>Agent hours</dt>
+                <dd>{hoursSummary(f.chat.humanHours as Hours)}</dd>
+              </div>
+              <div>
+                <dt>Where</dt>
+                <dd>{f.chat.surfaces.length ? f.chat.surfaces.map((s) => ({ web: 'Website', app: 'App', sms: 'Text', imessage: 'iMessage', whatsapp: 'WhatsApp', facebook: 'Messenger', x: 'X' })[s]).join(', ') : 'Not confirmed'}</dd>
+              </div>
+              <div>
+                <dt>Sign-in</dt>
+                <dd>{f.chat.loginRequired === true ? 'Required' : f.chat.loginRequired === false ? 'Not required' : 'Not confirmed'}</dd>
+              </div>
+              {f.chat.vendor && (
+                <div>
+                  <dt>Technology</dt>
+                  <dd>{f.chat.vendor}</dd>
+                </div>
+              )}
+            </dl>
+          ) : (
+            <p class="muted">No chat or in-app messaging for support is described on {f.shortName}'s pages.</p>
+          )}
+          {f.chat.note && <p class="chatcard__note">{f.chat.note}</p>}
+        </div>
+
+        <ul class="channels">
+          {f.channels.map((ch) => (
+            <li class="channel">
+              <span class="tag">{CHANNEL_TYPE[ch.type]}</span>
+              <div class="channel__body">
+                <p class="channel__label">
+                  {ch.url ? <a href={ch.url} rel="noopener">{ch.label}</a> : ch.label}
+                  {ch.value && <span class="num channel__value">{ch.value}</span>}
+                  <SourceKeys refs={ch.sources} />
+                </p>
+                {ch.note && <p class="channel__note">{ch.note}</p>}
+              </div>
+              <span class="channel__staff">
+                {ch.staffedByPeople === true ? <Glyph kind="person" label="Answered by people" small />
+                  : ch.staffedByPeople === false ? <Glyph kind="ai" label="Automated" small />
+                  : <Glyph kind="unknown" label="Staffing not confirmed" small />}
+              </span>
+            </li>
+          ))}
+          {f.channels.length === 0 && <li class="muted">No other channels found.</li>}
+        </ul>
+      </div>
+    </section>
+
+    <section id="front-door" aria-labelledby="door-title">
+      <h2 id="door-title">What answers first</h2>
+      <p class="prose">{f.automation.summary}</p>
+
+      <div class="zones" role="img" aria-label={`Front door: ${zones.map((z) => `${z.title}: ${z.channels.map((ch) => ch.label).join(' and ') || 'none'}`).join('; ')}`}>
+        {zones.map((z) => (
+          <div class:list={['zone', `zone--${z.zone}`, z.channels.length > 0 && 'zone--on']}>
+            <div class="zone__pins">
+              {z.channels.map((ch) => <span class="zone__pin"><Icon name={ch.icon} /> {ch.label}</span>)}
+            </div>
+            <div class="zone__bar"></div>
+            <div class="zone__title"><Glyph kind={z.zone} label={z.title} text small /></div>
+          </div>
+        ))}
+      </div>
+      {(unplaced.length > 0 || absent.length > 0) && (
+        <p class="zones__note muted">
+          {unplaced.length > 0 && <>No source describes what answers first on: {unplaced.join(', ').toLowerCase()}. </>}
+          {absent.length > 0 && <>{f.shortName} has no {absent.join(' or ')}.</>}
+        </p>
+      )}
+
+      {f.automation.statements.length > 0 && (
+        <>
+          <h3 class="sub">What {f.shortName} has said and shipped</h3>
+          <ol class="timeline">
+            {[...f.automation.statements].sort((a, b) => b.date.localeCompare(a.date)).map((s) => (
+              <li class="timeline__item">
+                <time class="timeline__date num" datetime={s.date}>
+                  {new Date(`${s.date.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}
+                </time>
+                <p>{s.text} <SourceKeys refs={s.sources} /></p>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+    </section>
+
+    <section id="tasks" aria-labelledby="tasks-title">
+      <h2 id="tasks-title">Getting it done</h2>
+      <ul class="tasks">
+        {f.tasks.map((task) => (
+          <li class="task">
+            <div class="task__head">
+              <h3 class="task__label">{task.label} <SourceKeys refs={task.sources} /></h3>
+              <Glyph kind={PATH[task.path].kind} label={PATH[task.path].label} text small />
+            </div>
+            {task.note && <p class="task__note">{task.note}</p>}
+            {task.url && <a class="task__link" href={task.url} rel="noopener">Start on {new URL(task.url).hostname.replace(/^www\./, '')} <Icon name="out" /></a>}
+          </li>
+        ))}
+        <li class="task task--regulator">
+          <div class="task__head">
+            <h3 class="task__label">If {f.shortName} does not fix it</h3>
+          </div>
+          <p class="task__note">You can file {REGULATOR.what} with the {REGULATOR.name}.</p>
+          <a class="task__link" href={REGULATOR.url} rel="noopener">Start on {new URL(REGULATOR.url).hostname.replace(/^www\./, '')} <Icon name="out" /></a>
+        </li>
+      </ul>
+    </section>
+
+    <section id="record" aria-labelledby="record-title">
+      <h2 id="record-title">Public record</h2>
+      {cfpb && (
+        <div class="record">
+          <p class="prose">
+            Complaints about {f.shortName} sent to the Consumer Financial Protection Bureau between {formatDate(cfpb.windowStart)} and
+            {' '}{formatDate(cfpb.windowEnd)}. Bigger companies draw more complaints, so compare the rates, not the count.{' '}
+            <a href={cfpb.url} rel="noopener">See these complaints at the CFPB</a>
+          </p>
+          <dl class="figures">
+            <div>
+              <dt>Complaints filed</dt>
+              <dd class="num">{cfpb.complaints.toLocaleString('en-US')}</dd>
+            </div>
+            <div>
+              <dt>Closed with relief</dt>
+              <dd class="num">{pct(cfpb.reliefRate, 1)}</dd>
+              <dd class="figures__sub">money back or another fix</dd>
+            </div>
+            <div>
+              <dt>Closed with money back</dt>
+              <dd class="num">{pct(cfpb.monetaryReliefRate, 1)}</dd>
+            </div>
+            <div>
+              <dt>Answered on time</dt>
+              <dd class="num">{pct(cfpb.timelyRate, 1)}</dd>
+            </div>
+          </dl>
+          <h3 class="sub">What the complaints were about</h3>
+          <ul class="bars">
+            {cfpb.topIssues.map((issue) => (
+              <li class="bar">
+                <span class="bar__label">{issue.label}</span>
+                <span class="rail rail--thin" style={`--value:${(issue.count / issueMax) * 100}`}></span>
+                <span class="bar__count num">{issue.count.toLocaleString('en-US')}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {dot && (
+        <div class="record">
+          <p class="prose">
+            US Department of Transportation, Air Travel Consumer Report, {dot.period}.{' '}
+            <a href={dot.url} rel="noopener">Open the report</a>
+          </p>
+          <dl class="figures">
+            {dot.complaints !== null && <div><dt>Complaints filed</dt><dd class="num">{dot.complaints.toLocaleString('en-US')}</dd></div>}
+            {dot.complaintsPer100k !== null && <div><dt>Per 100,000 passengers</dt><dd class="num">{dot.complaintsPer100k}</dd></div>}
+            {dot.refundComplaints !== null && <div><dt>About refunds</dt><dd class="num">{dot.refundComplaints.toLocaleString('en-US')}</dd></div>}
+          </dl>
+          {dot.note && <p class="muted record__note">{dot.note}</p>}
+        </div>
+      )}
+      {f.benchmarks.map((b) => (
+        <div class="bench">
+          <p class="bench__label">{b.label} <SourceKeys refs={b.sources} /></p>
+          <p class="bench__value"><span class="num">{b.value}</span><span class="dim"> of {b.scale}</span></p>
+          <div class="bench__rail">
+            <div class="rail" style={`--value:${(b.value / b.scale) * 100}`}></div>
+            {b.industryAverage !== null && (
+              <span class="bench__avg" style={`left:${(b.industryAverage / b.scale) * 100}%`}>
+                <span class="bench__avg-label">Industry {b.industryAverage}</span>
+              </span>
+            )}
+          </div>
+        </div>
+      ))}
+      {!cfpb && !dot && f.benchmarks.length === 0 && (
+        <p class="prose">
+          No official complaint dataset that names companies covers {f.shortName} yet. When one does, its figures appear here.
+        </p>
+      )}
+    </section>
+
+    <section id="reports" aria-labelledby="reports-title">
+      <h2 id="reports-title">
+        Reports
+        {stats?.sample && <span class="sample">Sample</span>}
+      </h2>
+      {stats?.sample && (
+        <p class="notice">
+          These are synthetic sample reports, shown until real ones arrive. They are drawn from one random distribution shared
+          by every company, so they say nothing about {f.shortName}. <a href={href('/method/#reports')}>How reports work</a>
+        </p>
+      )}
+      {stats ? (
+        <>
+          <div class="outcomes">
+            <div class="outcomes__lead">
+              <p class="outcomes__big"><span class="num">{pct(stats.resolvedRate)}</span> resolved</p>
+              <p class="muted">of {stats.n} reports</p>
+            </div>
+            <div class="outcomes__chart">
+              <div class="stack" role="img" aria-label={`${pct(stats.resolvedRate)} resolved, ${pct(stats.partialRate)} partly resolved, ${pct(stats.unresolvedRate)} not resolved`}>
+                <span class="stack__seg stack__seg--resolved" style={`flex-grow:${stats.resolvedRate}`}></span>
+                <span class="stack__seg stack__seg--partial" style={`flex-grow:${stats.partialRate}`}></span>
+                <span class="stack__seg stack__seg--unresolved" style={`flex-grow:${stats.unresolvedRate}`}></span>
+              </div>
+              <ul class="stack__key">
+                <li><span class="swatch swatch--resolved"></span> Resolved {pct(stats.resolvedRate)}</li>
+                <li><span class="swatch swatch--partial"></span> Partly {pct(stats.partialRate)}</li>
+                <li><span class="swatch swatch--unresolved"></span> Not resolved {pct(stats.unresolvedRate)}</li>
+              </ul>
+            </div>
+          </div>
+
+          <dl class="figures">
+            <div>
+              <dt>Reached a person</dt>
+              <dd class="num">{pct(stats.reachedHumanRate)}</dd>
+            </div>
+            <div>
+              <dt>Typical wait for a person</dt>
+              <dd class="num">{stats.medianMinutesToHuman === null ? 'n/a' : `${stats.medianMinutesToHuman} min`}</dd>
+              <dd class="figures__sub">median</dd>
+            </div>
+            <div>
+              <dt>Contacts needed</dt>
+              <dd class="num">{stats.meanContacts.toFixed(1)}</dd>
+              <dd class="figures__sub">average</dd>
+            </div>
+            <div>
+              <dt>Ease</dt>
+              <dd class="num">{stats.meanEase.toFixed(1)}<span class="dim"> / 5</span></dd>
+            </div>
+          </dl>
+
+          <div class="split split--even">
+            <div>
+              <h3 class="sub">Who handled it</h3>
+              <div class="slider" role="img" aria-label={`On average ${stats.meanAiShare}% of each contact was handled by automation`}>
+                <div class="rail slider__rail" style={`--value:${stats.meanAiShare}; --fill: var(--ai)`}>
+                  <span class="slider__pin" style={`left:${stats.meanAiShare}%`}><span class="num">{stats.meanAiShare}%</span></span>
+                </div>
+                <div class="slider__ends">
+                  <Glyph kind="person" label="All people" text small />
+                  <Glyph kind="ai" label="All automated" text small />
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="sub">Resolved, by request</h3>
+              {stats.byRequest.length ? (
+                <ul class="bars">
+                  {stats.byRequest.map((row) => (
+                    <li class="bar">
+                      <span class="bar__label">{REQUEST[row.request]}</span>
+                      <span class="rail rail--thin" style={`--value:${row.resolvedRate * 100}`}></span>
+                      <span class="bar__count"><span class="num">{pct(row.resolvedRate)}</span> <span class="dim">of {row.n}</span></span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p class="muted">A request type appears here once it has {MIN_REQUEST_N} reports.</p>
+              )}
+            </div>
+          </div>
+
+          <h3 class="sub">Latest reports</h3>
+          <ul class="reportlist">
+            {written.map((r) => (
+              <li class="report">
+                <p class="report__head">
+                  <span class="report__what">{REQUEST[r.request]} {VIA[r.channel]}</span>
+                  <time class="dim" datetime={r.date}>{formatDate(r.date)}</time>
+                  {r.sample && <span class="sample">Sample</span>}
+                </p>
+                <p class="report__text">{r.text}</p>
+                <p class="report__meta">
+                  <Glyph kind={OUTCOME[r.outcome].kind} label={OUTCOME[r.outcome].label} text small />
+                  <span>{r.reachedHuman ? (r.minutesToHuman !== null ? `Person in ${r.minutesToHuman} min` : 'Reached a person') : 'No person reached'}</span>
+                  <span>{r.aiShare}% automated</span>
+                  <span>Ease {r.ease}/5</span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </>
+      ) : (
+        <p class="prose">No reports for {f.shortName} yet. Yours would be the first.</p>
+      )}
+      <a class="btn btn--call reports__add" href={`${href('/report/')}?company=${f.slug}`}><Icon name="plus" /> Add a report about {f.shortName}</a>
+    </section>
+
+    <section id="sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <p class="prose">
+        Facts on this page were checked on {formatDate(f.checkedAt)}.
+        {collectorDate && <> Our collector last tried {f.shortName}'s contact pages on {formatDate(collectorDate)} and could read {pagesRead} of {c.verification.pagesTotal}.</>}
+        {' '}<a href={`${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${f.name}`)}`}>Report an error</a>
+      </p>
+      <ol class="sources">
+        {sourceIds.map((id) => {
+          const s = f.sources[id];
+          return (
+            <li class="source" id={`source-${id}`}>
+              <span class="key">{id.slice(1)}</span>
+              <span>
+                <a href={s.url} rel="noopener">{s.title}</a>
+                <span class="source__meta">{s.publisher}, checked {formatDate(s.checkedAt)}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </section>
+  </div>
+
+  <script>
+    const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+    button?.addEventListener('click', async () => {
+      const label = button.querySelector<HTMLElement>('[data-copy-label]')!;
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        label.textContent = 'Copied';
+      } catch {
+        label.textContent = 'Copy failed. Select the number instead';
+      }
+      setTimeout(() => (label.textContent = 'Copy number'), 2200);
+    });
+  </script>
+</Base>
+
+<style>
+  .crumbs {
+    display: flex;
+    gap: 8px;
+    padding-top: var(--s-5);
+    color: var(--bone-3);
+    font-size: var(--t-small);
+  }
+  .crumbs a {
+    color: var(--bone-2);
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: var(--s-6);
+    align-items: start;
+    padding-block: var(--s-4) var(--s-7);
+  }
+  .hero h1 {
+    font-size: var(--t-display);
+  }
+  .hero__summary {
+    margin-top: var(--s-3);
+    max-width: 62ch;
+    color: var(--bone-2);
+    font-size: var(--t-lead);
+  }
+  .hero__coverage {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    align-items: start;
+    margin-top: var(--s-3);
+    max-width: 62ch;
+    padding: 12px 14px;
+    border: 1px dashed var(--bone-3);
+    border-radius: 10px;
+    color: var(--bone);
+    font-size: var(--t-small);
+    line-height: 1.45;
+  }
+
+  .call {
+    margin-top: var(--s-5);
+    padding: var(--s-5);
+  }
+  .call__title {
+    font-size: var(--t-small);
+    font-weight: 600;
+    color: var(--bone-2);
+    letter-spacing: 0;
+  }
+  .call__number {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.25rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .call__number:hover {
+    color: var(--person);
+  }
+  .call__vanity {
+    font-size: var(--t-small);
+  }
+  .call__none {
+    margin-top: var(--s-2);
+    max-width: 56ch;
+  }
+  .call__now {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    gap: var(--s-4) var(--s-5);
+    align-items: center;
+    margin-top: var(--s-4);
+  }
+  .call__now :global(.status) {
+    font-size: var(--t-lead);
+  }
+  .call__now :global(.status-detail) {
+    font-size: var(--t-small);
+    margin-top: 2px;
+  }
+  .call__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-5);
+  }
+  .routes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--s-5) var(--s-6);
+    margin-top: var(--s-5);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+  .routes__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: var(--s-3);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    font-weight: 600;
+  }
+  .routes__title :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .reachcard {
+    padding: var(--s-5);
+  }
+  .reachcard__title {
+    font-size: var(--t-small);
+    font-weight: 600;
+    color: var(--bone-2);
+    letter-spacing: 0;
+  }
+  .reachcard__score {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: var(--s-3);
+  }
+  .reachcard__score .num {
+    font-size: 4rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .reachcard__of {
+    color: var(--bone-2);
+    font-size: var(--t-lead);
+  }
+  .reachcard__note {
+    margin-top: var(--s-3);
+    font-size: var(--t-small);
+  }
+  .checks {
+    margin-top: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+  .check {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: start;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--t-small);
+  }
+  .check__label {
+    display: block;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .check__detail {
+    display: block;
+    margin-top: 2px;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .check__points {
+    padding-top: 2px;
+  }
+  .reachcard__link {
+    display: inline-block;
+    margin-top: var(--s-4);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+
+  .subnav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    border-block: 1px solid var(--line);
+    background: color-mix(in oklab, var(--ink-0) 92%, transparent);
+    backdrop-filter: blur(12px);
+  }
+  .subnav__inner {
+    display: flex;
+    gap: var(--s-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subnav a {
+    flex: none;
+    padding: 14px 12px;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .subnav a:first-child {
+    padding-left: 0;
+  }
+  .subnav a:hover {
+    color: var(--bone);
+  }
+
+  .sections > section {
+    padding-top: var(--s-7);
+    scroll-margin-top: 40px;
+  }
+  .sections > section > h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: var(--s-4);
+  }
+  .sections > section:last-child {
+    padding-bottom: var(--s-8);
+  }
+  .sub {
+    margin-top: var(--s-6);
+    margin-bottom: var(--s-3);
+    font-size: var(--t-body);
+    font-weight: 700;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-6);
+    align-items: start;
+  }
+  .split--even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split--even .sub {
+    margin-top: var(--s-6);
+  }
+
+  /* phone lines */
+  .lines {
+    border-top: 1px solid var(--line);
+  }
+  .line {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--s-3) var(--s-5);
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .line__label {
+    font-size: var(--t-body);
+    font-weight: 600;
+  }
+  .line__number {
+    display: inline-block;
+    margin-top: 2px;
+    font-size: var(--t-h2);
+    text-decoration: none;
+  }
+  .line__number:hover {
+    color: var(--person);
+  }
+  .line__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 8px;
+  }
+  .line__hours {
+    display: grid;
+    align-content: start;
+    gap: 2px;
+  }
+  .line__summary {
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .line__facts,
+  .facts {
+    display: grid;
+    gap: 8px;
+  }
+  .line__facts > div,
+  .facts > div {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-small);
+  }
+  .line__facts dt,
+  .facts dt {
+    color: var(--bone-3);
+  }
+  .line__facts :global(.door),
+  .facts :global(.door) {
+    white-space: normal;
+  }
+  .line__notes {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 6px;
+    max-width: 78ch;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .line__seen {
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+
+  /* chat */
+  .chatcard {
+    padding: var(--s-5);
+  }
+  .chatcard__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--s-4);
+  }
+  .chatcard__title :global(svg) {
+    width: 20px;
+    height: 20px;
+    color: var(--bone-2);
+  }
+  .chatcard__note {
+    margin-top: var(--s-4);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .channels {
+    border-top: 1px solid var(--line);
+  }
+  .channel {
+    display: grid;
+    grid-template-columns: 108px minmax(0, 1fr) auto;
+    gap: var(--s-3);
+    align-items: start;
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .channel .tag {
+    justify-self: start;
+  }
+  .channel__label {
+    font-weight: 600;
+  }
+  .channel__value {
+    margin-inline: 8px 4px;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .channel__note {
+    margin-top: 2px;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+
+  /* front door zones */
+  .zones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+    max-width: 720px;
+    margin-top: var(--s-5);
+  }
+  .zone {
+    --tone: var(--bone-3);
+    display: grid;
+    grid-template-rows: 34px auto auto;
+    gap: 8px;
+  }
+  .zone--person { --tone: var(--person); }
+  .zone--menu { --tone: var(--menu); }
+  .zone--ai { --tone: var(--ai); }
+  .zone__pins {
+    display: flex;
+    gap: 6px;
+    align-items: end;
+  }
+  .zone__pin {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 9px;
+    background: var(--bone);
+    color: var(--ink-0);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .zone__pin :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+  .zone__bar {
+    height: 10px;
+    background: color-mix(in oklab, var(--tone) 22%, var(--ink-1));
+  }
+  .zone--on .zone__bar {
+    background: var(--tone);
+  }
+  .zone:first-child .zone__bar { border-radius: 5px 0 0 5px; }
+  .zone:last-child .zone__bar { border-radius: 0 5px 5px 0; }
+  .zone__title {
+    color: var(--bone-2);
+  }
+  .zone--on .zone__title {
+    color: var(--bone);
+  }
+  .zones__note {
+    margin-top: var(--s-3);
+    font-size: var(--t-small);
+  }
+
+  .timeline {
+    max-width: 82ch;
+    border-top: 1px solid var(--line);
+  }
+  .timeline__item {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: var(--s-4);
+    padding-block: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .timeline__date {
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    padding-top: 2px;
+  }
+
+  /* tasks */
+  .tasks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+  .task {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .task__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+  .task__head :global(.door) {
+    color: var(--bone-2);
+  }
+  .task__label {
+    font-size: var(--t-body);
+  }
+  .task__note {
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    max-width: 62ch;
+  }
+  .task__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    justify-self: start;
+    font-size: var(--t-small);
+    font-weight: 600;
+  }
+  .task__link :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* figures: the one numeral voice, in a row */
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-4) var(--s-5);
+    margin-top: var(--s-5);
+    padding-block: var(--s-4);
+    border-block: 1px solid var(--line);
+  }
+  .figures dt {
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .figures dd.num {
+    margin-top: 2px;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  .figures__sub {
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+  .record + .record,
+  .record + .bench {
+    margin-top: var(--s-6);
+  }
+  .record__note {
+    margin-top: var(--s-3);
+    font-size: var(--t-small);
+  }
+
+  .bars {
+    display: grid;
+    gap: 10px;
+    max-width: 720px;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 7.5ch;
+    gap: var(--s-3);
+    align-items: center;
+    font-size: var(--t-small);
+  }
+  .bar__label {
+    color: var(--bone-2);
+  }
+  .bar__count {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .split .bar {
+    grid-template-columns: 9ch minmax(0, 1fr) 9ch;
+  }
+
+  .bench {
+    max-width: 520px;
+    margin-top: var(--s-5);
+  }
+  .bench__label {
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .bench__value .num {
+    font-size: 1.75rem;
+  }
+  .bench__rail {
+    position: relative;
+    margin-top: 6px;
+    padding-bottom: 26px;
+  }
+  .bench__avg {
+    position: absolute;
+    top: -4px;
+    width: 2px;
+    height: 16px;
+    margin-left: -1px;
+    background: var(--person);
+  }
+  .bench__avg-label {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    translate: -50% 0;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    white-space: nowrap;
+  }
+
+  /* reports */
+  .notice {
+    max-width: 80ch;
+    padding: 12px 16px;
+    border: 1px dashed var(--bone-3);
+    border-radius: var(--r-control);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .outcomes {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-4) var(--s-6);
+    align-items: center;
+    margin-top: var(--s-5);
+  }
+  .outcomes__big {
+    font-size: var(--t-h2);
+    font-weight: 700;
+  }
+  .outcomes__big .num {
+    font-size: 3rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .stack {
+    display: flex;
+    gap: 3px;
+    height: 16px;
+  }
+  .stack__seg {
+    flex-basis: 0;
+    border-radius: 4px;
+  }
+  .stack__seg--resolved,
+  .swatch--resolved {
+    background: var(--bone);
+  }
+  .stack__seg--partial,
+  .swatch--partial {
+    background: repeating-linear-gradient(90deg, var(--bone-2) 0 3px, transparent 3px 6px);
+  }
+  .stack__seg--unresolved,
+  .swatch--unresolved {
+    box-shadow: inset 0 0 0 1.5px var(--bone-3);
+  }
+  .stack__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--s-5);
+    margin-top: 10px;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .stack__key li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .swatch {
+    width: 14px;
+    height: 10px;
+    border-radius: 3px;
+  }
+  .slider {
+    max-width: 460px;
+    padding-top: 34px;
+  }
+  .slider__rail {
+    height: 10px;
+    border-radius: 5px;
+  }
+  .slider__pin {
+    position: absolute;
+    bottom: -4px;
+    width: 3px;
+    height: 18px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--bone);
+  }
+  .slider__pin .num {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    translate: -50% 0;
+    font-size: var(--t-lead);
+  }
+  .slider__ends {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    color: var(--bone-2);
+  }
+  .reportlist {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--s-6);
+    border-top: 1px solid var(--line);
+  }
+  .report {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding-block: var(--s-4);
+    border-bottom: 1px solid var(--line);
+  }
+  .report__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: var(--t-small);
+  }
+  .report__what {
+    font-weight: 700;
+  }
+  .report__text {
+    max-width: 60ch;
+  }
+  .report__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .reports__add {
+    margin-top: var(--s-5);
+  }
+
+  .sources {
+    display: grid;
+    gap: 10px;
+    margin-top: var(--s-4);
+    max-width: 86ch;
+  }
+  .source {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    padding: 4px 6px;
+    margin-left: -6px;
+    border-radius: 8px;
+    font-size: var(--t-small);
+    scroll-margin-top: 70px;
+  }
+  .source:target {
+    background: var(--ink-2);
+  }
+  .source a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .source__meta {
+    display: block;
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+
+  @media (max-width: 1000px) {
+    .hero {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 760px) {
+    .hero h1 {
+      font-size: var(--t-h1);
+    }
+    .hero__summary {
+      font-size: var(--t-body);
+    }
+    .call {
+      padding: var(--s-4);
+    }
+    .call__now,
+    .split,
+    .split--even,
+    .tasks,
+    .reportlist,
+    .outcomes {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .call__actions .btn {
+      flex: 1 1 100%;
+    }
+    .line {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .figures {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .channel {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .channel .tag {
+      grid-column: 1 / -1;
+    }
+    .timeline__item {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2px;
+    }
+    .bar,
+    .split .bar {
+      grid-template-columns: minmax(0, 1fr) 72px 7.5ch;
+    }
+    .zone__pin {
+      padding: 4px 7px;
+      font-size: var(--t-micro);
+    }
+  }
+</style>

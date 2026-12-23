@@ -1,0 +1,257 @@
+{
+  "slug": "att",
+  "name": "AT&T",
+  "shortName": "AT&T",
+  "industry": "telecom",
+  "domain": "att.com",
+  "hq": "Dallas, TX",
+  "seeds": [
+    "https://www.att.com/support/contact-us/",
+    "https://www.att.com/help/notice-of-dispute/",
+    "https://www.att.com/support/article/wireless/KM1207497/",
+    "https://www.att.com/support/contact-us/prepaid"
+  ],
+  "datasets": { "cfpbCompany": null, "dotCarrier": null },
+  "summary": "AT&T publishes separate lines for wireless (800.331.0500, or 611 from an AT&T phone) and for internet, TV and home phone (800.288.2020), plus disability and fraud lines. Wireless cancellation needs a chat or a call, and disputes that customer care does not resolve can be escalated through an online Notice of Dispute form.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "wireless",
+      "label": "Wireless customer service",
+      "number": "+18003310500",
+      "display": "800.331.0500",
+      "vanity": null,
+      "primary": true,
+      "handles": ["Wireless accounts", "Billing disputes", "Cancellations"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "ai",
+      "frontDoorNote": "A Google Cloud case study says AT&T callers routed to a virtual assistant talk with a generative AI voice agent; it does not name specific phone numbers.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1", "s2", "s8"]
+    },
+    {
+      "id": "internet-home",
+      "label": "Internet, TV and home phone",
+      "number": "+18002882020",
+      "display": "800.288.2020",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Internet", "U-verse TV", "Landline", "Cancellations"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s1", "s3"]
+    },
+    {
+      "id": "disability-voice",
+      "label": "National Center for Customers with Disabilities (voice)",
+      "number": "+18662416568",
+      "display": "866.241.6568",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Disability support"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "09:00", "close": "19:00" },
+          { "days": ["sat"], "open": "09:00", "close": "18:00" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s4"]
+    },
+    {
+      "id": "disability-tty",
+      "label": "National Center for Customers with Disabilities (TTY)",
+      "number": "+18662416567",
+      "display": "866.241.6567",
+      "vanity": null,
+      "primary": false,
+      "handles": ["TTY", "Disability support"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "09:00", "close": "19:00" },
+          { "days": ["sat"], "open": "09:00", "close": "18:00" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s4"]
+    },
+    {
+      "id": "wireless-fraud",
+      "label": "Wireless fraud claims",
+      "number": "+18778445584",
+      "display": "877.844.5584",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Filing a wireless fraud claim"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s5"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": ["web", "sms"],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": null,
+    "vendor": "Google Cloud (Gemini Enterprise for Customer Experience)",
+    "note": "AT&T's cancellation article tells wireless customers to choose Chat when available, and AT&T refers to chats with customer care representatives. Text chat by SMS is documented for AT&T Prepaid only.",
+    "sources": ["s2", "s6", "s8", "s10", "s13"]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text chat for AT&T Prepaid",
+      "value": "Text \"prepaid\" to 75421",
+      "url": "https://www.att.com/support/contact-us/prepaid",
+      "staffedByPeople": null,
+      "note": "Chat hours are Monday through Saturday, 9 a.m. to 11 p.m. ET, and Sunday, 10 a.m. to 11 p.m. ET. Prepaid account support by phone is 800.901.9878, or 611 from an AT&T Prepaid phone.",
+      "sources": ["s6"]
+    },
+    {
+      "type": "form",
+      "label": "Notice of Dispute form",
+      "value": "noticeofdispute.att.com",
+      "url": "https://www.att.com/help/notice-of-dispute/",
+      "staffedByPeople": true,
+      "note": "For disputes that customer care has not resolved. AT&T says a representative investigates and contacts the customer.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "in_person",
+      "label": "AT&T stores",
+      "value": null,
+      "url": "https://www.att.com/stores/",
+      "staffedByPeople": null,
+      "note": "The contact page links to a store finder.",
+      "sources": ["s14"]
+    },
+    {
+      "type": "app",
+      "label": "AT&T app",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "AT&T's plan-change article offers the app as an alternative to the website.",
+      "sources": ["s7"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel wireless or internet service",
+      "path": "contact",
+      "url": "https://www.att.com/support/article/wireless/KM1008472/",
+      "note": "Wireless is cancelled by chat when available or by calling 800.331.0500; internet and U-verse TV by calling 800.288.2020. Online cancellation is offered only for some Illinois, Massachusetts and New York accounts ordered online; a mid-cycle wireless cancellation is billed for the full period and any installment balance becomes due.",
+      "sources": ["s2", "s3"]
+    },
+    {
+      "task": "refund",
+      "label": "Dispute a bill",
+      "path": "contact",
+      "url": "https://www.att.com/help/notice-of-dispute/",
+      "note": "AT&T asks customers to call or chat with customer care first, with details such as dates and account numbers to hand.",
+      "sources": ["s1"]
+    },
+    {
+      "task": "change",
+      "label": "Change a wireless plan",
+      "path": "online",
+      "url": "https://www.att.com/support/article/wireless/KM1010787/",
+      "note": "Plans are compared and switched on the Change my plan page after signing in, or in the AT&T app.",
+      "sources": ["s7"]
+    },
+    {
+      "task": "complaint",
+      "label": "Escalate with a Notice of Dispute",
+      "path": "mixed",
+      "url": "https://www.att.com/help/notice-of-dispute/",
+      "note": "If customer care has not resolved a dispute, AT&T says to submit a Notice of Dispute to its escalations team through an online form; a representative then investigates and contacts the customer.",
+      "sources": ["s1"]
+    }
+  ],
+  "automation": {
+    "summary": "A Google Cloud case study describes generative AI voice and chat agents that take over when AT&T customers are routed to a virtual assistant. AT&T also describes AI tools behind the scenes for service update requests, agent call notes and opt-in text summaries of care conversations.",
+    "statements": [
+      {
+        "date": "2025-11-13",
+        "text": "AT&T's chief data and AI officer, Andy Markus, wrote that the first production tool built with its Ask AT&T Workflows agent builder takes customer service update requests and synchronizes data across systems, with required human checkpoints.",
+        "sources": ["s9"]
+      },
+      {
+        "date": "2025-11-18",
+        "text": "A Microsoft customer story said AT&T's Ask AT&T agents retrieve verified content, summarize a customer's context and update call notes for care representatives, cutting time spent searching for information during calls by 33%.",
+        "sources": ["s11"]
+      },
+      {
+        "date": "2026-07-28",
+        "text": "AT&T's senior vice president of customer care, Cristy Swink, wrote that authenticated customers who opt in can receive an AI-generated text summary of their call or chat with a care representative.",
+        "sources": ["s10"]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Wireless phone service (mobile network operators) 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": ["s12"]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (fiber) 2026: AT&T Fiber",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": ["s12"]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026: AT&T Internet",
+      "value": 71,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": ["s12"]
+    }
+  ],
+  "sources": {
+    "s1": { "title": "Notice of Dispute", "url": "https://www.att.com/help/notice-of-dispute/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s2": { "title": "Cancel Wireless Service or Remove a Line", "url": "https://www.att.com/support/article/wireless/KM1008472/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s3": { "title": "Cancel Your Internet or U-verse TV Service", "url": "https://www.att.com/support/article/my-account/KM1009500/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Support Options for People With Disabilities", "url": "https://www.att.com/support/article/wireless/KM1207497/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s5": { "title": "Learn When to Contact Fraud or Check Your Account", "url": "https://www.att.com/support/article/my-account/KM1159583/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s6": { "title": "AT&T Prepaid support: Contact us", "url": "https://www.att.com/support/contact-us/prepaid", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s7": { "title": "Change Your AT&T Wireless Plan", "url": "https://www.att.com/support/article/wireless/KM1010787/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s8": { "title": "AT&T elevates customer experience with Gemini Enterprise for CX and BigQuery", "url": "https://cloud.google.com/customers/att-gemini-enterprise-cx", "publisher": "Google Cloud", "kind": "press", "checkedAt": "2026-12-23" },
+    "s9": { "title": "Bringing Agentic Power to Bear Across AT&T's Entire Business", "url": "https://www.att.com/es-us/sdabout/blogs/2025/agentic-ai.html", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s10": { "title": "Building Trust Through Transparency in Customer Care", "url": "https://www.att.com/es-us/sdabout/blogs/2026/trust-through-transparency-customer-care.html", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s11": { "title": "AT&T creates digital coworkers with Azure to scale AI that works", "url": "https://www.microsoft.com/customers/story/25679-at-and-t-azure", "publisher": "Microsoft", "kind": "press", "checkedAt": "2026-12-23" },
+    "s12": { "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" },
+    "s13": { "title": "AT&T Customer Service - Phone Numbers & Live Chat", "url": "https://www.att.com/contactus/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
+    "s14": { "title": "Contact us", "url": "https://www.att.com/support/contact-us/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" }
+  }
+}

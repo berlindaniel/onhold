@@ -1,0 +1,276 @@
+{
+  "slug": "delta",
+  "runAt": "2026-12-23T05:33:43.178Z",
+  "pages": [
+    {
+      "url": "https://www.delta.com/us/en/need-help/overview",
+      "finalUrl": "https://www.delta.com/us/en/need-help/overview",
+      "fetchedAt": "2026-12-23T05:33:38.660Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Help Center Overview | Delta Air Lines",
+      "contentHash": "ce6c6b4c48497b54",
+      "phones": [
+        {
+          "number": "+18002211212",
+          "display": "800-221-1212",
+          "via": "text",
+          "context": "speak with a representative about a new or existing reservation, call 800-221-1212 (toll-free within the U.S.) – reservations phone numbers and Ticket O"
+        },
+        {
+          "number": "+18003232323",
+          "display": "800-323-2323",
+          "via": "text",
+          "context": "assistance. Contact Information General Sales & Services 800-221-1212 800-323-2323 for SkyMiles Members 800-325-1999 for Flight Information Hearing & Sp"
+        },
+        {
+          "number": "+18003251999",
+          "display": "800-325-1999",
+          "via": "text",
+          "context": "neral Sales & Services 800-221-1212 800-323-2323 for SkyMiles Members 800-325-1999 for Flight Information Hearing & Speech Impaired Message us Internati"
+        },
+        {
+          "number": "+18002414141",
+          "display": "800-241-4141",
+          "via": "text",
+          "context": "on Hearing & Speech Impaired Message us International Sales & Service 800-241-4141 24 hours/day, 7 days/week Refund Status 800-847-0578 Check Refund Sta"
+        },
+        {
+          "number": "+18008470578",
+          "display": "800-847-0578",
+          "via": "text",
+          "context": "Sales & Service 800-241-4141 24 hours/day, 7 days/week Refund Status 800-847-0578 Check Refund Status 8am - 7pm ET Mon-Fri (Closed: Sat-Sun, U.S. holid"
+        },
+        {
+          "number": "+18003258224",
+          "display": "800-325-8224",
+          "via": "text",
+          "context": "Status 8am - 7pm ET Mon-Fri (Closed: Sat-Sun, U.S. holidays) Baggage 800-325-8224 6:00 am - 12:00 am ET, 7 days/week Comment & Complaint For comments o"
+        },
+        {
+          "number": "+14042093434",
+          "display": "404-209-3434",
+          "via": "text",
+          "context": "s of 10 or more Accessible Travel Services Accessible Travel Services 404-209-3434 For customers with hearing or speech disabilities: Dial 711 24 hours/"
+        },
+        {
+          "number": "+18008001504",
+          "display": "800-800-1504",
+          "via": "text",
+          "context": "ed Message Us Representatives available 6am - 11pm ET Delta Vacations 800-800-1504 Phone hours of operation: 6a-8p CT Messaging hours of operation: 6a-1"
+        },
+        {
+          "number": "+18002251366",
+          "display": "800-225-1366",
+          "via": "text",
+          "context": "Messaging hours of operation: 6a-11p CT Chat with Us Delta Gift Cards 800-225-1366 for airfare reservations 800-800-1504 for Delta Vacations packages in"
+        },
+        {
+          "number": "+18662021813",
+          "display": "866-202-1813",
+          "via": "text",
+          "context": "ay, 7 days/week Hotels For Hotels reserved via travelextras-delta.com 866-202-1813 Manage Your Hotel Reservation 24 hours/day, 7 days/week Rental Cars F"
+        },
+        {
+          "number": "+18443575138",
+          "display": "844-357-5138",
+          "via": "text",
+          "context": "s-delta.com Manage Your Rental Car Reservation Alamo 844-357-5138 Dollar 800-654-4173 Enterprise 855-266-9"
+        },
+        {
+          "number": "+18006544173",
+          "display": "800-654-4173",
+          "via": "text",
+          "context": "ervation Alamo 844-357-5138 Dollar 800-654-4173 Enterprise 855-266-9565 Hertz 800-654-4"
+        },
+        {
+          "number": "+18552669565",
+          "display": "855-266-9565",
+          "via": "text",
+          "context": "-357-5138 Dollar 800-654-4173 Enterprise 855-266-9565 Hertz 800-654-4173 National 877-222-"
+        },
+        {
+          "number": "+18772229058",
+          "display": "877-222-9058",
+          "via": "text",
+          "context": "266-9565 Hertz 800-654-4173 National 877-222-9058 Thrifty 800-654-4173 24 hours/day, 7 days/week Expa"
+        },
+        {
+          "number": "+18005119629",
+          "display": "800-511-9629",
+          "via": "text",
+          "context": "ation assistance in Spanish and Chinese. CONTACT Spanish (En Español) 800-511-9629 Japanese/Chinese (日本語/國語) 800-327-2850 Delta Charter Flights Delta Ch"
+        },
+        {
+          "number": "+18003272850",
+          "display": "800-327-2850",
+          "via": "text",
+          "context": ". CONTACT Spanish (En Español) 800-511-9629 Japanese/Chinese (日本語/國語) 800-327-2850 Delta Charter Flights Delta Charter Flights offers quotes for charter"
+        },
+        {
+          "number": "+18092009191",
+          "display": "809-200-9191",
+          "via": "text",
+          "context": "Cayman Islands All Cities 800-221-1212 Dominican Republic All Cities 809-200-9191 Grenada All Cities 800-221-1212 Haiti All Cities 509-28-16-16-66 Jama"
+        },
+        {
+          "number": "+13602773461",
+          "display": "360-277-3461",
+          "via": "text",
+          "context": "rope. Ticket Office Locations CITY PHONE NUMBER Austria Vienna +43 (0)1 360 277 3461 Belgium Brussels +32 (0)2 620 0183 Bosnia-Herzegovina All Cities + 38"
+        },
+        {
+          "number": "+13614292246",
+          "display": "361-429-2246",
+          "via": "text",
+          "context": "(0)6 929 993 771 Greece All Cities +30 211180 9475 Hungary Budapest +3614292246 Iceland All Cities 800 9359 Ireland All Cities +353 16590298 Italy Al"
+        },
+        {
+          "number": "+12076600767",
+          "display": "207-660-0767",
+          "via": "text",
+          "context": "itzerland All Cities +41 848 000 872 United Kingdom All Cities +44 (0)207 660 0767 *National standard rates apply from a landline. Rates from mobile net"
+        },
+        {
+          "number": "+18003000005",
+          "display": "800-300-0005",
+          "via": "text",
+          "context": "2-275-9292 Guatemala Guatemala City (502) 2458-0655 All Other Cities 1-800-300-0005 Honduras San Pedro Sula Tegucigalpa 2550-1616 2234-9432 All Other Cit"
+        }
+      ],
+      "hoursMentions": [
+        "8am - 7pm ET",
+        "6:00 am - 12:00 am ET, 7 days/week",
+        "6am - 11pm ET",
+        "Assistance available in Mandarin: 8am-7pm Monday-Sunday",
+        "8am-7pm Monday-Sunday",
+        "Assistance available in Japanese: Mon – Fri 9am – 6pm",
+        "Assistance available in Korean: Mon-Fri: 9am-6pm(KOR Time)",
+        "Operating hours will be 8am-7pm Monday-Sunday"
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
+      "finalUrl": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
+      "fetchedAt": "2026-12-23T05:33:40.442Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Damaged, Delayed or Lost Baggage | Delta Air Lines",
+      "contentHash": "4f0a8115ba40c520",
+      "phones": [
+        {
+          "number": "+18662899673",
+          "display": "866-289-9673",
+          "via": "text",
+          "context": "our bag was damaged during the search, please contact TSA directly at 866-289-9673 for help. *For tickets issued before October 8, 2025, you can report"
+        },
+        {
+          "number": "+18003258224",
+          "display": "800-325-8224",
+          "via": "text",
+          "context": "nformation to reach us by phone. Within the U.S. Call us toll-free at 1-800-325-8224 If toll-free is unavailable, call us at 404-209-3034 Outside the U.S."
+        },
+        {
+          "number": "+14042093034",
+          "display": "404-209-3034",
+          "via": "text",
+          "context": "s toll-free at 1-800-325-8224 If toll-free is unavailable, call us at 404-209-3034 Outside the U.S. Visit the Help Center to review a list of contact nu"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance",
+      "finalUrl": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance",
+      "fetchedAt": "2026-12-23T05:33:41.697Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Additional Assistance | Delta Air Lines",
+      "contentHash": "7e65139c397ceacf",
+      "phones": [
+        {
+          "number": "+18557872227",
+          "display": "855-787-2227",
+          "via": "tel-link",
+          "context": "Airport security screening is required for all customers, but if you would prefer a pat down screening, please notify a TSA agent. Private screenings are available on request. If you take advantage of our provided wheelc"
+        },
+        {
+          "number": "+14042093434",
+          "display": "404-209-3434",
+          "via": "tel-link",
+          "context": "For clearance to fly with a communicable disease or infection, message us or call our accessibility line at 404-209-3434 for assistance."
+        },
+        {
+          "number": "+18007784838",
+          "display": "800-778-4838",
+          "via": "tel-link",
+          "context": "Toll-Free Hotline for Air Travelers with Disabilities at 800-778-4838 (voice) or 800-455-9880 (TTY), or the"
+        },
+        {
+          "number": "+18004559880",
+          "display": "800-455-9880",
+          "via": "tel-link",
+          "context": "Toll-Free Hotline for Air Travelers with Disabilities at 800-778-4838 (voice) or 800-455-9880 (TTY), or the"
+        },
+        {
+          "number": "+12023662220",
+          "display": "202-366-2220",
+          "via": "tel-link",
+          "context": "Aviation Consumer Protection Division at 202-366-2220 (voice) or 202-366-0511 (TTY), or send a written request to the mailing address listed below."
+        },
+        {
+          "number": "+12023660511",
+          "display": "202-366-0511",
+          "via": "tel-link",
+          "context": "Aviation Consumer Protection Division at 202-366-2220 (voice) or 202-366-0511 (TTY), or send a written request to the mailing address listed below."
+        },
+        {
+          "number": "+14042092424",
+          "display": "404-209-2424",
+          "via": "text",
+          "context": "ility Service Request section in My Trips. You can message us or call 404-209-2424 for help. Accessible Seating Seats near the front of the plane can be"
+        },
+        {
+          "number": "+18002211212",
+          "display": "800-221-1212",
+          "via": "text",
+          "context": "ers can simply book 2 seats If you have questions, message us or call 800-221-1212 to speak to a representative. Traveling with a Communicable Disease o"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

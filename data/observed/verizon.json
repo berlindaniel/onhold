@@ -1,0 +1,167 @@
+{
+  "slug": "verizon",
+  "runAt": "2026-12-23T05:34:10.584Z",
+  "pages": [
+    {
+      "url": "https://www.verizon.com/support/contact-us/",
+      "finalUrl": "https://www.verizon.com/digital/nsa/nos/ui/ngd/contactus",
+      "fetchedAt": "2026-12-23T05:34:05.049Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact us",
+      "contentHash": "c95a3d447dec9f31",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    },
+    {
+      "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
+      "finalUrl": "https://www.verizon.com/support/disconnect-cancel-mobile/",
+      "fetchedAt": "2026-12-23T05:34:07.248Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to disconnect a mobile line or close your mobile phone account FAQs | Verizon Support",
+      "contentHash": "ff82ce77efd0ebad",
+      "phones": [
+        {
+          "number": "+18338374966",
+          "display": "833-837-4966",
+          "via": "tel-link",
+          "context": "1-833-VERIZON"
+        },
+        {
+          "number": "+18008374966",
+          "display": "800-837-4966",
+          "via": "tel-link",
+          "context": "Call Us: 1-800-VERIZON Call now"
+        },
+        {
+          "number": "+18009220204",
+          "display": "800-922-0204",
+          "via": "text",
+          "context": "k Speak to an agent Chat with us 24/7, or call our support team. Call:800-922-0204 Hours of operation: 8AM-7PM (Mon-Sat) 8AM-5PM (Sun) Schedule call bac"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with us 24/7, or call our support team.",
+        "8AM-7PM (Mon-Sat)",
+        "8AM-5PM (Sun)"
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.verizon.com/support/residential/account/manage-service/cancel",
+      "finalUrl": "https://www.verizon.com/support/residential/account/manage-service/cancel",
+      "fetchedAt": "2026-12-23T05:34:07.995Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to disconnect your Verizon Fios service FAQs",
+      "contentHash": "5422a7f8c3c16897",
+      "phones": [
+        {
+          "number": "+18338374966",
+          "display": "833-837-4966",
+          "via": "tel-link",
+          "context": "1-833-VERIZON"
+        },
+        {
+          "number": "+18008374966",
+          "display": "800-837-4966",
+          "via": "tel-link",
+          "context": "Call Us: 1-800-VERIZON Call now"
+        }
+      ],
+      "hoursMentions": [
+        "Call us Monday – Friday, 8 AM-7 PM ET, or Saturday, 8 AM-5 PM ET."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.verizon.com/accessibility/",
+      "finalUrl": "https://www.verizon.com/accessibility/",
+      "fetchedAt": "2026-12-23T05:34:09.172Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessibility Resource Center | Verizon Accessibility",
+      "contentHash": "aa6981fab564e7e5",
+      "phones": [
+        {
+          "number": "+18338374966",
+          "display": "833-837-4966",
+          "via": "tel-link",
+          "context": "1-833-VERIZON"
+        },
+        {
+          "number": "+18008374966",
+          "display": "800-837-4966",
+          "via": "tel-link",
+          "context": "Call Us: 1-800-VERIZON Call now"
+        },
+        {
+          "number": "+18882621999",
+          "display": "888-262-1999",
+          "via": "text",
+          "context": "ontact us. Mobile National Accessibility Customer Service Reach us at 888-262-1999 Monday – Saturday 8:00 am to 7:00 pm EST Sunday 8:00 am to 5:00 pm ES"
+        },
+        {
+          "number": "+18009746006",
+          "display": "800-974-6006",
+          "via": "text",
+          "context": "Home Verizon Center for Customerswith Disabilities - Fios Reach us at 800-974-6006 (Voice / TTY) 508-251-5301 (ASL / Video) Monday – Friday 8:30 am to 5"
+        },
+        {
+          "number": "+15082515301",
+          "display": "508-251-5301",
+          "via": "text",
+          "context": "tomerswith Disabilities - Fios Reach us at 800-974-6006 (Voice / TTY) 508-251-5301 (ASL / Video) Monday – Friday 8:30 am to 5:00 pm EST Need Help? Reach"
+        }
+      ],
+      "hoursMentions": [
+        "Monday – Saturday 8:00 am to 7:00 pm EST",
+        "Sunday 8:00 am to 5:00 pm EST",
+        "Monday – Friday 8:30 am to 5:00 pm EST"
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "onhold",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Onhold: sourced facts and consumer reports on how companies' customer support actually works.",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "check": "tsc --noEmit -p tsconfig.json",
+    "validate": "node pipeline/validate.ts",
+    "collect": "node pipeline/collect.ts",
+    "public-record": "node pipeline/public-record.ts",
+    "sample-reports": "node pipeline/make-sample-reports.ts",
+    "ingest-report": "node pipeline/ingest-report.ts",
+    "refresh": "pnpm collect && pnpm public-record && pnpm validate",
+    "read-page": "node pipeline/read-page.ts"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "astro": "^7.5.3",
+    "cheerio": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "playwright": "^1.66.1",
+    "typescript": "^7.1.2"
+  },
+  "packageManager": "pnpm@12.5.1"
+}

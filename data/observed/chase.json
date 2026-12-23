@@ -1,0 +1,238 @@
+{
+  "slug": "chase",
+  "runAt": "2026-12-23T05:33:38.446Z",
+  "pages": [
+    {
+      "url": "https://www.chase.com/digital/customer-service",
+      "finalUrl": "https://www.chase.com/digital/customer-service",
+      "fetchedAt": "2026-12-23T05:33:32.581Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Chase Customer Service: We can help you! | Chase",
+      "contentHash": "2b409908a7b3989d",
+      "phones": [
+        {
+          "number": "+18009359935",
+          "display": "800-935-9935",
+          "via": "json-ld",
+          "context": "ContactPoint: Customer support"
+        },
+        {
+          "number": "+18004323117",
+          "display": "800-432-3117",
+          "via": "text",
+          "context": "ess BankingFrequently Asked QuestionsCredit CardCard Customer Service:1-800-432-3117 Answers to common questions about Chase credit cards.See FAQs, about"
+        },
+        {
+          "number": "+18003366675",
+          "display": "800-336-6675",
+          "via": "text",
+          "context": "cards.See FAQs, about Personal BankingAuto LoansAuto Customer Service:1-800-336-6675 Answers about auto loans and leases.See FAQs, about Auto LoansHome Le"
+        },
+        {
+          "number": "+18008489136",
+          "display": "800-848-9136",
+          "via": "text",
+          "context": "s.See FAQs, about Auto LoansHome LendingHome Lending Customer Service:1-800-848-9136 Answers about mortgage loans and home equity lines.See FAQs, about ho"
+        },
+        {
+          "number": "+18003925749",
+          "display": "800-392-5749",
+          "via": "text",
+          "context": "ut home lendingInvestingJ.P. Morgan Wealth ManagementCustomer Service:1-800-392-5749 Answers about investing.See FAQs, about Investing & RetirementWatch a"
+        },
+        {
+          "number": "+13183403308",
+          "display": "318-340-3308",
+          "via": "text",
+          "context": "and veteransDomestic Chase Military Services: 1-877-469-0110Overseas: 1-318-340-3308 We also accept operator relay calls.Checking AccountsChoose the check"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud",
+      "finalUrl": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud",
+      "fetchedAt": "2026-12-23T05:33:33.842Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to report fraud | Privacy and Security | Chase.com",
+      "contentHash": "7b842217cda99b81",
+      "phones": [
+        {
+          "number": "+18667019886",
+          "display": "866-701-9886",
+          "via": "text",
+          "context": "ebit cards1-800-935-9935, opt. 81-713-262-3300 (outside the U.S.)Fax: 1-866-701-9886 Monday–Friday: 8 AM–midnight ETSaturday: 9 AM–6 PM ETSunday: 9 AM–6 P"
+        },
+        {
+          "number": "+18009559060",
+          "display": "800-955-9060",
+          "via": "text",
+          "context": "rotect your cash flow.Business toolsCredit cardsPersonal Credit Card: 1-800-955-9060, opt. 2Sapphire Credit Card: 1-800-955-9060, opt. 2Business Credit Ca"
+        },
+        {
+          "number": "+18003925749",
+          "display": "800-392-5749",
+          "via": "text",
+          "context": "sInvesting by J.P. MorganPlease contact our Client Safeguarding Team: 1-800-392-5749 Monday–Friday: 8 AM–9 PM ETSaturday: 8:30 AM–5 PM ET If you have an a"
+        },
+        {
+          "number": "+16144227575",
+          "display": "614-422-7575",
+          "via": "text",
+          "context": "organ Securities LLC member FINRA, SIPCHome Lending1-800-848-9136Fax: 1-614-422-7575 Monday–Friday: 8 AM–8 PM ETSaturday: 9 AM–6 PM ETSunday: ClosedAuto F"
+        },
+        {
+          "number": "+16144227171",
+          "display": "614-422-7171",
+          "via": "text",
+          "context": "9 AM–6 PM ETSunday: ClosedAuto FinanceAuto Loans: 1-800-336-6675Fax: 1-614-422-7171 Monday–Friday: 8 AM–7 PM ETSaturday: 9 AM–6 PM ETSunday: Closed Auto"
+        }
+      ],
+      "hoursMentions": [
+        "MorganPlease contact our Client Safeguarding Team: 1-800-392-5749 Monday–Friday: 8 AM–9 PM ETSaturday: 8:30 AM–5 PM ET If you have an advisor, they can also help you report fraud concerns and escalate security issues."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.chase.com/digital/resources/accessibility",
+      "finalUrl": "https://www.chase.com/digital/resources/accessibility",
+      "fetchedAt": "2026-12-23T05:33:35.007Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Web Accessibility | Chase.com",
+      "contentHash": "b7f9b7be47c00a88",
+      "phones": [
+        {
+          "number": "+18009359935",
+          "display": "800-935-9935",
+          "via": "tel-link",
+          "context": "Information reformatting: We can provide Chase documents, including monthly statements, in alternative formats such as large print, Braille, audio, or data CD. Go to your local branch or call a telephone banker at 1-800-"
+        },
+        {
+          "number": "+18008351934",
+          "display": "800-835-1934",
+          "via": "tel-link",
+          "context": "Visual Interpreting Service: We provide the Aira visual interpreting service at our branches and ATMs. Customers and prospects can connect with a live agent through your smartphone for assistance with visual information."
+        },
+        {
+          "number": "+18556444561",
+          "display": "855-644-4561",
+          "via": "tel-link",
+          "context": "Card Sleeve: We offer a card-size envelope that you can slip your debit or credit card into which has the corresponding card information in braille or large font. If you’re interested, please contact Chase Accessibility "
+        },
+        {
+          "number": "+18477875125",
+          "display": "847-787-5125",
+          "via": "tel-link",
+          "context": "Fax: 1-847-787-5125"
+        },
+        {
+          "number": "+18772427372",
+          "display": "877-242-7372",
+          "via": "tel-link",
+          "context": "U.S. toll-free: 1-877-242-7372"
+        },
+        {
+          "number": "+17132623300",
+          "display": "713-262-3300",
+          "via": "tel-link",
+          "context": "Outside U.S.: 1-713-262-3300"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.chase.com/personal/mortgage/mortgage-contact-us",
+      "finalUrl": "https://www.chase.com/personal/mortgage/mortgage-contact-us",
+      "fetchedAt": "2026-12-23T05:33:36.962Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Mortgage Customer Service & Support | Chase",
+      "contentHash": "ae52065b114e9ca4",
+      "phones": [
+        {
+          "number": "+18775308951",
+          "display": "877-530-8951",
+          "via": "text",
+          "context": "utside the U.S.: 1-713-262-3300Homeowner's insurance inquiries Phone: 1-877-530-8951 Property tax inquires Phone: 1-877-314-6353Financial hardship assista"
+        },
+        {
+          "number": "+18008489380",
+          "display": "800-848-9380",
+          "via": "text",
+          "context": "ax inquires Phone: 1-877-314-6353Financial hardship assistance Phone: 1-800-848-9380 Representatives are available:Monday – Friday: 8 AM – 8 PM ETSaturday"
+        },
+        {
+          "number": "+18664215487",
+          "display": "866-421-5487",
+          "via": "text",
+          "context": "to the Employee Financial Services page on the Intranet or call us at 866-421-5487 (only for Chase employees). For NY customers: You may file complaints"
+        },
+        {
+          "number": "+18003423736",
+          "display": "800-342-3736",
+          "via": "text",
+          "context": "from the department by calling the department's Consumer Help Unit at 1-800-342-3736 or by visiting www.dfs.ny.govOpens overlay. You may also file complai"
+        },
+        {
+          "number": "+18008489136",
+          "display": "800-848-9136",
+          "via": "text",
+          "context": "overlay. You may also file complaints directly with Chase by calling 1-800-848-9136 or writing to Chase, Mail Code LA4-6475, 700 Kansas Lane, Monroe, LA"
+        },
+        {
+          "number": "+18004471101",
+          "display": "800-447-1101",
+          "via": "text",
+          "context": "n taking the next step to get preapproved, start online or call us at 800-447-1101.Start online, to get a mortgageEmail You can send us a secure message"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

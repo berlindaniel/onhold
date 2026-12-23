@@ -1,0 +1,73 @@
+{
+  "slug": "chase",
+  "fetchedAt": "2026-12-23T05:38:27.227Z",
+  "cfpb": {
+    "company": "JPMORGAN CHASE & CO.",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 27935,
+    "timelyRate": 1,
+    "reliefRate": 0.15688262774779996,
+    "monetaryReliefRate": 0.08597399775468077,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 23281
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 2374
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 1958
+      },
+      {
+        "label": "In progress",
+        "count": 322
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Checking or savings account",
+        "count": 10050
+      },
+      {
+        "label": "Credit card",
+        "count": 7887
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 4593
+      },
+      {
+        "label": "Debt collection",
+        "count": 2185
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Managing an account",
+        "count": 5829
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 2848
+      },
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 2717
+      },
+      {
+        "label": "Other features, terms, or problems",
+        "count": 1614
+      },
+      {
+        "label": "Closing an account",
+        "count": 1472
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=JPMORGAN+CHASE+%26+CO.&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

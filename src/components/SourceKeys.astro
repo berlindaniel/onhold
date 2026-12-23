@@ -1,0 +1,14 @@
+---
+/** Numbered keys that jump to the matching entry in the page's source list. */
+interface Props {
+  refs: string[];
+}
+const refs = [...new Set(Astro.props.refs)];
+---
+{refs.length > 0 && (
+  <span class="keys">
+    {refs.map((id) => (
+      <a class="key" href={`#source-${id}`} aria-label={`Source ${id.replace(/^s/, '')}`}>{id.replace(/^s/, '')}</a>
+    ))}
+  </span>
+)}

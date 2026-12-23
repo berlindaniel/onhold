@@ -1,0 +1,311 @@
+{
+  "slug": "bank-of-america",
+  "runAt": "2026-12-23T05:33:25.612Z",
+  "pages": [
+    {
+      "url": "https://www.bankofamerica.com/customer-service/contact-us/",
+      "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/",
+      "fetchedAt": "2026-12-23T05:33:18.325Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Bank of America Customer Service & Contact Numbers",
+      "contentHash": "fb63aedbdd0a97d8",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/",
+      "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/",
+      "fetchedAt": "2026-12-23T05:33:19.745Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Bank of America Checking & Savings Customer Service & Contact Numbers",
+      "contentHash": "b139bcee0402d9f9",
+      "phones": [
+        {
+          "number": "+18004321000",
+          "display": "800-432-1000",
+          "via": "tel-link",
+          "context": "800.432.1000"
+        },
+        {
+          "number": "+13157244022",
+          "display": "315-724-4022",
+          "via": "tel-link",
+          "context": "1.315.724.4022 (international collect; cell phone roaming charges may apply)"
+        },
+        {
+          "number": "+18006886086",
+          "display": "800-688-6086",
+          "via": "tel-link",
+          "context": "800.688.6086"
+        }
+      ],
+      "hoursMentions": [
+        "ETSat–Sun 8 a.m.-8 p.m.",
+        "ETSpanish800.688.6086Mon–Fri 8 a.m.-11 p.m."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/",
+      "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/",
+      "fetchedAt": "2026-12-23T05:33:21.145Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Bank of America Credit Card Customer Service & Contact Numbers",
+      "contentHash": "e019842ea7ea542f",
+      "phones": [
+        {
+          "number": "+18007329194",
+          "display": "800-732-9194",
+          "via": "tel-link",
+          "context": "800.732.9194"
+        },
+        {
+          "number": "+13027385719",
+          "display": "302-738-5719",
+          "via": "tel-link",
+          "context": "1.302.738.5719 (international cell phone roaming charges may apply)"
+        },
+        {
+          "number": "+18002769939",
+          "display": "800-276-9939",
+          "via": "tel-link",
+          "context": "800.276.9939"
+        },
+        {
+          "number": "+18662660212",
+          "display": "866-266-0212",
+          "via": "tel-link",
+          "context": "866.266.0212"
+        },
+        {
+          "number": "+18004348313",
+          "display": "800-434-8313",
+          "via": "text",
+          "context": "ine Banking todayBy phoneTo redeem your rewards points by phone, call 800.434.8313 and select option 2 (Mon-Fri 9 a.m.-9 p.m. ET). How can I learn about"
+        }
+      ],
+      "hoursMentions": [
+        "Enroll in Online Banking todayBy phoneTo redeem your rewards points by phone, call 800.434.8313 and select option 2 (Mon-Fri 9 a.m.-9 p.m."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
+      "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
+      "fetchedAt": "2026-12-23T05:33:22.616Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Bank of America Privacy & Security Customer Service & Contact Numbers",
+      "contentHash": "ca6ab79d061d31bf",
+      "phones": [
+        {
+          "number": "+18004321000",
+          "display": "800-432-1000",
+          "via": "tel-link",
+          "context": "800.432.1000"
+        },
+        {
+          "number": "+13157244022",
+          "display": "315-724-4022",
+          "via": "tel-link",
+          "context": "1.315.724.4022 (international collect; cell phone roaming charges may apply)"
+        },
+        {
+          "number": "+18007329194",
+          "display": "800-732-9194",
+          "via": "tel-link",
+          "context": "800.732.9194"
+        },
+        {
+          "number": "+13027385719",
+          "display": "302-738-5719",
+          "via": "tel-link",
+          "context": "1.302.738.5719 (international collect; cell phone roaming charges may apply)"
+        },
+        {
+          "number": "+18773661121",
+          "display": "877-366-1121",
+          "via": "tel-link",
+          "context": "877.366.1121"
+        },
+        {
+          "number": "+18006696607",
+          "display": "800-669-6607",
+          "via": "tel-link",
+          "context": "800.669.6607"
+        },
+        {
+          "number": "+18009345626",
+          "display": "800-934-5626",
+          "via": "tel-link",
+          "context": "800.934.5626"
+        },
+        {
+          "number": "+18006886086",
+          "display": "800-688-6086",
+          "via": "tel-link",
+          "context": "800.688.6086"
+        },
+        {
+          "number": "+18883415000",
+          "display": "888-341-5000",
+          "via": "tel-link",
+          "context": "Call us toll free at 888.341.5000"
+        }
+      ],
+      "hoursMentions": [
+        "(local time)Home equity accounts800.934.5626Mon–Fri 7 a.m.-7 p.m.",
+        "(local time)Online Banking800.432.1000All other800.432.10001.315.724.4022 (international collect; cell phone roaming charges may apply)Mon–Fri 7 a.m.-10 p.m.",
+        "(local time)Sat–Sun 8 a.m.-5 p.m.",
+        "(local time)Spanish800.688.6086Mon–Fri 7 a.m.-10 p.m.",
+        "(local time)Sat–Sun 8 a.m.-8 p.m."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.bankofamerica.com/accessible-banking/contact-us/",
+      "finalUrl": "https://www.bankofamerica.com/accessible-banking/contact-us/",
+      "fetchedAt": "2026-12-23T05:33:24.153Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessible Banking Services – Contact Bank of America",
+      "contentHash": "625f7834f8424752",
+      "phones": [
+        {
+          "number": "+18004321000",
+          "display": "800-432-1000",
+          "via": "tel-link",
+          "context": "phone number for accessible banking services 800-432-1000"
+        },
+        {
+          "number": "+18006886086",
+          "display": "800-688-6086",
+          "via": "tel-link",
+          "context": "Spanishphone number for accessible banking services in Spanish 800-688-6086"
+        },
+        {
+          "number": "+18004212110",
+          "display": "800-421-2110",
+          "via": "tel-link",
+          "context": "phone number for Credit Card accounts 800-421-2110"
+        },
+        {
+          "number": "+18006696607",
+          "display": "800-669-6607",
+          "via": "tel-link",
+          "context": "phone number for Mortgage Customer Service 800-669-6607"
+        },
+        {
+          "number": "+18002693084",
+          "display": "800-269-3084",
+          "via": "tel-link",
+          "context": "phone number for Home Equity Customer Service 800-269-3084"
+        },
+        {
+          "number": "+18886356000",
+          "display": "888-635-6000",
+          "via": "tel-link",
+          "context": "ATM or debit cardsphone number for lost or stolen ATM or debit cards 888-635-6000"
+        },
+        {
+          "number": "+18007329194",
+          "display": "800-732-9194",
+          "via": "tel-link",
+          "context": "Credit cardsphone number for lost or stolen credit cards 800-732-9194"
+        },
+        {
+          "number": "+18667068321",
+          "display": "866-706-8321",
+          "via": "tel-link",
+          "context": "Getting Startedphone number for getting started with Merrill 866-706-8321"
+        },
+        {
+          "number": "+18006377455",
+          "display": "800-637-7455",
+          "via": "tel-link",
+          "context": "Current Clientsphone number for current clients of Merrill 800-637-7455"
+        },
+        {
+          "number": "+18668201492",
+          "display": "866-820-1492",
+          "via": "tel-link",
+          "context": "401(k) & Stock Optionsphone number for Merrill 401k and stock options 866-820-1492"
+        },
+        {
+          "number": "+18776534732",
+          "display": "877-653-4732",
+          "via": "tel-link",
+          "context": "phone number for Merrill Edge Self Directed 877-653-4732"
+        },
+        {
+          "number": "+18886546837",
+          "display": "888-654-6837",
+          "via": "tel-link",
+          "context": "phone number for Merrill Guided Investing 888-654-6837"
+        },
+        {
+          "number": "+18008787878",
+          "display": "800-878-7878",
+          "via": "tel-link",
+          "context": "Contact your Private Bank client team or Client Banking Services at phone number for Bank of America Private Bank 800‑878‑7878"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

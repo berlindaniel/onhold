@@ -1,0 +1,37 @@
+name: Correction
+description: A fact on the site is wrong or out of date.
+title: "Correction: "
+labels: [correction]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Company or page
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong
+      description: Quote the fact as the site shows it.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: A link to a page that shows the correct fact. Company pages are best.
+    validations:
+      required: true
+  - type: checkboxes
+    id: role
+    attributes:
+      label: About you
+      options:
+        - label: I work for or represent the company this correction is about

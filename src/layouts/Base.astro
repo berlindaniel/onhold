@@ -1,0 +1,125 @@
+---
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { REPO_URL, companies, formatDate, href } from '../lib/data.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  current?: 'companies' | 'method' | 'report';
+}
+const { title, description, current } = Astro.props;
+const all = companies();
+const latestCheck = all.map((c) => c.facts.checkedAt).sort().at(-1);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url: href(`/c/${c.facts.slug}/`) }));
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#111830" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="topbar">
+      <div class="wrap topbar__inner">
+        <a class="wordmark" href={href('/')} aria-label="Onhold, home">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#ffd447" /><rect x="9.5" y="8" width="4.5" height="16" rx="1.6" fill="#1c1600" /><rect x="18" y="8" width="4.500" height="16" rx="1.6" fill="#1c1600" /></svg>
+          Onhold
+        </a>
+        <nav class="nav" aria-label="Main">
+          <a href={href('/')} aria-current={current === 'companies' ? 'page' : undefined}>Companies</a>
+          <a href={href('/method/')} aria-current={current === 'method' ? 'page' : undefined}>Method</a>
+          <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>Add a report</a>
+        </nav>
+        <form class="jump topbar__action" role="search" data-jump>
+          <label class="visually-hidden" for="jump-input">Find a company</label>
+          <span class="jump__icon"><Icon name="search" /></span>
+          <input class="field jump__input" id="jump-input" type="search" name="q" list="jump-list" placeholder="Find a company" autocomplete="off" spellcheck="false" />
+          <datalist id="jump-list">
+            {jump.map((j) => <option value={j.name}>{j.full}</option>)}
+          </datalist>
+        </form>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <p>
+          Onhold is independent and is not affiliated with any company listed.
+          {latestCheck && <>Facts last checked {formatDate(latestCheck)}.</>}
+        </p>
+        <ul class="footer__links">
+          <li><a href={href('/method/')}>How this works</a></li>
+          <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Report an error</a></li>
+          <li><a href={REPO_URL}>Data and code on GitHub</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script is:inline define:vars={{ jump }}>
+      window.__onholdJump = jump;
+    </script>
+    <script>
+      import '../scripts/live.ts';
+      import '../scripts/jump.ts';
+    </script>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 10;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--person);
+    color: var(--person-ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .skip:focus {
+    top: 12px;
+  }
+  .jump {
+    position: relative;
+    width: min(260px, 44vw);
+  }
+  .jump__icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--bone-3);
+    pointer-events: none;
+  }
+  .jump__icon :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .jump__input {
+    min-height: 40px;
+    padding-left: 38px;
+    font-size: var(--t-small);
+  }
+  .jump__input::-webkit-search-cancel-button {
+    filter: invert(1) opacity(0.6);
+  }
+</style>

@@ -1,0 +1,202 @@
+{
+  "slug": "paypal",
+  "name": "PayPal",
+  "shortName": "PayPal",
+  "industry": "banking",
+  "domain": "paypal.com",
+  "hq": "San Jose, CA",
+  "seeds": [
+    "https://www.paypal.com/us/cshelp/contact-us",
+    "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
+    "https://www.paypal.com/us/security/report-fraud",
+    "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072"
+  ],
+  "datasets": { "cfpbCompany": "Paypal Holdings, Inc", "dotCarrier": null },
+  "summary": "PayPal directs customers first to its PayPal Assistant chat, which can connect them to a live agent by chat or phone, and to an online Resolution Center for disputes. Its customer service phone line is 888-221-1161, and credit products issued by Synchrony Bank have separate numbers.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "PayPal customer service",
+      "number": "+18882211161",
+      "display": "888-221-1161",
+      "vanity": null,
+      "primary": true,
+      "handles": ["PayPal account questions", "Unauthorized transactions", "Errors on transfers"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "08:00", "close": "20:00" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s3", "s4", "s5"]
+    },
+    {
+      "id": "paypal-credit",
+      "label": "PayPal Credit digital line (Synchrony Bank)",
+      "number": "+18443734961",
+      "display": "844-373-4961",
+      "vanity": null,
+      "primary": false,
+      "handles": ["PayPal Credit", "Fraud or unauthorized transactions on PayPal Credit"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s6", "s3"]
+    },
+    {
+      "id": "paypal-credit-card",
+      "label": "PayPal Credit Card (Synchrony Bank)",
+      "number": "+18442097457",
+      "display": "844-209-7457",
+      "vanity": null,
+      "primary": false,
+      "handles": ["PayPal Credit Card", "Fraud or unauthorized transactions on the card"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s6", "s3"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "PayPal Assistant",
+    "surfaces": ["web", "app"],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Los_Angeles",
+      "spans": [
+        { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "06:00", "close": "18:00" }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "PayPal Assistant uses generative AI to answer from PayPal's Help Center, legal agreements and product pages; if it cannot answer, the customer can be transferred to a live agent. For credit-related products it only suggests Help Center articles.",
+    "sources": ["s2", "s7", "s1"]
+  },
+  "channels": [
+    {
+      "type": "messaging",
+      "label": "Message Center",
+      "value": null,
+      "url": "https://www.paypal.com/smc/customer",
+      "staffedByPeople": null,
+      "note": "Holds chat history and new conversations with PayPal Assistant; PayPal says a live agent can be reached through it when the assistant cannot resolve a topic.",
+      "sources": ["s7", "s2"]
+    },
+    {
+      "type": "form",
+      "label": "Resolution Center",
+      "value": null,
+      "url": "https://www.paypal.com/disputes",
+      "staffedByPeople": null,
+      "note": "Used to report unauthorized transactions and to open disputes with sellers.",
+      "sources": ["s8", "s3"]
+    },
+    {
+      "type": "email",
+      "label": "Report suspicious emails",
+      "value": "phishing@paypal.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For forwarding suspected phishing messages; PayPal does not describe it as an account support address.",
+      "sources": ["s3"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (error resolution)",
+      "value": "PayPal, Attn: Error Resolution Department, P.O. Box 45950, Omaha, NE 68145-0950",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s5"]
+    },
+    {
+      "type": "accessibility",
+      "label": "Accessibility feedback",
+      "value": null,
+      "url": "https://www.paypal.com/us/webapps/mpp/accessibility",
+      "staffedByPeople": null,
+      "note": "PayPal's accessibility statement directs feedback to its Contact Us page. For Synchrony-issued credit products, hearing or speech impaired customers are directed to an IP relay service.",
+      "sources": ["s13", "s6"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Open a dispute or Purchase Protection claim",
+      "path": "online",
+      "url": "https://www.paypal.com/us/cshelp/article/how-do-i-open-a-dispute-with-a-seller-help160",
+      "note": "Disputes are opened in the Resolution Center and can be escalated to a claim that PayPal decides; a dispute closes automatically after 20 days unless escalated. Item-not-received disputes must be opened within 180 days of the payment date.",
+      "sources": ["s8", "s9"]
+    },
+    {
+      "task": "refund",
+      "label": "Get a refund for a purchase",
+      "path": "mixed",
+      "url": "https://www.paypal.com/us/cshelp/article/how-do-i-get-a-refund-help100",
+      "note": "PayPal says refunds for completed payments are requested from the seller, and refunded money returns to the original payment method. If no refund arrives, the buyer can open a dispute in the Resolution Center.",
+      "sources": ["s10"]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a PayPal account",
+      "path": "online",
+      "url": "https://www.paypal.com/us/cshelp/article/how-do-i-close-my-paypal-account-help247",
+      "note": "Accounts are closed from Settings on the web. PayPal says a closed account cannot be reopened and that an account with a remaining balance, a limitation or other unresolved issues cannot be closed.",
+      "sources": ["s11"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "mixed",
+      "url": "https://www.paypal.com/us/cshelp/contact-us",
+      "note": "PayPal's user agreement says disputes with PayPal may be reported to customer service online through its Help Center or by calling (888) 221-1161. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "sources": ["s5", "s12"]
+    }
+  ],
+  "automation": {
+    "summary": "PayPal Assistant, a generative AI chat assistant, is the first point of contact on PayPal's help pages and in the Message Center, with transfer to live agents between 6 AM and 6 PM Pacific every day. No source reviewed describes what answers first on the phone line.",
+    "statements": [
+      {
+        "date": "2026-05-05",
+        "text": "CEO Enrique Lores named customer support as one of two near-term areas where AI offers PayPal the biggest opportunity, saying the company believes it can both reduce cost and improve the customer experience.",
+        "sources": ["s14"]
+      },
+      {
+        "date": "2026-10-27",
+        "text": "Lores said PayPal's AI chat agents support customer service across 190 countries and six languages and have resolved more than 24 million contacts year to date.",
+        "sources": ["s15"]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": { "title": "PayPal Contact Us", "url": "https://www.paypal.com/us/cshelp/contact-us", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s2": { "title": "How do I contact PayPal customer service?", "url": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s3": { "title": "Report Suspicious Activity", "url": "https://www.paypal.com/us/security/report-fraud", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Recognize Potential Threats", "url": "https://www.paypal.com/us/security/learn-about-fake-messages", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s5": { "title": "PayPal User Agreement", "url": "https://www.paypal.com/us/legalhub/paypal/useragreement-full", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s6": { "title": "What kind of customer support is available for the PayPal Credit Card, PayPal Credit digital line, PayPal Cashback Mastercard and Smart Connect?", "url": "https://www.paypal.com/us/cshelp/article/what-kind-of-customer-support-is-available-for-the-paypal-credit-card-paypal-credit-digital-line-paypal-cashback-mastercard-and-smart-connect-help643", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s7": { "title": "What is PayPal Assistant and what can it do?", "url": "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s8": { "title": "How do I open a dispute with a seller?", "url": "https://www.paypal.com/us/cshelp/article/how-do-i-open-a-dispute-with-a-seller-help160", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s9": { "title": "Dispute filing timeframes", "url": "https://www.paypal.com/us/cshelp/article/dispute-filing-timeframes-help1173", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s10": { "title": "How do I get a refund?", "url": "https://www.paypal.com/us/cshelp/article/how-do-i-get-a-refund-help100", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s11": { "title": "How do I close my PayPal account?", "url": "https://www.paypal.com/us/cshelp/article/how-do-i-close-my-paypal-account-help247", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s12": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-23" },
+    "s13": { "title": "Accessibility Statement", "url": "https://www.paypal.com/us/webapps/mpp/accessibility", "publisher": "PayPal", "kind": "company", "checkedAt": "2026-12-23" },
+    "s14": { "title": "PayPal Holdings Q1 2026 earnings call transcript (May 5, 2026)", "url": "https://s205.q4cdn.com/875401827/files/doc_financials/2026/q1/Paypal-1Q-26-Earnings-Transcript.pdf", "publisher": "PayPal Holdings (FactSet CallStreet transcript)", "kind": "company", "checkedAt": "2026-12-23" },
+    "s15": { "title": "PayPal Holdings Q3 2026 earnings call transcript (October 27, 2026)", "url": "https://s205.q4cdn.com/875401827/files/content_files/PYPL-3Q-26-Earnings-Transcript.pdf", "publisher": "PayPal Holdings (FactSet CallStreet transcript)", "kind": "company", "checkedAt": "2026-12-23" }
+  }
+}

@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../lib/data.ts';
+---
+<Base title="Page not found | Onhold" description="That page is not here.">
+  <div class="wrap lost">
+    <h1>That page is not here</h1>
+    <p class="muted">The link may be old, or the company may not be listed yet.</p>
+    <a class="btn btn--call" href={href('/')}>See all companies <Icon name="arrow" /></a>
+  </div>
+</Base>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4);
+    padding-block: var(--s-8);
+  }
+</style>

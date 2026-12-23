@@ -1,0 +1,31 @@
+---
+/**
+ * A symbol cell. `kind` picks shape and tone together, so meaning never rests on colour alone.
+ * Always carries a text label: visible when `text` is set, otherwise for screen readers.
+ */
+import Icon from './Icon.astro';
+export type GlyphKind = 'person' | 'menu' | 'ai' | 'unknown' | 'none' | 'yes' | 'no' | 'partial' | 'unconfirmed' | 'unmet' | 'met';
+interface Props {
+  kind: GlyphKind;
+  label: string;
+  text?: boolean;
+  small?: boolean;
+}
+const { kind, label, text = false, small = false } = Astro.props;
+const ICON = {
+  person: 'person', menu: 'menu', ai: 'ai', unknown: 'unknown', unconfirmed: 'unknown',
+  none: 'none', yes: 'yes', met: 'yes', partial: 'partial', no: 'no', unmet: 'no',
+} as const;
+const tone = kind === 'met' ? 'yes' : kind;
+---
+{text ? (
+  <span class="door">
+    <span class:list={['glyph', `glyph--${tone}`, small && 'glyph--small']}><Icon name={ICON[kind]} /></span>
+    <span>{label}</span>
+  </span>
+) : (
+  <span class:list={['glyph', `glyph--${tone}`, small && 'glyph--small']} title={label}>
+    <Icon name={ICON[kind]} />
+    <span class="visually-hidden">{label}</span>
+  </span>
+)}

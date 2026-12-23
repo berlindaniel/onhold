@@ -1,0 +1,617 @@
+---
+import Base from '../layouts/Base.astro';
+import Glyph, { type GlyphKind } from '../components/Glyph.astro';
+import LineStatus from '../components/LineStatus.astro';
+import Icon from '../components/Icon.astro';
+import { INDUSTRIES, REPO_URL, companies, href, pct } from '../lib/data.ts';
+import type { Hours } from '../lib/hours.ts';
+
+const all = companies();
+const industries = Object.entries(INDUSTRIES).filter(([id]) => all.some((c) => c.facts.industry === id));
+const anySample = all.some((c) => c.stats?.sample);
+
+const DOOR_LABEL = {
+  person: 'A person answers first',
+  menu: 'A menu answers first',
+  ai: 'An AI assistant answers first',
+  unknown: 'Not confirmed',
+  none: 'No such channel',
+} as const;
+
+const rows = all.map((c) => {
+  const primary = c.facts.phones.find((p) => p.primary) ?? null;
+  const check = (id: string) => c.reach.checks.find((k) => k.id === id)!;
+  const chat = check('chat');
+  const callback = check('callback');
+  const yesNo = (status: string): { kind: GlyphKind; label: string } =>
+    status === 'met' ? { kind: 'yes', label: 'Yes' } : status === 'unconfirmed' ? { kind: 'unconfirmed', label: 'Not confirmed' } : { kind: 'no', label: 'No' };
+  return {
+    c,
+    primary,
+    agentInChat: c.facts.chat.available ? yesNo(chat.status) : { kind: 'none' as GlyphKind, label: 'No chat channel' },
+    callback: yesNo(callback.status),
+  };
+});
+---
+<Base
+  title="Onhold: how to reach a person at big companies"
+  description="Phone lines, chat assistants, routes to a human agent and how support requests end, for large US companies. Every fact shows its source."
+  current="companies"
+>
+  <div class="wrap">
+    <header class="head">
+      <h1>How to reach a person at {all.length} companies</h1>
+      <p class="head__live muted" data-open-count>Phone lines, chat assistants and routes to an agent. Every fact shows its source.</p>
+    </header>
+
+    <div class="toolbar">
+      <div class="seg" role="group" aria-label="Filter by industry">
+        <button type="button" class="seg__btn" data-industry="all" aria-pressed="true">All</button>
+        {industries.map(([id, meta]) => (
+          <button type="button" class="seg__btn" data-industry={id} aria-pressed="false">{meta.label}</button>
+        ))}
+      </div>
+      <label class="sort">
+        <span class="muted">Sort</span>
+        <select class="field sort__select" data-sort>
+          <option value="reach">Reach, highest first</option>
+          <option value="open">Open now first</option>
+          <option value="door">People first</option>
+          <option value="resolved">Reports resolved</option>
+          <option value="name">Name</option>
+        </select>
+      </label>
+    </div>
+
+    <ul class="legend" aria-label="Key to symbols">
+      <li><Glyph kind="person" label="A person" text small /></li>
+      <li><Glyph kind="menu" label="A menu" text small /></li>
+      <li><Glyph kind="ai" label="An AI assistant" text small /></li>
+      <li><Glyph kind="yes" label="Yes" text small /></li>
+      <li><Glyph kind="no" label="No" text small /></li>
+      <li><Glyph kind="unknown" label="Not confirmed" text small /></li>
+    </ul>
+
+    <div class="panel chart-panel">
+      <table class="chart" data-chart>
+        <caption class="visually-hidden">Companies compared by how reachable a person is</caption>
+        <thead>
+          <tr class="chart__groups" aria-hidden="true">
+            <td colspan="3"></td>
+            <td colspan="2" class="chart__group">What answers first</td>
+            <td colspan="2" class="chart__group">Routes to a person</td>
+            <td></td>
+          </tr>
+          <tr>
+            <th scope="col" class="col-name">Company</th>
+            <th scope="col" class="col-reach">Reach</th>
+            <th scope="col" class="col-line">Main phone line</th>
+            <th scope="col" class="col-sym">Phone</th>
+            <th scope="col" class="col-sym">Chat</th>
+            <th scope="col" class="col-sym">Agent in chat</th>
+            <th scope="col" class="col-sym">Call back</th>
+            <th scope="col" class="col-reports">Reports resolved</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(({ c, primary, agentInChat, callback }) => (
+            <tr
+              data-company={c.facts.slug}
+              data-name={c.facts.shortName.toLowerCase()}
+              data-search={`${c.facts.name} ${c.facts.shortName}`.toLowerCase()}
+              data-industry={c.facts.industry}
+              data-reach={c.reach.score}
+              data-door={c.door.index ?? 101}
+              data-resolved={c.stats ? Math.round(c.stats.resolvedRate * 100) : -1}
+            >
+              <th scope="row" class="col-name">
+                <a class="chart__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
+                <span class="chart__industry">{INDUSTRIES[c.facts.industry].singular}</span>
+              </th>
+              <td class="col-reach" data-label="Reach">
+                <span class="reach">
+                  <span class="num reach__score">{c.reach.score}</span>
+                  <span class="rail rail--thin reach__rail" style={`--value:${c.reach.score}; --open:${c.reach.open}`}></span>
+                  {c.reach.open > 0 && <span class="visually-hidden">{c.reach.open} more points not confirmed</span>}
+                </span>
+              </td>
+              <td class="col-line" data-label="Main phone line">
+                {primary ? (
+                  <LineStatus hours={primary.hours as Hours} primary />
+                ) : (
+                  <span class="status" data-state="static"><span>No phone number published</span></span>
+                )}
+              </td>
+              <td class="col-sym" data-label="Phone answers">
+                <Glyph kind={c.door.phone} label={DOOR_LABEL[c.door.phone]} />
+              </td>
+              <td class="col-sym" data-label="Chat answers">
+                <Glyph kind={c.door.chat} label={DOOR_LABEL[c.door.chat]} />
+              </td>
+              <td class="col-sym" data-label="Agent in chat">
+                <Glyph kind={agentInChat.kind} label={agentInChat.label} />
+              </td>
+              <td class="col-sym" data-label="Call back">
+                <Glyph kind={callback.kind} label={callback.label} />
+              </td>
+              <td class="col-reports" data-label="Reports resolved">
+                {c.stats ? (
+                  <span class="reports">
+                    <span class="num">{pct(c.stats.resolvedRate)}</span>
+                    <span class="reports__n">of {c.stats.n}</span>
+                    {c.stats.sample && <span class="sample" title="Synthetic sample data, not real consumer reports">Sample</span>}
+                  </span>
+                ) : (
+                  <span class="dim">None yet</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="empty" data-empty hidden>
+        No company matches that. <button type="button" class="link" data-clear>Show all companies</button> or
+        <a href={`${REPO_URL}/issues/new?template=add-company.yml`}>ask for one to be added</a>.
+      </p>
+    </div>
+
+    {anySample && (
+      <p class="sample-note">
+        <span class="sample">Sample</span>
+        <span>
+          Report figures marked Sample are synthetic placeholders drawn from one shared random distribution. They say nothing
+          about any company and never feed Reach. Everything else on this page comes from cited sources.
+          <a href={href('/method/#reports')}>How reports work</a>
+        </span>
+      </p>
+    )}
+
+    <section class="reading" aria-labelledby="reading-title">
+      <h2 id="reading-title">Reading the chart</h2>
+      <dl class="reading__list">
+        <div>
+          <dt>Reach</dt>
+          <dd>
+            A 0 to 100 count of documented ways to get to a person: a published number, staffed hours, agents in chat, call
+            backs, messaging, in-person help and accessibility lines. Points are only given when a cited source confirms the route.
+            A hatched stretch on the bar marks points no source could settle either way.
+          </dd>
+        </div>
+        <div>
+          <dt>What answers first</dt>
+          <dd>
+            Who or what meets you on the phone and in chat: a person, a scripted menu, or an AI assistant. It describes the
+            setup. It is not a quality score.
+          </dd>
+        </div>
+        <div>
+          <dt>Main phone line</dt>
+          <dd>Worked out from the company's published hours and your device's clock, so it shows whether the line is staffed right now.</dd>
+        </div>
+        <div>
+          <dt>Reports resolved</dt>
+          <dd>The share of consumer reports where the request was fully resolved, and how many reports that rests on.</dd>
+        </div>
+      </dl>
+      <div class="reading__actions">
+        <a class="btn btn--quiet" href={href('/method/')}>How the numbers are made <Icon name="arrow" /></a>
+        <a class="btn btn--call" href={href('/report/')}><Icon name="plus" /> Add a report</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const table = document.querySelector<HTMLTableElement>('[data-chart]')!;
+    const body = table.tBodies[0];
+    const rows = [...body.rows];
+    const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const buttons = [...document.querySelectorAll<HTMLButtonElement>('.seg__btn')];
+    const sort = document.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const search = document.querySelector<HTMLInputElement>('#jump-input');
+    let industry = 'all';
+    let query = '';
+
+    function apply() {
+      let shown = 0;
+      for (const row of rows) {
+        const hit = (industry === 'all' || row.dataset.industry === industry) && row.dataset.search!.includes(query);
+        row.hidden = !hit;
+        if (hit) shown++;
+      }
+      empty.hidden = shown > 0;
+      table.hidden = shown === 0;
+    }
+
+    const num = (row: HTMLTableRowElement, key: string) => Number(row.dataset[key]);
+    const ORDER: Record<string, (a: HTMLTableRowElement, b: HTMLTableRowElement) => number> = {
+      reach: (a, b) => num(b, 'reach') - num(a, 'reach'),
+      name: (a, b) => a.dataset.name!.localeCompare(b.dataset.name!),
+      door: (a, b) => num(a, 'door') - num(b, 'door') || num(b, 'reach') - num(a, 'reach'),
+      resolved: (a, b) => num(b, 'resolved') - num(a, 'resolved'),
+      open: (a, b) => {
+        const rank = (r: HTMLTableRowElement) => ({ open: 0, closed: 1 })[r.dataset.open ?? ''] ?? 2;
+        return rank(a) - rank(b) || num(b, 'reach') - num(a, 'reach');
+      },
+    };
+
+    sort.addEventListener('change', () => {
+      body.append(...rows.sort(ORDER[sort.value]));
+    });
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        industry = button.dataset.industry!;
+        for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
+        apply();
+      });
+    }
+    document.addEventListener('onhold:search', (event) => {
+      query = (event as CustomEvent<string>).detail.trim().toLowerCase();
+      apply();
+    });
+    document.querySelector('[data-clear]')!.addEventListener('click', () => {
+      industry = 'all';
+      query = '';
+      if (search) search.value = '';
+      for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.industry === 'all'));
+      apply();
+    });
+  </script>
+</Base>
+
+<style>
+  .head {
+    padding-block: var(--s-6) var(--s-5);
+  }
+  .head__live {
+    margin-top: var(--s-2);
+    font-size: var(--t-lead);
+  }
+
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3) var(--s-5);
+  }
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+    padding: 3px;
+    border-radius: 14px;
+    background: var(--ink-1);
+    border: 1px solid var(--line);
+  }
+  .seg__btn {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 11px;
+    background: none;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .seg__btn:hover {
+    color: var(--bone);
+    background: var(--ink-2);
+  }
+  .seg__btn[aria-pressed="true"] {
+    background: var(--bone);
+    color: var(--ink-0);
+  }
+  .sort {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-small);
+    font-weight: 600;
+  }
+  .sort__select {
+    width: auto;
+    min-height: 44px;
+    font-weight: 600;
+    background-color: var(--ink-1);
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin-block: var(--s-5) var(--s-3);
+    color: var(--bone-2);
+  }
+  .legend :global(.door) {
+    font-weight: 400;
+    font-size: var(--t-micro);
+    gap: 7px;
+  }
+
+  .chart-panel {
+    overflow: hidden;
+  }
+  .chart {
+    width: 100%;
+    border-collapse: collapse;
+    /* one column grid for header, rows and group labels */
+    table-layout: fixed;
+  }
+  .chart[hidden] {
+    display: none;
+  }
+  .col-name { width: 20%; }
+  .col-reach { width: 13%; }
+  .col-line { width: 25%; }
+  .col-sym { width: 6.75%; text-align: center; }
+  .col-reports { width: 15%; }
+
+  .chart__groups td {
+    padding: 12px 0 0;
+  }
+  .chart__group {
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+    font-weight: 600;
+    text-align: center;
+  }
+  .chart__group::after {
+    content: "";
+    display: block;
+    margin: 6px 10px 0;
+    border-top: 1px solid var(--ink-3);
+  }
+  .chart thead th {
+    padding: 8px 12px 12px;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    font-weight: 600;
+    text-align: left;
+    vertical-align: bottom;
+    line-height: 1.25;
+  }
+  .chart thead th.col-sym {
+    text-align: center;
+    padding-inline: 4px;
+  }
+  .chart tbody tr {
+    position: relative;
+    border-top: 1px solid var(--line);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .chart tbody tr:hover {
+    background: var(--ink-2);
+  }
+  .chart tbody tr[hidden] {
+    display: none;
+  }
+  .chart tbody th,
+  .chart tbody td {
+    padding: 13px 12px;
+    vertical-align: middle;
+    text-align: left;
+    font-weight: 400;
+  }
+  .chart tbody td.col-sym {
+    text-align: center;
+    padding-inline: 4px;
+  }
+  .chart thead th:first-child,
+  .chart tbody th {
+    padding-left: var(--s-5);
+  }
+  .chart tbody td.col-sym :global(.glyph) {
+    vertical-align: middle;
+  }
+  .chart__link {
+    display: block;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  /* the whole row is the target */
+  .chart__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .chart__link:focus-visible {
+    outline: none;
+  }
+  .chart tbody tr:has(.chart__link:focus-visible) {
+    outline: 2px solid var(--person);
+    outline-offset: -2px;
+  }
+  .chart__industry {
+    display: block;
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+  .reach {
+    display: grid;
+    grid-template-columns: 2.4ch 1fr;
+    align-items: center;
+    gap: 12px;
+    max-width: 130px;
+  }
+  .reach__score {
+    font-size: 1.3125rem;
+    text-align: right;
+  }
+  .reports {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 7px;
+  }
+  .reports .num {
+    font-size: var(--t-lead);
+  }
+  .reports__n {
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .chart :global(.line-status) {
+    display: block;
+    white-space: normal;
+  }
+  .chart :global(.status) {
+    white-space: normal;
+  }
+
+  .empty {
+    padding: var(--s-7) var(--s-5);
+    color: var(--bone-2);
+    text-align: center;
+  }
+  .link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bone);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .sample-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: var(--s-4);
+    max-width: 86ch;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .sample-note .sample {
+    margin-top: 2px;
+  }
+
+  .reading {
+    padding-block: var(--s-8) var(--s-8);
+  }
+  .reading__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5) var(--s-7);
+    margin-top: var(--s-5);
+    max-width: 960px;
+  }
+  .reading__list dt {
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .reading__list dd {
+    color: var(--bone-2);
+  }
+  .reading__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+
+  /* Small screens: each row becomes a card with the same symbol strip. */
+  @media (max-width: 900px) {
+    /* one row of filters that scrolls sideways, so the first company stays in view */
+    .head {
+      padding-block: var(--s-5) var(--s-4);
+    }
+    .head__live {
+      font-size: var(--t-body);
+    }
+    .toolbar {
+      gap: var(--s-2);
+    }
+    .seg {
+      flex-wrap: nowrap;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .seg__btn {
+      flex: none;
+    }
+    .chart,
+    .chart tbody,
+    .chart tbody tr {
+      display: block;
+    }
+    .chart thead {
+      display: none;
+    }
+    .chart tbody tr {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px 8px;
+      padding: var(--s-4);
+    }
+    .chart tbody tr:first-child {
+      border-top: 0;
+    }
+    .chart tbody th,
+    .chart tbody td {
+      display: block;
+      padding: 0;
+      width: auto;
+    }
+    .chart tbody th {
+      grid-column: 1 / 4;
+      padding: 0;
+    }
+    .chart tbody td.col-reach {
+      grid-column: 4;
+      grid-row: 1;
+      justify-self: end;
+    }
+    .reach {
+      grid-template-columns: auto;
+      justify-items: end;
+      gap: 4px;
+    }
+    .reach__rail {
+      width: 56px;
+    }
+    .reach__score {
+      font-size: 1.5rem;
+    }
+    .chart tbody td.col-line {
+      grid-column: 1 / -1;
+    }
+    .chart tbody td.col-sym {
+      display: grid;
+      justify-items: start;
+      gap: 5px;
+      text-align: left;
+    }
+    .chart tbody td.col-sym::before {
+      content: attr(data-label);
+      order: 2;
+      color: var(--bone-3);
+      font-size: 0.6875rem;
+      line-height: 1.2;
+    }
+    .chart tbody td.col-reports {
+      grid-column: 1 / -1;
+    }
+    .chart tbody td.col-reports::before {
+      content: "Reports resolved ";
+      color: var(--bone-3);
+      font-size: var(--t-micro);
+      margin-right: 6px;
+    }
+    .reading__list {
+      grid-template-columns: 1fr;
+    }
+    .sort {
+      width: 100%;
+    }
+    .sort__select {
+      flex: 1;
+    }
+  }
+</style>

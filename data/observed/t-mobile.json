@@ -1,0 +1,158 @@
+{
+  "slug": "t-mobile",
+  "runAt": "2026-12-23T05:33:59.541Z",
+  "pages": [
+    {
+      "url": "https://www.t-mobile.com/contact-us",
+      "finalUrl": "https://www.t-mobile.com/contact-us",
+      "fetchedAt": "2026-12-23T05:33:55.233Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | T-Mobile",
+      "contentHash": "e32308a76491edf0",
+      "phones": [
+        {
+          "number": "+18008662453",
+          "display": "800-866-2453",
+          "via": "tel-link",
+          "context": "1-800-T-MOBILE"
+        },
+        {
+          "number": "+18442221938",
+          "display": "844-222-1938",
+          "via": "tel-link",
+          "context": "Consumer Sales:1-844-222-1938T-Mobile For Business:1-833-800-0323"
+        },
+        {
+          "number": "+18338000323",
+          "display": "833-800-0323",
+          "via": "tel-link",
+          "context": "Consumer Sales:1-844-222-1938T-Mobile For Business:1-833-800-0323"
+        },
+        {
+          "number": "+18339833596",
+          "display": "833-983-3596",
+          "via": "tel-link",
+          "context": "5G Home Internet Sales:1-833-983-3596T-Mobile Fiber Sales:1-844-931-1830"
+        },
+        {
+          "number": "+18449311830",
+          "display": "844-931-1830",
+          "via": "tel-link",
+          "context": "5G Home Internet Sales:1-833-983-3596T-Mobile Fiber Sales:1-844-931-1830"
+        },
+        {
+          "number": "+18009378997",
+          "display": "800-937-8997",
+          "via": "tel-link",
+          "context": "Customer Service:Dial 611 from your T-Mobile phone or call: 1-800-937-8997T-Mobile 5G Home Internet Technical Support:1-844-275-9310T-Mobile Fiber Technical Support:1-844-783-4237"
+        },
+        {
+          "number": "+18442759310",
+          "display": "844-275-9310",
+          "via": "tel-link",
+          "context": "Customer Service:Dial 611 from your T-Mobile phone or call: 1-800-937-8997T-Mobile 5G Home Internet Technical Support:1-844-275-9310T-Mobile Fiber Technical Support:1-844-783-4237"
+        },
+        {
+          "number": "+18447834237",
+          "display": "844-783-4237",
+          "via": "tel-link",
+          "context": "Customer Service:Dial 611 from your T-Mobile phone or call: 1-800-937-8997T-Mobile 5G Home Internet Technical Support:1-844-275-9310T-Mobile Fiber Technical Support:1-844-783-4237"
+        },
+        {
+          "number": "+15059983793",
+          "display": "505-998-3793",
+          "via": "tel-link",
+          "context": "International Customer Service:1-505-998-3793"
+        },
+        {
+          "number": "+18772961018",
+          "display": "877-296-1018",
+          "via": "json-ld",
+          "context": "ContactPoint: customer service"
+        },
+        {
+          "number": "+18777460909",
+          "display": "877-746-0909",
+          "via": "json-ld",
+          "context": "ContactPoint: technical support"
+        },
+        {
+          "number": "+18774531304",
+          "display": "877-453-1304",
+          "via": "json-ld",
+          "context": "ContactPoint: bill payment"
+        }
+      ],
+      "hoursMentions": [
+        "Start with 24/7 support in the T-Life app.",
+        "Customer Care Representatives are available daily from 4 a.m."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.t-mobile.com/support/account/cancel-service",
+      "finalUrl": "https://www.t-mobile.com/support/account/cancel-service",
+      "fetchedAt": "2026-12-23T05:33:56.698Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Cancel service support | T-Mobile Support: Help with Devices, Plans, Billing & More",
+      "contentHash": "7fc6baaf8c87358a",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [
+        {
+          "vendor": "LivePerson",
+          "evidence": "&this.ovr.domain?this.ovr.domain:'lptag.liveperson.net')+'/tag/tag.js?site='+this.site);var o="
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.t-mobile.com/support",
+      "finalUrl": "https://www.t-mobile.com/support",
+      "fetchedAt": "2026-12-23T05:33:58.185Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "T-Mobile Support: Help with Devices, Plans, Billing & More",
+      "contentHash": "6f16cf4835bcf5eb",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [
+        {
+          "vendor": "LivePerson",
+          "evidence": "&this.ovr.domain?this.ovr.domain:'lptag.liveperson.net')+'/tag/tag.js?site='+this.site);var o="
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

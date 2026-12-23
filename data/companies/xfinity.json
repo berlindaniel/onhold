@@ -1,0 +1,248 @@
+{
+  "slug": "xfinity",
+  "name": "Comcast Xfinity",
+  "shortName": "Xfinity",
+  "industry": "telecom",
+  "domain": "xfinity.com",
+  "hq": "Philadelphia, PA",
+  "seeds": [
+    "https://www.xfinity.com/support/contact-us",
+    "https://www.xfinity.com/support/cancel-service",
+    "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
+    "https://www.xfinity.com/support/articles/accessibility-services"
+  ],
+  "datasets": { "cfpbCompany": null, "dotCarrier": null },
+  "summary": "Xfinity runs one main customer service line (1-800-XFINITY) and routes most digital contact through Xfinity Assistant, a virtual assistant on the web, in the app and by text that can pass a conversation to an agent. Cancellation is handled by phone, by a scheduled call or at a store.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18009346489",
+      "display": "1-800-934-6489",
+      "vanity": "1-800-XFINITY",
+      "primary": true,
+      "handles": ["Internet", "TV", "Home phone", "Billing", "Cancellations"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": true,
+      "humanRoute": null,
+      "sources": ["s1", "s4", "s6"]
+    },
+    {
+      "id": "xfinity-mobile",
+      "label": "Xfinity Mobile support",
+      "number": "+18889364968",
+      "display": "1-888-936-4968",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Xfinity Mobile billing", "Xfinity Mobile service questions"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s5"]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility Support Center",
+      "number": "+18552700379",
+      "display": "1-855-270-0379",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Accessibility features", "Accessible equipment", "Closed captioning"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "08:00", "close": "23:00" }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Xfinity's page tells callers to say \"accessibility\" or name the issue, such as \"large-button remote\".",
+      "callback": null,
+      "humanRoute": null,
+      "sources": ["s3"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Xfinity Assistant",
+    "surfaces": ["web", "app", "sms"],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Xfinity describes it as an always-on virtual assistant available online 24/7. If the issue is not fixed, it connects the customer with an agent for an online chat; agent hours are not published.",
+    "sources": ["s2", "s7"]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text Xfinity Assistant",
+      "value": "Text 266278",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Texts are answered by Xfinity Assistant. Texting \"Accessibility\" to the same number returns self-service accessibility help.",
+      "sources": ["s2", "s3"]
+    },
+    {
+      "type": "callback",
+      "label": "Schedule a call",
+      "value": null,
+      "url": "https://www.xfinity.com/support/cancel-service",
+      "staffedByPeople": null,
+      "note": "The cancellation page offers a scheduled call. A company representative on the Xfinity forum said callback requests are now mostly routed through Xfinity Assistant.",
+      "sources": ["s1", "s7"]
+    },
+    {
+      "type": "in_person",
+      "label": "Xfinity Stores",
+      "value": null,
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Service can be cancelled at an Xfinity Store. Select stores offer ASL interpreting and text-based help on request.",
+      "sources": ["s1", "s4"]
+    },
+    {
+      "type": "community",
+      "label": "Xfinity Community Forum",
+      "value": null,
+      "url": "https://forums.xfinity.com",
+      "staffedByPeople": true,
+      "note": "Accounts marked Official Employee reply in threads and ask customers to continue by direct message with the Xfinity Support account.",
+      "sources": ["s6", "s7"]
+    },
+    {
+      "type": "social",
+      "label": "Messenger, X and Reddit",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Xfinity support articles list Messenger, X and Reddit as help communities; the pages opened did not show account handles.",
+      "sources": ["s4"]
+    },
+    {
+      "type": "accessibility",
+      "label": "ASL Support Center (video)",
+      "value": null,
+      "url": "https://www.xfinity.com/support/articles/asl-help-videos",
+      "staffedByPeople": true,
+      "note": "ASL-fluent agents by video chat or videophone, Monday through Friday, 8 a.m. to 10 p.m. Eastern.",
+      "sources": ["s4"]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Xfinity says customers who are deaf, hard of hearing or have a speech disability can call 711 for customer service, and that it supports TTY/TDD.",
+      "sources": ["s4"]
+    },
+    {
+      "type": "email",
+      "label": "Accessibility team email",
+      "value": "accessibility@comcast.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s3"]
+    },
+    {
+      "type": "mail",
+      "label": "Executive Customer Relations",
+      "value": "Comcast, 1701 John F. Kennedy Blvd., Philadelphia, PA 19103-2838, Attention: Executive Customer Relations",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "The services agreement gives this address for problems a local office has not resolved.",
+      "sources": ["s8"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "contact",
+      "url": "https://www.xfinity.com/support/cancel-service",
+      "note": "Xfinity's cancellation page lists three ways: call 1-800-934-6489, schedule a call, or visit an Xfinity Store. The services agreement says an early termination fee may apply to services under a minimum term agreement.",
+      "sources": ["s1", "s8"]
+    },
+    {
+      "task": "refund",
+      "label": "Dispute a bill or request a credit",
+      "path": "contact",
+      "url": null,
+      "note": "The services agreement says customers must contact Xfinity within 120 days of the bill date to dispute a charge or request a credit. A pro rata credit for a service interruption must be requested within 120 days of the interruption.",
+      "sources": ["s8"]
+    },
+    {
+      "task": "change",
+      "label": "Change an Xfinity Mobile plan",
+      "path": "online",
+      "url": "https://www.xfinity.com/support/articles/upgrade-latest-xfinity-plan",
+      "note": "Xfinity Mobile plans can be switched in the Xfinity app or on the website. Xfinity says the switch usually takes less than an hour.",
+      "sources": ["s9"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a Notice of Dispute",
+      "path": "online",
+      "url": null,
+      "note": "The services agreement says a Notice of Dispute form from xfinity.com/nod can be mailed to Comcast's legal department or submitted electronically, and must be sent before either side starts arbitration.",
+      "sources": ["s8"]
+    }
+  ],
+  "automation": {
+    "summary": "Xfinity Assistant, a virtual assistant, answers first in chat on the web, in the app and by text, and can pass a conversation to an agent. Comcast has said it is adding AI tools from Cresta and Sierra to its service channels.",
+    "statements": [
+      {
+        "date": "2026-10-22",
+        "text": "On Comcast's Q3 2026 earnings call, CFO Jason Armstrong said that with the help of AI, customer service contact rates fell 20% and more than 30 million service interactions were eliminated year to date compared with 2025.",
+        "sources": ["s10", "s11"]
+      },
+      {
+        "date": "2026-10-22",
+        "text": "Comcast executive Steve Croney said the company launched an agentic front end from Cresta for its assisted channels to manage bot-to-human interactions, and is working with Sierra on bot-to-bot interactions.",
+        "sources": ["s11", "s10"]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026",
+      "value": 71,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": ["s12"]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (fiber) 2026: Xfinity Fiber",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": ["s12"]
+    }
+  ],
+  "sources": {
+    "s1": { "title": "Cancel Xfinity service", "url": "https://www.xfinity.com/support/cancel-service", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s2": { "title": "Get Help from Xfinity Assistant", "url": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s3": { "title": "Accessibility Support Center for Customers with Disabilities", "url": "https://www.xfinity.com/support/articles/accessibility-services", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Help and support in American Sign Language (ASL) and by text", "url": "https://www.xfinity.com/support/articles/asl-help-videos", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s5": { "title": "Xfinity Mobile and NOW Mobile Billing Disclosures", "url": "https://www.xfinity.com/policies/mobile/bill-disclosures", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s6": { "title": "Customer service phone number (forum thread with Official Employee replies)", "url": "https://forums.xfinity.com/conversations/customer-service/customer-service-phone-number/69c3b9655db00a70e7cda649", "publisher": "Xfinity Community Forum", "kind": "company", "checkedAt": "2026-12-23" },
+    "s7": { "title": "Customer call back option (forum thread with Official Employee replies)", "url": "https://forums.xfinity.com/conversations/customer-service/customer-call-back-option/69ff8160c30e8c2a1386d655", "publisher": "Xfinity Community Forum", "kind": "company", "checkedAt": "2026-12-23" },
+    "s8": { "title": "Xfinity Residential Services Agreement (Stnd 0426)", "url": "https://assets.xfinity.com/assets/dotcom/projects/cix-5055_xfinity-com-welcome-kit-legal/RSA_N1_042026.pdf", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s9": { "title": "How do I switch to the latest plan?", "url": "https://www.xfinity.com/support/articles/upgrade-latest-xfinity-plan", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s10": { "title": "Comcast drops more broadband subs as restructuring and layoffs loom", "url": "https://lightreading.com/cable-technology/comcast-drops-more-broadband-subs-as-restructuring-and-layoffs-loom", "publisher": "Light Reading", "kind": "press", "checkedAt": "2026-12-23" },
+    "s11": { "title": "Comcast touts customer service contact rates down 20% this year", "url": "https://www.customerexperiencedive.com/news/comcast-touts-customer-service-contact-rates-down-20-this-year/833786/", "publisher": "CX Dive", "kind": "press", "checkedAt": "2026-12-23" },
+    "s12": { "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" }
+  }
+}

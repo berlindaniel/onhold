@@ -1,0 +1,35 @@
+---
+/**
+ * One authored icon set: 24px grid, 1.9 stroke, round joins.
+ * The three front-door symbols are solid so they read at 15px.
+ */
+interface Props {
+  name: keyof typeof ICONS;
+}
+const ICONS = {
+  // what answers first
+  person: { solid: true, body: '<circle cx="12" cy="8.2" r="3.7"/><path d="M4.8 20c0-3.9 3.2-6.4 7.2-6.4s7.2 2.5 7.2 6.4a.6.6 0 0 1-.6.6H5.400a.6.6 0 0 1-.6-.6Z"/>' },
+  menu: { solid: true, body: '<circle cx="6.2" cy="6.2" r="1.9"/><circle cx="12" cy="6.2" r="1.9"/><circle cx="17.8" cy="6.2" r="1.9"/><circle cx="6.2" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="17.8" cy="12" r="1.9"/><circle cx="6.2" cy="17.8" r="1.9"/><circle cx="12" cy="17.8" r="1.9"/><circle cx="17.8" cy="17.8" r="1.9"/>' },
+  ai: { solid: true, body: '<path d="M12 2.5c.7 5.6 3.900 8.800 9.500 9.500-5.600.7-8.800 3.900-9.500 9.500-.7-5.600-3.900-8.800-9.500-9.500 5.600-.7 8.800-3.900 9.500-9.500Z"/>' },
+  unknown: { body: '<path d="M9 9.200a3.100 3.100 0 1 1 4.700 2.700c-1 .6-1.700 1.300-1.700 2.600"/><path d="M12 17.800v.2"/>' },
+  none: { body: '<path d="M7 12h10"/>' },
+  // yes, partly, no
+  yes: { body: '<path d="m5.500 12.600 4.200 4.200 8.800-9.600"/>' },
+  partial: { body: '<path d="M6 12h12"/><path d="M12 6v12" opacity=".35"/>' },
+  no: { body: '<path d="m7.500 7.500 9 9m0-9-9 9"/>' },
+  // interface
+  phone: { body: '<path d="M6.600 3.500h2.700l1.500 4.200-2 1.500a12 12 0 0 0 6 6l1.500-2 4.200 1.500v2.700a2 2 0 0 1-2.200 2A17 17 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200Z"/>' },
+  chat: { body: '<path d="M4.500 6.500a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6.500L7 20v-3.500h-.5a2 2 0 0 1-2-2Z"/>' },
+  search: { body: '<circle cx="11" cy="11" r="6.200"/><path d="m16 16 4 4"/>' },
+  out: { body: '<path d="M8 16 16.500 7.500M9.500 7.500h7v7"/>' },
+  copy: { body: '<rect x="8.500" y="8.500" width="11" height="11" rx="2.200"/><path d="M15.500 5.500v-1a1.500 1.500 0 0 0-1.500-1.500H5.500A1.500 1.500 0 0 0 4 4.500V13a1.500 1.500 0 0 0 1.500 1.500h1"/>' },
+  arrow: { body: '<path d="M5 12h14m-5.500-5.500L19 12l-5.500 5.500"/>' },
+  plus: { body: '<path d="M12 5.500v13M5.500 12h13"/>' },
+  clock: { body: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>' },
+  you: { body: '<circle cx="12" cy="12" r="3.200" fill="currentColor"/><circle cx="12" cy="12" r="8"/>' },
+} as const;
+const icon = ICONS[Astro.props.name] as { solid?: boolean; body: string };
+---
+{icon.solid
+  ? <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={icon.body} />
+  : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon.body} />}

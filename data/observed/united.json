@@ -1,0 +1,72 @@
+{
+  "slug": "united",
+  "runAt": "2026-12-23T05:34:04.434Z",
+  "pages": [
+    {
+      "url": "https://www.united.com/en/us/contact",
+      "finalUrl": "https://www.united.com/en/us/contact",
+      "fetchedAt": "2026-12-23T05:33:59.949Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": null,
+      "contentHash": "e3b0c44298fc1c14",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    },
+    {
+      "url": "https://www.united.com/en/us/fly/text-messaging.html",
+      "finalUrl": "https://www.united.com/en/us/fly/text-messaging.html",
+      "fetchedAt": "2026-12-23T05:34:01.556Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": null,
+      "contentHash": "e3b0c44298fc1c14",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    },
+    {
+      "url": "https://www.united.com/en/us/baggage/bag-help/",
+      "finalUrl": "https://www.united.com/en/us/baggage/bag-help/",
+      "fetchedAt": "2026-12-23T05:34:02.847Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": null,
+      "contentHash": "e3b0c44298fc1c14",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    }
+  ]
+}

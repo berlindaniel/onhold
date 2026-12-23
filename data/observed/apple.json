@@ -1,0 +1,190 @@
+{
+  "slug": "apple",
+  "runAt": "2026-12-23T05:33:03.024Z",
+  "pages": [
+    {
+      "url": "https://support.apple.com/en-us/106932",
+      "finalUrl": "https://support.apple.com/en-us/106932",
+      "fetchedAt": "2026-12-23T05:32:59.165Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Apple Support - Apple Support",
+      "contentHash": "40528d9a5a593508",
+      "phones": [
+        {
+          "number": "+18002633394",
+          "display": "800-263-3394",
+          "via": "text",
+          "context": "cal support number is not accessible by mobile phone. 00800 6002 7753 1-800-263-3394 Connect with American Sign Language support (English) Connect with Am"
+        },
+        {
+          "number": "+14006668800",
+          "display": "400-666-8800",
+          "via": "text",
+          "context": "lish) Connect with American Sign Language support (French) 800 380230 400-666-8800 Get technical support for Apple’s Accessibility features Many of thes"
+        },
+        {
+          "number": "+18008650853",
+          "display": "800-865-0853",
+          "via": "text",
+          "context": "twork providers. For more information, contact your network provider. 1-800-865-0853 (852) 2112-0099 Many of these phone numbers work only when dialed fro"
+        },
+        {
+          "number": "+18008449724",
+          "display": "800-844-9724",
+          "via": "text",
+          "context": "w paid and may be charged at the carrier's applicable rate. 800915904 800844 9724 (STC) 800850 0032 (Zain and Mobily) Many of these phone numbers work"
+        },
+        {
+          "number": "+18008500032",
+          "display": "800-850-0032",
+          "via": "text",
+          "context": "charged at the carrier's applicable rate. 800915904 800844 9724 (STC) 800850 0032 (Zain and Mobily) Many of these phone numbers work only when dialed f"
+        },
+        {
+          "number": "+18002752273",
+          "display": "800-275-2273",
+          "via": "text",
+          "context": "e’s Accessibility features Connect with British Sign Language support 1-800-275-2273 Get technical support for Apple’s Accessibility features Connect with"
+        },
+        {
+          "number": "+18008002775",
+          "display": "800-800-2775",
+          "via": "text",
+          "context": "with American Sign Language support Support for education customers: 1-800-800-2775 Support for Apple Business and Apple School Manager: 1-866-902-7144 A"
+        },
+        {
+          "number": "+18669027144",
+          "display": "866-902-7144",
+          "via": "text",
+          "context": ": 1-800-800-2775 Support for Apple Business and Apple School Manager: 1-866-902-7144 Apple Cash and person-to-person payments: 1-877-233-8552 (61) 1-300-3"
+        },
+        {
+          "number": "+18772338552",
+          "display": "877-233-8552",
+          "via": "text",
+          "context": "ool Manager: 1-866-902-7144 Apple Cash and person-to-person payments: 1-877-233-8552 (61) 1-300-321-456 Many of these phone numbers work only when dialed"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://support.apple.com/contact",
+      "finalUrl": "https://support.apple.com/contact",
+      "fetchedAt": "2026-12-23T05:32:59.884Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact - Official Apple Support",
+      "contentHash": "3a2924533eaab5c1",
+      "phones": [
+        {
+          "number": "+18002752273",
+          "display": "800-275-2273",
+          "via": "json-ld",
+          "context": "ContactPoint: technical support,customer service"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.apple.com/contact/",
+      "finalUrl": "https://www.apple.com/contact/",
+      "fetchedAt": "2026-12-23T05:33:01.519Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact - How to Contact Us - Apple",
+      "contentHash": "c84217fffc565579",
+      "phones": [
+        {
+          "number": "+18006927753",
+          "display": "800-692-7753",
+          "via": "tel-link",
+          "context": "Or call 1-800-MY-APPLE (1-800-692-7753)."
+        },
+        {
+          "number": "+18002752273",
+          "display": "800-275-2273",
+          "via": "json-ld",
+          "context": "ContactPoint: technical support"
+        },
+        {
+          "number": "+18005389696",
+          "display": "800-538-9696",
+          "via": "text",
+          "context": "ts United States Reseller Referral (Resellers, Trainers, Consultants) 1-800-538-9696 Canada Apple Store (Consumer and Education Individuals) 1-800-MY-APPL"
+        }
+      ],
+      "hoursMentions": [
+        "If you are buying on behalf of an educational institution, visit the Apple Store for Education Institutions or call 1–800–800–2775, 7 days a week from 9 AM to 6 PM central time7 days a week from 9:00 a.m."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://support.apple.com/en-us/111749",
+      "finalUrl": "https://support.apple.com/en-us/111749",
+      "fetchedAt": "2026-12-23T05:33:02.955Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to contact Apple for help with accessibility features - Apple Support",
+      "contentHash": "1eb7e28f12f4aceb",
+      "phones": [
+        {
+          "number": "+18772043930",
+          "display": "877-204-3930",
+          "via": "text",
+          "context": "g the telecommunications relay service of your choice. United States: 1-877-204-3930 (English only)United Kingdom: 0800 048 0754 (English only)Australia:"
+        },
+        {
+          "number": "+14006198141",
+          "display": "400-619-8141",
+          "via": "text",
+          "context": "lish only)Australia: (61) 1-300-365-083 (English only)China mainland: 400-619-8141 (Mandarin only) Provide feedback To request an accessibility enhancem"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

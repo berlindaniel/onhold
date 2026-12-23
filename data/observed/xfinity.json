@@ -1,0 +1,113 @@
+{
+  "slug": "xfinity",
+  "runAt": "2026-12-23T05:34:17.301Z",
+  "pages": [
+    {
+      "url": "https://www.xfinity.com/support/contact-us",
+      "finalUrl": "https://www.xfinity.com/support/contact-us",
+      "fetchedAt": "2026-12-23T05:34:11.031Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Xfinity Customer Service - Contact Us",
+      "contentHash": "47d2a515ef2f05b8",
+      "phones": [],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    },
+    {
+      "url": "https://www.xfinity.com/support/cancel-service",
+      "finalUrl": "https://www.xfinity.com/cancel",
+      "fetchedAt": "2026-12-23T05:34:12.490Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to Cancel, Pause, or Move your Xfinity Services",
+      "contentHash": "469e32554e181166",
+      "phones": [
+        {
+          "number": "+18009346489",
+          "display": "800-934-6489",
+          "via": "text",
+          "context": "finity service work better for you. If you need to cancel, call us at 1-800-934-6489, schedule a call or visit an Xfinity Store.It's easy to adjust your s"
+        }
+      ],
+      "hoursMentions": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
+      "finalUrl": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
+      "fetchedAt": "2026-12-23T05:34:15.127Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Get Help from Xfinity Assistant",
+      "contentHash": "ad79ea733815ce91",
+      "phones": [],
+      "hoursMentions": [
+        "Just chat with Xfinity Assistant to get help online 24/7.",
+        "Get 24/7 real-time support, pay your bill, view plan details, get outage updates, and more."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.xfinity.com/support/articles/accessibility-services",
+      "finalUrl": "https://www.xfinity.com/support/articles/accessibility-services",
+      "fetchedAt": "2026-12-23T05:34:16.123Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessibility Support Center for Customers with Disabilities",
+      "contentHash": "4bc7d737b646d476",
+      "phones": [
+        {
+          "number": "+18552700379",
+          "display": "855-270-0379",
+          "via": "text",
+          "context": "week, by: Accessible chat. Email — accessibility@comcast.com. Phone — 1-855-270-0379. Just say “accessibility” or the issue (e.g., “large-button remote,”"
+        }
+      ],
+      "hoursMentions": [
+        "Contact the Accessibility Support Center Contact the center 8:00 a.m.–11:00 p.m."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

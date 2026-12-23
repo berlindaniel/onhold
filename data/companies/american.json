@@ -1,0 +1,342 @@
+{
+  "slug": "american",
+  "name": "American Airlines",
+  "shortName": "American",
+  "industry": "airline",
+  "domain": "aa.com",
+  "hq": "Fort Worth, TX",
+  "seeds": [
+    "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
+    "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": "American Airlines"
+  },
+  "summary": "American runs an English reservations line for the U.S. and Canada around the clock and offers chat on aa.com and in its app, where a virtual assistant answers and live chat is available. The airline says customers can book, change or cancel trips online.",
+  "checkedAt": "2026-12-23",
+  "phones": [
+    {
+      "id": "reservations",
+      "label": "Reservations (U.S. and Canada)",
+      "number": "+18004337300",
+      "display": "800-433-7300",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Bookings",
+        "Ticket changes"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s14",
+        "s1"
+      ]
+    },
+    {
+      "id": "reservations-spanish",
+      "label": "Reservations in Spanish",
+      "number": "+18006333711",
+      "display": "800-633-3711",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Spanish"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "American's contact page offers answers \"24 / 7 with American's virtual assistant or chat with us live\" from a chat bubble on aa.com. The airline also describes chat in its app, and in June 2025 said it was testing a generative AI chat assistant for rebooking after weather disruptions.",
+    "sources": [
+      "s15",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "accessibility",
+      "label": "Relay service for hearing and speech impaired callers",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": true,
+      "note": "American says to dial 711 to be connected through the National Relay Service.",
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Topic-specific contact forms",
+      "value": null,
+      "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
+      "staffedByPeople": null,
+      "note": "American says to pick the form that fits the topic so the request reaches the right team.",
+      "sources": [
+        "s15"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@AmericanAir",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed in American's press-release contact line; the source does not say whether support requests are handled there.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": "Facebook.com/AmericanAirlines",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed in American's press-release contact line; the source does not say whether support requests are handled there.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Refund a ticket",
+      "path": "unknown",
+      "url": null,
+      "note": "When a refund is due, federal rules define a prompt refund as one made within 7 business days of the request for credit card purchases and within 20 calendar days for other forms of payment.",
+      "sources": [
+        "s11"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a flight",
+      "path": "online",
+      "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
+      "note": "American lists changing or canceling a trip among the manage-trip options in its app. During a January 2026 winter storm it said customers could reschedule on its mobile app, on aa.com or by calling Reservations.",
+      "sources": [
+        "s8",
+        "s1",
+        "s15"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a flight",
+      "path": "online",
+      "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
+      "note": "American lists canceling a trip among the manage-trip options in its app. Federal rules require airline customer service plans to let reservations be held at the quoted fare or cancelled without penalty for at least 24 hours when booked a week or more before departure.",
+      "sources": [
+        "s8",
+        "s9",
+        "s15"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Baggage claim",
+      "path": "unknown",
+      "url": null,
+      "note": "On domestic flights using large aircraft, federal rules bar airlines from limiting their liability for lost, damaged or delayed baggage to less than $4,700 per passenger.",
+      "sources": [
+        "s12"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "unknown",
+      "url": null,
+      "note": "Federal rules require airlines to acknowledge a written complaint within 30 days and send a substantive written response within 60 days.",
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "A virtual assistant answers in American's chat, with live chat alongside it. In 2025 the airline said it was testing a generative AI chat assistant to help customers rebook during weather disruptions.",
+    "statements": [
+      {
+        "date": "2021-03-17",
+        "text": "American said customers could use its app to interact with a virtual assistant or chat live with a customer care representative.",
+        "sources": [
+          "s4"
+        ]
+      },
+      {
+        "date": "2025-01-15",
+        "text": "In an article on its use of AI, American said the technology is focused on strengthening human decision making, not replacing it, and that generative AI could help customers self-serve online and in the app.",
+        "sources": [
+          "s6"
+        ]
+      },
+      {
+        "date": "2025-06-19",
+        "text": "American said it was testing a conversational chat assistant that uses generative AI to help customers rebook when weather delays or cancels a flight.",
+        "sources": [
+          "s5"
+        ]
+      },
+      {
+        "date": "2025-07-07",
+        "text": "Chief Digital and Information Officer Ganesh Jayaram told PYMNTS that American had embedded generative AI into its existing chatbot and wanted to enable self-service for customers.",
+        "sources": [
+          "s7"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Airlines 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s13"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "American makes continued progress in its recovery from Winter Storm Fern",
+      "url": "https://news.aa.com/news/news-details/2026/American-prepares-for-Winter-Storm-Fern-OPS-DIS-01/default.aspx",
+      "publisher": "American Airlines Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s2": {
+      "title": "Personalized and intuitive: Redesigned American Airlines mobile app focuses on making the journey as enjoyable as the destination",
+      "url": "https://news.aa.com/news/news-details/2025/Personalized-and-intuitive-Redesigned-American-Airlines-mobile-app-focuses-on-making-the-journey-as-enjoyable-as-the-destination-MKG-OTH-04/default.aspx",
+      "publisher": "American Airlines Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s3": {
+      "title": "10 Time-saving Tips for Travel: American Airlines offers customers tips to make travel more convenient",
+      "url": "https://news.aa.com/news/news-details/2023/10-Time-saving-Tips-for-Travel-American-Airlines-offers-customers-tips-to-make-travel-more-convenient-MKG-OTH-05/default.aspx",
+      "publisher": "American Airlines Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s4": {
+      "title": "American Airlines Revolutionizes the Travel Experience for Customers Returning to the Skies",
+      "url": "https://news.aa.com/news/news-details/2021/American-Airlines-Revolutionizes-the-Travel-Experience-for-Customers-Returning-to-the-Skies-OPS-DIS-03/default.aspx",
+      "publisher": "American Airlines Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s5": {
+      "title": "Technology is making travel even easier this summer",
+      "url": "https://news.aa.com/news/news-details/2025/Technology-is-making-travel-even-easier-this-summer-MKG-OTH-06/default.aspx",
+      "publisher": "American Airlines Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s6": {
+      "title": "Artificial intelligence at American",
+      "url": "https://news.aa.com/news/news-details/2025/Artificial-intelligence-at-American-CORP-OTH-01/default.aspx",
+      "publisher": "American Airlines Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s7": {
+      "title": "American Airlines Uses AI to Predict Missed Flights",
+      "url": "https://www.pymnts.com/news/artificial-intelligence/2025/american-airlines-uses-ai-to-digitally-transform-travel/",
+      "publisher": "PYMNTS",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s8": {
+      "title": "American's digital upgrades put more control at customers' fingertips",
+      "url": "https://news.aa.com/news/news-details/2026/Americans-digital-upgrades-put-more-control-at-customers-fingertips-MKG-OTH-04/default.aspx",
+      "publisher": "American Airlines Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s9": {
+      "title": "14 CFR 259.5 Customer Service Plan",
+      "url": "https://www.law.cornell.edu/cfr/text/14/259.5",
+      "publisher": "U.S. Department of Transportation regulation, text hosted by Cornell Legal Information Institute",
+      "kind": "regulator",
+      "checkedAt": "2026-12-23"
+    },
+    "s10": {
+      "title": "14 CFR 259.7 Response to consumer problems",
+      "url": "https://www.law.cornell.edu/cfr/text/14/259.7",
+      "publisher": "U.S. Department of Transportation regulation, text hosted by Cornell Legal Information Institute",
+      "kind": "regulator",
+      "checkedAt": "2026-12-23"
+    },
+    "s11": {
+      "title": "14 CFR 260.2 Definitions (prompt refund)",
+      "url": "https://www.law.cornell.edu/cfr/text/14/260.2",
+      "publisher": "U.S. Department of Transportation regulation, text hosted by Cornell Legal Information Institute",
+      "kind": "regulator",
+      "checkedAt": "2026-12-23"
+    },
+    "s12": {
+      "title": "14 CFR 254.4 Carrier liability",
+      "url": "https://www.law.cornell.edu/cfr/text/14/254.4",
+      "publisher": "U.S. Department of Transportation regulation, text hosted by Cornell Legal Information Institute",
+      "kind": "regulator",
+      "checkedAt": "2026-12-23"
+    },
+    "s13": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-23"
+    },
+    "s14": {
+      "title": "Reservations and ticket changes",
+      "url": "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s15": {
+      "title": "Contact American customer support",
+      "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    }
+  }
+}

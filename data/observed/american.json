@@ -1,0 +1,171 @@
+{
+  "slug": "american",
+  "runAt": "2026-12-23T05:32:58.254Z",
+  "pages": [
+    {
+      "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
+      "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/american-customer-service.html",
+      "fetchedAt": "2026-12-23T05:32:54.548Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact American customer support | American Airlines",
+      "contentHash": "938bf2bb4301bddc",
+      "phones": [],
+      "hoursMentions": [
+        "Get quick answers to your travel questions 24 / 7 with American’s virtual assistant or chat with us live."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp",
+      "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/reservations-and-ticket-changes.html",
+      "fetchedAt": "2026-12-23T05:32:56.723Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Reservations and ticket changes | American Airlines",
+      "contentHash": "5895052910a6a370",
+      "phones": [
+        {
+          "number": "+18004337300",
+          "display": "800-433-7300",
+          "via": "tel-link",
+          "context": "800-433-7300"
+        },
+        {
+          "number": "+18006333711",
+          "display": "800-633-3711",
+          "via": "tel-link",
+          "context": "800-633-3711"
+        },
+        {
+          "number": "+18007568613",
+          "display": "800-756-8613",
+          "via": "tel-link",
+          "context": "800-756-8613"
+        },
+        {
+          "number": "+18668248717",
+          "display": "866-824-8717",
+          "via": "tel-link",
+          "context": "866-824-8717"
+        },
+        {
+          "number": "+18002370027",
+          "display": "800-237-0027",
+          "via": "tel-link",
+          "context": "800-237-0027"
+        },
+        {
+          "number": "+18004928095",
+          "display": "800-492-8095",
+          "via": "tel-link",
+          "context": "800-492-8095"
+        },
+        {
+          "number": "+14008187333",
+          "display": "400-818-7333",
+          "via": "text",
+          "context": "anese: 24 hoursKorean: 10 a.m. – 7 p.m. (AET)Mandarin: 24 hours China 400-818-7333 Mandarin Chinese: 24 hoursEnglish: 24 hours Hong Kong 3057-9197 Manda"
+        },
+        {
+          "number": "+18007440006",
+          "display": "800-744-0006",
+          "via": "text",
+          "context": "da This content can be expanded Country Phone Hours (local) Anguilla* 800-744-0006 24 hours Antigua* 800-744-0006 24 hours Aruba 297-582-2700 24 hours B"
+        },
+        {
+          "number": "+12975822700",
+          "display": "297-582-2700",
+          "via": "text",
+          "context": "Anguilla* 800-744-0006 24 hours Antigua* 800-744-0006 24 hours Aruba 297-582-2700 24 hours Bahamas* 800-433-7300 24 hours Barbados* 800-744-0006 24 hou"
+        },
+        {
+          "number": "+14412931420",
+          "display": "441-293-1420",
+          "via": "text",
+          "context": "hamas* 800-433-7300 24 hours Barbados* 800-744-0006 24 hours Bermuda* 441-293-1420 24 hours Bonaire* 599-796-9962 24 hours Cuba* 0800-22737 24 hours Cur"
+        },
+        {
+          "number": "+15997969962",
+          "display": "599-796-9962",
+          "via": "text",
+          "context": "rbados* 800-744-0006 24 hours Bermuda* 441-293-1420 24 hours Bonaire* 599-796-9962 24 hours Cuba* 0800-22737 24 hours Curacao* 599-9-869-5707 24 hours D"
+        },
+        {
+          "number": "+18292001161",
+          "display": "829-200-1161",
+          "via": "text",
+          "context": "869-5707 24 hours Dominica* 800-744-0006 24 hours Dominican Republic* 1-829-200-1161 24 hours Grand Cayman* 800-744-0006 24 hours Grenada* 800-744-0006 24"
+        },
+        {
+          "number": "+18009814757",
+          "display": "800-981-4757",
+          "via": "text",
+          "context": "-2996-6000 9 a.m. – 6 p.m. Jamaica* 800-744-0006 24 hours Puerto Rico 800-981-4757 24 hours St. Kitts* 800-744-0006 24 hours St. Lucia* 800-744-0006 24"
+        },
+        {
+          "number": "+17215810145",
+          "display": "721-581-0145",
+          "via": "text",
+          "context": "* 800-744-0006 24 hours St. Lucia* 800-744-0006 24 hours St. Maarten* 1-721-581-0145 24 hours St. Vincent* 800-744-0006 24 hours Trinidad* 868-821-6000 24"
+        },
+        {
+          "number": "+18688216000",
+          "display": "868-821-6000",
+          "via": "text",
+          "context": "1-721-581-0145 24 hours St. Vincent* 800-744-0006 24 hours Trinidad* 868-821-6000 24 hours Turks and Caicos* 800-744-0006 24 hours *Ticketing charges a"
+        },
+        {
+          "number": "+18009046000",
+          "display": "800-904-6000",
+          "via": "text",
+          "context": "as 800-2512-4692 24 hours Mexico* Mexico City: 55-5209-1400Toll free: 800-904-6000 24 hours Nicaragua* 7513-7318 24 hours Panama* 269-6022 24 hours Para"
+        },
+        {
+          "number": "+18008500685",
+          "display": "800-850-0685",
+          "via": "text",
+          "context": "English: 24 hours Qatar 00800-100-669 English: 24 hours Saudi Arabia 800-850-0685(Etihad Atheeb / GO Telecom fixed lines, Mobily & Zain mobile networks"
+        },
+        {
+          "number": "+18008440652",
+          "display": "800-844-0652",
+          "via": "text",
+          "context": "Etihad Atheeb / GO Telecom fixed lines, Mobily & Zain mobile networks)800-844-0652(Saudi Telecom Company fixed and mobile networks) English: 24 hours Un"
+        }
+      ],
+      "hoursMentions": [
+        "– 10 a.m.Monday – Friday:7 a.m.",
+        "German:Monday – Friday8 a.m.",
+        "– 6 p.m.Saturday – Sunday9 a.m.",
+        "French:Monday – Friday8 a.m.",
+        "Italian / English:Monday – Friday8 a.m.",
+        "Portuguese:Monday – Friday7 a.m.",
+        "– 5 p.m.Saturday – Sunday8 a.m.",
+        "German / French / Italian:Monday – Friday8 a.m.",
+        "Hebrew:Sunday – Thursday9 a.m."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}
