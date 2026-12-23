@@ -8,6 +8,7 @@ import { ROUTE_TIERS, STAFFED_SHOWN } from '../lib/guide.ts';
 import { CATEGORY, METHOD, WAY } from '../lib/labels.ts';
 import { MEASURES, WAIT_SCALE } from '../lib/measures.ts';
 import { RANGES, SERIES, WINDOW } from '../lib/trend.ts';
+import { WAIT_POOR } from '../lib/scale.ts';
 import { DAY_CAP, MIN_REQUEST_N, MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 
@@ -152,6 +153,8 @@ const withDot = all.filter((c) => c.record?.dot).length;
                 </div>
               ))}
               <div><dt>Rating scale</dt><dd>1 = poor. 5 = excellent.</dd></div>
+              <div><dt>Bar color</dt><dd>Red = poor. Amber = middle. Green = good.</dd></div>
+              <div><dt>Speed color</dt><dd>0 min = green. {WAIT_POOR / 2} min = amber. {WAIT_POOR} min or more = red.</dd></div>
               <div><dt>Quality value</dt><dd>Mean of Overall ratings</dd></div>
               <div><dt>Speed value</dt><dd>Median minutes to agent. Bar limit {WAIT_SCALE} minutes.</dd></div>
               <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} counted reports on {MIN_SCORE_DAYS} days</dd></div>
