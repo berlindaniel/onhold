@@ -36,8 +36,8 @@ const HELP = {
 };
 
 /** The owner's words. The one place on the site that speaks in sentences. */
-const HEADLINE = 'Hold customer service to a higher standard';
-const INTRO = 'Compare major brands on availability, speed, quality, and other customer support success measures. Get help with finding the most direct route to a human and interactive guides to help solve common problems. Contribute your own experiences to improve Onhold’s data and help protect consumers.';
+const HEADLINE = 'Customer service simplified';
+const INTRO = 'We help streamline your experience with major brands, from finding the right resource to sharing feedback to hold them accountable';
 
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
@@ -70,11 +70,6 @@ const rows = all.map((c) => {
     </header>
 
     <div class="board" data-board>
-      <div class="find">
-        <label class="visually-hidden" for="find">Search companies</label>
-        <span class="find__icon"><Icon name="search" /></span>
-        <input class="field find__input" id="find" type="search" placeholder="Search companies" autocomplete="off" spellcheck="false" aria-controls="chart" data-find />
-      </div>
       <div class="dock">
         <div class="seg" role="group" aria-label="Industry">
           <button type="button" class="seg__btn" data-industry="all" aria-pressed="true">All</button>
@@ -101,7 +96,15 @@ const rows = all.map((c) => {
         <colgroup><col class="index__first" /><col span="5" /></colgroup>
         <thead>
           <tr>
-            <th scope="col" data-sort="text"><button type="button" class="sorthead">Company</button></th>
+            <th scope="col" data-sort="text">
+              <span class="find">
+                <button type="button" class="sorthead">Company</button>
+                <span class="find__field">
+                  <span class="find__icon"><Icon name="search" /></span>
+                  <input class="field find__input" type="search" placeholder="Search" aria-label="Search companies" autocomplete="off" spellcheck="false" aria-controls="chart" data-find />
+                </span>
+              </span>
+            </th>
             <th scope="col" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead" aria-describedby="help-availability">Availability Score</button><Help id="help-availability" text={HELP.availability} /></th>
             {(['speed', 'quality'] as const).map((id) => (
               anyReal
@@ -125,7 +128,7 @@ const rows = all.map((c) => {
                   <a class="index__link" data-part="company-name" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
                 </span>
               </th>
-              <td data-label="Availability" data-v={c.reach.score}><Measure value={m.availability} compact part="availability" /></td>
+              <td data-label="Availability Score" data-v={c.reach.score}><Measure value={m.availability} compact part="availability" /></td>
               <td data-label="Speed" data-v={m.speed.value ?? ''}>
                 <Measure value={m.speed} compact part="speed" />
                 {m.speed.sample && <span class="sample index__tag">Sample</span>}
@@ -213,7 +216,6 @@ const rows = all.map((c) => {
         if (hit) shown++;
       }
       empty.hidden = shown > 0;
-      table.hidden = shown === 0;
       toFirstRow();
       move();
     }
@@ -537,13 +539,18 @@ const rows = all.map((c) => {
     display: none;
   }
   .find {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .find__field {
     position: relative;
-    max-width: 420px;
-    margin: 0 auto;
+    flex: 1;
+    min-width: 0;
   }
   .find__icon {
     position: absolute;
-    left: 18px;
+    left: 14px;
     top: 50%;
     translate: 0 -50%;
     display: flex;
@@ -551,11 +558,14 @@ const rows = all.map((c) => {
     pointer-events: none;
   }
   .find__icon :global(svg) {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
   .find__input {
-    padding-left: 48px;
+    width: 100%;
+    min-height: 40px;
+    padding-left: 38px;
+    font-size: var(--t-small);
   }
   .index thead th:hover :global(.help),
   .index thead th:focus-within :global(.help) {
@@ -567,6 +577,9 @@ const rows = all.map((c) => {
     visibility: hidden;
   }
 
+  .index thead .sorthead {
+    white-space: nowrap;
+  }
   .index__first {
     width: 24%;
   }
@@ -667,14 +680,21 @@ const rows = all.map((c) => {
       margin-bottom: var(--s-2);
     }
     .index,
+    .index thead,
+    .index thead tr,
+    .index thead th:first-child,
     .index tbody {
       display: block;
     }
-    .index thead {
-      display: block;
+    .index thead th:first-child {
+      padding: 0 0 var(--s-3);
+      border: 0;
+    }
+    .index thead th:not(:first-child) {
       position: absolute;
       width: 1px;
       height: 1px;
+      padding: 0;
       overflow: hidden;
       clip-path: inset(50%);
     }
@@ -745,6 +765,10 @@ const rows = all.map((c) => {
   @media (max-width: 480px) {
     .index tbody tr {
       padding: var(--s-4);
+    }
+    /* "Availability Score" takes two lines here: the three figures still line up */
+    .index tbody td:nth-of-type(-n + 3)::before {
+      min-height: 3em;
     }
     .index__route .disc {
       width: 38px;

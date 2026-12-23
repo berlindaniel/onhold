@@ -11,7 +11,7 @@ Onhold is a stats-first record of customer support. For each company it shows:
   changes and cancellations done. Each fact cites its source.
 - **What answers first**: a person, a scripted menu, or an AI assistant, on the phone and in chat.
 - **Public record**: official complaint data where a regulator publishes it (CFPB today).
-- **Measures**: Availability (0 to 100, from cited facts), Speed (median wait for an agent) and Quality (mean rating), the last two from consumer reports.
+- **Measures**: Availability Score (0 to 100, from cited facts), Speed (median wait for an agent) and Quality (mean rating), the last two from consumer reports.
 - **Customer reports**: single support contacts, rated 1 to 5 on six dimensions, with how much was automated and how it ended. Charted per company and listed newest first.
 - **Guide**: the documented routes to an agent, most direct first, by fixed rules (`src/lib/guide.ts`), and one entry per common request with its method, deadlines and fees.
 
