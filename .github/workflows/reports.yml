@@ -1,7 +1,8 @@
 name: Reports
 
 # Intake: when an issue titled "Report: ..." is opened or edited, check that it parses and label it.
-# Publish: when a maintainer adds the "report:approved" label, write it into data/reports/ and redeploy.
+# Publish: when a maintainer adds the "report:approved" label, check it for signs of fake reporting,
+# write it into data/reports/ and redeploy. A flagged report also needs the "report:checked" label.
 on:
   issues:
     types: [opened, edited, labeled]
@@ -9,14 +10,15 @@ on:
 # Least privilege: each job asks for what it needs.
 permissions: {}
 
-concurrency:
-  group: reports
-  cancel-in-progress: false
-
 jobs:
   intake:
+    # Per issue, so a flood of issues cannot push another reporter's run out of the queue.
+    concurrency:
+      group: report-${{ github.event.issue.number }}
+      cancel-in-progress: true
+    # Off once the backend is online: GitHub reports have no bot test or email confirmation.
     if: >-
-      (github.event.action == 'opened' || github.event.action == 'edited') &&
+      vars.PUBLIC_SUPABASE_URL == '' && (github.event.action == 'opened' || github.event.action == 'edited') &&
       startsWith(github.event.issue.title, 'Report:')
     runs-on: ubuntu-latest
     permissions:
@@ -45,16 +47,32 @@ jobs:
             echo "ok=false" >> "$GITHUB_OUTPUT"
           fi
           cat result.txt
+      - name: Look for signs of fake reporting
+        if: steps.parse.outputs.ok == 'true'
+        id: check
+        # If the check itself breaks, the report still gets its labels, including "closer look".
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node pipeline/check-issue.ts
       - name: Label and reply
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.issue.number }}
           OK: ${{ steps.parse.outputs.ok }}
           ACTION: ${{ github.event.action }}
+          FLAGGED: ${{ steps.check.outputs.flagged }}
         run: |
           gh label create "report:pending" --color FFD447 --description "Report waiting for review" --force
           gh label create "report:approved" --color 4FE08D --description "Report approved for publishing" --force
           gh label create "report:needs-fix" --color FF8073 --description "Report could not be read" --force
+          gh label create "report:check" --color FBCA04 --description "Closer look needed: see the workflow run summary" --force
+          gh label create "report:checked" --color C5DEF5 --description "Flags reviewed by a maintainer" --force
+          # An edit undoes earlier decisions: they were about the old text.
+          for label in report:approved report:checked; do gh issue edit "$NUMBER" --remove-label "$label" || true; done
+          if [ "$OK" = "true" ] && [ "$FLAGGED" != "false" ]; then gh issue edit "$NUMBER" --add-label "report:check"; else gh issue edit "$NUMBER" --remove-label "report:check" || true; fi
           if [ "$OK" = "true" ]; then
             gh issue edit "$NUMBER" --add-label "report:pending" --remove-label "report:needs-fix" || gh issue edit "$NUMBER" --add-label "report:pending"
             if [ "$ACTION" = "opened" ]; then
@@ -73,6 +91,9 @@ jobs:
           fi
 
   publish:
+    concurrency:
+      group: report-publish
+      cancel-in-progress: false
     if: github.event.action == 'labeled' && github.event.label.name == 'report:approved'
     runs-on: ubuntu-latest
     permissions:
@@ -89,6 +110,18 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Look for signs of fake reporting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: node pipeline/check-issue.ts --publish
+      - name: Take the approval back if the check stopped it
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label "report:approved"
       - name: Write the report into data/reports
         env:
           ISSUE_BODY: ${{ github.event.issue.body }}

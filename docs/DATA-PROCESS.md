@@ -113,26 +113,28 @@ node pipeline/ingest-report.ts --dry-run --file path/to/issue-body.md
 
 Built and tested locally. Nothing is deployed: the live site still sends reports through GitHub issues, and
 does so whenever `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` are unset at build time. GitHub reports skip steps 1 and 2
-and have none of the checks below except the score limits.
+and have their own checks, listed under "Reports through GitHub".
 
 1. The form sends the report to the `submit-report` function (`supabase/functions/`). It checks Cloudflare Turnstile
    and the email address, then calls `receive_report()`, which the public cannot call. The database checks every field
-   again, limits one network address to 5 reports an hour and the whole site to 300, and stores the report as
-   `unconfirmed`.
-2. The sender gets a link and presses Confirm. The report becomes `pending`. Without that it is deleted after 48 hours.
+   again, applies the limits in `intake.limits`, and stores the report as `unconfirmed`.
+2. The sender gets an email that lists what was reported, with a link. Confirm makes the report `pending`. "Not my
+   report" deletes it and stops further mail to that address for a year. Without that it is deleted after 48 hours.
    A second report by the same person about the same company within 30 days is stored as `rejected`.
-   `pnpm review-reports` lists pending reports with reasons for a closer look (below), and flags emails, long numbers
-   and links in comments. A maintainer runs it again with `publish <id>` or `reject <id>`; flagged reports also need
+   `pnpm review-reports` lists pending reports with every value that moves a score, reasons for a closer look (below),
+   and each company's waiting reports against its published ones. It also flags emails, long numbers and links in
+   comments. A maintainer runs it again with `publish <id>` or `reject <id>`; flagged reports also need
    `--flagged`.
 3. `pnpm snapshot`, meant to run once a day, writes one row per company to `company_snapshots`: Availability from the
    cited facts, and wait, quality, agent share and resolved rate from the published reports of the last 30 days.
-   Earlier days are never rewritten. Raise `SCORING_VERSION` when a scoring rule changes.
+   Earlier days are only changed when a published report is
+   rejected later: its effect is taken out of them. Raise `SCORING_VERSION` when a scoring rule changes.
 4. `pnpm pull-reports` copies published reports and snapshots into `data/`, and the next build shows them.
 
 **What is stored.** One row per contact, in typed columns: company, date, hour, request, channel, automation share,
 wait, access method, result, contacts, total time, fees, six ratings, comment. No name, email or address. A
-separate private table holds a keyed hash of the email address and a hash of the network address with a salt that
-changes daily. The salt is deleted after two days and the rows after 90. The email address itself is only passed to the
+separate private table holds keyed hashes of the email address and of its domain (not for big mail providers), and a
+hash of the network address with a salt that changes daily. The salt is deleted after about three days and the rows after 90. The email address itself is only passed to the
 mail service, which may keep its own log.
 
 **Who can do what.** The public key can confirm a report with its link and read published reports, companies and snapshots. The
@@ -146,22 +148,58 @@ secret key can moderate and take snapshots. `pnpm test:backend` checks this.
 
 | Measure | Rule | Defined in |
 | --- | --- | --- |
+| Network address | 5 reports an hour; an IPv6 /64 counts as one address | `submit-report`, `receive_report()` |
 | Bot test | Turnstile, checked on the server | `submit-report` |
-| One person, one report | per company per 30 days; +tags and Gmail dots ignored | `confirm_report()` |
-| Email flooding | 3 confirmation emails per person per day | `receive_report()` |
-| Flag: burst | 6 or more reports on a company in a day, and 3 times its 28-day average | `review_queue()` |
-| Flag: copied comment | over 60% similar to another comment from the last 90 days | `review_queue()` |
+| One person, one report | per company per 30 days; +tags and Gmail, Proton and Fastmail variations ignored | `confirm_report()` |
+| Email flooding | 3 confirmation emails per person per day; "Not my report" blocks the address | `receive_report()`, `decline_report()` |
+| Site-wide limit | 300 emails an hour and 1000 a day | `intake.limits` |
+| Flag: burst | 6 or more reports on a company in a day, and 3 times its daily average of published reports | `review_queue()` |
+| Flag: rising volume | 20 or more in 28 days, and 3 times the published reports of the 28 days before | `review_queue()` |
+| Flag: copied comment | over 60% similar to another comment from the last 90 days, rejected ones included | `confirm_report()` |
+| Flag: scores do not match | overall rating 2 or more away from the mean of access, speed and resolution | `review_queue()` |
+| Flag: unusual wait | 240 minutes or more, or 0 by phone | `review_queue()` |
+| Flag: alias email | forwarding services such as duck.com | `submit-report` |
 | Flag: shared network | 3 or more people, same company, same address, same day | `review_queue()` |
-| Flag: identical extreme scores | 3 or more all-1 or all-5 reports in 7 days from people with no published report | `review_queue()` |
+| Flag: identical extreme scores | 3 or more all-1 or all-5 reports in 7 days | `review_queue()` |
+| Flag: listed company email | sent from a company's own staff domain (`pipeline/lib/staff-domains.ts`) | `receive_report()` |
+| Flag: shared email domain | 3 or more people, same company, same private email domain | `review_queue()` |
+| Flag: earlier report rejected | same person, any company, last 90 days | `review_queue()` |
 | Flag: disposable email | public list of about 12,700 domains (CC0) | `submit-report` |
-| Score minimum | 10 counted reports; sample data is shown until then | `MIN_SCORE_N`, `window_stats()` |
+| Score minimum | 10 counted reports, received on 7 different days; sample data is shown until then | `MIN_SCORE_N`, `MIN_SCORE_DAYS`, `window_stats()` |
 | Daily limit | 5 full-weight reports per company per day; more share that weight | `DAY_CAP`, `window_stats()` |
 
 A flag is a reason to look, not proof. A patient group with many real people and mailboxes can still get reports through.
 
-**Before it goes live:** real Turnstile keys, a mail service with a verified sender domain, a random `EMAIL_HASH_KEY`
-(all listed in `supabase/functions/submit-report/index.ts`), a privacy notice, a check that the host sets
-`cf-connecting-ip` itself (the rate limit trusts it), and a daily schedule for the snapshot and pull.
+### Reports through GitHub
+
+Used until the backend is online. `.github/workflows/reports.yml` runs `pipeline/check-issue.ts` when a report comes in
+and again when a maintainer adds `report:approved`. Results are in the workflow run summary.
+
+- Never published: a second report by the same account about the same company within 30 days, and a report edited in
+  the last 10 minutes (it may not be the text the maintainer read; approve again later).
+- Published only with the label `report:checked` as well: new account (under 30 days), burst, copied comment, identical
+  extreme scores, several waiting reports by one account.
+- An edit removes earlier approvals.
+
+### Going online
+
+1. **Supabase:** create a project. Then `pnpm exec supabase link` and `pnpm exec supabase db push`.
+2. **Turnstile:** create a widget for the site's hostname in the Cloudflare dashboard. It gives a site key and a secret key.
+3. **Resend:** verify a domain to send from and create an API key with sending access only. Set `all_day` in
+   `intake.limits` below the plan's daily quota (`update intake.limits set all_day = 90;` in the SQL editor for a quota of 100).
+4. **Function settings:** put `SITE_URLS`, `TURNSTILE_SECRET_KEY`, `EMAIL_HASH_KEY`, `MAIL_FROM` and `RESEND_API_KEY` in a
+   git-ignored file such as `supabase/functions/.env.production`, then
+   `pnpm exec supabase secrets set --env-file supabase/functions/.env.production` and
+   `pnpm exec supabase functions deploy submit-report`. Make the hash key with `openssl rand -hex 32`.
+5. **First snapshot:** `pnpm snapshot` with the hosted address and secret key in the environment.
+6. **Check:** `pnpm check-backend https://berlindaniel.github.io/onhold/` with the hosted address and public key.
+7. **GitHub:** add the repository variables `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY` and `PUBLIC_TURNSTILE_SITE_KEY`, and the
+   secret `SUPABASE_SECRET_KEY`. Run the deploy workflow. `backend.yml` then takes a snapshot every day.
+8. **By hand:** send one report from a phone on mobile data and one from a computer. In the Supabase SQL editor,
+   `select count(distinct network) from intake.senders` must give 2. If it gives 1, the rate limit sees a proxy and not the visitor.
+
+From then on GitHub reports are no longer read. Remove `.github/ISSUE_TEMPLATE/report.yml` as well. To go back, delete the
+three variables and deploy.
 
 ## Sample reports
 
@@ -173,7 +211,7 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
   differences between companies are noise. The route to a person is dealt in fixed shares too, so no
   sample suggests a trick that works at one company.
 - Every record has `sample: true`. The site tags every figure built from them.
-- A company's sample reports are ignored once 10 real reports count (`MIN_SCORE_N`). Until then its real reports are not shown.
+- A company's sample reports are ignored once 10 real reports count and came in on 7 days (`MIN_SCORE_N`, `MIN_SCORE_DAYS`). Until then its real reports are not shown.
 - `pnpm sample-reports --clear` deletes them all.
 
 ## Scores

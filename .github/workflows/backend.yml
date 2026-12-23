@@ -1,0 +1,49 @@
+name: Daily snapshot
+
+# Records each company's figures for the day, copies published reports into data/ and redeploys.
+# Does nothing until the PUBLIC_SUPABASE_URL repository variable is set.
+on:
+  schedule:
+    - cron: '41 23 * * *' # 23:41 UTC, so the day is nearly complete
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: report-publish
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    if: vars.PUBLIC_SUPABASE_URL != ''
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Take the snapshot
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node pipeline/snapshot.ts
+      - run: node pipeline/pull-reports.ts
+      - run: pnpm validate
+      - name: Commit and redeploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/reports data/snapshots 2>/dev/null || git add data/snapshots
+          if git diff --cached --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(data): snapshot $(date -u +%Y-%m-%d)"
+          git push
+          gh workflow run deploy.yml --ref main

@@ -198,15 +198,19 @@ function quantile(sorted: number[], q: number): number {
 
 /** No figure is shown for a company below this many counted reports. */
 export const MIN_SCORE_N = 10;
+/** ...and they must have come in on this many different days, so that a short campaign cannot make a score. */
+export const MIN_SCORE_DAYS = 7;
 /** This many reports about one company count in full per day. More than that share the same total weight. */
 export const DAY_CAP = 5;
 
+export const receivedOn = (r: Report) => r.receivedOn ?? r.date;
+export const reportDays = (reports: Report[]) => new Set(reports.map(receivedOn)).size;
+
 /** Weight of each report, so that one busy day cannot decide a score. Keep in step with intake.window_stats(). */
 export function dayWeights(reports: Report[]): Map<Report, number> {
-  const day = (r: Report) => r.receivedOn ?? r.date;
   const perDay = new Map<string, number>();
-  for (const r of reports) perDay.set(day(r), (perDay.get(day(r)) ?? 0) + 1);
-  return new Map(reports.map((r) => [r, Math.min(1, DAY_CAP / perDay.get(day(r))!)]));
+  for (const r of reports) perDay.set(receivedOn(r), (perDay.get(receivedOn(r)) ?? 0) + 1);
+  return new Map(reports.map((r) => [r, Math.min(1, DAY_CAP / perDay.get(receivedOn(r))!)]));
 }
 const total = (weights: Iterable<number>) => [...weights].reduce((a, b) => a + b, 0);
 /** Reports that count towards MIN_SCORE_N after the daily cap. */
@@ -230,7 +234,7 @@ export function weightedMedian(items: { value: number; weight: number }[]): numb
 
 /** Real reports replace the sample once enough of them count. Until then a score would rest on a few people. */
 export function pickReports(real: Report[], sample: Report[]): Report[] {
-  return countedReports(real) >= MIN_SCORE_N ? real : sample;
+  return countedReports(real) >= MIN_SCORE_N && reportDays(real) >= MIN_SCORE_DAYS ? real : sample;
 }
 
 /** A breakdown row needs this many reports before it shows an average. */
