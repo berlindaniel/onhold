@@ -9,13 +9,15 @@ import type { Hours } from '../lib/hours.ts';
 const all = companies();
 const industries = Object.entries(INDUSTRIES).filter(([id]) => all.some((c) => c.facts.industry === id));
 const anySample = all.some((c) => c.stats?.sample);
+/** Sorting by report outcomes only means something once real reports exist. */
+const anyReal = all.some((c) => c.stats && !c.stats.sample);
 
 const DOOR_LABEL = {
-  person: 'A person answers first',
-  menu: 'A menu answers first',
-  ai: 'An AI assistant answers first',
-  unknown: 'Not confirmed',
-  none: 'No such channel',
+  person: 'a person answers first',
+  menu: 'a menu answers first',
+  ai: 'an AI assistant answers first',
+  unknown: 'not confirmed',
+  none: 'no such channel',
 } as const;
 
 const rows = all.map((c) => {
@@ -24,11 +26,11 @@ const rows = all.map((c) => {
   const chat = check('chat');
   const callback = check('callback');
   const yesNo = (status: string): { kind: GlyphKind; label: string } =>
-    status === 'met' ? { kind: 'yes', label: 'Yes' } : status === 'unconfirmed' ? { kind: 'unconfirmed', label: 'Not confirmed' } : { kind: 'no', label: 'No' };
+    status === 'met' ? { kind: 'yes', label: 'yes' } : status === 'unconfirmed' ? { kind: 'unconfirmed', label: 'not confirmed' } : { kind: 'no', label: 'no' };
   return {
     c,
     primary,
-    agentInChat: c.facts.chat.available ? yesNo(chat.status) : { kind: 'none' as GlyphKind, label: 'No chat channel' },
+    agentInChat: c.facts.chat.available ? yesNo(chat.status) : { kind: 'none' as GlyphKind, label: 'no chat channel' },
     callback: yesNo(callback.status),
   };
 });
@@ -57,24 +59,28 @@ const rows = all.map((c) => {
           <option value="reach">Reach, highest first</option>
           <option value="open">Open now first</option>
           <option value="door">People first</option>
-          <option value="resolved">Reports resolved</option>
+          {anyReal && <option value="resolved">Reports resolved</option>}
           <option value="name">Name</option>
         </select>
       </label>
+      <ul class="legend" aria-label="Key to symbols">
+        <li><Glyph kind="person" label="Person" text small /></li>
+        <li><Glyph kind="menu" label="Menu" text small /></li>
+        <li><Glyph kind="ai" label="AI assistant" text small /></li>
+        <li><Glyph kind="unknown" label="Not confirmed" text small /></li>
+      </ul>
     </div>
-
-    <ul class="legend" aria-label="Key to symbols">
-      <li><Glyph kind="person" label="A person" text small /></li>
-      <li><Glyph kind="menu" label="A menu" text small /></li>
-      <li><Glyph kind="ai" label="An AI assistant" text small /></li>
-      <li><Glyph kind="yes" label="Yes" text small /></li>
-      <li><Glyph kind="no" label="No" text small /></li>
-      <li><Glyph kind="unknown" label="Not confirmed" text small /></li>
-    </ul>
 
     <div class="panel chart-panel">
       <table class="chart" data-chart>
         <caption class="visually-hidden">Companies compared by how reachable a person is</caption>
+        <colgroup>
+          <col class="col-name" />
+          <col class="col-reach" />
+          <col class="col-line" />
+          <col class="col-sym" span="4" />
+          <col class="col-reports" />
+        </colgroup>
         <thead>
           <tr class="chart__groups" aria-hidden="true">
             <td colspan="3"></td>
@@ -113,6 +119,11 @@ const rows = all.map((c) => {
                   <span class="num reach__score">{c.reach.score}</span>
                   <span class="rail rail--thin reach__rail" style={`--value:${c.reach.score}; --open:${c.reach.open}`}></span>
                   {c.reach.open > 0 && <span class="visually-hidden">{c.reach.open} more points not confirmed</span>}
+                  {c.facts.coverageNote && (
+                    <span class="reach__coverage" title={c.facts.coverageNote}>
+                      <Icon name="unknown" /> Limited coverage
+                    </span>
+                  )}
                 </span>
               </td>
               <td class="col-line" data-label="Main phone line">
@@ -123,20 +134,20 @@ const rows = all.map((c) => {
                 )}
               </td>
               <td class="col-sym" data-label="Phone answers">
-                <Glyph kind={c.door.phone} label={DOOR_LABEL[c.door.phone]} />
+                <Glyph kind={c.door.phone} label={`Phone: ${DOOR_LABEL[c.door.phone]}`} />
               </td>
               <td class="col-sym" data-label="Chat answers">
-                <Glyph kind={c.door.chat} label={DOOR_LABEL[c.door.chat]} />
+                <Glyph kind={c.door.chat} label={`Chat: ${DOOR_LABEL[c.door.chat]}`} />
               </td>
               <td class="col-sym" data-label="Agent in chat">
-                <Glyph kind={agentInChat.kind} label={agentInChat.label} />
+                <Glyph kind={agentInChat.kind} label={`Agent in chat: ${agentInChat.label}`} />
               </td>
               <td class="col-sym" data-label="Call back">
-                <Glyph kind={callback.kind} label={callback.label} />
+                <Glyph kind={callback.kind} label={`Call back: ${callback.label}`} />
               </td>
               <td class="col-reports" data-label="Reports resolved">
                 {c.stats ? (
-                  <span class="reports">
+                  <span class:list={['reports', c.stats.sample && 'reports--sample']}>
                     <span class="num">{pct(c.stats.resolvedRate)}</span>
                     <span class="reports__n">of {c.stats.n}</span>
                     {c.stats.sample && <span class="sample" title="Synthetic sample data, not real consumer reports">Sample</span>}
@@ -234,6 +245,13 @@ const rows = all.map((c) => {
       },
     };
 
+    // The company name is the real link. A click anywhere else on its row follows it.
+    body.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('a, button') || window.getSelection()?.toString()) return;
+      target.closest('tr')?.querySelector<HTMLAnchorElement>('.chart__link')?.click();
+    });
+
     sort.addEventListener('change', () => {
       body.append(...rows.sort(ORDER[sort.value]));
     });
@@ -268,11 +286,21 @@ const rows = all.map((c) => {
   }
 
   .toolbar {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "seg legend sort";
     align-items: center;
-    justify-content: space-between;
     gap: var(--s-3) var(--s-5);
+    margin-bottom: var(--s-4);
+  }
+  .seg { grid-area: seg; }
+  .sort { grid-area: sort; }
+  .legend { grid-area: legend; }
+  @media (max-width: 1180px) {
+    .toolbar {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "seg sort" "legend legend";
+    }
   }
   .seg {
     display: flex;
@@ -320,8 +348,7 @@ const rows = all.map((c) => {
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
-    margin-block: var(--s-5) var(--s-3);
+    gap: var(--s-2) var(--s-4);
     color: var(--bone-2);
   }
   .legend :global(.door) {
@@ -342,11 +369,13 @@ const rows = all.map((c) => {
   .chart[hidden] {
     display: none;
   }
-  .col-name { width: 20%; }
-  .col-reach { width: 13%; }
-  .col-line { width: 25%; }
-  .col-sym { width: 6.75%; text-align: center; }
-  .col-reports { width: 15%; }
+  /* widths live on the colgroup: with a fixed layout the first row (the group labels) would otherwise set them */
+  col.col-name { width: 19%; }
+  col.col-reach { width: 13%; }
+  col.col-line { width: 23%; }
+  col.col-sym { width: 6.75%; }
+  col.col-reports { width: 18%; }
+  .col-sym { text-align: center; }
 
   .chart__groups td {
     padding: 12px 0 0;
@@ -377,8 +406,8 @@ const rows = all.map((c) => {
     padding-inline: 4px;
   }
   .chart tbody tr {
-    position: relative;
     border-top: 1px solid var(--line);
+    cursor: pointer;
     transition: background-color 160ms var(--ease-out);
   }
   .chart tbody tr:hover {
@@ -389,7 +418,7 @@ const rows = all.map((c) => {
   }
   .chart tbody th,
   .chart tbody td {
-    padding: 13px 12px;
+    padding: 10px 12px;
     vertical-align: middle;
     text-align: left;
     font-weight: 400;
@@ -406,24 +435,20 @@ const rows = all.map((c) => {
     vertical-align: middle;
   }
   .chart__link {
-    display: block;
+    display: inline-block;
+    border-radius: 4px;
     font-size: var(--t-lead);
     font-weight: 700;
     letter-spacing: -0.01em;
     text-decoration: none;
   }
-  /* the whole row is the target */
-  .chart__link::after {
-    content: "";
-    position: absolute;
-    inset: 0;
+  .chart tbody tr:hover .chart__link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   .chart__link:focus-visible {
-    outline: none;
-  }
-  .chart tbody tr:has(.chart__link:focus-visible) {
     outline: 2px solid var(--person);
-    outline-offset: -2px;
+    outline-offset: 3px;
   }
   .chart__industry {
     display: block;
@@ -440,6 +465,25 @@ const rows = all.map((c) => {
   .reach__score {
     font-size: 1.3125rem;
     text-align: right;
+  }
+  .reach__coverage {
+    grid-column: 1 / -1;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    white-space: nowrap;
+  }
+  .reach__coverage :global(svg) {
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  /* sample figures step back from sourced ones */
+  .reports--sample .num {
+    color: var(--bone-2);
+    font-weight: 600;
   }
   .reports {
     display: inline-flex;
@@ -525,7 +569,9 @@ const rows = all.map((c) => {
       font-size: var(--t-body);
     }
     .toolbar {
-      gap: var(--s-2);
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "seg" "sort" "legend";
+      gap: var(--s-3);
     }
     .seg {
       flex-wrap: nowrap;
@@ -572,6 +618,7 @@ const rows = all.map((c) => {
       grid-template-columns: auto;
       justify-items: end;
       gap: 4px;
+      max-width: none;
     }
     .reach__rail {
       width: 56px;
@@ -591,8 +638,8 @@ const rows = all.map((c) => {
     .chart tbody td.col-sym::before {
       content: attr(data-label);
       order: 2;
-      color: var(--bone-3);
-      font-size: 0.6875rem;
+      color: var(--bone-2);
+      font-size: var(--t-micro);
       line-height: 1.2;
     }
     .chart tbody td.col-reports {

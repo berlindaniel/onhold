@@ -78,7 +78,7 @@ const toc = [
               {REACH_RUBRIC.map((row) => (
                 <tr>
                   <th scope="row">{row.label}</th>
-                  <td class="num">{row.max}</td>
+                  <td class="num"><span class="rubric__unit">Up to </span>{row.max}<span class="rubric__unit"> points</span></td>
                   <td>{row.rule}</td>
                 </tr>
               ))}
@@ -149,7 +149,8 @@ const toc = [
         </p>
         <p>
           Where a company page shows an ACSI score, it is the American Customer Satisfaction Index figure for the named
-          industry and year, cited to the published study.
+          industry and year, cited to the published study. ACSI is a private survey of overall satisfaction with a
+          company, not an official record and not a measure of support on its own, so it sits apart under its own heading.
         </p>
       </section>
 
@@ -371,6 +372,47 @@ const toc = [
   }
   .rubric td.num {
     color: var(--bone);
+  }
+  .rubric__unit {
+    display: none;
+  }
+  /* Phones: each check stacks, so nothing scrolls sideways. */
+  @media (max-width: 640px) {
+    .rubric {
+      min-width: 0;
+    }
+    .rubric thead {
+      display: none;
+    }
+    .rubric,
+    .rubric tbody,
+    .rubric tr,
+    .rubric th,
+    .rubric td {
+      display: block;
+    }
+    .rubric tr {
+      padding: 12px 14px;
+      border-top: 1px solid var(--line);
+    }
+    .rubric tr:first-child {
+      border-top: 0;
+    }
+    .rubric tbody th,
+    .rubric td {
+      width: auto;
+      padding: 0;
+      border: 0;
+    }
+    .rubric td.num {
+      margin-block: 2px 4px;
+      color: var(--bone-2);
+      font-size: var(--t-micro);
+    }
+    .rubric__unit {
+      display: inline;
+      font-family: var(--sans);
+    }
   }
 
   .states {

@@ -526,10 +526,11 @@ input, textarea {
 
 .keys {
   display: inline-flex;
-  gap: 3px;
+  gap: 6px;
   vertical-align: 0.15em;
 }
 .key {
+  position: relative;
   display: inline-grid;
   place-items: center;
   min-width: 18px;
@@ -544,6 +545,12 @@ input, textarea {
   line-height: 1;
   text-decoration: none;
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+/* the chip stays small; its target is 24px */
+.key::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
 }
 .key:hover {
   background: var(--person);

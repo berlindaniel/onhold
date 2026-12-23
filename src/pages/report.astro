@@ -75,14 +75,14 @@ const OUTCOMES = [
           <div class="row">
             <label class="row__label" for="aiShare">How much was handled by automation</label>
             <div class="slide">
-              <output class="slide__value num" for="aiShare" data-out="aiShare">50%</output>
-              <input class="slide__input slide__input--ai" id="aiShare" name="aiShare" type="range" min="0" max="100" step="5" value="50" />
+              <output class="slide__value num" for="aiShare" data-out="aiShare">Not set</output>
+              <input class="slide__input slide__input--ai" id="aiShare" name="aiShare" type="range" min="0" max="100" step="5" value="50" data-unset aria-describedby="aiShare-hint" />
               <div class="slide__ends">
                 <Glyph kind="person" label="All people" text small />
                 <Glyph kind="ai" label="All automated" text small />
               </div>
             </div>
-            <p class="row__hint">Count menus, bots and AI assistants as automation.</p>
+            <p class="row__hint" id="aiShare-hint">Count menus, bots and AI assistants as automation.</p>
           </div>
 
           <div class="row" role="radiogroup" aria-labelledby="reached-label">
@@ -122,8 +122,8 @@ const OUTCOMES = [
           <div class="row">
             <label class="row__label" for="ease">How easy it was</label>
             <div class="slide">
-              <output class="slide__value num" for="ease" data-out="ease">3 of 5</output>
-              <input class="slide__input" id="ease" name="ease" type="range" min="1" max="5" step="1" value="3" />
+              <output class="slide__value num" for="ease" data-out="ease">Not set</output>
+              <input class="slide__input" id="ease" name="ease" type="range" min="1" max="5" step="1" value="3" data-unset />
               <div class="slide__ends"><span>Very hard</span><span>Very easy</span></div>
             </div>
           </div>
@@ -185,9 +185,22 @@ const OUTCOMES = [
 
     const value = (name: string) => new FormData(form).get(name)?.toString().trim() ?? '';
 
+    // Sliders start unset, so an untouched one never records a midpoint the reporter did not choose.
+    const sliders = [...form.querySelectorAll<HTMLInputElement>('input[type="range"]')];
+    const isSet = (name: string) => !(form.elements.namedItem(name) as HTMLInputElement).hasAttribute('data-unset');
+    for (const slider of sliders) {
+      for (const type of ['input', 'pointerdown', 'keydown'] as const) {
+        slider.addEventListener(type, (event) => {
+          if (type === 'keydown' && (event as KeyboardEvent).key === 'Tab') return;
+          slider.removeAttribute('data-unset');
+          refresh();
+        });
+      }
+    }
+
     function refresh() {
-      form.querySelector<HTMLElement>('[data-out="aiShare"]')!.textContent = `${value('aiShare')}%`;
-      form.querySelector<HTMLElement>('[data-out="ease"]')!.textContent = `${value('ease')} of 5`;
+      form.querySelector<HTMLElement>('[data-out="aiShare"]')!.textContent = isSet('aiShare') ? `${value('aiShare')}%` : 'Not set';
+      form.querySelector<HTMLElement>('[data-out="ease"]')!.textContent = isSet('ease') ? `${value('ease')} of 5` : 'Not set';
       form.querySelector<HTMLElement>('[data-count]')!.textContent = String(text.value.length);
       minutesRow.hidden = value('reached') !== 'yes';
     }
@@ -203,12 +216,17 @@ const OUTCOMES = [
     ];
 
     function compose(): { title: string; body: string } | null {
-      const missing = LABELS.filter(([name]) => !value(name)).map(([, message]) => message);
-      if (!date.value) missing.push('Add the date of the contact');
+      const checks: [string, string, boolean][] = [
+        ...LABELS.map(([name, message]): [string, string, boolean] => [name, message, !value(name)]),
+        ['date', 'Add the date of the contact', !date.value],
+        ['aiShare', 'Move the automation slider to your answer', !isSet('aiShare')],
+        ['ease', 'Move the ease slider to your answer', !isSet('ease')],
+      ];
+      const missing = checks.filter(([, , bad]) => bad).map(([, message]) => message);
       if (missing.length) {
         error.textContent = `Before you continue: ${missing.join('. ')}.`;
         error.hidden = false;
-        const first = LABELS.find(([name]) => !value(name))?.[0] ?? 'date';
+        const first = checks.find(([, , bad]) => bad)![0];
         (form.elements.namedItem(first) as HTMLElement | RadioNodeList | null)?.constructor === RadioNodeList
           ? ((form.elements.namedItem(first) as RadioNodeList)[0] as HTMLElement).focus()
           : (form.elements.namedItem(first) as HTMLElement).focus();
@@ -408,6 +426,13 @@ const OUTCOMES = [
   }
   .slide__input--ai {
     accent-color: var(--ai);
+  }
+  .slide__input[data-unset] {
+    accent-color: var(--bone-3);
+    opacity: 0.6;
+  }
+  .slide:has([data-unset]) .slide__value {
+    color: var(--bone-3);
   }
   .slide__ends {
     display: flex;

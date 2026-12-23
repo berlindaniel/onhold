@@ -82,14 +82,14 @@ export function reach(company: CompanyFile): Reach {
   checks.push(
     staffed
       ? { id: 'messaging', label: 'Text or social messages answered by people', points: 10, max: 10, status: 'met', detail: staffed.label, sources: staffed.sources }
-      : { id: 'messaging', label: 'Text or social messages answered by people', points: 0, max: 10, status: messaging.length ? 'unconfirmed' : absent, detail: messaging.length ? 'Channel exists; staffing not confirmed' : unread ?? 'No such channel found', sources: messaging[0]?.sources ?? [] },
+      : { id: 'messaging', label: 'Text or social messages answered by people', points: 0, max: 10, status: messaging.length ? 'unconfirmed' : absent, detail: messaging.length ? 'Channel exists; staffing not confirmed' : unread ?? 'No text or social support channel on the pages we read', sources: messaging[0]?.sources ?? [] },
   );
 
   const inPerson = company.channels.find((c) => c.type === 'in_person');
   checks.push(
     inPerson
       ? { id: 'in-person', label: 'In-person help', points: 10, max: 10, status: 'met', detail: inPerson.label, sources: inPerson.sources }
-      : { id: 'in-person', label: 'In-person help', points: 0, max: 10, status: absent, detail: unread ?? 'No stores, branches or desks listed', sources: [] },
+      : { id: 'in-person', label: 'In-person help', points: 0, max: 10, status: absent, detail: unread ?? 'No stores, branches or desks listed on the pages we read', sources: [] },
   );
 
   const accessChannel = company.channels.find((c) => c.type === 'accessibility');

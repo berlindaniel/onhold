@@ -43,8 +43,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # fetchedAt/runAt timestamps change on every run; only open a PR for real changes.
-          if git diff --quiet -I'"fetchedAt"' -I'"runAt"' -- data; then
+          # Timestamps and page hashes change on every run; only open a PR when an extracted fact changed.
+          if git diff --quiet -I'"fetchedAt"' -I'"runAt"' -I'"contentHash"' -- data; then
             echo "No data changes."
             exit 0
           fi

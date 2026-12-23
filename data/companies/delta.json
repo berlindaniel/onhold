@@ -10,7 +10,10 @@
     "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
     "https://www.delta.com/us/en/accessible-travel-services/additional-assistance"
   ],
-  "datasets": { "cfpbCompany": null, "dotCarrier": "Delta Air Lines" },
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": "Delta Air Lines"
+  },
   "summary": "Delta lists a reservations line open 24 hours a day plus separate lines for baggage, refund status and accessible travel. It offers Message Us messaging with representatives and an AI assistant, Delta Concierge, in its app. Changes, cancellations and refund requests can be made online.",
   "checkedAt": "2026-12-23",
   "phones": [
@@ -21,13 +24,20 @@
       "display": "800-221-1212",
       "vanity": null,
       "primary": true,
-      "handles": ["New reservations", "Existing reservations"],
-      "hours": { "kind": "always" },
+      "handles": [
+        "New reservations",
+        "Existing reservations"
+      ],
+      "hours": {
+        "kind": "always"
+      },
       "frontDoor": "unknown",
       "frontDoorNote": null,
       "callback": null,
       "humanRoute": null,
-      "sources": ["s1"]
+      "sources": [
+        "s1"
+      ]
     },
     {
       "id": "baggage",
@@ -36,19 +46,37 @@
       "display": "800-325-8224",
       "vanity": null,
       "primary": false,
-      "handles": ["Delayed bags", "Bag search status"],
+      "handles": [
+        "Delayed bags",
+        "Bag search status"
+      ],
       "hours": {
         "kind": "weekly",
         "tz": "America/New_York",
         "spans": [
-          { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "06:00", "close": "24:00" }
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "06:00",
+            "close": "24:00"
+          }
         ]
       },
       "frontDoor": "unknown",
       "frontDoorNote": null,
       "callback": null,
       "humanRoute": null,
-      "sources": ["s1", "s6"]
+      "sources": [
+        "s1",
+        "s6"
+      ]
     },
     {
       "id": "refunds",
@@ -57,19 +85,35 @@
       "display": "800-847-0578",
       "vanity": null,
       "primary": false,
-      "handles": ["Refund status", "Refund amount questions"],
+      "handles": [
+        "Refund status",
+        "Refund amount questions"
+      ],
       "hours": {
         "kind": "weekly",
         "tz": "America/New_York",
         "spans": [
-          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "19:00" }
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "19:00"
+          }
         ]
       },
       "frontDoor": "unknown",
       "frontDoorNote": null,
       "callback": null,
       "humanRoute": null,
-      "sources": ["s1", "s4"]
+      "sources": [
+        "s1",
+        "s4"
+      ]
     },
     {
       "id": "accessibility",
@@ -78,13 +122,21 @@
       "display": "404-209-3434",
       "vanity": null,
       "primary": false,
-      "handles": ["Accessibility requests", "Seating needs"],
-      "hours": { "kind": "always" },
+      "handles": [
+        "Accessibility requests",
+        "Seating needs"
+      ],
+      "hours": {
+        "kind": "always"
+      },
       "frontDoor": "unknown",
       "frontDoorNote": null,
       "callback": null,
       "humanRoute": null,
-      "sources": ["s1", "s14"]
+      "sources": [
+        "s1",
+        "s14"
+      ]
     },
     {
       "id": "spanish",
@@ -93,34 +145,71 @@
       "display": "800-511-9629",
       "vanity": null,
       "primary": false,
-      "handles": ["Reservation assistance in Spanish"],
-      "hours": { "kind": "unknown" },
+      "handles": [
+        "Reservation assistance in Spanish"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
       "frontDoor": "unknown",
       "frontDoorNote": null,
       "callback": null,
       "humanRoute": null,
-      "sources": ["s1"]
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "chat": {
     "available": true,
     "name": "Delta Concierge",
-    "surfaces": ["app", "web"],
+    "surfaces": [
+      "app",
+      "web"
+    ],
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": {
       "kind": "weekly",
       "tz": "America/New_York",
       "spans": [
-        { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "06:00", "close": "23:00" }
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "open": "06:00",
+          "close": "23:00"
+        }
       ]
     },
     "loginRequired": null,
     "vendor": null,
     "note": "Delta Concierge is an AI assistant in the Delta app for SkyMiles Members; Delta says it connects customers who need more support with its Reservations and Customer Care team. Delta also links a Message Us messaging option on delta.com and lists representatives as available 6am to 11pm ET.",
-    "sources": ["s1", "s7", "s8", "s9"]
+    "sources": [
+      "s1",
+      "s7",
+      "s8",
+      "s9"
+    ]
   },
   "channels": [
+    {
+      "type": "messaging",
+      "label": "Message Us",
+      "value": null,
+      "url": "https://www.delta.com/us/en/need-help/overview",
+      "staffedByPeople": true,
+      "note": "Delta's help page lists Message Us with representatives available 6am to 11pm ET.",
+      "sources": [
+        "s1"
+      ]
+    },
     {
       "type": "form",
       "label": "Comment and complaint form",
@@ -128,7 +217,9 @@
       "url": "https://www.delta.com/us/en/need-help/overview",
       "staffedByPeople": null,
       "note": "Listed for comments or complaints after travel.",
-      "sources": ["s1"]
+      "sources": [
+        "s1"
+      ]
     },
     {
       "type": "mail",
@@ -137,7 +228,9 @@
       "url": null,
       "staffedByPeople": null,
       "note": null,
-      "sources": ["s1"]
+      "sources": [
+        "s1"
+      ]
     },
     {
       "type": "accessibility",
@@ -146,7 +239,9 @@
       "url": null,
       "staffedByPeople": null,
       "note": "Delta directs customers with hearing or speech disabilities to dial 711 and also lists Message Us for hearing and speech impaired customers.",
-      "sources": ["s1"]
+      "sources": [
+        "s1"
+      ]
     },
     {
       "type": "app",
@@ -155,7 +250,9 @@
       "url": null,
       "staffedByPeople": null,
       "note": "Delta tells Medallion Members to check the Contact Us section of the Fly Delta app for a dedicated phone line.",
-      "sources": ["s1"]
+      "sources": [
+        "s1"
+      ]
     }
   ],
   "tasks": [
@@ -165,7 +262,10 @@
       "path": "online",
       "url": "https://www.delta.com/refund",
       "note": "Refundable tickets cancelled in My Trips are refunded automatically to the original form of payment; other requests go through an online form. Delta says card refunds are typically processed within 7 business days and other forms of payment within 20 calendar days.",
-      "sources": ["s4", "s3"]
+      "sources": [
+        "s4",
+        "s3"
+      ]
     },
     {
       "task": "change",
@@ -173,7 +273,9 @@
       "path": "online",
       "url": "https://www.delta.com/us/en/change-cancel/change-flight",
       "note": "Changes are made in My Trips before departure. Delta states there are no change fees for travel originating in the 50 United States, Canada, Puerto Rico and the U.S. Virgin Islands, excluding Basic tickets; any price difference applies.",
-      "sources": ["s2"]
+      "sources": [
+        "s2"
+      ]
     },
     {
       "task": "cancel",
@@ -181,7 +283,9 @@
       "path": "online",
       "url": "https://www.delta.com/us/en/change-cancel/cancel-flight",
       "note": "Tickets booked on delta.com or the Fly Delta app can be cancelled within 24 hours of booking for a full refund with no fees. After that, any cancellation fee is deducted and the remainder is issued as an eCredit that expires one year from purchase unless the ticket terms say otherwise.",
-      "sources": ["s3"]
+      "sources": [
+        "s3"
+      ]
     },
     {
       "task": "claim",
@@ -189,7 +293,9 @@
       "path": "mixed",
       "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
       "note": "Reports start at the airport Baggage Service Office and claims are then filed online at delta.com/bag-claim. Damage on domestic tickets must be reported within 6 hours of arrival, with listed exceptions (24 hours for tickets issued before October 8, 2025), and within 7 days for international flights.",
-      "sources": ["s6"]
+      "sources": [
+        "s6"
+      ]
     },
     {
       "task": "complaint",
@@ -197,7 +303,10 @@
       "path": "online",
       "url": "https://www.delta.com/us/en/need-help/overview",
       "note": "Complaints can be sent through the online Comment and Complaint form or by mail. Delta's Customer Service Plan says written complaints are acknowledged within 30 days and receive a substantive response within 60 days.",
-      "sources": ["s1", "s5"]
+      "sources": [
+        "s1",
+        "s5"
+      ]
     }
   ],
   "automation": {
@@ -206,27 +315,37 @@
       {
         "date": "2023-12-08",
         "text": "Skift reported that Delta had begun testing AI for its reservations team, and that CEO Ed Bastian hoped it would shorten the time customers wait for answers to reservation questions.",
-        "sources": ["s12"]
+        "sources": [
+          "s12"
+        ]
       },
       {
         "date": "2025-01-07",
         "text": "At CES 2025 Delta introduced Delta Concierge, describing it as a digital tool built into the Fly Delta app that uses generative AI.",
-        "sources": ["s10"]
+        "sources": [
+          "s10"
+        ]
       },
       {
         "date": "2025-10-29",
         "text": "Delta began a beta rollout of Delta Concierge to randomly selected SkyMiles Members and said the assistant connects customers who need more support with its Reservations and Customer Care team.",
-        "sources": ["s8"]
+        "sources": [
+          "s8"
+        ]
       },
       {
         "date": "2026-07-10",
         "text": "PYMNTS reported that CEO Ed Bastian said on Delta's earnings call that Delta Concierge was available to more than half of Fly Delta app users.",
-        "sources": ["s11"]
+        "sources": [
+          "s11"
+        ]
       },
       {
         "date": "2026-08-10",
         "text": "Delta said Delta Concierge was available to all SkyMiles Members and could cancel an eligible full itinerary in a chat, submitting a refund request or issuing an eCredit, while keeping its beta label.",
-        "sources": ["s9"]
+        "sources": [
+          "s9"
+        ]
       }
     ]
   },
@@ -238,23 +357,109 @@
       "scale": 100,
       "industryAverage": 76,
       "year": 2026,
-      "sources": ["s13"]
+      "sources": [
+        "s13"
+      ]
     }
   ],
   "sources": {
-    "s1": { "title": "Help Center Overview", "url": "https://www.delta.com/us/en/need-help/overview", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s2": { "title": "Change Flight", "url": "https://www.delta.com/us/en/change-cancel/change-flight", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s3": { "title": "Cancel or Refund Your Flight", "url": "https://www.delta.com/us/en/change-cancel/cancel-flight", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s4": { "title": "Cancel or Refund Your Flight (refunds)", "url": "https://www.delta.com/refund", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s5": { "title": "Customer Service Plan", "url": "https://www.delta.com/us/en/legal/customer-commitment", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s6": { "title": "Delayed, Lost or Damaged Baggage", "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s7": { "title": "Fly Delta App", "url": "https://www.delta.com/us/en/delta-digital/mobile", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s8": { "title": "Smarter journeys start here: Delta Concierge now in beta rollout", "url": "https://news.delta.com/smarter-journeys-start-here-delta-concierge-now-beta-rollout", "publisher": "Delta News Hub", "kind": "company", "checkedAt": "2026-12-23" },
-    "s9": { "title": "More control, fewer taps: Delta Concierge expands to all SkyMiles Members", "url": "https://news.delta.com/more-control-fewer-taps-delta-concierge-expands-all-skymiles-members", "publisher": "Delta News Hub", "kind": "company", "checkedAt": "2026-12-23" },
-    "s10": { "title": "Delta soars into Centennial year with game-changing innovations at CES 2025", "url": "https://news.delta.com/delta-soars-centennial-year-game-changing-innovations-ces-2025", "publisher": "Delta News Hub", "kind": "company", "checkedAt": "2026-12-23" },
-    "s11": { "title": "Delta AI Assistant Boosts Customer Satisfaction Scores 25 Points During Travel Disruptions", "url": "https://www.pymnts.com/earnings/2026/delta-ai-assistant-boosts-customer-satisfaction-scores-25-points-during-travel-disruptions/", "publisher": "PYMNTS", "kind": "press", "checkedAt": "2026-12-23" },
-    "s12": { "title": "Delta Begins Implementing AI in Pricing and Reservations", "url": "https://skift.com/2023/12/08/delta-begins-implementing-ai-in-pricing-and-reservations/", "publisher": "Skift", "kind": "press", "checkedAt": "2026-12-23" },
-    "s13": { "title": "ACSI Travel Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" },
-    "s14": { "title": "Accessible Travel Services: Additional Assistance", "url": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance", "publisher": "Delta Air Lines", "kind": "company", "checkedAt": "2026-12-23" }
+    "s1": {
+      "title": "Help Center Overview",
+      "url": "https://www.delta.com/us/en/need-help/overview",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s2": {
+      "title": "Change Flight",
+      "url": "https://www.delta.com/us/en/change-cancel/change-flight",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s3": {
+      "title": "Cancel or Refund Your Flight",
+      "url": "https://www.delta.com/us/en/change-cancel/cancel-flight",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s4": {
+      "title": "Cancel or Refund Your Flight (refunds)",
+      "url": "https://www.delta.com/refund",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s5": {
+      "title": "Customer Service Plan",
+      "url": "https://www.delta.com/us/en/legal/customer-commitment",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s6": {
+      "title": "Delayed, Lost or Damaged Baggage",
+      "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s7": {
+      "title": "Fly Delta App",
+      "url": "https://www.delta.com/us/en/delta-digital/mobile",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s8": {
+      "title": "Smarter journeys start here: Delta Concierge now in beta rollout",
+      "url": "https://news.delta.com/smarter-journeys-start-here-delta-concierge-now-beta-rollout",
+      "publisher": "Delta News Hub",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s9": {
+      "title": "More control, fewer taps: Delta Concierge expands to all SkyMiles Members",
+      "url": "https://news.delta.com/more-control-fewer-taps-delta-concierge-expands-all-skymiles-members",
+      "publisher": "Delta News Hub",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s10": {
+      "title": "Delta soars into Centennial year with game-changing innovations at CES 2025",
+      "url": "https://news.delta.com/delta-soars-centennial-year-game-changing-innovations-ces-2025",
+      "publisher": "Delta News Hub",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    },
+    "s11": {
+      "title": "Delta AI Assistant Boosts Customer Satisfaction Scores 25 Points During Travel Disruptions",
+      "url": "https://www.pymnts.com/earnings/2026/delta-ai-assistant-boosts-customer-satisfaction-scores-25-points-during-travel-disruptions/",
+      "publisher": "PYMNTS",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s12": {
+      "title": "Delta Begins Implementing AI in Pricing and Reservations",
+      "url": "https://skift.com/2023/12/08/delta-begins-implementing-ai-in-pricing-and-reservations/",
+      "publisher": "Skift",
+      "kind": "press",
+      "checkedAt": "2026-12-23"
+    },
+    "s13": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-23"
+    },
+    "s14": {
+      "title": "Accessible Travel Services: Additional Assistance",
+      "url": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-23"
+    }
   }
 }

@@ -329,15 +329,15 @@ const sections = [
               <div class="channel__body">
                 <p class="channel__label">
                   {ch.url ? <a href={ch.url} rel="noopener">{ch.label}</a> : ch.label}
-                  {ch.value && <span class="num channel__value">{ch.value}</span>}
+                  {ch.value && <span class:list={['channel__value', ch.type !== 'mail' && 'num']}>{ch.value}</span>}
                   <SourceKeys refs={ch.sources} />
                 </p>
                 {ch.note && <p class="channel__note">{ch.note}</p>}
               </div>
               <span class="channel__staff">
-                {ch.staffedByPeople === true ? <Glyph kind="person" label="Answered by people" small />
-                  : ch.staffedByPeople === false ? <Glyph kind="ai" label="Automated" small />
-                  : <Glyph kind="unknown" label="Staffing not confirmed" small />}
+                {ch.staffedByPeople === true ? <Glyph kind="person" label="Answered by people" text small />
+                  : ch.staffedByPeople === false ? <Glyph kind="ai" label="Automated" text small />
+                  : <Glyph kind="unknown" label="Staffing not confirmed" text small />}
               </span>
             </li>
           ))}
@@ -462,24 +462,33 @@ const sections = [
           {dot.note && <p class="muted record__note">{dot.note}</p>}
         </div>
       )}
-      {f.benchmarks.map((b) => (
-        <div class="bench">
-          <p class="bench__label">{b.label} <SourceKeys refs={b.sources} /></p>
-          <p class="bench__value"><span class="num">{b.value}</span><span class="dim"> of {b.scale}</span></p>
-          <div class="bench__rail">
-            <div class="rail" style={`--value:${(b.value / b.scale) * 100}`}></div>
-            {b.industryAverage !== null && (
-              <span class="bench__avg" style={`left:${(b.industryAverage / b.scale) * 100}%`}>
-                <span class="bench__avg-label">Industry {b.industryAverage}</span>
-              </span>
-            )}
-          </div>
-        </div>
-      ))}
-      {!cfpb && !dot && f.benchmarks.length === 0 && (
+      {!cfpb && !dot && (
         <p class="prose">
           No official complaint dataset that names companies covers {f.shortName} yet. When one does, its figures appear here.
         </p>
+      )}
+      {f.benchmarks.length > 0 && (
+        <div class="survey">
+          <h3 class="sub">Third-party survey</h3>
+          <p class="survey__note">
+            The American Customer Satisfaction Index is a private survey of overall satisfaction with a company. It is not
+            an official record and does not measure support on its own.
+          </p>
+          {f.benchmarks.map((b) => (
+            <div class="bench">
+              <p class="bench__label">{b.label} <SourceKeys refs={b.sources} /></p>
+              <p class="bench__value"><span class="num">{b.value}</span><span class="dim"> of {b.scale}</span></p>
+              <div class="bench__rail">
+                <div class="rail" style={`--value:${(b.value / b.scale) * 100}`}></div>
+                {b.industryAverage !== null && (
+                  <span class="bench__avg" style={`left:${(b.industryAverage / b.scale) * 100}%`}>
+                    <span class="bench__avg-label">Industry {b.industryAverage}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
       )}
     </section>
 
@@ -495,11 +504,12 @@ const sections = [
         </p>
       )}
       {stats ? (
-        <>
+        <div class:list={['reportsbody', stats.sample && 'reportsbody--sample']}>
+          <h3 class="sub sub--first">How it ended {stats.sample && <span class="sample">Sample</span>}</h3>
           <div class="outcomes">
             <div class="outcomes__lead">
               <p class="outcomes__big"><span class="num">{pct(stats.resolvedRate)}</span> resolved</p>
-              <p class="muted">of {stats.n} reports</p>
+              <p class="muted">of {stats.n} {stats.sample ? 'sample reports' : 'reports'}</p>
             </div>
             <div class="outcomes__chart">
               <div class="stack" role="img" aria-label={`${pct(stats.resolvedRate)} resolved, ${pct(stats.partialRate)} partly resolved, ${pct(stats.unresolvedRate)} not resolved`}>
@@ -515,7 +525,8 @@ const sections = [
             </div>
           </div>
 
-          <dl class="figures">
+          <h3 class="sub">Getting through {stats.sample && <span class="sample">Sample</span>}</h3>
+          <dl class="figures figures--flush">
             <div>
               <dt>Reached a person</dt>
               <dd class="num">{pct(stats.reachedHumanRate)}</dd>
@@ -538,7 +549,7 @@ const sections = [
 
           <div class="split split--even">
             <div>
-              <h3 class="sub">Who handled it</h3>
+              <h3 class="sub">Who handled it {stats.sample && <span class="sample">Sample</span>}</h3>
               <div class="slider" role="img" aria-label={`On average ${stats.meanAiShare}% of each contact was handled by automation`}>
                 <div class="rail slider__rail" style={`--value:${stats.meanAiShare}; --fill: var(--ai)`}>
                   <span class="slider__pin" style={`left:${stats.meanAiShare}%`}><span class="num">{stats.meanAiShare}%</span></span>
@@ -551,7 +562,9 @@ const sections = [
             </div>
             <div>
               <h3 class="sub">Resolved, by request</h3>
-              {stats.byRequest.length ? (
+              {stats.sample ? (
+                <p class="muted">Not shown for sample data. A request type appears here once it has {MIN_REQUEST_N} real reports.</p>
+              ) : stats.byRequest.length ? (
                 <ul class="bars">
                   {stats.byRequest.map((row) => (
                     <li class="bar">
@@ -567,7 +580,7 @@ const sections = [
             </div>
           </div>
 
-          <h3 class="sub">Latest reports</h3>
+          <h3 class="sub">Latest reports {stats.sample && <span class="sample">Sample</span>}</h3>
           <ul class="reportlist">
             {written.map((r) => (
               <li class="report">
@@ -586,7 +599,7 @@ const sections = [
               </li>
             ))}
           </ul>
-        </>
+        </div>
       ) : (
         <p class="prose">No reports for {f.shortName} yet. Yours would be the first.</p>
       )}
@@ -857,6 +870,12 @@ const sections = [
     font-size: var(--t-body);
     font-weight: 700;
   }
+  .sub--first {
+    margin-top: var(--s-4);
+  }
+  .figures--flush {
+    margin-top: 0;
+  }
   .split {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -991,6 +1010,14 @@ const sections = [
     margin-top: 2px;
     color: var(--bone-2);
     font-size: var(--t-small);
+  }
+  .channel__staff {
+    color: var(--bone-2);
+  }
+  .channel__staff :global(.door) {
+    font-size: var(--t-micro);
+    font-weight: 400;
+    white-space: nowrap;
   }
 
   /* front door zones */
@@ -1209,12 +1236,46 @@ const sections = [
     color: var(--bone-2);
     font-size: var(--t-small);
   }
+  /* Sample reports: the whole body is fenced and hatched, so no crop of it can pass for findings. */
+  .reportsbody--sample {
+    margin-top: var(--s-4);
+    padding: var(--s-2) var(--s-5) var(--s-5);
+    border: 1px dashed var(--bone-3);
+    border-radius: var(--r-panel);
+    background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px);
+  }
+  .reportsbody--sample .num {
+    color: var(--bone-2);
+    font-weight: 600;
+  }
+  .reportsbody--sample .outcomes__big .num {
+    font-size: var(--t-h2);
+    letter-spacing: 0;
+  }
+  .reportsbody--sample .outcomes__big {
+    font-size: var(--t-lead);
+    color: var(--bone-2);
+  }
+  .sub .sample {
+    margin-left: 6px;
+  }
+  .survey {
+    margin-top: var(--s-6);
+    padding-top: var(--s-2);
+    border-top: 1px solid var(--line);
+  }
+  .survey__note {
+    max-width: 62ch;
+    margin-bottom: var(--s-4);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
   .outcomes {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     gap: var(--s-4) var(--s-6);
     align-items: center;
-    margin-top: var(--s-5);
+    margin-top: var(--s-3);
   }
   .outcomes__big {
     font-size: var(--t-h2);
@@ -1396,10 +1457,8 @@ const sections = [
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .channel {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-    .channel .tag {
-      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-2);
     }
     .timeline__item {
       grid-template-columns: minmax(0, 1fr);

@@ -21,10 +21,11 @@ form?.addEventListener('submit', (event) => {
   else input!.setCustomValidity('No company by that name yet');
   input!.reportValidity();
 });
-input?.addEventListener('input', () => {
+input?.addEventListener('input', (event) => {
   input.setCustomValidity('');
-  // Choosing a datalist option fires input with the exact name: go straight there.
+  // Picking a suggestion replaces the whole value in one step; typing does not. Only a pick navigates.
+  const picked = (event as InputEvent).inputType === 'insertReplacementText' || !(event as InputEvent).inputType;
   const exact = targets.find((t) => t.name === input.value);
-  if (exact && !document.querySelector('[data-chart]')) window.location.href = exact.url;
+  if (picked && exact && !document.querySelector('[data-chart]')) window.location.href = exact.url;
   document.dispatchEvent(new CustomEvent('onhold:search', { detail: input.value }));
 });
