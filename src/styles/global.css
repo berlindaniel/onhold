@@ -985,26 +985,30 @@ th[aria-sort="descending"] .sorthead::after {
 .folds {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-}
-.fold {
+  overflow: clip;
   border: 1.5px solid var(--edge);
   border-radius: var(--r-row);
+}
+.fold + .fold {
+  border-top: 1px solid var(--line);
 }
 .fold__head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 220px) 24px;
   gap: var(--s-4);
   align-items: center;
-  min-height: 84px;
-  padding: 16px var(--s-5);
-  border-radius: calc(var(--r-row) - 1.5px);
+  min-height: 72px;
+  padding: 12px var(--s-5);
   cursor: pointer;
   list-style: none;
   transition: background-color 160ms var(--ease-out);
 }
 .fold__head::-webkit-details-marker {
   display: none;
+}
+.fold__head:focus-visible {
+  outline-offset: -4px;
+  border-radius: var(--r-row);
 }
 .fold__head:hover {
   background: var(--paper-1);

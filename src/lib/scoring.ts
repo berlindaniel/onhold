@@ -338,7 +338,7 @@ function guideStats(reports: Report[], weights: Map<Report, number>): GuideStats
 
 /** Shown names for the seven checks behind the score the site calls Availability. */
 export const REACH_SHORT: Record<string, string> = {
-  phone: 'Phone number', hours: 'Staffed phone hours', chat: 'Agent in chat', callback: 'Callback',
+  phone: 'Phone number', hours: 'Staffed phone hours', chat: 'Human in chat', callback: 'Callback',
   messaging: 'Staffed messages', 'in-person': 'In person', access: 'Accessibility service',
 };
 
@@ -346,9 +346,9 @@ export const REACH_SHORT: Record<string, string> = {
 export const REACH_RUBRIC = [
   { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'General customer service number on citable page' },
   { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Staffed hours per week ÷ 168 × 15. Unpublished hours = 0.' },
-  { id: 'chat', max: 20, label: 'Chat can reach a human agent', rule: 'Confirmed transfer from chat to agent' },
+  { id: 'chat', max: 20, label: 'Chat can reach a human agent', rule: 'Confirmed transfer from chat to human' },
   { id: 'callback', max: 10, label: 'Offers a call back', rule: 'Callback or scheduled call' },
-  { id: 'messaging', max: 10, label: 'Text or social messages answered by people', rule: 'Confirmed agent staffing on text or message or social channel' },
+  { id: 'messaging', max: 10, label: 'Text or social messages answered by people', rule: 'Confirmed human staffing on text or message or social channel' },
   { id: 'in-person', max: 10, label: 'In-person help', rule: 'Support at stores or branches or service desks' },
   { id: 'access', max: 10, label: 'Accessibility route', rule: 'TTY or relay or sign language service' },
 ] as const;

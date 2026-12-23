@@ -20,6 +20,8 @@ const cells = SERIES.map((s) => {
   const values = trend.days.map((d) => d.values[s.id]);
   return {
     s,
+    // a record shorter than a month says so once, under the measure at the top of the page
+    moved: change(trend.days, s),
     sample: trend.sample && !s.cited,
     now: last.values[s.id],
     top: summary(trend.days, s, DEFAULT_RANGE),
@@ -46,7 +48,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
   </svg>
 
   <div class="trend__grid" data-grid tabindex="0" role="group" aria-label="Trend graphs. Left and right arrow keys select a day.">
-    {cells.map(({ s, sample, now, top }) => (
+    {cells.map(({ s, sample, now, top, moved }) => (
       <div class:list={['tcell', sample && 'tcell--sample']} data-cell>
         <h3 class="tcell__label">{s.label} {sample && <span class="sample">Sample</span>}</h3>
         <p class="tcell__figure">
@@ -54,7 +56,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
           <span class:list={['tcell__unit', s.unit.startsWith('%') && 'tcell__unit--tight']}>{top && s.unit}</span>
           <span class="tcell__day" data-day>{top?.note}</span>
         </p>
-        <div class="tcell__change"><Change value={change(trend.days, s)} /></div>
+        <div class="tcell__change">{moved && !('from' in moved) && <Change value={moved} />}</div>
         <div class="tcell__chart">
           <ul class="tcell__scale" aria-hidden="true">{s.ticks.map((t) => <li>{t}</li>)}</ul>
           <div class="tcell__plot" data-plot>
@@ -236,6 +238,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     font-weight: 700;
   }
   .tcell__change {
+    min-height: 26px;
     margin-top: 10px;
   }
   .tcell__chart {

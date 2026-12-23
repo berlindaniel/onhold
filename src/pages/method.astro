@@ -19,7 +19,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
 ---
 <Base
   title="Method | Onhold"
-  description="Onhold method specification. Data layers. Availability score. Agent route order. Report handling. Data collection. Limits."
+  description="Onhold method specification. Data layers. Availability score. Route to human order. Report handling. Data collection. Limits."
   current="method"
 >
   <div class="wrap">
@@ -100,9 +100,9 @@ const withDot = all.filter((c) => c.record?.dot).length;
       <section aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
         <div class="folds">
-          <Fold title="First response" id="front-door">
+          <Fold title="Answered by" id="front-door">
             <dl class="spec">
-              <div><dt><Glyph kind="person" label="Agent" text small /></dt><dd>Human answer. No automated step.</dd></div>
+              <div><dt><Glyph kind="person" label="Human" text small /></dt><dd>Human answer. No automated step.</dd></div>
               <div><dt><Glyph kind="menu" label="Menu" text small /></dt><dd>Scripted phone tree or fixed buttons</dd></div>
               <div><dt><Glyph kind="ai" label="AI" text small /></dt><dd>Conversational assistant. Free speech or text.</dd></div>
               <div><dt><Glyph kind="unknown" label="Not confirmed" text small /></dt><dd>No source</dd></div>
@@ -110,7 +110,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
             </dl>
           </Fold>
 
-          <Fold title="Agent route order" id="guides">
+          <Fold title="Route to human" id="guides">
             <table class="data data--stack rubric">
               <thead><tr><th scope="col">Route</th><th scope="col">Order</th><th scope="col">Criterion</th></tr></thead>
               <tbody>
@@ -121,7 +121,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
             </table>
             <dl class="spec">
               <div><dt>Input</dt><dd>Cited facts only. Same rules for all companies.</dd></div>
-              <div><dt>Staffed channels shown</dt><dd>{STAFFED_SHOWN}</dd></div>
+              <div><dt>Staffed channels per guide</dt><dd>{STAFFED_SHOWN}</dd></div>
               <div><dt>Effect of reports</dt><dd>None</dd></div>
             </dl>
           </Fold>
@@ -139,7 +139,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
             <dl class="spec">
               <div><dt>Input</dt><dd>Cited facts only. Step without documented facts omitted.</dd></div>
               <div><dt>Pro tip with source key</dt><dd>Documented by cited source</dd></div>
-              <div><dt>Pro tip: General</dt><dd>Same for all companies. No source.</dd></div>
+              <div><dt>Pro tip: All companies</dt><dd>Same for all companies. No source.</dd></div>
               <div><dt>AI agent prompt</dt><dd>Cited facts + request. No customer reports. Editable before use.</dd></div>
             </dl>
           </Fold>
@@ -147,7 +147,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
           <Fold title="Request methods" id="requests">
             <dl class="spec">
               <div><dt><Glyph kind={METHOD.online.kind} label={METHOD.online.label} text small /></dt><dd>Full completion on website or app</dd></div>
-              <div><dt><Glyph kind={METHOD.mixed.kind} label={METHOD.mixed.label} text small /></dt><dd>Online start. Agent needed in some cases.</dd></div>
+              <div><dt><Glyph kind={METHOD.mixed.kind} label={METHOD.mixed.label} text small /></dt><dd>Online start. Human needed in some cases.</dd></div>
               <div><dt><Glyph kind={METHOD.contact.kind} label={METHOD.contact.label} text small /></dt><dd>Call or chat or visit required</dd></div>
               <div><dt><Glyph kind={METHOD.unknown.kind} label={METHOD.unknown.label} text small /></dt><dd>No source</dd></div>
             </dl>
@@ -171,14 +171,14 @@ const withDot = all.filter((c) => c.record?.dot).length;
               {RATING_DIMENSIONS.map((d) => (
                 <div>
                   <dt>{CATEGORY[d.id].label} rating</dt>
-                  <dd>{CATEGORY[d.id].measures}{d.id === 'people' ? ' (agent contact only)' : d.id === 'automation' ? ' (automated contact only)' : ''}</dd>
+                  <dd>{CATEGORY[d.id].measures}{d.id === 'people' ? ' (human contact only)' : d.id === 'automation' ? ' (automated contact only)' : ''}</dd>
                 </div>
               ))}
               <div><dt>Rating scale</dt><dd>1 = poor. 5 = excellent.</dd></div>
               <div><dt>Bar color</dt><dd>Red = poor. Amber = middle. Green = good.</dd></div>
               <div><dt>Speed color</dt><dd>0 min = green. {WAIT_POOR / 2} min = amber. {WAIT_POOR} min or more = red.</dd></div>
               <div><dt>Quality value</dt><dd>Mean of Overall ratings</dd></div>
-              <div><dt>Speed value</dt><dd>Median minutes to agent. Bar limit {WAIT_SCALE} minutes.</dd></div>
+              <div><dt>Speed value</dt><dd>Median minutes to human. Bar limit {WAIT_SCALE} minutes.</dd></div>
               <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} counted reports on {MIN_SCORE_DAYS} days</dd></div>
               <div><dt>Daily limit</dt><dd>{DAY_CAP} full-weight reports per company. Shared weight above limit.</dd></div>
               <div><dt>Channel value minimum</dt><dd>{MIN_REQUEST_N} reports</dd></div>
@@ -238,7 +238,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
             <Fragment slot="meta">Weekly</Fragment>
             <dl class="spec">
               <div><dt>1 Page read</dt><dd>Automated. Phone numbers + hours + chat signals. robots.txt observed. Refusals observed.</dd></div>
-              <div><dt>2 Research</dt><dd>Hours + first response + agent transfer + policy. Citation required per item.</dd></div>
+              <div><dt>2 Research</dt><dd>Hours + first answer + transfer to human + policy. Citation required per item.</dd></div>
               <div><dt>3 Official datasets</dt><dd>Regulator API or report</dd></div>
               <div><dt>4 Validation</dt><dd>Schema check + citation check + phone number comparison</dd></div>
               <div><dt>5 Change review</dt><dd>Manual approval before publication</dd></div>
@@ -255,7 +255,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
               <div><dt>Data age</dt><dd>Check date per source</dd></div>
               <div><dt>Limited data flag</dt><dd>Company support pages not readable. Missing routes = not confirmed.</dd></div>
               <div><dt>Company relationship</dt><dd>None</dd></div>
-              <div><dt>Corrections</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Error report</a> with source. Public change history.</dd></div>
+              <div><dt>Corrections</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Data correction</a> with source. Public change history.</dd></div>
             </dl>
           </Fold>
         </div>

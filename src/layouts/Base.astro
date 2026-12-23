@@ -77,14 +77,14 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
     <footer class="footer">
       <div class="wrap footer__inner">
         <dl class="footer__facts">
-          <div><dt>Affiliation</dt><dd>None</dd></div>
+          <div><dt>Company affiliation</dt><dd>None</dd></div>
           <div><dt>Logos</dt><dd>Property of owners</dd></div>
           {latestCheck && <div><dt>Data checked</dt><dd>{formatDate(latestCheck)}</dd></div>}
         </dl>
         <ul class="footer__links">
           <li><a href={href('/method/')}>Method</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
-          <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Error report</a></li>
+          <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Data correction</a></li>
           <li><a href={REPO_URL}>Source data</a></li>
         </ul>
       </div>

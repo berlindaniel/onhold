@@ -5,10 +5,9 @@
  */
 import Glyph from './Glyph.astro';
 import Icon from './Icon.astro';
-import LineStatus from './LineStatus.astro';
+import OpenHours from './OpenHours.astro';
 import SourceKeys from './SourceKeys.astro';
 import type { Journey } from '../lib/guide.ts';
-import { hoursLines } from '../lib/hours.ts';
 import { DOOR, METHOD } from '../lib/labels.ts';
 
 interface Props {
@@ -42,30 +41,29 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
         {guide.steps.map((step, n) => (
           <section class:list={['step', n === 0 && 'is-on']} aria-label={`Step ${n + 1} ${step.title}`} data-step>
             <div class="step__main">
-              <h3 tabindex="-1">{step.title} <span class="step__count">{n + 1} / {guide.steps.length}</span></h3>
+              <h3 tabindex="-1">{step.title}</h3>
               <dl class="spec">
                 {step.rows.map((row) => (
                   <div><dt>{row.label}</dt><dd>{parts(row.value).map((p) => (p.dial ? <a class="nowrap" href={`tel:+1${p.text.replace(/\D/g, '')}`}>{p.text}</a> : p.text))}</dd></div>
                 ))}
                 {step.route && (
                   <Fragment>
-                    <div><dt>{step.title === step.route.tierLabel ? 'Contact' : `Agent route: ${step.route.tierLabel}`}</dt><dd>{step.route.title}{step.route.detail && <span class="step__detail">{step.route.detail}</span>}</dd></div>
-                    <div><dt>First response</dt><dd><Glyph kind={step.route.door} label={DOOR[step.route.door]} text small /></dd></div>
-                    <div><dt>Hours</dt><dd>{step.route.hours ? hoursLines(step.route.hours).map((line) => <span class="line">{line}</span>) : 'Not published'}</dd></div>
-                    {step.route.hours && <div><dt>Status</dt><dd><LineStatus hours={step.route.hours} /></dd></div>}
+                    <div><dt>{step.title === step.route.tierLabel ? 'Contact' : `Route to human: ${step.route.tierLabel}`}</dt><dd>{step.route.title}{step.route.detail && <span class="step__detail">{step.route.detail}</span>}</dd></div>
+                    <div><dt>Answered by</dt><dd><Glyph kind={step.route.door} label={DOOR[step.route.door]} text small /></dd></div>
+                    <div><dt>Hours</dt><dd>{step.route.hours ? <OpenHours hours={step.route.hours} /> : 'Not published'}</dd></div>
                   </Fragment>
                 )}
               </dl>
               <div class="step__links">
                 {step.route?.action && <a class:list={['btn', 'btn--small', step.route.action.kind === 'call' ? 'btn--call' : 'btn--quiet']} href={step.route.action.href} rel={step.route.action.kind === 'open' ? 'noopener' : undefined}>{step.route.action.kind === 'call' ? <Fragment><Icon name="phone" /> {step.route.title}</Fragment> : <Fragment>{step.route.title} <Icon name="out" /></Fragment>}</a>}
-                {step.route && !step.route.action && <a class="btn btn--quiet btn--small" href={step.route.icon === 'chat' ? '#chat' : '#channels'}>Details <Icon name="down" /></a>}
+                {step.route && !step.route.action && <a class="btn btn--quiet btn--small" href={step.route.icon === 'chat' ? '#chat' : '#channels'}>{step.route.icon === 'chat' ? 'Chat' : 'Channel'} details <Icon name="down" /></a>}
                 {step.links.map((url) => <a class="btn btn--quiet btn--small" href={url} rel="noopener">{host(url)} <Icon name="out" /></a>)}
               </div>
             </div>
             <div class="step__tips">
               <h4>Pro tips</h4>
               <ul>
-                {step.tips.map((tip) => <li><span>{tip.text}</span> {tip.sources.length ? <SourceKeys refs={tip.sources} /> : <span class="tag">General</span>}</li>)}
+                {step.tips.map((tip) => <li><span>{tip.text}</span> {tip.sources.length ? <SourceKeys refs={tip.sources} /> : <span class="tag">All companies</span>}</li>)}
               </ul>
             </div>
           </section>
@@ -86,7 +84,7 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
           <button class="btn btn--quiet btn--small next" type="button" disabled={guide.steps.length < 2} data-next>Next step</button>
           <button class="btn btn--quiet btn--small" type="button" data-resolved><Icon name="yes" /> Resolved</button>
         </div>
-        <p class="journey__source"><Glyph kind={METHOD[guide.method].kind} label={METHOD[guide.method].label} text small /> <span>Source</span> <SourceKeys refs={guide.sources} /></p>
+        <p class="journey__source">{guide.id !== 'guide-agent' && <Fragment><span>Method</span> <Glyph kind={METHOD[guide.method].kind} label={METHOD[guide.method].label} text small /></Fragment>} <span>Source</span> <SourceKeys refs={guide.sources} /></p>
       </footer>
     </article>
   ))}

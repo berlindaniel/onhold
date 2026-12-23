@@ -64,7 +64,7 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
           </div>
         )}
         <div class="ask" data-ask>
-          <p class="menu__title">AI agent</p>
+          <p class="menu__title">AI agent prompt</p>
           <label class="ask__label" for="ask-request">Request</label>
           <select class="field" id="ask-request" data-request>
             {ready.map((p) => <option value={p.text}>{p.label}</option>)}

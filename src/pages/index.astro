@@ -74,7 +74,7 @@ const rows = all.map((c) => {
           {anyReal && <option value="2:asc">Sort: Speed</option>}
           {anyReal && <option value="3:desc">Sort: Quality</option>}
           <option value="4:asc">Sort: Phone status</option>
-          <option value="5:asc">Sort: Agent route</option>
+          <option value="5:asc">Sort: Route to human</option>
           <option value="0:asc">Sort: Company</option>
         </select>
       </label>
@@ -92,7 +92,7 @@ const rows = all.map((c) => {
                 : <th scope="col"><span class="index__head">{MEASURES.find((x) => x.id === id)!.label} {anySample && <span class="sample">Sample</span>}</span></th>
             ))}
             <th scope="col" data-sort="num"><button type="button" class="sorthead">Phone status</button></th>
-            <th scope="col" data-sort="num"><button type="button" class="sorthead">Agent route</button></th>
+            <th scope="col" data-sort="num"><button type="button" class="sorthead">Route to human</button></th>
           </tr>
         </thead>
         <tbody>
@@ -120,7 +120,7 @@ const rows = all.map((c) => {
               <td data-label="Phone status" data-live-sort data-v={lineRank}>
                 {primary ? <LineStatus hours={primary.hours as Hours} /> : <span class="dim">No number</span>}
               </td>
-              <td data-label="Agent route" data-v={route ? route.rank : ROUTE_TIERS.length}>
+              <td data-label="Route to human" data-v={route ? route.rank : ROUTE_TIERS.length}>
                 {route
                   ? <span class="index__route"><span class="disc"><Icon name={route.icon} /></span> {route.tierLabel}</span>
                   : <span class="dim">None documented</span>}
@@ -140,30 +140,24 @@ const rows = all.map((c) => {
       <h2 id="key-title">Definitions</h2>
       <table class="data data--stack">
         <thead>
-          <tr><th scope="col">Measure</th><th scope="col">Definition</th><th scope="col">Scale</th><th scope="col">Better value</th><th scope="col">Data</th></tr>
+          <tr><th scope="col">Measure</th><th scope="col">Definition</th><th scope="col">Data</th></tr>
         </thead>
         <tbody>
           {MEASURES.map((x) => (
             <tr>
               <th scope="row">{x.label}</th>
               <td data-label="Definition">{x.definition}</td>
-              <td data-label="Scale">{x.scale}</td>
-              <td data-label="Better value">{x.better}</td>
               <td data-label="Data">{x.origin}</td>
             </tr>
           ))}
           <tr>
             <th scope="row">Phone status</th>
             <td data-label="Definition">Published hours at current time</td>
-            <td data-label="Scale">Open / Closed</td>
-            <td data-label="Better value">Open</td>
             <td data-label="Data">Cited sources</td>
           </tr>
           <tr>
-            <th scope="row">Agent route</th>
-            <td data-label="Definition">Most direct documented agent access</td>
-            <td data-label="Scale"><a href={href('/method/#guides')}>{ROUTE_TIERS.length} types</a></td>
-            <td data-label="Better value">{ROUTE_TIERS[0].label}</td>
+            <th scope="row">Route to human</th>
+            <td data-label="Definition"><a href={href('/method/#guides')}>Most direct documented route</a></td>
             <td data-label="Data">Cited sources</td>
           </tr>
         </tbody>
@@ -174,7 +168,7 @@ const rows = all.map((c) => {
           <span class="sample">Sample</span>
           <span>Synthetic data</span>
           <span>Same distribution for all companies</span>
-          <a href={href('/method/#sample')}>Sample data spec</a>
+          <a href={href('/method/#sample')}>Sample data method</a>
         </p>
       )}
     </section>

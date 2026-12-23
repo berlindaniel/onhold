@@ -6,20 +6,20 @@ import Fold from '../../components/Fold.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
 import Guides from '../../components/Guides.astro';
 import Icon from '../../components/Icon.astro';
-import LineStatus from '../../components/LineStatus.astro';
 import Logo from '../../components/Logo.astro';
 import Measure from '../../components/Measure.astro';
+import OpenHours from '../../components/OpenHours.astro';
 import Quick from '../../components/Quick.astro';
 import SourceKeys from '../../components/SourceKeys.astro';
 import Trend from '../../components/Trend.astro';
 import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../lib/data.ts';
 import { journeys } from '../../lib/guide.ts';
-import { hoursLines, type Hours } from '../../lib/hours.ts';
+import type { Hours } from '../../lib/hours.ts';
 import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
 import { MEASURES, WAIT_SCALE, measures } from '../../lib/measures.ts';
 import { good } from '../../lib/scale.ts';
-import { MIN_SCORE_DAYS, MIN_SCORE_N, REACH_SHORT } from '../../lib/scoring.ts';
-import { SERIES, TABLE_DAYS, WINDOW, change, format, trend } from '../../lib/trend.ts';
+import { MIN_SCORE_N, REACH_SHORT } from '../../lib/scoring.ts';
+import { SERIES, TABLE_DAYS, change, format, trend } from '../../lib/trend.ts';
 
 export function getStaticPaths() {
   return companies().map((c) => ({ params: { slug: c.facts.slug } }));
@@ -89,7 +89,7 @@ const peers: Bar[] = cfpb
 ---
 <Base
   title={`${f.shortName} customer service | Onhold`}
-  description={`${f.name} customer service. ${primary ? `Phone ${primary.display}. ` : ''}Hours. Agent routes. Refund and cancellation methods. Availability ${c.reach.score} / 100.`}
+  description={`${f.name} customer service. ${primary ? `Phone ${primary.display}. ` : ''}Hours. Routes to human. Refund and cancellation methods. Availability ${c.reach.score} / 100.`}
   landing="measures"
 >
   <div class="wrap">
@@ -127,10 +127,9 @@ const peers: Bar[] = cfpb
           <Trend trend={history}>
             <p class="samplenote">
               <span>Dotted line = no data</span>
-              <span>Report lines = previous {WINDOW} days per point</span>
-              {history.sample && <span>Synthetic data except Availability</span>}
+              {history.sample && <span>Sample = synthetic data</span>}
               <a href="#daily">Daily values</a>
-              <a href={href('/method/#trend')}>Trends spec</a>
+              <a href={href('/method/#trend')}>Trends method</a>
             </p>
           </Trend>
         </section>
@@ -142,33 +141,26 @@ const peers: Bar[] = cfpb
           <div class="panel duo__cell">
             <h3><Icon name="phone" /> Phone</h3>
             <dl class="spec">
-              <div><dt>Number</dt><dd>{primary ? <a class="num" href={`tel:${primary.number}`}>{primary.display}</a> : 'None published'}</dd></div>
-              <div><dt>Status</dt><dd>{primary ? <LineStatus hours={primary.hours as Hours} /> : 'None'}</dd></div>
-              <div><dt>Hours</dt><dd>{primary ? hoursLines(primary.hours as Hours).map((line) => <span class="line">{line}</span>) : 'None'}</dd></div>
-              <div><dt>First response</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
+              <div><dt>Number</dt><dd>{primary
+                ? <span class="number"><a class="num" href={`tel:${primary.number}`}>{primary.display}</a> <button class="btn btn--quiet btn--small" type="button" data-copy={primary.display} aria-label="Copy number"><Icon name="copy" /> <span data-copy-label>Copy</span></button></span>
+                : <>None published <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
+              <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : 'None'}</dd></div>
+              <div><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
               <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
               <div><dt>Source</dt><dd>{primary ? <SourceKeys refs={primary.sources} /> : 'None'}</dd></div>
             </dl>
-            <div class="duo__actions">
-              {primary && <a class="btn btn--call" href={`tel:${primary.number}`} aria-label={`Call ${primary.display}`}><Icon name="phone" /> Call</a>}
-              {primary && <button class="btn btn--quiet" type="button" data-copy={primary.display} aria-label="Copy number"><Icon name="copy" /> <span data-copy-label>Copy</span></button>}
-              {!primary && <a class="btn btn--quiet" href={f.seeds[0]} rel="noopener">{host(f.seeds[0])} <Icon name="out" /></a>}
-            </div>
           </div>
 
           <div class="panel duo__cell" id="chat">
             <h3><Icon name="chat" /> Chat</h3>
             <dl class="spec">
-              <div><dt>Name</dt><dd>{f.chat.available ? f.chat.name ?? `${f.shortName} chat` : 'None found'}</dd></div>
-              <div><dt>Agent status</dt><dd>{f.chat.available ? <LineStatus hours={f.chat.humanHours as Hours} /> : 'None'}</dd></div>
-              <div><dt>Agent hours</dt><dd>{f.chat.available ? hoursLines(f.chat.humanHours as Hours).map((line) => <span class="line">{line}</span>) : 'None'}</dd></div>
-              <div><dt>First response</dt><dd><Glyph kind={c.door.chat} label={DOOR[c.door.chat]} text small /></dd></div>
-              <div><dt>Agent transfer</dt><dd><Glyph kind={tri(f.chat.humanHandoff).kind} label={tri(f.chat.humanHandoff).label} text small /></dd></div>
+              <div><dt>Name</dt><dd>{f.chat.available
+                ? <>{f.chat.name ?? `${f.shortName} chat`}<span class="detail">{f.chat.surfaces.map((surface) => SURFACE[surface]).join(' + ') || 'Location not confirmed'}</span></>
+                : 'None found'}</dd></div>
+              <div><dt>Human hours</dt><dd>{f.chat.available ? <OpenHours hours={f.chat.humanHours as Hours} /> : 'None'}</dd></div>
+              <div><dt>Answered by</dt><dd><Glyph kind={c.door.chat} label={DOOR[c.door.chat]} text small /></dd></div>
+              <div><dt>Transfer to human</dt><dd><Glyph kind={tri(f.chat.humanHandoff).kind} label={tri(f.chat.humanHandoff).label} text small /></dd></div>
               <div><dt>Source</dt><dd>{f.chat.sources.length ? <SourceKeys refs={f.chat.sources} /> : 'None'}</dd></div>
-            </dl>
-            <dl class="where">
-              <dt>Location</dt>
-              <dd>{f.chat.surfaces.length ? f.chat.surfaces.map((surface) => <span class="tag">{SURFACE[surface]}</span>) : <span class="tag">Not confirmed</span>}</dd>
             </dl>
           </div>
         </div>
@@ -194,10 +186,7 @@ const peers: Bar[] = cfpb
             {sample && (
               <p class="samplenote">
                 <span>Real reports {c.real.counted} / {MIN_SCORE_N} minimum</span>
-                <span>Report days {c.real.days} / {MIN_SCORE_DAYS} minimum</span>
-                <span>Synthetic data</span>
-                <span>Same distribution for all companies</span>
-                <a href={href('/method/#sample')}>Sample data spec</a>
+                <a href={href('/method/#sample')}>Sample data method</a>
               </p>
             )}
           </div>
@@ -220,14 +209,13 @@ const peers: Bar[] = cfpb
             <Fold title="Phone numbers" id="lines">
               <Fragment slot="meta">{f.phones.length}</Fragment>
               <table class="data data--stack">
-                <thead><tr><th scope="col">Department</th><th scope="col">Number</th><th scope="col">Status</th><th scope="col">Hours</th><th scope="col">Source</th></tr></thead>
+                <thead><tr><th scope="col">Department</th><th scope="col">Number</th><th scope="col">Hours</th><th scope="col">Source</th></tr></thead>
                 <tbody>
                   {f.phones.map((line) => (
                     <tr>
                       <th scope="row">{line.label}</th>
                       <td data-label="Number"><a class="nowrap" href={`tel:${line.number}`}>{line.display}</a></td>
-                      <td data-label="Status"><LineStatus hours={line.hours as Hours} /></td>
-                      <td data-label="Hours"><span>{hoursLines(line.hours as Hours).map((text) => <span class="line">{text}</span>)}</span></td>
+                      <td data-label="Hours"><OpenHours hours={line.hours as Hours} /></td>
                       <td data-label="Source"><SourceKeys refs={line.sources} /></td>
                     </tr>
                   ))}
@@ -240,7 +228,7 @@ const peers: Bar[] = cfpb
             <Fold title="Other channels" id="channels">
               <Fragment slot="meta">{f.channels.length}</Fragment>
               <table class="data data--stack">
-                <thead><tr><th scope="col">Channel</th><th scope="col">Type</th><th scope="col">Contact</th><th scope="col">Response</th><th scope="col">Source</th></tr></thead>
+                <thead><tr><th scope="col">Channel</th><th scope="col">Type</th><th scope="col">Contact</th><th scope="col">Answered by</th><th scope="col">Source</th></tr></thead>
                 <tbody>
                   {f.channels.map((ch) => (
                     <tr>
@@ -253,8 +241,8 @@ const peers: Bar[] = cfpb
                           {!ch.value && !ch.url && <span class="dim">Not published</span>}
                         </span>
                       </td>
-                      <td data-label="Response">
-                        {ch.staffedByPeople === true ? <Glyph kind="person" label="Agent" text small />
+                      <td data-label="Answered by">
+                        {ch.staffedByPeople === true ? <Glyph kind="person" label="Human" text small />
                           : ch.staffedByPeople === false ? <Glyph kind="ai" label="Automated" text small />
                           : <Glyph kind="unknown" label="Not confirmed" text small />}
                       </td>
@@ -361,7 +349,7 @@ const peers: Bar[] = cfpb
                       </td>
                       <td data-v={REQUEST[r.request]}>{REQUEST[r.request]}</td>
                       <td data-v={CHANNEL[r.channel]}>{CHANNEL[r.channel]}</td>
-                      <td data-v={r.minutesToHuman ?? ''}>{r.minutesToHuman === null ? <span class="dim">{r.reachedHuman ? 'Not stated' : 'No agent'}</span> : `${r.minutesToHuman} min`}</td>
+                      <td data-v={r.minutesToHuman ?? ''}>{r.minutesToHuman === null ? <span class="dim">{r.reachedHuman ? 'Not stated' : 'No human'}</span> : `${r.minutesToHuman} min`}</td>
                       <td data-v={OUTCOME[r.outcome]}>{OUTCOME[r.outcome]}</td>
                       <td data-v={r.ratings.overall}>{r.ratings.overall} / 5</td>
                     </tr>
@@ -388,7 +376,7 @@ const peers: Bar[] = cfpb
             </table>
             <div class="links">
               <a href={`${REPO_URL}/blob/main/data/companies/${f.slug}.json`}>Data file</a>
-              <a href={`${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${f.name}`)}`}>Error report</a>
+              <a href={`${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${f.name}`)}`}>Data correction</a>
             </div>
           </Fold>
         </div>
@@ -514,7 +502,7 @@ const peers: Bar[] = cfpb
   }
   .duo__cell {
     display: grid;
-    grid-template-rows: auto auto 1fr;
+    align-content: start;
     gap: var(--s-3);
     padding: var(--s-5);
   }
@@ -531,26 +519,16 @@ const peers: Bar[] = cfpb
   .duo .spec > div {
     min-height: 72px;
   }
-  .duo__actions,
-  .where {
+  .number {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    min-height: 52px;
+    gap: 8px var(--s-3);
   }
-  .where dt {
-    color: var(--ink-3);
-    font-size: var(--t-small);
-    font-weight: 700;
-  }
-  .where dd {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  .line {
+  .detail {
     display: block;
+    color: var(--ink-3);
+    font-weight: 500;
   }
   .nowrap {
     white-space: nowrap;
@@ -631,9 +609,6 @@ const peers: Bar[] = cfpb
     }
     .trio__note {
       display: none;
-    }
-    .duo__actions .btn {
-      flex: 1;
     }
   }
   /* six short values stay a table: two lines of three */

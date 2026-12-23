@@ -239,7 +239,9 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 - Descriptors and values, not sentences. "Median wait for agent", not "How long people usually wait".
 - No commas. Join with "+" or "or", or use separate rows. Numerals keep their thousands separator. Official titles in cited data keep their wording.
 - No slogans, catchphrases, jokes or address to the reader ("you", "your").
-- Same thing, same word: Agent, Menu, AI, Not confirmed, Not published, None.
+- A person is a Human. "Agent" is used only in "AI agent" and in quoted words such as First words: "agent" (2026-12-23).
+- Say it once: a status that states the hours is not followed by the hours, and a figure explained under Method is not explained again on the page.
+- Same thing, same word: Human, Menu, AI, Not confirmed, Not published, None.
 - "Not confirmed" means no source either way. "Not found" and "None" mean looked for and absent. Never swap them.
 - Dates are YYYY-MM-DD. Ranges use an en dash. Units follow the figure.
 - Source page titles are quoted as published.
@@ -247,7 +249,7 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 
 ## Colors
 
-- **Signage Yellow** (`person`, #ffd447): an agent, and the Call action. Agent discs, route discs, the Call button, a documented shortcut, the wordmark tile. Never text or a thin line on white. Hover is `person-hover`.
+- **Signage Yellow** (`person`, #ffd447): a human, and the Call action. Human discs, route discs, the Call button, a documented shortcut, the wordmark tile. Never text or a thin line on white. Hover is `person-hover`.
 - **Line Open Green** (`open`) and **Line Closed Red** (`closed`): live open and closed status, as text and dot.
 - **Scale** (`scale-0` #c8321c, `scale-1` #e8711a, `scale-2` #eaa400, `scale-3` #6fa814, `scale-4` #15803d; 0 poor, 4 good): every bar that runs from poor to good, and the picked 1 to 5 cells on the report form. Mixed without steps in `src/lib/scale.ts`. Marks only, never text.
 - **Paper 0** page, every card, fields, quiet buttons. **Paper 1** tracks of range and tab controls, chips, hover. **Paper 2** stronger hover, chosen option, tags. **Paper 3** bar tracks and source keys.
@@ -282,7 +284,7 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 - One centred wrap, 1320px, 44px sides (20px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
 - **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
-- **Company page, in order:** name with quick actions (number, Chat, Guides), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same six rows), Guides (pills), Customer reports (three equal charts), Reference (folds).
+- **Company page, in order:** name with quick actions (number, Chat, Guides), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (pills), Customer reports (three equal charts), Reference (folds).
 - **Method page:** folds in four groups: Scores, Contact, Reports, Data. **Report form:** form plus a 420px process list.
 - Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
@@ -346,13 +348,13 @@ A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Sou
 Fixed equal columns, micro heads in Ink 3, one Line rule between rows. Sortable heads carry an arrow. The report log stays compact on phones: two lines of three values.
 
 ### Fold (`Fold.astro`)
-A native `details` in an outline: title, one meta value (method, count or score), chevron. At least 84px tall when closed. A link to anything inside a closed fold opens it (`src/scripts/reveal.ts`).
+Rows of one outlined list, parted by hairlines. Each is a native `details`: title, one meta value (method, count or score), chevron. At least 72px tall when closed. A link to anything inside a closed fold opens it (`src/scripts/reveal.ts`).
 
 ### Role discs (`Glyph.astro`)
-Agent (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashed). Yes, Partial and No for facts. Always beside a text label.
+Human (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashed). Yes, Partial and No for facts. Always beside a text label.
 
-### Agent route
-Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Agent contact guide steps through all of them with first response, hours and one action. A documented shortcut is a Pro tip with its source ("Key 0").
+### Route to human
+Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Reach a human guide steps through all of them with first response, hours and one action. A documented shortcut is a Pro tip with its source ("Key 0").
 
 ### Company logos (`Logo.astro`)
 Files in `src/assets/logos/`, named by company slug, with origins in `SOURCES.md` there. No tile, tint or border. Centred in a 64 by 42px box in the index; 76px tall on a company page (52px on phones).
