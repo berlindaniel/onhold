@@ -265,7 +265,7 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 
 - One centred wrap, 1320px, 44px sides (20px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
-- **Index:** a fixed table. Company 24%, then five equal columns. Rows are at least 108px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
+- **Index:** centred headline, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 108px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
 - **Company page, in order:** name with quick actions (number, Chat, Guide), measures (three equal cells), Trend, Contact (Phone and Chat, two equal panels with the same six rows), Guide (folds), Customer reports (three equal charts), Reference (folds).
 - **Method page:** folds in four groups: Scores, Contact, Reports, Data. **Report form:** form plus a 420px process list.
 - Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
@@ -274,7 +274,7 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 
 ## Elevation & Depth
 
-Flat. Surfaces are told apart by tone and space. No shadows, blur or gradients. Motion is 160ms colour changes, the fold chevron and a 0.97 press. All of it stops under `prefers-reduced-motion`.
+Flat. Surfaces are told apart by tone and space. No shadows, blur or gradients. Motion is 160ms colour changes, the fold chevron and a 0.97 press. The index adds one authored moment: a row draws its three bars in turn as it scrolls into view, and the yellow agent disc lands last (about 0.8s). Figures never animate, so no wrong number is ever on screen. All movement stops under `prefers-reduced-motion`.
 
 ## Shapes
 
