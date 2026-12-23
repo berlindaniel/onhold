@@ -10,7 +10,7 @@
  * and what the site's form composes. Unknown sections are ignored.
  */
 import { readFileSync } from 'node:fs';
-import { CompanyFile, RATING_DIMENSIONS, Report, ReportsFile } from './schema.ts';
+import { CompanyFile, RATING_DIMENSIONS, REACHED_BY, Report, ReportsFile } from './schema.ts';
 import { companySlugs, parseArgs, paths, readJson, readJsonIfExists, writeJson } from './lib/io.ts';
 
 const { flags } = parseArgs();
@@ -79,6 +79,12 @@ const ratings = Object.fromEntries(RATING_DIMENSIONS.map(({ id, label }) => {
 }));
 const contacts = number('Contacts', 1, 50);
 const minutes = reached === 'yes' ? number('Minutes to a person', 0, 1440, false) : null;
+// Optional, and only read when a person was reached. Older reports do not have it, and GitHub
+// writes "None" for an optional dropdown left alone.
+const wayText = reached === 'yes' ? get('How you reached a person').toLowerCase() : '';
+const wayRaw = wayText === 'none' ? '' : wayText;
+const way = wayRaw ? REACHED_BY.find(({ id, label }) => wayRaw.startsWith(label.toLowerCase()) || wayRaw === id) : undefined;
+if (wayRaw && !way) problems.push(`"How you reached a person" must be one of: ${REACHED_BY.map((w) => w.label).join(', ')}`);
 const dateRaw = get('Date of contact').match(/\d{4}-\d{2}-\d{2}/)?.[0];
 // Free text is stored as plain text; the site escapes it on render.
 const text = get('What happened').replace(/\s+/g, ' ').trim().slice(0, 600) || null;
@@ -95,6 +101,7 @@ const report = Report.parse({
   request, channel, aiShare,
   reachedHuman: reached === 'yes',
   minutesToHuman: minutes,
+  reachedBy: way?.id ?? null,
   outcome,
   contacts: Math.round(contacts!),
   ratings,

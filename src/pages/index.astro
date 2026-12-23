@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import Glyph, { type GlyphKind } from '../components/Glyph.astro';
+import Glyph from '../components/Glyph.astro';
 import LineStatus from '../components/LineStatus.astro';
 import Icon from '../components/Icon.astro';
 import MiniWeek from '../components/MiniWeek.astro';
 import Pips from '../components/Pips.astro';
 import ReachBar from '../components/ReachBar.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
+import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
 import { REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 import type { Hours } from '../lib/hours.ts';
 
@@ -25,18 +26,13 @@ const DOOR_LABEL = {
 } as const;
 /** Sort order for the symbol columns: people first, automation after, unknowns last. */
 const DOOR_RANK = { person: 0, menu: 1, ai: 2, unknown: 3, none: 4 } as const;
-const ROUTE_RANK: Record<string, number> = { yes: 0, unconfirmed: 1, no: 2, none: 3 };
-
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
-  const check = (id: string) => c.reach.checks.find((k) => k.id === id)!;
-  const yesNo = (status: string): { kind: GlyphKind; label: string } =>
-    status === 'met' ? { kind: 'yes', label: 'yes' } : status === 'unconfirmed' ? { kind: 'unconfirmed', label: 'not confirmed' } : { kind: 'no', label: 'no' };
   return {
     c,
     primary,
-    agentInChat: c.facts.chat.available ? yesNo(check('chat').status) : { kind: 'none' as GlyphKind, label: 'no chat channel' },
-    callback: yesNo(check('callback').status),
+    // the most direct documented route to a person: the first line of the company's guide
+    route: personRoutes(c.facts)[0] ?? null,
     // until the browser works out the live state: always-open lines first, unpublished hours last
     lineRank: !primary ? 3 : primary.hours.kind === 'always' ? 0 : primary.hours.kind === 'unknown' ? 2 : 1,
   };
@@ -46,18 +42,32 @@ const rows = all.map((c) => {
 const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) => c.reach.checks.some((k) => k.status === status))) ?? all[0];
 ---
 <Base
-  title="Onhold: customer support ratings, wait times and who answers"
-  description="Customer support ratings, wait times and who answers first, a person, a menu or an AI, at large US companies. Every fact shows its source."
+  title="Onhold: how to reach a person at big companies"
+  description="How to reach a person at big companies, or get it done without one. Customer support guides, ratings, wait times and who answers first: a person, a menu or an AI. Every fact shows its source."
   current="companies"
 >
   <div class="wrap">
     <header class="charter">
-      <h1>
+      <h1>How to reach a person at big companies.</h1>
+      <p class="charter__what">
         Customer support ratings, wait times and who answers at {all.length} big companies:
         <span class="pair"><span class="glyph glyph--person" aria-hidden="true"><Icon name="person" /></span>a person,</span>
         <span class="pair"><span class="glyph glyph--menu" aria-hidden="true"><Icon name="menu" /></span>a menu</span> or
         <span class="pair"><span class="glyph glyph--ai" aria-hidden="true"><Icon name="ai" /></span>an AI.</span>
-      </h1>
+      </p>
+
+      <div class="loop" role="group" aria-label="How Onhold works">
+        <a class="loop__node" href={href('/report/')} data-loop="ratings">
+          <span class="loop__mark" aria-hidden="true"><Pips value={4} label="Ratings" /></span>
+          <span class="loop__text"><strong>Ratings</strong> <span class="loop__caption">From customer reports</span></span>
+        </a>
+        <span class="loop__leg"><Icon name="arrow" /><span class="visually-hidden">feed</span></span>
+        <a class="loop__node" href="#chart" data-loop="guides">
+          <span class="loop__mark" aria-hidden="true"><i class="loop__you"></i><i class="loop__line"></i><span class="glyph glyph--person glyph--small"><Icon name="person" /></span></span>
+          <span class="loop__text"><strong>Guides</strong> <span class="loop__caption">To a person, or without one</span></span>
+        </a>
+      </div>
+
       <div class="charter__side">
         <p class="charter__mission">
           <strong>Our mission:</strong> give consumers the facts to hold companies accountable for better, fairer,
@@ -80,9 +90,8 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
           <option value="1:desc">Reach, highest first</option>
           <option value="2:asc">Open now first</option>
           <option value="3:asc">Phone: people first</option>
-          <option value="5:asc">Agent in chat first</option>
-          <option value="6:asc">Call back first</option>
-          {anyReal && <option value="7:desc">Rating, highest first</option>}
+          <option value="5:asc">Most direct route first</option>
+          {anyReal && <option value="6:desc">Rating, highest first</option>}
           <option value="0:asc">Name</option>
         </select>
       </label>
@@ -100,7 +109,8 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
         <col class="col-name" />
         <col class="col-reach" />
         <col class="col-line" />
-        <col class="col-sym" span="4" />
+        <col class="col-sym" span="2" />
+        <col class="col-route" />
         <col class="col-rating" />
       </colgroup>
       <thead>
@@ -110,8 +120,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
           <th scope="col" class="col-line" data-sort="num"><button type="button" class="sorthead">Phone line</button></th>
           <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Answers phone</button></th>
           <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Answers chat</button></th>
-          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Chat agent</button></th>
-          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Call back</button></th>
+          <th scope="col" class="col-route" data-sort="num"><button type="button" class="sorthead">Direct route</button></th>
           {anyReal ? (
             <th scope="col" class="col-rating" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Rating</button></th>
           ) : (
@@ -120,7 +129,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
         </tr>
       </thead>
       <tbody>
-        {rows.map(({ c, primary, agentInChat, callback, lineRank }) => (
+        {rows.map(({ c, primary, route, lineRank }) => (
           <tr
             data-company={c.facts.slug}
             data-tone={['person', 'menu', 'ai'].includes(c.door.phone) ? c.door.phone : undefined}
@@ -158,11 +167,22 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
             <td class="col-sym" data-label="Answers chat" data-v={DOOR_RANK[c.door.chat]}>
               <Glyph kind={c.door.chat} label={`Chat: ${DOOR_LABEL[c.door.chat]}`} />
             </td>
-            <td class="col-sym" data-label="Chat agent" data-v={ROUTE_RANK[agentInChat.kind]}>
-              <Glyph kind={agentInChat.kind} label={`Agent in chat: ${agentInChat.label}`} />
-            </td>
-            <td class="col-sym" data-label="Call back" data-v={ROUTE_RANK[callback.kind]}>
-              <Glyph kind={callback.kind} label={`Call back: ${callback.label}`} />
+            <td class="col-route" data-label="Direct route" data-v={route ? route.rank : ROUTE_TIERS.length}>
+              {route ? (
+                <a
+                  class="routecell"
+                  data-tier={route.tier}
+                  href={href(`/c/${c.facts.slug}/#guide`)}
+                  data-tip={route.title}
+                  data-tip-label={`${c.facts.shortName}, most direct route`}
+                  data-tip-more={route.detail ?? undefined}
+                >
+                  <span class="routecell__disc" aria-hidden="true"><Icon name={route.icon} /></span>
+                  <span class="routecell__label">{route.tierLabel}</span>
+                </a>
+              ) : (
+                <span class="dim">None documented</span>
+              )}
             </td>
             <td class="col-rating" data-label="Rating" data-v={c.stats?.overall.mean ?? ''}>
               {c.stats ? (
@@ -246,6 +266,18 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
         </figure>
 
         <figure class="anatomy panel">
+          <figcaption class="anatomy__title">Direct route</figcaption>
+          <ol class="anatomy__tiers" aria-label="Routes to a person, most direct first">
+            {ROUTE_TIERS.map((tier) => (
+              <li data-tier={tier.id} data-tip-label={tier.label} data-tip-more={tier.rule} tabindex="0" class="mark">
+                <span class="routecell__disc" aria-hidden="true"><Icon name={tier.icon} /></span> {tier.label}
+              </li>
+            ))}
+          </ol>
+          <p class="anatomy__note">Most direct first.</p>
+        </figure>
+
+        <figure class="anatomy panel">
           <figcaption class="anatomy__title">Rating {anySample && <span class="sample">Sample</span>}</figcaption>
           <div class="anatomy__rating">
             <span class="num">4.0</span>
@@ -314,25 +346,104 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   .charter {
     display: grid;
     gap: var(--s-5);
-    padding-block: var(--s-7) var(--s-6);
+    padding-block: var(--s-6) var(--s-6);
   }
   .charter h1 {
-    line-height: 1.3;
+    font-size: var(--t-display);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .charter__what {
+    margin-top: calc(-1 * var(--s-3));
+    font-size: var(--t-h3);
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--bone-2);
     text-wrap: balance;
   }
   /* each symbol stays with its own word: a wider gap before it, a narrow one after */
-  .charter h1 .pair {
+  .charter__what .pair {
+    color: var(--bone);
     white-space: nowrap;
   }
-  .charter h1 .glyph {
+  .charter__what .glyph {
     width: 1em;
     height: 1em;
     margin: 0 0.16em 0 0.08em;
     vertical-align: -0.14em;
   }
-  .charter h1 .glyph :global(svg) {
+  .charter__what .glyph :global(svg) {
     width: 0.6em;
     height: 0.6em;
+  }
+
+  /* the two halves of the product, drawn as a route: reports feed the guides */
+  .loop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: var(--s-2);
+    margin-top: var(--s-2);
+  }
+  .loop__node {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    min-height: 64px;
+    padding: var(--s-2) var(--s-5);
+    border-radius: var(--r-pill);
+    background: var(--ink-1);
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .loop__mark {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+  }
+  .loop__node:hover {
+    background: var(--ink-2);
+  }
+  .loop__node:focus-visible {
+    outline: 2px solid var(--person);
+    outline-offset: 2px;
+  }
+  .loop__text {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--s-3);
+    min-width: 0;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    line-height: 1.35;
+  }
+  .loop__text strong {
+    color: var(--bone);
+    font-size: var(--t-lead);
+    font-weight: 800;
+  }
+  .loop__leg {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    color: var(--bone-3);
+  }
+  .loop__leg :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  /* the guide's mark is the site's own route line: you, then a person */
+  .loop__you {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 3px var(--bone-2);
+  }
+  .loop__line {
+    width: 22px;
+    height: 3px;
+    background: var(--bone-3);
   }
   .charter__side {
     display: flex;
@@ -442,9 +553,10 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
   col.col-name { width: 18%; }
   col.col-reach { width: 16%; }
-  col.col-line { width: 24%; }
+  col.col-line { width: 23%; }
   col.col-sym { width: 6.5%; }
-  col.col-rating { width: 16%; }
+  col.col-route { width: 15%; }
+  col.col-rating { width: 15%; }
   .col-sym { text-align: center; }
 
   .chart thead th {
@@ -514,6 +626,68 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   .chart tbody td.col-sym :global(.glyph) {
     vertical-align: middle;
   }
+  /* the first line of the company's guide: the most direct documented route to a person */
+  .routecell {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 2px 12px 2px 2px;
+    margin-left: -2px;
+    border-radius: var(--r-pill);
+    font-size: var(--t-small);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .routecell:hover .routecell__label {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .routecell:focus-visible {
+    outline: 2px solid var(--person);
+    outline-offset: 2px;
+  }
+  .routecell__disc {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    flex: none;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--person) 20%, var(--ink-1));
+    color: var(--person);
+  }
+  .routecell__disc :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  /* no shortcut documented: the plain main line, drawn as an outline */
+  [data-tier="line"] > .routecell__disc {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px var(--ink-3);
+    color: var(--bone-2);
+  }
+  .anatomy__tiers {
+    display: grid;
+    gap: 8px;
+  }
+  .anatomy__tiers li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-radius: var(--r-pill);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .anatomy__tiers .routecell__disc {
+    width: 28px;
+    height: 28px;
+  }
+  .anatomy__tiers .routecell__disc :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
   .chart__link {
     display: inline-block;
     border-radius: 6px;
@@ -624,7 +798,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
   .reading__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--s-4);
     margin-top: var(--s-6);
   }
@@ -779,10 +953,33 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
       padding-block: var(--s-6) var(--s-5);
     }
     .charter h1 {
-      font-size: var(--t-h2);
+      font-size: var(--t-h1);
+    }
+    .charter__what {
+      margin-top: calc(-1 * var(--s-2));
+      font-size: var(--t-lead);
     }
     .charter__mission {
       font-size: var(--t-body);
+    }
+    .loop__caption {
+      display: none;
+    }
+    .loop {
+      gap: 2px;
+    }
+    .loop__node {
+      justify-content: center;
+      gap: var(--s-2);
+      min-height: 52px;
+      padding-inline: var(--s-3);
+    }
+    .loop__leg {
+      width: 22px;
+    }
+    .loop__leg :global(svg) {
+      width: 18px;
+      height: 18px;
     }
     .toolbar {
       grid-template-areas: "seg" "sort" "legend";
@@ -857,6 +1054,19 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
       text-align: left;
     }
     .chart tbody td.col-sym::before {
+      content: attr(data-label);
+      order: 2;
+      color: var(--bone-3);
+      font-size: var(--t-micro);
+      line-height: 1.2;
+    }
+    .chart tbody td.col-route {
+      grid-column: 3 / -1;
+      display: grid;
+      justify-items: start;
+      gap: 6px;
+    }
+    .chart tbody td.col-route::before {
       content: attr(data-label);
       order: 2;
       color: var(--bone-3);

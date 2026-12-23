@@ -1,5 +1,10 @@
 /** Display names for the report vocabulary, shared by the ratings charts and the reviews table. */
-import type { Report } from '../../pipeline/schema.ts';
+import type { CompanyFile, Report } from '../../pipeline/schema.ts';
+
+/** Where a chat or assistant lives. */
+export const SURFACE: Record<CompanyFile['chat']['surfaces'][number], string> = {
+  web: 'Website', app: 'App', sms: 'Text', imessage: 'iMessage', whatsapp: 'WhatsApp', facebook: 'Messenger', x: 'X',
+};
 
 export const REQUEST: Record<Report['request'], string> = {
   refund: 'Refund', change: 'Change', cancel: 'Cancellation', dispute: 'Dispute',

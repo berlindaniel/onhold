@@ -1,0 +1,627 @@
+---
+/**
+ * A company's guide: the documented routes to a person, most direct first, and what can be
+ * done without one. Both lists come from cited facts by the fixed rules in src/lib/guide.ts.
+ * Under each sits what reports say about it, which is where ratings feed the guide.
+ */
+import Glyph from './Glyph.astro';
+import Icon from './Icon.astro';
+import Pips from './Pips.astro';
+import SourceKeys from './SourceKeys.astro';
+import { href, pct, type Company } from '../lib/data.ts';
+import { STAFFED_SHOWN, personRoutes, selfServe } from '../lib/guide.ts';
+import { hoursSummary } from '../lib/hours.ts';
+import { OUTCOME, OUTCOME_ORDER, SURFACE } from '../lib/labels.ts';
+
+interface Props {
+  company: Company;
+}
+const c = Astro.props.company;
+const f = c.facts;
+
+const all = personRoutes(f);
+let staffedSeen = 0;
+const routes = all.filter((route) => route.tier !== 'staffed' || ++staffedSeen <= STAFFED_SHOWN);
+const folded = all.length - routes.length;
+
+const self = selfServe(f);
+const jobs = [...self.online, ...self.mixed];
+const selfFlavor = self.assistant?.door === 'ai' ? 'ai' : 'menu';
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+const DOOR_TEXT = {
+  menu: 'A menu answers first',
+  ai: 'An AI assistant answers first',
+  unknown: 'First step not confirmed',
+} as const;
+
+const stats = c.stats;
+const g = stats?.guide ?? null;
+const sample = Boolean(stats?.sample);
+const noun = sample ? 'sample reports' : 'reports';
+const mostUsed = g ? Math.max(1, ...g.ways.map((way) => way.n)) : 1;
+const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
+---
+<div class="guide">
+  <div class="guide__col">
+  <section class="panel lane" data-flavor="person" data-guide="person" aria-labelledby="guide-person">
+    <header class="lane__head">
+      <h3 class="lane__title" id="guide-person">
+        <span class="glyph glyph--person" aria-hidden="true"><Icon name="person" /></span> Reach a person
+      </h3>
+      {routes.length > 1 && <span class="lane__order">Most direct first</span>}
+    </header>
+    {routes.length === 0 ? (
+      <p class="lane__none">No route to a person is documented.</p>
+    ) : (
+      <ol class="stops">
+        {routes.map((route) => (
+          <li class="stop" data-tier={route.tier}>
+            <span class="stop__disc" aria-hidden="true"><Icon name={route.icon} /></span>
+            <div class="stop__body">
+              <div class="stop__head">
+                <p class="stop__title">
+                  <span class:list={[route.dial && 'num']}>{route.title}</span>
+                  <SourceKeys refs={route.sources} />
+                </p>
+                {route.detail && <p class="stop__detail">{route.detail}</p>}
+              </div>
+              {route.action && (
+                <a
+                  class:list={['btn', 'btn--small', route.action.kind === 'call' ? 'btn--call' : 'btn--quiet']}
+                  href={route.action.href}
+                  rel={route.action.kind === 'open' ? 'noopener' : undefined}
+                  aria-label={`${route.action.label}: ${route.title}`}
+                >
+                  {route.action.kind === 'call' && <Icon name="phone" />}
+                  {route.action.label}
+                  {route.action.kind === 'open' && <Icon name="out" />}
+                  {route.action.kind === 'jump' && <Icon name="down" />}
+                </a>
+              )}
+              <p class="stop__meta">
+                <span class="tag">{route.tierLabel}</span>
+                {route.door !== 'person' && <Glyph kind={route.door} label={DOOR_TEXT[route.door]} text small />}
+                {route.hours && route.hours.kind !== 'unknown' && <span class="stop__hours"><Icon name="clock" /> {hoursSummary(route.hours)}</span>}
+              </p>
+              {route.tip && <p class="stop__tip">{route.tip}</p>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    )}
+    {folded > 0 && <a class="lane__more" href="#chat">{folded} more staffed channels <Icon name="down" /></a>}
+  </section>
+    {g && stats && (
+      <div class:list={['evidence', sample ? 'fence' : 'panel']} data-evidence="person">
+        <h4 class="evidence__title">How reporters got through {sample && <span class="sample">Sample</span>}</h4>
+        {g.ways.length === 0 ? (
+          <p class="evidence__none">No report says yet.</p>
+        ) : (
+          <ol class="ways" aria-label="How reporters reached a person" data-tipgroup>
+            {g.ways.map((way, i) => (
+              <li
+                class="ways__row mark"
+                tabindex={i === 0 ? 0 : -1}
+                data-tip={`${way.n} of ${g.waysN}`}
+                data-tip-label={way.label}
+                data-tip-more={[
+                  way.medianMinutes === null ? null : `Median wait ${way.medianMinutes} min`,
+                  sample ? 'Synthetic sample, not real customers' : null,
+                ].filter(Boolean).join('|') || undefined}
+              >
+                <span class="ways__label">{way.label}</span>
+                <span class="ways__track"><span class="ways__bar" style={`width:${(way.n / mostUsed) * 100}%`}></span></span>
+                <span class="num ways__n">{way.n}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+        <p class="evidence__foot">
+          <span><span class="num">{pct(stats.reachedHumanRate)}</span> reached a person</span>
+          {stats.medianMinutesToHuman !== null && <span><span class="num">{stats.medianMinutesToHuman} min</span> median wait</span>}
+          <span><span class="num">{stats.n}</span> {noun}</span>
+        </p>
+      </div>
+    )}
+  </div>
+
+  <div class="guide__col">
+  <section class="panel lane" data-flavor={selfFlavor} data-guide="self" aria-labelledby="guide-self">
+    <header class="lane__head">
+      <h3 class="lane__title" id="guide-self">
+        <span class:list={['glyph', `glyph--${selfFlavor}`]} aria-hidden="true"><Icon name={selfFlavor} /></span> Without a person
+      </h3>
+    </header>
+    {jobs.length === 0 && !self.assistant && self.unknown.length === 0 ? (
+      <p class="lane__none">No self-service path is documented.</p>
+    ) : (
+      <>
+        {jobs.length > 0 && (
+          <ul class="jobs">
+            {jobs.map((task) => (
+              <li class="job" data-path={task.path}>
+                <Glyph
+                  kind={task.path === 'online' ? 'yes' : 'partial'}
+                  label={task.path === 'online' ? 'Online, start to finish' : 'Starts online, may need an agent'}
+                  small
+                />
+                <span class="job__label">
+                  {task.label} <SourceKeys refs={task.sources} />
+                  {task.path === 'mixed' && <span class="tag">May need an agent</span>}
+                  {task.url && <span class="job__host">{host(task.url)}</span>}
+                </span>
+                {task.url && (
+                  <a class="btn btn--quiet btn--small job__go" href={task.url} rel="noopener" aria-label={`${task.label} on ${host(task.url)}`}>
+                    <span class="job__gohost">{host(task.url)}</span> <Icon name="out" />
+                  </a>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {self.assistant && (
+          <p class="assistant">
+            <Glyph
+              kind={self.assistant.door}
+              label={self.assistant.door === 'ai' ? 'AI assistant' : self.assistant.door === 'menu' ? 'Scripted menu' : 'Not confirmed'}
+              small
+            />
+            <span class="assistant__name">{self.assistant.name ?? 'Chat assistant'} <SourceKeys refs={self.assistant.sources} /></span>
+            {self.assistant.surfaces.map((surface) => <span class="tag">{SURFACE[surface]}</span>)}
+            {self.assistant.signIn === true && <span class="tag">Sign-in</span>}
+          </p>
+        )}
+      </>
+    )}
+    {self.contact.length > 0 && (
+      <p class="needs">
+        <Glyph kind="person" label="Needs a person" small />
+        <span><strong>Needs a person:</strong> {self.contact.map((task) => task.label).join(', ')}</span>
+      </p>
+    )}
+    {self.unknown.length > 0 && (
+      <p class="needs" data-unknown>
+        <Glyph kind="unknown" label="Not confirmed" small />
+        <span><strong>No source says:</strong> {self.unknown.map((task) => task.label).join(', ')}</span>
+      </p>
+    )}
+  </section>
+    {g && stats && (
+      <div class:list={['evidence', sample ? 'fence' : 'panel']} data-evidence="self">
+        <h4 class="evidence__title">How it ended without a person {sample && <span class="sample">Sample</span>}</h4>
+        {g.noPerson.n === 0 ? (
+          <p class="evidence__none">Every report reached a person.</p>
+        ) : (
+          <>
+            <div
+              class="shares shares--guide"
+              role="img"
+              aria-label={OUTCOME_ORDER.map((o) => `${g.noPerson.counts[o]} ${OUTCOME[o].label.toLowerCase()}`).join(', ')}
+              data-tipgroup
+            >
+              {OUTCOME_ORDER.map((o, i) => g.noPerson.counts[o] > 0 && (
+                <span
+                  class:list={['shares__seg', 'mark', `end-${o}`]}
+                  style={`--n:${g.noPerson.counts[o]}`}
+                  tabindex={i === 0 ? 0 : -1}
+                  data-tip={`${g.noPerson.counts[o]} of ${g.noPerson.n}`}
+                  data-tip-label={OUTCOME[o].label}
+                  data-tip-more={sample ? 'Synthetic sample, not real customers' : undefined}
+                ></span>
+              ))}
+            </div>
+            <ul class="endkey">
+              {OUTCOME_ORDER.map((o) => (
+                <li><span class:list={['swatch', `end-${o}`]}></span> {OUTCOME[o].short} <span class="num">{g.noPerson.counts[o]}</span></li>
+              ))}
+            </ul>
+          </>
+        )}
+        {automation?.mean != null && (
+          <p class="autorate">
+            <span class="autorate__label">Automation rated</span>
+            <span class="num autorate__mean">{automation.mean.toFixed(1)}</span>
+            <Pips value={automation.mean} label="Automation rating" tone={sample ? 'var(--bone-2)' : undefined} />
+            <span class="autorate__n"><span class="num">{automation.n}</span> ratings</span>
+          </p>
+        )}
+        <p class="evidence__foot">
+          <span><span class="num">{g.noPerson.n}</span> of <span class="num">{stats.n}</span> {noun} never reached a person</span>
+        </p>
+      </div>
+    )}
+  </div>
+
+  {!stats && <p class="evidence evidence--blank">No reports yet.</p>}
+
+  <p class="feed">
+    <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="plus" /> Add a report</a>
+    <a class="feed__how" href={href('/method/#guides')}>How guides are built</a>
+  </p>
+</div>
+
+<style>
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: start;
+  }
+  /* a lane and, right under it, what reports say about it. Side by side the two columns share
+     their rows, so both lanes end on one line and both evidence blocks start on the next. */
+  .guide__col {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: var(--s-4);
+  }
+  .lane {
+    display: grid;
+    gap: var(--s-5);
+    align-content: start;
+    padding: var(--s-6);
+  }
+  .lane__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+  }
+  .lane__title {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--t-h3);
+  }
+  .lane__order {
+    color: var(--soft);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .lane__none {
+    color: var(--soft);
+    font-weight: 700;
+  }
+  .lane__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: start;
+    color: var(--soft);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .lane__more :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* routes to a person: one row each, the most direct on top */
+  .stops {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .stop {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: start;
+  }
+  /* title and detail on the left, the action beside them, tags and any shortcut underneath */
+  .stop__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--s-4);
+    align-items: start;
+  }
+  .stop__meta,
+  .stop__tip {
+    grid-column: 1 / -1;
+  }
+  .stop__disc {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: color-mix(in oklab, var(--tone) 18%, var(--ink-1));
+    color: var(--tone);
+  }
+  .stop__disc :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  /* the route that is only there because nothing quicker is documented sits back */
+  .stop[data-tier="line"] .stop__disc {
+    background: none;
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tone) 40%, transparent);
+    color: var(--soft);
+  }
+  .stop__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .stop__detail {
+    color: var(--soft);
+    font-size: var(--t-small);
+  }
+  .stop__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 10px;
+    color: var(--soft);
+    font-size: var(--t-small);
+  }
+  .stop__meta .tag {
+    background: color-mix(in oklab, var(--tone) 20%, var(--ink-2));
+    color: var(--bone);
+  }
+  .stop__meta :global(.door) {
+    font-weight: 500;
+    white-space: normal;
+  }
+  .stop__hours {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .stop__hours :global(svg) {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  .stop__tip {
+    max-width: 52ch;
+    margin-top: 10px;
+    padding: 10px 16px;
+    border-radius: var(--r-well);
+    background: color-mix(in oklab, var(--tone) 14%, var(--ink-2));
+    font-size: var(--t-small);
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .stop .btn {
+    margin-top: 3px;
+  }
+  .stop .btn :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* what can be finished without anyone */
+  .jobs {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .job {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: var(--s-3);
+    align-items: center;
+    min-height: 38px;
+  }
+  .job__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  /* on a phone the host moves under the label and the button shrinks to its arrow */
+  .job__host {
+    display: none;
+    flex-basis: 100%;
+    color: var(--soft);
+    font-size: var(--t-small);
+    font-weight: 500;
+  }
+  .job__label .tag,
+  .assistant .tag {
+    background: color-mix(in oklab, var(--tone) 16%, var(--ink-2));
+    color: var(--soft);
+  }
+  .assistant,
+  .needs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font-size: var(--t-small);
+  }
+  .assistant__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 4px;
+    font-size: var(--t-body);
+    font-weight: 700;
+  }
+  .needs {
+    flex-wrap: nowrap;
+    align-items: start;
+    color: var(--soft);
+    line-height: 1.45;
+  }
+  .needs strong {
+    color: var(--bone);
+  }
+  .needs > span {
+    padding-top: 3px;
+  }
+
+  /* what reports say, under the lane it belongs to */
+  .evidence {
+    display: grid;
+    gap: var(--s-4);
+    align-content: start;
+    padding: var(--s-5) var(--s-6);
+  }
+  .evidence.panel {
+    border-radius: var(--r-panel);
+  }
+  .evidence__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-body);
+    font-weight: 700;
+  }
+  .evidence__none,
+  .evidence--blank {
+    color: var(--bone-2);
+    font-weight: 700;
+  }
+  .evidence--blank {
+    grid-column: 1 / -1;
+    border-radius: var(--r-panel);
+    background: var(--ink-1);
+  }
+  .evidence__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--s-5);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .evidence__foot .num {
+    color: var(--bone);
+  }
+  .ways {
+    display: grid;
+    gap: 2px;
+  }
+  .ways__row {
+    display: grid;
+    grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) 2.5ch;
+    align-items: center;
+    gap: 12px;
+    padding: 5px 10px;
+    margin-inline: -10px;
+    border-radius: var(--r-pill);
+    font-size: var(--t-small);
+  }
+  .ways__label {
+    font-weight: 700;
+  }
+  .ways__track {
+    display: block;
+    height: 12px;
+  }
+  .ways__bar {
+    display: block;
+    height: 100%;
+    min-width: 12px;
+    border-radius: var(--r-pill);
+    background: var(--bone-2);
+  }
+  .ways__n {
+    text-align: right;
+  }
+  .shares--guide {
+    height: 20px;
+    gap: 4px;
+  }
+  .endkey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--s-5);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .endkey li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .autorate {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    font-size: var(--t-small);
+  }
+  .autorate__label {
+    font-weight: 700;
+  }
+  .autorate__mean {
+    font-size: var(--t-lead);
+  }
+  .autorate__n {
+    color: var(--bone-2);
+  }
+
+  .feed {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+    margin-top: var(--s-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .feed__how {
+    color: var(--bone-2);
+  }
+
+  @media (max-width: 960px) {
+    .guide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .guide__col {
+      grid-row: auto;
+      grid-template-rows: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .lane {
+      padding: var(--s-5);
+      border-radius: var(--r-row);
+    }
+    .evidence {
+      padding: var(--s-4);
+    }
+    .stop {
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: var(--s-3);
+    }
+    .stop__disc {
+      width: 40px;
+      height: 40px;
+    }
+    /* the action sits right under what it acts on, before the tags */
+    .stop__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .stop .btn {
+      justify-self: start;
+      margin-top: 10px;
+    }
+    .job__host {
+      display: block;
+    }
+    .job__gohost {
+      display: none;
+    }
+    .job__go {
+      width: 44px;
+      min-height: 44px;
+      padding: 0;
+      justify-content: center;
+    }
+    .ways__row {
+      grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) 2.5ch;
+    }
+  }
+</style>

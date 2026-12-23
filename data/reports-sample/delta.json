@@ -10,6 +10,7 @@
       "aiShare": 5,
       "reachedHuman": true,
       "minutesToHuman": 21,
+      "reachedBy": "answered",
       "outcome": "resolved",
       "contacts": 1,
       "ratings": {
@@ -32,6 +33,7 @@
       "aiShare": 0,
       "reachedHuman": true,
       "minutesToHuman": 5,
+      "reachedBy": "answered",
       "outcome": "partial",
       "contacts": 3,
       "ratings": {
@@ -54,6 +56,7 @@
       "aiShare": 70,
       "reachedHuman": true,
       "minutesToHuman": 9,
+      "reachedBy": "handed",
       "outcome": "resolved",
       "contacts": 1,
       "ratings": {
@@ -76,6 +79,7 @@
       "aiShare": 45,
       "reachedHuman": true,
       "minutesToHuman": 18,
+      "reachedBy": "asked",
       "outcome": "resolved",
       "contacts": 4,
       "ratings": {
@@ -98,6 +102,7 @@
       "aiShare": 45,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "unresolved",
       "contacts": 4,
       "ratings": {
@@ -120,6 +125,7 @@
       "aiShare": 75,
       "reachedHuman": true,
       "minutesToHuman": 20,
+      "reachedBy": "handed",
       "outcome": "resolved",
       "contacts": 1,
       "ratings": {
@@ -142,6 +148,7 @@
       "aiShare": 15,
       "reachedHuman": true,
       "minutesToHuman": 36,
+      "reachedBy": "asked",
       "outcome": "resolved",
       "contacts": 3,
       "ratings": {
@@ -164,6 +171,7 @@
       "aiShare": 35,
       "reachedHuman": true,
       "minutesToHuman": 6,
+      "reachedBy": "asked",
       "outcome": "resolved",
       "contacts": 2,
       "ratings": {
@@ -186,6 +194,7 @@
       "aiShare": 35,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "resolved",
       "contacts": 1,
       "ratings": {
@@ -208,6 +217,7 @@
       "aiShare": 20,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "resolved",
       "contacts": 3,
       "ratings": {
@@ -230,6 +240,7 @@
       "aiShare": 70,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "resolved",
       "contacts": 1,
       "ratings": {
@@ -252,6 +263,7 @@
       "aiShare": 0,
       "reachedHuman": true,
       "minutesToHuman": 16,
+      "reachedBy": "answered",
       "outcome": "resolved",
       "contacts": 2,
       "ratings": {
@@ -274,6 +286,7 @@
       "aiShare": 60,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "resolved",
       "contacts": 2,
       "ratings": {
@@ -296,6 +309,7 @@
       "aiShare": 65,
       "reachedHuman": true,
       "minutesToHuman": 16,
+      "reachedBy": "asked",
       "outcome": "unresolved",
       "contacts": 2,
       "ratings": {
@@ -318,6 +332,7 @@
       "aiShare": 25,
       "reachedHuman": true,
       "minutesToHuman": 11,
+      "reachedBy": "other",
       "outcome": "unresolved",
       "contacts": 2,
       "ratings": {
@@ -340,6 +355,7 @@
       "aiShare": 40,
       "reachedHuman": true,
       "minutesToHuman": 33,
+      "reachedBy": "handed",
       "outcome": "partial",
       "contacts": 4,
       "ratings": {
@@ -362,6 +378,7 @@
       "aiShare": 40,
       "reachedHuman": true,
       "minutesToHuman": 4,
+      "reachedBy": "callback",
       "outcome": "partial",
       "contacts": 2,
       "ratings": {
@@ -384,6 +401,7 @@
       "aiShare": 50,
       "reachedHuman": true,
       "minutesToHuman": 4,
+      "reachedBy": "asked",
       "outcome": "resolved",
       "contacts": 4,
       "ratings": {
@@ -406,6 +424,7 @@
       "aiShare": 25,
       "reachedHuman": true,
       "minutesToHuman": 47,
+      "reachedBy": "asked",
       "outcome": "partial",
       "contacts": 2,
       "ratings": {
@@ -428,6 +447,7 @@
       "aiShare": 40,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "unresolved",
       "contacts": 2,
       "ratings": {
@@ -450,6 +470,7 @@
       "aiShare": 35,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "resolved",
       "contacts": 3,
       "ratings": {
@@ -472,6 +493,7 @@
       "aiShare": 15,
       "reachedHuman": true,
       "minutesToHuman": 21,
+      "reachedBy": "handed",
       "outcome": "resolved",
       "contacts": 1,
       "ratings": {
@@ -494,6 +516,7 @@
       "aiShare": 100,
       "reachedHuman": false,
       "minutesToHuman": null,
+      "reachedBy": null,
       "outcome": "partial",
       "contacts": 2,
       "ratings": {
@@ -516,6 +539,7 @@
       "aiShare": 40,
       "reachedHuman": true,
       "minutesToHuman": 28,
+      "reachedBy": "asked",
       "outcome": "resolved",
       "contacts": 1,
       "ratings": {
@@ -538,6 +562,7 @@
       "aiShare": 35,
       "reachedHuman": true,
       "minutesToHuman": 17,
+      "reachedBy": "key",
       "outcome": "partial",
       "contacts": 2,
       "ratings": {
@@ -560,6 +585,7 @@
       "aiShare": 70,
       "reachedHuman": true,
       "minutesToHuman": 16,
+      "reachedBy": "asked",
       "outcome": "unresolved",
       "contacts": 2,
       "ratings": {

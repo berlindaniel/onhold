@@ -48,6 +48,18 @@ body:
       label: Minutes to a person
       description: Minutes from first contact until a person was helping you. Leave blank if you never reached one.
   - type: dropdown
+    id: reached-by
+    attributes:
+      label: How you reached a person
+      description: Leave blank if you never reached one. This feeds the guide on the company's page.
+      options:
+        - A person answered
+        - Asked for a person
+        - Pressed a key
+        - Asked for a call back
+        - Was handed over
+        - Another way
+  - type: dropdown
     id: outcome
     attributes:
       label: Outcome
