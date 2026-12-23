@@ -15,6 +15,10 @@ const anySample = all.some((c) => c.stats?.sample);
 /** Ordering companies by report figures only means something once real reports exist. */
 const anyReal = all.some((c) => c.stats && !c.stats.sample);
 
+/** The owner's words. The one place on the site that speaks in sentences. */
+const HEADLINE = 'Hold brands accountable for their customer service';
+const INTRO = 'Onhold aggregates data related to top consumer brands’ customer service workflows. View live wait times, support surfaces, interactive guides for getting help, and more. Report and rate your experience to help improve the platform for other users. Let’s hold brands accountable together.';
+
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
   return {
@@ -29,13 +33,14 @@ const rows = all.map((c) => {
 });
 ---
 <Base
-  title="Customer service index | Onhold"
-  description={`Customer service index of ${all.length} companies. Availability. Speed. Quality. Phone status. Agent routes.`}
+  title={`${HEADLINE} | Onhold`}
+  description={INTRO}
   current="companies"
 >
   <div class="wrap">
-    <header class="pagehead">
-      <h1>Customer service index</h1>
+    <header class="pagehead intro">
+      <h1>{HEADLINE}</h1>
+      <p>{INTRO}</p>
     </header>
 
     <div class="toolbar">
@@ -192,6 +197,20 @@ const rows = all.map((c) => {
 </Base>
 
 <style>
+  .intro {
+    display: grid;
+    gap: var(--s-4);
+  }
+  .intro h1 {
+    max-width: 18em;
+  }
+  .intro p {
+    max-width: 68ch;
+    color: var(--ink-2);
+    font-size: var(--t-lead);
+    line-height: 1.6;
+  }
+
   .toolbar {
     display: flex;
     flex-wrap: wrap;

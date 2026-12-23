@@ -229,6 +229,7 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 - "Not confirmed" means no source either way. "Not found" and "None" mean looked for and absent. Never swap them.
 - Dates are YYYY-MM-DD. Ranges use an en dash. Units follow the figure.
 - Source page titles are quoted as published.
+- One exception: the headline and intro at the top of the index are the owner's own sentences, kept word for word.
 
 ## Colors
 
