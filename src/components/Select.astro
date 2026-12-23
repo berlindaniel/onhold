@@ -1,0 +1,145 @@
+---
+/**
+ * A choice from a list, in the same menu as the search and the quick buttons.
+ * The browser's own select stays in the page: it holds the value for forms and scripts, and shows without JavaScript.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+import MenuRow from './MenuRow.astro';
+
+interface Option {
+  value: string;
+  label: string;
+  detail?: string;
+  /** slug of a company whose logo leads the row */
+  logo?: string;
+  /** other words that find it in a search, such as the full name */
+  search?: string;
+}
+interface Props extends Omit<HTMLAttributes<'select'>, 'id'> {
+  id: string;
+  options: Option[];
+  /** id of the visible label */
+  labelledby: string;
+  /** shown until something is chosen; without it the first option is chosen */
+  placeholder?: string;
+  /** words before the chosen option, such as "Sort: " */
+  prefix?: string;
+  /** a field to type in: the list narrows with every letter. The text says what an empty list shows. */
+  search?: string;
+}
+const { id, options, labelledby, placeholder, prefix = '', search, ...rest } = Astro.props;
+---
+<div class="select" data-select data-prefix={prefix}>
+  <select class="field select__native" id={id} {...rest}>
+    {placeholder && <option value="">{placeholder}</option>}
+    {options.map((o) => <option value={o.value} data-slug={o.logo}>{o.label}</option>)}
+  </select>
+  {search ? (
+    <Fragment>
+      <input class="field select__input" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls={`${id}-list`} aria-labelledby={labelledby} placeholder={placeholder} autocomplete="off" autocapitalize="none" spellcheck="false" data-select-search />
+      <span class="select__sign select__sign--over"><Icon name="down" /></span>
+      <span class="visually-hidden" role="status" data-select-count></span>
+    </Fragment>
+  ) : (
+  <button class="field select__button" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls={`${id}-list`} aria-labelledby={`${labelledby} ${id}-value`}>
+    <span class:list={['select__value', placeholder && 'is-empty']} id={`${id}-value`} data-select-value>{placeholder ?? `${prefix}${options[0].label}`}</span>
+    <span class="select__sign"><Icon name="down" /></span>
+  </button>
+  )}
+  <div class="menu-panel select__panel" data-select-panel hidden>
+    <ul class="menu-rows" id={`${id}-list`} role="listbox" aria-labelledby={labelledby}>
+      {options.map((o, i) => (
+        <li role="option" id={`${id}-${i}`} aria-selected={String(!placeholder && i === 0)} data-index={placeholder ? i + 1 : i} data-name={search && `${o.label} ${o.search ?? ''}`.toLowerCase()}>
+          <MenuRow name={o.label} detail={o.detail} logo={o.logo}>{!search && <span class="menu-row__tick"><Icon name="yes" /></span>}</MenuRow>
+        </li>
+      ))}
+    </ul>
+    {search && <p class="select__none" data-select-none hidden>{search}</p>}
+  </div>
+</div>
+
+<script>
+  import '../scripts/select.ts';
+</script>
+
+<style>
+  .select {
+    position: relative;
+  }
+  .select__native {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .select__button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-right: 16px;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .select__value {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .select__value.is-empty {
+    color: var(--ink-3);
+  }
+  .select__sign {
+    display: inline-flex;
+    transition: rotate 280ms var(--ease-out);
+  }
+  .select__sign :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .select__input {
+    padding-right: 48px;
+  }
+  .select__sign--over {
+    position: absolute;
+    top: 0;
+    right: 16px;
+    height: 52px;
+    align-items: center;
+    pointer-events: none;
+  }
+  .select__input[aria-expanded="true"] + .select__sign {
+    rotate: 180deg;
+  }
+  .select__none {
+    padding: 14px 12px;
+    color: var(--ink-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .select__button[aria-expanded="true"] {
+    border-color: var(--ink);
+  }
+  .select__button[aria-expanded="true"] .select__sign {
+    rotate: 180deg;
+  }
+  .select__panel {
+    left: 0;
+    scroll-margin-block: 12px;
+  }
+  @media (scripting: none) {
+    .select__native {
+      position: static;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .select__button,
+    .select__input,
+    .select__sign--over {
+      display: none;
+    }
+  }
+</style>

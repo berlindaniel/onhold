@@ -36,7 +36,10 @@ function sortTable(table: HTMLTableElement, column: number, dir: Dir) {
   }
   table.dataset.sortedBy = `${column}:${dir}`;
   const select = table.id ? document.querySelector<HTMLSelectElement>(`select[data-sort-for="${table.id}"]`) : null;
-  if (select && [...select.options].some((o) => o.value === `${column}:${dir}`)) select.value = `${column}:${dir}`;
+  if (select && [...select.options].some((o) => o.value === `${column}:${dir}`)) {
+    select.value = `${column}:${dir}`;
+    select.dispatchEvent(new Event('onhold:sync'));
+  }
   table.dispatchEvent(new CustomEvent('onhold:sorted', { bubbles: true }));
 }
 

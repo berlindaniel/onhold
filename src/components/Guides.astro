@@ -6,6 +6,7 @@
 import Glyph from './Glyph.astro';
 import Icon from './Icon.astro';
 import OpenHours from './OpenHours.astro';
+import Rail from './Rail.astro';
 import SourceKeys from './SourceKeys.astro';
 import type { Journey } from '../lib/guide.ts';
 import { DOOR, METHOD } from '../lib/labels.ts';
@@ -29,14 +30,7 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
 
   {guides.map((guide, i) => (
     <article class="journey" id={guide.id} aria-label={guide.title} hidden={i > 0} data-journey>
-      <ol class="rail-steps" style={`--n:${guide.steps.length}`} data-rail>
-        {guide.steps.map((step, n) => (
-          <li><button type="button" aria-current={n === 0 ? 'step' : undefined} data-to={n}>
-            <span class="rail-steps__disc"><span>{n + 1}</span><Icon name="yes" /></span>
-            <span class="rail-steps__name">{step.title}</span>
-          </button></li>
-        ))}
-      </ol>
+      <Rail steps={guide.steps.map((step) => step.title)} />
       <div class="journey__steps">
         {guide.steps.map((step, n) => (
           <section class:list={['step', n === 0 && 'is-on']} aria-label={`Step ${n + 1} ${step.title}`} data-step>
@@ -234,89 +228,6 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
     font-size: var(--t-small);
   }
 
-  /* equal columns joined by a line that fills as steps are passed */
-  .rail-steps {
-    display: grid;
-    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
-  }
-  .rail-steps li {
-    position: relative;
-  }
-  .rail-steps li + li::before,
-  .rail-steps li + li::after {
-    content: "";
-    position: absolute;
-    top: 19px;
-    left: calc(-50% + 26px);
-    right: calc(50% + 26px);
-    height: 3px;
-    border-radius: var(--r-pill);
-    background: var(--line);
-  }
-  .rail-steps li + li::after {
-    background: var(--ink);
-    scale: 0 1;
-    transform-origin: 0 50%;
-    transition: scale 420ms var(--ease-out);
-  }
-  .rail-steps li:has([data-passed]) + li::after {
-    scale: 1 1;
-  }
-  .rail-steps button {
-    display: grid;
-    justify-items: center;
-    gap: 8px;
-    width: 100%;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--ink-3);
-    font-size: var(--t-small);
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .rail-steps__disc {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 2px solid var(--edge);
-    border-radius: 50%;
-    background: var(--paper-0);
-    font-weight: 800;
-    transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
-  }
-  .rail-steps__disc span,
-  .rail-steps__disc :global(svg) {
-    grid-area: 1 / 1;
-  }
-  .rail-steps__disc :global(svg) {
-    width: 22px;
-    height: 22px;
-    opacity: 0;
-  }
-  .rail-steps button:hover .rail-steps__disc {
-    border-color: var(--ink);
-  }
-  .rail-steps [aria-current],
-  .rail-steps [data-passed] {
-    color: var(--ink);
-  }
-  .rail-steps [aria-current] .rail-steps__disc {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper-0);
-  }
-  .rail-steps [data-passed] .rail-steps__disc {
-    border-color: var(--ink);
-  }
-  .rail-steps [data-passed] .rail-steps__disc span {
-    opacity: 0;
-  }
-  .rail-steps [data-passed] .rail-steps__disc :global(svg) {
-    opacity: 1;
-  }
-
   .step {
     display: none;
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
@@ -388,14 +299,6 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
     .journey {
       padding: var(--s-4);
       border-radius: var(--r-row);
-    }
-    /* the step under the rail carries its name */
-    .rail-steps__name {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
     }
     .journey__go {
       display: grid;

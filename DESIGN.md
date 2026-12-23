@@ -239,13 +239,14 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 - Descriptors and values, not sentences. "Median wait for agent", not "How long people usually wait".
 - No commas. Join with "+" or "or", or use separate rows. Numerals keep their thousands separator. Official titles in cited data keep their wording.
 - No slogans, catchphrases, jokes or address to the reader ("you", "your").
+- Steps are named with a verb and its object: "Select company", "Rank routes to human" (owner's request for prescriptive pages, 2026-12-23).
 - A person is a Human. "Agent" is used only in "AI agent" and in quoted words such as First words: "agent" (2026-12-23).
 - Say it once: a status that states the hours is not followed by the hours, and a figure explained under Method is not explained again on the page.
 - Same thing, same word: Human, Menu, AI, Not confirmed, Not published, None.
 - "Not confirmed" means no source either way. "Not found" and "None" mean looked for and absent. Never swap them.
 - Dates are YYYY-MM-DD. Ranges use an en dash. Units follow the figure.
 - Source page titles are quoted as published.
-- One exception: the headline and intro at the top of the index are the owner's own sentences, kept word for word.
+- Two exceptions: the headline and intro at the top of the index are the owner's own sentences, kept word for word. Each step of Our Methods opens with a short explainer to the reader, also in the owner's own words (2026-12-23) and kept word for word.
 
 ## Colors
 
@@ -285,7 +286,7 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
 - **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
 - **Company page, in order:** name with quick actions (number, Chat, Guides), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (pills), Customer reports (three equal charts), Reference (folds).
-- **Method page:** folds in four groups: Scores, Contact, Reports, Data. **Report form:** form plus a 420px process list.
+- **Our Methods:** a rail of five steps, one on screen at a time: Collect, Score, Route, Reports, Correct. Each opens with a short explainer, then one list, table or worked example. The rest is folded under it. **Report form:** six steps in one outlined list, one open at a time, plus a 420px list of what follows (owner's request, 2026-12-23).
 - Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
 - Buttons and fields are 52px tall, small buttons 42px.
@@ -322,18 +323,32 @@ A figure and its unit over a bar. Large on a company page (26px bar), compact in
 ### Bars (`Bars.astro`)
 The chart for anything at one point in time. Rows of label, value and bar on one scale per chart. `quiet` is a comparison row, `open` is hatched. No axes, legends or hover labels: the value is always printed.
 
+### One number per measure
+Speed and Quality on the index and at the top of a company page are the 1mo average, the default number of their trend graph (owner's request, 2026-12-23). `measures()` and the graphs share `average()`.
+
 ### Monthly change (`Change.astro`)
 Under every measure and every trend figure: a disc with an arrow, the difference in the unit of the measure, Past month. The arrow follows the number, the colour says better (green) or worse (red), and Speed adds slower or faster. A record shorter than a month prints the date of its first change.
 
-### Company search (`jump.ts`)
-The field in the top bar opens a menu like the quick menus: logo, name, industry. It narrows while typing. Arrow keys choose, Enter opens the company.
+### Menus (`MenuRow.astro`, `Select.astro`, `listbox.ts`)
+Every dropdown is one construct (owner's request, 2026-12-23): company search, phone, chat, guides, and every select. A white panel with a 2px ink outline and Row radius, 8px inside, unrolled from under its field. Rows are at least 56px: logo or nothing, name over detail, one status or a check on the chosen row. One row is lit at a time, on Paper 2.
+- **Never** use a bare `<select>` or `<datalist>`. `Select.astro` keeps the browser's select in the page for its value and for visitors without JavaScript.
+- `listbox.ts` runs the keys for the search and the selects: arrows, Enter, Escape. A select also takes Space, Home, End and typed letters.
+- `Select.astro` with `search` is a field to type in, for the company on the report form (owner's request, 2026-12-23). The list narrows with every letter, by short and full name. Only a choice from the list sets the value.
+- The search in the top bar lists logo, name and industry, and narrows while typing.
 
 ### Quick menus (`Quick.astro`)
-Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23): white, 2px ink outline, no shadow, unrolled from under its button. One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row.
+Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row.
 Rows are name, detail and one status: line status, first response or method. Chat has two halves: the company's documented chat and message options, and a prompt for an AI agent. The prompt is built from cited facts, shown in full and editable, then opened in ChatGPT, Claude, Grok or Perplexity. Gemini takes no prompt from a link, so the prompt is copied and the button says Paste.
 
 ### Guides (`Guides.astro`)
 Pills, one open at a time (owner's request, 2026-12-23). A pill opens a journey: a rail of numbered steps, the documented facts and actions of the current step, and Pro tips beside them. Requests run Check, Start, Track, Escalate, and a step without documented facts is left out. Agent contact has one step per route. A tip carries a source key or the tag General, which is the same for every company. Next step is the filled button. Resolved ends the journey and offers the report form.
+
+### Steps (`Rail.astro`, `Order.astro`, `ReportStage.astro`)
+One disc for every step (`.stepdisc`): ringed ahead, filled when current, ticked when passed. The way forward is the ink button (`.btn--go`).
+- **Rail:** equal columns joined by a line that fills. Used by the guides and Our Methods. Names hide on phones, where the step heading carries them.
+- **Order:** a numbered list of name and one descriptor, for things that happen in a fixed sequence. `stack` for a narrow column.
+- **Report form:** a question appears when the one before it is answered. A finished step closes to its answers on one line with Edit. Continue names what is missing. After an edit it returns to the first open step, or to Send report.
+- **Our Methods:** every part keeps its address (`/method/#availability`), which opens its step. Steps out of sight are still found by the browser's search in the page. Availability shows one company's points per check.
 
 ### Trend graphs (`Trend.astro`)
 One small graph per measure: Availability, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.

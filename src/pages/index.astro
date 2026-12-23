@@ -4,6 +4,7 @@ import Icon from '../components/Icon.astro';
 import LineStatus from '../components/LineStatus.astro';
 import Logo from '../components/Logo.astro';
 import Measure from '../components/Measure.astro';
+import Select from '../components/Select.astro';
 import ScaleKey from '../components/ScaleKey.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
@@ -16,9 +17,17 @@ const anySample = all.some((c) => c.stats?.sample);
 /** Ordering companies by report figures only means something once real reports exist. */
 const anyReal = all.some((c) => c.stats && !c.stats.sample);
 
+const SORTS = [
+  { value: '1:desc', label: 'Availability' },
+  ...(anyReal ? [{ value: '2:asc', label: 'Speed' }, { value: '3:desc', label: 'Quality' }] : []),
+  { value: '4:asc', label: 'Phone status' },
+  { value: '5:asc', label: 'Route to human' },
+  { value: '0:asc', label: 'Company' },
+];
+
 /** The owner's words. The one place on the site that speaks in sentences. */
-const HEADLINE = 'Hold brands accountable for their customer service';
-const INTRO = 'Onhold aggregates data related to top consumer brands’ customer service workflows. View live wait times, support surfaces, interactive guides for getting help, and more. Report and rate your experience to help improve the platform for other users. Let’s hold brands accountable together.';
+const HEADLINE = 'Hold customer service to a higher standard';
+const INTRO = 'Compare major brands on availability, speed, quality, and other customer support success measures. Get help with finding the most direct route to a human and interactive guides to help solve common problems. Contribute your own experiences to improve Onhold’s data and help protect consumers.';
 
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
@@ -67,17 +76,10 @@ const rows = all.map((c) => {
           <span>Top</span>
         </button>
       </div>
-      <label class="sort">
-        <span class="visually-hidden">Sort order</span>
-        <select class="field" data-sort-for="chart">
-          <option value="1:desc">Sort: Availability</option>
-          {anyReal && <option value="2:asc">Sort: Speed</option>}
-          {anyReal && <option value="3:desc">Sort: Quality</option>}
-          <option value="4:asc">Sort: Phone status</option>
-          <option value="5:asc">Sort: Route to human</option>
-          <option value="0:asc">Sort: Company</option>
-        </select>
-      </label>
+      <div class="sort">
+        <label class="visually-hidden" for="sort" id="sort-label">Sort order</label>
+        <Select id="sort" labelledby="sort-label" prefix="Sort: " options={SORTS} data-sort-for="chart" />
+      </div>
 
       <table class="data index" id="chart" data-chart data-sortable>
         <caption class="visually-hidden">Company comparison. Sortable by column.</caption>
