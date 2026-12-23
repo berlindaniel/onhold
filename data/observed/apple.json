@@ -1,11 +1,11 @@
 {
   "slug": "apple",
-  "runAt": "2026-12-23T05:33:03.024Z",
+  "runAt": "2026-12-23T05:49:40.026Z",
   "pages": [
     {
       "url": "https://support.apple.com/en-us/106932",
       "finalUrl": "https://support.apple.com/en-us/106932",
-      "fetchedAt": "2026-12-23T05:32:59.165Z",
+      "fetchedAt": "2026-12-23T05:49:35.450Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -82,7 +82,7 @@
     {
       "url": "https://support.apple.com/contact",
       "finalUrl": "https://support.apple.com/contact",
-      "fetchedAt": "2026-12-23T05:32:59.884Z",
+      "fetchedAt": "2026-12-23T05:49:36.910Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -111,7 +111,7 @@
     {
       "url": "https://www.apple.com/contact/",
       "finalUrl": "https://www.apple.com/contact/",
-      "fetchedAt": "2026-12-23T05:33:01.519Z",
+      "fetchedAt": "2026-12-23T05:49:38.543Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -154,7 +154,7 @@
     {
       "url": "https://support.apple.com/en-us/111749",
       "finalUrl": "https://support.apple.com/en-us/111749",
-      "fetchedAt": "2026-12-23T05:33:02.955Z",
+      "fetchedAt": "2026-12-23T05:49:39.963Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

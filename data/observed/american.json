@@ -1,11 +1,11 @@
 {
   "slug": "american",
-  "runAt": "2026-12-23T05:32:58.254Z",
+  "runAt": "2026-12-23T05:49:35.360Z",
   "pages": [
     {
       "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/american-customer-service.html",
-      "fetchedAt": "2026-12-23T05:32:54.548Z",
+      "fetchedAt": "2026-12-23T05:49:32.044Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -29,7 +29,7 @@
     {
       "url": "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/reservations-and-ticket-changes.html",
-      "fetchedAt": "2026-12-23T05:32:56.723Z",
+      "fetchedAt": "2026-12-23T05:49:33.782Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

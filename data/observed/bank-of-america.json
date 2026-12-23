@@ -1,11 +1,11 @@
 {
   "slug": "bank-of-america",
-  "runAt": "2026-12-23T05:33:25.612Z",
+  "runAt": "2026-12-23T05:49:56.575Z",
   "pages": [
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/",
-      "fetchedAt": "2026-12-23T05:33:18.325Z",
+      "fetchedAt": "2026-12-23T05:49:50.447Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -27,7 +27,7 @@
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/",
-      "fetchedAt": "2026-12-23T05:33:19.745Z",
+      "fetchedAt": "2026-12-23T05:49:50.561Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -71,7 +71,7 @@
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/",
-      "fetchedAt": "2026-12-23T05:33:21.145Z",
+      "fetchedAt": "2026-12-23T05:49:52.059Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -126,7 +126,7 @@
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
-      "fetchedAt": "2026-12-23T05:33:22.616Z",
+      "fetchedAt": "2026-12-23T05:49:53.611Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -209,7 +209,7 @@
     {
       "url": "https://www.bankofamerica.com/accessible-banking/contact-us/",
       "finalUrl": "https://www.bankofamerica.com/accessible-banking/contact-us/",
-      "fetchedAt": "2026-12-23T05:33:24.153Z",
+      "fetchedAt": "2026-12-23T05:49:55.055Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

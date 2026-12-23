@@ -1,11 +1,11 @@
 {
   "slug": "chase",
-  "runAt": "2026-12-23T05:33:38.446Z",
+  "runAt": "2026-12-23T05:50:08.868Z",
   "pages": [
     {
       "url": "https://www.chase.com/digital/customer-service",
       "finalUrl": "https://www.chase.com/digital/customer-service",
-      "fetchedAt": "2026-12-23T05:33:32.581Z",
+      "fetchedAt": "2026-12-23T05:50:02.926Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -64,7 +64,7 @@
     {
       "url": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud",
       "finalUrl": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud",
-      "fetchedAt": "2026-12-23T05:33:33.842Z",
+      "fetchedAt": "2026-12-23T05:50:04.404Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -119,7 +119,7 @@
     {
       "url": "https://www.chase.com/digital/resources/accessibility",
       "finalUrl": "https://www.chase.com/digital/resources/accessibility",
-      "fetchedAt": "2026-12-23T05:33:35.007Z",
+      "fetchedAt": "2026-12-23T05:50:05.810Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -178,7 +178,7 @@
     {
       "url": "https://www.chase.com/personal/mortgage/mortgage-contact-us",
       "finalUrl": "https://www.chase.com/personal/mortgage/mortgage-contact-us",
-      "fetchedAt": "2026-12-23T05:33:36.962Z",
+      "fetchedAt": "2026-12-23T05:50:07.292Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

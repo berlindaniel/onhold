@@ -1,11 +1,11 @@
 {
   "slug": "xfinity",
-  "runAt": "2026-12-23T05:34:17.301Z",
+  "runAt": "2026-12-23T05:50:49.839Z",
   "pages": [
     {
       "url": "https://www.xfinity.com/support/contact-us",
       "finalUrl": "https://www.xfinity.com/support/contact-us",
-      "fetchedAt": "2026-12-23T05:34:11.031Z",
+      "fetchedAt": "2026-12-23T05:50:40.510Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -27,7 +27,7 @@
     {
       "url": "https://www.xfinity.com/support/cancel-service",
       "finalUrl": "https://www.xfinity.com/cancel",
-      "fetchedAt": "2026-12-23T05:34:12.490Z",
+      "fetchedAt": "2026-12-23T05:50:42.024Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -56,7 +56,7 @@
     {
       "url": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
       "finalUrl": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
-      "fetchedAt": "2026-12-23T05:34:15.127Z",
+      "fetchedAt": "2026-12-23T05:50:43.971Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -81,7 +81,7 @@
     {
       "url": "https://www.xfinity.com/support/articles/accessibility-services",
       "finalUrl": "https://www.xfinity.com/support/articles/accessibility-services",
-      "fetchedAt": "2026-12-23T05:34:16.123Z",
+      "fetchedAt": "2026-12-23T05:50:49.435Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

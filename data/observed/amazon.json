@@ -1,11 +1,11 @@
 {
   "slug": "amazon",
-  "runAt": "2026-12-23T05:32:54.343Z",
+  "runAt": "2026-12-23T05:49:31.960Z",
   "pages": [
     {
       "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
       "finalUrl": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
-      "fetchedAt": "2026-12-23T05:32:51.201Z",
+      "fetchedAt": "2026-12-23T05:49:28.760Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -29,12 +29,12 @@
     {
       "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V",
       "finalUrl": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V",
-      "fetchedAt": "2026-12-23T05:32:52.917Z",
-      "status": 403,
-      "outcome": "blocked",
+      "fetchedAt": "2026-12-23T05:49:30.353Z",
+      "status": 200,
+      "outcome": "ok",
       "via": "http",
-      "title": null,
-      "contentHash": null,
+      "title": "Support Options and Customer Service - Amazon Customer Service",
+      "contentHash": "66cb74cc7f5acb45",
       "phones": [],
       "hoursMentions": [],
       "chatVendors": [],
@@ -46,7 +46,7 @@
         "tty": false,
         "community": false
       },
-      "note": "HTTP 403"
+      "note": null
     }
   ]
 }

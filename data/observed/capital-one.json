@@ -1,11 +1,11 @@
 {
   "slug": "capital-one",
-  "runAt": "2026-12-23T05:33:31.826Z",
+  "runAt": "2026-12-23T05:50:02.691Z",
   "pages": [
     {
       "url": "https://www.capitalone.com/help-center/contact-us/",
       "finalUrl": "https://www.capitalone.com/help-center/contact-us/",
-      "fetchedAt": "2026-12-23T05:33:25.828Z",
+      "fetchedAt": "2026-12-23T05:49:56.813Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -52,7 +52,7 @@
     {
       "url": "https://www.capitalone.com/bank/customer-service/",
       "finalUrl": "https://www.capitalone.com/bank/customer-service/",
-      "fetchedAt": "2026-12-23T05:33:27.293Z",
+      "fetchedAt": "2026-12-23T05:49:58.258Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -81,7 +81,7 @@
     {
       "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
       "finalUrl": "https://www.capitalone.com/help-center/contact-us/feedback/",
-      "fetchedAt": "2026-12-23T05:33:28.833Z",
+      "fetchedAt": "2026-12-23T05:49:59.728Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -116,7 +116,7 @@
     {
       "url": "https://www.capitalone.com/accessibility/",
       "finalUrl": "https://www.capitalone.com/accessibility/",
-      "fetchedAt": "2026-12-23T05:33:30.410Z",
+      "fetchedAt": "2026-12-23T05:50:01.202Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
