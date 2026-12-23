@@ -210,12 +210,12 @@ components:
 
 Onhold reads like a well-set product data sheet: a label, a value, a source. A visitor learns the quality, speed and availability of one brand's customer service, then finds how to get what they need from it. White paper, black ink, one yellow for a person.
 
-Few constructs, used everywhere: a measure, a bar chart, a label and value list, a table, a fold. Every page is built from those five, set in equal columns, with space between them.
+Few constructs, used everywhere: a measure, a bar chart, a label and value list, a table, a fold. Every page is built from those five, plus one trend graph per company, set in equal columns, with space between them.
 
 **Key Characteristics:**
 - Descriptors only. No sentences, slogans or catchphrases on any page.
 - Three measures on every company, always in this order: Availability, Speed, Quality.
-- One chart form: a horizontal bar with its label and value above it.
+- Two chart forms: a horizontal bar with its label and value above it, and one trend graph per company.
 - Equal columns and mirrored panels. The same rows in the same order on every company page.
 - Detail is folded. A closed company page shows measures, contact, the agent routes and report charts.
 - Light only. One typeface. Company logos stand free in their own colours.
@@ -266,8 +266,8 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 - One centred wrap, 1320px, 44px sides (20px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
 - **Index:** a fixed table. Company 24%, then five equal columns. Rows are at least 108px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
-- **Company page, in order:** measures (three equal cells), Contact (Phone and Chat, two equal panels with the same six rows), Guide (folds), Customer reports (three equal charts), Reference (folds).
-- **Method page:** folds only. **Report form:** form plus a 420px process list.
+- **Company page, in order:** name with quick actions (number, Chat, Guide), measures (three equal cells), Trend, Contact (Phone and Chat, two equal panels with the same six rows), Guide (folds), Customer reports (three equal charts), Reference (folds).
+- **Method page:** folds in four groups: Scores, Contact, Reports, Data. **Report form:** form plus a 420px process list.
 - Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
 - Buttons and fields are 52px tall, small buttons 42px.
@@ -288,7 +288,10 @@ Flat. Surfaces are told apart by tone and space. No shadows, blur or gradients. 
 A figure and its unit over a bar. Large on a company page, compact in the index. Values come from `measures()` in `src/lib/measures.ts`, which also holds each measure's definition, scale, better direction and origin. Speed's bar is full at 60 minutes and says so on the method page.
 
 ### Bars (`Bars.astro`)
-The only chart. Rows of label, value and bar on one scale per chart. `quiet` is a comparison row, `open` is hatched. No axes, legends or hover labels: the value is always printed.
+The chart for anything at one point in time. Rows of label, value and bar on one scale per chart. `quiet` is a comparison row, `open` is hatched. No axes, legends or hover labels: the value is always printed.
+
+### Trend graph (`Trend.astro`)
+Several measures over time on one 0 to 100 index, 30 days by default, 90 on request. One axis, never two: Speed is turned over so 100 is no wait. Lines differ by stroke, not colour: Availability solid black, Agent share yellow with a black edge, Quality grey, Speed dashed, Resolved dotted. The keys under the graph are the legend, the readout for the chosen day and the switch for each line, so there is no floating label. Pointer, touch and arrow keys choose a day. Days without data are gaps, and a day alone between gaps is a point. Solid lines end in a disc, broken lines in a ring. The cited value is ink, sample values are grey. Notes and links to the Daily values table and the spec sit inside the frame.
 
 ### Spec list (`.spec`)
 A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Source row holds the keys and comes last.
@@ -329,7 +332,7 @@ Call is yellow, everything else is a white capsule with an ink outline. An untou
 ### Don't:
 - **Don't** write sentences on a page. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.
 - **Don't** put information in hover labels.
-- **Don't** add another chart form, a second typeface or another accent colour.
+- **Don't** add a third chart form, a second typeface or another accent colour.
 - **Don't** put a border on a panel, nest panels, or use side stripes, gradients, blur or shadows.
 - **Don't** recolour or box a company's logo.
 - **Don't** use the dashed frame for anything that is not synthetic data.

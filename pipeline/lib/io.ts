@@ -33,6 +33,7 @@ export const paths = {
   publicRecord: (slug: string) => join(DATA, 'public-record', `${slug}.json`),
   reports: (slug: string) => join(DATA, 'reports', `${slug}.json`),
   sampleReports: (slug: string) => join(DATA, 'reports-sample', `${slug}.json`),
+  snapshots: (slug: string) => join(DATA, 'snapshots', `${slug}.json`),
   dotManual: () => join(DATA, 'public-record', '_dot.json'),
 };
 

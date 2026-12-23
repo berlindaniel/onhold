@@ -85,6 +85,13 @@ const wayText = reached === 'yes' ? get('How you reached a person').toLowerCase(
 const wayRaw = wayText === 'none' ? '' : wayText;
 const way = wayRaw ? REACHED_BY.find(({ id, label }) => wayRaw.startsWith(label.toLowerCase()) || wayRaw === id) : undefined;
 if (wayRaw && !way) problems.push(`"How you reached a person" must be one of: ${REACHED_BY.map((w) => w.label).join(', ')}`);
+// Optional extras for later modeling. An unreadable one is dropped, not a reason to refuse the report.
+const optional = (name: string, max: number) => {
+  const n = Number(get(name).match(/^\$?\s*(\d+(\.\d+)?)/)?.[1] ?? NaN);
+  return n <= max ? n : null;
+};
+const hour = Number(get('Time of contact').match(/^([01]?\d|2[0-3]):[0-5]\d/)?.[1] ?? NaN);
+const totalMinutes = optional('Total minutes', 10080);
 const dateRaw = get('Date of contact').match(/\d{4}-\d{2}-\d{2}/)?.[0];
 // Free text is stored as plain text; the site escapes it on render.
 const text = get('What happened').replace(/\s+/g, ' ').trim().slice(0, 600) || null;
@@ -98,12 +105,16 @@ const report = Report.parse({
   id: `gh-${issueNumber}`,
   sample: false,
   date: dateRaw ?? issueDate,
+  receivedOn: issueDate,
   request, channel, aiShare,
   reachedHuman: reached === 'yes',
   minutesToHuman: minutes,
   reachedBy: way?.id ?? null,
   outcome,
   contacts: Math.round(contacts!),
+  contactedHour: Number.isNaN(hour) ? null : hour,
+  totalMinutes: totalMinutes === null ? null : Math.round(totalMinutes),
+  costUsd: optional('Fees paid', 100000),
   ratings,
   text,
   origin: issueUrl,

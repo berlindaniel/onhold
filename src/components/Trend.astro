@@ -1,0 +1,290 @@
+---
+/** One graph, several measures, one 0 to 100 index. Point at a day or use the arrow keys: the list below shows that day. */
+import { RANGES, SERIES, path, type Trend } from '../lib/trend.ts';
+
+interface Props {
+  trend: Trend;
+}
+const { trend } = Astro.props;
+const last = trend.days.at(-1)!;
+const latest = SERIES.map((s) => ({ ...s, value: last.values[s.id] }));
+/** A day with no neighbour has no line to draw: give it zero length so the round cap marks it. */
+const marked = (d: string) => d.replace(/M[\d. ]+(?=M|$)/g, '$&h0');
+const data = trend.days.map((d) => ({ day: d.day, at: SERIES.map((s) => (d.values[s.id] === null ? null : s.index(d.values[s.id]!))), text: SERIES.map((s) => (d.values[s.id] === null ? 'No data' : s.format(d.values[s.id]!))) }));
+---
+<div class:list={['trend', trend.sample ? 'fence' : 'panel']} data-trend data-days={JSON.stringify(data)}>
+  <div class="trend__top">
+    <p class="trend__day"><span class="num" data-day>{last.day}</span></p>
+    <div class="seg" role="group" aria-label="Range">
+      {RANGES.map((n, i) => <button type="button" class="seg__btn" data-range={n} aria-pressed={String(i === 0)}>{n} days</button>)}
+    </div>
+  </div>
+
+  <div class="trend__chart">
+    <ul class="trend__scale" aria-hidden="true">{[100, 75, 50, 25, 0].map((n) => <li>{n}</li>)}</ul>
+    <div class="trend__plot" data-plot tabindex="0" role="group" aria-label="Trend graph. Index 0 to 100. Left and right arrow keys select a day.">
+      {RANGES.map((n, i) => (
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" data-for={n} hidden={i > 0}>
+          {SERIES.map((s) => {
+            const d = marked(path(trend.days.slice(-n), s.id));
+            return <g data-series={s.id}>{s.id === 'agent' && <path class="case" d={d} />}<path class={`line line--${s.id}`} d={d} /></g>;
+          })}
+        </svg>
+      ))}
+      <span class="trend__cross" data-cross hidden></span>
+      {SERIES.map((s) => <span class={`dot dot--${s.id}`} data-dot={s.id} hidden></span>)}
+    </div>
+    <p class="trend__dates" aria-hidden="true"><span data-from>{trend.days.at(-RANGES[0])!.day}</span><span>{last.day}</span></p>
+  </div>
+
+  <ul class="trend__keys" aria-label="Measures">
+    {latest.map((s) => (
+      <li>
+        <button type="button" class="tkey" data-toggle={s.id} aria-pressed="true">
+          <svg viewBox="0 0 32 8" aria-hidden="true">{s.id === 'agent' && <path class="case" d="M1 4H31" />}<path class={`line line--${s.id}`} d="M1 4H31" /></svg>
+          <span class="tkey__label">{s.label}</span>
+          <span class:list={['tkey__value', 'num', s.id === 'availability' && 'tkey__value--cited']} data-value>{s.value === null ? 'No data' : s.format(s.value)}</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+  <slot />
+  <p class="visually-hidden" aria-live="polite" data-say></p>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-trend]')) {
+    const all = JSON.parse(root.dataset.days!) as { day: string; at: (number | null)[]; text: string[] }[];
+    const plot = root.querySelector<HTMLElement>('[data-plot]')!;
+    const cross = root.querySelector<HTMLElement>('[data-cross]')!;
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    const toggles = [...root.querySelectorAll<HTMLButtonElement>('[data-toggle]')];
+    const ranges = [...root.querySelectorAll<HTMLButtonElement>('[data-range]')];
+    const say = root.querySelector<HTMLElement>('[data-say]')!;
+    let days = all.slice(-Number(ranges[0].dataset.range));
+    let picked: number | null = null;
+
+    function draw() {
+      const i = picked ?? days.length - 1;
+      const { day, at, text } = days[i];
+      const x = (i / (days.length - 1)) * 100;
+      root.querySelector('[data-day]')!.textContent = day;
+      cross.hidden = picked === null;
+      cross.style.left = `${x}%`;
+      toggles.forEach((toggle, k) => {
+        toggle.querySelector('[data-value]')!.textContent = text[k];
+        dots[k].hidden = at[k] === null || toggle.getAttribute('aria-pressed') !== 'true';
+        dots[k].style.left = `${x}%`;
+        dots[k].style.top = `${100 - (at[k] ?? 0)}%`;
+      });
+    }
+    const pick = (i: number | null) => { picked = i === null ? null : Math.min(days.length - 1, Math.max(0, i)); draw(); };
+
+    const follow = (event: PointerEvent) => {
+      const box = plot.getBoundingClientRect();
+      pick(Math.round(((event.clientX - box.left) / box.width) * (days.length - 1)));
+    };
+    plot.addEventListener('pointermove', follow);
+    plot.addEventListener('pointerdown', follow);
+    // A touch leaves the plot when the finger lifts; keep the chosen day on screen.
+    plot.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') pick(null); });
+    plot.addEventListener('blur', () => pick(null));
+    plot.addEventListener('keydown', (event) => {
+      const now = picked ?? days.length - 1;
+      const next = { ArrowLeft: now - 1, ArrowRight: now + 1, Home: 0, End: days.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      pick(next);
+      say.textContent = `${days[picked!].day}. ${toggles.map((t, k) => `${t.querySelector('.tkey__label')!.textContent} ${days[picked!].text[k]}`).join('. ')}`;
+    });
+
+    for (const button of ranges) button.addEventListener('click', () => {
+      for (const other of ranges) other.setAttribute('aria-pressed', String(other === button));
+      for (const svg of plot.querySelectorAll<SVGElement>('svg')) svg.toggleAttribute('hidden', svg.dataset.for !== button.dataset.range);
+      days = all.slice(-Number(button.dataset.range));
+      root.querySelector('[data-from]')!.textContent = days[0].day;
+      pick(null);
+    });
+    for (const button of toggles) button.addEventListener('click', () => {
+      const show = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(show));
+      for (const line of plot.querySelectorAll<SVGElement>(`[data-series="${button.dataset.toggle}"]`)) line.toggleAttribute('hidden', !show);
+      draw();
+    });
+    draw();
+  }
+</script>
+
+<style>
+  .trend {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+  .trend.panel {
+    padding: var(--s-6);
+  }
+  .trend__top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .trend__day {
+    font-size: var(--t-h3);
+  }
+  .trend__day .num,
+  .tkey .tkey__value--cited {
+    color: var(--ink);
+    font-weight: 800;
+  }
+  .trend__chart {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .trend__scale {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-block: -0.7em;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+    line-height: 1.4;
+    text-align: right;
+  }
+  .trend__plot {
+    position: relative;
+    height: 320px;
+    background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px calc((100% - 1px) / 4));
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .trend__plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .trend__plot svg[hidden],
+  .trend__plot g[hidden] {
+    display: none;
+  }
+  .line,
+  .case {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  /* identity is the stroke pattern; yellow means an agent here as everywhere */
+  .line--availability { stroke: var(--ink); stroke-width: 3.5; }
+  .case { stroke: var(--ink); stroke-width: 6; }
+  .line--agent { stroke: var(--person); stroke-width: 3.5; }
+  .line--quality { stroke: var(--rate-3); stroke-width: 3; }
+  .line--speed { stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 6; }
+  .line--resolved { stroke: var(--ink-3); stroke-width: 3; stroke-dasharray: 0.1 6; }
+
+  .trend__cross {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: var(--ink-3);
+    pointer-events: none;
+  }
+  .dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    margin: -6px;
+    border: 2px solid var(--paper-0);
+    border-radius: 50%;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .dot[hidden] { display: none; }
+  .dot--agent { background: var(--person); box-shadow: 0 0 0 1.5px var(--ink); }
+  .dot--quality { background: var(--rate-3); }
+  /* broken lines end in a ring, solid lines in a disc */
+  .dot--speed,
+  .dot--resolved {
+    border: 2.5px solid var(--ink);
+    background: var(--paper-0);
+    box-shadow: 0 0 0 2px var(--paper-0);
+  }
+  .dot--resolved { border-color: var(--rate-3); }
+
+  .trend__dates {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+  }
+  .trend__keys {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  .tkey {
+    display: grid;
+    gap: 8px;
+    width: 100%;
+    padding: 14px 16px;
+    border: 0;
+    border-radius: var(--r-well);
+    background: var(--paper-1);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .panel .tkey {
+    background: var(--paper-0);
+  }
+  .trend .tkey:hover {
+    background: var(--paper-2);
+  }
+  .tkey svg {
+    width: 32px;
+    height: 8px;
+    overflow: visible;
+  }
+  .tkey__label {
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .tkey__value {
+    font-size: var(--t-lead);
+    white-space: nowrap;
+  }
+  .tkey[aria-pressed="false"] :is(svg, .tkey__value) {
+    visibility: hidden;
+  }
+  .tkey[aria-pressed="false"] .tkey__label {
+    color: var(--ink-3);
+    text-decoration: line-through;
+  }
+  @media (max-width: 820px) {
+    .trend__plot {
+      height: 240px;
+    }
+    .trend__keys {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
+    }
+    .tkey {
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 48px;
+      padding: 8px 12px;
+    }
+    .tkey__value {
+      font-size: var(--t-body);
+    }
+  }
+</style>

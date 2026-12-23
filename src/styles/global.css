@@ -784,6 +784,41 @@ th[aria-sort="descending"] .sorthead::after {
   box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
 }
 
+/* ---------- one choice from a few ---------- */
+
+.seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--r-pill);
+  background: var(--paper-1);
+}
+.seg__btn {
+  min-height: 44px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.seg__btn:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+}
+.seg__btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper-0);
+}
+/* the track stays visible on a tinted panel */
+.panel .seg {
+  background: var(--paper-2);
+}
+
 /* ---------- label and value ---------- */
 
 .spec > div {
@@ -940,6 +975,9 @@ th[aria-sort="descending"] .sorthead::after {
 .fold__title {
   font-size: var(--t-lead);
   font-weight: 800;
+}
+.fold__sign {
+  grid-column: -2;
 }
 .fold__meta {
   display: flex;

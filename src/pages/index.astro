@@ -135,6 +135,20 @@ const rows = all.map((c) => {
               <td data-label="Data">{x.origin}</td>
             </tr>
           ))}
+          <tr>
+            <th scope="row">Phone status</th>
+            <td data-label="Definition">Published hours at current time</td>
+            <td data-label="Scale">Open / Closed</td>
+            <td data-label="Better value">Open</td>
+            <td data-label="Data">Cited sources</td>
+          </tr>
+          <tr>
+            <th scope="row">Agent route</th>
+            <td data-label="Definition">Most direct documented agent access</td>
+            <td data-label="Scale"><a href={href('/method/#guides')}>{ROUTE_TIERS.length} types</a></td>
+            <td data-label="Better value">{ROUTE_TIERS[0].label}</td>
+            <td data-label="Data">Cited sources</td>
+          </tr>
         </tbody>
       </table>
       {anySample && (
@@ -216,34 +230,6 @@ const rows = all.map((c) => {
     flex-wrap: wrap;
     gap: var(--s-3);
     margin-bottom: var(--s-6);
-  }
-  .seg {
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-    border-radius: var(--r-pill);
-    background: var(--paper-1);
-  }
-  .seg__btn {
-    min-height: 44px;
-    padding: 0 22px;
-    border: 0;
-    border-radius: var(--r-pill);
-    background: none;
-    color: var(--ink-2);
-    font-size: var(--t-small);
-    font-weight: 700;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-  }
-  .seg__btn:hover {
-    background: var(--paper-2);
-    color: var(--ink);
-  }
-  .seg__btn[aria-pressed="true"] {
-    background: var(--ink);
-    color: var(--paper-0);
   }
   .sort {
     display: none;

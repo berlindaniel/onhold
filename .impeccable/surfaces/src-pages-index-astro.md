@@ -23,6 +23,6 @@ related_targets: ["src/pages/c/[slug].astro","src/pages/report.astro","src/pages
 
 **STORY:** The visitor finds their company in the index, compares Availability, Speed and Quality, sees whether the phone line is open and which agent route is the most direct, and opens the page. There they call or chat from two matching panels, or open the one request they came for. Every fact is keyed to a source.
 
-**FIRST VIEWPORT:** Index: top bar, the owner's headline and intro paragraph (their words, 2026-12-23), industry tabs, then the table. Company page: logo and name, three measures, Phone and Chat panels with Call in yellow.
+**FIRST VIEWPORT:** Index: top bar, the owner's headline and intro paragraph (their words, 2026-12-23), industry tabs, then the table. Company page: logo and name, three measures, the 30-day trend graph (owner's request, 2026-12-23: key factors "overlayed on the same graph over time", near the top), then Phone and Chat panels with Call in yellow.
 
 **FORM:** Data sheet. Signature move: the three equal measures, identical in the index row and at the top of the company page.

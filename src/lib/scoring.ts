@@ -13,6 +13,9 @@
 import { RATING_DIMENSIONS, REACHED_BY, type CompanyFile, type FrontDoor, type RatingDimension, type ReachedBy, type Report } from '../../pipeline/schema.ts';
 import { staffedHoursPerWeek } from './hours.ts';
 
+/** Raise this when a scoring rule changes. Daily snapshots store it, so a jump can be told from a real change. */
+export const SCORING_VERSION = 1;
+
 export type CheckStatus = 'met' | 'partial' | 'unmet' | 'unconfirmed';
 
 export interface ReachCheck {
@@ -185,7 +188,6 @@ export interface GuideStats {
   noPerson: { n: number; counts: Record<Report['outcome'], number> };
 }
 
-const mean = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
 const round1 = (n: number) => Math.round(n * 10) / 10;
 function quantile(sorted: number[], q: number): number {
   const at = (sorted.length - 1) * q;
@@ -193,42 +195,78 @@ function quantile(sorted: number[], q: number): number {
   const hi = Math.ceil(at);
   return Math.round(sorted[lo] + (sorted[hi] - sorted[lo]) * (at - lo));
 }
-function median(list: number[]): number | null {
-  if (!list.length) return null;
-  return quantile([...list].sort((a, b) => a - b), 0.5);
+
+/** No figure is shown for a company below this many counted reports. */
+export const MIN_SCORE_N = 10;
+/** This many reports about one company count in full per day. More than that share the same total weight. */
+export const DAY_CAP = 5;
+
+/** Weight of each report, so that one busy day cannot decide a score. Keep in step with intake.window_stats(). */
+export function dayWeights(reports: Report[]): Map<Report, number> {
+  const day = (r: Report) => r.receivedOn ?? r.date;
+  const perDay = new Map<string, number>();
+  for (const r of reports) perDay.set(day(r), (perDay.get(day(r)) ?? 0) + 1);
+  return new Map(reports.map((r) => [r, Math.min(1, DAY_CAP / perDay.get(day(r))!)]));
+}
+const total = (weights: Iterable<number>) => [...weights].reduce((a, b) => a + b, 0);
+/** Reports that count towards MIN_SCORE_N after the daily cap. */
+export const countedReports = (reports: Report[]) => Math.floor(total(dayWeights(reports).values()) + 1e-9);
+
+export function weightedMean(items: { value: number; weight: number }[]): number {
+  return total(items.map((i) => i.value * i.weight)) / total(items.map((i) => i.weight));
+}
+export function weightedMedian(items: { value: number; weight: number }[]): number {
+  const sorted = [...items].sort((a, b) => a.value - b.value);
+  const half = total(sorted.map((i) => i.weight)) / 2;
+  let upto = 0;
+  let low: number | null = null;
+  for (const { value, weight } of sorted) {
+    upto += weight;
+    if (low === null && upto >= half - 1e-9) low = value;
+    if (upto > half + 1e-9) return (low! + value) / 2;
+  }
+  return low!;
 }
 
-/** Real reports replace sample reports entirely as soon as one exists. */
+/** Real reports replace the sample once enough of them count. Until then a score would rest on a few people. */
 export function pickReports(real: Report[], sample: Report[]): Report[] {
-  return real.length ? real : sample;
+  return countedReports(real) >= MIN_SCORE_N ? real : sample;
 }
 
 /** A breakdown row needs this many reports before it shows an average. */
 export const MIN_REQUEST_N = 3;
 
-function dimensionStat(reports: Report[], id: RatingDimension, label: string): DimensionStat {
-  const values = reports.map((r) => r.ratings[id]).filter((v): v is number => v !== null);
+function dimensionStat(reports: Report[], weights: Map<Report, number>, id: RatingDimension, label: string): DimensionStat {
+  const items = weigh(reports, weights, (r) => r.ratings[id]);
+  const values = items.map((i) => i.value);
   return {
     id,
     label,
     n: values.length,
-    mean: values.length ? round1(mean(values)) : null,
+    mean: items.length ? round1(weightedMean(items)) : null,
     counts: [5, 4, 3, 2, 1].map((star) => values.filter((v) => v === star).length) as DimensionStat['counts'],
   };
 }
 
-function groupStats<K extends string>(reports: Report[], keyOf: (r: Report) => K): GroupStat<K>[] {
+/** The reports that have a value, each with its weight. */
+function weigh(reports: Report[], weights: Map<Report, number>, of: (r: Report) => number | null) {
+  return reports.map((r) => ({ value: of(r), weight: weights.get(r)! })).filter((i): i is { value: number; weight: number } => i.value !== null);
+}
+
+function groupStats<K extends string>(reports: Report[], weights: Map<Report, number>, keyOf: (r: Report) => K): GroupStat<K>[] {
   return [...new Set(reports.map(keyOf))]
     .map((key) => {
       const subset = reports.filter((r) => keyOf(r) === key);
       const enough = subset.length >= MIN_REQUEST_N;
+      const share = (pred: (r: Report) => boolean) => (enough ? weightedMean(weigh(subset, weights, (r) => Number(pred(r)))) : null);
+      const waits = weigh(subset, weights, (r) => r.minutesToHuman);
       return {
         key,
         n: subset.length,
-        mean: enough ? round1(mean(subset.map((r) => r.ratings.overall))) : null,
-        resolvedRate: enough ? subset.filter((r) => r.outcome === 'resolved').length / subset.length : null,
-        reachedHumanRate: enough ? subset.filter((r) => r.reachedHuman).length / subset.length : null,
-        medianMinutesToHuman: enough ? median(subset.filter((r) => r.minutesToHuman !== null).map((r) => r.minutesToHuman!)) : null,
+        mean: enough ? round1(weightedMean(weigh(subset, weights, (r) => r.ratings.overall))) : null,
+        resolvedRate: share((r) => r.outcome === 'resolved'),
+        reachedHumanRate: share((r) => r.reachedHuman),
+        medianMinutesToHuman: enough && waits.length ? Math.round(weightedMedian(waits)) : null,
       };
     })
     .sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
@@ -237,6 +275,9 @@ function groupStats<K extends string>(reports: Report[], keyOf: (r: Report) => K
 export function reportStats(reports: Report[]): ReportStats | null {
   if (!reports.length) return null;
   const n = reports.length;
+  const weights = dayWeights(reports);
+  const average = (of: (r: Report) => number) => weightedMean(weigh(reports, weights, of));
+  const timed = weigh(reports, weights, (r) => r.minutesToHuman);
   const count = (pred: (r: Report) => boolean) => reports.filter(pred).length;
   const counts = {
     resolved: count((r) => r.outcome === 'resolved'),
@@ -244,37 +285,38 @@ export function reportStats(reports: Report[]): ReportStats | null {
     unresolved: count((r) => r.outcome === 'unresolved'),
   };
   const waits = reports.filter((r) => r.minutesToHuman !== null).map((r) => r.minutesToHuman!).sort((a, b) => a - b);
-  const [overall, ...dimensions] = RATING_DIMENSIONS.map(({ id, label }) => dimensionStat(reports, id, label));
+  const [overall, ...dimensions] = RATING_DIMENSIONS.map(({ id, label }) => dimensionStat(reports, weights, id, label));
   return {
     n,
     sample: reports.every((r) => r.sample),
     counts,
-    resolvedRate: counts.resolved / n,
-    partialRate: counts.partial / n,
-    unresolvedRate: counts.unresolved / n,
-    reachedHumanRate: count((r) => r.reachedHuman) / n,
-    medianMinutesToHuman: median(waits),
+    resolvedRate: average((r) => Number(r.outcome === 'resolved')),
+    partialRate: average((r) => Number(r.outcome === 'partial')),
+    unresolvedRate: average((r) => Number(r.outcome === 'unresolved')),
+    reachedHumanRate: average((r) => Number(r.reachedHuman)),
+    medianMinutesToHuman: timed.length ? Math.round(weightedMedian(timed)) : null,
     wait: waits.length
       ? { n: waits.length, q1: quantile(waits, 0.25), median: quantile(waits, 0.5), q3: quantile(waits, 0.75), max: waits[waits.length - 1] }
       : null,
-    meanAiShare: Math.round(mean(reports.map((r) => r.aiShare))),
-    meanContacts: round1(mean(reports.map((r) => r.contacts))),
+    meanAiShare: Math.round(average((r) => r.aiShare)),
+    meanContacts: round1(average((r) => r.contacts)),
     overall,
     dimensions,
-    byRequest: groupStats(reports, (r) => r.request),
-    byChannel: groupStats(reports, (r) => r.channel),
-    guide: guideStats(reports),
+    byRequest: groupStats(reports, weights, (r) => r.request),
+    byChannel: groupStats(reports, weights, (r) => r.channel),
+    guide: guideStats(reports, weights),
   };
 }
 
-function guideStats(reports: Report[]): GuideStats {
+function guideStats(reports: Report[], weights: Map<Report, number>): GuideStats {
   const named = reports.filter((r) => r.reachedBy !== null);
   const alone = reports.filter((r) => !r.reachedHuman);
   return {
     ways: REACHED_BY
       .map(({ id, label }) => {
         const subset = named.filter((r) => r.reachedBy === id);
-        return { id, label, n: subset.length, medianMinutes: median(subset.filter((r) => r.minutesToHuman !== null).map((r) => r.minutesToHuman!)) };
+        const waits = weigh(subset, weights, (r) => r.minutesToHuman);
+        return { id, label, n: subset.length, medianMinutes: waits.length ? Math.round(weightedMedian(waits)) : null };
       })
       .filter((way) => way.n > 0)
       .sort((a, b) => b.n - a.n),

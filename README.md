@@ -44,6 +44,21 @@ pnpm sample-reports              # regenerate synthetic sample reports
 pnpm refresh                     # collect + public-record + validate
 ```
 
+## Report backend (local only for now)
+
+Needs Docker. Details in [docs/DATA-PROCESS.md](docs/DATA-PROCESS.md#report-backend).
+
+```sh
+pnpm db:start                    # local Supabase: database, API, report function, test mailbox. Writes the local settings files
+pnpm snapshot                    # add companies and record today's figures (add --dry-run to send nothing)
+pnpm dev                         # the report form now submits to the local database
+open http://127.0.0.1:54324      # test mailbox: the confirmation links land here, no real email is sent
+pnpm review-reports              # list confirmed reports; then: publish <id> or reject <id>
+pnpm pull-reports                # copy published reports and snapshots into data/
+pnpm test:backend                # test the running local database
+pnpm db:stop                     # stop it; data is kept
+```
+
 Scripts are TypeScript run directly by Node. No build step.
 
 ## How it is put together
@@ -54,6 +69,7 @@ pipeline/       collector, extractors, official-dataset adapter, validator, repo
   schema.ts     single source of truth for every data file
 src/            the site (Astro, static output, almost no client JavaScript)
   lib/scoring.ts  every computed number
+supabase/       database schema and local settings
 docs/           the data process and the research checklist
 .github/        deploy, weekly data refresh, report intake
 ```

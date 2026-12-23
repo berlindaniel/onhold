@@ -15,8 +15,8 @@ export const WAIT_SCALE = 60;
 
 export const MEASURES = [
   { id: 'availability', label: 'Availability', definition: 'Documented agent access and staffed hours', scale: '0–100', better: 'Higher', origin: 'Cited sources' },
-  { id: 'speed', label: 'Speed', definition: 'Median wait for agent', scale: 'Minutes', better: 'Lower', origin: 'Customer reports' },
-  { id: 'quality', label: 'Quality', definition: 'Mean customer rating', scale: '1–5', better: 'Higher', origin: 'Customer reports' },
+  { id: 'speed', label: 'Speed', definition: 'Median wait for agent (all reports)', scale: 'Minutes', better: 'Lower', origin: 'Customer reports' },
+  { id: 'quality', label: 'Quality', definition: 'Mean customer rating (all reports)', scale: '1–5', better: 'Higher', origin: 'Customer reports' },
 ] as const;
 
 export function measures(c: Company): Record<(typeof MEASURES)[number]['id'], MeasureValue> {
