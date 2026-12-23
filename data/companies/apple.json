@@ -215,6 +215,12 @@
       "path": "mixed",
       "url": "https://reportaproblem.apple.com/",
       "note": "Sign in at reportaproblem.apple.com, choose 'Request a refund' and a reason; Apple says to wait 24 to 48 hours for an update and to contact Apple Support for refunds that cannot be requested there. Approved refunds may take up to 48 hours to reach an Apple Account balance and up to 30 days to show on a card statement.",
+      "specs": [
+        {"label": "Start point", "value": "reportaproblem.apple.com"},
+        {"label": "Status update", "value": "24–48 hours"},
+        {"label": "Refund time: Apple Account", "value": "Up to 48 hours"},
+        {"label": "Refund time: card", "value": "Up to 30 days"}
+      ],
       "sources": [
         "s12",
         "s13"
@@ -226,6 +232,11 @@
       "path": "unknown",
       "url": "https://www.apple.com/legal/sales-support/sales-policies/retail_us.html",
       "note": "Apple's U.S. Sales and Refund Policy allows returns within 14 days of receiving the product, in the country of purchase. Apple says that if a return is approved after inspection, the refund or exchange is issued within 10 business days.",
+      "specs": [
+        {"label": "Return window", "value": "14 days from receipt"},
+        {"label": "Return location", "value": "Country of purchase"},
+        {"label": "Refund time", "value": "10 business days from approval"}
+      ],
       "sources": [
         "s15"
       ]
@@ -236,6 +247,13 @@
       "path": "online",
       "url": "https://support.apple.com/en-us/118428",
       "note": "Subscriptions are cancelled in Settings on iPhone or iPad, in the App Store on Mac, or at account.apple.com. Apple says to cancel a free trial at least 24 hours before it ends; subscriptions billed by another company or a carrier must be cancelled with that provider.",
+      "specs": [
+        {"label": "iPhone and iPad", "value": "Settings"},
+        {"label": "Mac", "value": "App Store"},
+        {"label": "Web", "value": "account.apple.com"},
+        {"label": "Free trial deadline", "value": "24 hours before end"},
+        {"label": "Billed by other company", "value": "Cancel with billing company"}
+      ],
       "sources": [
         "s14"
       ]
@@ -246,6 +264,11 @@
       "path": "mixed",
       "url": "https://support.apple.com/repair",
       "note": "Repair requests start online with a guided flow, and Apple-certified repairs are carried out by Apple Stores or Apple Authorized Service Providers. Apple's One Year Limited Warranty covers defects for one year from the date of original retail purchase.",
+      "specs": [
+        {"label": "Start point", "value": "Online"},
+        {"label": "Repair location", "value": "Apple Store or Authorized Service Provider"},
+        {"label": "Warranty", "value": "1 year from retail purchase"}
+      ],
       "sources": [
         "s16",
         "s17"
@@ -257,6 +280,11 @@
       "path": "unknown",
       "url": "https://www.apple.com/feedback/",
       "note": "Apple's contact page lists product and website feedback forms and says Apple reads all feedback but cannot always respond. The page describes no separate complaints or escalation process.",
+      "specs": [
+        {"label": "Method", "value": "Product and website feedback forms"},
+        {"label": "Reply", "value": "Not guaranteed"},
+        {"label": "Escalation process", "value": "None listed"}
+      ],
       "sources": [
         "s3"
       ]

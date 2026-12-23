@@ -78,6 +78,10 @@
       "path": "unknown",
       "url": null,
       "note": "When a refund is due, federal rules define a prompt refund as one made within 7 business days of the request for credit card purchases and within 20 calendar days for other forms of payment.",
+      "specs": [
+        {"label": "Refund time: credit card", "value": "7 business days (federal rule)"},
+        {"label": "Refund time: other payment", "value": "20 calendar days (federal rule)"}
+      ],
       "sources": [
         "s8"
       ]
@@ -88,6 +92,10 @@
       "path": "unknown",
       "url": null,
       "note": "In August 2020 United announced it had permanently ended change fees on standard Economy and Premium cabin tickets for travel within the U.S.",
+      "specs": [
+        {"label": "Change fee", "value": "None (standard Economy and Premium within US)"},
+        {"label": "Source date", "value": "Aug 2020"}
+      ],
       "sources": [
         "s5"
       ]
@@ -98,6 +106,10 @@
       "path": "unknown",
       "url": null,
       "note": "Federal rules require airline customer service plans to let reservations be held at the quoted fare or cancelled without penalty for at least 24 hours when booked a week or more before departure.",
+      "specs": [
+        {"label": "Hold or free cancellation", "value": "24 hours minimum (federal rule)"},
+        {"label": "Condition", "value": "Booked 7+ days before departure"}
+      ],
       "sources": [
         "s6"
       ]
@@ -108,6 +120,10 @@
       "path": "unknown",
       "url": null,
       "note": "On domestic flights using large aircraft, federal rules bar airlines from limiting their liability for lost, damaged or delayed baggage to less than $4,700 per passenger.",
+      "specs": [
+        {"label": "Liability cap: domestic", "value": "Not below $4700 per passenger (federal rule)"},
+        {"label": "Aircraft scope", "value": "Large aircraft"}
+      ],
       "sources": [
         "s9"
       ]
@@ -118,6 +134,10 @@
       "path": "unknown",
       "url": null,
       "note": "Federal rules require airlines to acknowledge a written complaint within 30 days and send a substantive written response within 60 days.",
+      "specs": [
+        {"label": "Acknowledgement", "value": "30 days (federal rule)"},
+        {"label": "Written response", "value": "60 days (federal rule)"}
+      ],
       "sources": [
         "s7"
       ]

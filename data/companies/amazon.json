@@ -55,6 +55,7 @@
     "loginRequired": true,
     "vendor": null,
     "note": "An automated assistant asks about the issue first. Business Insider reported in June 2026 that asking for a representative brings up 'Chat with an associate now' and 'Request a phone call'. Amazon says associates are available 24/7 and that its AI shopping assistant, Alexa for Shopping (formerly Rufus), can also connect customers to a live representative.",
+    "shortcut": "Request a representative",
     "sources": [
       "s1",
       "s3",
@@ -128,6 +129,14 @@
       "path": "online",
       "url": "https://www.amazon.com/gp/css/order-history",
       "note": "Returns are started under Your Orders. Most items bought Nov 1 to Dec 31, 2026 can be returned until Jan 31, 2027 (Apple-branded products until Jan 15, 2027); after Amazon issues a refund, funds take 2 to 3 hours for an Amazon Gift Card balance, 3 to 5 business days for credit cards and up to 10 business days for debit cards.",
+      "specs": [
+        {"label": "Start point", "value": "Your Orders"},
+        {"label": "Return deadline", "value": "Jan 31 2027 (most items bought Nov 1 – Dec 31 2026)"},
+        {"label": "Return deadline: Apple-branded", "value": "Jan 15 2027"},
+        {"label": "Refund time: gift card balance", "value": "2–3 hours"},
+        {"label": "Refund time: credit card", "value": "3–5 business days"},
+        {"label": "Refund time: debit card", "value": "Up to 10 business days"}
+      ],
       "sources": [
         "s4"
       ]
@@ -138,6 +147,12 @@
       "path": "online",
       "url": "https://www.aboutamazon.com/news/retail/how-to-cancel-amazon-prime-membership",
       "note": "Prime is ended under Accounts & Lists, Prime Membership, Manage Membership, End Membership on the web, or under Manage Prime Membership in the app. Subscribe & Save subscriptions can be skipped or cancelled at any time under Manage Your Subscriptions, with no fees.",
+      "specs": [
+        {"label": "Prime: web", "value": "Accounts & Lists > Prime Membership > Manage Membership > End Membership"},
+        {"label": "Prime: app", "value": "Manage Prime Membership"},
+        {"label": "Subscribe & Save", "value": "Manage Your Subscriptions"},
+        {"label": "Subscribe & Save fee", "value": "None"}
+      ],
       "sources": [
         "s6",
         "s7"
@@ -149,6 +164,10 @@
       "path": "unknown",
       "url": null,
       "note": "Amazon says its AI assistant, Alexa for Shopping (formerly Rufus), can assist with order modifications and cancellations. The Amazon pages cited here state no order-cancellation deadline.",
+      "specs": [
+        {"label": "Assistant", "value": "Alexa for Shopping"},
+        {"label": "Cancellation deadline", "value": "Not published"}
+      ],
       "sources": [
         "s10"
       ]
@@ -159,6 +178,13 @@
       "path": "mixed",
       "url": "https://www.aboutamazon.com/news/how-amazon-works/amazon-backs-all-products-in-its-store-with-new-a-to-z-guarantee",
       "note": "Covers timely delivery and condition of items sold and fulfilled by third-party sellers when the problem cannot be resolved with the seller. A 2022 Amazon article says refund claims are filed under Your Orders ('Problem with order', then 'Request refund') and can take up to one week to review; property-damage or injury claims go through Customer Service.",
+      "specs": [
+        {"label": "Scope", "value": "Third-party seller items"},
+        {"label": "Precondition", "value": "Unresolved with seller"},
+        {"label": "Start point (2022 source)", "value": "Your Orders > Problem with order > Request refund"},
+        {"label": "Review time (2022 source)", "value": "Up to 1 week"},
+        {"label": "Injury or property damage", "value": "Customer Service"}
+      ],
       "sources": [
         "s8",
         "s9"
@@ -170,6 +196,12 @@
       "path": "contact",
       "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
       "note": "Amazon's contact guide directs any issue to the Customer Service page, where an associate can be reached by chat or phone call 24/7. The guide lists no separate complaints address or form.",
+      "specs": [
+        {"label": "Start point", "value": "Customer Service page"},
+        {"label": "Method", "value": "Chat or phone"},
+        {"label": "Hours", "value": "24 hours daily"},
+        {"label": "Complaint form", "value": "None listed"}
+      ],
       "sources": [
         "s1"
       ]

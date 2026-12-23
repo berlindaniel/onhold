@@ -28,6 +28,7 @@
       "frontDoorNote": "Chase's pages point callers to numbered options on this line, including option 8 for fraud reports (listed as Mon-Fri 8 AM-midnight ET, Sat-Sun 9 AM-6 PM ET).",
       "callback": null,
       "humanRoute": "Chase's accessibility page says to choose option 0 to speak to a representative.",
+      "shortcut": "Key 0",
       "sources": ["s1", "s2", "s3", "s9"]
     },
     {
@@ -191,6 +192,12 @@
       "path": "mixed",
       "url": "https://www.chase.com/personal/credit-cards/dispute",
       "note": "Posted charges can be disputed after signing in at chase.com; pending debit card charges are disputed by phone. Chase says to submit a dispute within 60 days of the charge first appearing on a statement and that resolution may take up to 90 days.",
+      "specs": [
+        {"label": "Posted charges", "value": "chase.com sign-in"},
+        {"label": "Pending debit card charges", "value": "Phone"},
+        {"label": "Deadline", "value": "60 days from first statement"},
+        {"label": "Resolution time", "value": "Up to 90 days"}
+      ],
       "sources": ["s5"]
     },
     {
@@ -199,6 +206,13 @@
       "path": "contact",
       "url": "https://www.chase.com/personal/personal-account/faqs/close-account",
       "note": "Chase says it does not offer self-service account closure online and recommends a branch visit. Closure is also possible by phone in most cases with a $0 balance, or by written request (fax, Secure Message Center or mail) for balances of $100,000 or less, notarized from $1,000.",
+      "specs": [
+        {"label": "Recommended method", "value": "Branch visit"},
+        {"label": "Phone", "value": "$0 balance (most cases)"},
+        {"label": "Written request", "value": "Balance $100k or less"},
+        {"label": "Notarization", "value": "Written requests from $1k"},
+        {"label": "Online", "value": "Not offered"}
+      ],
       "sources": ["s6"]
     },
     {
@@ -207,6 +221,12 @@
       "path": "unknown",
       "url": null,
       "note": "No Chase page reviewed describes how to request a fee refund. Chase's overdraft FAQ says no $34 Overdraft Fee is charged if the account is overdrawn by $50 or less at the end of the business day, or is brought to that level by 11 PM ET on the next business day.",
+      "specs": [
+        {"label": "Process", "value": "Not published"},
+        {"label": "Overdraft Fee", "value": "$34"},
+        {"label": "No fee", "value": "Overdrawn $50 or less at end of business day"},
+        {"label": "Correction deadline", "value": "11 PM ET next business day"}
+      ],
       "sources": ["s10"]
     },
     {
@@ -215,6 +235,11 @@
       "path": "contact",
       "url": "https://www.chase.com/digital/customer-service",
       "note": "Chase's customer service page directs questions, feedback and complaints to its phone line, social media accounts and meetings with a banker. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {"label": "Methods", "value": "Phone or social media or banker meeting"},
+        {"label": "CFPB complaint", "value": "Online or 855-411-2372"},
+        {"label": "CFPB response time", "value": "15 days (most companies)"}
+      ],
       "sources": ["s1", "s11"]
     }
   ],

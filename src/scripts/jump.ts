@@ -18,7 +18,7 @@ form?.addEventListener('submit', (event) => {
   event.preventDefault();
   const hit = find(input!.value);
   if (hit) window.location.href = hit.url;
-  else input!.setCustomValidity('No company by that name yet');
+  else input!.setCustomValidity('Company not listed');
   input!.reportValidity();
 });
 input?.addEventListener('input', (event) => {

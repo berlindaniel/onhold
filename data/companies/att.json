@@ -32,7 +32,7 @@
     },
     {
       "id": "internet-home",
-      "label": "Internet, TV and home phone",
+      "label": "Internet + TV + home phone",
       "number": "+18002882020",
       "display": "800.288.2020",
       "vanity": null,
@@ -162,6 +162,13 @@
       "path": "contact",
       "url": "https://www.att.com/support/article/wireless/KM1008472/",
       "note": "Wireless is cancelled by chat when available or by calling 800.331.0500; internet and U-verse TV by calling 800.288.2020. Online cancellation is offered only for some Illinois, Massachusetts and New York accounts ordered online; a mid-cycle wireless cancellation is billed for the full period and any installment balance becomes due.",
+      "specs": [
+        {"label": "Wireless", "value": "Chat or 800-331-0500"},
+        {"label": "Internet and U-verse TV", "value": "800-288-2020"},
+        {"label": "Online", "value": "Some IL MA NY accounts ordered online"},
+        {"label": "Mid-cycle wireless billing", "value": "Full period"},
+        {"label": "Installment balance", "value": "Due at cancellation"}
+      ],
       "sources": ["s2", "s3"]
     },
     {
@@ -170,6 +177,10 @@
       "path": "contact",
       "url": "https://www.att.com/help/notice-of-dispute/",
       "note": "AT&T asks customers to call or chat with customer care first, with details such as dates and account numbers to hand.",
+      "specs": [
+        {"label": "First step", "value": "Call or chat"},
+        {"label": "Information needed", "value": "Dates and account numbers"}
+      ],
       "sources": ["s1"]
     },
     {
@@ -178,6 +189,11 @@
       "path": "online",
       "url": "https://www.att.com/support/article/wireless/KM1010787/",
       "note": "Plans are compared and switched on the Change my plan page after signing in, or in the AT&T app.",
+      "specs": [
+        {"label": "Web", "value": "Change my plan page"},
+        {"label": "Sign-in", "value": "Required"},
+        {"label": "App", "value": "AT&T app"}
+      ],
       "sources": ["s7"]
     },
     {
@@ -186,6 +202,11 @@
       "path": "mixed",
       "url": "https://www.att.com/help/notice-of-dispute/",
       "note": "If customer care has not resolved a dispute, AT&T says to submit a Notice of Dispute to its escalations team through an online form; a representative then investigates and contacts the customer.",
+      "specs": [
+        {"label": "Precondition", "value": "Unresolved by customer care"},
+        {"label": "Method", "value": "Online form"},
+        {"label": "Follow-up", "value": "Contact by representative"}
+      ],
       "sources": ["s1"]
     }
   ],

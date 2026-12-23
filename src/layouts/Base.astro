@@ -34,19 +34,19 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
     <a class="skip" href="#main">Skip to content</a>
     <header class="topbar">
       <div class="wrap topbar__inner">
-        <a class="wordmark" href={href('/')} aria-label="Onhold, home">
+        <a class="wordmark" href={href('/')} aria-label="Onhold home">
           <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="12" fill="#ffd447" /><rect x="9.5" y="8" width="4.5" height="16" rx="2.25" fill="#14130f" /><rect x="18" y="8" width="4.5" height="16" rx="2.25" fill="#14130f" /></svg>
           Onhold
         </a>
         <nav class="nav" aria-label="Main">
           <a href={href('/')} aria-current={current === 'companies' ? 'page' : undefined}>Companies</a>
           <a href={href('/method/')} aria-current={current === 'method' ? 'page' : undefined}>Method</a>
-          <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>Add a report</a>
+          <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>Report form</a>
         </nav>
         <form class="jump topbar__action" role="search" data-jump>
-          <label class="visually-hidden" for="jump-input">Find a company</label>
+          <label class="visually-hidden" for="jump-input">Company name</label>
           <span class="jump__icon"><Icon name="search" /></span>
-          <input class="field jump__input" id="jump-input" type="search" name="q" list="jump-list" placeholder="Find a company" autocomplete="off" spellcheck="false" />
+          <input class="field jump__input" id="jump-input" type="search" name="q" list="jump-list" placeholder="Company name" autocomplete="off" spellcheck="false" />
           <datalist id="jump-list">
             {jump.map((j) => <option value={j.name}>{j.full}</option>)}
           </datalist>
@@ -60,14 +60,15 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
 
     <footer class="footer">
       <div class="wrap footer__inner">
-        <p>
-          Independent. Not affiliated with any company listed. Logos belong to their owners.
-          {latestCheck && <>Facts checked {formatDate(latestCheck)}.</>}
-        </p>
+        <dl class="footer__facts">
+          <div><dt>Affiliation</dt><dd>None</dd></div>
+          <div><dt>Logos</dt><dd>Property of owners</dd></div>
+          {latestCheck && <div><dt>Data checked</dt><dd>{formatDate(latestCheck)}</dd></div>}
+        </dl>
         <ul class="footer__links">
-          <li><a href={href('/method/')}>How it works</a></li>
-          <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Report an error</a></li>
-          <li><a href={REPO_URL}>Data and code</a></li>
+          <li><a href={href('/method/')}>Method</a></li>
+          <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Error report</a></li>
+          <li><a href={REPO_URL}>Source data</a></li>
         </ul>
       </div>
     </footer>
@@ -78,7 +79,7 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
     <script>
       import '../scripts/live.ts';
       import '../scripts/jump.ts';
-      import '../scripts/tips.ts';
+      import '../scripts/reveal.ts';
       import '../scripts/sortable.ts';
     </script>
   </body>

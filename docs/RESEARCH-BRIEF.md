@@ -42,7 +42,7 @@ company's own site that list contact options (contact page, help-center home, ph
 These are what the crawler re-checks every week, so pick stable pages.
 
 `coverageNote`: leave `null` unless the company's own support pages could not be read at all. Then write one
-or two plain sentences saying so and what the file rests on instead. The page shows it, and Reach treats
+or two plain sentences saying so and what the file rests on instead. The page flags it, and Availability treats
 a route you did not find as "not confirmed" instead of "not found".
 
 `datasets.cfpbCompany`: the exact company name used in the CFPB complaint database (financial companies
@@ -62,6 +62,8 @@ For each: the number in E.164 (`+1...`) and as displayed, hours with timezone, a
   directly, otherwise `unknown`.
 - `callback`: `true` only if a source says the company offers a call back or lets you schedule a call.
 - `humanRoute`: only when the company documents it (for example "say 'representative'").
+- `shortcut`: the same step as a descriptor of 40 characters or fewer, no commas (for example `Key 0`). The page
+  shows this one. Leave it `null` when there is no documented step. `chat` has the same field.
 
 ### Chat and messaging (`chat`)
 Is there a chat or in-app messaging channel? Does it have a product name? Where does it live (web, app,
@@ -75,7 +77,9 @@ stores or branches, postal address for complaints, accessibility services. One e
 
 ### Getting complex requests done (`tasks`)
 Three to five entries that fit the industry, each with whether it can be completed online and the policy
-facts that matter (deadline, fee, stated processing time). Typical sets:
+facts that matter (deadline, fee, stated processing time). Write the facts twice: `note` in plain sentences, and
+`specs` as rows of `label` and `value` for the page (`Deadline` / `60 days from first statement`). Rows are
+descriptors: no sentences, commas or closing full stops, and nothing the `note` and its sources do not say. Typical sets:
 
 - airline: refund, change, cancel, claim (baggage), complaint
 - telecom: cancel (service), refund (billing credit or dispute), change (plan), complaint

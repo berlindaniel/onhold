@@ -137,6 +137,10 @@
       "path": "unknown",
       "url": null,
       "note": "When a refund is due, federal rules define a prompt refund as one made within 7 business days of the request for credit card purchases and within 20 calendar days for other forms of payment.",
+      "specs": [
+        {"label": "Refund time: credit card", "value": "7 business days (federal rule)"},
+        {"label": "Refund time: other payment", "value": "20 calendar days (federal rule)"}
+      ],
       "sources": [
         "s11"
       ]
@@ -147,6 +151,10 @@
       "path": "online",
       "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
       "note": "American lists changing or canceling a trip among the manage-trip options in its app. During a January 2026 winter storm it said customers could reschedule on its mobile app, on aa.com or by calling Reservations.",
+      "specs": [
+        {"label": "App", "value": "Manage trip"},
+        {"label": "Web and phone", "value": "Offered during Jan 2026 winter storm"}
+      ],
       "sources": [
         "s8",
         "s1",
@@ -159,6 +167,11 @@
       "path": "online",
       "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
       "note": "American lists canceling a trip among the manage-trip options in its app. Federal rules require airline customer service plans to let reservations be held at the quoted fare or cancelled without penalty for at least 24 hours when booked a week or more before departure.",
+      "specs": [
+        {"label": "App", "value": "Manage trip"},
+        {"label": "Hold or free cancellation", "value": "24 hours minimum (federal rule)"},
+        {"label": "Condition", "value": "Booked 7+ days before departure"}
+      ],
       "sources": [
         "s8",
         "s9",
@@ -171,6 +184,10 @@
       "path": "unknown",
       "url": null,
       "note": "On domestic flights using large aircraft, federal rules bar airlines from limiting their liability for lost, damaged or delayed baggage to less than $4,700 per passenger.",
+      "specs": [
+        {"label": "Liability cap: domestic", "value": "Not below $4700 per passenger (federal rule)"},
+        {"label": "Aircraft scope", "value": "Large aircraft"}
+      ],
       "sources": [
         "s12"
       ]
@@ -181,6 +198,10 @@
       "path": "unknown",
       "url": null,
       "note": "Federal rules require airlines to acknowledge a written complaint within 30 days and send a substantive written response within 60 days.",
+      "specs": [
+        {"label": "Acknowledgement", "value": "30 days (federal rule)"},
+        {"label": "Written response", "value": "60 days (federal rule)"}
+      ],
       "sources": [
         "s10"
       ]

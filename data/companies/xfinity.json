@@ -118,7 +118,7 @@
     },
     {
       "type": "social",
-      "label": "Messenger, X and Reddit",
+      "label": "Messenger + X + Reddit",
       "value": null,
       "url": null,
       "staffedByPeople": null,
@@ -169,6 +169,12 @@
       "path": "contact",
       "url": "https://www.xfinity.com/support/cancel-service",
       "note": "Xfinity's cancellation page lists three ways: call 1-800-934-6489, schedule a call, or visit an Xfinity Store. The services agreement says an early termination fee may apply to services under a minimum term agreement.",
+      "specs": [
+        {"label": "Phone", "value": "800-934-6489"},
+        {"label": "Callback", "value": "Schedule a call"},
+        {"label": "In person", "value": "Xfinity Store"},
+        {"label": "Early termination fee", "value": "Possible (minimum term agreement)"}
+      ],
       "sources": ["s1", "s8"]
     },
     {
@@ -177,6 +183,10 @@
       "path": "contact",
       "url": null,
       "note": "The services agreement says customers must contact Xfinity within 120 days of the bill date to dispute a charge or request a credit. A pro rata credit for a service interruption must be requested within 120 days of the interruption.",
+      "specs": [
+        {"label": "Deadline: bill dispute", "value": "120 days from bill date"},
+        {"label": "Deadline: outage credit", "value": "120 days from interruption"}
+      ],
       "sources": ["s8"]
     },
     {
@@ -185,6 +195,10 @@
       "path": "online",
       "url": "https://www.xfinity.com/support/articles/upgrade-latest-xfinity-plan",
       "note": "Xfinity Mobile plans can be switched in the Xfinity app or on the website. Xfinity says the switch usually takes less than an hour.",
+      "specs": [
+        {"label": "Method", "value": "Xfinity app or website"},
+        {"label": "Switch time", "value": "Under 1 hour (typical)"}
+      ],
       "sources": ["s9"]
     },
     {
@@ -193,6 +207,11 @@
       "path": "online",
       "url": null,
       "note": "The services agreement says a Notice of Dispute form from xfinity.com/nod can be mailed to Comcast's legal department or submitted electronically, and must be sent before either side starts arbitration.",
+      "specs": [
+        {"label": "Form", "value": "xfinity.com/nod"},
+        {"label": "Submission", "value": "Mail or electronic"},
+        {"label": "Deadline", "value": "Before arbitration"}
+      ],
       "sources": ["s8"]
     }
   ],

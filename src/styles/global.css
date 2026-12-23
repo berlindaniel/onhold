@@ -70,16 +70,12 @@
   --person: #ffd447;
   --person-hover: #f7c51f;
   --person-ink: #14130f;
-  --person-wash: #fff7db;
   --open: #0b7a3b;        /* live status only */
   --closed: #c0341d;      /* live status only */
 
   /* Rating ramp: one hue, five steps, darkest is best. Marks only, never text. */
-  --rate-5: #14130f;
-  --rate-4: #5a574e;
   --rate-3: #8f8b80;
   --rate-2: #b7b2a5;
-  --rate-1: #d3cec1;
   --hatch: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--ink-3) 70%, transparent) 3px 4.5px);
 
   /* One rounded signage face for words and figures alike */
@@ -243,9 +239,6 @@ input, textarea {
   border: 0;
 }
 
-.muted {
-  color: var(--ink-2);
-}
 .dim {
   color: var(--ink-3);
 }
@@ -344,6 +337,18 @@ input, textarea {
   gap: var(--s-3) var(--s-6);
   justify-content: space-between;
   padding-block: var(--s-6);
+}
+.footer__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+}
+.footer__facts div {
+  display: flex;
+  gap: 8px;
+}
+.footer__facts dt {
+  font-weight: 700;
 }
 .footer__links {
   display: flex;
@@ -499,6 +504,7 @@ input, textarea {
   box-shadow: inset 0 0 0 1.5px var(--ink-3);
 }
 .status[data-state="static"] .status__dot { display: none; }
+.status-detail:empty { display: none; }
 .status-detail {
   display: block;
   margin-top: 4px;
@@ -526,17 +532,6 @@ input, textarea {
   border-radius: inherit;
   background: var(--fill, var(--ink));
 }
-.rail::after {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 calc(var(--value) * 1%);
-  width: calc(var(--open, 0) * 1%);
-  background: var(--hatch);
-}
-.rail--thin {
-  height: 6px;
-}
-
 /* ---------- tags ---------- */
 
 .tag {
@@ -552,12 +547,6 @@ input, textarea {
   line-height: 1.4;
   white-space: nowrap;
 }
-.tag--sign {
-  background: var(--person);
-  color: var(--person-ink);
-  font-weight: 700;
-}
-
 /* Synthetic data always wears this, and nothing else does. */
 .sample {
   display: inline-flex;
@@ -565,7 +554,6 @@ input, textarea {
   padding: 3px 10px;
   border: 1.5px dashed var(--ink-3);
   border-radius: var(--r-pill);
-  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--ink-3) 22%, transparent) 4px 5px);
   color: var(--ink);
   font-size: 0.6875rem;
   font-weight: 800;
@@ -580,6 +568,7 @@ input, textarea {
 
 .keys {
   display: inline-flex;
+  flex-wrap: wrap;
   gap: 6px;
   vertical-align: 0.15em;
 }
@@ -615,22 +604,6 @@ input, textarea {
 .panel {
   background: var(--paper-1);
   border-radius: var(--r-panel);
-}
-
-/* ---------- flavors: a surface that leads to a person is washed yellow; the rest stay neutral ---------- */
-
-[data-flavor] {
-  --soft: var(--ink-2);
-  --chip: var(--paper-2);
-  background: var(--paper-1);
-}
-[data-flavor="person"] {
-  --chip: color-mix(in oklab, var(--person) 48%, var(--paper-0));
-  background: var(--person-wash);
-}
-[data-flavor] .muted,
-[data-flavor] .dim {
-  color: var(--soft);
 }
 
 /* ---------- form controls ---------- */
@@ -669,69 +642,6 @@ select.field {
   background-repeat: no-repeat;
   background-position: right 16px center;
   background-size: 20px;
-}
-
-/* ---------- hover labels ---------- */
-
-.tip {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 60;
-  display: grid;
-  gap: 1px;
-  max-width: min(300px, calc(100vw - 16px));
-  padding: 13px 18px 14px;
-  border-radius: 16px;
-  background: var(--ink);
-  box-shadow: 0 8px 24px rgb(20 19 15 / 0.22);
-  color: var(--paper-3);
-  font-size: var(--t-micro);
-  line-height: 1.4;
-  pointer-events: none;
-  animation: tip-in 140ms var(--ease-out);
-}
-.tip[hidden] {
-  display: none;
-}
-.tip__value {
-  color: var(--paper-0);
-  font-size: var(--t-body);
-  font-weight: 800;
-}
-.tip__label {
-  color: var(--paper-0);
-  font-weight: 700;
-}
-.tip__more {
-  display: grid;
-  gap: 1px;
-  margin-top: 2px;
-}
-.tip__more[hidden],
-.tip__value[hidden],
-.tip__label[hidden] {
-  display: none;
-}
-@keyframes tip-in {
-  from {
-    opacity: 0;
-    clip-path: inset(40% 0 0 0 round 16px);
-  }
-}
-/* a mark answers the pointer */
-.mark {
-  cursor: default;
-  outline: 2px solid transparent;
-  outline-offset: 2px;
-  transition: outline-color 160ms var(--ease-out);
-}
-.mark.is-tipped {
-  outline-color: var(--ink);
-}
-.mark:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
 }
 
 /* ---------- sortable column headings ---------- */
@@ -784,275 +694,366 @@ th[aria-sort="descending"] .sorthead::after {
   --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 9.500.4 3.500h7.200Z'/%3E%3C/svg%3E");
 }
 
-/* ---------- the Reach bar: one bead per check, as wide as its points ---------- */
+/* ---------- the three measures: a number over a bar ---------- */
 
-.reachbar {
+.measure {
+  display: grid;
+  gap: var(--s-3);
+}
+.measure__figure {
   display: flex;
-  gap: 4px;
-  height: 12px;
+  align-items: baseline;
+  gap: 8px;
+  white-space: nowrap;
 }
-.reachbar__seg {
-  position: relative;
-  flex: var(--w) 1 0;
-  min-width: 6px;
-  border-radius: var(--r-pill);
-  background: var(--paper-3);
+.measure__figure .num {
+  font-size: 4rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
 }
-/* points earned fill from the left of their own bead */
-.reachbar__seg::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: calc(var(--f, 0) * 100%);
-  border-radius: inherit;
-  background: var(--ink);
+.measure__unit {
+  color: var(--ink-3);
+  font-size: var(--t-lead);
+  font-weight: 700;
 }
-/* no source settles it: hatched, never counted */
-.reachbar__seg[data-status="unconfirmed"] {
+.measure--compact {
+  gap: 10px;
+  max-width: 132px;
+}
+.measure--compact .num {
+  font-size: var(--t-h3);
+  letter-spacing: 0;
+}
+@media (max-width: 480px) {
+  .measure--compact .measure__figure {
+    gap: 4px;
+  }
+}
+@media (max-width: 360px) {
+  .measure--compact .num {
+    font-size: var(--t-body);
+  }
+  .door,
+  .status {
+    white-space: normal !important;
+  }
+}
+.measure--compact .measure__unit {
+  font-size: var(--t-micro);
+}
+.measure--compact .rail {
+  height: 8px;
+}
+/* synthetic figures step back from sourced ones */
+.measure--sample .num {
+  color: var(--ink-3);
+  font-weight: 700;
+}
+.measure--sample .rail {
+  --fill: var(--rate-3);
+}
+
+/* ---------- the one chart: label and value, bar beneath ---------- */
+
+.chart-bars__title {
+  margin-bottom: var(--s-4);
+  font-size: var(--t-lead);
+}
+.bars {
+  display: grid;
+  gap: var(--s-4);
+}
+.bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px var(--s-3);
+  align-items: baseline;
+  font-size: var(--t-small);
+}
+.bar__label {
+  font-weight: 700;
+}
+.bar .rail {
+  grid-column: 1 / -1;
+}
+.rail--quiet {
+  --fill: var(--rate-3);
+}
+.rail--open {
   background: var(--hatch);
   box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
 }
-.reachbar--tall {
-  height: 20px;
-  gap: 4px;
+
+/* ---------- label and value ---------- */
+
+.spec > div {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--s-3);
+  align-items: center;
+  min-height: 60px;
+  padding-block: 14px;
+  border-top: 1px solid var(--line);
 }
-/* the hit area is taller than the mark */
-.reachbar__seg::after {
-  content: "";
-  position: absolute;
-  inset: -9px -1.5px;
+.spec > div:first-child {
+  border-top: 0;
+}
+.spec dt {
+  color: var(--ink-3);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+.spec dd {
+  min-width: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
-/* ---------- a week of staffed hours, small: seven rows, each 24 hours wide ---------- */
+/* ---------- tables: a head, rows, one line between them ---------- */
 
-.miniweek {
-  display: inline-grid;
-  gap: 3px;
-  width: 84px;
-  flex: none;
+.data {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--t-small);
+}
+.data th,
+.data td {
+  padding: 18px var(--s-4) 18px 0;
+  text-align: left;
   vertical-align: middle;
 }
-.miniweek__row {
-  position: relative;
+.data tr > :last-child {
+  padding-right: 0;
+}
+.data thead th {
+  padding-block: 0 14px;
+  color: var(--ink-3);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  vertical-align: bottom;
+}
+.data tbody th {
+  font-weight: 700;
+}
+.data tbody td {
+  font-weight: 500;
+}
+.data tbody tr {
+  border-top: 1px solid var(--line);
+}
+.data tbody tr:target {
+  background: var(--paper-2);
+}
+.data a:not(.btn, .key) {
+  font-weight: 700;
+}
+.data__sub {
   display: block;
-  height: 3px;
-  border-radius: 2px;
-  background: var(--paper-3);
+  margin-top: 2px;
+  color: var(--ink-3);
+  font-size: var(--t-micro);
+  font-weight: 500;
 }
-.miniweek__row i {
-  position: absolute;
-  inset-block: 0;
-  border-radius: 2px;
-  background: var(--rate-3);
+.data__action {
+  text-align: right !important;
 }
-.miniweek__row[data-today] i {
-  background: var(--ink);
-}
-.miniweek--unknown {
-  height: 39px;
-  border: 1.5px dashed var(--ink-3);
-  border-radius: 10px;
-}
-.week__now {
-  position: absolute;
-  inset-block: -3px;
-  width: 2px;
-  margin-left: -1px;
-  border-radius: 1px;
-  background: var(--person);
-  box-shadow: 0 0 0 1px var(--ink);
-}
-.miniweek .week__now {
-  inset-block: -1.5px;
-}
-
-/* ---------- ratings: a five-cell meter, and stacked shares on the rating ramp ---------- */
-
-.pips {
-  --v: 0;
-  display: inline-flex;
-  gap: 2px;
-  flex: none;
-  vertical-align: middle;
-}
-.pips i {
-  --fill: clamp(0, calc(var(--v) - var(--i)), 1);
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: linear-gradient(90deg, var(--pip, var(--ink)) calc(var(--fill) * 100%), var(--paper-3) 0);
-}
-.pips i:nth-child(1) { --i: 0; }
-.pips i:nth-child(2) { --i: 1; }
-.pips i:nth-child(3) { --i: 2; }
-.pips i:nth-child(4) { --i: 3; }
-.pips i:nth-child(5) { --i: 4; }
-.pips {
-  gap: 3px;
-}
-.pips--large i {
-  width: 16px;
-  height: 16px;
-}
-.pips--large {
-  gap: 4px;
+/* on a narrow screen each row becomes a label and value list */
+@media (max-width: 820px) {
+  .data--stack,
+  .data--stack tbody,
+  .data--stack tr,
+  .data--stack th,
+  .data--stack td {
+    display: block;
+  }
+  .data--stack thead {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .data--stack tbody tr {
+    padding-block: var(--s-4);
+  }
+  .data--stack tbody th,
+  .data--stack tbody td {
+    padding: 6px 0;
+  }
+  .data--stack tbody th {
+    font-size: var(--t-body);
+  }
+  .data--stack td[data-label] {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--s-3);
+    align-items: center;
+  }
+  .data--stack td[data-label]::before {
+    content: attr(data-label);
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  .data--stack .data__action:empty {
+    display: none;
+  }
+  .data--stack .data__action {
+    padding-top: 14px !important;
+    text-align: left !important;
+  }
+  .data--stack .data__action .btn {
+    width: 100%;
+  }
 }
 
-.shares {
+/* ---------- folds: a row that opens ---------- */
+
+.folds {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.fold {
+  border-radius: var(--r-row);
+  background: var(--paper-1);
+}
+.fold__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px) 24px;
+  gap: var(--s-4);
+  align-items: center;
+  min-height: 84px;
+  padding: 16px var(--s-5);
+  border-radius: var(--r-row);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 160ms var(--ease-out);
+}
+.fold__head::-webkit-details-marker {
+  display: none;
+}
+.fold__head:hover {
+  background: var(--paper-2);
+}
+.fold__title {
+  font-size: var(--t-lead);
+  font-weight: 800;
+}
+.fold__meta {
   display: flex;
-  gap: 4px;
-  height: 14px;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink-2);
+  font-size: var(--t-small);
+  font-weight: 700;
 }
-.shares__seg {
-  position: relative;
-  flex: var(--n) 1 0;
-  min-width: 5px;
-  border-radius: var(--r-pill);
-  background: var(--c, var(--ink));
+.fold__sign svg {
+  width: 24px;
+  height: 24px;
+  transition: rotate 160ms var(--ease-out);
 }
-.shares__seg::after {
-  content: "";
-  position: absolute;
-  inset: -9px -1px;
+.fold[open] > .fold__head .fold__sign svg {
+  rotate: 180deg;
 }
-.rate-5 { --c: var(--rate-5); }
-.rate-4 { --c: var(--rate-4); }
-.rate-3 { --c: var(--rate-3); }
-.rate-2 { --c: var(--rate-2); }
-.rate-1 { --c: var(--rate-1); }
+.fold__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-5);
+  padding: var(--s-3) var(--s-5) var(--s-5);
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-7);
+}
+@media (max-width: 820px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 560px) {
+  .fold__head {
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 6px var(--s-3);
+    padding: 18px var(--s-4);
+  }
+  .fold__sign {
+    grid-area: 1 / 2;
+  }
+  .fold__meta {
+    grid-column: 1;
+  }
+  .fold__body {
+    padding: var(--s-2) var(--s-4) var(--s-4);
+  }
+}
 
-.swatch {
-  display: inline-block;
-  width: 16px;
-  height: 10px;
-  flex: none;
-  border-radius: var(--r-pill);
-  background: var(--c);
+/* ---------- page heads and sections ---------- */
+
+.pagehead {
+  padding-block: var(--s-6) var(--s-6);
+}
+.pagehead h1 {
+  font-size: var(--t-display);
+  line-height: 1.1;
+}
+@media (max-width: 760px) {
+  .pagehead h1 {
+    font-size: 2.25rem;
+  }
+}
+.sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-7);
+  padding-bottom: var(--s-8);
+}
+.sections > section > h2 {
+  margin-bottom: var(--s-4);
+}
+.sectionhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+}
+.sectionhead h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
 }
 
-/* How a request ended: solid, striped, outlined. Shape first, in one colour. */
-.end-resolved { background: var(--ink); }
-.end-partial { background: repeating-linear-gradient(90deg, var(--ink-2) 0 3px, transparent 3px 6px); }
-.end-unresolved {
-  background: none;
-  box-shadow: inset 0 0 0 1.5px var(--ink-3);
-}
-
-/* ---------- synthetic data: fenced and hatched, so no crop of it can pass for findings ---------- */
-
+/* synthetic data sits in a dashed frame, and nothing else does */
 .fence {
   padding: var(--s-6);
-  border: 1.5px dashed color-mix(in oklab, var(--ink-3) 70%, transparent);
+  border: 1.5px dashed var(--edge);
   border-radius: var(--r-panel);
-  background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--ink-3) 9%, transparent) 11px 12px);
 }
 .fence .num {
-  color: var(--ink-2);
+  color: var(--ink-3);
   font-weight: 700;
+}
+.fence .rail {
+  --fill: var(--rate-3);
+}
+.samplenote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px var(--s-4);
+  color: var(--ink-2);
+  font-size: var(--t-small);
 }
 @media (max-width: 640px) {
   .fence {
     padding: var(--s-4);
     border-radius: var(--r-row);
   }
-}
-.notice {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 14px 22px;
-  border: 1.5px dashed color-mix(in oklab, var(--ink-3) 70%, transparent);
-  border-radius: var(--r-well);
-  color: var(--ink-2);
-  font-size: var(--t-small);
-}
-
-/* ---------- data tables: every row is a capsule, no rules ---------- */
-
-.grid {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0 12px;
-  font-size: var(--t-small);
-}
-.grid thead th {
-  padding: 0 18px 6px;
-  color: var(--ink-3);
-  font-size: var(--t-micro);
-  font-weight: 700;
-  text-align: left;
-  vertical-align: bottom;
-  white-space: nowrap;
-}
-.grid tbody th,
-.grid tbody td {
-  padding: 24px 18px;
-  background: var(--row, var(--paper-1));
-  font-weight: 500;
-  text-align: left;
-  vertical-align: middle;
-  transition: background-color 160ms var(--ease-out);
-}
-.grid thead th:first-child,
-.grid tbody tr > :first-child {
-  padding-left: 30px;
-}
-.grid thead th:last-child,
-.grid tbody tr > :last-child {
-  padding-right: 30px;
-}
-.grid tbody tr > :first-child {
-  border-radius: var(--r-row) 0 0 var(--r-row);
-}
-.grid tbody tr > :last-child {
-  border-radius: 0 var(--r-row) var(--r-row) 0;
-}
-.grid tbody tr[hidden] {
-  display: none;
-}
-/* inside the sample frame the rows are a faint wash, so the hatch still reads */
-.fence .grid {
-  --row: color-mix(in oklab, var(--paper-2) 80%, transparent);
-}
-
-/* ---------- filter chips ---------- */
-
-.fchips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-.fchip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 42px;
-  padding: 0 18px;
-  border: 1.5px solid transparent;
-  border-radius: var(--r-pill);
-  background: var(--paper-2);
-  color: var(--ink-2);
-  font-size: var(--t-small);
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
-}
-.fchip:hover {
-  background: var(--paper-3);
-  color: var(--ink);
-}
-.fchip[aria-pressed="true"] {
-  border-color: var(--ink);
-  background: var(--ink);
-  color: var(--paper-0);
-}
-.fchip .num,
-.fence .fchip .num {
-  color: inherit;
-  font-size: var(--t-micro);
-  font-weight: 700;
-  opacity: 0.7;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
-/** Display names for the report vocabulary, shared by the ratings charts and the reviews table. */
-import type { CompanyFile, Report } from '../../pipeline/schema.ts';
+/** Display names. Descriptors only: no sentences, no commas. */
+import type { CompanyFile, RatingDimension, ReachedBy, Report } from '../../pipeline/schema.ts';
 
 /** Where a chat or assistant lives. */
 export const SURFACE: Record<CompanyFile['chat']['surfaces'][number], string> = {
@@ -8,14 +8,43 @@ export const SURFACE: Record<CompanyFile['chat']['surfaces'][number], string> = 
 
 export const REQUEST: Record<Report['request'], string> = {
   refund: 'Refund', change: 'Change', cancel: 'Cancellation', dispute: 'Dispute',
-  billing: 'Billing', technical: 'Technical problem', other: 'Other',
+  billing: 'Billing', technical: 'Technical', other: 'Other',
 };
 export const CHANNEL: Record<Report['channel'], string> = {
   phone: 'Phone', chat: 'Chat', app: 'App', sms: 'Text', social: 'Social', email: 'Email', in_person: 'In person',
 };
-export const OUTCOME: Record<Report['outcome'], { kind: 'yes' | 'partial' | 'no'; label: string; short: string }> = {
-  resolved: { kind: 'yes', label: 'Resolved', short: 'Resolved' },
-  partial: { kind: 'partial', label: 'Partly resolved', short: 'Partly' },
-  unresolved: { kind: 'no', label: 'Not resolved', short: 'Not resolved' },
+export const OUTCOME: Record<Report['outcome'], string> = {
+  resolved: 'Resolved',
+  partial: 'Partial',
+  unresolved: 'Unresolved',
 };
 export const OUTCOME_ORDER: Report['outcome'][] = ['resolved', 'partial', 'unresolved'];
+
+/** First response on a channel. */
+export const DOOR = { person: 'Agent', menu: 'Menu', ai: 'AI', unknown: 'Not confirmed', none: 'No channel' } as const;
+
+/** How a request gets done. */
+export const METHOD = {
+  online: { kind: 'yes', label: 'Online' },
+  mixed: { kind: 'partial', label: 'Online + agent' },
+  contact: { kind: 'person', label: 'Agent' },
+  unknown: { kind: 'unknown', label: 'Not confirmed' },
+} as const satisfies Record<CompanyFile['tasks'][number]['path'], { kind: string; label: string }>;
+
+export const CHANNEL_TYPE: Record<CompanyFile['channels'][number]['type'], string> = {
+  sms: 'Text', messaging: 'Message', email: 'Email', form: 'Web form', social: 'Social', community: 'Forum',
+  callback: 'Callback', in_person: 'In person', mail: 'Mail', accessibility: 'Accessibility', app: 'App',
+};
+
+/** Shown names for the rating categories. The schema labels stay as they are: the issue ingester matches on them. */
+export const CATEGORY: Record<RatingDimension, { label: string; measures: string }> = {
+  overall: { label: 'Overall', measures: 'Total experience' },
+  access: { label: 'Access', measures: 'Contact with correct agent or tool' },
+  speed: { label: 'Speed', measures: 'Time from first contact to answer' },
+  resolution: { label: 'Result', measures: 'Result against request' },
+  people: { label: 'Agent', measures: 'Agent performance' },
+  automation: { label: 'Automation', measures: 'Menu or bot performance' },
+};
+export const WAY: Record<ReachedBy, string> = {
+  answered: 'Direct answer', asked: 'Spoken or typed request', key: 'Key press', callback: 'Callback', handed: 'Transfer', other: 'Other',
+};

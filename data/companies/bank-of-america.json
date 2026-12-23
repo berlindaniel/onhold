@@ -18,7 +18,7 @@
   "phones": [
     {
       "id": "customer-service",
-      "label": "Checking, savings and general account service",
+      "label": "Checking + savings + general account service",
       "number": "+18004321000",
       "display": "800-432-1000",
       "vanity": null,
@@ -206,6 +206,12 @@
       "path": "mixed",
       "url": "https://www.bankofamerica.com/help/how-to-dispute-a-charge/",
       "note": "Credit and debit card disputes can be started in the mobile app (including through Erica) or Online Banking, and only posted transactions can be disputed; the bank says most credit card disputes can be submitted online. Most transactions must be disputed within 60 days of the statement date showing the error.",
+      "specs": [
+        {"label": "App", "value": "Mobile app or Erica"},
+        {"label": "Web", "value": "Online Banking"},
+        {"label": "Eligible transactions", "value": "Posted only"},
+        {"label": "Deadline", "value": "60 days from statement date (most transactions)"}
+      ],
       "sources": ["s11", "s3"]
     },
     {
@@ -214,6 +220,13 @@
       "path": "contact",
       "url": "https://www.bankofamerica.com/help/account-information-faqs/",
       "note": "Checking and savings accounts are closed at a financial center, by phone at 800-432-1000 or by mailed request, which must be notarized if the balance is over $25,000. Credit card accounts can be closed online, by phone, in person or in writing.",
+      "specs": [
+        {"label": "In person", "value": "Financial center"},
+        {"label": "Phone", "value": "800-432-1000"},
+        {"label": "Mail", "value": "Written request"},
+        {"label": "Notarization", "value": "Mail requests over $25k"},
+        {"label": "Credit card accounts", "value": "Online or phone or in person or written"}
+      ],
       "sources": ["s12"]
     },
     {
@@ -222,6 +235,11 @@
       "path": "unknown",
       "url": null,
       "note": "No Bank of America page reviewed describes how to request a fee refund. Its overdraft page lists an Overdraft Item Fee of $10, rising to $15 per item effective February 19, 2027.",
+      "specs": [
+        {"label": "Process", "value": "Not published"},
+        {"label": "Overdraft Item Fee", "value": "$10"},
+        {"label": "Overdraft Item Fee from Feb 19 2027", "value": "$15"}
+      ],
       "sources": ["s13"]
     },
     {
@@ -230,6 +248,11 @@
       "path": "unknown",
       "url": "https://www.consumerfinance.gov/complaint/",
       "note": "Bank of America's contact pages list phone, mail and social messaging but do not describe a separate complaint process. The CFPB accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {"label": "Bank process", "value": "Not published"},
+        {"label": "CFPB complaint", "value": "Online or 855-411-2372"},
+        {"label": "CFPB response time", "value": "15 days (most companies)"}
+      ],
       "sources": ["s1", "s14"]
     }
   ],

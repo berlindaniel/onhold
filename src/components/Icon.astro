@@ -27,9 +27,6 @@ const ICONS = {
   copy: { body: '<rect x="8.500" y="8.500" width="11" height="11" rx="2.200"/><path d="M15.500 5.500v-1a1.500 1.500 0 0 0-1.500-1.500H5.500A1.500 1.500 0 0 0 4 4.500V13a1.500 1.500 0 0 0 1.500 1.500h1"/>' },
   arrow: { body: '<path d="M5 12h14m-5.500-5.500L19 12l-5.500 5.500"/>' },
   plus: { body: '<path d="M12 5.500v13M5.500 12h13"/>' },
-  clock: { body: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>' },
-  you: { body: '<circle cx="12" cy="12" r="3.200" fill="currentColor"/><circle cx="12" cy="12" r="8"/>' },
-  seen: { body: '<path d="M2.800 12s3.400-6 9.200-6 9.200 6 9.200 6-3.400 6-9.200 6-9.200-6-9.200-6Z"/><circle cx="12" cy="12" r="2.600"/>' },
   down: { body: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500"/>' },
 } as const;
 const icon = ICONS[Astro.props.name] as { solid?: boolean; body: string };
