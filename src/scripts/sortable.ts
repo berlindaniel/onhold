@@ -27,6 +27,7 @@ function sortTable(table: HTMLTableElement, column: number, dir: Dir) {
     const order = numeric ? Number(a.v) - Number(b.v) : a.v.localeCompare(b.v, 'en', { numeric: true });
     return order * sign || a.index - b.index;
   });
+  table.dispatchEvent(new CustomEvent('onhold:sorting', { bubbles: true }));
   body.append(...rows.map((r) => r.row));
 
   for (const cell of head.cells) {

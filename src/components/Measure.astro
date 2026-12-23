@@ -8,14 +8,16 @@ import { tone } from '../lib/scale.ts';
 interface Props {
   value: MeasureValue;
   compact?: boolean;
+  /** names the figure and the bar, so they can travel between the index and a company page */
+  part?: string;
 }
-const { value: m, compact = false } = Astro.props;
+const { value: m, compact = false, part } = Astro.props;
 ---
 <span class:list={['measure', compact && 'measure--compact', m.sample && 'measure--sample']}>
   <span class="measure__figure">
     {m.value === null
       ? <span class="dim">No data</span>
-      : <><span class="num">{m.value}</span> <span class="measure__unit">{m.unit}</span></>}
+      : <><span class="num" data-part={part && `${part}-figure`}>{m.value}</span> <span class="measure__unit">{m.unit}</span></>}
   </span>
-  <span class="rail" style={`--value:${m.fill};--fill:${tone(m.good)}`} aria-hidden="true"></span>
+  <span class="rail" data-part={part && `${part}-bar`} style={`--value:${m.fill};--fill:${tone(m.good)}`} aria-hidden="true"></span>
 </span>

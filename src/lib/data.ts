@@ -20,6 +20,8 @@ export interface Company {
   record: PublicRecord | null;
   reports: Report[];
   stats: ReportStats | null;
+  /** older synthetic reports; they draw the trend graphs while `stats` is a sample, and count nowhere else */
+  sampleHistory: Report[];
   /** published real reports: how many count after the daily cap, and on how many days they came in */
   real: { counted: number; days: number };
   /** daily history, oldest first; empty until the first snapshot is pulled */
@@ -58,6 +60,7 @@ export function companies(): Company[] {
         record,
         reports,
         stats: reportStats(reports),
+        sampleHistory: readIf(join(DATA, 'reports-sample', 'history', `${slug}.json`), ReportsFile)?.reports ?? [],
         real: { counted: countedReports(real), days: reportDays(real) },
         snapshots: readIf(join(DATA, 'snapshots', `${slug}.json`), SnapshotsFile)?.snapshots ?? [],
         reach: reach(facts),

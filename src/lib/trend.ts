@@ -1,19 +1,32 @@
 /**
- * The trend graph: several measures on one 0 to 100 index, one point per day.
+ * The trend graphs: one per measure, all drawn the same way, one point per day.
+ * Height is how good the value is, from 0 (poor) to 100 (good), by the same rule that colours the bars.
  *
  * Availability comes from daily snapshots. The report lines come from the same snapshots once a company has real
  * reports. Until then they are worked out from the sample reports, by the same rules, and tagged SAMPLE.
- * A day with no data is a gap. Nothing is filled in or carried forward.
+ * A day with no data has no value: nothing is filled in or carried forward. A dotted line joins the days on either side.
  */
 import type { Report } from '../../pipeline/schema.ts';
 import type { Company } from './data.ts';
-import { WAIT_SCALE } from './measures.ts';
+import { WAIT_POOR, good } from './scale.ts';
 import { MIN_SCORE_DAYS, MIN_SCORE_N, dayWeights, receivedOn, reportDays, weightedMean, weightedMedian } from './scoring.ts';
 
 const DAY = 86_400_000;
 /** Each report figure covers this many days, ending on the day it is plotted. */
 export const WINDOW = 30;
-export const RANGES = [30, 90] as const;
+/** `span` is the number of days between the first and the last point. There is one value per day, so 1d is the day before and the latest. */
+export const RANGES = [
+  { id: '1d', name: '1 day', span: 1 },
+  { id: '1w', name: '1 week', span: 7 },
+  { id: '1mo', name: '1 month', span: 30 },
+  { id: '6m', name: '6 months', span: 182 },
+  { id: '1yr', name: '1 year', span: 365 },
+] as const;
+export const DEFAULT_RANGE = RANGES[2];
+/** The longest range. Every line is drawn over this many days once; a range is a zoom on its right end. */
+export const SPAN = Math.max(...RANGES.map((r) => r.span));
+/** Rows of the Daily values table. */
+export const TABLE_DAYS = 30;
 /** Sample lines only have to show what the graph looks like, so they start earlier than real ones. */
 const SAMPLE_MIN = { count: 3, days: 1 };
 const MIN_WAITS = 3;
@@ -48,14 +61,20 @@ export function windowStats(reports: Report[], day: string, min = { count: MIN_S
   };
 }
 
-/** `index` puts a value on the shared scale. Speed is turned over so that up is better on every quality line. */
+/**
+ * `good` is the height on the graph. `ticks` are the values at the top, the middle and the bottom; `ends` name the two
+ * directions when the axis runs between two things. `change` words a difference: its unit, decimals and what up and down mean.
+ */
 export const SERIES = [
-  { id: 'availability', label: 'Availability', scale: 'Score 0–100', format: (v: number) => `${v} / 100`, index: (v: number) => v },
-  { id: 'agent', label: 'Agent share', scale: '100 = agents only', format: (v: number) => `${Math.round(v)}%`, index: (v: number) => v },
-  { id: 'quality', label: 'Quality', scale: 'Rating ÷ 5 × 100', format: (v: number) => `${v.toFixed(1)} / 5`, index: (v: number) => (v / 5) * 100 },
-  { id: 'speed', label: 'Speed', scale: `100 = 0 min / 0 = ${WAIT_SCALE} min or more`, format: (v: number) => `${Math.round(v)} min`, index: (v: number) => Math.max(0, 100 - (v / WAIT_SCALE) * 100) },
-  { id: 'resolved', label: 'Resolved', scale: '% of reports', format: (v: number) => `${Math.round(v)}%`, index: (v: number) => v },
+  { id: 'availability', label: 'Availability', cited: true, scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  { id: 'speed', label: 'Speed', cited: false, scale: `0–${WAIT_POOR} min. Longer waits at ${WAIT_POOR}.`, unit: 'min', value: (v: number) => String(Math.round(v)), good: (v: number) => good.wait(v), ticks: ['0', String(WAIT_POOR / 2), String(WAIT_POOR)], change: { unit: 'min', digits: 0, up: 'slower', down: 'faster' }, ends: null },
+  { id: 'quality', label: 'Quality', cited: false, scale: '1–5', unit: '/ 5', value: (v: number) => v.toFixed(1), good: (v: number) => good.rating(v), ticks: ['5', '3', '1'], change: { unit: 'pts', digits: 1, up: '', down: '' }, ends: null },
+  { id: 'agent', label: 'Human vs automated', cited: false, scale: '100% human to 100% automated', unit: '% human', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: 'human', down: 'human' }, ends: ['More human', 'More automated'] },
+  { id: 'resolved', label: 'Resolved', cited: false, scale: '0–100%', unit: '%', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
 ] as const;
+type Series = (typeof SERIES)[number];
+export const format = (s: Series, v: number) => `${s.value(v)}${s.unit.startsWith('%') ? '' : ' '}${s.unit}`;
+export const height = (s: Series, v: number) => Math.min(100, Math.max(0, s.good(v)));
 export type SeriesId = (typeof SERIES)[number]['id'];
 
 export interface TrendDay {
@@ -63,7 +82,7 @@ export interface TrendDay {
   values: Record<SeriesId, number | null>;
 }
 export interface Trend {
-  /** oldest first; as long as the longest range */
+  /** oldest first; SPAN + 1 days */
   days: TrendDay[];
   /** the report lines are synthetic */
   sample: boolean;
@@ -74,11 +93,12 @@ export function trend(c: Company): Trend | null {
   if (!last) return null;
   const sample = Boolean(c.stats?.sample);
   const taken = new Map(c.snapshots.map((s) => [s.day, s]));
-  const length = Math.max(...RANGES);
+  const reports = sample ? [...c.reports, ...c.sampleHistory] : c.reports;
+  const length = SPAN + 1;
   const days = Array.from({ length }, (_, i): TrendDay => {
     const day = addDays(last, i - length + 1);
     const snapshot = taken.get(day);
-    const stats = sample ? windowStats(c.reports, day, SAMPLE_MIN) : snapshot;
+    const stats = sample ? windowStats(reports, day, SAMPLE_MIN) : snapshot;
     return {
       day,
       values: {
@@ -93,16 +113,50 @@ export function trend(c: Company): Trend | null {
   return days.some((d) => Object.values(d.values).some((v) => v !== null)) ? { days, sample } : null;
 }
 
-/** SVG path on a 100 by 100 box. Days without data break the line. */
-export function path(days: TrendDay[], id: SeriesId): string {
-  const { index } = SERIES.find((s) => s.id === id)!;
+/** SVG path, one unit per day across and 0 to 100 up. Days without data break the line; a day alone gets zero length, so its round cap shows. */
+export function path(days: TrendDay[], s: Series): string {
   let open = false;
   return days.map(({ values }, i) => {
-    const v = values[id];
+    const v = values[s.id];
     if (v === null) { open = false; return ''; }
-    const at = `${((i / (days.length - 1)) * 100).toFixed(2)} ${(100 - index(v)).toFixed(2)}`;
-    const step = `${open ? 'L' : 'M'}${at}`;
+    const step = `${open ? 'L' : 'M'}${i} ${(100 - height(s, v)).toFixed(1)}${open ? '' : 'h0'}`;
     open = true;
     return step;
   }).join('');
+}
+
+/** SVG path of the joins: from the last day before each gap to the first day after it. Drawn dotted. */
+export function joins(days: TrendDay[], s: Series): string {
+  const known = days.flatMap(({ values }, i) => (values[s.id] === null ? [] : [{ i, y: (100 - height(s, values[s.id]!)).toFixed(1) }]));
+  return known.slice(1).map((to, k) => (to.i - known[k].i > 1 ? `M${known[k].i} ${known[k].y}L${to.i} ${to.y}` : '')).join('');
+}
+
+/** The number above a graph: the mean of the daily values in the range, or the last recorded value when the range has none. */
+export function summary(days: TrendDay[], s: Series, range: (typeof RANGES)[number]): { value: string; note: string } | null {
+  const known = days.slice(-1 - range.span).map((d) => d.values[s.id]).filter((v) => v !== null);
+  if (known.length) return { value: s.value(known.reduce((a, b) => a + b, 0) / known.length), note: `${range.id} average` };
+  const last = days.findLast((d) => d.values[s.id] !== null);
+  return last ? { value: s.value(last.values[s.id]!), note: `Last ${last.day}` } : null;
+}
+
+export interface Change {
+  direction: 'up' | 'down' | 'flat';
+  /** the difference in the unit of the measure, such as "3 min slower" */
+  text: string;
+  /** whether the move is towards good */
+  better: boolean;
+}
+/** Change over the past month: the latest recorded value less the last one recorded 30 or more days before it. */
+export function change(days: TrendDay[], s: Series): Change | { from: string } | null {
+  const at = days.findLastIndex((d) => d.values[s.id] !== null);
+  if (at < 0) return null;
+  const before = days.slice(0, Math.max(0, at - WINDOW + 1)).findLast((d) => d.values[s.id] !== null);
+  // too short a record: the day the first change can be worked out
+  if (!before) return { from: addDays(days.find((d) => d.values[s.id] !== null)!.day, WINDOW) };
+  const now = days[at].values[s.id]!;
+  const then = before.values[s.id]!;
+  const size = Math.abs(now - then).toFixed(s.change.digits);
+  if (Number(size) === 0) return { direction: 'flat', text: 'No change', better: false };
+  const direction = now > then ? 'up' : 'down';
+  return { direction, text: [size, s.change.unit, s.change[direction]].filter(Boolean).join(' '), better: s.good(now) > s.good(then) };
 }

@@ -4,10 +4,10 @@ import Icon from '../components/Icon.astro';
 import LineStatus from '../components/LineStatus.astro';
 import Logo from '../components/Logo.astro';
 import Measure from '../components/Measure.astro';
+import ScaleKey from '../components/ScaleKey.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
 import { MEASURES, measures } from '../lib/measures.ts';
-import { tone } from '../lib/scale.ts';
 import type { Hours } from '../lib/hours.ts';
 
 const all = companies();
@@ -37,10 +37,16 @@ const rows = all.map((c) => {
   title={`${HEADLINE} | Onhold`}
   description={INTRO}
   current="companies"
+  landing="chart"
 >
   <div class="wrap">
     <header class="pagehead intro">
-      <h1>{HEADLINE}</h1>
+      <div class="hold">
+        <span class="hold__tile" aria-hidden="true"></span>
+        <span class="hold__bar" aria-hidden="true"></span>
+        <h1>{HEADLINE}</h1>
+        <span class="hold__bar hold__bar--end" aria-hidden="true"></span>
+      </div>
       <p>{INTRO}</p>
     </header>
 
@@ -98,17 +104,17 @@ const rows = all.map((c) => {
             >
               <th scope="row" data-v={c.facts.shortName.toLowerCase()}>
                 <span class="index__company">
-                  <Logo slug={c.facts.slug} name={c.facts.shortName} />
-                  <a class="index__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
+                  <Logo slug={c.facts.slug} name={c.facts.shortName} part="company-logo" />
+                  <a class="index__link" data-part="company-name" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
                 </span>
               </th>
-              <td data-label="Availability" data-v={c.reach.score}><Measure value={m.availability} compact /></td>
+              <td data-label="Availability" data-v={c.reach.score}><Measure value={m.availability} compact part="availability" /></td>
               <td data-label="Speed" data-v={m.speed.value ?? ''}>
-                <Measure value={m.speed} compact />
+                <Measure value={m.speed} compact part="speed" />
                 {m.speed.sample && <span class="sample index__tag">Sample</span>}
               </td>
               <td data-label="Quality" data-v={m.quality.value ?? ''}>
-                <Measure value={m.quality} compact />
+                <Measure value={m.quality} compact part="quality" />
                 {m.quality.sample && <span class="sample index__tag">Sample</span>}
               </td>
               <td data-label="Phone status" data-live-sort data-v={lineRank}>
@@ -162,12 +168,7 @@ const rows = all.map((c) => {
           </tr>
         </tbody>
       </table>
-      <p class="scalekey">
-        <span>Bar color</span>
-        <span>Poor</span>
-        <span class="scalekey__steps" aria-hidden="true">{[0, 25, 50, 75, 100].map((v) => <i style={`background:${tone(v)}`}></i>)}</span>
-        <span>Good</span>
-      </p>
+      <div class="defs__key"><ScaleKey label="Bar color" /></div>
       {anySample && (
         <p class="samplenote">
           <span class="sample">Sample</span>
@@ -180,6 +181,8 @@ const rows = all.map((c) => {
   </div>
 
   <script>
+    import { flip } from '../scripts/flip.ts';
+
     const table = document.querySelector<HTMLTableElement>('[data-chart]')!;
     const body = table.tBodies[0];
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
@@ -190,6 +193,8 @@ const rows = all.map((c) => {
     let query = '';
 
     function apply() {
+      settle();
+      const move = flip([...body.rows], 160);
       let shown = 0;
       for (const row of body.rows) {
         const hit = (industry === 'all' || row.dataset.industry === industry) && row.dataset.search!.includes(query);
@@ -198,6 +203,8 @@ const rows = all.map((c) => {
       }
       empty.hidden = shown > 0;
       table.hidden = shown === 0;
+      toFirstRow();
+      move();
     }
 
     /** A new filter or order starts at its first row, not somewhere in the middle under the docked headings. */
@@ -205,7 +212,15 @@ const rows = all.map((c) => {
       const { top } = board.getBoundingClientRect();
       if (top < 0) scrollBy({ top: top + 1, behavior: 'instant' });
     }
-    table.addEventListener('onhold:sorted', toFirstRow);
+    /** A row that travels takes its bars along, drawn. */
+    function settle() {
+      table.dataset.read = '';
+      document.documentElement.classList.remove('is-opening');
+      for (const row of body.rows) row.classList.remove('is-waiting');
+    }
+    let move = () => {};
+    table.addEventListener('onhold:sorting', () => { settle(); move = flip([...body.rows]); });
+    table.addEventListener('onhold:sorted', () => { toFirstRow(); move(); });
 
     // The company name is the real link. A click anywhere else on its row follows it.
     body.addEventListener('click', (event) => {
@@ -219,7 +234,6 @@ const rows = all.map((c) => {
         industry = button.dataset.industry!;
         for (const b of buttons) b.setAttribute('aria-pressed', String(b === button));
         apply();
-        toFirstRow();
       });
     }
     document.addEventListener('onhold:search', (event) => {
@@ -229,8 +243,8 @@ const rows = all.map((c) => {
     /* ---- scrolling ---- */
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-    // Rows further down draw their bars when they come into view. The figures are always there, and rows
-    // already on screen are left alone. A row waits only while a script is around to draw it.
+    // Rows further down draw their bars when they come into view. The figures are always there. Rows
+    // already on screen draw theirs as part of the opening. A row waits only while a script is around to draw it.
     if (!calm.matches) {
       const arrivals = new IntersectionObserver((entries) => {
         for (const { isIntersecting, target } of entries) {
@@ -285,9 +299,102 @@ const rows = all.map((c) => {
     gap: var(--s-4);
     text-align: center;
   }
-  .intro h1 {
-    max-width: 18em;
+  /* The headline stands between the two bars of the pause mark. */
+  .hold {
+    --bar: clamp(10px, 2.3vw, 32px);
+    --gap: clamp(12px, 3.2vw, 48px);
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    align-items: center;
+    width: 100%;
+    padding: clamp(8px, 1.4vw, 20px) calc(var(--bar) + var(--gap));
+  }
+  .hold h1 {
+    font-size: clamp(1.75rem, 9.1vw, 2.75rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+  .hold__bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--bar);
+    border-radius: var(--r-pill);
+    background: var(--ink);
+  }
+  .hold__bar--end {
+    inset: 0 0 0 auto;
+  }
+  .hold__tile {
+    display: none;
+  }
+  @media (min-width: 761px) {
+    .hold h1 {
+      /* two lines at every width from here up */
+      font-size: clamp(2.5rem, 5.7vw, 5.125rem);
+    }
+  }
+
+  /* The opening: the pause mark, held for a beat, then its bars part and leave the headline between them. */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    :global(.is-opening) .hold__bar {
+      --from: calc(50cqi + var(--gap) - var(--bar) * 0.45);
+      animation: part 820ms var(--ease-part) 200ms backwards;
+    }
+    :global(.is-opening) .hold__bar--end {
+      --from: calc(-50cqi - var(--gap) + var(--bar) * 0.45);
+    }
+    :global(.is-opening) .hold h1 {
+      animation: between 820ms var(--ease-part) 200ms backwards;
+    }
+    :global(.is-opening) .hold__tile {
+      position: absolute;
+      inset: -7% auto;
+      left: 50%;
+      display: block;
+      aspect-ratio: 1;
+      border-radius: 37.5%;
+      background: var(--person);
+      translate: -50% 0;
+      opacity: 0;
+      animation: tile 340ms var(--ease-part) 200ms backwards;
+    }
+    /* then the readings start, top row first */
+    :global(.is-opening) .index tbody :global(.rail)::before {
+      animation: read 760ms var(--ease-out) calc(620ms + var(--row, 0) * 70ms + var(--col, 0) * 90ms) backwards;
+    }
+    .index td:nth-child(3) { --col: 1; }
+    .index td:nth-child(4) { --col: 2; }
+    .index tr:nth-child(2) { --row: 1; }
+    .index tr:nth-child(3) { --row: 2; }
+    .index tr:nth-child(n + 4) { --row: 3; }
+  }
+  @keyframes part {
+    from { transform: translateX(var(--from)) scaleY(0.62); }
+  }
+  @keyframes between {
+    from { clip-path: inset(-10% 50%); }
+    to { clip-path: inset(-10% 0); }
+  }
+  @keyframes tile {
+    from { opacity: 1; scale: 1; }
+    to { opacity: 0; scale: 0.7; }
+  }
+
+  /* Rows on the move cover what they pass. */
+  .index tbody tr:global([data-moving]) {
+    position: relative;
+    z-index: 0;
+  }
+  @media (min-width: 1081px) {
+    .index tbody tr:global([data-moving]) {
+      background: var(--paper-0);
+      transition: none;
+    }
+  }
+  .index tbody tr:global([data-moving="up"]) {
+    z-index: 1;
   }
   .intro p {
     max-width: 68ch;
@@ -297,6 +404,10 @@ const rows = all.map((c) => {
     text-wrap: balance;
   }
 
+  /* Rows change order here: the browser must not scroll along with one of them. */
+  .board {
+    overflow-anchor: none;
+  }
   /* Keyboard focus must not end up under the docked bar and headings. */
   :global(html) {
     scroll-padding-top: 148px;
@@ -388,6 +499,10 @@ const rows = all.map((c) => {
   .index .disc {
     transition: scale 420ms var(--ease-out) 380ms, opacity 200ms var(--ease-out) 380ms;
   }
+  .index[data-read] :global(.rail)::before,
+  .index[data-read] .disc {
+    transition: none;
+  }
   @media screen {
     .index .is-waiting :global(.rail)::before {
       transform: translateX(-101%);
@@ -415,7 +530,7 @@ const rows = all.map((c) => {
   }
   .index tbody th,
   .index tbody td {
-    height: 108px;
+    height: 128px;
   }
   .index tbody tr {
     cursor: pointer;
@@ -430,8 +545,10 @@ const rows = all.map((c) => {
     gap: 20px;
   }
   .index__link {
-    font-size: var(--t-lead);
+    font-size: var(--t-h3);
     font-weight: 800 !important;
+    display: inline-block;
+    line-height: 1.1;
     text-decoration: none;
   }
   .index tr:hover .index__link {
@@ -449,15 +566,15 @@ const rows = all.map((c) => {
     display: grid;
     place-items: center;
     flex: none;
-    width: 36px;
-    height: 36px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: var(--person);
     color: var(--person-ink);
   }
   .disc :global(svg) {
-    width: 19px;
-    height: 19px;
+    width: 25px;
+    height: 25px;
   }
   .index__tag {
     display: none;
@@ -480,28 +597,8 @@ const rows = all.map((c) => {
     padding-block: var(--s-8);
   }
 
-  .scalekey {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
+  .defs__key {
     margin-top: var(--s-3);
-    font-size: var(--t-small);
-    font-weight: 700;
-  }
-  .scalekey > :first-child {
-    flex: 0 0 auto;
-    margin-right: var(--s-3);
-    color: var(--ink-3);
-  }
-  .scalekey__steps {
-    display: flex;
-    gap: 4px;
-  }
-  .scalekey__steps i {
-    width: 28px;
-    height: 10px;
-    border-radius: var(--r-pill);
   }
 
   /* each row becomes a card: three equal measures over two equal facts */
@@ -539,15 +636,15 @@ const rows = all.map((c) => {
       gap: var(--s-5) var(--s-3);
       margin-bottom: var(--s-3);
       padding: var(--s-5);
-      border: 0;
+      border: 1.5px solid var(--edge);
       border-radius: var(--r-panel);
-      background: var(--paper-1);
+      background: var(--paper-0);
     }
     .index tbody tr[hidden] {
       display: none;
     }
     .index tbody tr:hover {
-      background: var(--paper-2);
+      background: var(--paper-1);
     }
     .index tbody th,
     .index tbody td {
@@ -598,15 +695,12 @@ const rows = all.map((c) => {
     }
   }
   @media (max-width: 480px) {
-    .scalekey > :first-child {
-      flex-basis: 100%;
-    }
     .index tbody tr {
       padding: var(--s-4);
     }
     .index__route .disc {
-      width: 30px;
-      height: 30px;
+      width: 38px;
+      height: 38px;
     }
     .index__route {
       gap: 8px;

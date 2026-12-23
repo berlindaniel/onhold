@@ -2,11 +2,17 @@
 function reveal() {
   const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (!target) return;
-  let moved = false;
-  for (let fold = target.closest('details'); fold; fold = fold.parentElement?.closest('details') ?? null) {
-    if (!fold.open) moved = fold.open = true;
+  const folds: HTMLDetailsElement[] = [];
+  for (let fold = target.closest('details'); fold; fold = fold.parentElement?.closest('details') ?? null) folds.push(fold);
+  if (!folds.length) return;
+  // No unrolling here: the target must have its final place before the page scrolls to it.
+  // The browser may have opened the fold already, so scroll in either case.
+  for (const fold of folds) {
+    fold.classList.add('fold--now');
+    fold.open = true;
   }
-  if (moved) target.scrollIntoView({ block: 'start' });
+  target.scrollIntoView({ block: 'start' });
+  requestAnimationFrame(() => requestAnimationFrame(() => folds.forEach((fold) => fold.classList.remove('fold--now'))));
 }
 addEventListener('hashchange', reveal);
 // Following the same link twice does not change the hash, so listen for the click as well.

@@ -76,7 +76,7 @@ for (const slug of slugs) {
     if (days.some((day, i) => i > 0 && day <= days[i - 1])) fail(slug, 'snapshots must be one per day, oldest first');
   }
 
-  for (const [path, mustBeSample] of [[paths.reports(slug), false], [paths.sampleReports(slug), true]] as const) {
+  for (const [path, mustBeSample] of [[paths.reports(slug), false], [paths.sampleReports(slug), true], [paths.sampleHistory(slug), true]] as const) {
     if (!existsSync(path)) continue;
     const file = parse<ReportsFile>(ReportsFile, path, slug);
     if (!file) continue;

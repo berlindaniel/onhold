@@ -19,6 +19,12 @@ colors:
   rate-3: "#8f8b80"
   rate-2: "#b7b2a5"
 typography:
+  display-index:
+    fontFamily: "M PLUS Rounded 1c, ui-rounded, Hiragino Maru Gothic ProN, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "5.125rem"
+    fontWeight: 800
+    lineHeight: 1.08
+    letterSpacing: "-0.025em"
   display:
     fontFamily: "M PLUS Rounded 1c, ui-rounded, Hiragino Maru Gothic ProN, ui-sans-serif, system-ui, sans-serif"
     fontSize: "3.5rem"
@@ -71,7 +77,7 @@ typography:
     fontFeature: "tnum"
   figure-hero:
     fontFamily: "M PLUS Rounded 1c, ui-rounded, Hiragino Maru Gothic ProN, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "4rem"
+    fontSize: "6rem"
     fontWeight: 800
     lineHeight: 1
     fontFeature: "tnum"
@@ -143,6 +149,14 @@ components:
     backgroundColor: "{colors.paper-3}"
     rounded: "{rounded.pill}"
     height: "10px"
+  rail-measure:
+    backgroundColor: "{colors.paper-3}"
+    rounded: "{rounded.pill}"
+    height: "26px"
+  rail-measure-compact:
+    backgroundColor: "{colors.paper-3}"
+    rounded: "{rounded.pill}"
+    height: "14px"
   tag:
     backgroundColor: "{colors.paper-2}"
     textColor: "{colors.ink-2}"
@@ -164,7 +178,7 @@ components:
     backgroundColor: "{colors.person}"
     textColor: "{colors.person-ink}"
   panel:
-    backgroundColor: "{colors.paper-1}"
+    backgroundColor: "{colors.paper-0}"
     rounded: "{rounded.panel}"
     padding: "44px"
   field:
@@ -191,13 +205,13 @@ components:
     backgroundColor: "{colors.ink}"
     textColor: "{colors.paper-0}"
   fold:
-    backgroundColor: "{colors.paper-1}"
+    backgroundColor: "{colors.paper-0}"
     rounded: "{rounded.row}"
     padding: "16px 32px"
   fold-hover:
-    backgroundColor: "{colors.paper-2}"
-  measure-cell:
     backgroundColor: "{colors.paper-1}"
+  measure-cell:
+    backgroundColor: "{colors.paper-0}"
     rounded: "{rounded.panel}"
     padding: "32px"
 ---
@@ -210,12 +224,12 @@ components:
 
 Onhold reads like a well-set product data sheet: a label, a value, a source. A visitor learns the quality, speed and availability of one brand's customer service, then finds how to get what they need from it. White paper, black ink, one yellow for a person.
 
-Few constructs, used everywhere: a measure, a bar chart, a label and value list, a table, a fold. Every page is built from those five, plus one trend graph per company, set in equal columns, with space between them.
+Few constructs, used everywhere: a measure, a bar chart, a label and value list, a table, a fold. Every page is built from those five, plus the trend graphs of a company, set in equal columns, with space between them.
 
 **Key Characteristics:**
 - Descriptors only. No sentences, slogans or catchphrases on any page.
 - Three measures on every company, always in this order: Availability, Speed, Quality.
-- Two chart forms: a horizontal bar with its label and value above it, and one trend graph per company.
+- Two chart forms: a horizontal bar with its label and value above it, and one small trend graph per measure.
 - Equal columns and mirrored panels. The same rows in the same order on every company page.
 - Detail is folded. A closed company page shows measures, contact, the agent routes and report charts.
 - Light only. One typeface. Company logos stand free in their own colours.
@@ -236,7 +250,7 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 - **Signage Yellow** (`person`, #ffd447): an agent, and the Call action. Agent discs, route discs, the Call button, a documented shortcut, the wordmark tile. Never text or a thin line on white. Hover is `person-hover`.
 - **Line Open Green** (`open`) and **Line Closed Red** (`closed`): live open and closed status, as text and dot.
 - **Scale** (`scale-0` #c8321c, `scale-1` #e8711a, `scale-2` #eaa400, `scale-3` #6fa814, `scale-4` #15803d; 0 poor, 4 good): every bar that runs from poor to good, and the picked 1 to 5 cells on the report form. Mixed without steps in `src/lib/scale.ts`. Marks only, never text.
-- **Paper 0** page, fields, quiet buttons. **Paper 1** panels, folds, phone cards. **Paper 2** hover and tags. **Paper 3** bar tracks and source keys.
+- **Paper 0** page, every card, fields, quiet buttons. **Paper 1** tracks of range and tab controls, chips, hover. **Paper 2** stronger hover, chosen option, tags. **Paper 3** bar tracks and source keys.
 - **Line** (#e6e3da): the rule between rows of a table or list. **Edge** (#8f8b80): field outlines and the dashed sample frame.
 - **Ink** main text, bars of plain amounts, anything selected. **Ink 2** secondary text. **Ink 3** labels, column heads, sample figures. Ink 3 is not for text on Paper 3.
 - **Rate 3** (#8f8b80): comparison bars. **Rate 2**: the outline of a "No" disc.
@@ -245,7 +259,7 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 
 **The One Job Rule.** Yellow is an agent or a way to one. Everything automated is black and white.
 
-**The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, closure types, relief rates) stay ink. Trend lines keep their stroke styles, because there colour and stroke name the measure.
+**The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, closure types, relief rates) stay ink. Trend lines take the same colours by height (owner's request, 2026-12-23).
 
 **The Shape First Rule.** No meaning rests on colour alone. Discs differ by symbol and fill, open is a filled dot and closed a ring.
 
@@ -255,19 +269,20 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 
 M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular numerals. Data figures use `.num`.
 
-- **Display** (800, 3.5rem; 2.25rem on phones): the page heading.
+- **Index headline** (800, 5.7vw from 2.5rem to 5.125rem; 9.1vw on phones): two lines from 761px up, between the two bars.
+- **Display** (800, 3.5rem; 2.25rem on phones): the page heading everywhere else.
 - **H2** (800, 2rem): section headings. **H3** (1.375rem): panel headings.
-- **Lead** (1.125rem): fold titles, chart titles, company names in the index.
+- **Lead** (1.125rem): fold titles, chart titles. Company names in the index are H3 size at 800.
 - **Body** (1rem, 700): values in a label and value list.
 - **Small** (0.9375rem): table cells, labels, bars. **Micro** (0.875rem): column heads and sub-lines.
-- **Measure figure** (800, 4rem on a company page; 1.375rem in the index).
+- **Measure figure** (800, 6rem on a company page; 2.25rem there on phones; 2rem in the index).
 
 ## Layout
 
 - One centred wrap, 1320px, 44px sides (20px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
-- **Index:** centred headline, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 108px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
-- **Company page, in order:** name with quick actions (number, Chat, Guide), measures (three equal cells), Trend, Contact (Phone and Chat, two equal panels with the same six rows), Guide (folds), Customer reports (three equal charts), Reference (folds).
+- **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
+- **Company page, in order:** name with quick actions (number, Chat, Guides), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same six rows), Guides (pills), Customer reports (three equal charts), Reference (folds).
 - **Method page:** folds in four groups: Scores, Contact, Reports, Data. **Report form:** form plus a 420px process list.
 - Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
@@ -275,7 +290,21 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 
 ## Elevation & Depth
 
-Flat. Surfaces are told apart by tone and space. No shadows, blur or gradients. Motion is 160ms colour changes, the fold chevron and a 0.97 press. The index adds one authored moment: a row draws its three bars in turn as it scrolls into view, and the yellow agent disc lands last (about 0.8s). Figures never animate, so no wrong number is ever on screen. All movement stops under `prefers-reduced-motion`.
+Flat. Surfaces are told apart by tone and space. No shadows, blur or gradients.
+
+## Motion
+
+Motion shows that two things are the same thing. Figures may move and grow but never count, so no wrong number is ever on screen.
+
+- **Row to page (the focal moment):** logo, name, three figures and three bars travel from an index row to the head of the company page and back (560ms, 420ms on the way back). The old page clears first and the new one comes in when the parts are nearly home, so a figure never lies over other text. Cross-document view transition, names in `src/components/Travel.astro`. Browsers without it change pages as usual.
+- **Opening:** the pause mark holds for 200ms, then its bars part and uncover the headline, and the first rows draw their bars. Only for a visitor who arrives from outside the site.
+- **Sort and filter:** rows travel to their new place (520ms, `src/scripts/flip.ts`). After a filter they close up from at most 160px away, so the list is never empty. A second change picks them up mid-way.
+- **Scroll:** a row further down draws its three bars in turn as it comes into view, then the agent disc lands.
+- **Menus and guides:** unrolled from the top (300 to 420ms). Steps slide in from the right, and the rail fills between them.
+- **Trends:** lines are drawn day by day once. A change of range zooms every graph around the last day (520ms).
+- **Controls:** the black capsule slides between options (320ms, `src/scripts/seg.ts`), a fold unrolls (340ms open, 180ms closed), colours change in 160ms, a press is 0.97.
+- `--ease-out` for everything that arrives, `--ease-part` for the opening only. No loops.
+- Under `prefers-reduced-motion` nothing travels, draws or unrolls. Pages cross-fade in 160ms.
 
 ## Shapes
 
@@ -286,13 +315,29 @@ Flat. Surfaces are told apart by tone and space. No shadows, blur or gradients. 
 ## Components
 
 ### Measure (`Measure.astro`)
-A figure and its unit over a bar. Large on a company page, compact in the index. Values come from `measures()` in `src/lib/measures.ts`, which also holds each measure's definition, scale, better direction and origin. Speed's bar is full at 60 minutes and says so on the method page.
+A figure and its unit over a bar. Large on a company page (26px bar), compact in the index (14px bar). Values come from `measures()` in `src/lib/measures.ts`, which also holds each measure's definition, scale, better direction and origin. Speed's bar is full at 60 minutes and says so on the method page.
 
 ### Bars (`Bars.astro`)
 The chart for anything at one point in time. Rows of label, value and bar on one scale per chart. `quiet` is a comparison row, `open` is hatched. No axes, legends or hover labels: the value is always printed.
 
-### Trend graph (`Trend.astro`)
-Several measures over time on one 0 to 100 index, 30 days by default, 90 on request. One axis, never two: Speed is turned over so 100 is no wait. Lines differ by stroke, not colour: Availability solid black, Agent share yellow with a black edge, Quality grey, Speed dashed, Resolved dotted. The keys under the graph are the legend, the readout for the chosen day and the switch for each line, so there is no floating label. Pointer, touch and arrow keys choose a day. Days without data are gaps, and a day alone between gaps is a point. Solid lines end in a disc, broken lines in a ring. The cited value is ink, sample values are grey. Notes and links to the Daily values table and the spec sit inside the frame.
+### Monthly change (`Change.astro`)
+Under every measure and every trend figure: a disc with an arrow, the difference in the unit of the measure, Past month. The arrow follows the number, the colour says better (green) or worse (red), and Speed adds slower or faster. A record shorter than a month prints the date of its first change.
+
+### Company search (`jump.ts`)
+The field in the top bar opens a menu like the quick menus: logo, name, industry. It narrows while typing. Arrow keys choose, Enter opens the company.
+
+### Quick menus (`Quick.astro`)
+Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23): white, 2px ink outline, no shadow, unrolled from under its button. One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row.
+Rows are name, detail and one status: line status, first response or method. Chat has two halves: the company's documented chat and message options, and a prompt for an AI agent. The prompt is built from cited facts, shown in full and editable, then opened in ChatGPT, Claude, Grok or Perplexity. Gemini takes no prompt from a link, so the prompt is copied and the button says Paste.
+
+### Guides (`Guides.astro`)
+Pills, one open at a time (owner's request, 2026-12-23). A pill opens a journey: a rail of numbered steps, the documented facts and actions of the current step, and Pro tips beside them. Requests run Check, Start, Track, Escalate, and a step without documented facts is left out. Agent contact has one step per route. A tip carries a source key or the tag General, which is the same for every company. Next step is the filled button. Resolved ends the journey and offers the report form.
+
+### Trend graphs (`Trend.astro`)
+One small graph per measure: Availability, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
+Human vs automated names both ends of its axis: More human up, More automated down.
+One range control sets every graph: 1d, 1w, 1mo (default), 6m, 1yr. Values are daily, so 1d is the day before and the latest. Pointer, touch and arrow keys choose a day on all graphs at once, and each prints its value and that date in place of the average. A graph without data on that day keeps its average. A range without data prints the last recorded value and its date. Days without data have no value: a dotted line of the same weight and colours joins the days on either side (owner's request, 2026-12-23), and the section says "Dotted line = no data". Nothing is drawn after the last recorded day. A graph with fewer than two days in range says so, such as "Record start 2026-12-23".
+Three equal columns filled from the left (owner's request, 2026-12-23), two at 960px, one at 640px. Every graph sits on white: a solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to the Daily values table and the spec close the section.
 
 ### Spec list (`.spec`)
 A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Source row holds the keys and comes last.
@@ -301,13 +346,13 @@ A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Sou
 Fixed equal columns, micro heads in Ink 3, one Line rule between rows. Sortable heads carry an arrow. The report log stays compact on phones: two lines of three values.
 
 ### Fold (`Fold.astro`)
-A native `details` on Paper 1: title, one meta value (method, count or score), chevron. At least 84px tall when closed. A link to anything inside a closed fold opens it (`src/scripts/reveal.ts`).
+A native `details` in an outline: title, one meta value (method, count or score), chevron. At least 84px tall when closed. A link to anything inside a closed fold opens it (`src/scripts/reveal.ts`).
 
 ### Role discs (`Glyph.astro`)
 Agent (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashed). Yes, Partial and No for facts. Always beside a text label.
 
 ### Agent route
-Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The guide lists all of them with first response, hours and one action. A documented shortcut is a yellow capsule ("Key 0").
+Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Agent contact guide steps through all of them with first response, hours and one action. A documented shortcut is a Pro tip with its source ("Key 0").
 
 ### Company logos (`Logo.astro`)
 Files in `src/assets/logos/`, named by company slug, with origins in `SOURCES.md` there. No tile, tint or border. Centred in a 64 by 42px box in the index; 76px tall on a company page (52px on phones).
@@ -329,12 +374,13 @@ Call is yellow, everything else is a white capsule with an ink outline. An untou
 - **Do** print the value beside every bar.
 - **Do** fold detail that most visitors will not need.
 - **Do** tag every synthetic figure SAMPLE.
+- **Do** set every card on white inside a 1.5px outline: solid Edge, or dashed Edge for sample data (owner's request, 2026-12-23).
 
 ### Don't:
 - **Don't** write sentences on a page. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.
 - **Don't** put information in hover labels.
 - **Don't** add a third chart form, a second typeface or another accent colour.
-- **Don't** put a border on a panel, nest panels, or use side stripes, gradients, blur or shadows.
+- **Don't** give a card a grey ground, nest cards, or use side stripes, gradients, blur or shadows.
 - **Don't** recolour or box a company's logo.
 - **Don't** use the dashed frame for anything that is not synthetic data.
 - **Don't** add a dark theme.

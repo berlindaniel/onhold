@@ -1,0 +1,43 @@
+---
+/** What the colours of a poor to good scale mean. */
+import { tone } from '../lib/scale.ts';
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<p class="scalekey">
+  <span class="scalekey__label">{label}</span>
+  <span>Poor</span>
+  <span class="scalekey__steps" aria-hidden="true">{[0, 25, 50, 75, 100].map((v) => <i style={`background:${tone(v)}`}></i>)}</span>
+  <span>Good</span>
+</p>
+
+<style>
+  .scalekey {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .scalekey__label {
+    margin-right: var(--s-3);
+    color: var(--ink-3);
+  }
+  .scalekey__steps {
+    display: flex;
+    gap: 4px;
+  }
+  .scalekey__steps i {
+    width: 28px;
+    height: 10px;
+    border-radius: var(--r-pill);
+  }
+  @media (max-width: 480px) {
+    .scalekey__label {
+      flex-basis: 100%;
+    }
+  }
+</style>

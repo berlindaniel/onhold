@@ -1,0 +1,54 @@
+---
+/**
+ * Motion between pages. A row of the index and the head of a company page hold the same things:
+ * logo, name and three measures. Going from one to the other moves them instead of swapping the page.
+ *
+ * Runs in the head, before the first paint: the browser asks for the names at that moment.
+ * Without support for cross-document view transitions the pages change as usual.
+ */
+---
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const slugOf = (url) => (url && new URL(url).pathname.match(/\/c\/([^/]+)\/$/)?.[1]) || null;
+
+    /** Name the parts of one index row. A row that is off screen has nowhere to travel from. With reduced motion the pages only cross-fade. */
+    function nameRow(slug) {
+      const row = !calm && slug && document.querySelector(`[data-chart] tr[data-company="${CSS.escape(slug)}"]`);
+      if (!row || row.hidden) return;
+      const { top, bottom } = row.getBoundingClientRect();
+      if (bottom < 0 || top > innerHeight) return;
+      for (const part of row.querySelectorAll('[data-part]')) part.style.viewTransitionName = part.dataset.part;
+    }
+    function clear() {
+      for (const part of document.querySelectorAll('[data-chart] [data-part]')) part.style.viewTransitionName = '';
+    }
+
+    addEventListener('pageswap', (event) => {
+      if (event.viewTransition) nameRow(slugOf(event.activation?.entry?.url));
+    });
+    addEventListener('pagereveal', (event) => {
+      if (!event.viewTransition) return;
+      root.classList.remove('is-opening');
+      const from = slugOf(window.navigation?.activation?.from?.url);
+      nameRow(from);
+      // the way back is a little quicker
+      root.classList.toggle('is-return', Boolean(from && !slugOf(location.href)));
+      event.viewTransition.finished.finally(() => {
+        clear();
+        root.classList.remove('is-return');
+      });
+    });
+    // Kept in the back and forward cache with its names on: take them off again.
+    addEventListener('pageshow', (event) => { if (event.persisted) root.classList.remove('is-opening'); });
+
+    // The opening plays for a visitor who arrives from outside, not on the way back from a company.
+    const inside = document.referrer.startsWith(location.origin);
+    const kind = performance.getEntriesByType('navigation')[0]?.type;
+    if (!inside && kind !== 'back_forward' && !calm) {
+      root.classList.add('is-opening');
+      setTimeout(() => root.classList.remove('is-opening'), 2400);
+    }
+  })();
+</script>

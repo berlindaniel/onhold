@@ -4,7 +4,7 @@ import Fold from '../components/Fold.astro';
 import Glyph from '../components/Glyph.astro';
 import { BACKEND } from '../lib/backend.ts';
 import { REPO_URL, companies, href } from '../lib/data.ts';
-import { ROUTE_TIERS, STAFFED_SHOWN } from '../lib/guide.ts';
+import { ROUTE_TIERS, STAFFED_SHOWN, STAGES } from '../lib/guide.ts';
 import { CATEGORY, METHOD, WAY } from '../lib/labels.ts';
 import { MEASURES, WAIT_SCALE } from '../lib/measures.ts';
 import { RANGES, SERIES, WINDOW } from '../lib/trend.ts';
@@ -63,21 +63,25 @@ const withDot = all.filter((c) => c.record?.dot).length;
             </dl>
           </Fold>
 
-          <Fold title="Trend" id="trend">
-            <Fragment slot="meta">Index 0–100</Fragment>
+          <Fold title="Trends" id="trend">
+            <Fragment slot="meta">{SERIES.length} graphs</Fragment>
             <table class="data data--stack rubric">
-              <thead><tr><th scope="col">Line</th><th scope="col">Data</th><th scope="col">Index</th></tr></thead>
+              <thead><tr><th scope="col">Graph</th><th scope="col">Data</th><th scope="col">Scale</th></tr></thead>
               <tbody>
                 {SERIES.map((s) => (
-                  <tr><th scope="row">{s.label}</th><td data-label="Data">{s.id === 'availability' ? 'Cited' : 'Reports'}</td><td data-label="Index">{s.scale}</td></tr>
+                  <tr><th scope="row">{s.label}</th><td data-label="Data">{s.cited ? 'Cited' : 'Reports'}</td><td data-label="Scale">{s.scale}</td></tr>
                 ))}
               </tbody>
             </table>
             <dl class="spec">
-              <div><dt>Range</dt><dd>{RANGES.join(' or ')} days</dd></div>
+              <div><dt>Range</dt><dd>{RANGES.map((r) => r.name).join(' or ')}</dd></div>
+              <div><dt>Resolution</dt><dd>1 value per day. 1 day range = previous day + latest day.</dd></div>
+              <div><dt>Top number</dt><dd>Mean of daily values in range. Range without data = last recorded value.</dd></div>
+              <div><dt>Line height + color</dt><dd>Poor to good. Bottom red. Top green.</dd></div>
               <div><dt>Report lines</dt><dd>Previous {WINDOW} days per point. {MIN_SCORE_N} reports minimum. Sample minimum 3.</dd></div>
-              <div><dt>Agent share</dt><dd>100 less mean automation share</dd></div>
-              <div><dt>Missing day</dt><dd>Gap. No estimate.</dd></div>
+              <div><dt>Human vs automated</dt><dd>Human % = 100 less mean automation share. Automated = menus + bots + AI assistants.</dd></div>
+              <div><dt>Past month change</dt><dd>Latest recorded value less last value 30+ days earlier. Arrow = direction of number. Green better. Red worse.</dd></div>
+              <div><dt>Missing day</dt><dd>Dotted line between recorded days. No value. No estimate.</dd></div>
               <div><dt>Past days</dt><dd>Fixed at time of record</dd></div>
             </dl>
           </Fold>
@@ -119,6 +123,24 @@ const withDot = all.filter((c) => c.record?.dot).length;
               <div><dt>Input</dt><dd>Cited facts only. Same rules for all companies.</dd></div>
               <div><dt>Staffed channels shown</dt><dd>{STAFFED_SHOWN}</dd></div>
               <div><dt>Effect of reports</dt><dd>None</dd></div>
+            </dl>
+          </Fold>
+
+          <Fold title="Guides" id="journeys">
+            <Fragment slot="meta">{STAGES.length} steps</Fragment>
+            <table class="data data--stack rubric">
+              <thead><tr><th scope="col">Step</th><th scope="col">Order</th><th scope="col">Contents</th></tr></thead>
+              <tbody>
+                {STAGES.map((stage, i) => (
+                  <tr><th scope="row">{stage.label}</th><td data-label="Order">{i + 1}</td><td data-label="Contents">{stage.rule}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <dl class="spec">
+              <div><dt>Input</dt><dd>Cited facts only. Step without documented facts omitted.</dd></div>
+              <div><dt>Pro tip with source key</dt><dd>Documented by cited source</dd></div>
+              <div><dt>Pro tip: General</dt><dd>Same for all companies. No source.</dd></div>
+              <div><dt>AI agent prompt</dt><dd>Cited facts + request. No customer reports. Editable before use.</dd></div>
             </dl>
           </Fold>
 
@@ -182,8 +204,9 @@ const withDot = all.filter((c) => c.record?.dot).length;
               <dl class="spec">
                 <div><dt>Status</dt><dd>Synthetic. No real customer reports.</dd></div>
                 <div><dt>Affected values</dt><dd>Speed. Quality. All customer report figures.</dd></div>
-                <div><dt>Unaffected values</dt><dd>Availability. Phone status. Guide. Public record.</dd></div>
+                <div><dt>Unaffected values</dt><dd>Availability. Phone status. Guides. Public record.</dd></div>
                 <div><dt>Distribution</dt><dd>Same for all companies. Company differences = random noise.</dd></div>
+                <div><dt>Trend history</dt><dd>9 months of added synthetic reports. Trend graphs only.</dd></div>
                 <div><dt>Marking</dt><dd>SAMPLE tag or dashed frame. Grey figures.</dd></div>
                 <div><dt>Sorting by sample value</dt><dd>Disabled on index</dd></div>
                 <div><dt>Removal</dt><dd>{MIN_SCORE_N} counted reports on {MIN_SCORE_DAYS} days per company</dd></div>
