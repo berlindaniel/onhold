@@ -27,6 +27,8 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 3. Public-record outcome data where an official dataset exists.
 4. Consumer ratings and reviews of support contacts, including how often refunds, changes and other complex requests succeed.
 
+**Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. On the site this reads: "give consumers the facts to hold companies accountable for better, fairer, faster service."
+
 Success means a visitor can decide how to contact a company, or whether to pick that brand, within a minute, and trusts the numbers because each one shows where it came from.
 
 ## Positioning

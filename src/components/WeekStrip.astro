@@ -6,8 +6,10 @@
 import { DAYS, hoursSummary, weekIntervals, type Hours } from '../lib/hours.ts';
 interface Props {
   hours: Hours;
+  /** draw the empty week, hatched, when no hours are published, so the layout around it holds */
+  placeholder?: boolean;
 }
-const { hours } = Astro.props;
+const { hours, placeholder = false } = Astro.props;
 const LETTER = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const intervals = weekIntervals(hours);
 const rows = DAYS.map((_, day) => {
@@ -34,10 +36,23 @@ const tz = hours.kind === 'weekly' ? hours.tz : 'local';
     </div>
   </div>
 )}
+{hours.kind === 'unknown' && placeholder && (
+  <div class="week week--unknown" role="img" aria-label="Staffed hours: not published">
+    {LETTER.map((letter) => (
+      <div class="week__row">
+        <span class="week__day" aria-hidden="true">{letter}</span>
+        <span class="week__track"></span>
+      </div>
+    ))}
+    <div class="week__axis" aria-hidden="true">
+      <span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span>
+    </div>
+  </div>
+)}
 
 <style>
   .week {
-    --row: 7px;
+    --row: 8px;
     display: grid;
     gap: 3px;
     max-width: 340px;
@@ -61,13 +76,17 @@ const tz = hours.kind === 'weekly' ? hours.tz : 'local';
   .week__track {
     position: relative;
     height: var(--row);
-    border-radius: 2px;
-    background: var(--ink-3);
+    border-radius: 4px;
+    background: color-mix(in oklab, var(--bone-3) 26%, transparent);
+  }
+  .week--unknown .week__track {
+    background: var(--hatch);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bone-3) 40%, transparent);
   }
   .week__open {
     position: absolute;
     inset-block: 0;
-    border-radius: 2px;
+    border-radius: 4px;
     background: var(--bone-2);
   }
   .week__row[data-today] .week__open {
@@ -79,7 +98,6 @@ const tz = hours.kind === 'weekly' ? hours.tz : 'local';
     margin-left: 22px;
     padding-top: 2px;
     color: var(--bone-3);
-    font-family: var(--mono);
     font-size: var(--t-micro);
   }
 </style>

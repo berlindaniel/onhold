@@ -52,7 +52,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     <p class="reviews__count" aria-live="polite"><span class="num" data-shown>{reports.length}</span> of <span class="num">{reports.length}</span> {sample ? 'sample reports' : 'reports'}</p>
     <p class="reviews__key">
       <span class="profile" aria-hidden="true"><i class="rate-4" style="--h:4"></i><i class="rate-2" style="--h:2"></i><i class="rate-5" style="--h:5"></i><i class="rate-3" style="--h:3"></i><i class="profile__none" style="--h:0"></i></span>
-      <span>The bars under each rating: {parts.map((d) => d.label.toLowerCase()).join(', ')}. A dash means not asked.</span>
+      <span>Bars: {parts.map((d) => d.label.toLowerCase()).join(', ')}. Dash: not asked.</span>
     </p>
     <label class="reviews__sort">
       <span class="muted">Sort</span>
@@ -130,7 +130,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
   </table>
 
   <p class="reviews__empty" data-reviews-empty hidden>
-    No report matches those filters. <button type="button" class="reviews__link" data-reviews-clear>Clear the filters</button>
+    No match. <button type="button" class="btn btn--quiet btn--small" data-reviews-clear>Clear filters</button>
   </p>
   <button type="button" class="btn btn--quiet reviews__more" data-reviews-more hidden>Show all <span class="num" data-more-count></span></button>
 </div>
@@ -221,7 +221,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
   .filter__label {
     color: var(--bone-2);
     font-size: var(--t-micro);
-    font-weight: 600;
+    font-weight: 700;
   }
   .reviews__bar {
     display: flex;
@@ -229,8 +229,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     align-items: center;
     justify-content: space-between;
     gap: var(--s-3);
-    padding-top: var(--s-3);
-    border-top: 1px solid var(--line);
+    padding-top: var(--s-2);
   }
   .reviews__count {
     color: var(--bone-2);
@@ -255,7 +254,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     align-items: center;
     gap: 10px;
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
   }
   .reviews__sort .field {
     width: auto;
@@ -266,25 +265,23 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     scroll-margin-top: 90px;
     transition: background-color 160ms var(--ease-out);
   }
-  .reviewtable tbody tr:target {
-    background: var(--ink-2);
-    box-shadow: inset 0 0 0 1px var(--bone-3);
+  .reviewtable tbody tr:target > * {
+    background: color-mix(in oklab, var(--bone) 13%, transparent);
+  }
+  /* the highlighted row is brighter, so its quietest text steps up one tone */
+  .reviewtable tbody tr:target :global(.dim),
+  .reviewtable tbody tr:target .rv-contacts {
+    color: var(--bone-2);
   }
   .reviewtable tbody td {
     vertical-align: top;
-    padding-block: 14px;
-  }
-  .reviewtable tbody tr > :first-child {
-    padding-left: 10px;
-  }
-  .reviewtable thead th:first-child {
-    padding-left: 10px;
+    padding-block: 18px;
   }
   .rv-date {
     white-space: nowrap;
   }
   .rv-date time {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--bone-2);
   }
   .rv-origin {
@@ -300,7 +297,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     height: 13px;
   }
   .rv-request {
-    font-weight: 600;
+    font-weight: 700;
   }
   .rv-channel {
     color: var(--bone-2);
@@ -318,20 +315,20 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     display: inline-flex;
     align-items: flex-end;
     gap: 2px;
-    height: 16px;
-    margin-top: 7px;
-    border-radius: 2px;
+    height: 18px;
+    margin-top: 8px;
+    border-radius: 4px;
   }
   .profile i {
     width: 9px;
     height: calc(var(--h) * 20%);
-    border-radius: 1.5px 1.5px 0 0;
+    border-radius: 3px 3px 1px 1px;
     background: var(--c);
   }
   /* not asked: a dashed stub, never a zero */
   .profile i.profile__none {
     height: 0;
-    border-top: 1px dashed var(--bone-3);
+    border-top: 1.5px dashed var(--bone-3);
     border-radius: 0;
   }
   .rv-autocell {
@@ -361,19 +358,16 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     line-height: 1.45;
   }
   .reviews__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-4);
     padding: var(--s-6) 0;
     color: var(--bone-2);
-    text-align: center;
+    font-weight: 700;
   }
-  .reviews__link {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--bone);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
+  .reviews__empty[hidden] {
+    display: none;
   }
   .reviews__more {
     justify-self: start;
@@ -383,7 +377,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
   }
 
   /* Small screens: each report becomes a card. */
-  @media (max-width: 900px) {
+  @media (max-width: 1100px) {
     .reviews__sort {
       display: flex;
     }
@@ -397,9 +391,11 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     .reviewtable tbody tr {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px 12px;
-      padding: var(--s-4) 0;
-      border-bottom: 1px solid var(--line);
+      gap: 12px;
+      margin-bottom: 8px;
+      padding: var(--s-5);
+      border-radius: var(--r-panel);
+      background: var(--row, var(--ink-1));
     }
     .reviewtable tbody tr[hidden] {
       display: none;
@@ -407,9 +403,10 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     .reviewtable tbody td,
     .reviewtable tbody tr > :first-child {
       display: block;
-      padding: 0;
-      border: 0;
       width: auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
     }
     /* request and date; rating and outcome; channel, automation and wait; then the text */
     .rv-request {

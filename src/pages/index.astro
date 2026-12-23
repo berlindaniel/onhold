@@ -7,7 +7,7 @@ import MiniWeek from '../components/MiniWeek.astro';
 import Pips from '../components/Pips.astro';
 import ReachBar from '../components/ReachBar.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
-import { REACH_RUBRIC } from '../lib/scoring.ts';
+import { REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 import type { Hours } from '../lib/hours.ts';
 
 const all = companies();
@@ -42,22 +42,29 @@ const rows = all.map((c) => {
   };
 });
 
-const SHORT_CHECK: Record<string, string> = {
-  phone: 'Phone number', hours: 'Staffed hours', chat: 'Agent in chat', callback: 'Call back',
-  messaging: 'Messaging', 'in-person': 'In person', access: 'Accessibility',
-};
 /** A worked example for the key under the chart: the first company whose bar shows all three states. */
 const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) => c.reach.checks.some((k) => k.status === status))) ?? all[0];
 ---
 <Base
-  title="Onhold: how to reach a person at big companies"
-  description="Phone lines, chat assistants, routes to a human agent and how support requests end, for large US companies. Every fact shows its source."
+  title="Onhold: customer support ratings, wait times and who answers"
+  description="Customer support ratings, wait times and who answers first, a person, a menu or an AI, at large US companies. Every fact shows its source."
   current="companies"
 >
   <div class="wrap">
-    <header class="head">
-      <h1>How to reach a person at {all.length} companies</h1>
-      <p class="head__live muted" data-open-count>Phone lines, chat assistants and routes to an agent. Every fact shows its source.</p>
+    <header class="charter">
+      <h1>
+        Customer support ratings, wait times and who answers at {all.length} big companies:
+        <span class="pair"><span class="glyph glyph--person" aria-hidden="true"><Icon name="person" /></span>a person,</span>
+        <span class="pair"><span class="glyph glyph--menu" aria-hidden="true"><Icon name="menu" /></span>a menu</span> or
+        <span class="pair"><span class="glyph glyph--ai" aria-hidden="true"><Icon name="ai" /></span>an AI.</span>
+      </h1>
+      <div class="charter__side">
+        <p class="charter__mission">
+          <strong>Our mission:</strong> give consumers the facts to hold companies accountable for better, fairer,
+          faster service.
+        </p>
+        <p class="livepill"><span class="livepill__dot"></span><span data-open-count>Every fact shows its source</span></p>
+      </div>
     </header>
 
     <div class="toolbar">
@@ -68,7 +75,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
         ))}
       </div>
       <label class="sort">
-        <span class="muted">Sort</span>
+        <span class="visually-hidden">Sort</span>
         <select class="field sort__select" data-sort-for="chart">
           <option value="1:desc">Reach, highest first</option>
           <option value="2:asc">Open now first</option>
@@ -82,190 +89,173 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
       <ul class="legend" aria-label="Key to symbols">
         <li><Glyph kind="person" label="Person" text small /></li>
         <li><Glyph kind="menu" label="Menu" text small /></li>
-        <li><Glyph kind="ai" label="AI assistant" text small /></li>
+        <li><Glyph kind="ai" label="AI" text small /></li>
         <li><Glyph kind="unknown" label="Not confirmed" text small /></li>
       </ul>
     </div>
 
-    <div class="panel chart-panel">
-      <table class="chart" id="chart" data-chart data-sortable>
-        <caption class="visually-hidden">Companies compared by how reachable a person is. Column headings sort the table.</caption>
-        <colgroup>
-          <col class="col-name" />
-          <col class="col-reach" />
-          <col class="col-line" />
-          <col class="col-sym" span="4" />
-          <col class="col-rating" />
-        </colgroup>
-        <thead>
-          <tr class="chart__groups" aria-hidden="true">
-            <td colspan="3"></td>
-            <td colspan="2" class="chart__group">What answers first</td>
-            <td colspan="2" class="chart__group">Routes to a person</td>
-            <td></td>
-          </tr>
-          <tr>
-            <th scope="col" class="col-name" data-sort="text"><button type="button" class="sorthead">Company</button></th>
-            <th scope="col" class="col-reach" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Reach</button></th>
-            <th scope="col" class="col-line" data-sort="num"><button type="button" class="sorthead">Main phone line</button></th>
-            <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Phone</button></th>
-            <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Chat</button></th>
-            <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Agent in chat</button></th>
-            <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Call back</button></th>
-            {anyReal ? (
-              <th scope="col" class="col-rating" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Rating</button></th>
-            ) : (
-              <th scope="col" class="col-rating">Rating {anySample && <span class="sample">Sample</span>}</th>
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map(({ c, primary, agentInChat, callback, lineRank }) => (
-            <tr
-              data-company={c.facts.slug}
-              data-search={`${c.facts.name} ${c.facts.shortName}`.toLowerCase()}
-              data-industry={c.facts.industry}
-            >
-              <th scope="row" class="col-name" data-v={c.facts.shortName.toLowerCase()}>
-                <a class="chart__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
-                <span class="chart__industry">{INDUSTRIES[c.facts.industry].singular}</span>
-              </th>
-              <td class="col-reach" data-label="Reach" data-v={c.reach.score}>
-                <span class="reach">
-                  <span class="num reach__score">{c.reach.score}</span>
-                  <ReachBar reach={c.reach} />
-                  {c.facts.coverageNote && (
-                    <span class="reach__coverage mark" tabindex="0" data-tip-label="Limited coverage" data-tip-more={c.facts.coverageNote}>
-                      <Icon name="unknown" /> Limited coverage
-                    </span>
-                  )}
-                </span>
-              </td>
-              <td class="col-line" data-label="Main phone line" data-live-sort data-v={lineRank}>
-                {primary ? (
-                  <span class="linecell">
-                    <LineStatus hours={primary.hours as Hours} primary />
-                    <MiniWeek hours={primary.hours as Hours} label={`${c.facts.shortName} main line, staffed hours`} />
+    <table class="chart" id="chart" data-chart data-sortable>
+      <caption class="visually-hidden">Companies compared by how reachable a person is. Column headings sort the table.</caption>
+      <colgroup>
+        <col class="col-name" />
+        <col class="col-reach" />
+        <col class="col-line" />
+        <col class="col-sym" span="4" />
+        <col class="col-rating" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="col-name" data-sort="text"><button type="button" class="sorthead">Company</button></th>
+          <th scope="col" class="col-reach" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Reach</button></th>
+          <th scope="col" class="col-line" data-sort="num"><button type="button" class="sorthead">Phone line</button></th>
+          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Answers phone</button></th>
+          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Answers chat</button></th>
+          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Chat agent</button></th>
+          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Call back</button></th>
+          {anyReal ? (
+            <th scope="col" class="col-rating" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Rating</button></th>
+          ) : (
+            <th scope="col" class="col-rating">Rating {anySample && <span class="sample">Sample</span>}</th>
+          )}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ c, primary, agentInChat, callback, lineRank }) => (
+          <tr
+            data-company={c.facts.slug}
+            data-tone={['person', 'menu', 'ai'].includes(c.door.phone) ? c.door.phone : undefined}
+            data-search={`${c.facts.name} ${c.facts.shortName}`.toLowerCase()}
+            data-industry={c.facts.industry}
+          >
+            <th scope="row" class="col-name" data-v={c.facts.shortName.toLowerCase()}>
+              <a class="chart__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
+              <span class="chart__industry">{INDUSTRIES[c.facts.industry].singular}</span>
+            </th>
+            <td class="col-reach" data-label="Reach" data-v={c.reach.score}>
+              <span class="reach">
+                <span class="num reach__score">{c.reach.score}</span>
+                <ReachBar reach={c.reach} />
+                {c.facts.coverageNote && (
+                  <span class="reach__coverage mark" tabindex="0" data-tip-label="Limited coverage" data-tip-more={c.facts.coverageNote}>
+                    <Icon name="unknown" /> Limited coverage
                   </span>
-                ) : (
-                  <span class="status" data-state="static"><span>No phone number published</span></span>
                 )}
-              </td>
-              <td class="col-sym" data-label="Phone answers" data-v={DOOR_RANK[c.door.phone]}>
-                <Glyph kind={c.door.phone} label={`Phone: ${DOOR_LABEL[c.door.phone]}`} />
-              </td>
-              <td class="col-sym" data-label="Chat answers" data-v={DOOR_RANK[c.door.chat]}>
-                <Glyph kind={c.door.chat} label={`Chat: ${DOOR_LABEL[c.door.chat]}`} />
-              </td>
-              <td class="col-sym" data-label="Agent in chat" data-v={ROUTE_RANK[agentInChat.kind]}>
-                <Glyph kind={agentInChat.kind} label={`Agent in chat: ${agentInChat.label}`} />
-              </td>
-              <td class="col-sym" data-label="Call back" data-v={ROUTE_RANK[callback.kind]}>
-                <Glyph kind={callback.kind} label={`Call back: ${callback.label}`} />
-              </td>
-              <td class="col-rating" data-label="Rating" data-v={c.stats?.overall.mean ?? ''}>
-                {c.stats ? (
-                  <a
-                    class:list={['rating', c.stats.sample && 'rating--sample']}
-                    href={href(`/c/${c.facts.slug}/#ratings`)}
-                    data-tip={`${c.stats.overall.mean!.toFixed(1)} of 5`}
-                    data-tip-label={`${c.facts.shortName}, overall rating`}
-                    data-tip-more={`${c.stats.n} ${c.stats.sample ? 'synthetic sample reports, not real customers' : 'reports'}|${Math.round(c.stats.resolvedRate * 100)}% resolved`}
-                  >
-                    <span class="num rating__mean">{c.stats.overall.mean!.toFixed(1)}</span>
-                    <Pips value={c.stats.overall.mean} label="Overall rating" tone={c.stats.sample ? 'var(--bone-3)' : undefined} />
-                    <span class="rating__n num">{c.stats.n}</span>
-                    {c.stats.sample && <span class="sample">Sample</span>}
-                  </a>
-                ) : (
-                  <span class="dim">None yet</span>
-                )}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <p class="empty" data-empty hidden>
-        No company matches that. <button type="button" class="link" data-clear>Show all companies</button> or
-        <a href={`${REPO_URL}/issues/new?template=add-company.yml`}>ask for one to be added</a>.
-      </p>
-    </div>
+              </span>
+            </td>
+            <td class="col-line" data-label="Phone line" data-live-sort data-v={lineRank}>
+              {primary ? (
+                <span class="linecell">
+                  <LineStatus hours={primary.hours as Hours} primary />
+                  <MiniWeek hours={primary.hours as Hours} label={`${c.facts.shortName} main line, staffed hours`} />
+                </span>
+              ) : (
+                <span class="status" data-state="static"><span>No number published</span></span>
+              )}
+            </td>
+            <td class="col-sym" data-label="Answers phone" data-v={DOOR_RANK[c.door.phone]}>
+              <Glyph kind={c.door.phone} label={`Phone: ${DOOR_LABEL[c.door.phone]}`} />
+            </td>
+            <td class="col-sym" data-label="Answers chat" data-v={DOOR_RANK[c.door.chat]}>
+              <Glyph kind={c.door.chat} label={`Chat: ${DOOR_LABEL[c.door.chat]}`} />
+            </td>
+            <td class="col-sym" data-label="Chat agent" data-v={ROUTE_RANK[agentInChat.kind]}>
+              <Glyph kind={agentInChat.kind} label={`Agent in chat: ${agentInChat.label}`} />
+            </td>
+            <td class="col-sym" data-label="Call back" data-v={ROUTE_RANK[callback.kind]}>
+              <Glyph kind={callback.kind} label={`Call back: ${callback.label}`} />
+            </td>
+            <td class="col-rating" data-label="Rating" data-v={c.stats?.overall.mean ?? ''}>
+              {c.stats ? (
+                <a
+                  class:list={['rating', c.stats.sample && 'rating--sample']}
+                  href={href(`/c/${c.facts.slug}/#ratings`)}
+                  data-tip={`${c.stats.overall.mean!.toFixed(1)} of 5`}
+                  data-tip-label={`${c.facts.shortName}, overall rating`}
+                  data-tip-more={`${c.stats.n} ${c.stats.sample ? 'synthetic sample reports, not real customers' : 'reports'}|${Math.round(c.stats.resolvedRate * 100)}% resolved`}
+                >
+                  <span class="num rating__mean">{c.stats.overall.mean!.toFixed(1)}</span>
+                  <Pips value={c.stats.overall.mean} label="Overall rating" tone={c.stats.sample ? 'var(--bone-3)' : undefined} />
+                  <span class="rating__n num">{c.stats.n}</span>
+                  {c.stats.sample && <span class="sample rating__tag">Sample</span>}
+                </a>
+              ) : (
+                <span class="dim">None yet</span>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="empty" data-empty hidden>
+      No match.
+      <button type="button" class="btn btn--quiet btn--small" data-clear>Show all</button>
+      <a class="btn btn--quiet btn--small" href={`${REPO_URL}/issues/new?template=add-company.yml`}>Ask for a company</a>
+    </p>
 
     {anySample && (
-      <p class="sample-note">
+      <p class="notice sample-note">
         <span class="sample">Sample</span>
-        <span>
-          Ratings marked Sample are synthetic placeholders dealt from one shared mix, the same for every company. They say
-          nothing about any company and never feed Reach. Everything else on this page comes from cited sources.
-          <a href={href('/method/#reports')}>How reports work</a>
-        </span>
+        <span>Placeholder ratings, the same mix for every company.</span>
+        <a href={href('/method/#reports')}>Why</a>
       </p>
     )}
 
     <section class="reading" aria-labelledby="reading-title">
-      <h2 id="reading-title">Reading the chart</h2>
+      <h2 id="reading-title">How to read it</h2>
       <div class="reading__grid">
-        <figure class="anatomy anatomy--wide">
-          <figcaption class="anatomy__title">Reach, check by check</figcaption>
+        <figure class="anatomy anatomy--wide panel">
+          <figcaption class="anatomy__title">Reach <span class="dim">{specimen.facts.shortName}</span></figcaption>
           <div class="anatomy__bar">
             <span class="num anatomy__score">{specimen.reach.score}</span>
             <ReachBar reach={specimen.reach} tall />
             <ol class="anatomy__checks" aria-label="The seven checks, in bar order">
               {REACH_RUBRIC.map((check) => (
-                <li style={`--w:${check.max}`}><span class="num">{check.max}</span><span>{SHORT_CHECK[check.id]}</span></li>
+                <li style={`--w:${check.max}`}><span class="num">{check.max}</span><span>{REACH_SHORT[check.id]}</span></li>
               ))}
             </ol>
           </div>
           <ul class="keyline">
-            <li><span class="keyline__swatch keyline__swatch--met"></span> A source confirms it</li>
-            <li><span class="keyline__swatch"></span> Looked for, not found</li>
-            <li><span class="keyline__swatch keyline__swatch--open"></span> No source settles it: not counted</li>
+            <li><span class="keyline__swatch keyline__swatch--met"></span> Confirmed</li>
+            <li><span class="keyline__swatch"></span> Not found</li>
+            <li><span class="keyline__swatch keyline__swatch--open"></span> No source, not counted</li>
           </ul>
-          <p class="anatomy__note">Shown: {specimen.facts.shortName}. Each segment is as wide as the points its check can earn. Point at one to see what it found.</p>
         </figure>
 
-        <figure class="anatomy">
-          <figcaption class="anatomy__title">Main phone line</figcaption>
+        <figure class="anatomy panel">
+          <figcaption class="anatomy__title">Phone line</figcaption>
           <div class="anatomy__week">
-            <span class="anatomy__days num" aria-hidden="true"><span>M</span><span>S</span></span>
+            <span class="anatomy__days" aria-hidden="true"><span>M</span><span>S</span></span>
             <span class="miniweek miniweek--specimen" aria-hidden="true">
               {[0, 1, 2, 3, 4].map(() => <span class="miniweek__row"><i style="left:33.33%;width:50%"></i></span>)}
               <span class="miniweek__row" data-today><i style="left:37.5%;width:33.33%"></i><span class="week__now" style="left:58%"></span></span>
               <span class="miniweek__row"></span>
             </span>
-            <span class="anatomy__hours num" aria-hidden="true"><span>12a</span><span>12p</span><span>12a</span></span>
+            <span class="anatomy__hours" aria-hidden="true"><span>12a</span><span>12p</span><span>12a</span></span>
           </div>
-          <p class="anatomy__note">
-            Seven rows, Monday to Sunday, each a day wide. Filled where the line is staffed. The yellow tick is now, by your
-            clock. A dashed box means the hours are not published.
-          </p>
+          <p class="anatomy__note">Staffed hours, Monday to Sunday. Yellow is now.</p>
         </figure>
 
-        <figure class="anatomy">
-          <figcaption class="anatomy__title">What answers first</figcaption>
+        <figure class="anatomy panel">
+          <figcaption class="anatomy__title">Answers first</figcaption>
           <ul class="anatomy__symbols">
-            <li><Glyph kind="person" label="A person" text small /></li>
-            <li><Glyph kind="menu" label="A scripted menu" text small /></li>
-            <li><Glyph kind="ai" label="An AI assistant" text small /></li>
-            <li><Glyph kind="unknown" label="No source says" text small /></li>
+            <li><Glyph kind="person" label="Person" text /></li>
+            <li><Glyph kind="menu" label="Menu" text /></li>
+            <li><Glyph kind="ai" label="AI" text /></li>
+            <li><Glyph kind="unknown" label="No source" text /></li>
           </ul>
-          <p class="anatomy__note">Who or what meets you on the phone and in chat. It describes the setup. It is not a quality score.</p>
         </figure>
 
-        <figure class="anatomy">
-          <figcaption class="anatomy__title">Rating</figcaption>
+        <figure class="anatomy panel">
+          <figcaption class="anatomy__title">Rating {anySample && <span class="sample">Sample</span>}</figcaption>
           <div class="anatomy__rating">
             <span class="num">4.0</span>
             <Pips value={4} label="Example rating" large />
           </div>
-          <p class="anatomy__note">
-            The average overall rating from customer reports, 1 to 5, with the number of reports beside it.
-            {anySample && ' Until real reports arrive the figures are synthetic and marked Sample.'}
-          </p>
+          <p class="anatomy__note">1 to 5, from customer reports.</p>
         </figure>
       </div>
       <div class="reading__actions">
-        <a class="btn btn--quiet" href={href('/method/')}>How the numbers are made <Icon name="arrow" /></a>
+        <a class="btn btn--quiet" href={href('/method/')}>How it works <Icon name="arrow" /></a>
         <a class="btn btn--call" href={href('/report/')}><Icon name="plus" /> Add a report</a>
       </div>
     </section>
@@ -320,12 +310,66 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
 </Base>
 
 <style>
-  .head {
-    padding-block: var(--s-6) var(--s-5);
+  /* The charter: what Onhold is for, in one sentence, with the three symbols beside their words. */
+  .charter {
+    display: grid;
+    gap: var(--s-5);
+    padding-block: var(--s-7) var(--s-6);
   }
-  .head__live {
-    margin-top: var(--s-2);
+  .charter h1 {
+    line-height: 1.3;
+    text-wrap: balance;
+  }
+  /* each symbol stays with its own word: a wider gap before it, a narrow one after */
+  .charter h1 .pair {
+    white-space: nowrap;
+  }
+  .charter h1 .glyph {
+    width: 1em;
+    height: 1em;
+    margin: 0 0.16em 0 0.08em;
+    vertical-align: -0.14em;
+  }
+  .charter h1 .glyph :global(svg) {
+    width: 0.6em;
+    height: 0.6em;
+  }
+  .charter__side {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4) var(--s-6);
+  }
+  .charter__mission {
+    max-width: 62ch;
+    color: var(--bone-2);
     font-size: var(--t-lead);
+    line-height: 1.45;
+  }
+  .charter__mission strong {
+    color: var(--bone);
+  }
+  .livepill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 38px;
+    padding: 0 16px;
+    border-radius: var(--r-pill);
+    background: var(--ink-1);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .livepill__dot {
+    width: 9px;
+    height: 9px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--bone-3);
+  }
+  .livepill:has([data-live]) .livepill__dot {
+    background: var(--open);
   }
 
   .toolbar {
@@ -342,29 +386,24 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   .sort {
     grid-area: sort;
     display: none;
-    align-items: center;
-    gap: 10px;
-    font-size: var(--t-small);
-    font-weight: 600;
   }
   .seg {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px;
-    padding: 3px;
-    border-radius: 14px;
+    gap: 2px;
+    padding: 4px;
+    border-radius: var(--r-pill);
     background: var(--ink-1);
-    border: 1px solid var(--line);
   }
   .seg__btn {
-    min-height: 38px;
-    padding: 0 14px;
+    min-height: 40px;
+    padding: 0 18px;
     border: 0;
-    border-radius: 11px;
+    border-radius: var(--r-pill);
     background: none;
     color: var(--bone-2);
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
@@ -377,64 +416,42 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     color: var(--ink-0);
   }
   .sort__select {
-    width: auto;
-    min-height: 44px;
-    font-weight: 600;
-    background-color: var(--ink-1);
+    font-weight: 700;
   }
 
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-2) var(--s-4);
+    gap: var(--s-2) var(--s-5);
     color: var(--bone-2);
   }
   .legend :global(.door) {
-    font-weight: 400;
     font-size: var(--t-micro);
-    gap: 7px;
+    gap: 8px;
   }
 
-  .chart-panel {
-    overflow: hidden;
-  }
+  /* Every company is a capsule. One column grid for header, rows and group labels. */
   .chart {
     width: 100%;
-    border-collapse: collapse;
-    /* one column grid for header, rows and group labels */
+    border-collapse: separate;
+    border-spacing: 0 8px;
     table-layout: fixed;
   }
   .chart[hidden] {
     display: none;
   }
-  /* widths live on the colgroup: with a fixed layout the first row (the group labels) would otherwise set them */
-  col.col-name { width: 15.500%; }
-  col.col-reach { width: 15.500%; }
-  col.col-line { width: 25%; }
-  col.col-sym { width: 6.250%; }
-  col.col-rating { width: 19%; }
+  col.col-name { width: 18%; }
+  col.col-reach { width: 16%; }
+  col.col-line { width: 24%; }
+  col.col-sym { width: 6.5%; }
+  col.col-rating { width: 16%; }
   .col-sym { text-align: center; }
 
-  .chart__groups td {
-    padding: 12px 0 0;
-  }
-  .chart__group {
+  .chart thead th {
+    padding: 8px 12px 4px;
     color: var(--bone-3);
     font-size: var(--t-micro);
-    font-weight: 600;
-    text-align: center;
-  }
-  .chart__group::after {
-    content: "";
-    display: block;
-    margin: 6px 10px 0;
-    border-top: 1px solid var(--ink-3);
-  }
-  .chart thead th {
-    padding: 8px 12px 12px;
-    color: var(--bone-2);
-    font-size: var(--t-micro);
-    font-weight: 600;
+    font-weight: 700;
     text-align: left;
     vertical-align: bottom;
     line-height: 1.25;
@@ -446,29 +463,39 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   .chart thead th.col-sym :global(.sorthead) {
     gap: 4px;
     margin-inline: 0;
-    padding-inline: 4px;
+    padding-inline: 6px;
     text-align: center;
   }
   .chart thead th .sample {
-    margin-left: 4px;
+    margin-left: 6px;
   }
   .chart tbody tr {
-    border-top: 1px solid var(--line);
     cursor: pointer;
-    transition: background-color 160ms var(--ease-out);
-  }
-  .chart tbody tr:hover {
-    background: var(--ink-2);
   }
   .chart tbody tr[hidden] {
     display: none;
   }
   .chart tbody th,
   .chart tbody td {
-    padding: 10px 12px;
+    padding: 15px 12px;
+    background: var(--ink-1);
     vertical-align: middle;
     text-align: left;
-    font-weight: 400;
+    font-weight: 500;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .chart tbody tr:hover > * {
+    background: var(--ink-2);
+  }
+  /* a row takes a trace of the hue of what answers its phone first */
+  .chart tbody tr[data-tone="person"] { --tone: var(--person); }
+  .chart tbody tr[data-tone="menu"] { --tone: var(--menu); }
+  .chart tbody tr[data-tone="ai"] { --tone: var(--ai); }
+  .chart tbody tr[data-tone] > * {
+    background: color-mix(in oklab, var(--tone) 7%, var(--ink-1));
+  }
+  .chart tbody tr[data-tone]:hover > * {
+    background: color-mix(in oklab, var(--tone) 11%, var(--ink-2));
   }
   .chart tbody td.col-sym {
     text-align: center;
@@ -476,22 +503,23 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
   .chart thead th:first-child,
   .chart tbody th {
-    padding-left: var(--s-5);
+    padding-left: 28px;
+  }
+  .chart tbody th {
+    border-radius: var(--r-row) 0 0 var(--r-row);
+  }
+  .chart tbody td:last-child {
+    border-radius: 0 var(--r-row) var(--r-row) 0;
   }
   .chart tbody td.col-sym :global(.glyph) {
     vertical-align: middle;
   }
   .chart__link {
     display: inline-block;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: var(--t-lead);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 800;
     text-decoration: none;
-  }
-  .chart tbody tr:hover .chart__link {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
   .chart__link:focus-visible {
     outline: 2px solid var(--person);
@@ -510,7 +538,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     gap: 6px 12px;
   }
   .reach__score {
-    font-size: 1.3125rem;
+    font-size: 1.375rem;
     text-align: right;
   }
   .reach__coverage {
@@ -519,7 +547,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     align-items: center;
     justify-self: start;
     gap: 5px;
-    border-radius: 4px;
+    border-radius: var(--r-pill);
     color: var(--bone-2);
     font-size: var(--t-micro);
     white-space: nowrap;
@@ -548,8 +576,8 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 7px;
-    border-radius: 6px;
+    gap: 4px 8px;
+    border-radius: var(--r-pill);
     text-decoration: none;
   }
   .rating__mean {
@@ -558,68 +586,69 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   .rating__n {
     color: var(--bone-3);
     font-size: var(--t-micro);
-    font-weight: 600;
+    font-weight: 700;
   }
   /* sample figures step back from sourced ones */
   .rating--sample .rating__mean {
     color: var(--bone-2);
-    font-weight: 600;
+    font-weight: 700;
+  }
+  /* on wide screens the column heading carries the tag; cards carry their own */
+  .rating__tag {
+    display: none;
   }
 
   .empty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-3);
     padding: var(--s-7) var(--s-5);
+    border-radius: var(--r-panel);
+    background: var(--ink-1);
     color: var(--bone-2);
-    text-align: center;
+    font-weight: 700;
   }
-  .link {
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--bone);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-    cursor: pointer;
+  .empty[hidden] {
+    display: none;
   }
 
   .sample-note {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
     margin-top: var(--s-4);
-    max-width: 86ch;
-    color: var(--bone-2);
-    font-size: var(--t-small);
-  }
-  .sample-note .sample {
-    margin-top: 2px;
   }
 
   /* The key: each encoding drawn once, large, with its parts named. */
   .reading {
-    padding-block: var(--s-8) var(--s-8);
+    padding-block: var(--s-8);
   }
   .reading__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-6) var(--s-7);
-    margin-top: var(--s-5);
+    gap: var(--s-4);
+    margin-top: var(--s-6);
   }
   .anatomy {
     display: grid;
     align-content: start;
-    gap: var(--s-3);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--line);
+    gap: var(--s-5);
+    padding: var(--s-6);
   }
   .anatomy--wide {
     grid-column: 1 / -1;
   }
   .anatomy__title {
-    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-h3);
+    font-weight: 800;
+  }
+  .anatomy__title .dim {
+    font-size: var(--t-small);
+    font-weight: 500;
   }
   .anatomy__note {
-    max-width: 62ch;
     color: var(--bone-2);
     font-size: var(--t-small);
   }
@@ -627,19 +656,17 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: var(--s-2) var(--s-4);
-    max-width: 880px;
+    gap: var(--s-3) var(--s-5);
   }
   .anatomy__score {
-    font-size: var(--t-h1);
-    letter-spacing: -0.03em;
+    font-size: var(--t-display);
     line-height: 1;
   }
-  /* labels sit under their own segments: same flex shares, same gap */
+  /* labels sit under their own beads: same flex shares, same gap */
   .anatomy__checks {
     grid-column: 2;
     display: flex;
-    gap: 3px;
+    gap: 4px;
     color: var(--bone-2);
     font-size: var(--t-micro);
     line-height: 1.25;
@@ -650,6 +677,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: grid;
     gap: 2px;
     align-content: start;
+    padding-left: 4px;
   }
   .anatomy__checks .num {
     color: var(--bone);
@@ -667,9 +695,9 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     gap: 8px;
   }
   .keyline__swatch {
-    width: 22px;
-    height: 10px;
-    border-radius: 3px;
+    width: 26px;
+    height: 12px;
+    border-radius: var(--r-pill);
     background: var(--ink-3);
   }
   .keyline__swatch--met {
@@ -677,13 +705,13 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
   .keyline__swatch--open {
     background: var(--hatch);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bone-3) 45%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
   }
   .anatomy__week {
     display: grid;
     grid-template-columns: auto 168px;
     justify-content: start;
-    gap: 4px 8px;
+    gap: 4px 10px;
     align-items: stretch;
   }
   .miniweek--specimen {
@@ -691,8 +719,11 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     gap: 3px;
   }
   .miniweek--specimen :global(.miniweek__row) {
-    height: 7px;
-    border-radius: 2px;
+    height: 8px;
+    border-radius: 4px;
+  }
+  .miniweek--specimen :global(.miniweek__row i) {
+    border-radius: 4px;
   }
   .anatomy__days {
     display: flex;
@@ -700,6 +731,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     justify-content: space-between;
     color: var(--bone-3);
     font-size: var(--t-micro);
+    font-weight: 700;
     line-height: 0.8;
   }
   .anatomy__hours {
@@ -708,22 +740,21 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     justify-content: space-between;
     color: var(--bone-3);
     font-size: var(--t-micro);
+    font-weight: 700;
   }
   .anatomy__symbols {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-2) var(--s-3);
-  }
-  .anatomy__symbols :global(.door) {
-    font-weight: 400;
+    gap: var(--s-3);
   }
   .anatomy__rating {
     display: flex;
     align-items: center;
-    gap: var(--s-3);
+    gap: var(--s-4);
   }
   .anatomy__rating .num {
-    font-size: var(--t-h2);
+    font-size: var(--t-h1);
+    line-height: 1;
   }
   .reading__actions {
     display: flex;
@@ -742,13 +773,15 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     }
   }
 
-  /* Small screens: each row becomes a card with the same symbol strip. */
+  /* Small screens: each capsule opens into a card with the same symbols. */
   @media (max-width: 900px) {
-    /* one row of filters that scrolls sideways, so the first company stays in view */
-    .head {
-      padding-block: var(--s-5) var(--s-4);
+    .charter {
+      padding-block: var(--s-6) var(--s-5);
     }
-    .head__live {
+    .charter h1 {
+      font-size: var(--t-h2);
+    }
+    .charter__mission {
       font-size: var(--t-body);
     }
     .toolbar {
@@ -756,12 +789,9 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
       gap: var(--s-3);
     }
     .sort {
-      display: flex;
-      width: 100%;
+      display: block;
     }
-    .sort__select {
-      flex: 1;
-    }
+    /* one row of filters that scrolls sideways, so the first company stays in view */
     .seg {
       flex-wrap: nowrap;
       max-width: 100%;
@@ -772,8 +802,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
       flex: none;
     }
     .chart,
-    .chart tbody,
-    .chart tbody tr {
+    .chart tbody {
       display: block;
     }
     .chart thead,
@@ -783,21 +812,33 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     .chart tbody tr {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px 8px;
-      padding: var(--s-4);
-    }
-    .chart tbody tr:first-child {
-      border-top: 0;
+      gap: 18px 8px;
+      margin-bottom: 10px;
+      padding: var(--s-5);
+      border-radius: var(--r-panel);
+      background: var(--ink-1);
     }
     .chart tbody th,
     .chart tbody td {
       display: block;
-      padding: 0;
       width: auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+    .chart tbody tr:hover > *,
+    .chart tbody tr[data-tone] > *,
+    .chart tbody tr[data-tone]:hover > * {
+      background: none;
+    }
+    /* as a card, the row takes the full wash, like the call card on its company page */
+    .chart tbody tr[data-tone] {
+      background:
+        radial-gradient(110% 130% at 100% 0%, color-mix(in oklab, var(--tone) 20%, transparent), transparent 64%),
+        color-mix(in oklab, var(--tone) 9%, var(--ink-1));
     }
     .chart tbody th {
       grid-column: 1 / 3;
-      padding: 0;
     }
     .chart tbody td.col-reach {
       grid-column: 3 / -1;
@@ -812,29 +853,30 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     .chart tbody td.col-sym {
       display: grid;
       justify-items: start;
-      gap: 5px;
+      gap: 6px;
       text-align: left;
     }
     .chart tbody td.col-sym::before {
       content: attr(data-label);
       order: 2;
-      color: var(--bone-2);
+      color: var(--bone-3);
       font-size: var(--t-micro);
       line-height: 1.2;
     }
     .chart tbody td.col-rating {
       grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      gap: 10px;
     }
-    .chart tbody td.col-rating::before {
-      content: "Rating";
-      color: var(--bone-3);
-      font-size: var(--t-micro);
+    .rating__tag {
+      display: inline-flex;
+    }
+    .reading {
+      padding-block: var(--s-7);
     }
     .reading__grid {
       grid-template-columns: 1fr;
+    }
+    .anatomy {
+      padding: var(--s-5);
     }
     .anatomy__checks {
       grid-column: 1;
@@ -845,10 +887,11 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
       flex: none;
       grid-auto-flow: column;
       gap: 6px;
+      padding-left: 0;
     }
     .anatomy__bar {
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-2);
+      gap: var(--s-3);
     }
   }
 </style>

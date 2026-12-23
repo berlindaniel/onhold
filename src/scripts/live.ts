@@ -29,7 +29,8 @@ function tick() {
 
   const counter = document.querySelector<HTMLElement>('[data-open-count]');
   if (counter && primaryKnown) {
-    counter.textContent = `${primaryOpen} of the ${primaryKnown} main phone lines with published hours are open right now`;
+    counter.textContent = `${primaryOpen} of ${primaryKnown} main lines open now`;
+    counter.toggleAttribute('data-live', primaryOpen > 0);
   }
 
   // Every week strip, large or small, gets a marker at the present moment in the line's own timezone.

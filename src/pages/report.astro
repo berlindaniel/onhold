@@ -215,6 +215,7 @@ const OUTCOMES = [
         slider.addEventListener(type, (event) => {
           if (type === 'keydown' && (event as KeyboardEvent).key === 'Tab') return;
           slider.removeAttribute('data-unset');
+          slider.style.setProperty('--value', slider.value);
           refresh();
         });
       }
@@ -318,7 +319,7 @@ const OUTCOMES = [
   }
   .form {
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-7);
     max-width: 680px;
   }
   .group {
@@ -331,11 +332,10 @@ const OUTCOMES = [
   }
   .group legend {
     width: 100%;
-    padding: 0 0 var(--s-3);
-    margin-bottom: var(--s-2);
-    border-bottom: 1px solid var(--line);
-    font-size: var(--t-h3);
-    font-weight: 700;
+    padding: 0;
+    margin-bottom: var(--s-4);
+    font-size: var(--t-h2);
+    font-weight: 800;
   }
   .row {
     display: grid;
@@ -346,7 +346,7 @@ const OUTCOMES = [
   }
   .row__label {
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
   }
   .row__hint {
     color: var(--bone-3);
@@ -373,30 +373,31 @@ const OUTCOMES = [
   .chip span {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--ink-3);
-    border-radius: 11px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--r-pill);
     background: var(--ink-1);
     color: var(--bone-2);
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 160ms var(--ease-out);
   }
   .chip span:hover {
-    border-color: var(--bone-3);
+    background: var(--ink-2);
     color: var(--bone);
   }
+  .chip span:active {
+    scale: 0.97;
+  }
   .chip input:checked + span {
-    border-color: var(--bone);
     background: var(--bone);
     color: var(--ink-0);
   }
   .chip input:focus-visible + span,
   .choice:has(input:focus-visible) {
     outline: 2px solid var(--person);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   .choices {
@@ -407,20 +408,18 @@ const OUTCOMES = [
   .choice {
     position: relative;
     display: block;
-    padding: 12px 14px;
-    border: 1px solid var(--ink-3);
-    border-radius: var(--r-control);
+    padding: 16px 20px;
+    border-radius: var(--r-row);
     background: var(--ink-1);
     cursor: pointer;
-    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
   }
   .choice:hover {
-    border-color: var(--bone-3);
+    background: var(--ink-2);
   }
   .choice:has(input:checked) {
-    border-color: var(--bone);
     background: var(--ink-2);
-    box-shadow: inset 0 0 0 1px var(--bone);
+    box-shadow: inset 0 0 0 2px var(--bone);
   }
   .choice__label {
     display: block;
@@ -439,15 +438,16 @@ const OUTCOMES = [
   }
   .rates {
     display: grid;
-    border-top: 1px solid var(--line);
+    gap: 6px;
   }
   .raterow {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     gap: var(--s-3) var(--s-4);
-    padding-block: var(--s-3);
-    border-bottom: 1px solid var(--line);
+    padding: 12px 12px 12px 24px;
+    border-radius: var(--r-row);
+    background: var(--ink-1);
   }
   .raterow[hidden] {
     display: none;
@@ -460,7 +460,7 @@ const OUTCOMES = [
   /* Five cells that fill up to the one you pick, like the meters on a company page. */
   .rate {
     display: flex;
-    gap: 3px;
+    gap: 4px;
   }
   .rate__cell {
     position: relative;
@@ -476,31 +476,28 @@ const OUTCOMES = [
     display: grid;
     place-items: center;
     width: 44px;
-    height: 40px;
-    border: 1px solid var(--ink-3);
-    border-radius: 9px;
-    background: var(--ink-1);
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink-3);
     color: var(--bone-2);
     font-size: var(--t-small);
-    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
   .rate__cell:hover span {
-    border-color: var(--bone-3);
+    background: color-mix(in oklab, var(--bone-3) 45%, var(--ink-3));
     color: var(--bone);
   }
   .rate__cell:has(~ .rate__cell input:checked) span {
-    border-color: var(--bone-2);
     background: var(--bone-2);
     color: var(--ink-0);
   }
   .rate__cell:has(input:checked) span {
-    border-color: var(--bone);
     background: var(--bone);
     color: var(--ink-0);
   }
   .rate__cell:has(input:focus-visible) span {
     outline: 2px solid var(--person);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   .slide {
@@ -511,19 +508,69 @@ const OUTCOMES = [
   .slide__value {
     font-size: var(--t-h2);
   }
+  /* a capsule track that fills to the thumb. Until it is moved there is no thumb and the track is hatched: not set. */
   .slide__input {
+    --value: 50;
+    --fill: var(--bone);
+    -webkit-appearance: none;
+    appearance: none;
     width: 100%;
-    height: 28px;
+    height: 32px;
     margin: 0;
-    accent-color: var(--bone);
+    background: none;
     cursor: pointer;
   }
   .slide__input--ai {
-    accent-color: var(--ai);
+    --fill: var(--ai);
   }
-  .slide__input[data-unset] {
-    accent-color: var(--bone-3);
-    opacity: 0.6;
+  .slide__input::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--fill) calc(var(--value) * 1%), var(--ink-3) calc(var(--value) * 1%));
+  }
+  .slide__input::-moz-range-track {
+    height: 12px;
+    border-radius: var(--r-pill);
+    background: var(--ink-3);
+  }
+  .slide__input::-moz-range-progress {
+    height: 12px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+  }
+  .slide__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -8px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bone);
+    box-shadow: 0 0 0 4px var(--ink-0);
+  }
+  .slide__input::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bone);
+    box-shadow: 0 0 0 4px var(--ink-0);
+  }
+  .slide__input[data-unset]::-webkit-slider-runnable-track {
+    background: var(--hatch);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+  }
+  .slide__input[data-unset]::-moz-range-track {
+    background: var(--hatch);
+  }
+  .slide__input[data-unset]::-moz-range-progress {
+    background: none;
+  }
+  .slide__input[data-unset]::-webkit-slider-thumb {
+    opacity: 0;
+  }
+  .slide__input[data-unset]::-moz-range-thumb {
+    opacity: 0;
   }
   .slide:has([data-unset]) .slide__value {
     color: var(--bone-3);
@@ -536,9 +583,9 @@ const OUTCOMES = [
   }
 
   .form__error {
-    padding: 12px 16px;
-    border: 1px solid var(--closed);
-    border-radius: var(--r-control);
+    padding: 14px 20px;
+    border: 1.5px solid var(--bone-2);
+    border-radius: var(--r-well);
     color: var(--bone);
     font-size: var(--t-small);
   }
@@ -555,7 +602,7 @@ const OUTCOMES = [
     gap: var(--s-4);
   }
   .side__card {
-    padding: var(--s-5);
+    padding: var(--s-6);
   }
   .side__card h2 {
     font-size: var(--t-h3);
@@ -577,15 +624,13 @@ const OUTCOMES = [
     place-items: center;
     width: 26px;
     height: 26px;
-    border-radius: 8px;
+    border-radius: 50%;
     background: var(--ink-3);
     color: var(--bone);
     font-size: var(--t-small);
   }
   .side__note {
-    margin-top: var(--s-4);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--line);
+    margin-top: var(--s-5);
     font-size: var(--t-small);
   }
   .side__fine {
@@ -611,6 +656,10 @@ const OUTCOMES = [
     }
     .rate__cell span {
       width: auto;
+      border-radius: var(--r-pill);
+    }
+    .raterow {
+      padding: 16px;
     }
     .form__actions .btn {
       flex: 1 1 100%;

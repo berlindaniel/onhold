@@ -1,6 +1,8 @@
 # Onhold
 
-How to reach a person at big companies, and how support requests end.
+Customer support ratings, wait times and who answers at big companies: a person, a menu or an AI.
+
+**Mission:** give consumers the facts to hold companies accountable for better, fairer, faster service.
 
 **Site:** https://berlindaniel.github.io/onhold/
 

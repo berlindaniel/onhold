@@ -46,6 +46,14 @@ function fill(el: HTMLElement) {
 function place(x: number, y: number, anchor?: DOMRect) {
   const gap = 12;
   const { width, height } = tip.getBoundingClientRect();
+  // A host marked data-tip-side="left" keeps the label off its own contents, when there is room beside it.
+  const host = current?.closest<HTMLElement>('[data-tip-side="left"]')?.getBoundingClientRect();
+  if (host && host.left - width - gap >= 8) {
+    const middle = anchor ? anchor.top + anchor.height / 2 : y;
+    const beside = Math.min(Math.max(8, middle - height / 2), window.innerHeight - height - 8);
+    tip.style.transform = `translate(${Math.round(host.left - width - gap)}px, ${Math.round(beside)}px)`;
+    return;
+  }
   const left = Math.min(Math.max(8, x - width / 2), window.innerWidth - width - 8);
   const top = anchor
     ? anchor.top - height - 8 >= 8 ? anchor.top - height - 8 : anchor.bottom + 8

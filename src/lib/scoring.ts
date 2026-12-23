@@ -255,6 +255,12 @@ export function reportStats(reports: Report[]): ReportStats | null {
 }
 
 /** The Reach rubric as shown on the method page. Keep in step with reach() above. */
+/** Two-word names for the seven checks, for places where the full label would crowd the mark. */
+export const REACH_SHORT: Record<string, string> = {
+  phone: 'Phone number', hours: 'Staffed hours', chat: 'Agent in chat', callback: 'Call back',
+  messaging: 'Messaging', 'in-person': 'In person', access: 'Accessibility',
+};
+
 export const REACH_RUBRIC = [
   { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'Full points when a number for general customer service appears on a page we can cite.' },
   { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Staffed hours a week divided by 168, times 15. A line open around the clock earns all 15. Unpublished hours earn none.' },
