@@ -2,6 +2,8 @@ name: Check
 
 on:
   pull_request:
+  # lets a maintainer run the same checks by hand on any branch
+  workflow_dispatch:
 
 permissions:
   contents: read
