@@ -1,0 +1,41 @@
+---
+/** A short preview of what a column shows. Its heading reveals it on hover and keyboard focus. */
+interface Props {
+  id: string;
+  text: string;
+  /** align to the right edge, for the last column */
+  end?: boolean;
+}
+const { id, text, end = false } = Astro.props;
+---
+<span class:list={['help', end && 'help--end']} id={id} role="tooltip">{text}</span>
+
+<style>
+  .help {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 4;
+    width: max(100%, 240px);
+    max-width: 280px;
+    padding: 12px 14px;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-row);
+    background: var(--paper-0);
+    color: var(--ink);
+    font-size: var(--t-small);
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+    text-transform: none;
+    letter-spacing: normal;
+    white-space: normal;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 160ms var(--ease-out), visibility 160ms;
+  }
+  .help--end {
+    left: auto;
+    right: 0;
+  }
+</style>

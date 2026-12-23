@@ -237,8 +237,8 @@ Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`
 
 A guide is derived, never written. `personRoutes()` lists a company's documented routes to a person in
 the fixed order of `ROUTE_TIERS` (direct answer, callback, phone shortcut, chat transfer, staffed channel,
-main line). Each request is one entry of `tasks`. `journeys()` sorts its `specs` rows into the steps Check, Start, Track
-and Escalate by the words in their labels, so a new label should say what it is (deadline, fee, time). To improve a guide, improve
+main line). Each request is one entry of `tasks`. `journeys()` sorts its `specs` rows into the steps Check the terms, Send the request, Track the result
+and Escalate if stuck by the words in their labels, so a new label should say what it is (deadline, fee, time). To improve a guide, improve
 the facts: add a `humanRoute` and `shortcut` to a phone line (from a source), set `callback`, `frontDoor`
 or `chat.humanHandoff`, or fill in a task's `path`, `specs` and `url`. Reports never reorder the routes. When real
 reports keep naming a route the facts do not document, that is the cue to look for a source for it.

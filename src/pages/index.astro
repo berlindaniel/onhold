@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Help from '../components/Help.astro';
 import Icon from '../components/Icon.astro';
 import LineStatus from '../components/LineStatus.astro';
 import Logo from '../components/Logo.astro';
@@ -18,12 +19,21 @@ const anySample = all.some((c) => c.stats?.sample);
 const anyReal = all.some((c) => c.stats && !c.stats.sample);
 
 const SORTS = [
-  { value: '1:desc', label: 'Availability' },
+  { value: '1:desc', label: 'Availability Score' },
   ...(anyReal ? [{ value: '2:asc', label: 'Speed' }, { value: '3:desc', label: 'Quality' }] : []),
   { value: '4:asc', label: 'Phone status' },
   { value: '5:asc', label: 'Route to human' },
   { value: '0:asc', label: 'Company' },
 ];
+
+/** What each measure column shows, previewed from its heading. */
+const HELP = {
+  availability: 'How easy a human is to reach. 0 to 100 from documented phone and chat and other routes plus staffed hours. Higher is better.',
+  speed: 'Typical wait to reach a human over the past month. From customer reports. Lower is better.',
+  quality: 'Average customer rating of a support contact over the past month. 1 to 5. Higher is better.',
+  status: 'Whether the main phone line is open right now. Based on published hours.',
+  route: 'Shortest documented way to reach a human at the company.',
+};
 
 /** The owner's words. The one place on the site that speaks in sentences. */
 const HEADLINE = 'Hold customer service to a higher standard';
@@ -60,6 +70,11 @@ const rows = all.map((c) => {
     </header>
 
     <div class="board" data-board>
+      <div class="find">
+        <label class="visually-hidden" for="find">Search companies</label>
+        <span class="find__icon"><Icon name="search" /></span>
+        <input class="field find__input" id="find" type="search" placeholder="Search companies" autocomplete="off" spellcheck="false" aria-controls="chart" data-find />
+      </div>
       <div class="dock">
         <div class="seg" role="group" aria-label="Industry">
           <button type="button" class="seg__btn" data-industry="all" aria-pressed="true">All</button>
@@ -87,14 +102,14 @@ const rows = all.map((c) => {
         <thead>
           <tr>
             <th scope="col" data-sort="text"><button type="button" class="sorthead">Company</button></th>
-            <th scope="col" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Availability</button></th>
+            <th scope="col" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead" aria-describedby="help-availability">Availability Score</button><Help id="help-availability" text={HELP.availability} /></th>
             {(['speed', 'quality'] as const).map((id) => (
               anyReal
-                ? <th scope="col" data-sort="num" data-dir={id === 'quality' ? 'desc' : 'asc'}><button type="button" class="sorthead">{MEASURES.find((x) => x.id === id)!.label}</button></th>
-                : <th scope="col"><span class="index__head">{MEASURES.find((x) => x.id === id)!.label} {anySample && <span class="sample">Sample</span>}</span></th>
+                ? <th scope="col" data-sort="num" data-dir={id === 'quality' ? 'desc' : 'asc'}><button type="button" class="sorthead" aria-describedby={`help-${id}`}>{MEASURES.find((x) => x.id === id)!.label}</button><Help id={`help-${id}`} text={HELP[id]} /></th>
+                : <th scope="col"><span class="index__head" tabindex="0" aria-describedby={`help-${id}`}>{MEASURES.find((x) => x.id === id)!.label} {anySample && <span class="sample">Sample</span>}</span><Help id={`help-${id}`} text={HELP[id]} /></th>
             ))}
-            <th scope="col" data-sort="num"><button type="button" class="sorthead">Phone status</button></th>
-            <th scope="col" data-sort="num"><button type="button" class="sorthead">Route to human</button></th>
+            <th scope="col" data-sort="num"><button type="button" class="sorthead" aria-describedby="help-status">Phone status</button><Help id="help-status" text={HELP.status} /></th>
+            <th scope="col" data-sort="num"><button type="button" class="sorthead" aria-describedby="help-route">Route to human</button><Help id="help-route" text={HELP.route} end /></th>
           </tr>
         </thead>
         <tbody>
@@ -183,7 +198,7 @@ const rows = all.map((c) => {
     const body = table.tBodies[0];
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('.seg__btn')];
-    const search = document.querySelector<HTMLInputElement>('#jump-input');
+    const search = document.querySelector<HTMLInputElement>('[data-find]')!;
     const board = document.querySelector<HTMLElement>('[data-board]')!;
     let industry = 'all';
     let query = '';
@@ -232,10 +247,17 @@ const rows = all.map((c) => {
         apply();
       });
     }
-    document.addEventListener('onhold:search', (event) => {
-      query = (event as CustomEvent<string>).detail.trim().toLowerCase();
+    function find() {
+      query = search.value.trim().toLowerCase();
       apply();
-    });
+    }
+    search.addEventListener('input', find);
+    // the browser may restore the field's words on the way back
+    addEventListener('pageshow', () => { if (search.value) find(); });
+    // Escape closes a heading preview that the pointer or focus holds open
+    const head = table.tHead!;
+    addEventListener('keydown', (event) => { if (event.key === 'Escape') head.dataset.quiet = ''; });
+    for (const type of ['pointerover', 'focusin']) head.addEventListener(type, () => delete head.dataset.quiet);
     /* ---- scrolling ---- */
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -281,7 +303,7 @@ const rows = all.map((c) => {
     document.querySelector('[data-clear]')!.addEventListener('click', () => {
       industry = 'all';
       query = '';
-      if (search) search.value = '';
+      search.value = '';
       for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.industry === 'all'));
       apply();
     });
@@ -513,6 +535,36 @@ const rows = all.map((c) => {
 
   .sort {
     display: none;
+  }
+  .find {
+    position: relative;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .find__icon {
+    position: absolute;
+    left: 18px;
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    color: var(--ink-3);
+    pointer-events: none;
+  }
+  .find__icon :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+  .find__input {
+    padding-left: 48px;
+  }
+  .index thead th:hover :global(.help),
+  .index thead th:focus-within :global(.help) {
+    visibility: visible;
+    opacity: 1;
+    transition-delay: 120ms;
+  }
+  .index thead[data-quiet] :global(.help) {
+    visibility: hidden;
   }
 
   .index__first {

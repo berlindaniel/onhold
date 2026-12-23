@@ -66,7 +66,7 @@ export function windowStats(reports: Report[], day: string, min = { count: MIN_S
  * directions when the axis runs between two things. `change` words a difference: its unit, decimals and what up and down mean.
  */
 export const SERIES = [
-  { id: 'availability', label: 'Availability', cited: true, scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  { id: 'availability', label: 'Availability Score', cited: true, scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
   { id: 'speed', label: 'Speed', cited: false, scale: `0–${WAIT_POOR} min. Longer waits at ${WAIT_POOR}.`, unit: 'min', value: (v: number) => String(Math.round(v)), good: (v: number) => good.wait(v), ticks: ['0', String(WAIT_POOR / 2), String(WAIT_POOR)], change: { unit: 'min', digits: 0, up: 'slower', down: 'faster' }, ends: null },
   { id: 'quality', label: 'Quality', cited: false, scale: '1–5', unit: '/ 5', value: (v: number) => v.toFixed(1), good: (v: number) => good.rating(v), ticks: ['5', '3', '1'], change: { unit: 'pts', digits: 1, up: '', down: '' }, ends: null },
   { id: 'agent', label: 'Human vs automated', cited: false, scale: '100% human to 100% automated', unit: '% human', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: 'more human', down: 'less human' }, ends: ['More human', 'More automated'] },

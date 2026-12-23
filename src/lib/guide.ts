@@ -20,6 +20,11 @@ export const ROUTE_TIERS = [
   { id: 'line', icon: 'phone', label: 'Main line', rule: 'Main phone number without documented shortcut' },
 ] as const;
 export type RouteTier = (typeof ROUTE_TIERS)[number]['id'];
+/** The step of the guide that tries a route of each tier. */
+const ROUTE_ACTION: Record<RouteTier, string> = {
+  person: 'Call a human directly', callback: 'Request a callback', shortcut: 'Use the phone shortcut',
+  handoff: 'Ask chat for a human', staffed: 'Try a staffed channel', line: 'Call the main line',
+};
 const TIER_RANK = Object.fromEntries(ROUTE_TIERS.map((tier, i) => [tier.id, i])) as Record<RouteTier, number>;
 const TIER_LABEL = Object.fromEntries(ROUTE_TIERS.map((tier) => [tier.id, tier.label])) as Record<RouteTier, string>;
 const TIER_ICON = Object.fromEntries(ROUTE_TIERS.map((tier) => [tier.id, tier.icon])) as Record<RouteTier, (typeof ROUTE_TIERS)[number]['icon']>;
@@ -168,10 +173,10 @@ export interface Journey {
 
 /** The four stages of a request. A documented fact goes to the first stage whose words match its label; the rest say where to start. */
 export const STAGES = [
-  { id: 'check', label: 'Check', rule: 'Deadlines + fees + conditions', tip: 'Ready before start: order or account number + dates' },
-  { id: 'start', label: 'Start', rule: 'Documented page or number', tip: 'Screenshot of confirmation' },
-  { id: 'track', label: 'Track', rule: 'Documented times', tip: 'Calendar reminder on last day of documented time' },
-  { id: 'escalate', label: 'Escalate', rule: 'First route to human + regulator', tip: 'Written record: name + time + case number' },
+  { id: 'check', label: 'Check the terms', rule: 'Deadlines + fees + conditions', tip: 'Have your order or account number and dates ready' },
+  { id: 'start', label: 'Send the request', rule: 'Documented page or number', tip: 'Screenshot your confirmation' },
+  { id: 'track', label: 'Track the result', rule: 'Documented times', tip: 'Set a reminder for the last day of the stated time' },
+  { id: 'escalate', label: 'Escalate if stuck', rule: 'First route to human + regulator', tip: 'Write down the name and time and case number' },
 ] as const;
 const ESCALATE = /^cfpb|escalation|arbitration/i;
 const TRACK = /\btime\b|acknowledgement|response|reply|status update|effective date|destination|follow-up|validity|expiry|reactivation|equipment return|no refund received/i;
@@ -208,13 +213,13 @@ export function journeys(f: CompanyFile): Journey[] {
     method: 'contact',
     sources: [...new Set(shown.flatMap((route) => route.sources))],
     steps: shown.map((route): Step => ({
-      title: route.tierLabel,
+      title: route.tier === 'person' && !route.dial ? 'Chat with a human' : ROUTE_ACTION[route.tier],
       rows: [],
       route,
       links: [],
       tips: [
-        ...(route.tip ? [{ text: route.tip, sources: route.sources }] : route.door === 'ai' || route.door === 'menu' ? [general('First words: "agent"')] : []),
-        general(route.tier === 'callback' ? 'Callback number: phone in reach + sound on' : stage('escalate').tip),
+        ...(route.tip ? [{ text: route.tip, sources: route.sources }] : route.door === 'ai' || route.door === 'menu' ? [general('Say "agent" first')] : []),
+        general(route.tier === 'callback' ? 'Keep your phone nearby with the sound on' : stage('escalate').tip),
       ],
     })),
   };
@@ -223,16 +228,16 @@ export function journeys(f: CompanyFile): Journey[] {
     const rows = (id: string) => task.specs.filter((row) => stageOf(row) === id);
     const start = rows('start');
     const steps: Step[] = [
-      { title: 'Check', rows: rows('check'), route: null, links: [], tips: [general(stage('check').tip)] },
+      { title: stage('check').label, rows: rows('check'), route: null, links: [], tips: [general(stage('check').tip)] },
       {
-        title: 'Start',
+        title: stage('start').label,
         rows: start.length ? start : task.url ? [] : [{ label: 'Start point', value: 'Not published' }],
         route: task.url ? null : best,
         links: task.url ? [task.url] : [],
         tips: [...(task.path === 'online' ? [] : ways), general(stage('start').tip)],
       },
-      { title: 'Track', rows: rows('track'), route: null, links: [], tips: [general(stage('track').tip)] },
-      { title: 'Escalate', rows: [...rows('escalate'), ...agency], route: best, links: [regulator.url], tips: [...ways, general(stage('escalate').tip)] },
+      { title: stage('track').label, rows: rows('track'), route: null, links: [], tips: [general(stage('track').tip)] },
+      { title: stage('escalate').label, rows: [...rows('escalate'), ...agency], route: best, links: [regulator.url], tips: [...ways, general(stage('escalate').tip)] },
     ];
     return {
       id: `guide-${slugify(task.label)}`,
