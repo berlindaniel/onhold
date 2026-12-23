@@ -8,7 +8,7 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "check": "tsc --noEmit -p tsconfig.json",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc --noEmit -p tsconfig.json",
     "validate": "node pipeline/validate.ts",
     "collect": "node pipeline/collect.ts",
     "public-record": "node pipeline/public-record.ts",
