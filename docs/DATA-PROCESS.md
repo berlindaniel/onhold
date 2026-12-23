@@ -31,8 +31,12 @@ every score in `src/lib/scoring.ts`. No number on the site is typed in by hand.
    - `confirmed`: the number is still on the company's page
    - `NOT SEEN`: a curated number was not on any page that could be read. Check it.
    - `new number`: a `tel:` link the curated file does not list. Decide whether it belongs.
-5. **Pull request.** If any data changed, the workflow opens a PR with the drift report as its body.
-   A person reviews it. Merging deploys the site.
+5. **Pull request.** If an extracted fact changed, the workflow opens a PR with the drift report as its body.
+   A person reviews it. Merging deploys the site. Timestamps and page hashes alone do not open one.
+
+GitHub does not start the Check workflow on pull requests opened by another workflow, so the refresh job
+validates and builds the site itself before it opens one. To run the checks again on that branch, start
+the Check workflow by hand from the Actions tab.
 
 The collector never edits curated facts. It reports; a person decides.
 
