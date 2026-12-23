@@ -1,0 +1,63 @@
+---
+/** How a figure moved over the past month: an arrow, the difference in its own unit. Green is better, red is worse. */
+import Icon from './Icon.astro';
+import type { change } from '../lib/trend.ts';
+import { tone } from '../lib/scale.ts';
+interface Props {
+  value: ReturnType<typeof change>;
+}
+const { value } = Astro.props;
+const NAME = { up: 'Up', down: 'Down', flat: 'Level' } as const;
+---
+{value && ('from' in value ? (
+  <p class="change"><span class="change__span">First monthly change {value.from}</span></p>
+) : (
+  <p class="change">
+    <span class="change__disc" data-direction={value.direction} style={value.direction === 'flat' ? undefined : `--tone:${tone(value.better ? 100 : 0)}`}>
+      <Icon name={value.direction === 'flat' ? 'none' : 'arrow'} />
+      <span class="visually-hidden">{NAME[value.direction]}</span>
+    </span>
+    <span>{value.text}</span>
+    <span class="change__span">Past month</span>
+  </p>
+))}
+
+<style>
+  .change {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    min-height: 26px;
+    font-size: var(--t-small);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .change__span {
+    color: var(--ink-3);
+    font-weight: 500;
+  }
+  .change__disc {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--tone, var(--paper-3));
+    color: var(--paper-0);
+  }
+  .change__disc[data-direction="flat"] {
+    color: var(--ink);
+  }
+  .change__disc :global(svg) {
+    width: 17px;
+    height: 17px;
+    stroke-width: 2.8;
+  }
+  [data-direction="up"] :global(svg) {
+    rotate: -90deg;
+  }
+  [data-direction="down"] :global(svg) {
+    rotate: 90deg;
+  }
+</style>

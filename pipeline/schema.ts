@@ -7,6 +7,7 @@
  * data/reports/<slug>.json     ReportsFile    consumer reports, from GitHub issues (gh-) or the database (db-)
  * data/snapshots/<slug>.json   SnapshotsFile  one row per day, pulled from the database
  * data/reports-sample/<slug>.json ReportsFile synthetic sample reports (sample: true on each)
+ * data/reports-sample/history/<slug>.json ReportsFile older synthetic reports, for the trend graphs only
  *
  * Rule for curated facts: a field is only filled when a cited source says so.
  * Anything not confirmed is null / "unknown". Never guess.

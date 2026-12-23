@@ -9,6 +9,7 @@ data/observed/<slug>.json       what the collector saw on the company's pages (p
 data/public-record/<slug>.json  official complaint data                      (pnpm public-record)
 data/reports/<slug>.json        consumer reports                             (GitHub issues, via workflow)
 data/reports-sample/<slug>.json synthetic sample reports                     (pnpm sample-reports)
+data/reports-sample/history/    older synthetic reports, trend graphs only   (pnpm sample-reports)
 ```
 
 The site build reads these five layers, validates them against `pipeline/schema.ts`, and computes
@@ -211,6 +212,8 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
   differences between companies are noise. The route to a person is dealt in fixed shares too, so no
   sample suggests a trick that works at one company.
 - Every record has `sample: true`. The site tags every figure built from them.
+- `data/reports-sample/history/` holds the 275 days before them, from the same distribution, so that the trend graphs reach
+  back one year. Nothing else reads those files, and a company's history is ignored together with its sample reports.
 - A company's sample reports are ignored once 10 real reports count and came in on 7 days (`MIN_SCORE_N`, `MIN_SCORE_DAYS`). Until then its real reports are not shown.
 - `pnpm sample-reports --clear` deletes them all.
 
@@ -223,7 +226,9 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 | What answers first | curated facts only | `frontDoor()` |
 | Ratings and report figures | reports, or sample reports | `reportStats()` |
 | Guide: agent routes | curated facts only | `personRoutes()` in `src/lib/guide.ts` |
-| Guide: requests | curated facts only | `tasks[].specs` in the company file |
+| Guide: requests | curated facts only | `journeys()` in `src/lib/guide.ts`, from `tasks[].specs` |
+| Chat menu | curated facts only | `chatOptions()` in `src/lib/guide.ts` |
+| AI agent prompts | curated facts only | `prompts()` in `src/lib/prompts.ts` |
 | Public record | CFPB / DOT as published | `pipeline/public-record.ts` |
 
 Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`) together.
@@ -232,7 +237,8 @@ Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`
 
 A guide is derived, never written. `personRoutes()` lists a company's documented routes to a person in
 the fixed order of `ROUTE_TIERS` (direct answer, callback, phone shortcut, chat transfer, staffed channel,
-main line). Each request is one entry of `tasks`, shown as its `specs` rows. To improve a guide, improve
+main line). Each request is one entry of `tasks`. `journeys()` sorts its `specs` rows into the steps Check, Start, Track
+and Escalate by the words in their labels, so a new label should say what it is (deadline, fee, time). To improve a guide, improve
 the facts: add a `humanRoute` and `shortcut` to a phone line (from a source), set `callback`, `frontDoor`
 or `chat.humanHandoff`, or fill in a task's `path`, `specs` and `url`. Reports never reorder the routes. When real
 reports keep naming a route the facts do not document, that is the cue to look for a source for it.

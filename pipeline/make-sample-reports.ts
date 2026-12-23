@@ -1,5 +1,6 @@
 /**
  * Synthetic sample reports -> data/reports-sample/<slug>.json
+ * Older ones for the trend graphs only -> data/reports-sample/history/<slug>.json
  *
  *   node pipeline/make-sample-reports.ts            write for every company
  *   node pipeline/make-sample-reports.ts --dry-run  print the summary only
@@ -34,6 +35,10 @@ if (flags.has('clear')) {
 
 /** Fixed anchor so regenerating does not churn the files. */
 const ANCHOR = Date.UTC(2026, 11, 20);
+/** Days before the anchor. The reports count in every sample figure; the history only draws the trend graphs. */
+const RECENT = { from: 0, days: 120 };
+/** One year of graph, plus the 30 days its first point looks back on. */
+const HISTORY = { from: 120, days: 275 };
 
 function seedFrom(text: string): number {
   let h = 2166136261;
@@ -175,10 +180,12 @@ const TEXT = {
   ],
 } as const;
 
-function makeReports(slug: string, hasPhone: boolean): Report[] {
-  const rand = mulberry32(seedFrom(`onhold-sample:${slug}`));
+function makeReports(slug: string, hasPhone: boolean, span = RECENT): Report[] {
+  const older = span === HISTORY;
+  const rand = mulberry32(seedFrom(`onhold-sample${older ? '-history' : ''}:${slug}`));
   const noise = (spread: number) => (rand() + rand() - 1) * spread;
-  const count = 24 + Math.floor(rand() * 15);
+  // as many reports a day in the history as in the recent ones
+  const count = Math.round((24 + Math.floor(rand() * 15)) * (span.days / RECENT.days));
   const outcomes = dealOutcomes(rand, count);
   const drafts: Omit<Report, 'ratings' | 'reachedBy'>[] = [];
   const used = new Map<string, number>();
@@ -209,7 +216,7 @@ function makeReports(slug: string, hasPhone: boolean): Report[] {
           .replace('{c}', String(Math.max(2, contacts)))
           .replace('{r}', NOUN[request])
       : null;
-    const date = new Date(ANCHOR - Math.floor(rand() * 120) * 86_400_000).toISOString().slice(0, 10);
+    const date = new Date(ANCHOR - (span.from + Math.floor(rand() * span.days)) * 86_400_000).toISOString().slice(0, 10);
 
     // Made-up satisfaction values. They only decide the order in which the fixed shares are dealt.
     const resolution = { resolved: 4.4, partial: 2.9, unresolved: 1.5 }[outcome] + noise(0.9);
@@ -229,9 +236,9 @@ function makeReports(slug: string, hasPhone: boolean): Report[] {
     latent.automation.push(automation);
 
     drafts.push({
-      id: `sample-${slug}-${String(i + 1).padStart(2, '0')}`,
+      id: `sample-${slug}-${older ? 'h' : ''}${String(i + 1).padStart(2, '0')}`,
       sample: true,
-      date, request, channel, aiShare, reachedHuman, minutesToHuman, outcome, contacts, text,
+      date, request, channel, aiShare, reachedHuman, minutesToHuman, outcome, contacts, text: older ? null : text,
       origin: null,
     });
   }
@@ -264,5 +271,7 @@ for (const slug of companySlugs()) {
   const resolved = reports.filter((r) => r.outcome === 'resolved').length;
   const overall = reports.reduce((sum, r) => sum + r.ratings.overall, 0) / reports.length;
   console.log(`${slug.padEnd(16)} ${reports.length} sample reports, ${Math.round((resolved / reports.length) * 100)}% resolved, overall ${overall.toFixed(1)} of 5 (same mix for every company)`);
-  if (!flags.has('dry-run')) writeJson(paths.sampleReports(slug), ReportsFile.parse({ slug, reports }));
+  if (flags.has('dry-run')) continue;
+  writeJson(paths.sampleReports(slug), ReportsFile.parse({ slug, reports }));
+  writeJson(paths.sampleHistory(slug), ReportsFile.parse({ slug, reports: makeReports(slug, company.phones.length > 0, HISTORY) }));
 }

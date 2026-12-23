@@ -1,7 +1,7 @@
 /**
  * Guides. A company's guide is derived from its cited facts by the fixed rules below, so two
  * companies with the same facts get the same guide. Nothing here is written by hand per company.
- * Reports never change the order of the routes: the page shows what reports say beside them.
+ * Reports never change the order of the routes.
  */
 import type { CompanyFile } from '../../pipeline/schema.ts';
 import type { Hours } from './hours.ts';
@@ -130,4 +130,167 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
 
   // Array.prototype.sort is stable, so routes in one tier keep the order they were found in.
   return routes.sort((a, b) => a.rank - b.rank);
+}
+
+/* ---------- journeys: one request, step by step ---------- */
+
+type Task = CompanyFile['tasks'][number];
+
+/** Where a complaint goes when the company does not settle it. */
+export const REGULATOR: Record<CompanyFile['industry'], { name: string; url: string; scope: string }> = {
+  airline: { name: 'US Department of Transportation', url: 'https://airconsumer.dot.gov/consumer/s/oacp-form', scope: 'Air travel' },
+  banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', scope: 'Financial products' },
+  telecom: { name: 'Federal Communications Commission', url: 'https://consumercomplaints.fcc.gov/', scope: 'Phone + internet + TV' },
+  'retail-tech': { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', scope: 'Business practices' },
+};
+
+export interface Tip {
+  text: string;
+  /** source keys of a documented tip; empty = general practice, the same for every company */
+  sources: string[];
+}
+export interface Step {
+  title: string;
+  rows: { label: string; value: string }[];
+  /** a way to an agent, shown with its number, live status and hours */
+  route: PersonRoute | null;
+  links: string[];
+  tips: Tip[];
+}
+export interface Journey {
+  /** also the anchor of its panel */
+  id: string;
+  title: string;
+  method: Task['path'];
+  steps: Step[];
+  sources: string[];
+}
+
+/** The four stages of a request. A documented fact goes to the first stage whose words match its label; the rest say where to start. */
+export const STAGES = [
+  { id: 'check', label: 'Check', rule: 'Deadlines + fees + conditions', tip: 'Ready before start: order or account number + dates' },
+  { id: 'start', label: 'Start', rule: 'Documented page or number', tip: 'Screenshot of confirmation' },
+  { id: 'track', label: 'Track', rule: 'Documented times', tip: 'Calendar reminder on last day of documented time' },
+  { id: 'escalate', label: 'Escalate', rule: 'First agent route + regulator', tip: 'Written record: agent name + time + case number' },
+] as const;
+const ESCALATE = /^cfpb|escalation|arbitration/i;
+const TRACK = /\btime\b|acknowledgement|response|reply|status update|effective date|destination|follow-up|validity|expiry|reactivation|equipment return|no refund received/i;
+const CHECK = /deadline|window|eligible|condition|scope|exclusion|\bfee\b|installment|warranty|liability|notarization|information needed|sign-in|billed by|billing|price difference|\bfares?$|free cancellation|payment during|source date|booking source|after 24 hours|reopening/i;
+function stageOf(row: Step['rows'][number]): (typeof STAGES)[number]['id'] {
+  if (ESCALATE.test(row.label)) return 'escalate';
+  if (CHECK.test(row.label) || /^not eligible/i.test(row.value)) return 'check';
+  return TRACK.test(row.label) ? 'track' : 'start';
+}
+
+const slugify = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const general = (text: string): Tip => ({ text, sources: [] });
+/** Documented ways past the first menu or assistant. */
+function shortcuts(f: CompanyFile): Tip[] {
+  const tips = f.phones.filter((p) => p.shortcut).map((p): Tip => ({ text: `${p.display}: ${p.shortcut}`, sources: p.sources }));
+  if (f.chat.available && f.chat.shortcut) tips.push({ text: `Chat: ${f.chat.shortcut}`, sources: f.chat.sources });
+  return tips;
+}
+
+/** Every guide of a company: agent contact first, then its documented requests, then the regulator. */
+export function journeys(f: CompanyFile): Journey[] {
+  const routes = personRoutes(f);
+  let staffed = 0;
+  const shown = routes.filter((route) => route.tier !== 'staffed' || ++staffed <= STAFFED_SHOWN);
+  const best = routes[0] ?? null;
+  const regulator = REGULATOR[f.industry];
+  const agency = [{ label: 'Regulator', value: regulator.name }, { label: 'Regulator scope', value: regulator.scope }];
+  const ways = shortcuts(f);
+  const stage = (id: (typeof STAGES)[number]['id']) => STAGES.find((x) => x.id === id)!;
+
+  const contact: Journey = {
+    id: 'guide-agent',
+    title: 'Agent contact',
+    method: 'contact',
+    sources: [...new Set(shown.flatMap((route) => route.sources))],
+    steps: shown.map((route): Step => ({
+      title: route.tierLabel,
+      rows: [],
+      route,
+      links: [],
+      tips: [
+        ...(route.tip ? [{ text: route.tip, sources: route.sources }] : route.door === 'ai' || route.door === 'menu' ? [general('First words: "agent"')] : []),
+        general(route.tier === 'callback' ? 'Callback number: phone in reach + sound on' : stage('escalate').tip),
+      ],
+    })),
+  };
+
+  const requests = f.tasks.map((task): Journey => {
+    const rows = (id: string) => task.specs.filter((row) => stageOf(row) === id);
+    const start = rows('start');
+    const steps: Step[] = [
+      { title: 'Check', rows: rows('check'), route: null, links: [], tips: [general(stage('check').tip)] },
+      {
+        title: 'Start',
+        rows: start.length ? start : task.url ? [] : [{ label: 'Start point', value: 'Not published' }],
+        route: task.url ? null : best,
+        links: task.url ? [task.url] : [],
+        tips: [...(task.path === 'online' ? [] : ways), general(stage('start').tip)],
+      },
+      { title: 'Track', rows: rows('track'), route: null, links: [], tips: [general(stage('track').tip)] },
+      { title: 'Escalate', rows: [...rows('escalate'), ...agency], route: best, links: [regulator.url], tips: [...ways, general(stage('escalate').tip)] },
+    ];
+    return {
+      id: `guide-${slugify(task.label)}`,
+      title: task.label,
+      method: task.path,
+      sources: task.sources,
+      // a stage without documented facts is left out
+      steps: steps.filter((step) => step.rows.length || step.links.length || step.route),
+    };
+  });
+  return contact.steps.length ? [contact, ...requests] : requests;
+}
+
+/* ---------- chat menu ---------- */
+
+export interface ChatOption {
+  label: string;
+  detail: string;
+  href: string;
+  door: PersonRoute['door'];
+}
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+
+/** The company's own contact page, from the pages the collector reads. */
+export function contactPage(f: CompanyFile): string | null {
+  const own = f.seeds.filter((url) => hostOf(url) === f.domain || hostOf(url).endsWith(`.${f.domain}`));
+  return own.find((url) => /\/contact(-us)?(\/|$)/.test(url)) ?? own.find((url) => /contact|need-help|customer-service/.test(url)) ?? own[0] ?? null;
+}
+
+/** A link for a channel: its page, or its published handle or short code. */
+function channelLink(c: Channel): string | null {
+  if (c.url) return c.url;
+  const value = c.value ?? '';
+  if (/^X\b/.test(c.label) && value.startsWith('@')) return `https://x.com/${value.slice(1)}`;
+  if (/^facebook\.com\//i.test(value)) return `https://www.${value.toLowerCase().slice(0, 13)}${value.slice(13)}`;
+  const code = /^Text (\d+)$/.exec(value);
+  return code ? `sms:${code[1]}` : null;
+}
+
+/** Every documented way to write to the company. An option without a link of its own leads to its details on the page. */
+export function chatOptions(f: CompanyFile): ChatOption[] {
+  const door = (c: Channel): ChatOption['door'] => (c.staffedByPeople === true ? 'person' : c.staffedByPeople === false ? 'ai' : 'unknown');
+  const channels = f.channels
+    .filter((c) => ['messaging', 'sms', 'social'].includes(c.type))
+    .map((c): ChatOption => {
+      const href = channelLink(c);
+      return { label: c.label, detail: c.value ?? (href ? hostOf(href) : 'Details'), href: href ?? '#channels', door: door(c) };
+    });
+  const page = contactPage(f);
+  const own: ChatOption[] = [];
+  if (f.chat.available) {
+    const web = f.chat.surfaces.includes('web');
+    // the same page under its published name says more
+    if (web && page && !channels.some((c) => c.href === page)) own.push({ label: 'Website chat', detail: hostOf(page), href: page, door: f.chat.frontDoor });
+    if (f.chat.surfaces.includes('app')) {
+      const link = f.channels.find((c) => c.type === 'app' && c.url)?.url ?? (web ? null : page);
+      own.push({ label: 'App chat', detail: link ? hostOf(link) : 'Details', href: link ?? '#chat', door: f.chat.frontDoor });
+    }
+  }
+  return [...own, ...channels];
 }

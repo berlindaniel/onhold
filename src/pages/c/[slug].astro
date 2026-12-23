@@ -1,22 +1,25 @@
 ---
 import Bars, { type Bar } from '../../components/Bars.astro';
 import Base from '../../layouts/Base.astro';
+import Change from '../../components/Change.astro';
 import Fold from '../../components/Fold.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
+import Guides from '../../components/Guides.astro';
 import Icon from '../../components/Icon.astro';
 import LineStatus from '../../components/LineStatus.astro';
 import Logo from '../../components/Logo.astro';
 import Measure from '../../components/Measure.astro';
+import Quick from '../../components/Quick.astro';
 import SourceKeys from '../../components/SourceKeys.astro';
 import Trend from '../../components/Trend.astro';
 import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../lib/data.ts';
-import { STAFFED_SHOWN, personRoutes } from '../../lib/guide.ts';
+import { journeys } from '../../lib/guide.ts';
 import { hoursLines, type Hours } from '../../lib/hours.ts';
-import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, METHOD, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
+import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
 import { MEASURES, WAIT_SCALE, measures } from '../../lib/measures.ts';
 import { good } from '../../lib/scale.ts';
 import { MIN_SCORE_DAYS, MIN_SCORE_N, REACH_SHORT } from '../../lib/scoring.ts';
-import { RANGES, SERIES, WINDOW, trend } from '../../lib/trend.ts';
+import { SERIES, TABLE_DAYS, WINDOW, change, format, trend } from '../../lib/trend.ts';
 
 export function getStaticPaths() {
   return companies().map((c) => ({ params: { slug: c.facts.slug } }));
@@ -35,15 +38,7 @@ const tri = (value: boolean | null): { kind: GlyphKind; label: string } =>
 /** Postal address, one line per part. City and state share a line. */
 const mailLines = (value: string) => value.split(/, (?!Inc\.|[A-Z]{2} \d|Texas )/).map((line) => line.replace(/, /g, ' '));
 
-/* ---- guide ---- */
-let staffedSeen = 0;
-const routes = personRoutes(f).filter((route) => route.tier !== 'staffed' || ++staffedSeen <= STAFFED_SHOWN);
-const REGULATOR = {
-  airline: { name: 'US Department of Transportation', url: 'https://airconsumer.dot.gov/consumer/s/oacp-form', scope: 'Air travel' },
-  banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', scope: 'Financial products' },
-  telecom: { name: 'Federal Communications Commission', url: 'https://consumercomplaints.fcc.gov/', scope: 'Phone + internet + TV' },
-  'retail-tech': { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', scope: 'Business practices' },
-}[f.industry];
+const guides = journeys(f);
 
 /* ---- customer reports ---- */
 const stats = c.stats;
@@ -95,6 +90,7 @@ const peers: Bar[] = cfpb
 <Base
   title={`${f.shortName} customer service | Onhold`}
   description={`${f.name} customer service. ${primary ? `Phone ${primary.display}. ` : ''}Hours. Agent routes. Refund and cancellation methods. Availability ${c.reach.score} / 100.`}
+  landing="measures"
 >
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -105,21 +101,18 @@ const peers: Bar[] = cfpb
 
     <header class="pagehead company">
       <Logo slug={f.slug} name={f.shortName} large />
-      <h1>{f.name}</h1>
-      <nav class="quick" aria-label="Contact and guide">
-        {primary && <a class="btn btn--call" href={`tel:${primary.number}`}><Icon name="phone" /> <span class="visually-hidden">Call </span>{primary.display}</a>}
-        {f.chat.available && <a class="btn btn--quiet" href="#chat"><Icon name="chat" /> Chat</a>}
-        <a class="btn btn--quiet" href="#guide"><Icon name="down" /> Guide</a>
-      </nav>
+      <h1><span class="company__name">{f.name}</span></h1>
+      <Quick facts={f} guides={guides} />
     </header>
 
     <div class="sections">
-      <section aria-label="Measures">
+      <section id="measures" aria-label="Measures">
         <ul class="trio">
           {MEASURES.map((x) => (
             <li class:list={['trio__cell', m[x.id].sample && 'trio__cell--sample']}>
               <h2 class="trio__label">{x.label} {m[x.id].sample && <span class="sample">Sample</span>}</h2>
-              <Measure value={m[x.id]} />
+              <Measure value={m[x.id]} part={x.id} />
+              {history && <Change value={change(history.days, SERIES.find((s) => s.id === x.id)!)} />}
               <p class="trio__note">{x.definition}</p>
             </li>
           ))}
@@ -131,13 +124,13 @@ const peers: Bar[] = cfpb
 
       {history && (
         <section id="trend" aria-labelledby="trend-title">
-          <div class="sectionhead"><h2 id="trend-title">Trend {history.sample && <span class="sample">Sample</span>}</h2></div>
           <Trend trend={history}>
             <p class="samplenote">
+              <span>Dotted line = no data</span>
               <span>Report lines = previous {WINDOW} days per point</span>
               {history.sample && <span>Synthetic data except Availability</span>}
               <a href="#daily">Daily values</a>
-              <a href={href('/method/#trend')}>Trend spec</a>
+              <a href={href('/method/#trend')}>Trends spec</a>
             </p>
           </Trend>
         </section>
@@ -182,57 +175,8 @@ const peers: Bar[] = cfpb
       </section>
 
       <section id="guide" aria-labelledby="guide-title">
-        <h2 id="guide-title">Guide</h2>
-        <div class="folds">
-          <Fold title="Agent contact" open>
-            <Fragment slot="meta">{`${routes.length} ${routes.length === 1 ? 'route' : 'routes'}`}</Fragment>
-            {routes.length === 0 ? <p class="dim">None documented</p> : (
-              <table class="data data--stack routes">
-                <caption class="visually-hidden">Agent routes. Most direct first.</caption>
-                <thead>
-                  <tr><th scope="col">Route</th><th scope="col">Contact</th><th scope="col">First response</th><th scope="col">Hours</th><th scope="col"><span class="visually-hidden">Action</span></th></tr>
-                </thead>
-                <tbody>
-                  {routes.map((route) => (
-                    <tr>
-                      <th scope="row">{route.tierLabel}</th>
-                      <td data-label="Contact">
-                        <span>
-                          <strong>{route.title}</strong>
-                          {route.detail && <span class="data__sub">{route.detail}</span>}
-                          {route.tip && <span class="instruction">{route.tip}</span>}
-                        </span>
-                      </td>
-                      <td data-label="First response"><Glyph kind={route.door} label={DOOR[route.door]} text small /></td>
-                      <td data-label="Hours"><span>{(route.hours ? hoursLines(route.hours) : ['Not published']).map((line) => <span class="line">{line}</span>)}</span></td>
-                      <td class="data__action">{route.action && <a class:list={['btn', 'btn--small', route.action.kind === 'call' ? 'btn--call' : 'btn--quiet']} href={route.action.href} rel={route.action.kind === 'open' ? 'noopener' : undefined} aria-label={`${route.action.label}: ${route.title}`}>{route.action.label} <Icon name={route.action.kind === 'call' ? 'phone' : 'out'} /></a>}{!route.action && (route.tier === 'handoff' || route.tier === 'person') && <a class="btn btn--small btn--quiet" href="#chat">Details <Icon name="down" /></a>}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </Fold>
-
-          {f.tasks.map((task) => (
-            <Fold title={task.label}>
-              <Fragment slot="meta"><Glyph kind={METHOD[task.path].kind} label={METHOD[task.path].label} text small /></Fragment>
-              <dl class="spec">
-                {task.specs.map((row) => <div><dt>{row.label}</dt><dd>{row.value}</dd></div>)}
-                <div><dt>Source</dt><dd><SourceKeys refs={task.sources} /></dd></div>
-              </dl>
-              {task.url && <a class="btn btn--quiet btn--small start" href={task.url} rel="noopener">{host(task.url)} <Icon name="out" /></a>}
-            </Fold>
-          ))}
-
-          <Fold title="Unresolved issue">
-            <Fragment slot="meta"><Glyph kind="yes" label="Regulator complaint" text small /></Fragment>
-            <dl class="spec">
-              <div><dt>Agency</dt><dd>{REGULATOR.name}</dd></div>
-              <div><dt>Scope</dt><dd>{REGULATOR.scope}</dd></div>
-            </dl>
-            <a class="btn btn--quiet btn--small start" href={REGULATOR.url} rel="noopener">{host(REGULATOR.url)} <Icon name="out" /></a>
-          </Fold>
-        </div>
+        <h2 id="guide-title">Guides</h2>
+        <Guides guides={guides} report={`${href('/report/')}?company=${f.slug}`} />
       </section>
 
       <section id="ratings" aria-labelledby="ratings-title">
@@ -241,7 +185,7 @@ const peers: Bar[] = cfpb
           <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="plus" /> Report form</a>
         </div>
         {stats ? (
-          <div class:list={['reports', sample ? 'fence' : 'panel']}>
+          <div class:list={['reports', 'fence', !sample && 'fence--cited']}>
             <div class="trio trio--bars">
               <Bars title="Rating by category" rows={categories} />
               <Bars title="Result" rows={results} />
@@ -379,13 +323,13 @@ const peers: Bar[] = cfpb
 
           {history && (
             <Fold title="Daily values" id="daily">
-              <Fragment slot="meta">{RANGES[0]} days {history.sample && <span class="sample">Sample</span>}</Fragment>
+              <Fragment slot="meta">{TABLE_DAYS} days {history.sample && <span class="sample">Sample</span>}</Fragment>
               <div class="wide" tabindex="0" role="region" aria-label="Daily values table">
                 <table class="data daily">
                   <thead><tr><th scope="col">Date</th>{SERIES.map((s) => <th scope="col">{s.label}</th>)}</tr></thead>
                   <tbody>
-                    {history.days.slice(-RANGES[0]).reverse().map((d) => (
-                      <tr><th scope="row">{d.day}</th>{SERIES.map((s) => <td>{d.values[s.id] === null ? <span class="dim">–</span> : s.format(d.values[s.id]!)}</td>)}</tr>
+                    {history.days.slice(-TABLE_DAYS).reverse().map((d) => (
+                      <tr><th scope="row">{d.day}</th>{SERIES.map((s) => <td>{d.values[s.id] === null ? <span class="dim">–</span> : format(s, d.values[s.id]!)}</td>)}</tr>
                     ))}
                   </tbody>
                 </table>
@@ -485,10 +429,23 @@ const peers: Bar[] = cfpb
     flex: 1 1 0;
     min-width: 0;
   }
-  /* phone, chat and guide in reach before the graph */
-  .quick {
-    display: flex;
-    gap: 12px;
+
+  /* the same parts carry the same names on a row of the index: see Travel.astro */
+  .company__name { display: inline-block; }
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .company > :global(.logo img) { view-transition-name: company-logo; }
+    .company__name { view-transition-name: company-name; }
+    .trio__cell :global([data-part="availability-figure"]) { view-transition-name: availability-figure; }
+    .trio__cell :global([data-part="speed-figure"]) { view-transition-name: speed-figure; }
+    .trio__cell :global([data-part="quality-figure"]) { view-transition-name: quality-figure; }
+    .trio__cell :global([data-part="availability-bar"]) { view-transition-name: availability-bar; }
+    .trio__cell :global([data-part="speed-bar"]) { view-transition-name: speed-bar; }
+    .trio__cell :global([data-part="quality-bar"]) { view-transition-name: quality-bar; }
+    :global(.is-opening) .trio__cell :global(.rail)::before {
+      animation: read 900ms var(--ease-out) 120ms backwards;
+    }
+    .trio__cell:nth-child(2) :global(.rail)::before { animation-delay: 210ms !important; }
+    .trio__cell:nth-child(3) :global(.rail)::before { animation-delay: 300ms !important; }
   }
 
   /* three equal cells */
@@ -502,13 +459,11 @@ const peers: Bar[] = cfpb
     align-content: start;
     gap: var(--s-4);
     padding: var(--s-5);
-    border: 1.5px solid var(--paper-1);
+    border: 1.5px solid var(--edge);
     border-radius: var(--r-panel);
-    background: var(--paper-1);
   }
   .trio__cell--sample {
-    border: 1.5px dashed var(--edge);
-    background: none;
+    border-style: dashed;
   }
   .trio__label {
     display: flex;
@@ -540,7 +495,7 @@ const peers: Bar[] = cfpb
   .daily tr > :first-child {
     position: sticky;
     left: 0;
-    background: var(--paper-1);
+    background: var(--paper-0);
   }
   .coverage {
     display: flex;
@@ -601,21 +556,6 @@ const peers: Bar[] = cfpb
     white-space: nowrap;
   }
 
-  .routes thead th:first-child { width: 18%; }
-  .routes thead th:nth-child(2) { width: 28%; }
-  .routes thead th:last-child { width: 14%; }
-  .instruction {
-    display: inline-block;
-    margin-top: 8px;
-    padding: 4px 14px;
-    border-radius: var(--r-pill);
-    background: var(--person);
-    color: var(--person-ink);
-    font-weight: 700;
-  }
-  .start {
-    justify-self: start;
-  }
   .contact {
     display: grid;
     gap: 2px;
@@ -625,9 +565,6 @@ const peers: Bar[] = cfpb
   .reports {
     display: grid;
     gap: var(--s-5);
-  }
-  .reports.panel {
-    padding: var(--s-6);
   }
   .columns :global(.bars) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -649,20 +586,6 @@ const peers: Bar[] = cfpb
   @media (max-width: 1180px) {
     .company {
       flex-wrap: wrap;
-    }
-    .quick {
-      flex: 1 0 100%;
-    }
-    .quick .btn {
-      flex: 1 1 0;
-    }
-  }
-  @media (max-width: 560px) {
-    .quick {
-      flex-wrap: wrap;
-    }
-    .quick .btn--call {
-      flex-basis: 100%;
     }
   }
   @media (max-width: 960px) {
@@ -702,6 +625,9 @@ const peers: Bar[] = cfpb
     }
     .trio__cell :global(.measure__figure .num) {
       font-size: 2.25rem;
+    }
+    .trio__cell :global(.change) {
+      margin-top: 14px;
     }
     .trio__note {
       display: none;
