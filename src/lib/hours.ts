@@ -59,37 +59,35 @@ const TZ_NAMES: Record<string, string> = {
   'America/Phoenix': 'MT',
   'America/Los_Angeles': 'PT',
 };
-export const tzLabel = (tz: string) => (tz === 'local' ? 'your local time' : TZ_NAMES[tz] ?? tz.split('/').pop()!.replace(/_/g, ' '));
+export const tzLabel = (tz: string) => (tz === 'local' ? 'local' : TZ_NAMES[tz] ?? tz.split('/').pop()!.replace(/_/g, ' '));
 
-/** "Mon to Fri 7 AM to 10 PM, Sat to Sun 8 AM to 6 PM ET" */
-export function hoursSummary(hours: Hours): string {
-  if (hours.kind === 'always') return '24 hours, every day';
-  if (hours.kind === 'unknown') return 'Hours not published';
-  const parts = hours.spans.map((span) => {
+/** One line per span: ["Mon–Fri 7 AM–10 PM ET", "Sat–Sun 8 AM–6 PM ET"] */
+export function hoursLines(hours: Hours): string[] {
+  if (hours.kind === 'always') return ['24 hours daily'];
+  if (hours.kind === 'unknown') return ['Not published'];
+  return hours.spans.map((span) => {
     const idx = span.days.map((d) => DAYS.indexOf(d)).sort((a, b) => a - b);
     const contiguous = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
     const days =
-      idx.length === 7 ? 'Every day'
-      : contiguous && idx.length > 2 ? `${DAY_LABEL[DAYS[idx[0]]]} to ${DAY_LABEL[DAYS[idx[idx.length - 1]]]}`
-      : idx.map((i) => DAY_LABEL[DAYS[i]]).join(', ');
+      idx.length === 7 ? 'Daily'
+      : contiguous && idx.length > 1 ? `${DAY_LABEL[DAYS[idx[0]]]}–${DAY_LABEL[DAYS[idx[idx.length - 1]]]}`
+      : idx.map((i) => DAY_LABEL[DAYS[i]]).join(' + ');
     const allDay = span.open === '00:00' && span.close === '24:00';
-    return allDay ? `${days} 24 hours` : `${days} ${formatClock(toMinutes(span.open))} to ${formatClock(toMinutes(span.close))}`;
+    const time = allDay ? '24 hours' : `${formatClock(toMinutes(span.open))}–${formatClock(toMinutes(span.close))}`;
+    return `${days} ${time} ${tzLabel(hours.tz)}`;
   });
-  return `${parts.join(', ')} ${tzLabel(hours.tz)}`;
 }
 
 export interface LineState {
   state: 'open' | 'closed' | 'unknown';
-  /** "Open now", "Closed", "Open 24/7", "Hours not published" */
+  /** "Open", "Closed", "Hours unknown" */
   label: string;
-  /** "Closes 10 PM ET, in 2h 14m" */
+  /** "Closes 10 PM ET" */
   detail: string;
-  /** Minutes since Monday 00:00 in the line's timezone, for the week strip marker */
-  weekMinute: number | null;
 }
 
 /** Minutes since Monday 00:00 as seen in `tz` ("local" = the viewer's own zone). */
-export function weekMinuteIn(tz: string, now: Date): number {
+function weekMinuteIn(tz: string, now: Date): number {
   const parts = new Intl.DateTimeFormat('en-US', {
     ...(tz === 'local' ? {} : { timeZone: tz }),
     weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23',
@@ -99,23 +97,15 @@ export function weekMinuteIn(tz: string, now: Date): number {
   return day * 1440 + Number(get('hour')) * 60 + Number(get('minute'));
 }
 
-function duration(minutes: number): string {
-  if (minutes < 60) return `${minutes}m`;
-  const h = Math.floor(minutes / 60);
-  const m = minutes % 60;
-  if (h >= 24) return `${Math.floor(h / 24)}d ${h % 24}h`;
-  return m ? `${h}h ${m}m` : `${h}h`;
-}
-
 export function lineState(hours: Hours, now: Date): LineState {
-  if (hours.kind === 'always') return { state: 'open', label: 'Open now', detail: '24 hours, every day', weekMinute: null };
-  if (hours.kind === 'unknown') return { state: 'unknown', label: 'Hours not published', detail: '', weekMinute: null };
+  if (hours.kind === 'always') return { state: 'open', label: 'Open', detail: '24 hours daily' };
+  if (hours.kind === 'unknown') return { state: 'unknown', label: 'Hours unknown', detail: '' };
 
   const zone = hours.tz === 'local' ? '' : ` ${tzLabel(hours.tz)}`;
   const minute = weekMinuteIn(hours.tz, now);
   const intervals = weekIntervals(hours);
   if (intervals.length === 1 && intervals[0][0] === 0 && intervals[0][1] === WEEK) {
-    return { state: 'open', label: 'Open now', detail: '24 hours, every day', weekMinute: minute };
+    return { state: 'open', label: 'Open', detail: '24 hours daily' };
   }
   // An interval ending at week's end may continue into Monday morning.
   const wrapsWeek = intervals.length > 1 && intervals[0][0] === 0 && intervals[intervals.length - 1][1] === WEEK;
@@ -125,9 +115,8 @@ export function lineState(hours: Hours, now: Date): LineState {
       const realEnd = wrapsWeek && end === WEEK ? WEEK + intervals[0][1] : end;
       return {
         state: 'open',
-        label: 'Open now',
-        detail: `Closes ${formatClock(realEnd)}${zone}, in ${duration(realEnd - minute)}`,
-        weekMinute: minute,
+        label: 'Open',
+        detail: `Closes ${formatClock(realEnd)}${zone}`,
       };
     }
   }
@@ -141,8 +130,7 @@ export function lineState(hours: Hours, now: Date): LineState {
   const when = sameDay || soon ? '' : tomorrow ? 'tomorrow ' : `${DAY_LABEL[DAYS[dayIndex]]} `;
   return {
     state: 'closed',
-    label: 'Closed now',
-    detail: `Opens ${when}${formatClock(opensAt)}${zone}, in ${duration(opensAt - minute)}`,
-    weekMinute: minute,
+    label: 'Closed',
+    detail: `Opens ${when}${formatClock(opensAt)}${zone}`,
   };
 }

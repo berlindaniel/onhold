@@ -156,7 +156,7 @@
     },
     {
       "id": "accessibility-fios",
-      "label": "Center for Customers with Disabilities, Fios (voice and TTY)",
+      "label": "Center for Customers with Disabilities (Fios voice and TTY)",
       "number": "+18009746006",
       "display": "800-974-6006",
       "vanity": null,
@@ -228,6 +228,7 @@
     "loginRequired": null,
     "vendor": "Google Cloud (Gemini)",
     "note": "Verizon's support pages say chat is available 24/7. Its account security page tells customers to log in and type \"Live Agent\" into the Verizon Chat Assistant to reach 24-hour live chat support.",
+    "shortcut": "Type \"Live Agent\"",
     "sources": [
       "s1",
       "s4",
@@ -300,6 +301,13 @@
       "path": "contact",
       "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
       "note": "Mobile lines are cancelled by phone or by chat in My Verizon and the cancellation takes effect on the last day of the billing period. Fios is cancelled by phone or chat with a representative; rented equipment is due back within 30 days and an early termination fee of up to $350 can apply under contract.",
+      "specs": [
+        {"label": "Mobile", "value": "Phone or My Verizon chat"},
+        {"label": "Mobile effective date", "value": "Last day of billing period"},
+        {"label": "Fios", "value": "Phone or chat"},
+        {"label": "Fios equipment return", "value": "30 days"},
+        {"label": "Early termination fee", "value": "Up to $350 (contract)"}
+      ],
       "sources": [
         "s1",
         "s2"
@@ -311,6 +319,12 @@
       "path": "mixed",
       "url": "https://www.verizon.com/support/customer-agreement/",
       "note": "The customer agreement lets postpay customers call to dispute charges, but says they must write to the customer service address on the bill or complete the Notice of Dispute form to keep arbitration or small claims rights, and must keep paying until the dispute is resolved. Eligible late fees can be disputed in My Verizon.",
+      "specs": [
+        {"label": "Phone", "value": "Postpay accounts"},
+        {"label": "Arbitration or small claims rights", "value": "Written notice or Notice of Dispute form"},
+        {"label": "Payment during dispute", "value": "Required"},
+        {"label": "Late fees", "value": "My Verizon (eligible fees)"}
+      ],
       "sources": [
         "s6",
         "s5"
@@ -322,6 +336,11 @@
       "path": "online",
       "url": "https://www.verizon.com/support/understand-and-change-your-plan-faqs/",
       "note": "Plans are changed on the My plan page in My Verizon at no cost. A pending order has to be completed or cancelled before the plan can be changed.",
+      "specs": [
+        {"label": "Start point", "value": "My plan page in My Verizon"},
+        {"label": "Fee", "value": "None"},
+        {"label": "Not eligible", "value": "Pending order"}
+      ],
       "sources": [
         "s7"
       ]
@@ -332,6 +351,10 @@
       "path": "unknown",
       "url": null,
       "note": "The customer agreement requires written notice to Verizon's dispute resolution manager, using its Notice of Dispute form, at least 60 days before starting arbitration.",
+      "specs": [
+        {"label": "Method", "value": "Notice of Dispute form"},
+        {"label": "Deadline", "value": "60 days before arbitration"}
+      ],
       "sources": [
         "s6"
       ]

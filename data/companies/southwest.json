@@ -138,6 +138,12 @@
       "path": "online",
       "url": "https://support.southwest.com/helpcenter/request-ticket-refund",
       "note": "Refundable fares can be refunded when cancelled; non-refundable fares qualify in listed cases through an online request form. Southwest says it makes reasonable efforts to process credit card refunds within seven business days and cash refunds by check within 20 calendar days.",
+      "specs": [
+        {"label": "Refundable fare", "value": "Refund after cancellation"},
+        {"label": "Non-refundable fare", "value": "Online request form (listed cases)"},
+        {"label": "Refund time: credit card", "value": "7 business days (target)"},
+        {"label": "Refund time: cash", "value": "20 calendar days by check (target)"}
+      ],
       "sources": ["s5", "s6", "s4"]
     },
     {
@@ -146,6 +152,10 @@
       "path": "online",
       "url": "https://www.southwest.com/air/change/",
       "note": "Choice, Choice Preferred and Choice Extra fares can be changed by paying any fare difference. Basic fares must be upgraded to another fare type before a change.",
+      "specs": [
+        {"label": "Choice fares", "value": "Fare difference applies"},
+        {"label": "Basic fare", "value": "Upgrade required before change"}
+      ],
       "sources": ["s9", "s10"]
     },
     {
@@ -154,14 +164,26 @@
       "path": "online",
       "url": null,
       "note": "Southwest charges no cancel fees on any fare type and asks customers to cancel at least 10 minutes before scheduled departure. An unchanged reservation cancelled within 24 hours of booking is fully refundable if it was booked a week or more before departure.",
+      "specs": [
+        {"label": "Cancel fee", "value": "None"},
+        {"label": "Deadline", "value": "10 minutes before departure"},
+        {"label": "Full refund window", "value": "24 hours from booking"},
+        {"label": "Full refund condition", "value": "Unchanged and booked 7+ days before departure"}
+      ],
       "sources": ["s4", "s9", "s5"]
     },
     {
       "task": "claim",
-      "label": "Report missing, delayed or damaged baggage",
+      "label": "Report missing or delayed or damaged baggage",
       "path": "mixed",
       "url": "https://support.southwest.com/helpcenter/article/lost-damaged-delayed-baggage",
       "note": "Delayed or lost bags can be reported at the airport Baggage Service Office or online; damaged bags must be brought back to the airport. For domestic flights, Southwest asks for delayed or lost bags to be reported within four hours of arrival and damage within 24 hours.",
+      "specs": [
+        {"label": "Delayed or lost bag", "value": "Airport office or online"},
+        {"label": "Damaged bag", "value": "Airport only"},
+        {"label": "Deadline: delayed or lost (domestic)", "value": "4 hours from arrival"},
+        {"label": "Deadline: damaged (domestic)", "value": "24 hours from arrival"}
+      ],
       "sources": ["s7"]
     },
     {
@@ -170,6 +192,11 @@
       "path": "online",
       "url": "https://support.southwest.com/helpcenter/contact-us",
       "note": "The Help Center Contact Us page has a complaint option. Southwest's Customer Service Plan says written complaints are acknowledged within 30 days and receive a substantive response within 60 days.",
+      "specs": [
+        {"label": "Web", "value": "Help Center Contact Us"},
+        {"label": "Acknowledgement", "value": "30 days"},
+        {"label": "Response", "value": "60 days"}
+      ],
       "sources": ["s3", "s4"]
     }
   ],

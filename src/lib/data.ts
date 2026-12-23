@@ -71,8 +71,7 @@ export function href(path = '/'): string {
 export const REPO = 'berlindaniel/onhold';
 export const REPO_URL = `https://github.com/${REPO}`;
 
-export function formatDate(iso: string): string {
-  return new Date(`${iso.slice(0, 10)}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-}
+/** Dates print as YYYY-MM-DD. */
+export const formatDate = (iso: string) => iso.slice(0, 10);
 
 export const pct = (n: number | null, digits = 0) => (n === null ? 'n/a' : `${(n * 100).toFixed(digits)}%`);

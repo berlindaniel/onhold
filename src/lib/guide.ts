@@ -12,12 +12,12 @@ type Channel = CompanyFile['channels'][number];
 
 /** Why a route to a person ranks where it does, most direct first. The method page prints this list. */
 export const ROUTE_TIERS = [
-  { id: 'person', icon: 'person', label: 'Person answers', rule: 'A source says a person answers first, with no menu or assistant in front.' },
-  { id: 'callback', icon: 'callback', label: 'Call back', rule: 'The company offers to call you, or lets you book a call, so you do not wait on hold.' },
-  { id: 'shortcut', icon: 'phone', label: 'Shortcut', rule: 'A source documents the key or phrase that gets past the menu to an agent.' },
-  { id: 'handoff', icon: 'chat', label: 'Chat handover', rule: 'A source confirms that the chat can pass you to a human agent, whatever answers first.' },
-  { id: 'staffed', icon: 'people', label: 'Staffed channel', rule: 'A text, messaging, social, email or in-person channel that a source says people answer.' },
-  { id: 'line', icon: 'phone', label: 'Main line', rule: 'The main phone line, when no source documents a quicker way to an agent on it.' },
+  { id: 'person', icon: 'person', label: 'Direct answer', rule: 'Agent first. No menu. No assistant.' },
+  { id: 'callback', icon: 'callback', label: 'Callback', rule: 'Outbound call from company' },
+  { id: 'shortcut', icon: 'phone', label: 'Phone shortcut', rule: 'Documented key or phrase for agent' },
+  { id: 'handoff', icon: 'chat', label: 'Chat transfer', rule: 'Confirmed transfer from chat to agent' },
+  { id: 'staffed', icon: 'people', label: 'Staffed channel', rule: 'Agent-staffed text or message or social or email or in-person channel' },
+  { id: 'line', icon: 'phone', label: 'Main line', rule: 'Main phone number without documented shortcut' },
 ] as const;
 export type RouteTier = (typeof ROUTE_TIERS)[number]['id'];
 const TIER_RANK = Object.fromEntries(ROUTE_TIERS.map((tier, i) => [tier.id, i])) as Record<RouteTier, number>;
@@ -36,13 +36,13 @@ export interface PersonRoute {
   title: string;
   /** number, handle or short code, when the route has one */
   detail: string | null;
-  /** the documented way through, in the source's words; never written by us */
+  /** the documented instruction, e.g. "Key 0"; only what a source states */
   tip: string | null;
   /** what answers first on this route */
   door: 'person' | 'menu' | 'ai' | 'unknown';
   hours: Hours | null;
-  /** call: dial it. open: the company's own page for it. jump: more about it further down our page. */
-  action: { href: string; label: string; kind: 'call' | 'open' | 'jump' } | null;
+  /** call: dial it. open: the company's own page for it. */
+  action: { href: string; label: string; kind: 'call' | 'open' } | null;
   sources: string[];
 }
 
@@ -58,9 +58,9 @@ function phoneRoute(line: Phone, tier: RouteTier): PersonRoute {
     tierLabel: TIER_LABEL[tier],
     icon: TIER_ICON[tier],
     dial: true,
-    title: `Call ${line.display}`,
+    title: line.display,
     detail: line.label,
-    tip: line.humanRoute,
+    tip: line.shortcut,
     door: line.frontDoor,
     hours: line.hours as Hours,
     action: { href: `tel:${line.number}`, label: 'Call', kind: 'call' },
@@ -93,7 +93,7 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
   } else if (callbackLine) {
     routes.push({
       tier: 'callback', rank: TIER_RANK.callback, tierLabel: TIER_LABEL.callback, icon: TIER_ICON.callback, dial: false,
-      title: 'Call back offered', detail: `${callbackLine.label}, ${callbackLine.display}`, tip: null, door: 'person', hours: null,
+      title: callbackLine.display, detail: callbackLine.label, tip: null, door: 'person', hours: null,
       action: { href: `tel:${callbackLine.number}`, label: 'Call', kind: 'call' },
       sources: callbackLine.sources,
     });
@@ -105,10 +105,10 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
     const tier: RouteTier = f.chat.frontDoor === 'person' ? 'person' : 'handoff';
     routes.push({
       tier, rank: TIER_RANK[tier], tierLabel: TIER_LABEL[tier], icon: TIER_ICON[tier], dial: false,
-      title: f.chat.name ?? 'Chat', detail: f.chat.surfaces.map((s) => SURFACE[s]).join(', ') || null, tip: null, door: f.chat.frontDoor,
+      title: f.chat.name ?? 'Chat', detail: f.chat.surfaces.map((s) => SURFACE[s]).join(' + ') || null, tip: f.chat.shortcut, door: f.chat.frontDoor,
       hours: f.chat.humanHours.kind === 'unknown' ? null : (f.chat.humanHours as Hours),
-      // no source gives a link that starts the chat, so the row points at what we know about it
-      action: { href: '#chat', label: 'Details', kind: 'jump' },
+      // no source gives a link that starts the chat
+      action: null,
       sources: f.chat.sources,
     });
   }
@@ -130,30 +130,4 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
 
   // Array.prototype.sort is stable, so routes in one tier keep the order they were found in.
   return routes.sort((a, b) => a.rank - b.rank);
-}
-
-export interface SelfServe {
-  /** can be finished on the web or in the app */
-  online: CompanyFile['tasks'];
-  /** starts online, some cases need an agent */
-  mixed: CompanyFile['tasks'];
-  /** needs a call, chat or visit: do not look for a form */
-  contact: CompanyFile['tasks'];
-  /** no source says how */
-  unknown: CompanyFile['tasks'];
-  assistant: { name: string | null; door: 'person' | 'menu' | 'ai' | 'unknown'; surfaces: CompanyFile['chat']['surfaces']; signIn: boolean | null; sources: string[] } | null;
-}
-
-/** What can be done without talking to anyone, from the cited task facts. */
-export function selfServe(f: CompanyFile): SelfServe {
-  const by = (path: CompanyFile['tasks'][number]['path']) => f.tasks.filter((t) => t.path === path);
-  return {
-    online: by('online'),
-    mixed: by('mixed'),
-    contact: by('contact'),
-    unknown: by('unknown'),
-    assistant: f.chat.available && f.chat.frontDoor !== 'person'
-      ? { name: f.chat.name, door: f.chat.frontDoor, surfaces: f.chat.surfaces, signIn: f.chat.loginRequired, sources: f.chat.sources }
-      : null,
-  };
 }

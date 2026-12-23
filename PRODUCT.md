@@ -20,7 +20,7 @@ delegated: Astro (static output) + TypeScript + hand-written CSS, deployed to Gi
 
 ## Product Purpose
 
-**Slogan (the owner's words):** "How to reach a person at big companies."
+**North star (the owner's words, 2026-12-23):** "helping a viewer understand the quality, speed, and availability of customer service from the covered brands, as well as the most intuitive guide on how they can get what they need from said brand."
 
 Onhold has two elements, in the owner's words: "1) crowd-sourced ratings/reviews/reports 2) leveraging the data from 1) to feedback into guides for the biggest companies on how to bypass their AI systems to get the most direct line to humans, or how to best leverage their website/ai tools to get what you need the quickest without ever talking to a human."
 
@@ -30,9 +30,11 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 2. How much of the support flow is automated versus human.
 3. Public-record outcome data where an official dataset exists.
 4. Consumer ratings and reviews of support contacts, including how often refunds, changes and other complex requests succeed.
-5. A guide in two lanes: the most direct documented routes to a person, and what can be done on the website or with the assistant without one. Reports feed it: each lane shows what reporters say worked.
+5. A guide: the documented routes to an agent, most direct first, then one entry per common request with its method, deadlines and fees.
 
-**Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. On the site this reads: "give consumers the facts to hold companies accountable for better, fairer, faster service."
+Every company carries the same three measures: **Availability** (cited facts), **Speed** and **Quality** (consumer reports).
+
+**Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. It guides decisions and is not printed on the site: the owner retired slogans and mission lines from the pages on 2026-12-23.
 
 Success means a visitor can decide how to contact a company, or whether to pick that brand, within a minute, and trusts the numbers because each one shows where it came from.
 
@@ -52,14 +54,15 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 - Public GitHub repo; GitHub Pages hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.
 - Launch decision (owner): the reports layer is seeded with synthetic sample reports so the interface is populated. Every sample report and every figure derived from one is labeled SAMPLE, is generated from one shared random distribution so it says nothing about any company, and never feeds the objective scores. Sample data lives apart from real reports and is removed once real ones arrive.
-- Terminology: **Reach** (how reachable a human is), **Front door** (what answers first on each channel: person, menu or AI), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
+- Terminology on the site: **Availability** (documented agent access and staffed hours, 0 to 100; called `reach` in code and data), **First response** (what answers first on each channel: agent, menu or AI; `frontDoor` in code), **Agent** (a human), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
 - Undecided: long-term backend for ratings, moderation policy at scale, company right-of-reply workflow beyond GitHub issues, coverage beyond the US.
 
 ## Brand Commitments
 
 - Name: Onhold (confirmed by the owner).
 - Binding reference from the brief: "The UI should be inspired by Flighty."
-- Voice: plain, exact, neutral toward companies. States what was observed and when. **(inferred)**
+- Voice (the owner's words, 2026-12-23): "pure descriptors, avoid commas and catchphrases. talk like you're bound to industrial spec code language." No sentence-like text and no slogans on pages. Neutral toward companies.
+- Layout (the owner's words): "simple graphs, charts, space in the layout, lists/tables, and symmetrical/easy to view constructs."
 
 ## Evidence on Hand
 
@@ -74,7 +77,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 3. Fair to companies: describe automation, do not condemn it; publish corrections and replies.
 4. Answer the immediate question first: how do I reach someone who can fix this, right now?
 5. The method and the data are public and repeatable.
-6. A guide never invents a tip. Its routes and shortcuts come from cited sources by one fixed rule for every company; what reports say sits beside them, counted and labeled.
+6. A guide never invents a tip. Its routes and shortcuts come from cited sources by one fixed rule for every company; reports are shown apart from it, counted and labeled.
 
 ## Accessibility & Inclusion
 

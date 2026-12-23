@@ -1,301 +1,145 @@
 ---
 import Base from '../layouts/Base.astro';
-import Glyph from '../components/Glyph.astro';
-import Logo from '../components/Logo.astro';
-import LineStatus from '../components/LineStatus.astro';
 import Icon from '../components/Icon.astro';
-import MiniWeek from '../components/MiniWeek.astro';
-import Pips from '../components/Pips.astro';
-import ReachBar from '../components/ReachBar.astro';
+import LineStatus from '../components/LineStatus.astro';
+import Logo from '../components/Logo.astro';
+import Measure from '../components/Measure.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
-import { REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
+import { MEASURES, measures } from '../lib/measures.ts';
 import type { Hours } from '../lib/hours.ts';
 
 const all = companies();
 const industries = Object.entries(INDUSTRIES).filter(([id]) => all.some((c) => c.facts.industry === id));
 const anySample = all.some((c) => c.stats?.sample);
-/** Ranking companies by ratings only means something once real reports exist. */
+/** Ordering companies by report figures only means something once real reports exist. */
 const anyReal = all.some((c) => c.stats && !c.stats.sample);
 
-const DOOR_LABEL = {
-  person: 'a person answers first',
-  menu: 'a menu answers first',
-  ai: 'an AI assistant answers first',
-  unknown: 'not confirmed',
-  none: 'no such channel',
-} as const;
-/** Sort order for the symbol columns: people first, automation after, unknowns last. */
-const DOOR_RANK = { person: 0, menu: 1, ai: 2, unknown: 3, none: 4 } as const;
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
   return {
     c,
     primary,
-    // the most direct documented route to a person: the first line of the company's guide
+    m: measures(c),
+    // the most direct documented route to an agent: the first line of the company's guide
     route: personRoutes(c.facts)[0] ?? null,
     // until the browser works out the live state: always-open lines first, unpublished hours last
     lineRank: !primary ? 3 : primary.hours.kind === 'always' ? 0 : primary.hours.kind === 'unknown' ? 2 : 1,
   };
 });
-
-/** A worked example for the key under the chart: the first company whose bar shows all three states. */
-const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) => c.reach.checks.some((k) => k.status === status))) ?? all[0];
 ---
 <Base
-  title="Onhold: how to reach a person at big companies"
-  description="How to reach a person at big companies, or get it done without one. Customer support guides, ratings, wait times and who answers first: a person, a menu or an AI. Every fact shows its source."
+  title="Customer service index | Onhold"
+  description={`Customer service index of ${all.length} companies. Availability. Speed. Quality. Phone status. Agent routes.`}
   current="companies"
 >
   <div class="wrap">
-    <header class="charter">
-      <h1>How to reach a person at big companies.</h1>
-      <p class="charter__what">
-        Customer support ratings, wait times and who answers at {all.length} big companies:
-        <span class="pair"><span class="glyph glyph--person" aria-hidden="true"><Icon name="person" /></span>a person,</span>
-        <span class="pair"><span class="glyph glyph--menu" aria-hidden="true"><Icon name="menu" /></span>a menu</span> or
-        <span class="pair"><span class="glyph glyph--ai" aria-hidden="true"><Icon name="ai" /></span>an AI.</span>
-      </p>
-
-      <div class="loop" role="group" aria-label="How Onhold works">
-        <a class="loop__node" href={href('/report/')} data-loop="ratings">
-          <span class="loop__mark" aria-hidden="true"><Pips value={4} label="Ratings" /></span>
-          <span class="loop__text"><strong>Ratings</strong> <span class="loop__caption">From customer reports</span></span>
-        </a>
-        <span class="loop__leg"><Icon name="arrow" /><span class="visually-hidden">feed</span></span>
-        <a class="loop__node" href="#chart" data-loop="guides">
-          <span class="loop__mark" aria-hidden="true"><i class="loop__you"></i><i class="loop__line"></i><span class="glyph glyph--person glyph--small"><Icon name="person" /></span></span>
-          <span class="loop__text"><strong>Guides</strong> <span class="loop__caption">To a person, or without one</span></span>
-        </a>
-      </div>
-
-      <div class="charter__side">
-        <p class="charter__mission">
-          <strong>Our mission:</strong> give consumers the facts to hold companies accountable for better, fairer,
-          faster service.
-        </p>
-        <p class="livepill"><span class="livepill__dot"></span><span data-open-count>Every fact shows its source</span></p>
-      </div>
+    <header class="pagehead">
+      <h1>Customer service index</h1>
     </header>
 
     <div class="toolbar">
-      <div class="seg" role="group" aria-label="Filter by industry">
+      <div class="seg" role="group" aria-label="Industry">
         <button type="button" class="seg__btn" data-industry="all" aria-pressed="true">All</button>
         {industries.map(([id, meta]) => (
           <button type="button" class="seg__btn" data-industry={id} aria-pressed="false">{meta.label}</button>
         ))}
       </div>
       <label class="sort">
-        <span class="visually-hidden">Sort</span>
-        <select class="field sort__select" data-sort-for="chart">
-          <option value="1:desc">Reach, highest first</option>
-          <option value="2:asc">Open now first</option>
-          <option value="3:asc">Phone: people first</option>
-          <option value="5:asc">Most direct route first</option>
-          {anyReal && <option value="6:desc">Rating, highest first</option>}
-          <option value="0:asc">Name</option>
+        <span class="visually-hidden">Sort order</span>
+        <select class="field" data-sort-for="chart">
+          <option value="1:desc">Sort: Availability</option>
+          {anyReal && <option value="2:asc">Sort: Speed</option>}
+          {anyReal && <option value="3:desc">Sort: Quality</option>}
+          <option value="4:asc">Sort: Phone status</option>
+          <option value="5:asc">Sort: Agent route</option>
+          <option value="0:asc">Sort: Company</option>
         </select>
       </label>
-      <ul class="legend" aria-label="Key to symbols">
-        <li><Glyph kind="person" label="Person" text small /></li>
-        <li><Glyph kind="menu" label="Menu" text small /></li>
-        <li><Glyph kind="ai" label="AI" text small /></li>
-        <li><Glyph kind="unknown" label="Not confirmed" text small /></li>
-      </ul>
     </div>
 
-    <table class="chart" id="chart" data-chart data-sortable>
-      <caption class="visually-hidden">Companies compared by how reachable a person is. Column headings sort the table.</caption>
-      <colgroup>
-        <col class="col-name" />
-        <col class="col-reach" />
-        <col class="col-line" />
-        <col class="col-sym" span="2" />
-        <col class="col-route" />
-        <col class="col-rating" />
-      </colgroup>
+    <table class="data index" id="chart" data-chart data-sortable>
+      <caption class="visually-hidden">Company comparison. Sortable by column.</caption>
+      <colgroup><col class="index__first" /><col span="5" /></colgroup>
       <thead>
         <tr>
-          <th scope="col" class="col-name" data-sort="text"><button type="button" class="sorthead">Company</button></th>
-          <th scope="col" class="col-reach" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Reach</button></th>
-          <th scope="col" class="col-line" data-sort="num"><button type="button" class="sorthead">Phone line</button></th>
-          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Answers phone</button></th>
-          <th scope="col" class="col-sym" data-sort="num"><button type="button" class="sorthead">Answers chat</button></th>
-          <th scope="col" class="col-route" data-sort="num"><button type="button" class="sorthead">Direct route</button></th>
-          {anyReal ? (
-            <th scope="col" class="col-rating" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Rating</button></th>
-          ) : (
-            <th scope="col" class="col-rating">Rating {anySample && <span class="sample">Sample</span>}</th>
-          )}
+          <th scope="col" data-sort="text"><button type="button" class="sorthead">Company</button></th>
+          <th scope="col" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Availability</button></th>
+          {(['speed', 'quality'] as const).map((id) => (
+            anyReal
+              ? <th scope="col" data-sort="num" data-dir={id === 'quality' ? 'desc' : 'asc'}><button type="button" class="sorthead">{MEASURES.find((x) => x.id === id)!.label}</button></th>
+              : <th scope="col"><span class="index__head">{MEASURES.find((x) => x.id === id)!.label} {anySample && <span class="sample">Sample</span>}</span></th>
+          ))}
+          <th scope="col" data-sort="num"><button type="button" class="sorthead">Phone status</button></th>
+          <th scope="col" data-sort="num"><button type="button" class="sorthead">Agent route</button></th>
         </tr>
       </thead>
       <tbody>
-        {rows.map(({ c, primary, route, lineRank }) => (
+        {rows.map(({ c, primary, m, route, lineRank }) => (
           <tr
             data-company={c.facts.slug}
-            data-tone={c.door.phone === 'person' ? 'person' : undefined}
             data-search={`${c.facts.name} ${c.facts.shortName}`.toLowerCase()}
             data-industry={c.facts.industry}
           >
-            <th scope="row" class="col-name" data-v={c.facts.shortName.toLowerCase()}>
-              <span class="chart__company">
+            <th scope="row" data-v={c.facts.shortName.toLowerCase()}>
+              <span class="index__company">
                 <Logo slug={c.facts.slug} name={c.facts.shortName} />
-                <span>
-                  <a class="chart__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
-                  <span class="chart__industry">{INDUSTRIES[c.facts.industry].singular}</span>
-                </span>
+                <a class="index__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
               </span>
             </th>
-            <td class="col-reach" data-label="Reach" data-v={c.reach.score}>
-              <span class="reach">
-                <span class="num reach__score">{c.reach.score}</span>
-                <ReachBar reach={c.reach} />
-                {c.facts.coverageNote && (
-                  <span class="reach__coverage mark" tabindex="0" data-tip-label="Limited coverage" data-tip-more={c.facts.coverageNote}>
-                    <Icon name="unknown" /> Limited coverage
-                  </span>
-                )}
-              </span>
+            <td data-label="Availability" data-v={c.reach.score}><Measure value={m.availability} compact /></td>
+            <td data-label="Speed" data-v={m.speed.value ?? ''}>
+              <Measure value={m.speed} compact />
+              {m.speed.sample && <span class="sample index__tag">Sample</span>}
             </td>
-            <td class="col-line" data-label="Phone line" data-live-sort data-v={lineRank}>
-              {primary ? (
-                <span class="linecell">
-                  <LineStatus hours={primary.hours as Hours} primary />
-                  <MiniWeek hours={primary.hours as Hours} label={`${c.facts.shortName} main line, staffed hours`} />
-                </span>
-              ) : (
-                <span class="status" data-state="static"><span>No number published</span></span>
-              )}
+            <td data-label="Quality" data-v={m.quality.value ?? ''}>
+              <Measure value={m.quality} compact />
+              {m.quality.sample && <span class="sample index__tag">Sample</span>}
             </td>
-            <td class="col-sym" data-label="Answers phone" data-v={DOOR_RANK[c.door.phone]}>
-              <Glyph kind={c.door.phone} label={`Phone: ${DOOR_LABEL[c.door.phone]}`} />
+            <td data-label="Phone status" data-live-sort data-v={lineRank}>
+              {primary ? <LineStatus hours={primary.hours as Hours} /> : <span class="dim">No number</span>}
             </td>
-            <td class="col-sym" data-label="Answers chat" data-v={DOOR_RANK[c.door.chat]}>
-              <Glyph kind={c.door.chat} label={`Chat: ${DOOR_LABEL[c.door.chat]}`} />
-            </td>
-            <td class="col-route" data-label="Direct route" data-v={route ? route.rank : ROUTE_TIERS.length}>
-              {route ? (
-                <a
-                  class="routecell"
-                  data-tier={route.tier}
-                  href={href(`/c/${c.facts.slug}/#guide`)}
-                  data-tip={route.title}
-                  data-tip-label={`${c.facts.shortName}, most direct route`}
-                  data-tip-more={route.detail ?? undefined}
-                >
-                  <span class="routecell__disc" aria-hidden="true"><Icon name={route.icon} /></span>
-                  <span class="routecell__label">{route.tierLabel}</span>
-                </a>
-              ) : (
-                <span class="dim">None documented</span>
-              )}
-            </td>
-            <td class="col-rating" data-label="Rating" data-v={c.stats?.overall.mean ?? ''}>
-              {c.stats ? (
-                <a
-                  class:list={['rating', c.stats.sample && 'rating--sample']}
-                  href={href(`/c/${c.facts.slug}/#ratings`)}
-                  data-tip={`${c.stats.overall.mean!.toFixed(1)} of 5`}
-                  data-tip-label={`${c.facts.shortName}, overall rating`}
-                  data-tip-more={`${c.stats.n} ${c.stats.sample ? 'synthetic sample reports, not real customers' : 'reports'}|${Math.round(c.stats.resolvedRate * 100)}% resolved`}
-                >
-                  <span class="num rating__mean">{c.stats.overall.mean!.toFixed(1)}</span>
-                  <Pips value={c.stats.overall.mean} label="Overall rating" tone={c.stats.sample ? 'var(--ink-3)' : undefined} />
-                  <span class="rating__n num">{c.stats.n}</span>
-                  {c.stats.sample && <span class="sample rating__tag">Sample</span>}
-                </a>
-              ) : (
-                <span class="dim">None yet</span>
-              )}
+            <td data-label="Agent route" data-v={route ? route.rank : ROUTE_TIERS.length}>
+              {route
+                ? <span class="index__route"><span class="disc"><Icon name={route.icon} /></span> {route.tierLabel}</span>
+                : <span class="dim">None documented</span>}
             </td>
           </tr>
         ))}
       </tbody>
     </table>
     <p class="empty" data-empty hidden>
-      No match.
-      <button type="button" class="btn btn--quiet btn--small" data-clear>Show all</button>
-      <a class="btn btn--quiet btn--small" href={`${REPO_URL}/issues/new?template=add-company.yml`}>Ask for a company</a>
+      <span>0 results</span>
+      <button type="button" class="btn btn--quiet btn--small" data-clear>Reset</button>
+      <a class="btn btn--quiet btn--small" href={`${REPO_URL}/issues/new?template=add-company.yml`}>Company request</a>
     </p>
 
-    {anySample && (
-      <p class="notice sample-note">
-        <span class="sample">Sample</span>
-        <span>Placeholder ratings, the same mix for every company.</span>
-        <a href={href('/method/#reports')}>Why</a>
-      </p>
-    )}
-
-    <section class="reading" aria-labelledby="reading-title">
-      <h2 id="reading-title">How to read it</h2>
-      <div class="reading__grid">
-        <figure class="anatomy anatomy--wide panel">
-          <figcaption class="anatomy__title">Reach <span class="dim">{specimen.facts.shortName}</span></figcaption>
-          <div class="anatomy__bar">
-            <span class="num anatomy__score">{specimen.reach.score}</span>
-            <ReachBar reach={specimen.reach} tall />
-            <ol class="anatomy__checks" aria-label="The seven checks, in bar order">
-              {REACH_RUBRIC.map((check) => (
-                <li style={`--w:${check.max}`}><span class="num">{check.max}</span><span>{REACH_SHORT[check.id]}</span></li>
-              ))}
-            </ol>
-          </div>
-          <ul class="keyline">
-            <li><span class="keyline__swatch keyline__swatch--met"></span> Confirmed</li>
-            <li><span class="keyline__swatch"></span> Not found</li>
-            <li><span class="keyline__swatch keyline__swatch--open"></span> No source, not counted</li>
-          </ul>
-        </figure>
-
-        <figure class="anatomy panel">
-          <figcaption class="anatomy__title">Phone line</figcaption>
-          <div class="anatomy__week">
-            <span class="anatomy__days" aria-hidden="true"><span>M</span><span>S</span></span>
-            <span class="miniweek miniweek--specimen" aria-hidden="true">
-              {[0, 1, 2, 3, 4].map(() => <span class="miniweek__row"><i style="left:33.33%;width:50%"></i></span>)}
-              <span class="miniweek__row" data-today><i style="left:37.5%;width:33.33%"></i><span class="week__now" style="left:58%"></span></span>
-              <span class="miniweek__row"></span>
-            </span>
-            <span class="anatomy__hours" aria-hidden="true"><span>12a</span><span>12p</span><span>12a</span></span>
-          </div>
-          <p class="anatomy__note">Staffed hours, Monday to Sunday. Yellow is now.</p>
-        </figure>
-
-        <figure class="anatomy panel">
-          <figcaption class="anatomy__title">Answers first</figcaption>
-          <ul class="anatomy__symbols">
-            <li><Glyph kind="person" label="Person" text /></li>
-            <li><Glyph kind="menu" label="Menu" text /></li>
-            <li><Glyph kind="ai" label="AI" text /></li>
-            <li><Glyph kind="unknown" label="No source" text /></li>
-          </ul>
-        </figure>
-
-        <figure class="anatomy panel">
-          <figcaption class="anatomy__title">Direct route</figcaption>
-          <ol class="anatomy__tiers" aria-label="Routes to a person, most direct first">
-            {ROUTE_TIERS.map((tier) => (
-              <li data-tier={tier.id} data-tip-label={tier.label} data-tip-more={tier.rule} tabindex="0" class="mark">
-                <span class="routecell__disc" aria-hidden="true"><Icon name={tier.icon} /></span> {tier.label}
-              </li>
-            ))}
-          </ol>
-          <p class="anatomy__note">Most direct first.</p>
-        </figure>
-
-        <figure class="anatomy panel">
-          <figcaption class="anatomy__title">Rating {anySample && <span class="sample">Sample</span>}</figcaption>
-          <div class="anatomy__rating">
-            <span class="num">4.0</span>
-            <Pips value={4} label="Example rating" large />
-          </div>
-          <p class="anatomy__note">1 to 5, from customer reports.</p>
-        </figure>
-      </div>
-      <div class="reading__actions">
-        <a class="btn btn--quiet" href={href('/method/')}>How it works <Icon name="arrow" /></a>
-        <a class="btn btn--call" href={href('/report/')}><Icon name="plus" /> Add a report</a>
-      </div>
+    <section class="defs" aria-labelledby="key-title">
+      <h2 id="key-title">Definitions</h2>
+      <table class="data data--stack">
+        <thead>
+          <tr><th scope="col">Measure</th><th scope="col">Definition</th><th scope="col">Scale</th><th scope="col">Better value</th><th scope="col">Data</th></tr>
+        </thead>
+        <tbody>
+          {MEASURES.map((x) => (
+            <tr>
+              <th scope="row">{x.label}</th>
+              <td data-label="Definition">{x.definition}</td>
+              <td data-label="Scale">{x.scale}</td>
+              <td data-label="Better value">{x.better}</td>
+              <td data-label="Data">{x.origin}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {anySample && (
+        <p class="samplenote">
+          <span class="sample">Sample</span>
+          <span>Synthetic data</span>
+          <span>Same distribution for all companies</span>
+          <a href={href('/method/#sample')}>Sample data spec</a>
+        </p>
+      )}
     </section>
   </div>
 
@@ -323,7 +167,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     body.addEventListener('click', (event) => {
       const target = event.target as HTMLElement;
       if (target.closest('a, button') || window.getSelection()?.toString()) return;
-      target.closest('tr')?.querySelector<HTMLAnchorElement>('.chart__link')?.click();
+      target.closest('tr')?.querySelector<HTMLAnchorElement>('.index__link')?.click();
     });
 
     for (const button of buttons) {
@@ -348,763 +192,208 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
 </Base>
 
 <style>
-  /* The charter: what Onhold is for, in one sentence, with the three symbols beside their words. */
-  .charter {
-    display: grid;
-    gap: var(--s-6);
-    padding-block: var(--s-7);
-  }
-  .charter h1 {
-    font-size: var(--t-display);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-  .charter__what {
-    margin-top: calc(-1 * var(--s-4));
-    font-size: var(--t-h3);
-    font-weight: 700;
-    line-height: 1.6;
-    color: var(--ink-2);
-    text-wrap: balance;
-  }
-  /* each symbol stays with its own word: a wider gap before it, a narrow one after */
-  .charter__what .pair {
-    color: var(--ink);
-    white-space: nowrap;
-  }
-  .charter__what .glyph {
-    width: 1.25em;
-    height: 1.25em;
-    border-width: 1.5px;
-    margin: 0 0.3em 0 0.12em;
-    vertical-align: -0.12em;
-  }
-  .charter__what .glyph :global(svg) {
-    width: 0.72em;
-    height: 0.72em;
-  }
-
-  /* the two halves of the product, drawn as a route: reports feed the guides */
-  .loop {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: stretch;
-    gap: var(--s-2);
-    margin-top: var(--s-2);
-  }
-  .loop__node {
-    display: flex;
-    align-items: center;
-    gap: var(--s-4);
-    min-height: 88px;
-    padding: var(--s-3) var(--s-5);
-    border-radius: var(--r-pill);
-    background: var(--paper-1);
-    text-decoration: none;
-    transition: background-color 160ms var(--ease-out);
-  }
-  .loop__mark {
-    display: inline-flex;
-    align-items: center;
-    flex: none;
-  }
-  .loop__node:hover {
-    background: var(--paper-2);
-  }
-  .loop__node:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-  .loop__text {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 2px var(--s-3);
-    min-width: 0;
-    color: var(--ink-2);
-    font-size: var(--t-small);
-    line-height: 1.35;
-  }
-  .loop__text strong {
-    color: var(--ink);
-    font-size: var(--t-lead);
-    font-weight: 800;
-  }
-  .loop__leg {
-    display: grid;
-    place-items: center;
-    width: 56px;
-    color: var(--ink);
-  }
-  .loop__leg :global(svg) {
-    width: 22px;
-    height: 22px;
-  }
-  /* the guide's mark is the site's own route line: you, then a person */
-  .loop__you {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    box-shadow: inset 0 0 0 3px var(--ink-2);
-  }
-  .loop__line {
-    width: 22px;
-    height: 3px;
-    background: var(--ink-3);
-  }
-  .charter__side {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-4) var(--s-6);
-  }
-  .charter__mission {
-    max-width: 62ch;
-    color: var(--ink-2);
-    font-size: var(--t-lead);
-    line-height: 1.45;
-  }
-  .charter__mission strong {
-    color: var(--ink);
-  }
-  .livepill {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 46px;
-    padding: 0 20px;
-    border-radius: var(--r-pill);
-    background: var(--paper-1);
-    font-size: var(--t-small);
-    font-weight: 700;
-  }
-  .livepill__dot {
-    width: 9px;
-    height: 9px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--ink-3);
-  }
-  .livepill:has([data-live]) .livepill__dot {
-    background: var(--open);
-  }
-
   .toolbar {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas: "seg legend";
-    align-items: center;
-    gap: var(--s-4) var(--s-5);
-    margin-bottom: var(--s-5);
-  }
-  .seg { grid-area: seg; }
-  .legend { grid-area: legend; justify-content: flex-end; }
-  /* column headings sort the table; the select takes over where they are hidden */
-  .sort {
-    grid-area: sort;
-    display: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-bottom: var(--s-6);
   }
   .seg {
     display: flex;
-    flex-wrap: wrap;
-    gap: 2px;
+    gap: 4px;
     padding: 4px;
     border-radius: var(--r-pill);
     background: var(--paper-1);
   }
   .seg__btn {
     min-height: 44px;
-    padding: 0 20px;
+    padding: 0 22px;
     border: 0;
     border-radius: var(--r-pill);
     background: none;
     color: var(--ink-2);
     font-size: var(--t-small);
     font-weight: 700;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
   .seg__btn:hover {
-    color: var(--ink);
     background: var(--paper-2);
+    color: var(--ink);
   }
   .seg__btn[aria-pressed="true"] {
     background: var(--ink);
     color: var(--paper-0);
   }
-  .sort__select {
-    font-weight: 700;
-  }
-
-  .legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
-    color: var(--ink-2);
-  }
-  .legend :global(.door) {
-    font-size: var(--t-micro);
-    gap: 8px;
-  }
-
-  /* Every company is a capsule. One column grid for header, rows and group labels. */
-  .chart {
-    width: 100%;
-    border-collapse: separate;
-    border-spacing: 0 14px;
-    table-layout: fixed;
-  }
-  .chart[hidden] {
+  .sort {
     display: none;
   }
-  col.col-name { width: 23.5%; }
-  col.col-reach { width: 14%; }
-  col.col-line { width: 21.5%; }
-  col.col-sym { width: 6.5%; }
-  col.col-route { width: 13.5%; }
-  col.col-rating { width: 14.5%; }
-  .col-sym { text-align: center; }
 
-  .chart thead th {
-    padding: 8px 14px 6px;
-    color: var(--ink-3);
-    font-size: var(--t-micro);
-    font-weight: 700;
-    text-align: left;
-    vertical-align: bottom;
-    line-height: 1.25;
+  .index__first {
+    width: 24%;
   }
-  .chart thead th.col-sym {
-    text-align: center;
-    padding-inline: 2px;
-  }
-  .chart thead th.col-sym :global(.sorthead) {
-    gap: 4px;
-    margin-inline: 0;
-    padding-inline: 6px;
-    text-align: center;
-  }
-  .chart thead th .sample {
-    margin-left: 6px;
-  }
-  .chart tbody tr {
-    cursor: pointer;
-  }
-  .chart tbody tr[hidden] {
-    display: none;
-  }
-  .chart tbody th,
-  .chart tbody td {
-    padding: 26px 14px;
-    background: var(--paper-1);
-    vertical-align: middle;
-    text-align: left;
-    font-weight: 500;
-    transition: background-color 160ms var(--ease-out);
-  }
-  .chart tbody tr:hover > * {
-    background: var(--paper-2);
-  }
-  /* a row is washed yellow when a person answers its phone first */
-  .chart tbody tr[data-tone="person"] > * {
-    background: var(--person-wash);
-  }
-  .chart tbody tr[data-tone="person"]:hover > * {
-    background: color-mix(in oklab, var(--person) 28%, var(--paper-0));
-  }
-  .chart tbody td.col-sym {
-    text-align: center;
-    padding-inline: 4px;
-  }
-  .chart thead th:first-child,
-  .chart tbody th {
-    padding-left: 30px;
-  }
-  .chart tbody th {
-    border-radius: var(--r-row) 0 0 var(--r-row);
-  }
-  .chart tbody td:last-child {
-    border-radius: 0 var(--r-row) var(--r-row) 0;
-  }
-  .chart tbody td.col-sym :global(.glyph) {
-    vertical-align: middle;
-  }
-  /* the first line of the company's guide: the most direct documented route to a person */
-  .routecell {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 2px 12px 2px 2px;
-    margin-left: -2px;
-    border-radius: var(--r-pill);
-    font-size: var(--t-small);
-    font-weight: 700;
-    line-height: 1.2;
-    text-decoration: none;
-  }
-  .routecell:hover .routecell__label {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .routecell:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-  .routecell__disc {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    flex: none;
-    border-radius: 50%;
-    background: var(--person);
-    color: var(--person-ink);
-  }
-  .routecell__disc :global(svg) {
-    width: 20px;
-    height: 20px;
-  }
-  /* no shortcut documented: the plain main line, drawn as an outline */
-  [data-tier="line"] > .routecell__disc {
-    background: none;
-    box-shadow: inset 0 0 0 1.5px var(--ink-3);
-    color: var(--ink-2);
-  }
-  .anatomy__tiers {
-    display: grid;
-    gap: 14px;
-  }
-  .anatomy__tiers li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-radius: var(--r-pill);
-    font-size: var(--t-small);
-    font-weight: 700;
-  }
-  .anatomy__tiers .routecell__disc {
-    width: 32px;
-    height: 32px;
-  }
-  .anatomy__tiers .routecell__disc :global(svg) {
-    width: 16px;
-    height: 16px;
-  }
-
-  .chart__company {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-  }
-  .chart__link {
-    display: inline-block;
-    border-radius: 6px;
-    font-size: var(--t-lead);
-    font-weight: 800;
-    text-decoration: none;
-  }
-  .chart__link:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
-  }
-  .chart__industry {
-    display: block;
-    color: var(--ink-3);
-    font-size: var(--t-micro);
-  }
-
-  .reach {
-    display: grid;
-    grid-template-columns: 2.4ch minmax(0, 1fr);
-    align-items: center;
-    gap: 10px 14px;
-  }
-  .reach__score {
-    font-size: 1.375rem;
-    text-align: right;
-  }
-  .reach__coverage {
-    grid-column: 1 / -1;
-    display: inline-flex;
-    align-items: center;
-    justify-self: start;
-    gap: 5px;
-    border-radius: var(--r-pill);
-    color: var(--ink-2);
-    font-size: var(--t-micro);
-    white-space: nowrap;
-  }
-  .reach__coverage :global(svg) {
-    width: 14px;
-    height: 14px;
-    flex: none;
-  }
-
-  .linecell {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--s-3);
-  }
-  .chart :global(.line-status) {
-    display: block;
-    white-space: normal;
-  }
-  .chart :global(.status) {
-    white-space: normal;
-  }
-
-  .rating {
+  .index__head {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px 10px;
-    border-radius: var(--r-pill);
+  }
+  .index tbody th,
+  .index tbody td {
+    height: 108px;
+  }
+  .index tbody tr {
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .index tbody tr:hover {
+    background: var(--paper-1);
+  }
+  .index__company {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .index__link {
+    font-size: var(--t-lead);
+    font-weight: 800 !important;
     text-decoration: none;
   }
-  .rating__mean {
-    font-size: var(--t-lead);
+  .index tr:hover .index__link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
-  .rating__n {
-    color: var(--ink-3);
-    font-size: var(--t-micro);
+  .index__route {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     font-weight: 700;
+    line-height: 1.25;
   }
-  /* sample figures step back from sourced ones */
-  .rating--sample .rating__mean {
-    color: var(--ink-2);
-    font-weight: 700;
+  .disc {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--person);
+    color: var(--person-ink);
   }
-  /* on wide screens the column heading carries the tag; cards carry their own */
-  .rating__tag {
+  .disc :global(svg) {
+    width: 19px;
+    height: 19px;
+  }
+  .index__tag {
     display: none;
   }
-
   .empty {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: var(--s-3);
-    padding: var(--s-7) var(--s-5);
-    border-radius: var(--r-panel);
-    background: var(--paper-1);
-    color: var(--ink-2);
+    padding-block: var(--s-6);
     font-weight: 700;
   }
   .empty[hidden] {
     display: none;
   }
 
-  .sample-note {
-    margin-top: var(--s-5);
-  }
-
-  /* The key: each encoding drawn once, large, with its parts named. */
-  .reading {
+  .defs {
+    display: grid;
+    gap: var(--s-4);
     padding-block: var(--s-8);
   }
-  .reading__grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--s-4);
-    margin-top: var(--s-5);
-  }
-  .anatomy {
-    display: grid;
-    align-content: start;
-    gap: var(--s-5);
-    padding: var(--s-5);
-  }
-  .anatomy--wide {
-    grid-column: 1 / -1;
-    padding: var(--s-6);
-  }
-  .anatomy__title {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: var(--t-h3);
-    font-weight: 800;
-  }
-  .anatomy__title .dim {
-    font-size: var(--t-small);
-    font-weight: 500;
-  }
-  .anatomy__note {
-    color: var(--ink-2);
-    font-size: var(--t-small);
-  }
-  .anatomy__bar {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: center;
-    gap: var(--s-3) var(--s-5);
-  }
-  .anatomy__score {
-    font-size: var(--t-display);
-    line-height: 1;
-  }
-  /* labels sit under their own beads: same flex shares, same gap */
-  .anatomy__checks {
-    grid-column: 2;
-    display: flex;
-    gap: 4px;
-    color: var(--ink-2);
-    font-size: var(--t-micro);
-    line-height: 1.25;
-  }
-  .anatomy__checks li {
-    flex: var(--w) 1 0;
-    min-width: 0;
-    display: grid;
-    gap: 2px;
-    align-content: start;
-    padding-left: 4px;
-  }
-  .anatomy__checks .num {
-    color: var(--ink);
-  }
-  .keyline {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-2) var(--s-5);
-    color: var(--ink-2);
-    font-size: var(--t-small);
-  }
-  .keyline li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .keyline__swatch {
-    width: 26px;
-    height: 12px;
-    border-radius: var(--r-pill);
-    background: var(--paper-3);
-  }
-  .keyline__swatch--met {
-    background: var(--ink);
-  }
-  .keyline__swatch--open {
-    background: var(--hatch);
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
-  }
-  .anatomy__week {
-    display: grid;
-    grid-template-columns: auto 168px;
-    justify-content: start;
-    gap: 4px 10px;
-    align-items: stretch;
-  }
-  .miniweek--specimen {
-    width: 168px;
-    gap: 3px;
-  }
-  .miniweek--specimen :global(.miniweek__row) {
-    height: 8px;
-    border-radius: 4px;
-  }
-  .miniweek--specimen :global(.miniweek__row i) {
-    border-radius: 4px;
-  }
-  .anatomy__days {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    color: var(--ink-3);
-    font-size: var(--t-micro);
-    font-weight: 700;
-    line-height: 0.8;
-  }
-  .anatomy__hours {
-    grid-column: 2;
-    display: flex;
-    justify-content: space-between;
-    color: var(--ink-3);
-    font-size: var(--t-micro);
-    font-weight: 700;
-  }
-  .anatomy__symbols {
-    display: grid;
-    gap: var(--s-3);
-  }
-  .anatomy__rating {
-    display: flex;
-    align-items: center;
-    gap: var(--s-4);
-  }
-  .anatomy__rating .num {
-    font-size: var(--t-h1);
-    line-height: 1;
-  }
-  .reading__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-3);
-    margin-top: var(--s-6);
-  }
 
+  /* each row becomes a card: three equal measures over two equal facts */
   @media (max-width: 1080px) {
-    .toolbar {
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "seg" "legend";
-    }
-    .legend {
-      justify-content: flex-start;
-    }
-  }
-
-  /* Small screens: each capsule opens into a card with the same symbols. */
-  @media (max-width: 900px) {
-    .charter {
-      padding-block: var(--s-6) var(--s-5);
-    }
-    .charter h1 {
-      font-size: var(--t-h1);
-    }
-    .charter__what {
-      margin-top: calc(-1 * var(--s-2));
-      font-size: var(--t-lead);
-    }
-    .charter__mission {
-      font-size: var(--t-body);
-    }
-    .loop__caption {
-      display: none;
-    }
-    .loop {
-      gap: 2px;
-    }
-    .loop__node {
-      justify-content: center;
-      gap: var(--s-2);
-      min-height: 52px;
-      padding-inline: var(--s-3);
-    }
-    .loop__leg {
-      width: 22px;
-    }
-    .loop__leg :global(svg) {
-      width: 18px;
-      height: 18px;
-    }
-    .toolbar {
-      grid-template-areas: "seg" "sort" "legend";
-      gap: var(--s-3);
-    }
-    .sort {
-      display: block;
-    }
-    /* one row of filters that scrolls sideways, so the first company stays in view */
     .seg {
-      flex-wrap: nowrap;
       max-width: 100%;
       overflow-x: auto;
       scrollbar-width: none;
     }
-    .seg__btn {
-      flex: none;
+    .sort {
+      display: block;
+      flex: 1 1 220px;
     }
-    .chart,
-    .chart tbody {
+    .toolbar {
+      margin-bottom: var(--s-4);
+    }
+    .index,
+    .index tbody {
       display: block;
     }
-    .chart thead,
-    .chart colgroup {
-      display: none;
+    .index thead {
+      display: block;
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
-    .chart tbody tr {
+    .index tbody tr {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 28px 12px;
-      margin-bottom: 18px;
-      padding: 28px var(--s-5);
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: var(--s-5) var(--s-3);
+      margin-bottom: var(--s-3);
+      padding: var(--s-5);
+      border: 0;
       border-radius: var(--r-panel);
       background: var(--paper-1);
     }
-    .chart tbody th,
-    .chart tbody td {
-      display: block;
-      width: auto;
+    .index tbody tr[hidden] {
+      display: none;
+    }
+    .index tbody tr:hover {
+      background: var(--paper-2);
+    }
+    .index tbody th,
+    .index tbody td {
+      height: auto;
       padding: 0;
-      border-radius: 0;
-      background: none;
+      grid-column: span 2;
     }
-    .chart tbody tr:hover > *,
-    .chart tbody tr[data-tone] > *,
-    .chart tbody tr[data-tone]:hover > * {
-      background: none;
-    }
-    .chart tbody tr[data-tone="person"] {
-      background: var(--person-wash);
-    }
-    .chart tbody th,
-    .chart tbody td.col-reach {
+    .index tbody th {
       grid-column: 1 / -1;
     }
-    .reach__score {
-      font-size: 1.5rem;
+    .index tbody td:nth-last-child(-n + 2) {
+      grid-column: span 3;
     }
-    .chart tbody td.col-line {
-      grid-column: 1 / -1;
-    }
-    .chart tbody td.col-sym {
-      display: grid;
-      justify-items: start;
-      gap: 6px;
-      text-align: left;
-    }
-    .chart tbody td.col-sym::before {
+    .index tbody td::before {
       content: attr(data-label);
-      order: 2;
+      display: block;
+      margin-bottom: 8px;
       color: var(--ink-3);
       font-size: var(--t-micro);
-      line-height: 1.2;
+      font-weight: 700;
     }
-    .chart tbody td.col-route {
-      grid-column: 3 / -1;
-      display: grid;
-      justify-items: start;
-      gap: 6px;
-    }
-    .chart tbody td.col-route::before {
-      content: attr(data-label);
-      order: 2;
-      color: var(--ink-3);
-      font-size: var(--t-micro);
-      line-height: 1.2;
-    }
-    .chart tbody td.col-rating {
-      grid-column: 1 / -1;
-    }
-    .rating__tag {
+    .index__tag {
       display: inline-flex;
+      margin-top: 12px;
     }
-    .reading {
-      padding-block: var(--s-7);
+    .index .measure--compact {
+      max-width: none;
     }
-    .reading__grid {
-      grid-template-columns: 1fr;
+  }
+  @media (max-width: 480px) {
+    .index tbody tr {
+      padding: var(--s-4);
     }
-    .anatomy {
-      padding: var(--s-5);
+    .index__route .disc {
+      width: 30px;
+      height: 30px;
     }
-    .anatomy__checks {
-      grid-column: 1;
-      flex-wrap: wrap;
-      gap: 6px 14px;
+    .index__route {
+      gap: 8px;
     }
-    .anatomy__checks li {
-      flex: none;
-      grid-auto-flow: column;
-      gap: 6px;
-      padding-left: 0;
+  }
+  @media (max-width: 360px) {
+    .index tbody tr {
+      column-gap: 8px;
     }
-    .anatomy__bar {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-3);
+    .index tbody td::before {
+      font-size: 0.75rem;
     }
   }
 </style>

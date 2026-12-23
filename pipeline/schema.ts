@@ -14,6 +14,8 @@ import { z } from 'zod';
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD');
 const hhmm = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$|^24:00$/, 'HH:MM, 24h clock');
+/** Text shown as is on the site: a descriptor, never a sentence. No commas, no semicolons, no full stop at the end. */
+const descriptor = (max: number) => z.string().min(1).max(max).regex(/^[^,;]*[^,;.]$/, 'write a descriptor: no commas, semicolons or closing full stop');
 const sourceRefs = z.array(z.string()).min(1, 'cite at least one source id');
 
 export const Day = z.enum(['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun']);
@@ -75,6 +77,8 @@ export const PhoneLine = z.object({
   callback: z.boolean().nullable().default(null),
   /** Documented way to get to a person on this line, quoted or paraphrased from a source */
   humanRoute: z.string().nullable().default(null),
+  /** humanRoute as an instruction the site prints, e.g. "Key 0". Only what the source documents. */
+  shortcut: descriptor(40).nullable().default(null),
   sources: sourceRefs,
 });
 
@@ -94,6 +98,8 @@ export const Chat = z.object({
   /** Technology vendor only when publicly documented (press release, vendor case study) */
   vendor: z.string().nullable().default(null),
   note: z.string().nullable().default(null),
+  /** Documented words that get to an agent in chat, e.g. 'Type "Live Agent"' */
+  shortcut: descriptor(40).nullable().default(null),
   sources: z.array(z.string()),
 });
 
@@ -125,8 +131,10 @@ export const Task = z.object({
    */
   path: z.enum(['online', 'contact', 'mixed', 'unknown']),
   url: z.string().url().nullable().default(null),
-  /** One or two sentences of sourced policy fact: deadlines, fees, stated processing time */
+  /** One or two sentences of sourced policy fact: deadlines, fees, stated processing time. Kept as the record; not shown. */
   note: z.string().nullable().default(null),
+  /** The same facts as label and value, in the order a customer needs them. This is what the site shows. */
+  specs: z.array(z.object({ label: descriptor(48), value: descriptor(90) })).default([]),
   sources: sourceRefs,
 });
 

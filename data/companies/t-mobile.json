@@ -188,6 +188,12 @@
       "path": "contact",
       "url": "https://www.t-mobile.com/support/account/cancel-service",
       "note": "T-Mobile's cancel page asks customers to call before cancelling and describes no online cancellation. It says cancellations are future dated and typically take effect at the end of the current billing cycle, and that service can be reactivated within 90 days without a new credit check or activation fee.",
+      "specs": [
+        {"label": "Method", "value": "Phone"},
+        {"label": "Online", "value": "None listed"},
+        {"label": "Effective date", "value": "End of billing cycle (typical)"},
+        {"label": "Reactivation", "value": "90 days without credit check or activation fee"}
+      ],
       "sources": [
         "s6"
       ]

@@ -290,19 +290,19 @@ function guideStats(reports: Report[]): GuideStats {
   };
 }
 
-/** Two-word names for the seven checks, for places where the full label would crowd the mark. */
+/** Shown names for the seven checks behind the score the site calls Availability. */
 export const REACH_SHORT: Record<string, string> = {
-  phone: 'Phone number', hours: 'Staffed hours', chat: 'Agent in chat', callback: 'Call back',
-  messaging: 'Messaging', 'in-person': 'In person', access: 'Accessibility',
+  phone: 'Phone number', hours: 'Staffed phone hours', chat: 'Agent in chat', callback: 'Callback',
+  messaging: 'Staffed messages', 'in-person': 'In person', access: 'Accessibility service',
 };
 
-/** The Reach rubric as shown on the method page. Keep in step with reach() above. */
+/** The Availability rubric as shown on the method page. Keep in step with reach() above. */
 export const REACH_RUBRIC = [
-  { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'Full points when a number for general customer service appears on a page we can cite.' },
-  { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Staffed hours a week divided by 168, times 15. A line open around the clock earns all 15. Unpublished hours earn none.' },
-  { id: 'chat', max: 20, label: 'Chat can reach a human agent', rule: 'Full points when a source confirms that chat or in-app messaging can hand over to a person.' },
-  { id: 'callback', max: 10, label: 'Offers a call back', rule: 'Full points when the company offers to call you, or lets you schedule a call, instead of holding.' },
-  { id: 'messaging', max: 10, label: 'Text or social messages answered by people', rule: 'Full points when a text, messaging or social support channel is confirmed to be staffed.' },
-  { id: 'in-person', max: 10, label: 'In-person help', rule: 'Full points when stores, branches or service desks handle support.' },
-  { id: 'access', max: 10, label: 'Accessibility route', rule: 'Full points for a TTY, relay or sign-language route into support.' },
+  { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'General customer service number on citable page' },
+  { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Staffed hours per week ÷ 168 × 15. Unpublished hours = 0.' },
+  { id: 'chat', max: 20, label: 'Chat can reach a human agent', rule: 'Confirmed transfer from chat to agent' },
+  { id: 'callback', max: 10, label: 'Offers a call back', rule: 'Callback or scheduled call' },
+  { id: 'messaging', max: 10, label: 'Text or social messages answered by people', rule: 'Confirmed agent staffing on text or message or social channel' },
+  { id: 'in-person', max: 10, label: 'In-person help', rule: 'Support at stores or branches or service desks' },
+  { id: 'access', max: 10, label: 'Accessibility route', rule: 'TTY or relay or sign language service' },
 ] as const;

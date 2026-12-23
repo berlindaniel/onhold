@@ -181,6 +181,13 @@
       "path": "online",
       "url": "https://www.capitalone.com/help-center/fraud-disputes/dispute-credit-charge/",
       "note": "Disputes can be filed from the transaction list in the app or on the website, by phone or by mail; pending transactions cannot be disputed. Capital One recommends filing within 60 days of the statement date and says resolution can take up to 90 days.",
+      "specs": [
+        {"label": "App and web", "value": "Transaction list"},
+        {"label": "Other methods", "value": "Phone or mail"},
+        {"label": "Pending transactions", "value": "Not eligible"},
+        {"label": "Recommended deadline", "value": "60 days from statement date"},
+        {"label": "Resolution time", "value": "Up to 90 days"}
+      ],
       "sources": ["s6"]
     },
     {
@@ -189,6 +196,12 @@
       "path": "mixed",
       "url": "https://www.capitalone.com/help-center/checking-savings/close-your-bank-account/",
       "note": "Bank accounts are closed by phone at 800-655-2265 and, in some cases, online; credit cards can be closed online, though not all cards. Capital One says it charges no fee to close either type of account.",
+      "specs": [
+        {"label": "Bank account", "value": "800-655-2265"},
+        {"label": "Bank account online", "value": "Some cases"},
+        {"label": "Credit card", "value": "Online (some cards excluded)"},
+        {"label": "Fee", "value": "None"}
+      ],
       "sources": ["s7", "s8"]
     },
     {
@@ -197,6 +210,11 @@
       "path": "unknown",
       "url": null,
       "note": "No Capital One page reviewed describes how to request a fee refund. Capital One says 360 Checking has no monthly fees and no overdraft fees.",
+      "specs": [
+        {"label": "Process", "value": "Not published"},
+        {"label": "360 Checking monthly fee", "value": "None"},
+        {"label": "360 Checking overdraft fee", "value": "None"}
+      ],
       "sources": ["s9"]
     },
     {
@@ -205,6 +223,11 @@
       "path": "contact",
       "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
       "note": "Capital One's feedback and complaints page invites customers to call 1-844-348-8660. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {"label": "Phone", "value": "844-348-8660"},
+        {"label": "CFPB complaint", "value": "Online or 855-411-2372"},
+        {"label": "CFPB response time", "value": "15 days (most companies)"}
+      ],
       "sources": ["s3", "s10"]
     }
   ],

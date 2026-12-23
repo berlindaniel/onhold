@@ -1,0 +1,18 @@
+---
+/** A row that opens. Title left, one descriptor right, contents beneath. */
+import Icon from './Icon.astro';
+interface Props {
+  title: string;
+  id?: string;
+  open?: boolean;
+}
+const { title, id, open = false } = Astro.props;
+---
+<details class="fold" id={id} open={open}>
+  <summary class="fold__head">
+    <h3 class="fold__title">{title}</h3>
+    {Astro.slots.has('meta') && <span class="fold__meta"><slot name="meta" /></span>}
+    <span class="fold__sign"><Icon name="down" /></span>
+  </summary>
+  <div class="fold__body"><slot /></div>
+</details>

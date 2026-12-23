@@ -97,8 +97,11 @@ adding or renaming a dimension is a change in one place plus a new template fiel
 The route to a person is the optional `reachedBy` field, one of the `REACHED_BY` list in
 `pipeline/schema.ts` (a person answered, asked for a person, pressed a key, asked for a call back, was
 handed over, another way). In the issue body it is the section `How you reached a person`. It is `null`
-when no person was reached, which the validator enforces, and when the reporter left it blank. Each
-company's guide tallies it.
+when no person was reached, which the validator enforces, and when the reporter left it blank. The tally
+is in `data.json`.
+
+The site shows shorter labels for these lists (`src/lib/labels.ts`). The ones in `schema.ts` are what the
+issue form and the ingester match on, so do not shorten them there.
 
 To try the parser locally without touching data:
 
@@ -123,11 +126,12 @@ Until real reports exist, `data/reports-sample/` holds synthetic ones so the int
 
 | Score | Source | Defined in |
 | --- | --- | --- |
-| Reach, 0 to 100 | curated facts only | `reach()` in `src/lib/scoring.ts` |
+| Availability, 0 to 100 (`reach` in code) | curated facts only | `reach()` in `src/lib/scoring.ts` |
+| Speed, Quality | reports, or sample reports | `measures()` in `src/lib/measures.ts` |
 | What answers first | curated facts only | `frontDoor()` |
 | Ratings and report figures | reports, or sample reports | `reportStats()` |
-| Guide: routes to a person, what can be done online | curated facts only | `personRoutes()`, `selfServe()` in `src/lib/guide.ts` |
-| Guide: what reports say worked | reports, or sample reports | `reportStats().guide` |
+| Guide: agent routes | curated facts only | `personRoutes()` in `src/lib/guide.ts` |
+| Guide: requests | curated facts only | `tasks[].specs` in the company file |
 | Public record | CFPB / DOT as published | `pipeline/public-record.ts` |
 
 Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`) together.
@@ -135,9 +139,8 @@ Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`
 ## Guides
 
 A guide is derived, never written. `personRoutes()` lists a company's documented routes to a person in
-the fixed order of `ROUTE_TIERS` (person answers, call back, shortcut, chat handover, staffed channel,
-main line), and `selfServe()` lists the requests its sources say can be done
-online. To improve a guide, improve the facts: add a `humanRoute` to a phone line (quoted or
-paraphrased from a source), set `callback`, `frontDoor` or `chat.humanHandoff`, or fill in a task's
-`path` and `url`. Reports never reorder the routes; their tally is shown under each lane. When real
+the fixed order of `ROUTE_TIERS` (direct answer, callback, phone shortcut, chat transfer, staffed channel,
+main line). Each request is one entry of `tasks`, shown as its `specs` rows. To improve a guide, improve
+the facts: add a `humanRoute` and `shortcut` to a phone line (from a source), set `callback`, `frontDoor`
+or `chat.humanHandoff`, or fill in a task's `path`, `specs` and `url`. Reports never reorder the routes. When real
 reports keep naming a route the facts do not document, that is the cue to look for a source for it.

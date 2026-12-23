@@ -3,7 +3,7 @@
 interface Props {
   refs: string[];
 }
-const refs = [...new Set(Astro.props.refs)];
+const refs = [...new Set(Astro.props.refs)].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 ---
 {refs.length > 0 && (
   <span class="keys">

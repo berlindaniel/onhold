@@ -139,6 +139,11 @@
       "path": "online",
       "url": "https://www.paypal.com/us/cshelp/article/how-do-i-open-a-dispute-with-a-seller-help160",
       "note": "Disputes are opened in the Resolution Center and can be escalated to a claim that PayPal decides; a dispute closes automatically after 20 days unless escalated. Item-not-received disputes must be opened within 180 days of the payment date.",
+      "specs": [
+        {"label": "Start point", "value": "Resolution Center"},
+        {"label": "Deadline: item not received", "value": "180 days from payment"},
+        {"label": "Dispute expiry", "value": "20 days without escalation"}
+      ],
       "sources": ["s8", "s9"]
     },
     {
@@ -147,6 +152,11 @@
       "path": "mixed",
       "url": "https://www.paypal.com/us/cshelp/article/how-do-i-get-a-refund-help100",
       "note": "PayPal says refunds for completed payments are requested from the seller, and refunded money returns to the original payment method. If no refund arrives, the buyer can open a dispute in the Resolution Center.",
+      "specs": [
+        {"label": "First step", "value": "Request to seller"},
+        {"label": "Refund destination", "value": "Original payment method"},
+        {"label": "No refund received", "value": "Resolution Center dispute"}
+      ],
       "sources": ["s10"]
     },
     {
@@ -155,6 +165,11 @@
       "path": "online",
       "url": "https://www.paypal.com/us/cshelp/article/how-do-i-close-my-paypal-account-help247",
       "note": "Accounts are closed from Settings on the web. PayPal says a closed account cannot be reopened and that an account with a remaining balance, a limitation or other unresolved issues cannot be closed.",
+      "specs": [
+        {"label": "Start point", "value": "Settings (web)"},
+        {"label": "Not eligible", "value": "Remaining balance or limitation or open issue"},
+        {"label": "Reopening", "value": "Not possible"}
+      ],
       "sources": ["s11"]
     },
     {
@@ -163,6 +178,12 @@
       "path": "mixed",
       "url": "https://www.paypal.com/us/cshelp/contact-us",
       "note": "PayPal's user agreement says disputes with PayPal may be reported to customer service online through its Help Center or by calling (888) 221-1161. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {"label": "Web", "value": "Help Center"},
+        {"label": "Phone", "value": "888-221-1161"},
+        {"label": "CFPB complaint", "value": "Online or 855-411-2372"},
+        {"label": "CFPB response time", "value": "15 days (most companies)"}
+      ],
       "sources": ["s5", "s12"]
     }
   ],

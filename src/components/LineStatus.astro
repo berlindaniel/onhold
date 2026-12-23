@@ -1,22 +1,20 @@
 ---
 /**
  * Live status of one phone line. The server renders the published hours; the browser
- * script (src/scripts/live.ts) swaps in "Open now / Closed now" from the visitor's clock.
+ * script (src/scripts/live.ts) swaps in "Open" or "Closed" from the visitor's clock.
  */
-import { hoursSummary, type Hours } from '../lib/hours.ts';
+import { hoursLines, type Hours } from '../lib/hours.ts';
 interface Props {
   hours: Hours;
-  detail?: boolean;
-  primary?: boolean;
 }
-const { hours, detail = true, primary = false } = Astro.props;
-const summary = hoursSummary(hours);
+const { hours } = Astro.props;
+const [first] = hoursLines(hours);
 const fixed = hours.kind === 'always' ? 'open' : hours.kind === 'unknown' ? 'unknown' : 'static';
 ---
-<span class="line-status" data-hours={JSON.stringify(hours)} data-primary={primary ? '' : undefined}>
+<span class="line-status" data-hours={JSON.stringify(hours)}>
   <span class="status" data-state={fixed} data-status>
     <span class="status__dot"></span>
-    <span data-status-label>{hours.kind === 'always' ? 'Open 24/7' : hours.kind === 'unknown' ? 'Hours not published' : summary}</span>
+    <span data-status-label>{hours.kind === 'always' ? 'Open' : hours.kind === 'unknown' ? 'Hours unknown' : first}</span>
   </span>
-  {detail && hours.kind === 'weekly' && <span class="status-detail" data-status-detail>&nbsp;</span>}
+  {hours.kind !== 'unknown' && <span class="status-detail" data-status-detail>{hours.kind === 'always' ? first : ' '}</span>}
 </span>

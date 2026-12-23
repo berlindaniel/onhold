@@ -262,6 +262,12 @@
       "path": "online",
       "url": "https://www.delta.com/refund",
       "note": "Refundable tickets cancelled in My Trips are refunded automatically to the original form of payment; other requests go through an online form. Delta says card refunds are typically processed within 7 business days and other forms of payment within 20 calendar days.",
+      "specs": [
+        {"label": "Refundable ticket", "value": "My Trips (automatic refund)"},
+        {"label": "Other requests", "value": "Online form"},
+        {"label": "Refund time: card", "value": "7 business days (typical)"},
+        {"label": "Refund time: other payment", "value": "20 calendar days (typical)"}
+      ],
       "sources": [
         "s4",
         "s3"
@@ -273,6 +279,13 @@
       "path": "online",
       "url": "https://www.delta.com/us/en/change-cancel/change-flight",
       "note": "Changes are made in My Trips before departure. Delta states there are no change fees for travel originating in the 50 United States, Canada, Puerto Rico and the U.S. Virgin Islands, excluding Basic tickets; any price difference applies.",
+      "specs": [
+        {"label": "Start point", "value": "My Trips"},
+        {"label": "Deadline", "value": "Before departure"},
+        {"label": "Change fee", "value": "None (origin US Canada PR USVI)"},
+        {"label": "Exclusion", "value": "Basic tickets"},
+        {"label": "Price difference", "value": "Applies"}
+      ],
       "sources": [
         "s2"
       ]
@@ -283,6 +296,12 @@
       "path": "online",
       "url": "https://www.delta.com/us/en/change-cancel/cancel-flight",
       "note": "Tickets booked on delta.com or the Fly Delta app can be cancelled within 24 hours of booking for a full refund with no fees. After that, any cancellation fee is deducted and the remainder is issued as an eCredit that expires one year from purchase unless the ticket terms say otherwise.",
+      "specs": [
+        {"label": "Full refund window", "value": "24 hours from booking"},
+        {"label": "Booking source", "value": "delta.com or Fly Delta app"},
+        {"label": "After 24 hours", "value": "eCredit less any cancellation fee"},
+        {"label": "eCredit validity", "value": "1 year from purchase"}
+      ],
       "sources": [
         "s3"
       ]
@@ -293,6 +312,12 @@
       "path": "mixed",
       "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
       "note": "Reports start at the airport Baggage Service Office and claims are then filed online at delta.com/bag-claim. Damage on domestic tickets must be reported within 6 hours of arrival, with listed exceptions (24 hours for tickets issued before October 8, 2025), and within 7 days for international flights.",
+      "specs": [
+        {"label": "First step", "value": "Airport Baggage Service Office"},
+        {"label": "Claim form", "value": "delta.com/bag-claim"},
+        {"label": "Damage deadline: domestic", "value": "6 hours from arrival (exceptions listed)"},
+        {"label": "Damage deadline: international", "value": "7 days"}
+      ],
       "sources": [
         "s6"
       ]
@@ -303,6 +328,12 @@
       "path": "online",
       "url": "https://www.delta.com/us/en/need-help/overview",
       "note": "Complaints can be sent through the online Comment and Complaint form or by mail. Delta's Customer Service Plan says written complaints are acknowledged within 30 days and receive a substantive response within 60 days.",
+      "specs": [
+        {"label": "Web", "value": "Comment and Complaint form"},
+        {"label": "Mail", "value": "Accepted"},
+        {"label": "Acknowledgement", "value": "30 days"},
+        {"label": "Response", "value": "60 days"}
+      ],
       "sources": [
         "s1",
         "s5"

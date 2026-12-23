@@ -24,7 +24,7 @@ const tone = kind === 'met' ? 'yes' : kind;
     <span>{label}</span>
   </span>
 ) : (
-  <span class:list={['glyph', `glyph--${tone}`, small && 'glyph--small']} data-tip-label={label}>
+  <span class:list={['glyph', `glyph--${tone}`, small && 'glyph--small']}>
     <Icon name={ICON[kind]} />
     <span class="visually-hidden">{label}</span>
   </span>
