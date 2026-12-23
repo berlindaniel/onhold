@@ -228,7 +228,7 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 
 **Key Characteristics:**
 - Descriptors only. No sentences, slogans or catchphrases on any page.
-- Three measures on every company, always in this order: Availability, Speed, Quality.
+- Three measures on every company, always in this order: Availability Score, Speed, Quality.
 - Two chart forms: a horizontal bar with its label and value above it, and one small trend graph per measure.
 - Equal columns and mirrored panels. The same rows in the same order on every company page.
 - Detail is folded. A closed company page shows measures, contact, the agent routes and report charts.
@@ -334,8 +334,8 @@ Every dropdown is one construct (owner's request, 2026-12-23): company search, p
 - **Never** use a bare `<select>` or `<datalist>`. `Select.astro` keeps the browser's select in the page for its value and for visitors without JavaScript.
 - `listbox.ts` runs the keys for the search and the selects: arrows, Enter, Escape. A select also takes Space, Home, End and typed letters.
 - `Select.astro` with `search` is a field to type in, for the company on the report form (owner's request, 2026-12-23). The list narrows with every letter, by short and full name. Only a choice from the list sets the value.
-- The search in the top bar lists logo, name and industry, and narrows while typing.
-- The index has its own search field above the industry tabs, which filters the table with every letter (owner's request, 2026-12-23).
+- The search in the top bar, on every page but the index, lists logo, name and industry, and narrows while typing.
+- The index has its search field in the Company heading, which filters the table with every letter (owner's request, 2026-12-23). As cards, that heading stays above the list.
 
 ### Quick menus (`Quick.astro`)
 Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row.
@@ -349,10 +349,10 @@ One disc for every step (`.stepdisc`): ringed ahead, filled when current, ticked
 - **Rail:** equal columns joined by a line that fills. Used by the guides and Our Methods. Names hide on phones, where the step heading carries them.
 - **Order:** a numbered list of name and one descriptor, for things that happen in a fixed sequence. `stack` for a narrow column.
 - **Report form:** a question appears when the one before it is answered. A finished step closes to its answers on one line with Edit. Continue names what is missing. After an edit it returns to the first open step, or to Send report.
-- **Our Methods:** every part keeps its address (`/method/#availability`), which opens its step. Steps out of sight are still found by the browser's search in the page. Availability shows one company's points per check.
+- **Our Methods:** every part keeps its address (`/method/#availability`), which opens its step. Steps out of sight are still found by the browser's search in the page. Availability Score shows one company's points per check.
 
 ### Trend graphs (`Trend.astro`)
-One small graph per measure: Availability, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
+One small graph per measure: Availability Score, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
 Human vs automated names both ends of its axis: More human up, More automated down.
 One range control sets every graph: 1d, 1w, 1mo (default), 6m, 1yr. Values are daily, so 1d is the day before and the latest. Pointer, touch and arrow keys choose a day on all graphs at once, and each prints its value and that date in place of the average. A graph without data on that day keeps its average. A range without data prints the last recorded value and its date. Days without data have no value: a dotted line of the same weight and colours joins the days on either side (owner's request, 2026-12-23), and the section says "Dotted line = no data". Nothing is drawn after the last recorded day. A graph with fewer than two days in range says so, such as "Record start 2026-12-23".
 Three equal columns filled from the left (owner's request, 2026-12-23), two at 960px, one at 640px. Every graph sits on white: a solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to the Daily values table and the spec close the section.

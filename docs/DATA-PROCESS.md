@@ -126,7 +126,7 @@ and have their own checks, listed under "Reports through GitHub".
    and each company's waiting reports against its published ones. It also flags emails, long numbers and links in
    comments. A maintainer runs it again with `publish <id>` or `reject <id>`; flagged reports also need
    `--flagged`.
-3. `pnpm snapshot`, meant to run once a day, writes one row per company to `company_snapshots`: Availability from the
+3. `pnpm snapshot`, meant to run once a day, writes one row per company to `company_snapshots`: Availability Score from the
    cited facts, and wait, quality, agent share and resolved rate from the published reports of the last 30 days.
    Earlier days are only changed when a published report is
    rejected later: its effect is taken out of them. Raise `SCORING_VERSION` when a scoring rule changes.
@@ -221,7 +221,7 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 
 | Score | Source | Defined in |
 | --- | --- | --- |
-| Availability, 0 to 100 (`reach` in code) | curated facts only | `reach()` in `src/lib/scoring.ts` |
+| Availability Score, 0 to 100 (`reach` in code) | curated facts only | `reach()` in `src/lib/scoring.ts` |
 | Speed, Quality | reports, or sample reports | `measures()` in `src/lib/measures.ts` |
 | What answers first | curated facts only | `frontDoor()` |
 | Ratings and report figures | reports, or sample reports | `reportStats()` |
