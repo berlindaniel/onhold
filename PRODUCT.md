@@ -34,7 +34,7 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 
 Every company carries the same three measures: **Availability** (cited facts), **Speed** and **Quality** (consumer reports).
 
-**Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. It guides decisions and is not printed on the site: the owner retired slogans and mission lines from the pages on 2026-12-23.
+**Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. The owner's landing headline, set 2026-12-23: "Hold brands accountable for their customer service", with an intro paragraph under it in their words. No other page carries slogans or mission lines.
 
 Success means a visitor can decide how to contact a company, or whether to pick that brand, within a minute, and trusts the numbers because each one shows where it came from.
 
