@@ -69,7 +69,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
       <p class="overall__figure">
         <span class="num overall__mean">{stats.overall.mean!.toFixed(1)}</span>
         <span class="overall__of">of 5</span>
-        <Pips value={stats.overall.mean} label="Overall rating" large tone={tag ? 'var(--bone-2)' : undefined} />
+        <Pips value={stats.overall.mean} label="Overall rating" large tone={tag ? 'var(--ink-2)' : undefined} />
       </p>
       <p class="overall__n">{stats.n} {noun}</p>
       <ol class="histo" aria-label="How many reports gave each overall rating" data-tipgroup>
@@ -124,7 +124,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
           </li>
         ))}
       </ul>
-      <p class="chartnote">Brighter is better. The count is how many rated it.</p>
+      <p class="chartnote">Darker is better. The count is how many rated it.</p>
     </div>
   </div>
 
@@ -232,12 +232,12 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
                 <td data-v={row.n}>
                   <span class="cellbar">
                     <span class="num">{row.n}</span>
-                    <span class="rail rail--thin" style={`--value:${(row.n / mostReports) * 100}; --fill: var(--bone-3)`}></span>
+                    <span class="rail rail--thin" style={`--value:${(row.n / mostReports) * 100}; --fill: var(--ink-3)`}></span>
                   </span>
                 </td>
                 <td data-v={row.mean ?? ''}>
                   {row.mean === null ? <span class="dim">Too few</span> : (
-                    <span class="cellrate"><span class="num">{row.mean.toFixed(1)}</span><Pips value={row.mean} label={`${row.name} rating`} tone={tag ? 'var(--bone-2)' : undefined} /></span>
+                    <span class="cellrate"><span class="num">{row.mean.toFixed(1)}</span><Pips value={row.mean} label={`${row.name} rating`} tone={tag ? 'var(--ink-2)' : undefined} /></span>
                   )}
                 </td>
                 <td data-v={row.resolvedRate === null ? '' : Math.round(row.resolvedRate * 100)}>
@@ -273,7 +273,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
   }
   .chartnote {
     max-width: 70ch;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
   }
 
@@ -284,6 +284,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     align-items: start;
   }
   .overall__figure {
+    margin-top: var(--s-3);
     display: flex;
     align-items: baseline;
     gap: 10px;
@@ -294,20 +295,20 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
   }
   .overall__of {
     margin-right: 6px;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-lead);
   }
   .overall__figure :global(.pips) {
     align-self: center;
   }
   .overall__n {
-    margin-top: 4px;
-    color: var(--bone-2);
+    margin-top: 10px;
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .histo {
     display: grid;
-    gap: 2px;
+    gap: 8px;
     margin-top: var(--s-4);
   }
   .histo__row {
@@ -321,7 +322,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     font-size: var(--t-small);
   }
   .histo__star {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-weight: 700;
   }
   .histo__track {
@@ -351,7 +352,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
   }
   .ramp li {
@@ -380,7 +381,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     font-size: var(--t-lead);
   }
   .dim-row__n {
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
     text-align: right;
   }
@@ -408,9 +409,9 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
   .keyrow {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px var(--s-5);
-    margin-top: 10px;
-    color: var(--bone-2);
+    gap: 10px var(--s-5);
+    margin-top: 18px;
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .keyrow li {
@@ -419,7 +420,7 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     gap: 8px;
   }
   .keyrow__note {
-    color: var(--bone-3);
+    color: var(--ink-3);
   }
   .tiles {
     display: grid;
@@ -427,12 +428,12 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     gap: var(--s-4);
   }
   .tiles dt {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
     line-height: 1.3;
   }
   .tiles dd {
-    margin-top: 2px;
+    margin-top: 8px;
     font-size: var(--t-h2);
   }
   .tiles__unit {
@@ -442,11 +443,11 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
   .plots {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--s-4) var(--s-7);
+    gap: var(--s-5) var(--s-7);
     align-items: start;
   }
   .plots :global(.sub) {
-    margin-bottom: var(--s-2);
+    margin-bottom: var(--s-3);
   }
   .keyrow--plots {
     grid-column: 1 / -1;
@@ -456,28 +457,28 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     width: 11px;
     height: 11px;
     flex: none;
-    border: 1.5px solid var(--bone-2);
-    background: var(--bone-2);
+    border: 1.5px solid var(--ink-2);
+    background: var(--ink-2);
   }
   .dotkey--circle {
     border-radius: 50%;
-    border-color: var(--person);
+    border-color: var(--ink);
     background: var(--person);
   }
   .dotkey--diamond {
     width: 10px;
     height: 10px;
     border-radius: 2px;
-    border-color: var(--ai);
-    background: var(--ai);
+    border-color: var(--ink);
+    background: var(--ink);
     rotate: 45deg;
   }
   .dotkey--plain {
-    border-color: var(--bone-2);
-    background: var(--bone-2);
+    border-color: var(--ink-2);
+    background: var(--ink-2);
   }
   .dotkey--partial {
-    background: repeating-linear-gradient(90deg, var(--bone-2) 0 2px, transparent 2px 4px);
+    background: repeating-linear-gradient(90deg, var(--ink-2) 0 2px, transparent 2px 4px);
   }
   .dotkey--unresolved {
     background: none;
@@ -486,13 +487,13 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     width: 22px;
     height: 11px;
     border-radius: 4px;
-    background: color-mix(in oklab, var(--bone-3) 22%, transparent);
+    background: color-mix(in oklab, var(--ink-3) 22%, transparent);
   }
 
   .breakdowns {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4) var(--s-7);
+    gap: var(--s-5) var(--s-6);
     align-items: start;
   }
   .breakdowns :global(.sub) {
@@ -512,14 +513,14 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
   }
   .breakdown :global(tbody th),
   .breakdown :global(tbody td) {
-    padding-block: 12px;
+    padding-block: 18px;
   }
   .cellbar {
     display: grid;
     grid-template-columns: 4ch minmax(0, 1fr);
     align-items: center;
-    gap: 10px;
-    min-width: 96px;
+    gap: 8px;
+    min-width: 84px;
   }
   .cellrate {
     display: inline-flex;
@@ -527,7 +528,13 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     gap: 8px;
   }
 
-  @media (max-width: 1100px) {
+  @media (min-width: 561px) {
+    .breakdown :global(thead th:not(:first-child, :last-child)),
+    .breakdown :global(tbody td:not(:last-child)) {
+      padding-inline: 10px;
+    }
+  }
+  @media (max-width: 1280px) {
     .breakdowns {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -560,20 +567,25 @@ const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => ro
     .breakdown :global(thead th),
     .breakdown :global(tbody th),
     .breakdown :global(tbody td) {
-      padding-inline: 6px;
+      padding-inline: 4px;
+      font-size: var(--t-micro);
     }
     .breakdown :global(thead th:first-child),
     .breakdown :global(tbody tr > :first-child) {
-      padding-left: 16px;
+      padding-left: 12px;
     }
     .breakdown :global(thead th:last-child),
     .breakdown :global(tbody tr > :last-child) {
       padding-right: 12px;
     }
     .breakdown :global(.sorthead) {
-      gap: 4px;
-      margin-inline: -6px;
-      padding-inline: 6px;
+      gap: 3px;
+      margin-inline: -5px;
+      padding-inline: 5px;
+    }
+    /* no room for idle sort arrows; the sorted column keeps its own */
+    .breakdown :global(th:not([aria-sort="ascending"], [aria-sort="descending"]) .sorthead::after) {
+      display: none;
     }
     .cellbar {
       grid-template-columns: 4ch;

@@ -32,8 +32,8 @@ interface Props {
   axisTitle?: string;
 }
 const { dots, bands, max, ticks, reference = null, span = null, label, bandTitle, axisTitle } = Astro.props;
-const BAND = 38;
-const NUDGE = [0, -9, 9, -4.5, 4.5, -13, 13];
+const BAND = 46;
+const NUDGE = [0, -10, 10, -5, 5, -15, 15];
 
 // Nudge marks that share a spot: same band, x within about a mark's width of each other.
 const seen = new Map<string, number>();
@@ -100,13 +100,13 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
   }
   /* the first row holds the band title and leaves room for a reference label */
   .dots__title {
-    height: 22px;
-    color: var(--bone-3);
+    height: 28px;
+    color: var(--ink-3);
     font-size: var(--t-micro);
     white-space: nowrap;
   }
   .dots__bands {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     line-height: 1.15;
   }
@@ -117,8 +117,8 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
   }
   .dots__plot {
     position: relative;
-    border-left: 1px solid var(--ink-3);
-    border-bottom: 1px solid var(--ink-3);
+    border-left: 1px solid var(--paper-3);
+    border-bottom: 1px solid var(--paper-3);
   }
   .dots__rule {
     position: absolute;
@@ -134,12 +134,12 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
     position: absolute;
     inset-block: 0;
     border-radius: 8px;
-    background: color-mix(in oklab, var(--bone-3) 14%, transparent);
+    background: color-mix(in oklab, var(--ink-3) 14%, transparent);
   }
   .dots__ref {
     position: absolute;
     inset-block: -6px 0;
-    border-left: 1.5px dashed var(--bone-2);
+    border-left: 1.5px dashed var(--ink-2);
   }
   .dots__reflabel {
     position: absolute;
@@ -147,15 +147,15 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
     left: 0;
     translate: -50% 0;
     padding-bottom: 2px;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     white-space: nowrap;
   }
   .dots__ticks {
     grid-column: 2;
     position: relative;
-    height: 22px;
-    color: var(--bone-3);
+    height: 34px;
+    color: var(--ink-3);
     font-size: var(--t-micro);
   }
   .dots__ticks li {
@@ -167,7 +167,7 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
   }
   .dots__axis {
     grid-column: 2;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
     text-align: center;
   }
@@ -184,15 +184,15 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
     width: 11px;
     height: 11px;
     margin: -5.5px 0 0 -5.5px;
-    border: 1.5px solid var(--tone);
+    border: 1.5px solid var(--ink);
     border-radius: 50%;
     background: var(--tone);
     /* a ring in the surface colour keeps touching marks apart */
-    box-shadow: 0 0 0 2px var(--ink-1);
+    box-shadow: 0 0 0 2px var(--paper-0);
     cursor: pointer;
   }
   .dot--diamond {
-    --tone: var(--ai);
+    --tone: var(--ink);
     width: 10px;
     height: 10px;
     margin: -5px 0 0 -5px;
@@ -200,10 +200,10 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
     rotate: 45deg;
   }
   .dot--partial {
-    background: repeating-linear-gradient(90deg, var(--tone) 0 2px, var(--ink-1) 2px 4px);
+    background: repeating-linear-gradient(90deg, var(--tone) 0 2px, var(--paper-0) 2px 4px);
   }
   .dot--unresolved {
-    background: var(--ink-1);
+    background: var(--paper-0);
   }
   /* the target is bigger than the mark */
   .dot::after {
@@ -215,7 +215,7 @@ const pct = (at: number) => `${Math.min(100, (at / max) * 100).toFixed(2)}%`;
   .dot.is-tipped,
   .dot.is-linked {
     z-index: 2;
-    outline: 1.5px solid var(--bone);
+    outline: 1.5px solid var(--ink);
     outline-offset: 2px;
   }
   .dot[hidden] {

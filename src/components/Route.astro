@@ -42,23 +42,23 @@ const ICON = { you: 'you', person: 'person', menu: 'menu', ai: 'ai', unknown: 'u
     position: relative;
     display: grid;
     justify-items: start;
-    gap: 8px;
-    padding-right: 12px;
+    gap: 12px;
+    padding-right: 16px;
     min-width: 0;
   }
   /* the leg into this stop: drawn from the previous glyph's right edge */
   .route__stop[data-leg]::before {
     content: "";
     position: absolute;
-    top: 16.5px;
+    top: 18.5px;
     right: calc(100% + 6px);
-    width: calc(100% - 48px);
+    width: calc(100% - 52px);
     height: 3px;
     border-radius: 2px;
-    background: var(--soft, var(--bone-3));
+    background: var(--soft, var(--ink-3));
   }
   .route__stop[data-leg="dashed"]::before {
-    background: repeating-linear-gradient(90deg, var(--soft, var(--bone-3)) 0 6px, transparent 6px 12px);
+    background: repeating-linear-gradient(90deg, var(--soft, var(--ink-3)) 0 6px, transparent 6px 12px);
   }
   .route__label {
     font-size: var(--t-small);
@@ -66,15 +66,27 @@ const ICON = { you: 'you', person: 'person', menu: 'menu', ai: 'ai', unknown: 'u
     line-height: 1.25;
   }
   .route__sub {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     line-height: 1.35;
   }
   .route__note {
     margin-top: 12px;
     max-width: 52ch;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     line-height: 1.45;
+  }
+
+  @media (max-width: 360px) {
+    .route__stop {
+      padding-right: 6px;
+    }
+    .route__label,
+    .route__sub {
+      font-size: var(--t-micro);
+      hyphens: auto;
+      overflow-wrap: break-word;
+    }
   }
 </style>

@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
 import Guide from '../../components/Guide.astro';
 import Icon from '../../components/Icon.astro';
+import Logo from '../../components/Logo.astro';
 import LineStatus from '../../components/LineStatus.astro';
 import MiniWeek from '../../components/MiniWeek.astro';
 import Pips from '../../components/Pips.astro';
@@ -158,7 +159,7 @@ const tallies = cfpb
     ].filter((group) => group.rows.length > 0)
   : [];
 
-/** A card takes its hue from what answers first; with no source, or no channel, it takes none. */
+/** A card is washed yellow when a person answers first; otherwise it stays neutral. */
 const flavor = (door: string) => (door === 'person' || door === 'menu' || door === 'ai' ? door : door === 'unknown' ? 'unknown' : 'plain');
 const stats = c.stats;
 const pagesRead = c.verification.pagesRead;
@@ -195,7 +196,10 @@ const sections = [
 
     <header class="hero">
       <div class="hero__head">
-        <h1>{f.name}</h1>
+        <div class="hero__name">
+          <Logo slug={f.slug} name={f.shortName} large />
+          <h1>{f.name}</h1>
+        </div>
         {f.coverageNote && <p class="hero__coverage"><Glyph kind="unknown" label="Limited coverage" small /> <span>{f.coverageNote}</span></p>}
       </div>
 
@@ -640,7 +644,7 @@ const sections = [
                       <span class="bar__label">{peer.self ? peer.name : <a href={href(`/c/${peer.slug}/#record`)}>{peer.name}</a>}</span>
                       <span
                         class="rail rail--thin mark"
-                        style={`--value:${peer.rate * 100}; --fill:${peer.self ? 'var(--bone)' : 'var(--bone-3)'}`}
+                        style={`--value:${peer.rate * 100}; --fill:${peer.self ? 'var(--ink)' : 'var(--ink-3)'}`}
                         tabindex={i === 0 ? 0 : -1}
                         data-tip={pct(peer.rate, 1)}
                         data-tip-label={`${peer.name}: closed with relief`}
@@ -832,23 +836,28 @@ const sections = [
   .crumbs {
     display: flex;
     gap: 8px;
-    padding-top: var(--s-5);
-    color: var(--bone-3);
+    padding-top: var(--s-4);
+    color: var(--ink-3);
     font-size: var(--t-small);
   }
   .crumbs a {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
 
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 400px;
+    grid-template-columns: minmax(0, 1fr) 420px;
     gap: var(--s-4);
-    padding-block: var(--s-4) var(--s-7);
+    padding-block: var(--s-5) var(--s-7);
   }
   .hero__head {
     grid-column: 1 / -1;
     margin-bottom: var(--s-4);
+  }
+  .hero__name {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
   }
   .hero h1 {
     font-size: var(--t-display);
@@ -861,10 +870,10 @@ const sections = [
     align-items: start;
     margin-top: var(--s-4);
     max-width: 62ch;
-    padding: 14px 18px;
-    border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+    padding: 20px 24px;
+    border: 1.5px dashed color-mix(in oklab, var(--ink-3) 70%, transparent);
     border-radius: var(--r-well);
-    color: var(--bone);
+    color: var(--ink);
     font-size: var(--t-small);
     line-height: 1.45;
   }
@@ -876,7 +885,7 @@ const sections = [
     padding: var(--s-6);
   }
   .call__reach {
-    margin-block: calc(-1 * var(--s-2)) var(--s-6);
+    margin-block: 0 var(--s-6);
     max-width: 60ch;
     font-size: var(--t-small);
     line-height: 1.7;
@@ -890,8 +899,8 @@ const sections = [
     flex-wrap: wrap;
     align-items: center;
     align-self: flex-start;
-    gap: 6px 10px;
-    margin-block: calc(-1 * var(--s-2)) var(--s-6);
+    gap: 8px 14px;
+    margin-block: 0 var(--s-6);
     font-size: var(--t-small);
     font-weight: 700;
     text-decoration: none;
@@ -917,13 +926,15 @@ const sections = [
   }
   .call__number {
     align-self: flex-start;
-    margin-top: var(--s-1);
-    font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4rem);
+    margin-top: var(--s-2);
+    font-size: clamp(1.875rem, 12.8vw - 0.625rem, 4rem);
     line-height: 1.1;
     text-decoration: none;
   }
   .call__number:hover {
-    color: var(--person);
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.12em;
   }
   .call__vanity {
     font-size: var(--t-small);
@@ -960,7 +971,7 @@ const sections = [
   }
   .routes {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
     gap: var(--s-6);
     margin-top: auto;
     padding-top: var(--s-2);
@@ -986,7 +997,7 @@ const sections = [
     padding: var(--s-6);
   }
   .reachcard__title {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-body);
     font-weight: 700;
     letter-spacing: 0;
@@ -995,22 +1006,22 @@ const sections = [
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: var(--s-4);
+    margin-block: var(--s-2) var(--s-4);
   }
   .reachcard__score .num {
     font-size: 4.5rem;
     line-height: 1.05;
   }
   .reachcard__of {
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-lead);
   }
   .reachkey {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px var(--s-4);
+    gap: 8px var(--s-4);
     margin-top: var(--s-4);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
   }
   .reachkey li {
@@ -1019,52 +1030,52 @@ const sections = [
     gap: 7px;
   }
   .reachkey .num {
-    color: var(--bone);
+    color: var(--ink);
   }
   .reachkey__swatch {
     width: 18px;
     height: 10px;
     border-radius: var(--r-pill);
-    background: var(--ink-3);
+    background: var(--paper-3);
   }
   .reachkey__swatch--met {
-    background: var(--bone);
+    background: var(--ink);
   }
   .reachkey__swatch--open {
     background: var(--hatch);
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
   }
   .checks {
     display: grid;
-    gap: 2px;
+    gap: 6px;
     margin: var(--s-5) -12px 0;
   }
   .check {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 12px;
+    gap: 14px;
     align-items: center;
-    padding: 7px 12px;
+    padding: 9px 12px;
     border-radius: var(--r-pill);
     font-size: var(--t-small);
     transition: background-color 160ms var(--ease-out);
   }
   .check:hover,
   .check:global(.is-hot) {
-    background: var(--ink-2);
+    background: var(--paper-2);
   }
   .check__label {
     font-weight: 700;
     line-height: 1.3;
   }
   .reachcard :global(.reachbar__seg.is-hot) {
-    outline: 2px solid var(--bone);
+    outline: 2px solid var(--ink);
     outline-offset: 2px;
   }
   .reachcard__link {
     display: inline-block;
     margin-top: var(--s-4);
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-small);
   }
 
@@ -1082,13 +1093,13 @@ const sections = [
     transition: background-color 160ms var(--ease-out);
   }
   .ratecard:hover {
-    background-color: var(--ink-2);
+    background-color: var(--paper-2);
   }
   .ratecard__title {
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-weight: 700;
   }
   .ratecard__figure {
@@ -1105,14 +1116,14 @@ const sections = [
     line-height: 1.1;
   }
   .ratecard__of {
-    color: var(--bone-3);
+    color: var(--ink-3);
   }
   .ratecard__n {
     display: flex;
     align-items: center;
     gap: 4px;
     margin-left: auto;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .ratecard__n :global(svg) {
@@ -1128,29 +1139,33 @@ const sections = [
   }
   .subnav__inner {
     display: flex;
-    gap: 2px;
+    gap: 4px;
     width: fit-content;
     max-width: calc(100% - 2 * var(--s-6));
-    padding: 4px;
+    padding: 6px;
     border-radius: var(--r-pill);
-    background: var(--ink-2);
-    box-shadow: 0 8px 24px rgb(2 5 14 / 0.45);
+    background: var(--ink);
+    box-shadow: 0 8px 24px rgb(20 19 15 / 0.2);
     overflow-x: auto;
     scrollbar-width: none;
   }
   .subnav a {
     flex: none;
-    padding: 9px 16px;
+    padding: 10px 18px;
     border-radius: var(--r-pill);
-    color: var(--bone-2);
+    color: var(--paper-3);
     font-size: var(--t-small);
     font-weight: 700;
     text-decoration: none;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
   .subnav a:hover {
-    background: var(--ink-3);
-    color: var(--bone);
+    background: var(--ink-2);
+    color: var(--paper-0);
+  }
+  .subnav a:focus-visible {
+    outline-color: var(--person);
+    outline-offset: -2px;
   }
 
   .sections > section {
@@ -1182,7 +1197,7 @@ const sections = [
   .split {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--s-5);
+    gap: var(--s-4);
     align-items: start;
   }
   .split--even {
@@ -1195,8 +1210,8 @@ const sections = [
     min-width: 30px;
     padding: 2px 10px;
     border-radius: var(--r-pill);
-    background: var(--ink-2);
-    color: var(--bone-2);
+    background: var(--paper-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
     font-weight: 700;
     text-align: center;
@@ -1220,7 +1235,7 @@ const sections = [
   .chartnote {
     max-width: 70ch;
     margin-top: var(--s-4);
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
   }
   .blank {
@@ -1229,13 +1244,13 @@ const sections = [
     gap: 6px 14px;
     padding: var(--s-5) var(--s-6);
     border-radius: var(--r-panel);
-    background: var(--ink-1);
-    color: var(--bone-2);
+    background: var(--paper-1);
+    color: var(--ink-2);
     font-weight: 700;
   }
   /* a longer remark, folded away until asked for */
   .more {
-    margin-top: 8px;
+    margin-top: 14px;
     font-size: var(--t-small);
     font-weight: 500;
   }
@@ -1243,11 +1258,11 @@ const sections = [
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    min-height: 28px;
-    padding: 0 12px;
+    min-height: 34px;
+    padding: 0 16px;
     border-radius: var(--r-pill);
-    background: var(--ink-2);
-    color: var(--bone-2);
+    background: var(--paper-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     font-weight: 700;
     cursor: pointer;
@@ -1272,17 +1287,17 @@ const sections = [
     rotate: 225deg;
   }
   .more summary:hover {
-    background: var(--ink-3);
-    color: var(--bone);
+    background: var(--paper-3);
+    color: var(--ink);
   }
   .more p {
     max-width: 60ch;
-    margin-top: 8px;
-    color: var(--bone-2);
+    margin-top: 14px;
+    color: var(--ink-2);
     line-height: 1.5;
   }
   [data-flavor] .more summary {
-    background: color-mix(in oklab, var(--tone) 16%, var(--ink-2));
+    background: var(--chip);
     color: var(--soft);
   }
   [data-flavor] .more p {
@@ -1293,7 +1308,7 @@ const sections = [
   .linetable tbody th,
   .linetable tbody td {
     vertical-align: top;
-    padding-block: 20px;
+    padding-block: 28px;
   }
   .lt-line {
     width: 31%;
@@ -1310,20 +1325,19 @@ const sections = [
     font-weight: 800;
   }
   .lt-label :global(.tag) {
-    margin-left: 4px;
     vertical-align: 0.1em;
   }
   .lt-tags {
     display: block;
-    margin-top: 2px;
-    color: var(--bone-3);
+    margin-top: 8px;
+    color: var(--ink-3);
     font-size: var(--t-micro);
   }
   .lt-route {
     display: block;
-    margin-top: 10px;
+    margin-top: 16px;
     max-width: 46ch;
-    color: var(--bone);
+    color: var(--ink);
     font-size: var(--t-small);
     line-height: 1.6;
   }
@@ -1338,7 +1352,7 @@ const sections = [
     text-decoration: none;
   }
   .lt-tel:hover {
-    color: var(--person);
+    text-decoration: underline;
   }
   .lt-seen {
     display: inline-grid;
@@ -1347,7 +1361,7 @@ const sections = [
     height: 24px;
     margin-left: 4px;
     border-radius: 50%;
-    color: var(--bone-3);
+    color: var(--ink-3);
     vertical-align: -5px;
   }
   .lt-seen :global(svg) {
@@ -1414,7 +1428,7 @@ const sections = [
     gap: 6px;
   }
   [data-flavor] .chips .tag {
-    background: color-mix(in oklab, var(--tone) 16%, var(--ink-2));
+    background: var(--chip);
     color: var(--soft);
   }
   .chatcard > .more {
@@ -1430,28 +1444,28 @@ const sections = [
   }
   .ct-value {
     margin-left: 8px;
-    color: var(--bone);
+    color: var(--ink);
     font-weight: 700;
   }
   .ct-staff {
     white-space: nowrap;
   }
 
-  /* who answers first: three seats. A seat a channel lands in lights up in its hue and carries the channel. */
+  /* who answers first: three seats. A seat a channel lands in is filled and carries the channel. */
   .zones {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--s-3);
   }
   .zone {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px 12px;
-    min-height: 56px;
-    padding: 10px 24px 10px 10px;
+    min-height: 68px;
+    padding: 14px 28px 14px 14px;
     border-radius: var(--r-pill);
-    color: var(--bone-3);
+    color: var(--ink-3);
   }
   .zone :global(.door) {
     font-size: var(--t-body);
@@ -1460,8 +1474,8 @@ const sections = [
     opacity: 0.45;
   }
   .zone--on {
-    padding-right: 10px;
-    color: var(--bone);
+    padding-right: 14px;
+    color: var(--ink);
   }
   .zone__pin {
     display: inline-flex;
@@ -1470,8 +1484,8 @@ const sections = [
     min-height: 36px;
     padding: 0 14px;
     border-radius: var(--r-pill);
-    background: var(--bone);
-    color: var(--ink-0);
+    background: var(--ink);
+    color: var(--paper-0);
     font-size: var(--t-small);
     font-weight: 800;
   }
@@ -1492,13 +1506,13 @@ const sections = [
 
   /* dated statements on a time axis, then the same statements as a list */
   .years {
-    padding: 28px 10px 0;
+    padding: 40px 10px 0;
   }
   .years__track {
     position: relative;
     height: 4px;
     border-radius: var(--r-pill);
-    background: var(--ink-3);
+    background: var(--paper-3);
   }
   /* ticks and the "checked" marker are small filled bars on the axis */
   .years__tick {
@@ -1507,7 +1521,7 @@ const sections = [
     width: 2px;
     height: 6px;
     border-radius: 1px;
-    background: var(--ink-3);
+    background: var(--paper-3);
   }
   .years__now {
     position: absolute;
@@ -1517,12 +1531,13 @@ const sections = [
     margin-left: -1.5px;
     border-radius: 2px;
     background: var(--person);
+    box-shadow: 0 0 0 1.5px var(--ink);
   }
   .years__now span {
     position: absolute;
-    bottom: 100%;
+    bottom: calc(100% + 6px);
     right: 0;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     line-height: 1.4;
   }
@@ -1533,8 +1548,8 @@ const sections = [
     height: 14px;
     margin: -7px 0 0 -7px;
     border-radius: 50%;
-    background: var(--bone);
-    box-shadow: 0 0 0 3px var(--ink-0);
+    background: var(--ink);
+    box-shadow: 0 0 0 3px var(--paper-0);
   }
   .years__dot::after {
     content: "";
@@ -1545,7 +1560,7 @@ const sections = [
   .years__labels {
     position: relative;
     height: 30px;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
     font-weight: 700;
   }
@@ -1555,38 +1570,38 @@ const sections = [
     padding-left: 6px;
   }
   .statements {
-    margin-top: var(--s-3);
+    margin-top: var(--s-4);
   }
   .timeline {
     display: grid;
-    gap: 6px;
+    gap: 12px;
     margin-top: var(--s-3);
   }
   .timeline__item {
     display: grid;
     grid-template-columns: 92px minmax(0, 1fr);
     gap: var(--s-4);
-    padding: 16px 24px;
+    padding: 24px 30px;
     border-radius: var(--r-row);
-    background: var(--ink-1);
+    background: var(--paper-1);
     font-size: var(--t-small);
     scroll-margin-top: 90px;
   }
   .timeline__item:target {
-    background: var(--ink-2);
+    background: var(--paper-2);
   }
   .timeline__item p {
     max-width: none;
     margin-top: 0;
   }
   .timeline__date {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
 
   /* tasks */
   .tasktable tbody th,
   .tasktable tbody td {
-    padding-block: 18px;
+    padding-block: 26px;
   }
   .tt-task {
     width: 44%;
@@ -1600,7 +1615,7 @@ const sections = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px var(--s-4);
+    gap: 10px var(--s-4);
   }
   /* three steps from self-service to needing a person; the lit step is where this request sits */
   .track {
@@ -1612,16 +1627,16 @@ const sections = [
   .track i {
     height: 10px;
     border-radius: var(--r-pill);
-    background: var(--ink-3);
+    background: var(--paper-3);
   }
   .track[data-path="online"] i:nth-child(1),
   .track[data-path="mixed"] i:nth-child(2),
   .track[data-path="contact"] i:nth-child(3) {
-    background: var(--bone);
+    background: var(--ink);
   }
   .track[data-path="unknown"] i {
     background: var(--hatch);
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
   }
   .tt-start {
     text-align: right;
@@ -1631,9 +1646,9 @@ const sections = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2) var(--s-5);
-    margin-top: var(--s-4);
-    padding-inline: 24px;
-    color: var(--bone-3);
+    margin-top: var(--s-5);
+    padding-inline: 30px;
+    color: var(--ink-3);
     font-size: var(--t-micro);
   }
   .trackkey li {
@@ -1648,14 +1663,14 @@ const sections = [
     justify-content: space-between;
     gap: var(--s-3) var(--s-5);
     margin-top: var(--s-6);
-    padding: 16px 16px 16px 24px;
+    padding: 24px 24px 24px 30px;
     border-radius: var(--r-row);
-    background: var(--ink-1);
-    color: var(--bone-2);
+    background: var(--paper-1);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .escalate strong {
-    color: var(--bone);
+    color: var(--ink);
   }
 
   /* public record */
@@ -1667,11 +1682,11 @@ const sections = [
     flex-wrap: wrap;
     align-items: center;
     gap: 8px var(--s-3);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .record__source > span:first-child {
-    color: var(--bone);
+    color: var(--ink);
     font-size: var(--t-h3);
     font-weight: 800;
   }
@@ -1695,17 +1710,17 @@ const sections = [
     border-radius: var(--r-well);
   }
   .figures dt {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .figures dd.num {
-    margin-top: 2px;
+    margin-top: 8px;
     font-size: var(--t-h1);
     line-height: 1.15;
   }
   .record + .record,
   .record + .survey {
-    margin-top: var(--s-5);
+    margin-top: var(--s-6);
   }
   .record__note {
     margin-top: var(--s-4);
@@ -1716,7 +1731,7 @@ const sections = [
   }
   .closedkey {
     display: grid;
-    gap: 8px;
+    gap: 14px;
     margin-top: var(--s-4);
     font-size: var(--t-small);
   }
@@ -1725,15 +1740,15 @@ const sections = [
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 10px;
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .closedkey .num {
-    color: var(--bone);
+    color: var(--ink);
   }
 
   .bars {
     display: grid;
-    gap: 12px;
+    gap: 20px;
   }
   .bar {
     display: grid;
@@ -1743,7 +1758,7 @@ const sections = [
     font-size: var(--t-small);
   }
   .bar__label {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .bar__count {
     text-align: right;
@@ -1753,11 +1768,11 @@ const sections = [
     grid-template-columns: 9em minmax(0, 1fr) 6ch;
   }
   .bar--self .bar__label {
-    color: var(--bone);
+    color: var(--ink);
     font-weight: 800;
   }
   .bars--peers .bar:not(.bar--self) .bar__count {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-weight: 700;
   }
 
@@ -1770,12 +1785,12 @@ const sections = [
     gap: var(--s-5);
   }
   .bench {
-    padding: var(--s-5) var(--s-6);
+    padding: var(--s-5);
     border-radius: var(--r-panel);
-    background: var(--ink-1);
+    background: var(--paper-1);
   }
   .bench__label {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .bench__value .num {
@@ -1784,7 +1799,7 @@ const sections = [
   }
   .bench__rail {
     position: relative;
-    margin-top: 8px;
+    margin-top: 18px;
     padding-bottom: 26px;
   }
   .bench__avg {
@@ -1794,15 +1809,15 @@ const sections = [
     height: 18px;
     margin-left: -1.5px;
     border-radius: 2px;
-    background: var(--bone-2);
-    box-shadow: 0 0 0 2px var(--ink-1);
+    background: var(--ink-2);
+    box-shadow: 0 0 0 2px var(--paper-1);
   }
   .bench__avg-label {
     position: absolute;
     top: 22px;
     left: 50%;
     translate: -50% 0;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     white-space: nowrap;
   }
@@ -1818,7 +1833,7 @@ const sections = [
   .sources {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px var(--s-5);
+    gap: 12px var(--s-6);
     margin-top: var(--s-5);
   }
   .source {
@@ -1833,7 +1848,7 @@ const sections = [
     scroll-margin-top: 90px;
   }
   .source:target {
-    background: var(--ink-2);
+    background: var(--paper-2);
   }
   .source a {
     font-weight: 700;
@@ -1841,17 +1856,17 @@ const sections = [
   }
   .source__meta {
     display: block;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
   }
 
-  @media (max-width: 1000px) {
+  @media (max-width: 1120px) {
     .hero {
       grid-template-columns: minmax(0, 1fr);
     }
   }
   /* Below the width the capsule rows need, every row opens into a card. */
-  @media (max-width: 1040px) {
+  @media (max-width: 1260px) {
     .cardtable,
     .cardtable tbody {
       display: block;
@@ -1862,11 +1877,11 @@ const sections = [
     .cardtable tbody tr {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px var(--s-4);
-      margin-bottom: 10px;
-      padding: var(--s-5);
+      gap: 24px var(--s-4);
+      margin-bottom: 16px;
+      padding: 28px var(--s-5);
       border-radius: var(--r-panel);
-      background: var(--ink-1);
+      background: var(--paper-1);
     }
     .cardtable tbody th,
     .cardtable tbody td {
@@ -1879,8 +1894,8 @@ const sections = [
     .cardtable td[data-label]::before {
       content: attr(data-label);
       display: block;
-      margin-bottom: 4px;
-      color: var(--bone-3);
+      margin-bottom: 8px;
+      color: var(--ink-3);
       font-size: var(--t-micro);
     }
     .lt-line,
@@ -1894,8 +1909,19 @@ const sections = [
     .lt-tel {
       font-size: var(--t-h2);
     }
+    .lt-now,
+    .lt-door {
+      min-width: 0;
+    }
+    .cardtable :global(.status) {
+      white-space: normal;
+    }
+    .lt-number {
+      white-space: normal;
+    }
     .lt-weekcell {
       flex-wrap: wrap;
+      white-space: normal;
       gap: 6px 12px;
     }
     .tt-start {
@@ -1913,6 +1939,18 @@ const sections = [
     }
   }
   @media (max-width: 760px) {
+    .facts__week {
+      flex-wrap: wrap;
+    }
+    .escalate .btn,
+    .tt-start .btn {
+      max-width: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    .escalate {
+      padding: 24px;
+    }
     .hero h1 {
       font-size: var(--t-h1);
     }
@@ -1968,6 +2006,12 @@ const sections = [
     .source {
       margin-inline: 0;
       padding-inline: 0;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .record .figures {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

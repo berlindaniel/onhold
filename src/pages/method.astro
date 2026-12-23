@@ -354,21 +354,21 @@ const toc = [
     display: block;
     padding: 7px 14px;
     border-radius: var(--r-pill);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-weight: 700;
     text-decoration: none;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
   .doc__toc a:hover {
-    background: var(--ink-1);
-    color: var(--bone);
+    background: var(--paper-1);
+    color: var(--ink);
   }
   .doc__body {
     max-width: 72ch;
   }
   .lead {
     margin-top: var(--s-3);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-lead);
   }
   .doc__body section {
@@ -380,54 +380,54 @@ const toc = [
   }
   .doc__body section p,
   .doc__body section li {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .doc__body h3 {
     font-size: var(--t-body);
-    color: var(--bone);
+    color: var(--ink);
   }
 
   .defs {
     display: grid;
-    gap: 6px;
+    gap: 12px;
   }
   .defs > div {
     display: grid;
     grid-template-columns: 120px minmax(0, 1fr);
     gap: var(--s-4);
-    padding: 20px 24px;
+    padding: 26px 30px;
     border-radius: var(--r-row);
-    background: var(--ink-1);
+    background: var(--paper-1);
   }
   .defs dt {
     font-weight: 700;
   }
   .defs dd {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
 
   /* the order of routes in a guide: capsule rows, rank first */
   .tiers {
     display: grid;
-    gap: 6px;
+    gap: 12px;
   }
   .tiers li {
     display: grid;
     grid-template-columns: 2ch 190px minmax(0, 1fr);
     gap: var(--s-4);
     align-items: baseline;
-    padding: 16px 24px;
+    padding: 22px 30px;
     border-radius: var(--r-row);
-    background: var(--ink-1);
+    background: var(--paper-1);
   }
   .tiers__rank {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .tiers__label {
     font-weight: 700;
   }
   .tiers__rule {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   @media (max-width: 640px) {
     .tiers li {
@@ -447,18 +447,18 @@ const toc = [
     width: 100%;
     min-width: 520px;
     border-collapse: separate;
-    border-spacing: 0 6px;
+    border-spacing: 0 12px;
     font-size: var(--t-small);
   }
   .rubric th,
   .rubric td {
-    padding: 14px 16px;
+    padding: 22px 18px;
     text-align: left;
     vertical-align: top;
   }
   .rubric tbody th,
   .rubric tbody td {
-    background: var(--ink-1);
+    background: var(--paper-1);
   }
   .rubric tr > :first-child {
     padding-left: 24px;
@@ -472,7 +472,7 @@ const toc = [
   }
   .rubric thead th {
     padding-block: 0 2px;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
     font-weight: 700;
   }
@@ -481,10 +481,10 @@ const toc = [
     font-weight: 700;
   }
   .rubric td {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .rubric td.num {
-    color: var(--bone);
+    color: var(--ink);
   }
   .rubric__unit {
     display: none;
@@ -508,7 +508,7 @@ const toc = [
       margin-bottom: 6px;
       padding: 16px 20px;
       border-radius: var(--r-row);
-      background: var(--ink-1);
+      background: var(--paper-1);
     }
     .rubric tbody th,
     .rubric tbody td,
@@ -521,7 +521,7 @@ const toc = [
     }
     .rubric td.num {
       margin-block: 2px 4px;
-      color: var(--bone-2);
+      color: var(--ink-2);
       font-size: var(--t-micro);
     }
     .rubric__unit {
@@ -531,7 +531,7 @@ const toc = [
 
   .states {
     display: grid;
-    gap: 10px;
+    gap: 20px;
   }
   .states li {
     display: grid;
@@ -541,23 +541,23 @@ const toc = [
     font-size: var(--t-small);
   }
   .states :global(.door) {
-    color: var(--bone);
+    color: var(--ink);
   }
 
   .dimensions {
     display: grid;
-    gap: 6px;
+    gap: 12px;
   }
   .dimensions > div {
     display: grid;
     grid-template-columns: 10em minmax(0, 1fr);
     gap: var(--s-4);
-    padding: 14px 24px;
+    padding: 20px 30px;
     border-radius: var(--r-row);
-    background: var(--ink-1);
+    background: var(--paper-1);
   }
   .dimensions dt {
-    color: var(--bone);
+    color: var(--ink);
     font-weight: 700;
   }
   @media (max-width: 560px) {
@@ -568,7 +568,7 @@ const toc = [
   }
   .callout {
     padding: var(--s-5) var(--s-6);
-    border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+    border: 1.5px dashed color-mix(in oklab, var(--ink-3) 70%, transparent);
     border-radius: var(--r-panel);
   }
   .callout > * + * {
@@ -578,13 +578,13 @@ const toc = [
     display: flex;
     align-items: center;
     gap: 10px;
-    color: var(--bone) !important;
+    color: var(--ink) !important;
     font-weight: 700;
   }
 
   .pipeline {
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-5);
     counter-reset: step;
   }
   .pipeline li {
@@ -601,8 +601,8 @@ const toc = [
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: var(--ink-3);
-    color: var(--bone);
+    background: var(--paper-3);
+    color: var(--ink);
     font-size: var(--t-small);
     font-weight: 700;
   }
@@ -616,15 +616,15 @@ const toc = [
 
   .plain {
     display: grid;
-    gap: 8px;
+    gap: 14px;
     padding-left: 1.1em;
     list-style: disc;
   }
   .plain li::marker {
-    color: var(--bone-3);
+    color: var(--ink-3);
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .doc {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s-5);
@@ -639,7 +639,7 @@ const toc = [
       margin-left: 0;
     }
     .doc__toc a {
-      background: var(--ink-1);
+      background: var(--paper-1);
     }
     .defs > div,
     .states li {

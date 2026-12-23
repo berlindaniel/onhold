@@ -19,8 +19,8 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0a0f1e" />
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -35,7 +35,7 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
     <header class="topbar">
       <div class="wrap topbar__inner">
         <a class="wordmark" href={href('/')} aria-label="Onhold, home">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="12" fill="#ffd447" /><rect x="9.5" y="8" width="4.5" height="16" rx="2.25" fill="#1c1600" /><rect x="18" y="8" width="4.5" height="16" rx="2.25" fill="#1c1600" /></svg>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="12" fill="#ffd447" /><rect x="9.5" y="8" width="4.5" height="16" rx="2.25" fill="#14130f" /><rect x="18" y="8" width="4.5" height="16" rx="2.25" fill="#14130f" /></svg>
           Onhold
         </a>
         <nav class="nav" aria-label="Main">
@@ -61,7 +61,7 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
     <footer class="footer">
       <div class="wrap footer__inner">
         <p>
-          Independent. Not affiliated with any company listed.
+          Independent. Not affiliated with any company listed. Logos belong to their owners.
           {latestCheck && <>Facts checked {formatDate(latestCheck)}.</>}
         </p>
         <ul class="footer__links">
@@ -102,14 +102,14 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
   }
   .jump {
     position: relative;
-    width: min(280px, 44vw);
+    width: min(300px, 44vw);
   }
   .jump__icon {
     position: absolute;
     left: 16px;
     top: 50%;
     translate: 0 -50%;
-    color: var(--bone-3);
+    color: var(--ink-3);
     pointer-events: none;
   }
   .jump__icon :global(svg) {
@@ -117,11 +117,11 @@ const jump = all.map((c) => ({ name: c.facts.shortName, full: c.facts.name, url:
     height: 18px;
   }
   .jump__input {
-    min-height: 44px;
-    padding-left: 44px;
+    min-height: 48px;
+    padding-left: 46px;
     font-size: var(--t-small);
   }
   .jump__input::-webkit-search-cancel-button {
-    filter: invert(1) opacity(0.6);
+    opacity: 0.6;
   }
 </style>

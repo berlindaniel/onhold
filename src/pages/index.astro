@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Glyph from '../components/Glyph.astro';
+import Logo from '../components/Logo.astro';
 import LineStatus from '../components/LineStatus.astro';
 import Icon from '../components/Icon.astro';
 import MiniWeek from '../components/MiniWeek.astro';
@@ -132,13 +133,18 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
         {rows.map(({ c, primary, route, lineRank }) => (
           <tr
             data-company={c.facts.slug}
-            data-tone={['person', 'menu', 'ai'].includes(c.door.phone) ? c.door.phone : undefined}
+            data-tone={c.door.phone === 'person' ? 'person' : undefined}
             data-search={`${c.facts.name} ${c.facts.shortName}`.toLowerCase()}
             data-industry={c.facts.industry}
           >
             <th scope="row" class="col-name" data-v={c.facts.shortName.toLowerCase()}>
-              <a class="chart__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
-              <span class="chart__industry">{INDUSTRIES[c.facts.industry].singular}</span>
+              <span class="chart__company">
+                <Logo slug={c.facts.slug} name={c.facts.shortName} />
+                <span>
+                  <a class="chart__link" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
+                  <span class="chart__industry">{INDUSTRIES[c.facts.industry].singular}</span>
+                </span>
+              </span>
             </th>
             <td class="col-reach" data-label="Reach" data-v={c.reach.score}>
               <span class="reach">
@@ -194,7 +200,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
                   data-tip-more={`${c.stats.n} ${c.stats.sample ? 'synthetic sample reports, not real customers' : 'reports'}|${Math.round(c.stats.resolvedRate * 100)}% resolved`}
                 >
                   <span class="num rating__mean">{c.stats.overall.mean!.toFixed(1)}</span>
-                  <Pips value={c.stats.overall.mean} label="Overall rating" tone={c.stats.sample ? 'var(--bone-3)' : undefined} />
+                  <Pips value={c.stats.overall.mean} label="Overall rating" tone={c.stats.sample ? 'var(--ink-3)' : undefined} />
                   <span class="rating__n num">{c.stats.n}</span>
                   {c.stats.sample && <span class="sample rating__tag">Sample</span>}
                 </a>
@@ -345,8 +351,8 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   /* The charter: what Onhold is for, in one sentence, with the three symbols beside their words. */
   .charter {
     display: grid;
-    gap: var(--s-5);
-    padding-block: var(--s-6) var(--s-6);
+    gap: var(--s-6);
+    padding-block: var(--s-7);
   }
   .charter h1 {
     font-size: var(--t-display);
@@ -354,27 +360,28 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     line-height: 1.1;
   }
   .charter__what {
-    margin-top: calc(-1 * var(--s-3));
+    margin-top: calc(-1 * var(--s-4));
     font-size: var(--t-h3);
     font-weight: 700;
-    line-height: 1.45;
-    color: var(--bone-2);
+    line-height: 1.6;
+    color: var(--ink-2);
     text-wrap: balance;
   }
   /* each symbol stays with its own word: a wider gap before it, a narrow one after */
   .charter__what .pair {
-    color: var(--bone);
+    color: var(--ink);
     white-space: nowrap;
   }
   .charter__what .glyph {
-    width: 1em;
-    height: 1em;
-    margin: 0 0.16em 0 0.08em;
-    vertical-align: -0.14em;
+    width: 1.25em;
+    height: 1.25em;
+    border-width: 1.5px;
+    margin: 0 0.3em 0 0.12em;
+    vertical-align: -0.12em;
   }
   .charter__what .glyph :global(svg) {
-    width: 0.6em;
-    height: 0.6em;
+    width: 0.72em;
+    height: 0.72em;
   }
 
   /* the two halves of the product, drawn as a route: reports feed the guides */
@@ -389,10 +396,10 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: flex;
     align-items: center;
     gap: var(--s-4);
-    min-height: 64px;
-    padding: var(--s-2) var(--s-5);
+    min-height: 88px;
+    padding: var(--s-3) var(--s-5);
     border-radius: var(--r-pill);
-    background: var(--ink-1);
+    background: var(--paper-1);
     text-decoration: none;
     transition: background-color 160ms var(--ease-out);
   }
@@ -402,32 +409,32 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     flex: none;
   }
   .loop__node:hover {
-    background: var(--ink-2);
+    background: var(--paper-2);
   }
   .loop__node:focus-visible {
-    outline: 2px solid var(--person);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   .loop__text {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 var(--s-3);
+    gap: 2px var(--s-3);
     min-width: 0;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
     line-height: 1.35;
   }
   .loop__text strong {
-    color: var(--bone);
+    color: var(--ink);
     font-size: var(--t-lead);
     font-weight: 800;
   }
   .loop__leg {
     display: grid;
     place-items: center;
-    width: 40px;
-    color: var(--bone-3);
+    width: 56px;
+    color: var(--ink);
   }
   .loop__leg :global(svg) {
     width: 22px;
@@ -438,12 +445,12 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     width: 12px;
     height: 12px;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 3px var(--bone-2);
+    box-shadow: inset 0 0 0 3px var(--ink-2);
   }
   .loop__line {
     width: 22px;
     height: 3px;
-    background: var(--bone-3);
+    background: var(--ink-3);
   }
   .charter__side {
     display: flex;
@@ -454,21 +461,21 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
   .charter__mission {
     max-width: 62ch;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-lead);
     line-height: 1.45;
   }
   .charter__mission strong {
-    color: var(--bone);
+    color: var(--ink);
   }
   .livepill {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    min-height: 38px;
-    padding: 0 16px;
+    min-height: 46px;
+    padding: 0 20px;
     border-radius: var(--r-pill);
-    background: var(--ink-1);
+    background: var(--paper-1);
     font-size: var(--t-small);
     font-weight: 700;
   }
@@ -477,7 +484,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     height: 9px;
     flex: none;
     border-radius: 50%;
-    background: var(--bone-3);
+    background: var(--ink-3);
   }
   .livepill:has([data-live]) .livepill__dot {
     background: var(--open);
@@ -488,8 +495,8 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas: "seg legend";
     align-items: center;
-    gap: var(--s-3) var(--s-5);
-    margin-bottom: var(--s-4);
+    gap: var(--s-4) var(--s-5);
+    margin-bottom: var(--s-5);
   }
   .seg { grid-area: seg; }
   .legend { grid-area: legend; justify-content: flex-end; }
@@ -504,27 +511,27 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     gap: 2px;
     padding: 4px;
     border-radius: var(--r-pill);
-    background: var(--ink-1);
+    background: var(--paper-1);
   }
   .seg__btn {
-    min-height: 40px;
-    padding: 0 18px;
+    min-height: 44px;
+    padding: 0 20px;
     border: 0;
     border-radius: var(--r-pill);
     background: none;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
     font-weight: 700;
     cursor: pointer;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
   .seg__btn:hover {
-    color: var(--bone);
-    background: var(--ink-2);
+    color: var(--ink);
+    background: var(--paper-2);
   }
   .seg__btn[aria-pressed="true"] {
-    background: var(--bone);
-    color: var(--ink-0);
+    background: var(--ink);
+    color: var(--paper-0);
   }
   .sort__select {
     font-weight: 700;
@@ -534,7 +541,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2) var(--s-5);
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .legend :global(.door) {
     font-size: var(--t-micro);
@@ -545,23 +552,23 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   .chart {
     width: 100%;
     border-collapse: separate;
-    border-spacing: 0 8px;
+    border-spacing: 0 14px;
     table-layout: fixed;
   }
   .chart[hidden] {
     display: none;
   }
-  col.col-name { width: 18%; }
-  col.col-reach { width: 16%; }
-  col.col-line { width: 23%; }
+  col.col-name { width: 23.5%; }
+  col.col-reach { width: 14%; }
+  col.col-line { width: 21.5%; }
   col.col-sym { width: 6.5%; }
-  col.col-route { width: 15%; }
-  col.col-rating { width: 15%; }
+  col.col-route { width: 13.5%; }
+  col.col-rating { width: 14.5%; }
   .col-sym { text-align: center; }
 
   .chart thead th {
-    padding: 8px 12px 4px;
-    color: var(--bone-3);
+    padding: 8px 14px 6px;
+    color: var(--ink-3);
     font-size: var(--t-micro);
     font-weight: 700;
     text-align: left;
@@ -589,25 +596,22 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
   .chart tbody th,
   .chart tbody td {
-    padding: 15px 12px;
-    background: var(--ink-1);
+    padding: 26px 14px;
+    background: var(--paper-1);
     vertical-align: middle;
     text-align: left;
     font-weight: 500;
     transition: background-color 160ms var(--ease-out);
   }
   .chart tbody tr:hover > * {
-    background: var(--ink-2);
+    background: var(--paper-2);
   }
-  /* a row takes a trace of the hue of what answers its phone first */
-  .chart tbody tr[data-tone="person"] { --tone: var(--person); }
-  .chart tbody tr[data-tone="menu"] { --tone: var(--menu); }
-  .chart tbody tr[data-tone="ai"] { --tone: var(--ai); }
-  .chart tbody tr[data-tone] > * {
-    background: color-mix(in oklab, var(--tone) 7%, var(--ink-1));
+  /* a row is washed yellow when a person answers its phone first */
+  .chart tbody tr[data-tone="person"] > * {
+    background: var(--person-wash);
   }
-  .chart tbody tr[data-tone]:hover > * {
-    background: color-mix(in oklab, var(--tone) 11%, var(--ink-2));
+  .chart tbody tr[data-tone="person"]:hover > * {
+    background: color-mix(in oklab, var(--person) 28%, var(--paper-0));
   }
   .chart tbody td.col-sym {
     text-align: center;
@@ -615,7 +619,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
   .chart thead th:first-child,
   .chart tbody th {
-    padding-left: 28px;
+    padding-left: 30px;
   }
   .chart tbody th {
     border-radius: var(--r-row) 0 0 var(--r-row);
@@ -644,18 +648,18 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     text-underline-offset: 3px;
   }
   .routecell:focus-visible {
-    outline: 2px solid var(--person);
+    outline: 2px solid var(--focus);
     outline-offset: 2px;
   }
   .routecell__disc {
     display: grid;
     place-items: center;
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     flex: none;
     border-radius: 50%;
-    background: color-mix(in oklab, var(--person) 20%, var(--ink-1));
-    color: var(--person);
+    background: var(--person);
+    color: var(--person-ink);
   }
   .routecell__disc :global(svg) {
     width: 20px;
@@ -665,11 +669,11 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   [data-tier="line"] > .routecell__disc {
     background: none;
     box-shadow: inset 0 0 0 1.5px var(--ink-3);
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .anatomy__tiers {
     display: grid;
-    gap: 8px;
+    gap: 14px;
   }
   .anatomy__tiers li {
     display: flex;
@@ -680,14 +684,19 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     font-weight: 700;
   }
   .anatomy__tiers .routecell__disc {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
   }
   .anatomy__tiers .routecell__disc :global(svg) {
     width: 16px;
     height: 16px;
   }
 
+  .chart__company {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
   .chart__link {
     display: inline-block;
     border-radius: 6px;
@@ -696,12 +705,12 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     text-decoration: none;
   }
   .chart__link:focus-visible {
-    outline: 2px solid var(--person);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
   .chart__industry {
     display: block;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
   }
 
@@ -709,7 +718,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: grid;
     grid-template-columns: 2.4ch minmax(0, 1fr);
     align-items: center;
-    gap: 6px 12px;
+    gap: 10px 14px;
   }
   .reach__score {
     font-size: 1.375rem;
@@ -722,7 +731,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     justify-self: start;
     gap: 5px;
     border-radius: var(--r-pill);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     white-space: nowrap;
   }
@@ -750,7 +759,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px 8px;
+    gap: 6px 10px;
     border-radius: var(--r-pill);
     text-decoration: none;
   }
@@ -758,13 +767,13 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     font-size: var(--t-lead);
   }
   .rating__n {
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
     font-weight: 700;
   }
   /* sample figures step back from sourced ones */
   .rating--sample .rating__mean {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-weight: 700;
   }
   /* on wide screens the column heading carries the tag; cards carry their own */
@@ -780,8 +789,8 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     gap: var(--s-3);
     padding: var(--s-7) var(--s-5);
     border-radius: var(--r-panel);
-    background: var(--ink-1);
-    color: var(--bone-2);
+    background: var(--paper-1);
+    color: var(--ink-2);
     font-weight: 700;
   }
   .empty[hidden] {
@@ -789,7 +798,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
   }
 
   .sample-note {
-    margin-top: var(--s-4);
+    margin-top: var(--s-5);
   }
 
   /* The key: each encoding drawn once, large, with its parts named. */
@@ -800,16 +809,17 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--s-4);
-    margin-top: var(--s-6);
+    margin-top: var(--s-5);
   }
   .anatomy {
     display: grid;
     align-content: start;
     gap: var(--s-5);
-    padding: var(--s-6);
+    padding: var(--s-5);
   }
   .anatomy--wide {
     grid-column: 1 / -1;
+    padding: var(--s-6);
   }
   .anatomy__title {
     display: flex;
@@ -823,7 +833,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     font-weight: 500;
   }
   .anatomy__note {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .anatomy__bar {
@@ -841,7 +851,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     grid-column: 2;
     display: flex;
     gap: 4px;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     line-height: 1.25;
   }
@@ -854,13 +864,13 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     padding-left: 4px;
   }
   .anatomy__checks .num {
-    color: var(--bone);
+    color: var(--ink);
   }
   .keyline {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-2) var(--s-5);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .keyline li {
@@ -872,14 +882,14 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     width: 26px;
     height: 12px;
     border-radius: var(--r-pill);
-    background: var(--ink-3);
+    background: var(--paper-3);
   }
   .keyline__swatch--met {
-    background: var(--bone);
+    background: var(--ink);
   }
   .keyline__swatch--open {
     background: var(--hatch);
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
   }
   .anatomy__week {
     display: grid;
@@ -903,7 +913,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
     font-weight: 700;
     line-height: 0.8;
@@ -912,13 +922,12 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     grid-column: 2;
     display: flex;
     justify-content: space-between;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
     font-weight: 700;
   }
   .anatomy__symbols {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-3);
   }
   .anatomy__rating {
@@ -1009,11 +1018,11 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     .chart tbody tr {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 18px 8px;
-      margin-bottom: 10px;
-      padding: var(--s-5);
+      gap: 28px 12px;
+      margin-bottom: 18px;
+      padding: 28px var(--s-5);
       border-radius: var(--r-panel);
-      background: var(--ink-1);
+      background: var(--paper-1);
     }
     .chart tbody th,
     .chart tbody td {
@@ -1028,18 +1037,12 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     .chart tbody tr[data-tone]:hover > * {
       background: none;
     }
-    /* as a card, the row takes the full wash, like the call card on its company page */
-    .chart tbody tr[data-tone] {
-      background:
-        radial-gradient(110% 130% at 100% 0%, color-mix(in oklab, var(--tone) 20%, transparent), transparent 64%),
-        color-mix(in oklab, var(--tone) 9%, var(--ink-1));
+    .chart tbody tr[data-tone="person"] {
+      background: var(--person-wash);
     }
-    .chart tbody th {
-      grid-column: 1 / 3;
-    }
+    .chart tbody th,
     .chart tbody td.col-reach {
-      grid-column: 3 / -1;
-      grid-row: 1;
+      grid-column: 1 / -1;
     }
     .reach__score {
       font-size: 1.5rem;
@@ -1056,7 +1059,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     .chart tbody td.col-sym::before {
       content: attr(data-label);
       order: 2;
-      color: var(--bone-3);
+      color: var(--ink-3);
       font-size: var(--t-micro);
       line-height: 1.2;
     }
@@ -1069,7 +1072,7 @@ const specimen = all.find((c) => ['met', 'unmet', 'unconfirmed'].every((status) 
     .chart tbody td.col-route::before {
       content: attr(data-label);
       order: 2;
-      color: var(--bone-3);
+      color: var(--ink-3);
       font-size: var(--t-micro);
       line-height: 1.2;
     }
