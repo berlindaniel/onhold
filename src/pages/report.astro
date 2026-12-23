@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Glyph from '../components/Glyph.astro';
 import Icon from '../components/Icon.astro';
 import { REPO_URL, companies, href } from '../lib/data.ts';
+import { RATING_DIMENSIONS } from '../../pipeline/schema.ts';
 
 const list = companies()
   .map((c) => ({ slug: c.facts.slug, name: c.facts.shortName }))
@@ -33,7 +34,7 @@ const OUTCOMES = [
     </header>
 
     <div class="layout">
-      <form class="form" data-report-form data-repo={REPO_URL} novalidate>
+      <form class="form" data-report-form data-repo={REPO_URL} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label]))} novalidate>
         <fieldset class="group">
           <legend>The contact</legend>
 
@@ -119,13 +120,28 @@ const OUTCOMES = [
             <input class="field field--short" id="contacts" name="contacts" type="number" inputmode="numeric" min="1" max="50" value="1" required />
           </label>
 
-          <div class="row">
-            <label class="row__label" for="ease">How easy it was</label>
-            <div class="slide">
-              <output class="slide__value num" for="ease" data-out="ease">Not set</output>
-              <input class="slide__input" id="ease" name="ease" type="range" min="1" max="5" step="1" value="3" data-unset />
-              <div class="slide__ends"><span>Very hard</span><span>Very easy</span></div>
-            </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Your ratings</legend>
+          <p class="group__hint">1 is poor, 5 is excellent.</p>
+          <div class="rates">
+            {RATING_DIMENSIONS.map((d) => (
+              <div class="raterow" role="radiogroup" aria-labelledby={`rate-${d.id}-label`} data-rate-row={d.id}>
+                <span class="raterow__text">
+                  <span class="row__label" id={`rate-${d.id}-label`}>{d.label}</span>
+                  <span class="raterow__ask">{d.ask}</span>
+                </span>
+                <span class="rate">
+                  {[1, 2, 3, 4, 5].map((n) => (
+                    <label class="rate__cell">
+                      <input type="radio" name={`rate-${d.id}`} value={n} aria-label={`${n} of 5`} />
+                      <span class="num">{n}</span>
+                    </label>
+                  ))}
+                </span>
+              </div>
+            ))}
           </div>
 
           <div class="row">
@@ -185,6 +201,12 @@ const OUTCOMES = [
 
     const value = (name: string) => new FormData(form).get(name)?.toString().trim() ?? '';
 
+    // Agents is only asked when a person was reached; Automation only when some automation was involved.
+    const DIMENSIONS = JSON.parse(form.dataset.dimensions!) as [string, string][];
+    const rateRow = (id: string) => form.querySelector<HTMLElement>(`[data-rate-row="${id}"]`)!;
+    const applies = (id: string) =>
+      id === 'people' ? value('reached') === 'yes' : id === 'automation' ? !(isSet('aiShare') && value('aiShare') === '0') : true;
+
     // Sliders start unset, so an untouched one never records a midpoint the reporter did not choose.
     const sliders = [...form.querySelectorAll<HTMLInputElement>('input[type="range"]')];
     const isSet = (name: string) => !(form.elements.namedItem(name) as HTMLInputElement).hasAttribute('data-unset');
@@ -193,6 +215,7 @@ const OUTCOMES = [
         slider.addEventListener(type, (event) => {
           if (type === 'keydown' && (event as KeyboardEvent).key === 'Tab') return;
           slider.removeAttribute('data-unset');
+          slider.style.setProperty('--value', slider.value);
           refresh();
         });
       }
@@ -200,9 +223,9 @@ const OUTCOMES = [
 
     function refresh() {
       form.querySelector<HTMLElement>('[data-out="aiShare"]')!.textContent = isSet('aiShare') ? `${value('aiShare')}%` : 'Not set';
-      form.querySelector<HTMLElement>('[data-out="ease"]')!.textContent = isSet('ease') ? `${value('ease')} of 5` : 'Not set';
       form.querySelector<HTMLElement>('[data-count]')!.textContent = String(text.value.length);
       minutesRow.hidden = value('reached') !== 'yes';
+      for (const [id] of DIMENSIONS) rateRow(id).hidden = !applies(id);
     }
     form.addEventListener('input', refresh);
     refresh();
@@ -220,7 +243,9 @@ const OUTCOMES = [
         ...LABELS.map(([name, message]): [string, string, boolean] => [name, message, !value(name)]),
         ['date', 'Add the date of the contact', !date.value],
         ['aiShare', 'Move the automation slider to your answer', !isSet('aiShare')],
-        ['ease', 'Move the ease slider to your answer', !isSet('ease')],
+        ...DIMENSIONS.filter(([id]) => applies(id)).map(([id, label]): [string, string, boolean] => [
+          `rate-${id}`, `Rate ${label.toLowerCase()} from 1 to 5`, !value(`rate-${id}`),
+        ]),
       ];
       const missing = checks.filter(([, , bad]) => bad).map(([, message]) => message);
       if (missing.length) {
@@ -243,7 +268,7 @@ const OUTCOMES = [
         section('Minutes to a person', value('reached') === 'yes' ? value('minutes') : ''),
         section('Outcome', value('outcome')),
         section('Contacts', value('contacts')),
-        section('Ease', value('ease')),
+        ...DIMENSIONS.map(([id, label]) => section(`Rating: ${label}`, applies(id) ? value(`rate-${id}`) : '')),
         section('Date of contact', value('date')),
         section('What happened', value('text')),
       ].join('\n');
@@ -294,7 +319,7 @@ const OUTCOMES = [
   }
   .form {
     display: grid;
-    gap: var(--s-6);
+    gap: var(--s-7);
     max-width: 680px;
   }
   .group {
@@ -307,11 +332,10 @@ const OUTCOMES = [
   }
   .group legend {
     width: 100%;
-    padding: 0 0 var(--s-3);
-    margin-bottom: var(--s-2);
-    border-bottom: 1px solid var(--line);
-    font-size: var(--t-h3);
-    font-weight: 700;
+    padding: 0;
+    margin-bottom: var(--s-4);
+    font-size: var(--t-h2);
+    font-weight: 800;
   }
   .row {
     display: grid;
@@ -322,7 +346,7 @@ const OUTCOMES = [
   }
   .row__label {
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
   }
   .row__hint {
     color: var(--bone-3);
@@ -349,30 +373,31 @@ const OUTCOMES = [
   .chip span {
     display: inline-flex;
     align-items: center;
-    min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--ink-3);
-    border-radius: 11px;
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: var(--r-pill);
     background: var(--ink-1);
     color: var(--bone-2);
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
     cursor: pointer;
-    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 160ms var(--ease-out);
   }
   .chip span:hover {
-    border-color: var(--bone-3);
+    background: var(--ink-2);
     color: var(--bone);
   }
+  .chip span:active {
+    scale: 0.97;
+  }
   .chip input:checked + span {
-    border-color: var(--bone);
     background: var(--bone);
     color: var(--ink-0);
   }
   .chip input:focus-visible + span,
   .choice:has(input:focus-visible) {
     outline: 2px solid var(--person);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 
   .choices {
@@ -383,20 +408,18 @@ const OUTCOMES = [
   .choice {
     position: relative;
     display: block;
-    padding: 12px 14px;
-    border: 1px solid var(--ink-3);
-    border-radius: var(--r-control);
+    padding: 16px 20px;
+    border-radius: var(--r-row);
     background: var(--ink-1);
     cursor: pointer;
-    transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    transition: background-color 160ms var(--ease-out), box-shadow 160ms var(--ease-out);
   }
   .choice:hover {
-    border-color: var(--bone-3);
+    background: var(--ink-2);
   }
   .choice:has(input:checked) {
-    border-color: var(--bone);
     background: var(--ink-2);
-    box-shadow: inset 0 0 0 1px var(--bone);
+    box-shadow: inset 0 0 0 2px var(--bone);
   }
   .choice__label {
     display: block;
@@ -409,6 +432,74 @@ const OUTCOMES = [
     font-size: var(--t-micro);
   }
 
+  .group__hint {
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .rates {
+    display: grid;
+    gap: 6px;
+  }
+  .raterow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+    padding: 12px 12px 12px 24px;
+    border-radius: var(--r-row);
+    background: var(--ink-1);
+  }
+  .raterow[hidden] {
+    display: none;
+  }
+  .raterow__ask {
+    display: block;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  /* Five cells that fill up to the one you pick, like the meters on a company page. */
+  .rate {
+    display: flex;
+    gap: 4px;
+  }
+  .rate__cell {
+    position: relative;
+    cursor: pointer;
+  }
+  .rate__cell input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .rate__cell span {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--ink-3);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .rate__cell:hover span {
+    background: color-mix(in oklab, var(--bone-3) 45%, var(--ink-3));
+    color: var(--bone);
+  }
+  .rate__cell:has(~ .rate__cell input:checked) span {
+    background: var(--bone-2);
+    color: var(--ink-0);
+  }
+  .rate__cell:has(input:checked) span {
+    background: var(--bone);
+    color: var(--ink-0);
+  }
+  .rate__cell:has(input:focus-visible) span {
+    outline: 2px solid var(--person);
+    outline-offset: 3px;
+  }
+
   .slide {
     display: grid;
     gap: 6px;
@@ -417,19 +508,69 @@ const OUTCOMES = [
   .slide__value {
     font-size: var(--t-h2);
   }
+  /* a capsule track that fills to the thumb. Until it is moved there is no thumb and the track is hatched: not set. */
   .slide__input {
+    --value: 50;
+    --fill: var(--bone);
+    -webkit-appearance: none;
+    appearance: none;
     width: 100%;
-    height: 28px;
+    height: 32px;
     margin: 0;
-    accent-color: var(--bone);
+    background: none;
     cursor: pointer;
   }
   .slide__input--ai {
-    accent-color: var(--ai);
+    --fill: var(--ai);
   }
-  .slide__input[data-unset] {
-    accent-color: var(--bone-3);
-    opacity: 0.6;
+  .slide__input::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: var(--r-pill);
+    background: linear-gradient(90deg, var(--fill) calc(var(--value) * 1%), var(--ink-3) calc(var(--value) * 1%));
+  }
+  .slide__input::-moz-range-track {
+    height: 12px;
+    border-radius: var(--r-pill);
+    background: var(--ink-3);
+  }
+  .slide__input::-moz-range-progress {
+    height: 12px;
+    border-radius: var(--r-pill);
+    background: var(--fill);
+  }
+  .slide__input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -8px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bone);
+    box-shadow: 0 0 0 4px var(--ink-0);
+  }
+  .slide__input::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--bone);
+    box-shadow: 0 0 0 4px var(--ink-0);
+  }
+  .slide__input[data-unset]::-webkit-slider-runnable-track {
+    background: var(--hatch);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+  }
+  .slide__input[data-unset]::-moz-range-track {
+    background: var(--hatch);
+  }
+  .slide__input[data-unset]::-moz-range-progress {
+    background: none;
+  }
+  .slide__input[data-unset]::-webkit-slider-thumb {
+    opacity: 0;
+  }
+  .slide__input[data-unset]::-moz-range-thumb {
+    opacity: 0;
   }
   .slide:has([data-unset]) .slide__value {
     color: var(--bone-3);
@@ -442,9 +583,9 @@ const OUTCOMES = [
   }
 
   .form__error {
-    padding: 12px 16px;
-    border: 1px solid var(--closed);
-    border-radius: var(--r-control);
+    padding: 14px 20px;
+    border: 1.5px solid var(--bone-2);
+    border-radius: var(--r-well);
     color: var(--bone);
     font-size: var(--t-small);
   }
@@ -461,7 +602,7 @@ const OUTCOMES = [
     gap: var(--s-4);
   }
   .side__card {
-    padding: var(--s-5);
+    padding: var(--s-6);
   }
   .side__card h2 {
     font-size: var(--t-h3);
@@ -483,15 +624,13 @@ const OUTCOMES = [
     place-items: center;
     width: 26px;
     height: 26px;
-    border-radius: 8px;
+    border-radius: 50%;
     background: var(--ink-3);
     color: var(--bone);
     font-size: var(--t-small);
   }
   .side__note {
-    margin-top: var(--s-4);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--line);
+    margin-top: var(--s-5);
     font-size: var(--t-small);
   }
   .side__fine {
@@ -508,8 +647,19 @@ const OUTCOMES = [
     }
   }
   @media (max-width: 560px) {
-    .choices {
+    .choices,
+    .raterow {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .rate__cell {
+      flex: 1;
+    }
+    .rate__cell span {
+      width: auto;
+      border-radius: var(--r-pill);
+    }
+    .raterow {
+      padding: 16px;
     }
     .form__actions .btn {
       flex: 1 1 100%;

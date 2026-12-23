@@ -13,7 +13,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -28,7 +28,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -43,7 +43,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -58,7 +58,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -73,7 +73,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -88,7 +88,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -103,7 +103,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -118,7 +118,7 @@
           "#111830",
           "#18223f",
           "#26335a",
-          "#3d4c7a",
+          "#424f80",
           "#8490b3",
           "#b3bcd6",
           "#f2f4fb"
@@ -216,7 +216,7 @@
       },
       "closed": {
         "role": "tertiary",
-        "displayName": "Line Closed Red",
+        "displayName": "Line Closed Coral",
         "canonical": "#ff8073",
         "tonalRamp": [
           "#2e0b07",
@@ -228,16 +228,91 @@
           "#ffb0a8",
           "#ffe4e0"
         ]
+      },
+      "rate-5": {
+        "role": "neutral",
+        "displayName": "Rating 5, best",
+        "canonical": "#f2f4fb",
+        "tonalRamp": [
+          "#0a0f1e",
+          "#111830",
+          "#18223f",
+          "#26335a",
+          "#424f80",
+          "#8490b3",
+          "#b3bcd6",
+          "#f2f4fb"
+        ]
+      },
+      "rate-4": {
+        "role": "neutral",
+        "displayName": "Rating 4",
+        "canonical": "#b3bcd6",
+        "tonalRamp": [
+          "#0a0f1e",
+          "#111830",
+          "#18223f",
+          "#26335a",
+          "#424f80",
+          "#8490b3",
+          "#b3bcd6",
+          "#f2f4fb"
+        ]
+      },
+      "rate-3": {
+        "role": "neutral",
+        "displayName": "Rating 3",
+        "canonical": "#8490b3",
+        "tonalRamp": [
+          "#0a0f1e",
+          "#111830",
+          "#18223f",
+          "#26335a",
+          "#424f80",
+          "#8490b3",
+          "#b3bcd6",
+          "#f2f4fb"
+        ]
+      },
+      "rate-2": {
+        "role": "neutral",
+        "displayName": "Rating 2",
+        "canonical": "#5f6c9c",
+        "tonalRamp": [
+          "#0a0f1e",
+          "#111830",
+          "#18223f",
+          "#26335a",
+          "#424f80",
+          "#8490b3",
+          "#b3bcd6",
+          "#f2f4fb"
+        ]
+      },
+      "rate-1": {
+        "role": "neutral",
+        "displayName": "Rating 1, worst",
+        "canonical": "#424f80",
+        "tonalRamp": [
+          "#0a0f1e",
+          "#111830",
+          "#18223f",
+          "#26335a",
+          "#424f80",
+          "#8490b3",
+          "#b3bcd6",
+          "#f2f4fb"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Company name on a company page. Drops to H1 size under 760px."
+        "purpose": "Company name on a company page and the big score in key panels and ratings. Drops to H1 size at 760px and under."
       },
       "h1": {
         "displayName": "H1",
-        "purpose": "Page heading on the chart, report and method pages."
+        "purpose": "The charter sentence and page headings."
       },
       "h2": {
         "displayName": "H2",
@@ -245,30 +320,30 @@
       },
       "h3": {
         "displayName": "H3",
-        "purpose": "Sub-section and form group headings."
+        "purpose": "Sub-section headings. Sub-heads inside sections use the same size at 800."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Line under a heading, company names in chart rows (at 700), headline status."
+        "purpose": "The mission line; company names in chart rows use this size at 800."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text with tabular numerals; prose capped at 68ch."
+        "purpose": "Running text with tabular numerals; prose capped between 60ch and 72ch."
       },
       "small": {
         "displayName": "Small",
-        "purpose": "Nav, buttons, field labels, status and supporting text. 600 for labels, 400 for notes."
+        "purpose": "Nav, tabs, chips, table cells, status and supporting text. 700 for labels, 500 for notes."
       },
       "micro": {
         "displayName": "Micro",
-        "purpose": "Column heads, tags, hints, axis labels, source metadata. Smallest running text."
+        "purpose": "Column heads, tags, axis labels, hover labels, source metadata. Smallest running text."
       },
-      "numeral": {
-        "displayName": "Numeral",
-        "purpose": "Every data figure: bold mono at whatever size the context needs."
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Every data figure: the same face at 800 with tabular numerals, at whatever size the context needs."
       },
-      "numeral-hero": {
-        "displayName": "Numeral, hero",
+      "figure-hero": {
+        "displayName": "Figure, hero",
         "purpose": "The Reach score on the company page."
       },
       "sample-label": {
@@ -277,6 +352,16 @@
       }
     },
     "shadows": [
+      {
+        "name": "float-subnav",
+        "value": "0 8px 24px rgb(2 5 14 / 0.45)",
+        "purpose": "The pill sub-nav that rides over company page sections."
+      },
+      {
+        "name": "float-tip",
+        "value": "0 6px 18px rgb(2 5 14 / 0.5)",
+        "purpose": "The hover label."
+      },
       {
         "name": "ring-closed",
         "value": "inset 0 0 0 2px #ff8073",
@@ -288,9 +373,19 @@
         "purpose": "Hollow dot for hours not published, and the unresolved outcome swatch."
       },
       {
+        "name": "ring-unconfirmed-bead",
+        "value": "inset 0 0 0 1.5px color-mix(in oklab, #8490b3 45%, transparent)",
+        "purpose": "Edge of a hatched, unconfirmed Reach bead."
+      },
+      {
         "name": "ring-selected",
-        "value": "inset 0 0 0 1px #f2f4fb",
+        "value": "inset 0 0 0 2px #f2f4fb",
         "purpose": "Selected choice card on the report form."
+      },
+      {
+        "name": "knockout",
+        "value": "0 0 0 2px #111830",
+        "purpose": "Separates overlapping chart marks from the surface under them (3px in #0a0f1e on the time axis)."
       }
     ],
     "motion": [
@@ -302,12 +397,17 @@
       {
         "name": "duration-state",
         "value": "160ms",
-        "purpose": "Colour, border and background changes on hover, press and selection."
+        "purpose": "Colour and background changes on hover, press and selection."
+      },
+      {
+        "name": "duration-tip",
+        "value": "140ms",
+        "purpose": "Entry of the hover label (opacity and clip)."
       },
       {
         "name": "press",
-        "value": "translateY(1px)",
-        "purpose": "Button active state."
+        "value": "scale: 0.97",
+        "purpose": "Active state on buttons and form chips."
       },
       {
         "name": "reduced-motion",
@@ -317,47 +417,77 @@
     ],
     "breakpoints": [
       {
+        "name": "small",
+        "value": "560px",
+        "purpose": "Ratings, report and method details stack."
+      },
+      {
         "name": "phone",
         "value": "640px",
-        "purpose": "Wrap padding drops to 16px; top bar nav moves to its own row; method rubric stacks."
+        "purpose": "Wrap padding drops to 16px; top bar nav moves to its own row; sample fence pads 16px."
       },
       {
         "name": "company-stack",
         "value": "760px",
-        "purpose": "Company page grids go single column; display heading drops to H1 size."
+        "purpose": "Company page grids go single column; display heading drops to H1 size; sections 56px apart; cards pad 24px."
+      },
+      {
+        "name": "method-stack",
+        "value": "860px",
+        "purpose": "Method contents list stacks above the body."
       },
       {
         "name": "chart-cards",
         "value": "900px",
-        "purpose": "Chart rows become stacked cards with the symbol strip."
+        "purpose": "Chart rows open into cards; a sort select replaces the hidden column headings."
+      },
+      {
+        "name": "report-stack",
+        "value": "960px",
+        "purpose": "Report page goes single column."
       },
       {
         "name": "hero-stack",
         "value": "1000px",
-        "purpose": "Company hero drops the 380px Reach column below the main column."
+        "purpose": "Company hero drops the 400px Reach card below the main card."
+      },
+      {
+        "name": "table-cards",
+        "value": "1040px",
+        "purpose": "Company page capsule-row tables open into 2-column cards."
+      },
+      {
+        "name": "toolbar-wrap",
+        "value": "1080px",
+        "purpose": "The symbol key moves under the industry tabs."
+      },
+      {
+        "name": "reviews-cards",
+        "value": "1100px",
+        "purpose": "Review rows open into cards; ratings layout stacks."
       },
       {
         "name": "wrap",
-        "value": "1180px",
-        "purpose": "Container max width; below it the chart toolbar moves the symbol key to a second row."
+        "value": "1200px",
+        "purpose": "Container max width."
       }
     ],
     "layout": {
-      "wrap": "1180px",
+      "wrap": "1200px",
       "chartColumns": {
-        "name": "19%",
-        "reach": "13%",
-        "line": "23%",
-        "symbol": "6.75% x 4",
-        "reports": "18%"
+        "name": "18%",
+        "reach": "16%",
+        "line": "24%",
+        "symbol": "6.5% x 4",
+        "rating": "16%"
       },
-      "touchTarget": "44px"
+      "touchTarget": "48px"
     },
     "patterns": [
       {
-        "name": "hatch-rail",
+        "name": "hatch",
         "value": "repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, #8490b3 70%, transparent) 3px 4.5px)",
-        "purpose": "Unconfirmed stretch of a rail."
+        "purpose": "Unconfirmed stretch of a rail and unconfirmed Reach beads (--hatch)."
       },
       {
         "name": "hatch-sample-tag",
@@ -367,22 +497,32 @@
       {
         "name": "hatch-sample-fence",
         "value": "repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, #8490b3 9%, transparent) 11px 12px)",
-        "purpose": "Background of a fenced block of sample reports."
+        "purpose": "Background of a fenced block of sample data."
+      },
+      {
+        "name": "dash-sample",
+        "value": "1.5px dashed color-mix(in oklab, #8490b3 70%, transparent)",
+        "purpose": "Border of the sample fence and notice."
       },
       {
         "name": "dash-unconfirmed",
-        "value": "1px dashed #8490b3",
-        "purpose": "Outline for anything no source confirms; 2px on route legs."
+        "value": "1.5px dashed #8490b3",
+        "purpose": "Outline of a single mark no source confirms."
+      },
+      {
+        "name": "flavor",
+        "value": "radial-gradient(110% 130% at 100% 0%, color-mix(in oklab, var(--tone) 20%, transparent), transparent 64%), color-mix(in oklab, var(--tone) 9%, #111830)",
+        "purpose": "Wash on a card, in the hue of what answers first there ([data-flavor])."
+      },
+      {
+        "name": "flavor-soft-text",
+        "value": "color-mix(in oklab, var(--tone) 34%, #f2f4fb)",
+        "purpose": "Secondary text inside a flavored card (--soft)."
       },
       {
         "name": "focus-ring",
-        "value": "2px solid #ffd447, offset 2px",
-        "purpose": "Focus indicator on every interactive element."
-      },
-      {
-        "name": "subnav-glass",
-        "value": "color-mix(in oklab, #0a0f1e 92%, transparent) + backdrop-filter: blur(12px)",
-        "purpose": "Sticky company-page sub-nav, the one translucent surface."
+        "value": "2px solid #ffd447, offset 3px",
+        "purpose": "Focus indicator on every interactive element (1px offset on fields, 2px on chart marks)."
       }
     ]
   },
@@ -391,150 +531,208 @@
       "name": "Call Button",
       "kind": "button",
       "refersTo": "button-call",
-      "description": "The main action. Yellow because it leads to a person. One per page.",
-      "html": "<a class=\"ds-btn ds-btn--call\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.6 3.5h2.7l1.5 4.2-2 1.5a12 12 0 0 0 6 6l1.5-2 4.2 1.5v2.7a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z\"/></svg> Call 800-555-0100</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--r-control); font-family: var(--sans); font-weight: 700; font-size: var(--t-body); line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out); } .ds-btn svg { width: 18px; height: 18px; flex: none; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--person); outline-offset: 2px; } .ds-btn--call { background: var(--person); color: var(--person-ink); } .ds-btn--call:hover { background: #ffe07a; }"
+      "description": "The main action. A yellow capsule, because it leads to a person.",
+      "html": "<a class=\"ds-btn ds-btn--call\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M6.6 3.5h2.7l1.5 4.2-2 1.500a12 12 0 0 0 6 6l1.5-2 4.2 1.500v2.700a2 2 0 0 1-2.200 2A17 17 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200Z\"/></svg> Call</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--r-control); font-family: var(--sans); font-weight: 800; font-size: var(--t-body); line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out), scale 160ms var(--ease-out); } .ds-btn svg { width: 18px; height: 18px; flex: none; } .ds-btn:active { scale: 0.97; } .ds-btn:focus-visible { outline: 2px solid var(--person); outline-offset: 3px; } .ds-btn--call { background: var(--person); color: var(--person-ink); } .ds-btn--call:hover { background: #ffe07a; }"
     },
     {
       "name": "Quiet Button",
       "kind": "button",
       "refersTo": "button-quiet",
-      "description": "Secondary actions such as Copy number.",
-      "html": "<button class=\"ds-btn ds-btn--quiet\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"11\" rx=\"2.2\"/><path d=\"M15.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 4.5V13a1.5 1.5 0 0 0 1.5 1.5h1\"/></svg> Copy number</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid transparent; border-radius: var(--r-control); font-family: var(--sans); font-weight: 700; font-size: var(--t-body); line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out); } .ds-btn svg { width: 18px; height: 18px; flex: none; } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--person); outline-offset: 2px; } .ds-btn--quiet { background: var(--ink-2); border-color: var(--ink-3); color: var(--bone); } .ds-btn--quiet:hover { background: var(--ink-3); }"
+      "description": "Secondary actions such as Copy. Ink 2 capsule, no border.",
+      "html": "<button class=\"ds-btn ds-btn--quiet\" type=\"button\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8.5\" y=\"8.5\" width=\"11\" height=\"11\" rx=\"2.2\"/><path d=\"M15.5 5.5v-1a1.5 1.5 0 0 0-1.5-1.5H5.5A1.5 1.5 0 0 0 4 4.500V13a1.500 1.500 0 0 0 1.500 1.500h1\"/></svg> Copy</button> <button class=\"ds-btn ds-btn--quiet ds-btn--small\" type=\"button\">Add a report</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--r-control); font-family: var(--sans); font-weight: 800; font-size: var(--t-body); line-height: 1; text-decoration: none; cursor: pointer; transition: background-color 160ms var(--ease-out), scale 160ms var(--ease-out); } .ds-btn svg { width: 18px; height: 18px; flex: none; } .ds-btn:active { scale: 0.97; } .ds-btn:focus-visible { outline: 2px solid var(--person); outline-offset: 3px; } .ds-btn--quiet { background: var(--ink-2); color: var(--bone); } .ds-btn--quiet:hover { background: var(--ink-3); } .ds-btn--small { min-height: 38px; padding: 0 16px; font-size: var(--t-small); }"
     },
     {
-      "name": "Role Symbols",
+      "name": "Role Discs",
       "kind": "custom",
       "refersTo": "glyph",
-      "description": "What answers first: person, menu, AI assistant, or not confirmed. Told apart by shape first.",
-      "html": "<ul class=\"ds-legend\"><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--person ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8.2\" r=\"3.7\"/><path d=\"M4.8 20c0-3.9 3.2-6.4 7.2-6.4s7.2 2.5 7.2 6.4a.6.6 0 0 1-.6.6H5.4a.6.6 0 0 1-.6-.6Z\"/></svg></span><span>Person</span></span></li><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--menu ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"6.2\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"12\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"12\" r=\"1.9\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"12\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"12\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"17.8\" r=\"1.9\"/></svg></span><span>Menu</span></span></li><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--ai ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.5c.7 5.6 3.9 8.8 9.5 9.5-5.6.7-8.8 3.9-9.5 9.5-.7-5.6-3.9-8.8-9.5-9.5 5.6-.7 8.8-3.9 9.5-9.5Z\"/></svg></span><span>AI assistant</span></span></li><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--unknown ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 9.2a3.1 3.1 0 1 1 4.7 2.7c-1 .6-1.7 1.3-1.7 2.6\"/><path d=\"M12 17.8v.2\"/></svg></span><span>Not confirmed</span></span></li></ul>",
-      "css": ".ds-glyph { --tone: var(--bone-3); display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; border: 1px solid transparent; background: color-mix(in oklab, var(--tone) 18%, var(--ink-1)); color: var(--tone); } .ds-glyph svg { display: block; width: 20px; height: 20px; } .ds-glyph--person { --tone: var(--person); } .ds-glyph--menu { --tone: var(--menu); } .ds-glyph--ai { --tone: var(--ai); } .ds-glyph--yes { --tone: var(--bone); } .ds-glyph--unknown { background: none; border: 1px dashed var(--bone-3); } .ds-glyph--small { width: 24px; height: 24px; border-radius: 7px; } .ds-glyph--small svg { width: 15px; height: 15px; } .ds-legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; padding: 0; list-style: none; color: var(--bone-2); font-family: var(--sans); } .ds-door { display: inline-flex; align-items: center; gap: 7px; font-size: var(--t-micro); white-space: nowrap; }"
+      "description": "What answers first: person, menu, AI, or not confirmed. Told apart by symbol first, hue second.",
+      "html": "<ul class=\"ds-legend\"><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--person ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8.2\" r=\"3.7\"/><path d=\"M4.8 20c0-3.9 3.2-6.4 7.2-6.4s7.2 2.5 7.2 6.4a.6.6 0 0 1-.6.6H5.4a.6.6 0 0 1-.6-.6Z\"/></svg></span><span>Person</span></span></li><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--menu ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"6.2\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"12\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"12\" r=\"1.9\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"12\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"12\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"17.8\" r=\"1.9\"/></svg></span><span>Menu</span></span></li><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--ai ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2.5c.7 5.6 3.9 8.8 9.5 9.5-5.6.7-8.8 3.9-9.5 9.5-.7-5.6-3.9-8.8-9.5-9.5 5.6-.7 8.8-3.9 9.5-9.5Z\"/></svg></span><span>AI</span></span></li><li><span class=\"ds-door\"><span class=\"ds-glyph ds-glyph--unknown ds-glyph--small\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 9.2a3.1 3.1 0 1 1 4.7 2.7c-1 .6-1.7 1.3-1.7 2.6\"/><path d=\"M12 17.8v.2\"/></svg></span><span>Not confirmed</span></span></li></ul>",
+      "css": ".ds-glyph { --tone: var(--bone-3); display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1.5px solid transparent; background: color-mix(in oklab, var(--tone) 20%, var(--ink-1)); color: var(--tone); } .ds-glyph svg { display: block; width: 20px; height: 20px; } .ds-glyph--person { --tone: var(--person); } .ds-glyph--menu { --tone: var(--menu); } .ds-glyph--ai { --tone: var(--ai); } .ds-glyph--yes { --tone: var(--bone); } .ds-glyph--unknown { background: none; border: 1.5px dashed var(--bone-3); } .ds-glyph--small { width: 26px; height: 26px; } .ds-glyph--small svg { width: 15px; height: 15px; } .ds-legend { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin: 0; padding: 0; list-style: none; color: var(--bone-2); font-family: var(--sans); } .ds-door { display: inline-flex; align-items: center; gap: 8px; font-size: var(--t-micro); font-weight: 700; white-space: nowrap; }"
     },
     {
-      "name": "Route Line",
+      "name": "Flavored Card with Route Line",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "A card takes a wash of the hue of what answers first there. The route line inside shows you, what answers first, and the person at the end; a dashed leg is not confirmed by a source.",
+      "html": "<section class=\"ds-panel\" data-flavor=\"menu\"><p class=\"ds-panel__title\">On the phone</p><ol class=\"ds-route\" aria-label=\"What happens when you call\"><li class=\"ds-route__stop\"><span class=\"ds-glyph ds-glyph--yes\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg></span><span class=\"ds-route__label\">You call</span></li><li class=\"ds-route__stop\" data-leg=\"solid\"><span class=\"ds-glyph ds-glyph--menu\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"6.2\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"12\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"12\" r=\"1.9\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"12\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"12\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"17.8\" r=\"1.9\"/></svg></span><span class=\"ds-route__label\">A menu answers</span></li><li class=\"ds-route__stop\" data-leg=\"dashed\"><span class=\"ds-glyph ds-glyph--person\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8.2\" r=\"3.7\"/><path d=\"M4.8 20c0-3.9 3.2-6.4 7.2-6.4s7.2 2.5 7.2 6.4a.6.6 0 0 1-.6.6H5.4a.6.6 0 0 1-.6-.6Z\"/></svg></span><span class=\"ds-route__label\">Agent</span><span class=\"ds-route__sub\">Not confirmed</span></li></ol></section>",
+      "css": ".ds-glyph { --tone: var(--bone-3); display: inline-grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1.5px solid transparent; background: color-mix(in oklab, var(--tone) 20%, var(--ink-1)); color: var(--tone); } .ds-glyph svg { display: block; width: 20px; height: 20px; } .ds-glyph--person { --tone: var(--person); } .ds-glyph--menu { --tone: var(--menu); } .ds-glyph--ai { --tone: var(--ai); } .ds-glyph--yes { --tone: var(--bone); } .ds-glyph--unknown { background: none; border: 1.5px dashed var(--bone-3); } .ds-glyph--small { width: 26px; height: 26px; } .ds-glyph--small svg { width: 15px; height: 15px; } .ds-panel { --tone: var(--bone-3); --soft: color-mix(in oklab, var(--tone) 34%, var(--bone)); padding: var(--s-6); border-radius: var(--r-panel); background: var(--ink-1); color: var(--bone); font-family: var(--sans); } .ds-panel[data-flavor=\"person\"] { --tone: var(--person); } .ds-panel[data-flavor=\"menu\"] { --tone: var(--menu); } .ds-panel[data-flavor=\"ai\"] { --tone: var(--ai); } .ds-panel[data-flavor=\"person\"], .ds-panel[data-flavor=\"menu\"], .ds-panel[data-flavor=\"ai\"] { background: radial-gradient(110% 130% at 100% 0%, color-mix(in oklab, var(--tone) 20%, transparent), transparent 64%), color-mix(in oklab, var(--tone) 9%, var(--ink-1)); } .ds-panel__title { margin: 0 0 var(--s-4); color: var(--soft); font-size: var(--t-small); font-weight: 700; } .ds-route { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: start; margin: 0; padding: 0; list-style: none; } .ds-route__stop { position: relative; display: grid; justify-items: start; gap: 8px; padding-right: 12px; min-width: 0; } .ds-route__stop[data-leg]::before { content: \"\"; position: absolute; top: 16.5px; right: calc(100% + 6px); width: calc(100% - 48px); height: 3px; border-radius: 2px; background: var(--soft, var(--bone-3)); } .ds-route__stop[data-leg=\"dashed\"]::before { background: repeating-linear-gradient(90deg, var(--soft, var(--bone-3)) 0 6px, transparent 6px 12px); } .ds-route__label { font-size: var(--t-small); font-weight: 800; line-height: 1.25; } .ds-route__sub { color: var(--soft); font-size: var(--t-micro); line-height: 1.35; }"
+    },
+    {
+      "name": "Capsule Row",
       "kind": "custom",
-      "refersTo": "glyph",
-      "description": "You, what answers first, and the person at the end. A solid leg is confirmed by a source; a dashed leg is not.",
-      "html": "<ol class=\"ds-route\" aria-label=\"What happens when you call\"><li class=\"ds-route__stop\"><span class=\"ds-glyph ds-glyph--yes\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"3.2\" fill=\"currentColor\"/><circle cx=\"12\" cy=\"12\" r=\"8\"/></svg></span><span class=\"ds-route__label\">You call</span><span class=\"ds-route__sub\">800-555-0100</span></li><li class=\"ds-route__stop\" data-leg=\"solid\"><span class=\"ds-glyph ds-glyph--menu\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"6.2\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"12\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"6.2\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"12\" r=\"1.9\"/><circle cx=\"12\" cy=\"12\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"12\" r=\"1.9\"/><circle cx=\"6.2\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"12\" cy=\"17.8\" r=\"1.9\"/><circle cx=\"17.8\" cy=\"17.8\" r=\"1.9\"/></svg></span><span class=\"ds-route__label\">Menu</span><span class=\"ds-route__sub\">Say or press a choice</span></li><li class=\"ds-route__stop\" data-leg=\"dashed\"><span class=\"ds-glyph ds-glyph--person\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8.2\" r=\"3.7\"/><path d=\"M4.8 20c0-3.9 3.2-6.4 7.2-6.4s7.2 2.5 7.2 6.4a.6.6 0 0 1-.6.6H5.4a.6.6 0 0 1-.6-.6Z\"/></svg></span><span class=\"ds-route__label\">Person</span><span class=\"ds-route__sub\">Not confirmed by a source</span></li></ol>",
-      "css": ".ds-glyph { --tone: var(--bone-3); display: inline-grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; border: 1px solid transparent; background: color-mix(in oklab, var(--tone) 18%, var(--ink-1)); color: var(--tone); } .ds-glyph svg { display: block; width: 20px; height: 20px; } .ds-glyph--person { --tone: var(--person); } .ds-glyph--menu { --tone: var(--menu); } .ds-glyph--ai { --tone: var(--ai); } .ds-glyph--yes { --tone: var(--bone); } .ds-glyph--unknown { background: none; border: 1px dashed var(--bone-3); } .ds-glyph--small { width: 24px; height: 24px; border-radius: 7px; } .ds-glyph--small svg { width: 15px; height: 15px; } .ds-route { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; align-items: start; margin: 0; padding: 0; list-style: none; color: var(--bone); font-family: var(--sans); } .ds-route__stop { position: relative; display: grid; justify-items: start; gap: 6px; padding-right: 12px; min-width: 0; } .ds-route__stop[data-leg]::before { content: \"\"; position: absolute; top: 15px; right: calc(100% + 6px); width: calc(100% - 44px); border-top: 2px solid var(--bone-3); } .ds-route__stop[data-leg=\"dashed\"]::before { border-top-style: dashed; } .ds-route__label { font-size: var(--t-small); font-weight: 700; line-height: 1.25; } .ds-route__sub { color: var(--bone-2); font-size: var(--t-micro); line-height: 1.35; }"
+      "refersTo": "table-row",
+      "description": "A table row as one capsule: name, Reach with its bead bar, and rating pips. No rules between rows.",
+      "html": "<table class=\"ds-grid\"><tbody><tr><th scope=\"row\"><span class=\"ds-grid__name\">Example Air</span><span class=\"ds-grid__sub\">Airline</span></th><td><span class=\"ds-reach\"><span class=\"ds-num\">80</span><span class=\"ds-reachbar\"><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:25; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"partial\" style=\"--w:15; --f:0.6\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:20; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"unconfirmed\" style=\"--w:10; --f:0\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"unmet\" style=\"--w:10; --f:0\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span></span></span></td><td><span class=\"ds-num\">3.4</span> <span class=\"ds-pips\" style=\"--v:3.4\" role=\"img\" aria-label=\"3.4 of 5\"><i></i><i></i><i></i><i></i><i></i></span></td></tr><tr><th scope=\"row\"><span class=\"ds-grid__name\">Example Bank</span><span class=\"ds-grid__sub\">Banking</span></th><td><span class=\"ds-reach\"><span class=\"ds-num\">94</span><span class=\"ds-reachbar\"><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:25; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"partial\" style=\"--w:15; --f:0.6\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:20; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span></span></span></td><td><span class=\"ds-num\">4.1</span> <span class=\"ds-pips\" style=\"--v:4.1\" role=\"img\" aria-label=\"4.1 of 5\"><i></i><i></i><i></i><i></i><i></i></span></td></tr></tbody></table>",
+      "css": ".ds-reachbar { display: flex; gap: 3px; height: 10px; } .ds-reachbar__seg { position: relative; flex: var(--w) 1 0; min-width: 6px; border-radius: var(--r-pill); background: var(--ink-3); } .ds-reachbar__seg::before { content: \"\"; position: absolute; inset: 0 auto 0 0; width: calc(var(--f, 0) * 100%); border-radius: inherit; background: var(--bone); } .ds-reachbar__seg[data-status=\"unconfirmed\"] { background: var(--hatch); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent); } .ds-reachbar--tall { height: 20px; gap: 4px; } .ds-pips { --v: 0; display: inline-flex; gap: 3px; flex: none; vertical-align: middle; } .ds-pips i { --fill: clamp(0, calc(var(--v) - var(--i)), 1); width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(90deg, var(--pip, var(--bone)) calc(var(--fill) * 100%), var(--ink-3) 0); } .ds-pips i:nth-child(1) { --i: 0; } .ds-pips i:nth-child(2) { --i: 1; } .ds-pips i:nth-child(3) { --i: 2; } .ds-pips i:nth-child(4) { --i: 3; } .ds-pips i:nth-child(5) { --i: 4; } .ds-grid { width: 100%; border-collapse: separate; border-spacing: 0 6px; color: var(--bone); font-family: var(--sans); font-size: var(--t-small); font-variant-numeric: tabular-nums; } .ds-grid th, .ds-grid td { padding: 16px; background: var(--ink-1); font-weight: 500; text-align: left; vertical-align: middle; transition: background-color 160ms var(--ease-out); } .ds-grid tr:hover > * { background: var(--ink-2); } .ds-grid tr > :first-child { padding-left: 24px; border-radius: var(--r-row) 0 0 var(--r-row); } .ds-grid tr > :last-child { padding-right: 24px; border-radius: 0 var(--r-row) var(--r-row) 0; } .ds-grid__name { display: block; font-size: var(--t-lead); font-weight: 800; } .ds-grid__sub { display: block; color: var(--bone-3); font-size: var(--t-micro); } .ds-reach { display: grid; grid-template-columns: 2.4ch minmax(0, 1fr); align-items: center; gap: 12px; min-width: 150px; } .ds-num { font-size: var(--t-lead); font-weight: 800; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Reach Bar",
+      "kind": "custom",
+      "refersTo": "reach-bead",
+      "description": "Reach drawn check by check: one bead per check, as wide as its points. Solid is confirmed, empty is not found, hatched is not confirmed.",
+      "html": "<div class=\"ds-reachcard\"><span class=\"ds-num\">80</span><span class=\"ds-reachbar ds-reachbar--tall\" role=\"img\" aria-label=\"Reach 80 of 100\"><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:25; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"partial\" style=\"--w:15; --f:0.6\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:20; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"unconfirmed\" style=\"--w:10; --f:0\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span><span class=\"ds-reachbar__seg\" data-status=\"unmet\" style=\"--w:10; --f:0\"></span><span class=\"ds-reachbar__seg\" data-status=\"met\" style=\"--w:10; --f:1\"></span></span></div>",
+      "css": ".ds-reachbar { display: flex; gap: 3px; height: 10px; } .ds-reachbar__seg { position: relative; flex: var(--w) 1 0; min-width: 6px; border-radius: var(--r-pill); background: var(--ink-3); } .ds-reachbar__seg::before { content: \"\"; position: absolute; inset: 0 auto 0 0; width: calc(var(--f, 0) * 100%); border-radius: inherit; background: var(--bone); } .ds-reachbar__seg[data-status=\"unconfirmed\"] { background: var(--hatch); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent); } .ds-reachbar--tall { height: 20px; gap: 4px; } .ds-reachcard { display: grid; gap: var(--s-3); max-width: 340px; color: var(--bone); font-family: var(--sans); } .ds-num { font-size: 4.5rem; font-weight: 800; line-height: 1.05; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Rail",
+      "kind": "custom",
+      "refersTo": "rail",
+      "description": "The one capsule for every 0 to 100 measure. Solid fill is the confirmed value; the hatched stretch is points no source could settle.",
+      "html": "<div class=\"ds-measure\"><span class=\"ds-num\">82</span><span class=\"ds-rail\" style=\"--value:82; --open:12\"></span></div><div class=\"ds-measure\"><span class=\"ds-num\">66</span><span class=\"ds-rail ds-rail--thin\" style=\"--value:66; --open:24\"></span></div>",
+      "css": ".ds-measure { display: grid; grid-template-columns: 2.4ch 1fr; align-items: center; gap: 12px; max-width: 260px; margin-bottom: 12px; color: var(--bone); font-family: var(--sans); } .ds-num { font-size: 1.375rem; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; } .ds-rail { --value: 0; position: relative; display: block; height: 10px; border-radius: var(--r-pill); background: var(--ink-3); overflow: hidden; } .ds-rail::before { content: \"\"; position: absolute; inset: 0 auto 0 0; width: calc(var(--value) * 1%); border-radius: inherit; background: var(--fill, var(--bone)); } .ds-rail::after { content: \"\"; position: absolute; inset: 0 auto 0 calc(var(--value) * 1%); width: calc(var(--open, 0) * 1%); background: var(--hatch); } .ds-rail--thin { height: 6px; }"
     },
     {
       "name": "Week Strip",
       "kind": "custom",
       "description": "Opening hours drawn to scale: seven 24-hour rows, filled where the line is staffed, with a yellow tick for now.",
       "html": "<div class=\"ds-week\" role=\"img\" aria-label=\"Staffed hours: Monday to Friday 8 AM to 9 PM, Saturday 9 AM to 5 PM\"><div class=\"ds-week__row\"><span class=\"ds-week__day\">M</span><span class=\"ds-week__track\"><span class=\"ds-week__open\" style=\"left:33.33%;width:54.17%\"></span></span></div><div class=\"ds-week__row\"><span class=\"ds-week__day\">T</span><span class=\"ds-week__track\"><span class=\"ds-week__open\" style=\"left:33.33%;width:54.17%\"></span></span></div><div class=\"ds-week__row\" data-today><span class=\"ds-week__day\">W</span><span class=\"ds-week__track\"><span class=\"ds-week__open\" style=\"left:33.33%;width:54.17%\"></span><span class=\"ds-week__now\" style=\"left:58%\"></span></span></div><div class=\"ds-week__row\"><span class=\"ds-week__day\">T</span><span class=\"ds-week__track\"><span class=\"ds-week__open\" style=\"left:33.33%;width:54.17%\"></span></span></div><div class=\"ds-week__row\"><span class=\"ds-week__day\">F</span><span class=\"ds-week__track\"><span class=\"ds-week__open\" style=\"left:33.33%;width:54.17%\"></span></span></div><div class=\"ds-week__row\"><span class=\"ds-week__day\">S</span><span class=\"ds-week__track\"><span class=\"ds-week__open\" style=\"left:37.5%;width:33.33%\"></span></span></div><div class=\"ds-week__row\"><span class=\"ds-week__day\">S</span><span class=\"ds-week__track\"></span></div><div class=\"ds-week__axis\"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div></div>",
-      "css": ".ds-week { display: grid; gap: 3px; max-width: 340px; font-family: var(--sans); } .ds-week__row { display: grid; grid-template-columns: 14px 1fr; align-items: center; gap: 8px; } .ds-week__day { color: var(--bone-3); font-size: var(--t-micro); font-weight: 700; line-height: 1; text-align: center; } .ds-week__row[data-today] .ds-week__day { color: var(--bone); } .ds-week__track { position: relative; height: 7px; border-radius: 2px; background: var(--ink-3); } .ds-week__open { position: absolute; top: 0; bottom: 0; border-radius: 2px; background: var(--bone-2); } .ds-week__row[data-today] .ds-week__open { background: var(--bone); } .ds-week__now { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--person); } .ds-week__axis { display: flex; justify-content: space-between; margin-left: 22px; padding-top: 2px; color: var(--bone-3); font-family: var(--mono); font-size: var(--t-micro); }"
-    },
-    {
-      "name": "Rail",
-      "kind": "custom",
-      "refersTo": "rail",
-      "description": "The one bar for every 0 to 100 measure. Solid fill is the confirmed value; the hatched stretch is points no source could settle.",
-      "html": "<div class=\"ds-reach\"><span class=\"ds-num\">82</span><span class=\"ds-rail\" style=\"--value:82; --open:12\"></span></div><div class=\"ds-reach\"><span class=\"ds-num\">66</span><span class=\"ds-rail ds-rail--thin\" style=\"--value:66; --open:24\"></span></div>",
-      "css": ".ds-reach { display: grid; grid-template-columns: 2.4ch 1fr; align-items: center; gap: 12px; max-width: 260px; margin-bottom: 12px; color: var(--bone); } .ds-num { font-family: var(--mono); font-weight: 700; letter-spacing: -0.01em; font-size: 1.3125rem; text-align: right; } .ds-rail { --value: 0; position: relative; display: block; height: 8px; border-radius: 4px; background: var(--ink-3); } .ds-rail::before { content: \"\"; position: absolute; inset: 0 auto 0 0; width: calc(var(--value) * 1%); border-radius: inherit; background: var(--fill, var(--bone)); } .ds-rail::after { content: \"\"; position: absolute; inset: 0 auto 0 calc(var(--value) * 1%); width: calc(var(--open, 0) * 1%); border-radius: 0 4px 4px 0; background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--bone-3) 70%, transparent) 3px 4.5px); } .ds-rail--thin { height: 5px; }"
+      "css": ".ds-week { display: grid; gap: 3px; max-width: 340px; font-family: var(--sans); } .ds-week__row { display: grid; grid-template-columns: 14px 1fr; align-items: center; gap: 8px; } .ds-week__day { color: var(--bone-3); font-size: var(--t-micro); font-weight: 700; line-height: 1; text-align: center; } .ds-week__row[data-today] .ds-week__day { color: var(--bone); } .ds-week__track { position: relative; height: 8px; border-radius: 4px; background: color-mix(in oklab, var(--bone-3) 26%, transparent); } .ds-week__open { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--bone-2); } .ds-week__row[data-today] .ds-week__open { background: var(--bone); } .ds-week__now { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--person); } .ds-week__axis { display: flex; justify-content: space-between; margin-left: 22px; padding-top: 2px; color: var(--bone-3); font-size: var(--t-micro); }"
     },
     {
       "name": "Source Keys",
       "kind": "chip",
       "refersTo": "source-key",
-      "description": "Numbered chips after a fact that jump to the matching entry in the page's source list.",
+      "description": "Numbered capsules after a fact that jump to the matching entry in the page's source list.",
       "html": "<span class=\"ds-fact\">Customer service <span class=\"ds-keys\"><a class=\"ds-key\" href=\"#source-1\" aria-label=\"Source 1\">1</a><a class=\"ds-key\" href=\"#source-3\" aria-label=\"Source 3\">3</a></span></span>",
-      "css": ".ds-fact { color: var(--bone-2); font-family: var(--sans); font-size: var(--t-small); font-weight: 600; } .ds-keys { display: inline-flex; gap: 6px; vertical-align: 0.15em; } .ds-key { position: relative; display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 5px; background: var(--ink-2); color: var(--bone-2); font-family: var(--mono); font-size: 0.6875rem; font-weight: 700; line-height: 1; text-decoration: none; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-key::after { content: \"\"; position: absolute; inset: -3px; } .ds-key:hover { background: var(--person); color: var(--person-ink); } .ds-key:focus-visible { outline: 2px solid var(--person); outline-offset: 2px; }"
+      "css": ".ds-fact { color: var(--bone); font-family: var(--sans); font-size: var(--t-body); font-weight: 700; } .ds-keys { display: inline-flex; gap: 6px; vertical-align: 0.15em; } .ds-key { position: relative; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: var(--r-pill); background: var(--ink-3); color: var(--bone-2); font-size: 0.6875rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; text-decoration: none; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-key::after { content: \"\"; position: absolute; inset: -2px; } .ds-key:hover { background: var(--person); color: var(--person-ink); } .ds-key:focus-visible { outline: 2px solid var(--person); outline-offset: 3px; }"
     },
     {
-      "name": "SAMPLE Tag",
+      "name": "SAMPLE Tag and Fence",
       "kind": "chip",
       "refersTo": "sample",
-      "description": "Worn by every synthetic figure, heading and report, and by nothing else. Dashed border, hatched fill; the figure beside it steps back.",
-      "html": "<span class=\"ds-reports\"><span class=\"ds-snum\">57%</span><span class=\"ds-reports__n\">of 21</span><span class=\"ds-sample\">Sample</span></span>",
-      "css": ".ds-reports { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 7px; font-family: var(--sans); } .ds-snum { font-family: var(--mono); font-weight: 600; letter-spacing: -0.01em; font-size: var(--t-lead); color: var(--bone-2); } .ds-reports__n { color: var(--bone-2); font-size: var(--t-micro); } .ds-sample { display: inline-flex; align-items: center; padding: 2px 7px; border: 1px dashed var(--bone-3); border-radius: 5px; background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--bone-3) 22%, transparent) 4px 5px); color: var(--bone); font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.07em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; vertical-align: middle; }"
+      "description": "Worn by every synthetic figure, heading and chart, and by nothing else. Dashed border, hatched fill; figures inside step back.",
+      "html": "<div class=\"ds-fence\"><span class=\"ds-fence__title\">Rating <span class=\"ds-sample\">Sample</span></span><span class=\"ds-snum\">3.4</span><span class=\"ds-fence__of\">of 5</span> <span class=\"ds-pips\" style=\"--v:3.4\" role=\"img\" aria-label=\"3.4 of 5\"><i></i><i></i><i></i><i></i><i></i></span></div>",
+      "css": ".ds-sample { display: inline-flex; align-items: center; padding: 3px 10px; border: 1.5px dashed var(--bone-3); border-radius: var(--r-pill); background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--bone-3) 22%, transparent) 4px 5px); color: var(--bone); font-family: var(--sans); font-size: 0.6875rem; font-weight: 800; letter-spacing: 0.08em; line-height: 1.5; text-transform: uppercase; white-space: nowrap; vertical-align: middle; } .ds-pips { --v: 0; display: inline-flex; gap: 3px; flex: none; vertical-align: middle; } .ds-pips i { --fill: clamp(0, calc(var(--v) - var(--i)), 1); width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(90deg, var(--pip, var(--bone)) calc(var(--fill) * 100%), var(--ink-3) 0); } .ds-pips i:nth-child(1) { --i: 0; } .ds-pips i:nth-child(2) { --i: 1; } .ds-pips i:nth-child(3) { --i: 2; } .ds-pips i:nth-child(4) { --i: 3; } .ds-pips i:nth-child(5) { --i: 4; } .ds-fence { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: var(--s-6); border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent); border-radius: var(--r-panel); background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px); font-family: var(--sans); } .ds-fence__title { display: inline-flex; align-items: center; gap: 10px; color: var(--bone-2); font-weight: 700; } .ds-snum { color: var(--bone-2); font-size: var(--t-h2); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; } .ds-fence__of { color: var(--bone-3); }"
     },
     {
       "name": "Line Status",
       "kind": "custom",
-      "description": "Live state of a phone line. Green filled dot for open, red hollow ring for closed, grey ring when hours are not published.",
+      "description": "Live state of a phone line. Green filled dot for open, coral hollow ring for closed, grey ring when hours are not published.",
       "html": "<div class=\"ds-statuses\"><span class=\"ds-status\" data-state=\"open\"><span class=\"ds-status__dot\"></span>Open 24/7</span><span class=\"ds-status\" data-state=\"closed\"><span class=\"ds-status__dot\"></span>Closed now</span><span class=\"ds-status\" data-state=\"unknown\"><span class=\"ds-status__dot\"></span>Hours not published</span></div>",
-      "css": ".ds-statuses { display: grid; gap: 10px; font-family: var(--sans); } .ds-status { display: inline-flex; align-items: baseline; gap: 8px; font-size: var(--t-small); font-weight: 700; white-space: nowrap; } .ds-status__dot { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; background: var(--bone-3); } .ds-status[data-state=\"open\"] { color: var(--open); } .ds-status[data-state=\"open\"] .ds-status__dot { background: var(--open); } .ds-status[data-state=\"closed\"] { color: var(--closed); } .ds-status[data-state=\"closed\"] .ds-status__dot { background: none; box-shadow: inset 0 0 0 2px var(--closed); } .ds-status[data-state=\"unknown\"] { color: var(--bone-2); font-weight: 600; } .ds-status[data-state=\"unknown\"] .ds-status__dot { background: none; box-shadow: inset 0 0 0 1.5px var(--bone-3); }"
+      "css": ".ds-statuses { display: grid; gap: 10px; font-family: var(--sans); } .ds-status { display: inline-flex; align-items: baseline; gap: 8px; font-size: var(--t-small); font-weight: 700; white-space: nowrap; } .ds-status__dot { width: 9px; height: 9px; border-radius: 50%; flex: none; align-self: center; background: var(--bone-3); } .ds-status[data-state=\"open\"] { color: var(--open); } .ds-status[data-state=\"open\"] .ds-status__dot { background: var(--open); } .ds-status[data-state=\"closed\"] { color: var(--closed); } .ds-status[data-state=\"closed\"] .ds-status__dot { background: none; box-shadow: inset 0 0 0 2px var(--closed); } .ds-status[data-state=\"unknown\"] { color: var(--bone-2); } .ds-status[data-state=\"unknown\"] .ds-status__dot { background: none; box-shadow: inset 0 0 0 1.5px var(--bone-3); }"
     },
     {
-      "name": "Tags",
+      "name": "Tags and Filter Chips",
       "kind": "chip",
       "refersTo": "tag",
-      "description": "Plain tag for what a line handles; the yellow sign tag marks the route to a person.",
-      "html": "<span class=\"ds-tag\">Billing</span> <span class=\"ds-tag\">Refunds</span> <span class=\"ds-tag ds-tag--sign\">To reach a person</span>",
-      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: var(--r-chip); background: var(--ink-2); color: var(--bone-2); font-family: var(--sans); font-size: var(--t-micro); font-weight: 600; line-height: 1.4; white-space: nowrap; } .ds-tag--sign { background: var(--person); color: var(--person-ink); font-weight: 700; }"
+      "description": "Plain tag for what a line handles; the yellow sign tag marks the route to a person; filter chips invert to bone when pressed.",
+      "html": "<p class=\"ds-tagrow\"><span class=\"ds-tag\">Billing</span> <span class=\"ds-tag\">Refunds</span> <span class=\"ds-tag ds-tag--sign\">To reach a person</span></p><div class=\"ds-fchips\"><button class=\"ds-fchip\" type=\"button\" aria-pressed=\"true\">All <span class=\"ds-fchip__n\">27</span></button><button class=\"ds-fchip\" type=\"button\" aria-pressed=\"false\">Phone <span class=\"ds-fchip__n\">14</span></button><button class=\"ds-fchip\" type=\"button\" aria-pressed=\"false\">Chat <span class=\"ds-fchip__n\">9</span></button></div>",
+      "css": ".ds-tagrow { margin: 0 0 var(--s-4); } .ds-tag { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: var(--r-chip); background: var(--ink-2); color: var(--bone-2); font-family: var(--sans); font-size: var(--t-micro); font-weight: 700; line-height: 1.4; white-space: nowrap; } .ds-tag--sign { background: var(--person); color: var(--person-ink); } .ds-fchips { display: flex; flex-wrap: wrap; gap: 8px; } .ds-fchip { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 16px; border: 1.5px solid transparent; border-radius: var(--r-pill); background: var(--ink-2); color: var(--bone-2); font-family: var(--sans); font-size: var(--t-small); font-weight: 700; cursor: pointer; transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-fchip:hover { background: var(--ink-3); color: var(--bone); } .ds-fchip[aria-pressed=\"true\"] { border-color: var(--bone); background: var(--bone); color: var(--ink-0); } .ds-fchip:focus-visible { outline: 2px solid var(--person); outline-offset: 3px; } .ds-fchip__n { font-size: var(--t-micro); font-variant-numeric: tabular-nums; opacity: 0.7; }"
     },
     {
       "name": "Field",
       "kind": "input",
       "refersTo": "field",
-      "description": "Text input, select and textarea. Dark well with a yellow focus outline.",
+      "description": "Text input and select as an Ink 1 capsule with a yellow focus outline.",
       "html": "<input class=\"ds-field\" type=\"search\" placeholder=\"Find a company\" />",
-      "css": ".ds-field { min-height: 44px; width: 100%; max-width: 260px; padding: 0 14px; border: 1px solid var(--ink-3); border-radius: var(--r-control); background: var(--ink-0); color: var(--bone); font-family: var(--sans); font-size: var(--t-body); caret-color: var(--person); transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); } .ds-field::placeholder { color: var(--bone-3); } .ds-field:hover { border-color: var(--bone-3); } .ds-field:focus-visible { outline: 2px solid var(--person); outline-offset: 1px; }"
+      "css": ".ds-field { min-height: 48px; width: 100%; max-width: 280px; padding: 0 20px; border: 1.5px solid transparent; border-radius: var(--r-control); background: var(--ink-1); color: var(--bone); font-family: var(--sans); font-size: var(--t-body); font-weight: 500; caret-color: var(--person); transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out); } .ds-field::placeholder { color: var(--bone-3); } .ds-field:hover { border-color: var(--ink-3); } .ds-field:focus-visible { outline: 2px solid var(--person); outline-offset: 1px; }"
     },
     {
-      "name": "Filter Segments",
+      "name": "Industry Tabs",
       "kind": "nav",
       "refersTo": "segment",
-      "description": "Industry filter above the chart. The pressed segment inverts to bone.",
+      "description": "Industry filter above the chart: pill tabs inside one capsule. The pressed tab inverts to bone.",
       "html": "<div class=\"ds-seg\"><button class=\"ds-seg__btn\" type=\"button\" aria-pressed=\"true\">All</button><button class=\"ds-seg__btn\" type=\"button\" aria-pressed=\"false\">Airlines</button><button class=\"ds-seg__btn\" type=\"button\" aria-pressed=\"false\">Telecom</button><button class=\"ds-seg__btn\" type=\"button\" aria-pressed=\"false\">Banking</button></div>",
-      "css": ".ds-seg { display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px; border-radius: 14px; background: var(--ink-1); border: 1px solid var(--line); } .ds-seg__btn { min-height: 38px; padding: 0 14px; border: 0; border-radius: 11px; background: none; color: var(--bone-2); font-family: var(--sans); font-size: var(--t-small); font-weight: 600; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-seg__btn:hover { color: var(--bone); background: var(--ink-2); } .ds-seg__btn[aria-pressed=\"true\"] { background: var(--bone); color: var(--ink-0); } .ds-seg__btn:focus-visible { outline: 2px solid var(--person); outline-offset: 2px; }"
+      "css": ".ds-seg { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; border-radius: var(--r-pill); background: var(--ink-1); } .ds-seg__btn { min-height: 40px; padding: 0 18px; border: 0; border-radius: var(--r-pill); background: none; color: var(--bone-2); font-family: var(--sans); font-size: var(--t-small); font-weight: 700; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); } .ds-seg__btn:hover { color: var(--bone); background: var(--ink-2); } .ds-seg__btn[aria-pressed=\"true\"] { background: var(--bone); color: var(--ink-0); } .ds-seg__btn:focus-visible { outline: 2px solid var(--person); outline-offset: 3px; }"
     }
   ],
   "narrative": {
     "northStar": "The Night Departure Board",
-    "overview": "Onhold reads like an airport board at night. A deep navy field, pale text, heavy numerals, and a small set of symbols you can tell apart at a glance. A visitor finds one company, reads across the row, and knows whether the line is open and whether a person, a menu or an AI picks up first. The home page is a ratings chart, not a feed of review cards. There are no star averages and no opinion tiles.\n\nEverything on screen is either a sourced fact, a public-record figure, or a clearly fenced sample. The look exists to keep those three apart. Solid shapes mean \"a source confirms this\". Dashed outlines mean \"no source confirms this\". Hatching means \"there is no real data behind this\". Colour is spent on meaning only: three role hues for what answers first, green and red for whether a line is open, and yellow for people and the thing to do next.\n\nThe system is flat. Depth comes from four steps of navy and 1px lines, not shadows. Motion is limited to quick colour changes on hover.",
+    "overview": "Onhold reads like an airport board at night, softened. A deep navy field, pale text, one rounded signage face, and a small set of discs you can tell apart at a glance. A visitor finds one company, reads across its capsule row, and knows whether the line is open and whether a person, a menu or an AI picks up first. The home page is a ratings chart, not a feed of review cards.\n\nEverything on screen is either a sourced fact, a public-record figure, or a clearly fenced sample. The look exists to keep those three apart. Solid marks mean \"a source confirms this\". Dashed and hatched marks mean \"no source confirms this\". The dashed, hatched frame means \"this is synthetic sample data\". Colour is spent on meaning only: three role hues for what answers first, green and coral for whether a line is open, and a one-hue ramp for ratings.\n\nSurfaces are told apart by tone, not outlines. Cards have no border and deep corners. Everything that can be a capsule is one, marks are discs, and bars are pill segments. Words are labels, not sentences. Motion is limited to quick colour changes and a small press on buttons.",
     "keyCharacteristics": [
-      "Dark only. One navy field in four steps, bone text in three steps.",
-      "Three role symbols (person, menu, AI assistant) told apart by shape first, colour second.",
-      "One rail component for every 0 to 100 measure. Unconfirmed points are hatched, not hidden.",
-      "Time and routes are drawn, not described: a week strip to scale and a route line with solid and dashed legs.",
+      "Dark only. One navy field in four tonal steps, bone text in three steps, no card borders.",
+      "One typeface for words and figures: M PLUS Rounded 1c at 500, 700 and 800, with tabular numerals.",
+      "Capsules, discs and beads. Radii are pill (999px), well (20px), row (24px) and panel (32px).",
+      "Three role discs (person, menu, AI) told apart by symbol first, hue second.",
+      "A card takes the hue of what answers first there. No source, no hue.",
+      "One capsule rail for every 0 to 100 measure. Unconfirmed points are hatched, not hidden.",
       "Every fact carries a small numbered key that jumps to its source.",
-      "Synthetic data always wears a dashed, hatched SAMPLE tag.",
-      "One numeral voice (Atkinson Hyperlegible Mono, bold) from chart cell to page score."
+      "Synthetic data always wears the dashed, hatched SAMPLE frame, and nothing else does."
     ],
     "rules": [
       {
-        "name": "The Yellow Means Person Rule",
-        "body": "Yellow marks a person or the one main action on the page, with Call first. A page gets one yellow button group. If yellow would sit on something that is neither a person, the main action, the focus ring nor the \"now\" tick, use bone instead.",
+        "name": "The One Job Rule",
+        "body": "Each role hue has one job: yellow is a person and the Call action, blue is a menu, violet is an AI. A role hue always sits beside its own symbol, so colour is never the only signal. If a hue would land on something that is not about that role, use bone.",
         "section": "colors"
       },
       {
         "name": "The Status Only Rule",
-        "body": "Green and red appear only on live open and closed line status. They never mean good or bad, success or failure, up or down. Scores, outcomes and resolved rates are drawn in bone.",
+        "body": "Green and coral appear only on live open and closed line status. They never mean good or bad, success or failure, up or down.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brightest Is Best Rule",
+        "body": "Ratings use the one-hue ramp from `rate-1` to `rate-5`, where the brightest step is the best score. The ramp colours marks only (bars, beads, swatches), never text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Flavor Rule",
+        "body": "A card takes a wash of the hue of what answers first there, through `data-flavor=\"person|menu|ai\"`: a radial pool of the hue from the top right corner (20% at the corner, clear by 64%) over a 9% mix of the hue into Ink 1. Secondary text inside is tinted toward the hue (34% hue into Bone). Unknown or absent takes no hue at all: plain Ink 1 and Bone 2. The same hue reaches three more places at lower strength: a row of the chart takes a 7% mix of the hue of what answers its phone first (the full wash once the row becomes a card on a phone), and on a company page the \"Who answers first\" seat a channel lands in lights up with the wash.",
         "section": "colors"
       },
       {
         "name": "The Shape First Rule",
-        "body": "No meaning rests on colour alone. Each role has its own shape, closed status is a hollow ring while open is a filled dot, and outcome bars differ by fill pattern (solid, striped, outlined) rather than hue.",
+        "body": "No meaning rests on colour alone. Each role has its own symbol, closed status is a hollow ring while open is a filled dot, and outcomes differ by fill pattern (solid, striped, outlined) in one colour.",
         "section": "colors"
       },
       {
-        "name": "The One Numeral Voice Rule",
-        "body": "A number that is data is always bold mono, at every size. Size changes with importance; the face and weight do not. Sample figures are the single exception: they drop to weight 600 and Bone 2 so they visibly step back from sourced ones.",
+        "name": "The One Face Rule",
+        "body": "Words and figures are set in M PLUS Rounded 1c. A figure that is data is weight 800 with tabular numerals at every size. Sample figures are the single exception: they drop to weight 700 and Bone 2 so they visibly step back from sourced ones.",
         "section": "typography"
+      },
+      {
+        "name": "The Labels Not Sentences Rule",
+        "body": "On-page text is labels. A longer remark lives in a hover label, in a folded `<details class=\"more\">`, or on the method page.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone Not Outline Rule",
+        "body": "Tell surfaces apart by ink step, never by a border. A solid outline on a surface is reserved for the hover label; a dashed outline always means \"sample\" or \"not confirmed\".",
+        "section": "elevation"
+      },
+      {
+        "name": "The Capsule Rule",
+        "body": "Everything that can be a capsule is one: buttons, nav links, fields, chips, tags, sort headings, source keys, filter chips and table rows. Marks are discs. Bars are pill segments (\"beads\") with a 3px gap, never one square-ended block.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Sample Frame Rule",
+        "body": "The dashed frame with a wide faint hatch (1.5px dashed Bone 3 at 70%, 135-degree stripes every 11px at 9%) is reserved for synthetic sample data: the `.fence` block, the SAMPLE tag and the sample notice. Figures inside drop to weight 700 and Bone 2, and rows inside become a 5% Bone wash so the hatch still reads. A dashed outline with no hatch means \"not confirmed\": the unknown disc, and the coverage note on a company page whose own support pages could not be read.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "Do show what answers first with the person, menu or AI symbol, and always pair it with a text label.",
-      "Do use a dashed 1px Bone 3 outline for anything no source confirms, and a dashed leg on the route line for an unconfirmed step.",
-      "Do put every 0 to 100 measure on the rail, and hatch the stretch that could not be confirmed instead of leaving it out.",
+      "Do show what answers first with the person, menu or AI disc, and always pair it with a text label.",
+      "Do give a card the flavor of what answers first there with `data-flavor`, and leave it plain Ink 1 when nothing is confirmed.",
+      "Do draw controls, tags, keys and table rows as capsules (999px), marks as discs, and bars as pill segments.",
+      "Do separate surfaces with the four ink steps. Rows are capsules 6 to 8px apart.",
+      "Do put every 0 to 100 measure on the capsule rail, and hatch the stretch that could not be confirmed instead of leaving it out.",
       "Do put a numbered source key after every sourced fact, linked to the source list on the same page.",
-      "Do tag every sample-derived figure, heading and report with SAMPLE, and fence any block of sample data with the dashed, hatched treatment.",
-      "Do set data figures in Atkinson Hyperlegible Mono at 700 or 800.",
+      "Do tag every sample-derived figure, heading and chart with SAMPLE in the figure itself, and fence any block of sample data.",
+      "Do set figures in the same face at 800 with tabular numerals (`.num`).",
       "Do draw time to scale. Hours belong on the week strip, where length equals time.",
-      "Do separate layers with the four ink steps and 1px Line (#222d4d) rules.",
-      "Do keep buttons and fields 44px tall with a 12px radius."
+      "Do make tables sort by column heading, with a select on phones where headings are hidden.",
+      "Do give chart marks a hover label that works by pointer, touch and keyboard, and keep the same values on the page as text or in a table.",
+      "Do keep text to labels. Put a longer remark in a hover label, a folded `<details class=\"more\">`, or the method page.",
+      "Do space company-page sections 96px apart (56px on phones) and pad cards 32px."
     ],
     "donts": [
-      "Don't use green (#4fe08d) or red (#ff8073) for anything except live open and closed line status.",
-      "Don't use yellow (#ffd447) as decoration or for a second action. It means a person or the main action.",
-      "Don't tell roles or states apart by colour alone. Change the shape or the fill pattern.",
-      "Don't use the SAMPLE tag's look for anything that is not synthetic data.",
-      "Don't add drop shadows, gradients or glows. The only gradient in the system is hatching.",
-      "Don't use star ratings, opinion cards or a single blended score that mixes facts with reports.",
-      "Don't set a data figure in the sans face, or a sample figure at full Bone and weight 700.",
+      "Don't draw hairline rules between the rows of a list or table. Rows are separate capsules.",
+      "Don't put a border on a card or nest a card inside a card.",
+      "Don't use gradient text.",
+      "Don't use glass or blur. Floating surfaces are opaque.",
+      "Don't use side-stripe accents on cards, rows or callouts.",
+      "Don't use emoji or unicode characters as icons. Use the authored icon set.",
+      "Don't add a second typeface, for figures or for anything else.",
+      "Don't use a role hue (#ffd447, #6ccbff, #bda4ff) as decoration. Each one means its role.",
+      "Don't use green (#4fe08d) or coral (#ff8073) for anything except live open and closed line status.",
+      "Don't put a rating ramp colour on text. The ramp is for marks.",
+      "Don't tell roles or states apart by colour alone. Change the symbol or the fill pattern.",
+      "Don't use the dashed, hatched sample frame for anything that is not synthetic data.",
+      "Don't hide a value in a hover label that the page does not also show.",
+      "Don't add page-load choreography. Motion is 160ms state changes and a 0.97 press.",
       "Don't add a light theme. The system is dark only (`color-scheme: dark`)."
     ]
   }

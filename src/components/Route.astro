@@ -42,7 +42,7 @@ const ICON = { you: 'you', person: 'person', menu: 'menu', ai: 'ai', unknown: 'u
     position: relative;
     display: grid;
     justify-items: start;
-    gap: 6px;
+    gap: 8px;
     padding-right: 12px;
     min-width: 0;
   }
@@ -50,17 +50,19 @@ const ICON = { you: 'you', person: 'person', menu: 'menu', ai: 'ai', unknown: 'u
   .route__stop[data-leg]::before {
     content: "";
     position: absolute;
-    top: 15px;
+    top: 16.5px;
     right: calc(100% + 6px);
-    width: calc(100% - 44px);
-    border-top: 2px solid var(--bone-3);
+    width: calc(100% - 48px);
+    height: 3px;
+    border-radius: 2px;
+    background: var(--soft, var(--bone-3));
   }
   .route__stop[data-leg="dashed"]::before {
-    border-top-style: dashed;
+    background: repeating-linear-gradient(90deg, var(--soft, var(--bone-3)) 0 6px, transparent 6px 12px);
   }
   .route__label {
     font-size: var(--t-small);
-    font-weight: 700;
+    font-weight: 800;
     line-height: 1.25;
   }
   .route__sub {

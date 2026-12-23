@@ -1,42 +1,58 @@
 /* Onhold design system. Tokens first, then base, then shared components. */
 
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
+  font-family: "M PLUS Rounded 1c";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 500;
   font-display: swap;
-  src: url("../assets/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+  src: url("../assets/fonts/m-plus-rounded-1c-latin-500-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Atkinson Hyperlegible Next";
+  font-family: "M PLUS Rounded 1c";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 500;
   font-display: swap;
-  src: url("../assets/fonts/atkinson-hyperlegible-next-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("../assets/fonts/m-plus-rounded-1c-latin-ext-500-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Atkinson Hyperlegible Mono";
+  font-family: "M PLUS Rounded 1c";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 700;
   font-display: swap;
-  src: url("../assets/fonts/atkinson-hyperlegible-mono-latin.woff2") format("woff2");
+  src: url("../assets/fonts/m-plus-rounded-1c-latin-700-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: "Atkinson Hyperlegible Mono";
+  font-family: "M PLUS Rounded 1c";
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 700;
   font-display: swap;
-  src: url("../assets/fonts/atkinson-hyperlegible-mono-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("../assets/fonts/m-plus-rounded-1c-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "M PLUS Rounded 1c";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/m-plus-rounded-1c-latin-800-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "M PLUS Rounded 1c";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("../assets/fonts/m-plus-rounded-1c-latin-ext-800-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 :root {
   color-scheme: dark;
 
-  /* The night field: ink navy in four steps */
+  /* The night field: ink navy in four steps. Surfaces are told apart by tone, not by outlines. */
   --ink-0: #0a0f1e;
   --ink-1: #111830;
   --ink-2: #18223f;
@@ -56,18 +72,26 @@
   --open: #4fe08d;        /* live status only */
   --closed: #ff8073;      /* live status only */
 
-  --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Rating ramp: one hue, five steps, brightest is best. Marks only, never text. */
+  --rate-5: #f2f4fb;
+  --rate-4: #b3bcd6;
+  --rate-3: #8490b3;
+  --rate-2: #5f6c9c;
+  --rate-1: #424f80;
+  --hatch: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--bone-3) 70%, transparent) 3px 4.5px);
 
-  /* Fixed type scale, ratio near 1.2 */
-  --t-micro: 0.78125rem;  /* 12.5 */
+  /* One rounded signage face for words and figures alike */
+  --sans: "M PLUS Rounded 1c", ui-rounded, "Hiragino Maru Gothic ProN", ui-sans-serif, system-ui, sans-serif;
+
+  /* Fixed type scale */
+  --t-micro: 0.8125rem;   /* 13 */
   --t-small: 0.875rem;    /* 14 */
   --t-body: 1rem;         /* 16 */
   --t-lead: 1.125rem;     /* 18 */
-  --t-h3: 1.1875rem;      /* 19 */
-  --t-h2: 1.4375rem;      /* 23 */
-  --t-h1: 2rem;           /* 32 */
-  --t-display: 2.5rem;    /* 40 */
+  --t-h3: 1.25rem;        /* 20 */
+  --t-h2: 1.75rem;        /* 28 */
+  --t-h1: 2.5rem;         /* 40 */
+  --t-display: 3.5rem;    /* 56 */
 
   --s-1: 4px;
   --s-2: 8px;
@@ -75,14 +99,18 @@
   --s-4: 16px;
   --s-5: 24px;
   --s-6: 32px;
-  --s-7: 48px;
-  --s-8: 72px;
+  --s-7: 56px;
+  --s-8: 96px;
 
-  --r-chip: 7px;
-  --r-control: 12px;
-  --r-panel: 18px;
+  /* Everything that can be a capsule is one; cards and rows take deep corners */
+  --r-pill: 999px;
+  --r-chip: 999px;
+  --r-control: 999px;
+  --r-well: 20px;
+  --r-row: 24px;
+  --r-panel: 32px;
 
-  --wrap: 1180px;
+  --wrap: 1200px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -97,10 +125,11 @@ html {
   color: var(--bone);
   font-family: var(--sans);
   font-size: 100%;
+  font-weight: 500;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   scrollbar-color: var(--ink-3) var(--ink-0);
-  scroll-padding-top: 72px;
+  scroll-padding-top: 88px;
 }
 
 body {
@@ -121,8 +150,7 @@ body {
 
 :focus-visible {
   outline: 2px solid var(--person);
-  outline-offset: 2px;
-  border-radius: 4px;
+  outline-offset: 3px;
 }
 
 h1, h2, h3, p, ul, ol, dl, dd, figure {
@@ -139,15 +167,18 @@ h1, h2, h3 {
 h1 {
   font-size: var(--t-h1);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
 }
 h2 {
   font-size: var(--t-h2);
-  font-weight: 700;
-  letter-spacing: -0.012em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 h3 {
   font-size: var(--t-h3);
+  font-weight: 700;
+}
+strong, b {
   font-weight: 700;
 }
 p {
@@ -178,7 +209,7 @@ input, textarea {
   width: 100%;
   max-width: var(--wrap);
   margin-inline: auto;
-  padding-inline: var(--s-5);
+  padding-inline: var(--s-6);
 }
 @media (max-width: 640px) {
   .wrap {
@@ -204,44 +235,35 @@ input, textarea {
 .dim {
   color: var(--bone-3);
 }
+/* figures: the same face, heavier, every digit one width */
 .num {
-  font-family: var(--mono);
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-.prose {
-  max-width: 68ch;
-  color: var(--bone-2);
-}
-.prose strong {
-  color: var(--bone);
-  font-weight: 600;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ---------- top bar ---------- */
 
 .topbar {
-  background: var(--ink-1);
-  border-bottom: 1px solid var(--line);
+  padding-block: var(--s-3);
 }
 .topbar__inner {
   display: flex;
   align-items: center;
   gap: var(--s-5);
-  min-height: 60px;
+  min-height: 56px;
 }
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-weight: 800;
-  font-size: 1.25rem;
-  letter-spacing: -0.02em;
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 .wordmark svg {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
 }
 .nav {
   display: flex;
@@ -249,27 +271,26 @@ input, textarea {
   margin-right: auto;
 }
 .nav a {
-  padding: 8px 12px;
-  border-radius: 10px;
+  padding: 9px 16px;
+  border-radius: var(--r-pill);
   color: var(--bone-2);
   font-size: var(--t-small);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 .nav a:hover {
-  background: var(--ink-2);
+  background: var(--ink-1);
   color: var(--bone);
 }
 .nav a[aria-current="page"] {
-  background: var(--ink-3);
+  background: var(--ink-2);
   color: var(--bone);
 }
 @media (max-width: 640px) {
   .topbar__inner {
     gap: var(--s-3);
     flex-wrap: wrap;
-    padding-block: 10px;
   }
   .nav {
     order: 3;
@@ -277,7 +298,7 @@ input, textarea {
     margin-inline: -8px;
   }
   .nav a {
-    padding: 7px 10px;
+    padding: 8px 12px;
   }
   .topbar__action {
     margin-left: auto;
@@ -290,9 +311,7 @@ input, textarea {
 
 .footer {
   margin-top: auto;
-  border-top: 1px solid var(--line);
-  background: var(--ink-1);
-  color: var(--bone-2);
+  color: var(--bone-3);
   font-size: var(--t-small);
 }
 .footer__inner {
@@ -300,7 +319,7 @@ input, textarea {
   flex-wrap: wrap;
   gap: var(--s-3) var(--s-6);
   justify-content: space-between;
-  padding-block: var(--s-5);
+  padding-block: var(--s-6);
 }
 .footer__links {
   display: flex;
@@ -308,23 +327,23 @@ input, textarea {
   gap: var(--s-2) var(--s-5);
 }
 
-/* ---------- buttons ---------- */
+/* ---------- buttons: capsules ---------- */
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border: 1px solid transparent;
+  gap: 9px;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 0;
   border-radius: var(--r-control);
-  font-weight: 700;
+  font-weight: 800;
   font-size: var(--t-body);
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  transition: background-color 160ms var(--ease-out), scale 160ms var(--ease-out);
 }
 .btn svg {
   width: 18px;
@@ -332,7 +351,7 @@ input, textarea {
   flex: none;
 }
 .btn:active {
-  transform: translateY(1px);
+  scale: 0.97;
 }
 .btn--call {
   background: var(--person);
@@ -343,23 +362,21 @@ input, textarea {
 }
 .btn--quiet {
   background: var(--ink-2);
-  border-color: var(--ink-3);
   color: var(--bone);
 }
 .btn--quiet:hover {
   background: var(--ink-3);
 }
 .btn--small {
-  min-height: 36px;
-  padding: 0 13px;
+  min-height: 38px;
+  padding: 0 16px;
   font-size: var(--t-small);
-  border-radius: 10px;
 }
 .btn[disabled],
 .btn[aria-disabled="true"] {
   opacity: 0.45;
   cursor: not-allowed;
-  transform: none;
+  scale: 1;
 }
 
 /* ---------- symbols: what answers first ---------- */
@@ -368,12 +385,12 @@ input, textarea {
   --tone: var(--bone-3);
   display: inline-grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   flex: none;
-  border-radius: 9px;
-  border: 1px solid transparent;
-  background: color-mix(in oklab, var(--tone) 18%, var(--ink-1));
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: color-mix(in oklab, var(--tone) 20%, var(--ink-1));
   color: var(--tone);
 }
 .glyph svg {
@@ -388,18 +405,17 @@ input, textarea {
 .glyph--unknown,
 .glyph--unconfirmed {
   background: none;
-  border: 1px dashed var(--bone-3);
+  border: 1.5px dashed var(--bone-3);
 }
 .glyph--none,
 .glyph--no,
 .glyph--unmet {
   background: none;
-  border: 1px solid var(--line);
+  border: 1.5px solid var(--ink-3);
 }
 .glyph--small {
-  width: 24px;
-  height: 24px;
-  border-radius: 7px;
+  width: 26px;
+  height: 26px;
 }
 .glyph--small svg {
   width: 15px;
@@ -409,9 +425,9 @@ input, textarea {
 .door {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   font-size: var(--t-small);
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -441,7 +457,7 @@ input, textarea {
   box-shadow: inset 0 0 0 2px var(--closed);
 }
 .status[data-state="unknown"],
-.status[data-state="static"] { color: var(--bone-2); font-weight: 600; }
+.status[data-state="static"] { color: var(--bone-2); font-weight: 700; }
 .status[data-state="unknown"] .status__dot {
   background: none;
   box-shadow: inset 0 0 0 1.5px var(--bone-3);
@@ -451,17 +467,18 @@ input, textarea {
   display: block;
   color: var(--bone-2);
   font-size: var(--t-micro);
-  font-weight: 400;
+  font-weight: 500;
 }
 
-/* ---------- one calibrated rail for every 0 to 100 measure ---------- */
+/* ---------- one calibrated capsule for every 0 to 100 measure ---------- */
 
 .rail {
   --value: 0;
   position: relative;
-  height: 8px;
-  border-radius: 4px;
+  height: 10px;
+  border-radius: var(--r-pill);
   background: var(--ink-3);
+  overflow: hidden;
 }
 .rail::before {
   content: "";
@@ -476,11 +493,10 @@ input, textarea {
   position: absolute;
   inset: 0 auto 0 calc(var(--value) * 1%);
   width: calc(var(--open, 0) * 1%);
-  border-radius: 0 4px 4px 0;
-  background: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--bone-3) 70%, transparent) 3px 4.5px);
+  background: var(--hatch);
 }
 .rail--thin {
-  height: 5px;
+  height: 6px;
 }
 
 /* ---------- tags ---------- */
@@ -489,12 +505,12 @@ input, textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 9px;
+  padding: 4px 12px;
   border-radius: var(--r-chip);
   background: var(--ink-2);
   color: var(--bone-2);
   font-size: var(--t-micro);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
 }
@@ -508,14 +524,14 @@ input, textarea {
 .sample {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
-  border: 1px dashed var(--bone-3);
-  border-radius: 5px;
+  padding: 3px 10px;
+  border: 1.5px dashed var(--bone-3);
+  border-radius: var(--r-pill);
   background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--bone-3) 22%, transparent) 4px 5px);
   color: var(--bone);
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   line-height: 1.5;
   text-transform: uppercase;
   white-space: nowrap;
@@ -533,15 +549,14 @@ input, textarea {
   position: relative;
   display: inline-grid;
   place-items: center;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 5px;
-  background: var(--ink-2);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: var(--r-pill);
+  background: var(--ink-3);
   color: var(--bone-2);
-  font-family: var(--mono);
   font-size: 0.6875rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1;
   text-decoration: none;
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
@@ -550,7 +565,7 @@ input, textarea {
 .key::after {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: -2px;
 }
 .key:hover {
   background: var(--person);
@@ -561,45 +576,452 @@ input, textarea {
 
 .panel {
   background: var(--ink-1);
-  border: 1px solid var(--line);
   border-radius: var(--r-panel);
+}
+
+/* ---------- flavors: a surface takes its hue from what answers first ---------- */
+
+[data-flavor] {
+  --tone: var(--bone-3);
+  --soft: color-mix(in oklab, var(--tone) 34%, var(--bone));
+  background:
+    radial-gradient(110% 130% at 100% 0%, color-mix(in oklab, var(--tone) 20%, transparent), transparent 64%),
+    color-mix(in oklab, var(--tone) 9%, var(--ink-1));
+}
+[data-flavor="person"] { --tone: var(--person); }
+[data-flavor="menu"] { --tone: var(--menu); }
+[data-flavor="ai"] { --tone: var(--ai); }
+/* no source settles it, or nothing answers: no hue at all. The dashed frame stays reserved for sample data. */
+[data-flavor="unknown"],
+[data-flavor="plain"] {
+  --soft: var(--bone-2);
+  background: var(--ink-1);
+}
+[data-flavor] .muted,
+[data-flavor] .dim {
+  color: var(--soft);
 }
 
 /* ---------- form controls ---------- */
 
 .field {
-  min-height: 44px;
+  min-height: 48px;
   width: 100%;
-  padding: 0 14px;
-  border: 1px solid var(--ink-3);
+  padding: 0 20px;
+  border: 1.5px solid transparent;
   border-radius: var(--r-control);
-  background: var(--ink-0);
+  background: var(--ink-1);
+  font-weight: 500;
   transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 .field::placeholder {
   color: var(--bone-3);
 }
 .field:hover {
-  border-color: var(--bone-3);
+  border-color: var(--ink-3);
 }
 .field:focus-visible {
   outline: 2px solid var(--person);
   outline-offset: 1px;
-  border-radius: var(--r-control);
 }
 textarea.field {
-  padding-block: 11px;
-  min-height: 120px;
+  padding-block: 14px;
+  min-height: 132px;
+  border-radius: var(--r-well);
   resize: vertical;
   line-height: 1.5;
 }
 select.field {
   appearance: none;
-  padding-right: 38px;
+  padding-right: 44px;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3bcd6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 10px center;
+  background-position: right 16px center;
   background-size: 20px;
+}
+
+/* ---------- hover labels ---------- */
+
+.tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  gap: 1px;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 10px 14px 11px;
+  border: 1.5px solid var(--ink-3);
+  border-radius: 16px;
+  background: var(--ink-0);
+  box-shadow: 0 6px 18px rgb(2 5 14 / 0.5);
+  color: var(--bone-2);
+  font-size: var(--t-micro);
+  line-height: 1.4;
+  pointer-events: none;
+  animation: tip-in 140ms var(--ease-out);
+}
+.tip[hidden] {
+  display: none;
+}
+.tip__value {
+  color: var(--bone);
+  font-size: var(--t-body);
+  font-weight: 800;
+}
+.tip__label {
+  color: var(--bone);
+  font-weight: 700;
+}
+.tip__more {
+  display: grid;
+  gap: 1px;
+  margin-top: 2px;
+}
+.tip__more[hidden],
+.tip__value[hidden],
+.tip__label[hidden] {
+  display: none;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    clip-path: inset(40% 0 0 0 round 16px);
+  }
+}
+/* a mark answers the pointer */
+.mark {
+  cursor: default;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 160ms var(--ease-out);
+}
+.mark.is-tipped {
+  outline-color: var(--bone);
+}
+.mark:focus-visible {
+  outline: 2px solid var(--person);
+  outline-offset: 2px;
+}
+
+/* ---------- sortable column headings ---------- */
+
+.sorthead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  margin: -6px -12px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  text-align: inherit;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.sorthead::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 12px;
+  background: currentColor;
+  opacity: 0.4;
+  -webkit-mask: var(--sort-icon) center / contain no-repeat;
+  mask: var(--sort-icon) center / contain no-repeat;
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 .8 7.4 5H.6ZM4 11.200.6 7h6.800Z'/%3E%3C/svg%3E");
+}
+.sorthead:hover {
+  background: var(--ink-2);
+  color: var(--bone);
+}
+.sorthead:hover::after {
+  opacity: 0.8;
+}
+th[aria-sort="ascending"] .sorthead,
+th[aria-sort="descending"] .sorthead {
+  color: var(--bone);
+}
+th[aria-sort="ascending"] .sorthead::after {
+  opacity: 1;
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 2.500 7.600 8.500H.4Z'/%3E%3C/svg%3E");
+}
+th[aria-sort="descending"] .sorthead::after {
+  opacity: 1;
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 9.500.4 3.500h7.200Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- the Reach bar: one bead per check, as wide as its points ---------- */
+
+.reachbar {
+  display: flex;
+  gap: 3px;
+  height: 10px;
+}
+.reachbar__seg {
+  position: relative;
+  flex: var(--w) 1 0;
+  min-width: 6px;
+  border-radius: var(--r-pill);
+  background: var(--ink-3);
+}
+/* points earned fill from the left of their own bead */
+.reachbar__seg::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--f, 0) * 100%);
+  border-radius: inherit;
+  background: var(--bone);
+}
+/* no source settles it: hatched, never counted */
+.reachbar__seg[data-status="unconfirmed"] {
+  background: var(--hatch);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+}
+.reachbar--tall {
+  height: 20px;
+  gap: 4px;
+}
+/* the hit area is taller than the mark */
+.reachbar__seg::after {
+  content: "";
+  position: absolute;
+  inset: -9px -1.5px;
+}
+
+/* ---------- a week of staffed hours, small: seven rows, each 24 hours wide ---------- */
+
+.miniweek {
+  display: inline-grid;
+  gap: 2px;
+  width: 72px;
+  flex: none;
+  vertical-align: middle;
+}
+.miniweek__row {
+  position: relative;
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ink-3);
+}
+.miniweek__row i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 2px;
+  background: var(--bone-3);
+}
+.miniweek__row[data-today] i {
+  background: var(--bone);
+}
+.miniweek--unknown {
+  height: 33px;
+  border: 1.5px dashed var(--bone-3);
+  border-radius: 10px;
+}
+.week__now {
+  position: absolute;
+  inset-block: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--person);
+}
+.miniweek .week__now {
+  inset-block: -1.5px;
+}
+
+/* ---------- ratings: a five-cell meter, and stacked shares on the rating ramp ---------- */
+
+.pips {
+  --v: 0;
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+  vertical-align: middle;
+}
+.pips i {
+  --fill: clamp(0, calc(var(--v) - var(--i)), 1);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, var(--pip, var(--bone)) calc(var(--fill) * 100%), var(--ink-3) 0);
+}
+.pips i:nth-child(1) { --i: 0; }
+.pips i:nth-child(2) { --i: 1; }
+.pips i:nth-child(3) { --i: 2; }
+.pips i:nth-child(4) { --i: 3; }
+.pips i:nth-child(5) { --i: 4; }
+.pips {
+  gap: 3px;
+}
+.pips--large i {
+  width: 16px;
+  height: 16px;
+}
+.pips--large {
+  gap: 4px;
+}
+
+.shares {
+  display: flex;
+  gap: 3px;
+  height: 12px;
+}
+.shares__seg {
+  position: relative;
+  flex: var(--n) 1 0;
+  min-width: 5px;
+  border-radius: var(--r-pill);
+  background: var(--c, var(--bone));
+}
+.shares__seg::after {
+  content: "";
+  position: absolute;
+  inset: -9px -1px;
+}
+.rate-5 { --c: var(--rate-5); }
+.rate-4 { --c: var(--rate-4); }
+.rate-3 { --c: var(--rate-3); }
+.rate-2 { --c: var(--rate-2); }
+.rate-1 { --c: var(--rate-1); }
+
+.swatch {
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  flex: none;
+  border-radius: var(--r-pill);
+  background: var(--c);
+}
+
+/* How a request ended: solid, striped, outlined. Shape first, in one colour. */
+.end-resolved { background: var(--bone); }
+.end-partial { background: repeating-linear-gradient(90deg, var(--bone-2) 0 3px, transparent 3px 6px); }
+.end-unresolved {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--bone-3);
+}
+
+/* ---------- synthetic data: fenced and hatched, so no crop of it can pass for findings ---------- */
+
+.fence {
+  padding: var(--s-6);
+  border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+  border-radius: var(--r-panel);
+  background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px);
+}
+.fence .num {
+  color: var(--bone-2);
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .fence {
+    padding: var(--s-4);
+    border-radius: var(--r-row);
+  }
+}
+.notice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 9px 18px;
+  border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+  border-radius: var(--r-well);
+  color: var(--bone-2);
+  font-size: var(--t-small);
+}
+
+/* ---------- data tables: every row is a capsule, no rules ---------- */
+
+.grid {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-size: var(--t-small);
+}
+.grid thead th {
+  padding: 0 16px 4px;
+  color: var(--bone-3);
+  font-size: var(--t-micro);
+  font-weight: 700;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.grid tbody th,
+.grid tbody td {
+  padding: 16px;
+  background: var(--row, var(--ink-1));
+  font-weight: 500;
+  text-align: left;
+  vertical-align: middle;
+  transition: background-color 160ms var(--ease-out);
+}
+.grid thead th:first-child,
+.grid tbody tr > :first-child {
+  padding-left: 24px;
+}
+.grid thead th:last-child,
+.grid tbody tr > :last-child {
+  padding-right: 24px;
+}
+.grid tbody tr > :first-child {
+  border-radius: var(--r-row) 0 0 var(--r-row);
+}
+.grid tbody tr > :last-child {
+  border-radius: 0 var(--r-row) var(--r-row) 0;
+}
+.grid tbody tr[hidden] {
+  display: none;
+}
+/* inside the sample frame the rows are a faint wash, so the hatch still reads */
+.fence .grid {
+  --row: color-mix(in oklab, var(--bone) 5%, transparent);
+}
+
+/* ---------- filter chips ---------- */
+
+.fchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 16px;
+  border: 1.5px solid transparent;
+  border-radius: var(--r-pill);
+  background: var(--ink-2);
+  color: var(--bone-2);
+  font-size: var(--t-small);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.fchip:hover {
+  background: var(--ink-3);
+  color: var(--bone);
+}
+.fchip[aria-pressed="true"] {
+  border-color: var(--bone);
+  background: var(--bone);
+  color: var(--ink-0);
+}
+.fchip .num,
+.fence .fchip .num {
+  color: inherit;
+  font-size: var(--t-micro);
+  font-weight: 700;
+  opacity: 0.7;
 }
 
 @media (prefers-reduced-motion: reduce) {

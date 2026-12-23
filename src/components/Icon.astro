@@ -27,6 +27,8 @@ const ICONS = {
   plus: { body: '<path d="M12 5.500v13M5.500 12h13"/>' },
   clock: { body: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>' },
   you: { body: '<circle cx="12" cy="12" r="3.200" fill="currentColor"/><circle cx="12" cy="12" r="8"/>' },
+  seen: { body: '<path d="M2.800 12s3.400-6 9.200-6 9.200 6 9.200 6-3.400 6-9.200 6-9.200-6-9.200-6Z"/><circle cx="12" cy="12" r="2.600"/>' },
+  down: { body: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500"/>' },
 } as const;
 const icon = ICONS[Astro.props.name] as { solid?: boolean; body: string };
 ---

@@ -1,0 +1,454 @@
+---
+/**
+ * Every report for one company, newest first. Column headings sort it, the chips filter it,
+ * and a mark in the charts above links to its row here. This table is also the table view
+ * of those charts: each mark's values are a row.
+ */
+import Glyph from './Glyph.astro';
+import Icon from './Icon.astro';
+import Pips from './Pips.astro';
+import type { Company } from '../lib/data.ts';
+import { formatDate } from '../lib/data.ts';
+import { CHANNEL, OUTCOME, OUTCOME_ORDER, REQUEST } from '../lib/labels.ts';
+import { RATING_DIMENSIONS } from '../../pipeline/schema.ts';
+
+interface Props {
+  company: Company;
+}
+const { company: c } = Astro.props;
+const reports = [...c.reports].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+const sample = c.stats!.sample;
+const tableId = `${c.facts.slug}-reviews`;
+const PAGE = 10;
+
+const present = <K extends string>(keys: K[], of: (r: (typeof reports)[number]) => K) =>
+  keys.map((key) => ({ key, n: reports.filter((r) => of(r) === key).length })).filter((x) => x.n > 0);
+const filters = [
+  { field: 'request', label: 'Request', options: present(Object.keys(REQUEST) as (keyof typeof REQUEST)[], (r) => r.request).map((x) => ({ ...x, name: REQUEST[x.key] })) },
+  { field: 'channel', label: 'Channel', options: present(Object.keys(CHANNEL) as (keyof typeof CHANNEL)[], (r) => r.channel).map((x) => ({ ...x, name: CHANNEL[x.key] })) },
+  { field: 'outcome', label: 'Outcome', options: present(OUTCOME_ORDER, (r) => r.outcome).map((x) => ({ ...x, name: OUTCOME[x.key].short })) },
+];
+const OUTCOME_RANK = { resolved: 0, partial: 1, unresolved: 2 } as const;
+const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
+---
+<div class:list={['reviews', sample && 'fence']} data-reviews data-page={PAGE}>
+  <div class="reviews__filters">
+    {filters.map((group) => (
+      <div class="filter" role="group" aria-label={`Filter by ${group.label.toLowerCase()}`}>
+        <span class="filter__label">{group.label}</span>
+        <div class="fchips">
+          <button type="button" class="fchip" data-filter={group.field} data-value="" aria-pressed="true">All</button>
+          {group.options.map((option) => (
+            <button type="button" class="fchip" data-filter={group.field} data-value={option.key} aria-pressed="false">
+              {option.name} <span class="num">{option.n}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="reviews__bar">
+    <p class="reviews__count" aria-live="polite"><span class="num" data-shown>{reports.length}</span> of <span class="num">{reports.length}</span> {sample ? 'sample reports' : 'reports'}</p>
+    <p class="reviews__key">
+      <span class="profile" aria-hidden="true"><i class="rate-4" style="--h:4"></i><i class="rate-2" style="--h:2"></i><i class="rate-5" style="--h:5"></i><i class="rate-3" style="--h:3"></i><i class="profile__none" style="--h:0"></i></span>
+      <span>Bars: {parts.map((d) => d.label.toLowerCase()).join(', ')}. Dash: not asked.</span>
+    </p>
+    <label class="reviews__sort">
+      <span class="muted">Sort</span>
+      <select class="field" data-sort-for={tableId}>
+        <option value="0:desc">Newest first</option>
+        <option value="0:asc">Oldest first</option>
+        <option value="3:desc">Highest rated</option>
+        <option value="3:asc">Lowest rated</option>
+        <option value="4:desc">Most automated</option>
+        <option value="5:desc">Longest wait</option>
+      </select>
+    </label>
+  </div>
+
+  <table class="grid reviewtable" id={tableId} data-sortable>
+    <caption class="visually-hidden">{c.facts.shortName} {sample ? 'sample reports' : 'reports'}, newest first. Column headings sort the table.</caption>
+    <thead>
+      <tr>
+        <th scope="col" data-sort="text" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Date</button></th>
+        <th scope="col" data-sort="text"><button type="button" class="sorthead">Request</button></th>
+        <th scope="col" data-sort="text"><button type="button" class="sorthead">Channel</button></th>
+        <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Rating</button></th>
+        <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Automated</button></th>
+        <th scope="col" data-sort="num"><button type="button" class="sorthead">Wait</button></th>
+        <th scope="col" data-sort="num"><button type="button" class="sorthead">Outcome</button></th>
+        <th scope="col" class="reviewtable__what">What happened</th>
+      </tr>
+    </thead>
+    <tbody>
+      {reports.map((r) => (
+        <tr id={`review-${r.id}`} data-request={r.request} data-channel={r.channel} data-outcome={r.outcome}>
+          <td class="rv-date" data-v={r.date}>
+            <time class="num" datetime={r.date}>{formatDate(r.date)}</time>
+            {r.origin && <a class="rv-origin" href={r.origin} rel="noopener">Source <Icon name="out" /></a>}
+          </td>
+          <td class="rv-request" data-v={REQUEST[r.request].toLowerCase()}>{REQUEST[r.request]}</td>
+          <td class="rv-channel" data-label="Channel" data-v={CHANNEL[r.channel].toLowerCase()}>{CHANNEL[r.channel]}</td>
+          <td class="rv-rating" data-v={r.ratings.overall}>
+            <span class="rv-overall">
+              <span class="num">{r.ratings.overall}</span>
+              <Pips value={r.ratings.overall} label="Overall" tone={sample ? 'var(--bone-2)' : undefined} />
+            </span>
+            <span
+              class="profile mark"
+              tabindex="0"
+              role="img"
+              aria-label={parts.map((d) => `${d.label} ${r.ratings[d.id] ?? 'not rated'}`).join(', ')}
+              data-tip-label="Rated by dimension, 1 to 5"
+              data-tip-more={parts.map((d) => `${d.label}: ${r.ratings[d.id] ?? 'not asked'}`).join('|')}
+            >
+              {parts.map((d) => (
+                <i class:list={[r.ratings[d.id] === null ? 'profile__none' : `rate-${r.ratings[d.id]}`]} style={`--h:${r.ratings[d.id] ?? 0}`}></i>
+              ))}
+            </span>
+          </td>
+          <td class="rv-auto" data-label="Automated" data-v={r.aiShare}>
+            <span class="rv-autocell">
+              <span class="num">{r.aiShare}%</span>
+              <span class="rail rail--thin" style={`--value:${r.aiShare}; --fill: var(--ai)`}></span>
+            </span>
+          </td>
+          <td class="rv-wait" data-label="Wait" data-v={r.minutesToHuman ?? ''}>
+            {r.minutesToHuman !== null ? <span class="num">{r.minutesToHuman} min</span>
+              : r.reachedHuman ? <span class="dim">Not given</span>
+              : <span class="dim">No person</span>}
+          </td>
+          <td class="rv-outcome" data-v={OUTCOME_RANK[r.outcome]}>
+            <Glyph kind={OUTCOME[r.outcome].kind} label={OUTCOME[r.outcome].short} text small />
+            <span class="rv-contacts">{r.contacts} {r.contacts === 1 ? 'contact' : 'contacts'}</span>
+          </td>
+          <td class="rv-text">{r.text ?? <span class="dim">No comment</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+
+  <p class="reviews__empty" data-reviews-empty hidden>
+    No match. <button type="button" class="btn btn--quiet btn--small" data-reviews-clear>Clear filters</button>
+  </p>
+  <button type="button" class="btn btn--quiet reviews__more" data-reviews-more hidden>Show all <span class="num" data-more-count></span></button>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-reviews]')) {
+    const table = root.querySelector<HTMLTableElement>('table')!;
+    const body = table.tBodies[0];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const shownCount = root.querySelector<HTMLElement>('[data-shown]')!;
+    const empty = root.querySelector<HTMLElement>('[data-reviews-empty]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-reviews-more]')!;
+    const page = Number(root.dataset.page);
+    const active: Record<string, string> = { request: '', channel: '', outcome: '' };
+    let limit = page;
+
+    function apply() {
+      let matched = 0;
+      for (const row of body.rows) {
+        const hit = Object.entries(active).every(([field, value]) => !value || row.dataset[field] === value);
+        if (hit) matched++;
+        row.hidden = !hit || matched > limit;
+        // The charts above dim the marks the filters leave out.
+        for (const dot of document.querySelectorAll<HTMLElement>(`[data-dot="${row.id.replace('review-', '')}"]`)) dot.classList.toggle('is-muted', !hit);
+      }
+      shownCount.textContent = String(matched);
+      empty.hidden = matched > 0;
+      table.hidden = matched === 0;
+      more.hidden = matched <= limit;
+      more.querySelector<HTMLElement>('[data-more-count]')!.textContent = String(matched);
+    }
+
+    function setFilter(field: string, value: string) {
+      active[field] = value;
+      for (const chip of chips) {
+        if (chip.dataset.filter === field) chip.setAttribute('aria-pressed', String(chip.dataset.value === value));
+      }
+    }
+
+    for (const chip of chips) {
+      chip.addEventListener('click', () => {
+        setFilter(chip.dataset.filter!, chip.dataset.value!);
+        apply();
+      });
+    }
+    more.addEventListener('click', () => {
+      limit = Infinity;
+      apply();
+    });
+    root.querySelector('[data-reviews-clear]')!.addEventListener('click', () => {
+      for (const field of Object.keys(active)) setFilter(field, '');
+      apply();
+    });
+    table.addEventListener('onhold:sorted', apply);
+
+    // A mark in the charts links to its row: make sure the row is showing, then point at it.
+    function reveal() {
+      const row = location.hash.startsWith('#review-') ? document.getElementById(location.hash.slice(1)) : null;
+      for (const dot of document.querySelectorAll('.dot.is-linked')) dot.classList.remove('is-linked');
+      if (!row || !body.contains(row)) return;
+      for (const field of Object.keys(active)) setFilter(field, '');
+      limit = Infinity;
+      apply();
+      row.scrollIntoView({ block: 'center' });
+      for (const dot of document.querySelectorAll(`[data-dot="${row.id.replace('review-', '')}"]`)) dot.classList.add('is-linked');
+    }
+    window.addEventListener('hashchange', reveal);
+    apply();
+    reveal();
+  }
+</script>
+
+<style>
+  .reviews {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-4);
+  }
+  .reviews__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-6);
+  }
+  .filter {
+    display: grid;
+    gap: 6px;
+  }
+  .filter__label {
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    font-weight: 700;
+  }
+  .reviews__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    padding-top: var(--s-2);
+  }
+  .reviews__count {
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    white-space: nowrap;
+  }
+  .reviews__key {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .reviews__key .profile {
+    margin-top: 0;
+    flex: none;
+  }
+  /* column headings sort the table; the select takes over where they are hidden */
+  .reviews__sort {
+    display: none;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .reviews__sort .field {
+    width: auto;
+    background-color: var(--ink-1);
+  }
+
+  .reviewtable tbody tr {
+    scroll-margin-top: 90px;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .reviewtable tbody tr:target > * {
+    background: color-mix(in oklab, var(--bone) 13%, transparent);
+  }
+  /* the highlighted row is brighter, so its quietest text steps up one tone */
+  .reviewtable tbody tr:target :global(.dim),
+  .reviewtable tbody tr:target .rv-contacts {
+    color: var(--bone-2);
+  }
+  .reviewtable tbody td {
+    vertical-align: top;
+    padding-block: 18px;
+  }
+  .rv-date {
+    white-space: nowrap;
+  }
+  .rv-date time {
+    font-weight: 700;
+    color: var(--bone-2);
+  }
+  .rv-origin {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    margin-top: 2px;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .rv-origin :global(svg) {
+    width: 13px;
+    height: 13px;
+  }
+  .rv-request {
+    font-weight: 700;
+  }
+  .rv-channel {
+    color: var(--bone-2);
+  }
+  .rv-overall {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rv-overall .num {
+    font-size: var(--t-body);
+  }
+  /* five bars, one per dimension, as tall as its rating */
+  .profile {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 18px;
+    margin-top: 8px;
+    border-radius: 4px;
+  }
+  .profile i {
+    width: 9px;
+    height: calc(var(--h) * 20%);
+    border-radius: 3px 3px 1px 1px;
+    background: var(--c);
+  }
+  /* not asked: a dashed stub, never a zero */
+  .profile i.profile__none {
+    height: 0;
+    border-top: 1.5px dashed var(--bone-3);
+    border-radius: 0;
+  }
+  .rv-autocell {
+    display: grid;
+    gap: 6px;
+    width: 72px;
+  }
+  .rv-wait {
+    white-space: nowrap;
+  }
+  .rv-outcome {
+    white-space: nowrap;
+  }
+  .rv-contacts {
+    display: block;
+    margin-top: 4px;
+    padding-left: 33px;
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+  .reviewtable__what,
+  .rv-text {
+    width: 32%;
+  }
+  .rv-text {
+    color: var(--bone);
+    line-height: 1.45;
+  }
+  .reviews__empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-4);
+    padding: var(--s-6) 0;
+    color: var(--bone-2);
+    font-weight: 700;
+  }
+  .reviews__empty[hidden] {
+    display: none;
+  }
+  .reviews__more {
+    justify-self: start;
+  }
+  .reviews__more[hidden] {
+    display: none;
+  }
+
+  /* Small screens: each report becomes a card. */
+  @media (max-width: 1100px) {
+    .reviews__sort {
+      display: flex;
+    }
+    .reviewtable,
+    .reviewtable tbody {
+      display: block;
+    }
+    .reviewtable thead {
+      display: none;
+    }
+    .reviewtable tbody tr {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 8px;
+      padding: var(--s-5);
+      border-radius: var(--r-panel);
+      background: var(--row, var(--ink-1));
+    }
+    .reviewtable tbody tr[hidden] {
+      display: none;
+    }
+    .reviewtable tbody td,
+    .reviewtable tbody tr > :first-child {
+      display: block;
+      width: auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+    /* request and date; rating and outcome; channel, automation and wait; then the text */
+    .rv-request {
+      grid-area: 1 / 1 / 2 / 3;
+      font-size: var(--t-body);
+    }
+    .rv-date {
+      grid-area: 1 / 3;
+      text-align: right;
+    }
+    .rv-rating {
+      grid-area: 2 / 1 / 3 / 3;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .rv-rating .profile {
+      margin-top: 0;
+    }
+    .rv-outcome {
+      grid-area: 2 / 3;
+      justify-self: end;
+    }
+    .rv-contacts {
+      display: none;
+    }
+    .rv-channel { grid-area: 3 / 1; }
+    .rv-auto { grid-area: 3 / 2; }
+    .rv-wait { grid-area: 3 / 3; }
+    .rv-channel::before,
+    .rv-auto::before,
+    .rv-wait::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--bone-3);
+      font-size: var(--t-micro);
+    }
+    .rv-text {
+      grid-area: 4 / 1 / 5 / -1;
+    }
+    .reviews__key {
+      margin-left: 0;
+    }
+  }
+</style>

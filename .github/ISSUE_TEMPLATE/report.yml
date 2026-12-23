@@ -61,13 +61,50 @@ body:
       description: How many times you had to contact them. A number, 1 or more.
     validations:
       required: true
-  - type: input
-    id: ease
+  - type: dropdown
+    id: rating-overall
     attributes:
-      label: Ease
-      description: A number from 1 (very hard) to 5 (very easy).
+      label: "Rating: Overall"
+      description: The whole experience, start to finish. 1 is poor, 5 is excellent.
+      options: ["1", "2", "3", "4", "5"]
     validations:
       required: true
+  - type: dropdown
+    id: rating-access
+    attributes:
+      label: "Rating: Getting through"
+      description: Reaching the right place or person. 1 is poor, 5 is excellent.
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: dropdown
+    id: rating-speed
+    attributes:
+      label: "Rating: Speed"
+      description: Time from first contact to an answer. 1 is poor, 5 is excellent.
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: dropdown
+    id: rating-result
+    attributes:
+      label: "Rating: Result"
+      description: How well the result matched what you asked for. 1 is poor, 5 is excellent.
+      options: ["1", "2", "3", "4", "5"]
+    validations:
+      required: true
+  - type: dropdown
+    id: rating-agents
+    attributes:
+      label: "Rating: Agents"
+      description: The people you dealt with. Leave blank if you never reached a person.
+      options: ["1", "2", "3", "4", "5"]
+  - type: dropdown
+    id: rating-automation
+    attributes:
+      label: "Rating: Automation"
+      description: The menu, bot or assistant. Leave blank if there was none.
+      options: ["1", "2", "3", "4", "5"]
   - type: input
     id: date
     attributes:

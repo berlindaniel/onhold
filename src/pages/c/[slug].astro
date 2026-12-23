@@ -3,12 +3,17 @@ import Base from '../../layouts/Base.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
 import Icon from '../../components/Icon.astro';
 import LineStatus from '../../components/LineStatus.astro';
+import MiniWeek from '../../components/MiniWeek.astro';
+import Pips from '../../components/Pips.astro';
+import Ratings from '../../components/Ratings.astro';
+import ReachBar from '../../components/ReachBar.astro';
+import Reviews from '../../components/Reviews.astro';
 import Route, { type Stop } from '../../components/Route.astro';
 import SourceKeys from '../../components/SourceKeys.astro';
 import WeekStrip from '../../components/WeekStrip.astro';
 import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../lib/data.ts';
-import { hoursSummary, type Hours } from '../../lib/hours.ts';
-import { MIN_REQUEST_N } from '../../lib/scoring.ts';
+import { hoursSummary, staffedHoursPerWeek, type Hours } from '../../lib/hours.ts';
+import { REACH_SHORT } from '../../lib/scoring.ts';
 
 export function getStaticPaths() {
   return companies().map((c) => ({ params: { slug: c.facts.slug } }));
@@ -17,7 +22,6 @@ export function getStaticPaths() {
 const c = companies().find((x) => x.facts.slug === Astro.params.slug)!;
 const f = c.facts;
 const primary = f.phones.find((p) => p.primary) ?? null;
-const otherLines = f.phones.filter((p) => !p.primary);
 const sourceIds = Object.keys(f.sources).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 
 const DOOR = {
@@ -27,6 +31,9 @@ const DOOR = {
   unknown: { label: 'Not confirmed', long: 'No source describes what answers first' },
   none: { label: 'No channel', long: 'No such channel' },
 } as const;
+const DOOR_RANK = { person: 0, menu: 1, ai: 2, unknown: 3, none: 4 } as const;
+const tri = (value: boolean | null, yes: string, no: string, unknown = 'Not confirmed'): { kind: GlyphKind; label: string; rank: number } =>
+  value === true ? { kind: 'yes', label: yes, rank: 0 } : value === false ? { kind: 'no', label: no, rank: 2 } : { kind: 'unknown', label: unknown, rank: 1 };
 
 /* ---- route lines ---- */
 const phoneRoute: Stop[] | null = primary && (() => {
@@ -44,7 +51,7 @@ const phoneRoute: Stop[] | null = primary && (() => {
   stops.push({
     kind: 'person',
     label: 'Agent',
-    sub: primary.humanRoute ?? (staffed ? null : 'Staffing not confirmed'),
+    sub: staffed ? null : 'Staffing not confirmed',
     leg: staffed ? 'solid' : 'dashed',
   });
   return stops;
@@ -74,8 +81,8 @@ const zones = (['person', 'menu', 'ai'] as const).map((zone) => ({
   zone,
   title: { person: 'People first', menu: 'Menu first', ai: 'AI first' }[zone],
   channels: [
-    c.door.phone === zone ? { icon: 'phone' as const, label: 'Phone' } : null,
-    c.door.chat === zone ? { icon: 'chat' as const, label: 'Chat' } : null,
+    c.door.phone === zone ? { icon: 'phone' as const, label: 'Phone', note: primary?.frontDoorNote ?? null } : null,
+    c.door.chat === zone ? { icon: 'chat' as const, label: 'Chat', note: f.chat.name ?? null } : null,
   ].filter((x) => x !== null),
 }));
 const unplaced = [
@@ -84,48 +91,90 @@ const unplaced = [
 ].filter(Boolean);
 const absent = [c.door.phone === 'none' ? 'phone line' : null, c.door.chat === 'none' ? 'chat' : null].filter(Boolean);
 
+/* ---- what the company has said, on a time axis ---- */
+const statements = [...f.automation.statements]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .map((st, i) => ({ ...st, anchor: `statement-${i + 1}` }));
+const monthYear = (iso: string) => new Date(`${iso.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const axis = statements.length > 1 ? (() => {
+  const firstYear = Number(statements[statements.length - 1].date.slice(0, 4));
+  const lastYear = Math.max(Number(statements[0].date.slice(0, 4)), Number(f.checkedAt.slice(0, 4)));
+  const from = Date.UTC(firstYear, 0, 1);
+  const to = Date.UTC(lastYear + 1, 0, 1);
+  const at = (iso: string) => ((Date.parse(`${iso.slice(0, 10)}T12:00:00Z`) - from) / (to - from)) * 100;
+  const years = Array.from({ length: lastYear - firstYear + 2 }, (_, i) => firstYear + i);
+  // on a long axis, label every other year so the labels never touch
+  const every = years.length > 9 ? 2 : 1;
+  return {
+    at,
+    years: years.map((year, i) => ({ year, left: ((Date.UTC(year, 0, 1) - from) / (to - from)) * 100, labelled: i % every === 0 && i < years.length - 1 })),
+    now: at(f.checkedAt),
+  };
+})() : null;
+
+/* ---- tasks ---- */
 const PATH = {
-  online: { kind: 'yes' as GlyphKind, label: 'Online, start to finish' },
-  mixed: { kind: 'partial' as GlyphKind, label: 'Starts online, may need an agent' },
-  contact: { kind: 'person' as GlyphKind, label: 'Needs a call, chat or visit' },
-  unknown: { kind: 'unknown' as GlyphKind, label: 'Not confirmed' },
+  online: { kind: 'yes' as GlyphKind, label: 'Online, start to finish', rank: 0 },
+  mixed: { kind: 'partial' as GlyphKind, label: 'Starts online, may need an agent', rank: 1 },
+  contact: { kind: 'person' as GlyphKind, label: 'Needs a call, chat or visit', rank: 2 },
+  unknown: { kind: 'unknown' as GlyphKind, label: 'Not confirmed', rank: 3 },
 };
 const CHANNEL_TYPE: Record<string, string> = {
   sms: 'Text', messaging: 'Messaging', email: 'Email', form: 'Web form', social: 'Social', community: 'Community',
   callback: 'Call back', in_person: 'In person', mail: 'Mail', accessibility: 'Accessibility', app: 'App',
 };
-const REQUEST: Record<string, string> = {
-  refund: 'Refund', change: 'Change', cancel: 'Cancellation', dispute: 'Dispute', billing: 'Billing', technical: 'Technical problem', other: 'Other',
-};
-const VIA: Record<string, string> = { phone: 'by phone', chat: 'in chat', app: 'in the app', sms: 'by text', social: 'on social', email: 'by email', in_person: 'in person' };
-const OUTCOME = {
-  resolved: { kind: 'yes' as GlyphKind, label: 'Resolved' },
-  partial: { kind: 'partial' as GlyphKind, label: 'Partly resolved' },
-  unresolved: { kind: 'no' as GlyphKind, label: 'Not resolved' },
-};
+const SURFACE = { web: 'Website', app: 'App', sms: 'Text', imessage: 'iMessage', whatsapp: 'WhatsApp', facebook: 'Messenger', x: 'X' } as const;
 const REGULATOR = {
   airline: { name: 'US Department of Transportation', url: 'https://airconsumer.dot.gov/consumer/s/oacp-form', what: 'an air travel complaint' },
   banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', what: 'a complaint about a financial product' },
   telecom: { name: 'Federal Communications Commission', url: 'https://consumercomplaints.fcc.gov/', what: 'a complaint about phone, internet or TV service' },
   'retail-tech': { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', what: 'a report about a business practice' },
 }[f.industry];
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 
+/* ---- public record ---- */
 const cfpb = c.record?.cfpb ?? null;
 const dot = c.record?.dot ?? null;
-const issueMax = cfpb ? Math.max(...cfpb.topIssues.map((i) => i.count)) : 1;
+const CLOSED_ORDER = ['Closed with monetary relief', 'Closed with non-monetary relief', 'Closed with explanation', 'In progress'];
+const closed = cfpb
+  ? [...cfpb.responses]
+      .sort((a, b) => (CLOSED_ORDER.indexOf(a.label) + 99) % 99 - (CLOSED_ORDER.indexOf(b.label) + 99) % 99)
+      .map((row, i) => ({ ...row, step: Math.max(1, 5 - i), share: row.count / cfpb.complaints }))
+  : [];
+const peers = cfpb
+  ? companies()
+      .filter((x) => x.record?.cfpb && x.record.cfpb.reliefRate !== null)
+      .map((x) => ({ slug: x.facts.slug, name: x.facts.shortName, rate: x.record!.cfpb!.reliefRate!, complaints: x.record!.cfpb!.complaints, self: x.facts.slug === f.slug }))
+      .sort((a, b) => b.rate - a.rate)
+  : [];
+const tallies = cfpb
+  ? [
+      { title: 'Top issues', rows: cfpb.topIssues },
+      { title: 'Top products', rows: cfpb.topProducts },
+    ].filter((group) => group.rows.length > 0)
+  : [];
+
+/** A card takes its hue from what answers first; with no source, or no channel, it takes none. */
+const flavor = (door: string) => (door === 'person' || door === 'menu' || door === 'ai' ? door : door === 'unknown' ? 'unknown' : 'plain');
 const stats = c.stats;
-const written = c.reports.filter((r) => r.text).slice(0, 6);
 const pagesRead = c.verification.pagesRead;
 const collectorDate = c.observed?.runAt.slice(0, 10) ?? null;
 const statusWord = { met: 'Confirmed', partial: 'Partly', unmet: 'Not found', unconfirmed: 'Not confirmed' } as const;
+const tally = (status: string[]) => c.reach.checks.filter((k) => status.includes(k.status));
+const reachKey = [
+  { cls: 'met', label: 'Confirmed', points: c.reach.score },
+  { cls: 'open', label: 'Not confirmed', points: c.reach.open },
+  { cls: 'unmet', label: 'Not found', points: 100 - c.reach.score - c.reach.open },
+].filter((row) => row.points > 0);
 const sections = [
-  ['lines', 'Phone lines'],
-  ['chat', 'Chat and other channels'],
-  ['front-door', 'What answers first'],
-  ['tasks', 'Getting it done'],
-  ['record', 'Public record'],
-  ['reports', 'Reports'],
+  ['lines', 'Phone'],
+  ['chat', 'Chat'],
+  ['front-door', 'Who answers'],
+  ['tasks', 'Tasks'],
+  ['record', 'Record'],
   ['sources', 'Sources'],
+  ['ratings', 'Ratings'],
+  ['reviews', 'Reviews'],
 ] as const;
 ---
 <Base
@@ -140,12 +189,12 @@ const sections = [
     </nav>
 
     <header class="hero">
-      <div class="hero__main">
+      <div class="hero__head">
         <h1>{f.name}</h1>
-        <p class="hero__summary">{f.summary}</p>
         {f.coverageNote && <p class="hero__coverage"><Glyph kind="unknown" label="Limited coverage" small /> <span>{f.coverageNote}</span></p>}
+      </div>
 
-        <section class="panel call" aria-labelledby="call-title">
+        <section class="panel call" data-flavor={flavor(primary?.frontDoor ?? 'none')} aria-labelledby="call-title">
           {primary ? (
             <>
               <h2 class="call__title" id="call-title">
@@ -155,30 +204,32 @@ const sections = [
               {primary.vanity && <p class="call__vanity muted">Also written {primary.vanity}</p>}
               <div class="call__now">
                 <LineStatus hours={primary.hours as Hours} />
-                <WeekStrip hours={primary.hours as Hours} />
+                <WeekStrip hours={primary.hours as Hours} placeholder />
               </div>
               <div class="call__actions">
-                <a class="btn btn--call" href={`tel:${primary.number}`}><Icon name="phone" /> Call {primary.display}</a>
-                <button class="btn btn--quiet" type="button" data-copy={primary.display}><Icon name="copy" /> <span data-copy-label>Copy number</span></button>
+                <a class="btn btn--call" href={`tel:${primary.number}`} aria-label={`Call ${primary.display}`}><Icon name="phone" /> Call</a>
+                <button class="btn btn--quiet" type="button" data-copy={primary.display}><Icon name="copy" /> <span data-copy-label>Copy</span></button>
               </div>
             </>
           ) : (
             <>
               <h2 class="call__title" id="call-title">No phone number published</h2>
-              <p class="muted call__none">
-                We found no customer service number on {f.shortName}'s own pages. The routes below are the documented ways in.
-              </p>
+              <p class="muted call__none">None on {f.shortName}'s own pages.</p>
               <div class="call__actions">
-                <a class="btn btn--call" href={f.seeds[0]} rel="noopener">Open {f.shortName}'s contact page <Icon name="out" /></a>
+                <a class="btn btn--call" href={f.seeds[0]} rel="noopener">{f.shortName} contact page <Icon name="out" /></a>
               </div>
             </>
+          )}
+
+          {primary?.humanRoute && (
+            <p class="call__reach"><span class="tag tag--sign">Reach a person</span> {primary.humanRoute}</p>
           )}
 
           <div class="routes">
             {phoneRoute && (
               <div class="routes__item">
                 <h3 class="routes__title"><Icon name="phone" /> On the phone</h3>
-                <Route stops={phoneRoute} label="What happens when you call" note={primary?.frontDoorNote} />
+                <Route stops={phoneRoute} label="What happens when you call" />
               </div>
             )}
             {chatRoute && (
@@ -189,32 +240,47 @@ const sections = [
             )}
           </div>
         </section>
-      </div>
 
-      <aside class="panel reachcard" aria-labelledby="reach-title">
-        <h2 class="reachcard__title" id="reach-title">Reach</h2>
-        <p class="reachcard__score"><span class="num">{c.reach.score}</span><span class="reachcard__of">of 100</span></p>
-        <div class="rail" style={`--value:${c.reach.score}; --open:${c.reach.open}`}></div>
-        <p class="reachcard__note muted">
-          Documented ways to get to a person.
-          {c.reach.open > 0
-            ? ` No source settles ${c.reach.checks.length - c.reach.confirmed} of ${c.reach.checks.length} checks, worth ${c.reach.open} points. They are hatched on the bar and not counted.`
-            : ` All ${c.reach.checks.length} checks could be settled from sources.`}
-        </p>
-        <ul class="checks">
-          {c.reach.checks.map((check) => (
-            <li class="check">
-              <Glyph kind={check.status} label={statusWord[check.status]} small />
-              <span class="check__body">
-                <span class="check__label">{check.label} <SourceKeys refs={check.sources} /></span>
-                <span class="check__detail">{check.detail}</span>
-              </span>
-              <span class="check__points num">{check.points}<span class="dim">/{check.max}</span></span>
-            </li>
-          ))}
-        </ul>
-        <a class="reachcard__link" href={href('/method/#reach')}>How Reach is scored</a>
-      </aside>
+        <aside class="panel reachcard" aria-labelledby="reach-title" data-tip-side="left">
+          <h2 class="reachcard__title" id="reach-title">Reach</h2>
+          <p class="reachcard__score"><span class="num">{c.reach.score}</span><span class="reachcard__of">of 100</span></p>
+          <ReachBar reach={c.reach} tall link />
+          <ul class="reachkey" aria-label="Where the 100 points stand">
+            {reachKey.map((row) => (
+              <li><span class:list={['reachkey__swatch', `reachkey__swatch--${row.cls}`]}></span> {row.label} <span class="num">{row.points}</span></li>
+            ))}
+          </ul>
+          <ul class="checks">
+            {c.reach.checks.map((check) => (
+              <li
+                class="check"
+                data-check-row={check.id}
+                data-tip-label={check.label}
+                data-tip-more={`${statusWord[check.status]}|${check.detail}`}
+              >
+                <Glyph kind={check.status} label={statusWord[check.status]} small />
+                <span class="check__label">
+                  {REACH_SHORT[check.id]} <SourceKeys refs={check.sources} />
+                  <span class="visually-hidden">{check.detail}</span>
+                </span>
+                <span class="check__points num">{check.points}<span class="dim">/{check.max}</span></span>
+              </li>
+            ))}
+          </ul>
+          <a class="reachcard__link" href={href('/method/#reach')}>How it is scored</a>
+        </aside>
+
+        {stats && (
+          <a class:list={['ratecard', stats.sample ? 'ratecard--sample' : 'panel']} href="#ratings">
+            <span class="ratecard__title">Rating {stats.sample && <span class="sample">Sample</span>}</span>
+            <span class="ratecard__figure">
+              <span class="num ratecard__mean">{stats.overall.mean!.toFixed(1)}</span>
+              <span class="ratecard__of">of 5</span>
+              <Pips value={stats.overall.mean} label="Overall rating" large tone={stats.sample ? 'var(--bone-2)' : undefined} />
+            </span>
+            <span class="ratecard__n">{stats.n} reports · {pct(stats.resolvedRate)} resolved <Icon name="down" /></span>
+          </a>
+        )}
     </header>
   </div>
 
@@ -226,209 +292,299 @@ const sections = [
 
   <div class="wrap sections">
     <section id="lines" aria-labelledby="lines-title">
-      <h2 id="lines-title">Phone lines</h2>
+      <h2 id="lines-title">Phone lines <span class="count num">{f.phones.length}</span></h2>
       {f.phones.length === 0 ? (
-        <p class="prose">No phone numbers are published on {f.shortName}'s own pages.</p>
+        <p class="blank">None published.</p>
       ) : (
-        <ul class="lines">
-          {f.phones.map((line) => {
-            const seen = c.verification.seen.get(line.number);
-            return (
-              <li class="line">
-                <div class="line__id">
-                  <h3 class="line__label">{line.label} <SourceKeys refs={line.sources} /></h3>
-                  <a class="line__number num" href={`tel:${line.number}`}>{line.display}</a>
-                  {line.handles.length > 0 && (
-                    <ul class="line__tags">{line.handles.map((h) => <li class="tag">{h}</li>)}</ul>
-                  )}
-                </div>
-                <div class="line__hours">
-                  <LineStatus hours={line.hours as Hours} />
-                  {line.hours.kind === 'weekly' && <span class="line__summary">{hoursSummary(line.hours as Hours)}</span>}
-                </div>
-                <dl class="line__facts">
-                  <div>
-                    <dt>Answers first</dt>
-                    <dd><Glyph kind={line.frontDoor} label={DOOR[line.frontDoor].label} text small /></dd>
-                  </div>
-                  <div>
-                    <dt>Call back</dt>
-                    <dd>
-                      {line.callback === true ? <Glyph kind="yes" label="Offered" text small />
-                        : line.callback === false ? <Glyph kind="no" label="Not offered" text small />
-                        : <Glyph kind="unknown" label="Not confirmed" text small />}
-                    </dd>
-                  </div>
-                </dl>
-                {(line.frontDoorNote || line.humanRoute || seen) && (
-                  <div class="line__notes">
-                    {line.frontDoorNote && <p>{line.frontDoorNote}</p>}
-                    {line.humanRoute && <p><span class="tag tag--sign">To reach a person</span> {line.humanRoute}</p>}
-                    {seen && <p class="line__seen">Our collector saw this number on {f.shortName}'s site on {formatDate(seen.date)}.</p>}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <table class="grid cardtable linetable" id="lines-table" data-sortable>
+          <caption class="visually-hidden">{f.shortName} phone lines. Column headings sort the table.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-sort="text"><button type="button" class="sorthead">Line</button></th>
+              <th scope="col" data-sort="text"><button type="button" class="sorthead">Number</button></th>
+              <th scope="col" data-sort="num"><button type="button" class="sorthead">Right now</button></th>
+              <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Hours a week</button></th>
+              <th scope="col" data-sort="num"><button type="button" class="sorthead">Answers first</button></th>
+              <th scope="col" data-sort="num"><button type="button" class="sorthead">Call back</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            {f.phones.map((line) => {
+              const seen = c.verification.seen.get(line.number);
+              const weekly = staffedHoursPerWeek(line.hours as Hours);
+              const back = tri(line.callback, 'Offered', 'Not offered');
+              return (
+                <tr>
+                  <th scope="row" class="lt-line" data-v={line.label.toLowerCase()}>
+                    <span class="lt-label">{line.label} {line.primary && <span class="tag">Main line</span>} <SourceKeys refs={line.sources} /></span>
+                    {line.handles.length > 0 && <span class="lt-tags">{line.handles.join(' · ')}</span>}
+                    {line.humanRoute && <span class="lt-route"><span class="tag tag--sign">Reach a person</span> {line.humanRoute}</span>}
+                    {line.frontDoorNote && (
+                      <details class="more">
+                        <summary>First step</summary>
+                        <p>{line.frontDoorNote}</p>
+                      </details>
+                    )}
+                  </th>
+                  <td class="lt-number" data-v={line.display}>
+                    <a class="num lt-tel" href={`tel:${line.number}`}>{line.display}</a>
+                    {seen && (
+                      <span class="lt-seen mark" tabindex="0" data-tip-label="Seen by our collector" data-tip-more={`On ${f.shortName}'s own site, ${formatDate(seen.date)}`}>
+                        <Icon name="seen" /><span class="visually-hidden">Our collector saw this number on {f.shortName}'s site on {formatDate(seen.date)}.</span>
+                      </span>
+                    )}
+                  </td>
+                  <td class="lt-now" data-label="Right now" data-live-sort data-v={line.hours.kind === 'always' ? 0 : line.hours.kind === 'unknown' ? 2 : 1}>
+                    <LineStatus hours={line.hours as Hours} />
+                  </td>
+                  <td class="lt-week" data-label="Hours a week" data-v={weekly === null ? '' : Math.round(weekly)}>
+                    <span class="lt-weekcell">
+                      <MiniWeek hours={line.hours as Hours} label={`${line.label}, staffed hours`} />
+                      {weekly === null ? <span class="dim">Not published</span> : <span><span class="num">{Math.round(weekly)}</span><span class="dim"> of 168</span></span>}
+                    </span>
+                  </td>
+                  <td class="lt-door" data-label="Answers first" data-v={DOOR_RANK[line.frontDoor]}>
+                    <Glyph kind={line.frontDoor} label={DOOR[line.frontDoor].label} text small />
+                  </td>
+                  <td class="lt-back" data-label="Call back" data-v={back.rank}>
+                    <Glyph kind={back.kind} label={`Call back: ${back.label.toLowerCase()}`} small />
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
       )}
     </section>
 
     <section id="chat" aria-labelledby="chat-title">
-      <h2 id="chat-title">Chat and other channels</h2>
+      <h2 id="chat-title">Chat and more <span class="count num">{f.channels.length + (f.chat.available ? 1 : 0)}</span></h2>
       <div class="split">
-        <div class="panel chatcard">
+        <div class="panel chatcard" data-flavor={flavor(f.chat.available ? f.chat.frontDoor : 'none')}>
           <h3 class="chatcard__title">
             <Icon name="chat" />
-            {f.chat.available ? (f.chat.name ?? 'Chat') : 'No chat channel found'}
+            {f.chat.available ? (f.chat.name ?? 'Chat') : 'No chat found'}
             <SourceKeys refs={f.chat.sources} />
           </h3>
           {f.chat.available ? (
-            <dl class="facts">
-              <div>
-                <dt>Answers first</dt>
-                <dd><Glyph kind={f.chat.frontDoor} label={DOOR[f.chat.frontDoor].label} text small /></dd>
-              </div>
-              <div>
-                <dt>Human agent</dt>
-                <dd>
-                  {f.chat.humanHandoff === true ? <Glyph kind="yes" label="Reachable in chat" text small />
-                    : f.chat.humanHandoff === false ? <Glyph kind="no" label="Not available in chat" text small />
-                    : <Glyph kind="unknown" label="Not confirmed" text small />}
-                </dd>
-              </div>
-              <div>
-                <dt>Agent hours</dt>
-                <dd>{hoursSummary(f.chat.humanHours as Hours)}</dd>
-              </div>
-              <div>
-                <dt>Where</dt>
-                <dd>{f.chat.surfaces.length ? f.chat.surfaces.map((s) => ({ web: 'Website', app: 'App', sms: 'Text', imessage: 'iMessage', whatsapp: 'WhatsApp', facebook: 'Messenger', x: 'X' })[s]).join(', ') : 'Not confirmed'}</dd>
-              </div>
-              <div>
-                <dt>Sign-in</dt>
-                <dd>{f.chat.loginRequired === true ? 'Required' : f.chat.loginRequired === false ? 'Not required' : 'Not confirmed'}</dd>
-              </div>
-              {f.chat.vendor && (
+            <>
+              {chatRoute && <Route stops={chatRoute} label="What happens when you open chat" />}
+              <dl class="facts">
                 <div>
-                  <dt>Technology</dt>
-                  <dd>{f.chat.vendor}</dd>
+                  <dt>Agent hours</dt>
+                  <dd class="facts__week">
+                    <MiniWeek hours={f.chat.humanHours as Hours} label="Chat agents, staffed hours" />
+                    <span>{f.chat.humanHours.kind === 'unknown' ? 'Not published' : hoursSummary(f.chat.humanHours as Hours)}</span>
+                  </dd>
                 </div>
-              )}
-            </dl>
+                <div>
+                  <dt>Where</dt>
+                  <dd>
+                    {f.chat.surfaces.length
+                      ? <ul class="chips">{f.chat.surfaces.map((surface) => <li class="tag">{SURFACE[surface]}</li>)}</ul>
+                      : <Glyph kind="unknown" label="Not confirmed" text small />}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Sign-in</dt>
+                  <dd>
+                    {f.chat.loginRequired === true ? <Glyph kind="partial" label="Required" text small />
+                      : f.chat.loginRequired === false ? <Glyph kind="yes" label="Not required" text small />
+                      : <Glyph kind="unknown" label="Not confirmed" text small />}
+                  </dd>
+                </div>
+                {f.chat.vendor && (
+                  <div>
+                    <dt>Technology</dt>
+                    <dd>{f.chat.vendor}</dd>
+                  </div>
+                )}
+              </dl>
+            </>
           ) : (
-            <p class="muted">No chat or in-app messaging for support is described on {f.shortName}'s pages.</p>
+            <p class="muted">None described on {f.shortName}'s pages.</p>
           )}
-          {f.chat.note && <p class="chatcard__note">{f.chat.note}</p>}
+          {f.chat.note && (
+            <details class="more">
+              <summary>More</summary>
+              <p>{f.chat.note}</p>
+            </details>
+          )}
         </div>
 
-        <ul class="channels">
-          {f.channels.map((ch) => (
-            <li class="channel">
-              <span class="tag">{CHANNEL_TYPE[ch.type]}</span>
-              <div class="channel__body">
-                <p class="channel__label">
-                  {ch.url ? <a href={ch.url} rel="noopener">{ch.label}</a> : ch.label}
-                  {ch.value && <span class:list={['channel__value', ch.type !== 'mail' && 'num']}>{ch.value}</span>}
-                  <SourceKeys refs={ch.sources} />
-                </p>
-                {ch.note && <p class="channel__note">{ch.note}</p>}
-              </div>
-              <span class="channel__staff">
-                {ch.staffedByPeople === true ? <Glyph kind="person" label="Answered by people" text small />
-                  : ch.staffedByPeople === false ? <Glyph kind="ai" label="Automated" text small />
-                  : <Glyph kind="unknown" label="Staffing not confirmed" text small />}
-              </span>
-            </li>
-          ))}
-          {f.channels.length === 0 && <li class="muted">No other channels found.</li>}
-        </ul>
+        {f.channels.length === 0 ? (
+          <p class="blank">No other channels found.</p>
+        ) : (
+          <table class="grid cardtable channeltable" id="channels-table" data-sortable>
+            <caption class="visually-hidden">Other ways to contact {f.shortName}. Column headings sort the table.</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-sort="text"><button type="button" class="sorthead">Type</button></th>
+                <th scope="col" data-sort="text"><button type="button" class="sorthead">Channel</button></th>
+                <th scope="col" data-sort="num"><button type="button" class="sorthead">Answered by</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              {f.channels.map((ch) => (
+                <tr>
+                  <td class="ct-type" data-v={CHANNEL_TYPE[ch.type].toLowerCase()}><span class="tag">{CHANNEL_TYPE[ch.type]}</span></td>
+                  <th scope="row" class="ct-channel" data-v={ch.label.toLowerCase()}>
+                    <span class="ct-label">
+                      {ch.url ? <a href={ch.url} rel="noopener">{ch.label}</a> : ch.label}
+                      {ch.value && <span class:list={['ct-value', ch.type !== 'mail' && 'num']}>{ch.value}</span>}
+                      <SourceKeys refs={ch.sources} />
+                    </span>
+                    {ch.note && (
+                      <details class="more">
+                        <summary>More</summary>
+                        <p>{ch.note}</p>
+                      </details>
+                    )}
+                  </th>
+                  <td class="ct-staff" data-v={ch.staffedByPeople === true ? 0 : ch.staffedByPeople === false ? 1 : 2}>
+                    {ch.staffedByPeople === true ? <Glyph kind="person" label="People" text small />
+                      : ch.staffedByPeople === false ? <Glyph kind="ai" label="Automated" text small />
+                      : <Glyph kind="unknown" label="Not confirmed" text small />}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </div>
     </section>
 
     <section id="front-door" aria-labelledby="door-title">
-      <h2 id="door-title">What answers first</h2>
-      <p class="prose">{f.automation.summary}</p>
-
-      <div class="zones" role="img" aria-label={`Front door: ${zones.map((z) => `${z.title}: ${z.channels.map((ch) => ch.label).join(' and ') || 'none'}`).join('; ')}`}>
+      <h2 id="door-title">Who answers first</h2>
+      <ul class="zones">
         {zones.map((z) => (
-          <div class:list={['zone', `zone--${z.zone}`, z.channels.length > 0 && 'zone--on']}>
-            <div class="zone__pins">
-              {z.channels.map((ch) => <span class="zone__pin"><Icon name={ch.icon} /> {ch.label}</span>)}
-            </div>
-            <div class="zone__bar"></div>
-            <div class="zone__title"><Glyph kind={z.zone} label={z.title} text small /></div>
-          </div>
+          <li class:list={['zone', z.channels.length > 0 && 'zone--on']} data-flavor={z.channels.length > 0 ? z.zone : undefined}>
+            <Glyph kind={z.zone} label={z.title} text />
+            {z.channels.map((ch) => (
+              <span class="zone__pin mark" data-tip-label={`${ch.label}: ${z.title.toLowerCase()}`} data-tip-more={ch.note ?? undefined}><Icon name={ch.icon} /> {ch.label}</span>
+            ))}
+            {z.channels.length === 0 && <span class="visually-hidden">: no channel</span>}
+          </li>
         ))}
-      </div>
+      </ul>
       {(unplaced.length > 0 || absent.length > 0) && (
         <p class="zones__note muted">
-          {unplaced.length > 0 && <>No source describes what answers first on: {unplaced.join(', ').toLowerCase()}. </>}
+          {unplaced.length > 0 && <><Glyph kind="unknown" label={`Not confirmed: ${unplaced.join(', ').toLowerCase()}`} text small /> </>}
           {absent.length > 0 && <>{f.shortName} has no {absent.join(' or ')}.</>}
         </p>
       )}
+      <details class="more door__summary">
+        <summary>In short</summary>
+        <p>{f.automation.summary}</p>
+      </details>
 
-      {f.automation.statements.length > 0 && (
+      {statements.length > 0 && (
         <>
-          <h3 class="sub">What {f.shortName} has said and shipped</h3>
-          <ol class="timeline">
-            {[...f.automation.statements].sort((a, b) => b.date.localeCompare(a.date)).map((s) => (
-              <li class="timeline__item">
-                <time class="timeline__date num" datetime={s.date}>
-                  {new Date(`${s.date.slice(0, 7)}-15T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}
-                </time>
-                <p>{s.text} <SourceKeys refs={s.sources} /></p>
-              </li>
-            ))}
-          </ol>
+          <h3 class="sub">Said and shipped <span class="count num">{statements.length}</span></h3>
+          {axis && (
+            <div class="years" role="group" aria-label={`${statements.length} dated statements on a time axis. Each is listed below.`} data-tipgroup>
+              <div class="years__track">
+                {axis.years.map((y) => <span class="years__tick" style={`left:${y.left.toFixed(2)}%`}></span>)}
+                <span class="years__now" style={`left:${axis.now.toFixed(2)}%`}><span>Checked</span></span>
+                {[...statements].reverse().map((st, i) => (
+                  <a
+                    class="years__dot mark"
+                    href={`#${st.anchor}`}
+                    style={`left:${axis.at(st.date).toFixed(2)}%`}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-tip={monthYear(st.date)}
+                    data-tip-more={st.text.replaceAll('|', '/')}
+                    aria-label={`${monthYear(st.date)}: ${st.text}`}
+                  ></a>
+                ))}
+              </div>
+              <ol class="years__labels num" aria-hidden="true">
+                {axis.years.filter((y) => y.labelled).map((y) => <li style={`left:${y.left.toFixed(2)}%`}>{y.year}</li>)}
+              </ol>
+            </div>
+          )}
+          <details class="more statements" data-statements open={!axis}>
+            <summary>Read {statements.length === 1 ? 'it' : `all ${statements.length}`}</summary>
+            <ol class="timeline">
+              {statements.map((st) => (
+                <li class="timeline__item" id={st.anchor}>
+                  <time class="timeline__date num" datetime={st.date}>{monthYear(st.date)}</time>
+                  <p>{st.text} <SourceKeys refs={st.sources} /></p>
+                </li>
+              ))}
+            </ol>
+          </details>
         </>
       )}
     </section>
 
     <section id="tasks" aria-labelledby="tasks-title">
-      <h2 id="tasks-title">Getting it done</h2>
-      <ul class="tasks">
-        {f.tasks.map((task) => (
-          <li class="task">
-            <div class="task__head">
-              <h3 class="task__label">{task.label} <SourceKeys refs={task.sources} /></h3>
-              <Glyph kind={PATH[task.path].kind} label={PATH[task.path].label} text small />
-            </div>
-            {task.note && <p class="task__note">{task.note}</p>}
-            {task.url && <a class="task__link" href={task.url} rel="noopener">Start on {new URL(task.url).hostname.replace(/^www\./, '')} <Icon name="out" /></a>}
-          </li>
-        ))}
-        <li class="task task--regulator">
-          <div class="task__head">
-            <h3 class="task__label">If {f.shortName} does not fix it</h3>
-          </div>
-          <p class="task__note">You can file {REGULATOR.what} with the {REGULATOR.name}.</p>
-          <a class="task__link" href={REGULATOR.url} rel="noopener">Start on {new URL(REGULATOR.url).hostname.replace(/^www\./, '')} <Icon name="out" /></a>
-        </li>
+      <h2 id="tasks-title">Getting it done <span class="count num">{f.tasks.length}</span></h2>
+      <table class="grid cardtable tasktable" id="tasks-table" data-sortable>
+        <caption class="visually-hidden">How common requests get done at {f.shortName}. Column headings sort the table.</caption>
+        <thead>
+          <tr>
+            <th scope="col" data-sort="text"><button type="button" class="sorthead">Request</button></th>
+            <th scope="col" data-sort="num"><button type="button" class="sorthead">Path</button></th>
+            <th scope="col"><span class="visually-hidden">Where to start</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {f.tasks.map((task) => (
+            <tr>
+              <th scope="row" class="tt-task" data-v={task.label.toLowerCase()}>
+                <span class="tt-label">{task.label} <SourceKeys refs={task.sources} /></span>
+                {task.note && (
+                  <details class="more">
+                    <summary>Steps</summary>
+                    <p>{task.note}</p>
+                  </details>
+                )}
+              </th>
+              <td class="tt-path" data-v={PATH[task.path].rank}>
+                <span class="pathcell">
+                  <span class="track" data-path={task.path} aria-hidden="true"><i></i><i></i><i></i></span>
+                  <Glyph kind={PATH[task.path].kind} label={PATH[task.path].label} text small />
+                </span>
+              </td>
+              <td class="tt-start">
+                {task.url && <a class="btn btn--quiet btn--small" href={task.url} rel="noopener">{host(task.url)} <Icon name="out" /></a>}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul class="trackkey" aria-label="Key to the track">
+        <li><span class="track" data-path="online"><i></i><i></i><i></i></span> Online</li>
+        <li><span class="track" data-path="mixed"><i></i><i></i><i></i></span> Online, then an agent</li>
+        <li><span class="track" data-path="contact"><i></i><i></i><i></i></span> Call, chat or visit</li>
       </ul>
+      <p class="escalate">
+        <span><strong>Not fixed?</strong> File {REGULATOR.what} with the {REGULATOR.name}.</span>
+        <a class="btn btn--quiet btn--small" href={REGULATOR.url} rel="noopener">{host(REGULATOR.url)} <Icon name="out" /></a>
+      </p>
     </section>
 
     <section id="record" aria-labelledby="record-title">
       <h2 id="record-title">Public record</h2>
       {cfpb && (
-        <div class="record">
-          <p class="prose">
-            Complaints about {f.shortName} sent to the Consumer Financial Protection Bureau between {formatDate(cfpb.windowStart)} and
-            {' '}{formatDate(cfpb.windowEnd)}. Bigger companies draw more complaints, so compare the rates, not the count.{' '}
-            <a href={cfpb.url} rel="noopener">See these complaints at the CFPB</a>
+        <div class="record panel">
+          <p class="record__source">
+            <span>CFPB complaints</span>
+            <span class="tag">{formatDate(cfpb.windowStart)} to {formatDate(cfpb.windowEnd)}</span>
+            <a href={cfpb.url} rel="noopener">Source <Icon name="out" /></a>
           </p>
           <dl class="figures">
             <div>
-              <dt>Complaints filed</dt>
+              <dt>Complaints</dt>
               <dd class="num">{cfpb.complaints.toLocaleString('en-US')}</dd>
             </div>
-            <div>
+            <div class="mark" tabindex="0" data-tip-label="Closed with relief" data-tip-more="Money back or another fix">
               <dt>Closed with relief</dt>
               <dd class="num">{pct(cfpb.reliefRate, 1)}</dd>
-              <dd class="figures__sub">money back or another fix</dd>
             </div>
             <div>
-              <dt>Closed with money back</dt>
+              <dt>Money back</dt>
               <dd class="num">{pct(cfpb.monetaryReliefRate, 1)}</dd>
             </div>
             <div>
@@ -436,23 +592,86 @@ const sections = [
               <dd class="num">{pct(cfpb.timelyRate, 1)}</dd>
             </div>
           </dl>
-          <h3 class="sub">What the complaints were about</h3>
-          <ul class="bars">
-            {cfpb.topIssues.map((issue) => (
-              <li class="bar">
-                <span class="bar__label">{issue.label}</span>
-                <span class="rail rail--thin" style={`--value:${(issue.count / issueMax) * 100}`}></span>
-                <span class="bar__count num">{issue.count.toLocaleString('en-US')}</span>
-              </li>
-            ))}
-          </ul>
+
+          <div class="split split--even">
+            <div>
+              <h3 class="sub">How they closed</h3>
+              <div class="shares shares--closed" role="img" aria-label={closed.map((row) => `${row.label}: ${pct(row.share, 1)}`).join(', ')} data-tipgroup>
+                {closed.map((row, i) => (
+                  <span
+                    class:list={['shares__seg', 'mark', `rate-${row.step}`]}
+                    style={`--n:${row.count}`}
+                    tabindex={i === 0 ? 0 : -1}
+                    data-tip={pct(row.share, 1)}
+                    data-tip-label={row.label}
+                    data-tip-more={`${row.count.toLocaleString('en-US')} of ${cfpb.complaints.toLocaleString('en-US')} complaints`}
+                  ></span>
+                ))}
+              </div>
+              <ul class="closedkey">
+                {closed.map((row) => (
+                  <li><span class:list={['swatch', `rate-${row.step}`]}></span> <span>{row.label.replace('Closed with ', '').replace(/^./, (ch) => ch.toUpperCase())}</span> <span class="num">{pct(row.share, 1)}</span></li>
+                ))}
+              </ul>
+            </div>
+            {peers.length > 1 && (
+              <div>
+                <h3 class="sub">Relief rate, bank by bank</h3>
+                <ul class="bars bars--peers" data-tipgroup>
+                  {peers.map((peer, i) => (
+                    <li class:list={['bar', peer.self && 'bar--self']}>
+                      <span class="bar__label">{peer.self ? peer.name : <a href={href(`/c/${peer.slug}/#record`)}>{peer.name}</a>}</span>
+                      <span
+                        class="rail rail--thin mark"
+                        style={`--value:${peer.rate * 100}; --fill:${peer.self ? 'var(--bone)' : 'var(--bone-3)'}`}
+                        tabindex={i === 0 ? 0 : -1}
+                        data-tip={pct(peer.rate, 1)}
+                        data-tip-label={`${peer.name}: closed with relief`}
+                        data-tip-more={`${peer.complaints.toLocaleString('en-US')} complaints in the same 12 months`}
+                      ></span>
+                      <span class="bar__count num">{pct(peer.rate, 1)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p class="chartnote">Rates, not counts: bigger banks draw more complaints.</p>
+              </div>
+            )}
+          </div>
+
+          <div class="split split--even">
+            {tallies.map((group) => {
+              const top = Math.max(...group.rows.map((row) => row.count));
+              return (
+                <div>
+                  <h3 class="sub">{group.title}</h3>
+                  <ul class="bars" data-tipgroup>
+                    {group.rows.map((row, i) => (
+                      <li class="bar">
+                        <span class="bar__label">{row.label}</span>
+                        <span
+                          class="rail rail--thin mark"
+                          style={`--value:${(row.count / top) * 100}`}
+                          tabindex={i === 0 ? 0 : -1}
+                          data-tip={row.count.toLocaleString('en-US')}
+                          data-tip-label={row.label}
+                          data-tip-more={`${pct(row.count / cfpb.complaints, 1)} of ${f.shortName}'s complaints`}
+                        ></span>
+                        <span class="bar__count num">{row.count.toLocaleString('en-US')}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
       {dot && (
-        <div class="record">
-          <p class="prose">
-            US Department of Transportation, Air Travel Consumer Report, {dot.period}.{' '}
-            <a href={dot.url} rel="noopener">Open the report</a>
+        <div class="record panel">
+          <p class="record__source">
+            <span>DOT Air Travel Consumer Report</span>
+            <span class="tag">{dot.period}</span>
+            <a href={dot.url} rel="noopener">Source <Icon name="out" /></a>
           </p>
           <dl class="figures">
             {dot.complaints !== null && <div><dt>Complaints filed</dt><dd class="num">{dot.complaints.toLocaleString('en-US')}</dd></div>}
@@ -464,185 +683,120 @@ const sections = [
       )}
       {!cfpb && !dot && (
         f.industry === 'airline' ? (
-          <p class="prose">
-            The US Department of Transportation publishes complaint counts by airline in its Air Travel Consumer Report.
-            Onhold has not loaded those figures for {f.shortName} yet.{' '}
-            <a href="https://www.transportation.gov/individuals/aviation-consumer-protection/air-travel-consumer-reports" rel="noopener">Read the reports at the DOT</a>
+          <p class="blank">
+            DOT complaint counts are not loaded yet.
+            <a href="https://www.transportation.gov/individuals/aviation-consumer-protection/air-travel-consumer-reports" rel="noopener">Reports at the DOT</a>
           </p>
         ) : f.industry === 'banking' ? (
-          <p class="prose">
-            The Consumer Financial Protection Bureau publishes complaints by company. Onhold has not loaded its figures for {f.shortName} yet.
-          </p>
+          <p class="blank">CFPB figures are not loaded yet.</p>
         ) : (
-          <p class="prose">
-            No official complaint dataset that names companies covers {f.shortName} yet. When one does, its figures appear here.
-          </p>
+          <p class="blank">No official dataset names {f.shortName} yet.</p>
         )
       )}
       {f.benchmarks.length > 0 && (
         <div class="survey">
-          <h3 class="sub">Third-party survey</h3>
-          <p class="survey__note">
-            The American Customer Satisfaction Index is a private survey of overall satisfaction with a company. It is not
-            an official record and does not measure support on its own.
-          </p>
-          {f.benchmarks.map((b) => (
-            <div class="bench">
-              <p class="bench__label">{b.label} <SourceKeys refs={b.sources} /></p>
-              <p class="bench__value"><span class="num">{b.value}</span><span class="dim"> of {b.scale}</span></p>
-              <div class="bench__rail">
-                <div class="rail" style={`--value:${(b.value / b.scale) * 100}`}></div>
-                {b.industryAverage !== null && (
-                  <span class="bench__avg" style={`left:${(b.industryAverage / b.scale) * 100}%`}>
-                    <span class="bench__avg-label">Industry {b.industryAverage}</span>
-                  </span>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
-
-    <section id="reports" aria-labelledby="reports-title">
-      <h2 id="reports-title">
-        Reports
-        {stats?.sample && <span class="sample">Sample</span>}
-      </h2>
-      {stats?.sample && (
-        <p class="notice">
-          These are synthetic sample reports, shown until real ones arrive. They are drawn from one random distribution shared
-          by every company, so they say nothing about {f.shortName}. <a href={href('/method/#reports')}>How reports work</a>
-        </p>
-      )}
-      {stats ? (
-        <div class:list={['reportsbody', stats.sample && 'reportsbody--sample']}>
-          <h3 class="sub sub--first">How it ended {stats.sample && <span class="sample">Sample</span>}</h3>
-          <div class="outcomes">
-            <div class="outcomes__lead">
-              <p class="outcomes__big"><span class="num">{pct(stats.resolvedRate)}</span> resolved</p>
-              <p class="muted">of {stats.n} {stats.sample ? 'sample reports' : 'reports'}</p>
-            </div>
-            <div class="outcomes__chart">
-              <div class="stack" role="img" aria-label={`${pct(stats.resolvedRate)} resolved, ${pct(stats.partialRate)} partly resolved, ${pct(stats.unresolvedRate)} not resolved`}>
-                <span class="stack__seg stack__seg--resolved" style={`flex-grow:${stats.resolvedRate}`}></span>
-                <span class="stack__seg stack__seg--partial" style={`flex-grow:${stats.partialRate}`}></span>
-                <span class="stack__seg stack__seg--unresolved" style={`flex-grow:${stats.unresolvedRate}`}></span>
-              </div>
-              <ul class="stack__key">
-                <li><span class="swatch swatch--resolved"></span> Resolved {pct(stats.resolvedRate)}</li>
-                <li><span class="swatch swatch--partial"></span> Partly {pct(stats.partialRate)}</li>
-                <li><span class="swatch swatch--unresolved"></span> Not resolved {pct(stats.unresolvedRate)}</li>
-              </ul>
-            </div>
-          </div>
-
-          <h3 class="sub">Getting through {stats.sample && <span class="sample">Sample</span>}</h3>
-          <dl class="figures figures--flush">
-            <div>
-              <dt>Reached a person</dt>
-              <dd class="num">{pct(stats.reachedHumanRate)}</dd>
-            </div>
-            <div>
-              <dt>Typical wait for a person</dt>
-              <dd class="num">{stats.medianMinutesToHuman === null ? 'n/a' : `${stats.medianMinutesToHuman} min`}</dd>
-              <dd class="figures__sub">median</dd>
-            </div>
-            <div>
-              <dt>Contacts needed</dt>
-              <dd class="num">{stats.meanContacts.toFixed(1)}</dd>
-              <dd class="figures__sub">average</dd>
-            </div>
-            <div>
-              <dt>Ease</dt>
-              <dd class="num">{stats.meanEase.toFixed(1)}<span class="dim"> / 5</span></dd>
-            </div>
-          </dl>
-
-          <div class="split split--even">
-            <div>
-              <h3 class="sub">Who handled it {stats.sample && <span class="sample">Sample</span>}</h3>
-              <div class="slider" role="img" aria-label={`On average ${stats.meanAiShare}% of each contact was handled by automation`}>
-                <div class="rail slider__rail" style={`--value:${stats.meanAiShare}; --fill: var(--ai)`}>
-                  <span class="slider__pin" style={`left:${stats.meanAiShare}%`}><span class="num">{stats.meanAiShare}%</span></span>
-                </div>
-                <div class="slider__ends">
-                  <Glyph kind="person" label="All people" text small />
-                  <Glyph kind="ai" label="All automated" text small />
+          <h3 class="sub">
+            Survey
+            <span class="tag mark" tabindex="0" data-tip-label="American Customer Satisfaction Index" data-tip-more="A private survey of overall satisfaction|Not an official record, and not a measure of support on its own">Private, not a support score</span>
+          </h3>
+          <div class="benches">
+            {f.benchmarks.map((b) => (
+              <div class="bench">
+                <p class="bench__label">{b.label} <SourceKeys refs={b.sources} /></p>
+                <p class="bench__value"><span class="num">{b.value}</span><span class="dim"> of {b.scale}</span></p>
+                <div class="bench__rail">
+                  <div
+                    class="rail mark"
+                    style={`--value:${(b.value / b.scale) * 100}`}
+                    tabindex="0"
+                    data-tip={`${b.value} of ${b.scale}`}
+                    data-tip-label={b.label}
+                    data-tip-more={b.industryAverage !== null ? `Industry average ${b.industryAverage}|${b.value - b.industryAverage >= 0 ? '+' : ''}${b.value - b.industryAverage} against it` : undefined}
+                  ></div>
+                  {b.industryAverage !== null && (
+                    <span class="bench__avg" style={`left:${(b.industryAverage / b.scale) * 100}%`}>
+                      <span class="bench__avg-label">Industry {b.industryAverage}</span>
+                    </span>
+                  )}
                 </div>
               </div>
-            </div>
-            <div>
-              <h3 class="sub">Resolved, by request</h3>
-              {stats.sample ? (
-                <p class="muted">Not shown for sample data. A request type appears here once it has {MIN_REQUEST_N} real reports.</p>
-              ) : stats.byRequest.length ? (
-                <ul class="bars">
-                  {stats.byRequest.map((row) => (
-                    <li class="bar">
-                      <span class="bar__label">{REQUEST[row.request]}</span>
-                      <span class="rail rail--thin" style={`--value:${row.resolvedRate * 100}`}></span>
-                      <span class="bar__count"><span class="num">{pct(row.resolvedRate)}</span> <span class="dim">of {row.n}</span></span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p class="muted">A request type appears here once it has {MIN_REQUEST_N} reports.</p>
-              )}
-            </div>
-          </div>
-
-          <h3 class="sub">Latest reports {stats.sample && <span class="sample">Sample</span>}</h3>
-          <ul class="reportlist">
-            {written.map((r) => (
-              <li class="report">
-                <p class="report__head">
-                  <span class="report__what">{REQUEST[r.request]} {VIA[r.channel]}</span>
-                  <time class="dim" datetime={r.date}>{formatDate(r.date)}</time>
-                  {r.sample && <span class="sample">Sample</span>}
-                </p>
-                <p class="report__text">{r.text}</p>
-                <p class="report__meta">
-                  <Glyph kind={OUTCOME[r.outcome].kind} label={OUTCOME[r.outcome].label} text small />
-                  <span>{r.reachedHuman ? (r.minutesToHuman !== null ? `Person in ${r.minutesToHuman} min` : 'Reached a person') : 'No person reached'}</span>
-                  <span>{r.aiShare}% automated</span>
-                  <span>Ease {r.ease}/5</span>
-                </p>
-              </li>
             ))}
-          </ul>
+          </div>
         </div>
-      ) : (
-        <p class="prose">No reports for {f.shortName} yet. Yours would be the first.</p>
       )}
-      <a class="btn btn--call reports__add" href={`${href('/report/')}?company=${f.slug}`}><Icon name="plus" /> Add a report about {f.shortName}</a>
     </section>
 
     <section id="sources" aria-labelledby="sources-title">
-      <h2 id="sources-title">Sources</h2>
-      <p class="prose">
-        Facts on this page were checked on {formatDate(f.checkedAt)}.
-        {collectorDate && <> Our collector last tried {f.shortName}'s contact pages on {formatDate(collectorDate)} and could read {pagesRead} of {c.verification.pagesTotal}.</>}
-        {' '}<a href={`${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${f.name}`)}`}>Report an error</a>
-      </p>
+      <h2 id="sources-title">Sources <span class="count num">{sourceIds.length}</span></h2>
+      <ul class="metas">
+        <li class="tag">Checked {formatDate(f.checkedAt)}</li>
+        {collectorDate && (
+          <li class="tag mark" tabindex="0" data-tip-label="Our collector" data-tip-more={`Last tried ${f.shortName}'s contact pages on ${formatDate(collectorDate)}|Could read ${pagesRead} of ${c.verification.pagesTotal}`}>
+            Collector read {pagesRead} of {c.verification.pagesTotal} pages
+          </li>
+        )}
+        <li><a href={`${REPO_URL}/issues/new?template=correction.yml&title=${encodeURIComponent(`Correction: ${f.name}`)}`}>Report an error</a></li>
+      </ul>
       <ol class="sources">
         {sourceIds.map((id) => {
-          const s = f.sources[id];
+          const src = f.sources[id];
           return (
             <li class="source" id={`source-${id}`}>
               <span class="key">{id.slice(1)}</span>
               <span>
-                <a href={s.url} rel="noopener">{s.title}</a>
-                <span class="source__meta">{s.publisher}, checked {formatDate(s.checkedAt)}</span>
+                <a href={src.url} rel="noopener">{src.title}</a>
+                <span class="source__meta">{src.publisher}, checked {formatDate(src.checkedAt)}</span>
               </span>
             </li>
           );
         })}
       </ol>
     </section>
+
+    <section id="ratings" aria-labelledby="ratings-title">
+      <div class="sectionhead">
+        <h2 id="ratings-title">Ratings {stats?.sample && <span class="sample">Sample</span>}</h2>
+        <a class="btn btn--call btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="plus" /> Rate {f.shortName}</a>
+      </div>
+      {stats?.sample && (
+        <p class="notice">
+          <span>Synthetic until real reports arrive. The same mix for every company.</span>
+          <a href={href('/method/#reports')}>Why</a>
+        </p>
+      )}
+      {stats ? <Ratings company={c} /> : <p class="blank">No reports yet.</p>}
+    </section>
+
+    {stats && (
+      <section id="reviews" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Reviews <span class="count num">{stats.n}</span> {stats.sample && <span class="sample">Sample</span>}</h2>
+        <Reviews company={c} />
+      </section>
+    )}
   </div>
 
   <script>
+    // Pointing at a segment of the Reach bar lights the check it stands for, and the other way round.
+    const link = (from: string, to: string, attr: string, key: 'check' | 'checkRow') => {
+      for (const el of document.querySelectorAll<HTMLElement>(from)) {
+        const partner = () => document.querySelector<HTMLElement>(`${to}[${attr}="${el.dataset[key]}"]`);
+        for (const type of ['pointerenter', 'focusin'] as const) el.addEventListener(type, () => partner()?.classList.add('is-hot'));
+        for (const type of ['pointerleave', 'focusout'] as const) el.addEventListener(type, () => partner()?.classList.remove('is-hot'));
+      }
+    };
+    link('.reachcard [data-check]', '.check', 'data-check-row', 'check');
+    link('.check[data-check-row]', '.reachcard .reachbar__seg', 'data-check', 'checkRow');
+
+    const statements = document.querySelector<HTMLDetailsElement>('[data-statements]');
+    const reveal = () => {
+      if (statements && location.hash.startsWith('#statement-')) {
+        statements.open = true;
+        document.querySelector(location.hash)?.scrollIntoView({ block: 'center' });
+      }
+    };
+    addEventListener('hashchange', reveal);
+    reveal();
+
     const button = document.querySelector<HTMLButtonElement>('[data-copy]');
     button?.addEventListener('click', async () => {
       const label = button.querySelector<HTMLElement>('[data-copy-label]')!;
@@ -650,9 +804,9 @@ const sections = [
         await navigator.clipboard.writeText(button.dataset.copy!);
         label.textContent = 'Copied';
       } catch {
-        label.textContent = 'Copy failed. Select the number instead';
+        label.textContent = 'Select the number instead';
       }
-      setTimeout(() => (label.textContent = 'Copy number'), 2200);
+      setTimeout(() => (label.textContent = 'Copy'), 2200);
     });
   </script>
 </Base>
@@ -671,51 +825,58 @@ const sections = [
 
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 380px;
-    gap: var(--s-6);
-    align-items: start;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: var(--s-4);
     padding-block: var(--s-4) var(--s-7);
+  }
+  .hero__head {
+    grid-column: 1 / -1;
+    margin-bottom: var(--s-4);
   }
   .hero h1 {
     font-size: var(--t-display);
-  }
-  .hero__summary {
-    margin-top: var(--s-3);
-    max-width: 62ch;
-    color: var(--bone-2);
-    font-size: var(--t-lead);
+    line-height: 1.1;
   }
   .hero__coverage {
     display: grid;
     grid-template-columns: auto 1fr;
-    gap: 10px;
+    gap: 12px;
     align-items: start;
-    margin-top: var(--s-3);
+    margin-top: var(--s-4);
     max-width: 62ch;
-    padding: 12px 14px;
-    border: 1px dashed var(--bone-3);
-    border-radius: 10px;
+    padding: 14px 18px;
+    border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+    border-radius: var(--r-well);
     color: var(--bone);
     font-size: var(--t-small);
     line-height: 1.45;
   }
 
+  /* the routes rest on the card's floor when the card is stretched to its neighbour */
   .call {
-    margin-top: var(--s-5);
-    padding: var(--s-5);
+    display: flex;
+    flex-direction: column;
+    padding: var(--s-6);
+  }
+  .call__reach {
+    margin-block: calc(-1 * var(--s-2)) var(--s-6);
+    max-width: 60ch;
+    font-size: var(--t-small);
+    line-height: 1.7;
+  }
+  .call__reach .tag {
+    margin-right: 6px;
   }
   .call__title {
-    font-size: var(--t-small);
-    font-weight: 600;
-    color: var(--bone-2);
+    color: var(--soft);
+    font-size: var(--t-body);
+    font-weight: 700;
     letter-spacing: 0;
   }
   .call__number {
-    display: inline-block;
-    margin-top: 2px;
-    font-size: clamp(2.25rem, 1.2rem + 3.6vw, 3.25rem);
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    align-self: flex-start;
+    margin-top: var(--s-1);
+    font-size: clamp(2.5rem, 1.2rem + 4.4vw, 4rem);
     line-height: 1.1;
     text-decoration: none;
   }
@@ -727,438 +888,776 @@ const sections = [
   }
   .call__none {
     margin-top: var(--s-2);
-    max-width: 56ch;
   }
   .call__now {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
-    gap: var(--s-4) var(--s-5);
+    gap: var(--s-4) var(--s-6);
     align-items: center;
-    margin-top: var(--s-4);
+    margin-top: var(--s-5);
   }
   .call__now :global(.status) {
-    font-size: var(--t-lead);
+    font-size: var(--t-h3);
   }
   .call__now :global(.status-detail) {
-    font-size: var(--t-small);
     margin-top: 2px;
+    color: var(--soft);
+    font-size: var(--t-small);
   }
   .call__actions {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-3);
-    margin-top: var(--s-5);
+    margin-block: var(--s-6);
+  }
+  .call__actions:last-child {
+    margin-bottom: 0;
+  }
+  .call__actions .btn {
+    min-width: 132px;
   }
   .routes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: var(--s-5) var(--s-6);
-    margin-top: var(--s-5);
-    padding-top: var(--s-5);
-    border-top: 1px solid var(--line);
+    gap: var(--s-6);
+    margin-top: auto;
+    padding-top: var(--s-2);
   }
   .routes__title {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: var(--s-3);
-    color: var(--bone-2);
+    margin-bottom: var(--s-4);
+    color: var(--soft);
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
   }
   .routes__title :global(svg) {
     width: 16px;
     height: 16px;
   }
+  .call :global(.route__sub) {
+    color: var(--soft);
+  }
 
   .reachcard {
-    padding: var(--s-5);
+    padding: var(--s-6);
   }
   .reachcard__title {
-    font-size: var(--t-small);
-    font-weight: 600;
     color: var(--bone-2);
+    font-size: var(--t-body);
+    font-weight: 700;
     letter-spacing: 0;
   }
   .reachcard__score {
     display: flex;
     align-items: baseline;
     gap: 10px;
-    margin-bottom: var(--s-3);
+    margin-bottom: var(--s-4);
   }
   .reachcard__score .num {
-    font-size: 4rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    font-size: 4.5rem;
+    line-height: 1.05;
   }
   .reachcard__of {
-    color: var(--bone-2);
+    color: var(--bone-3);
     font-size: var(--t-lead);
   }
-  .reachcard__note {
-    margin-top: var(--s-3);
-    font-size: var(--t-small);
+  .reachkey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px var(--s-4);
+    margin-top: var(--s-4);
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .reachkey li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .reachkey .num {
+    color: var(--bone);
+  }
+  .reachkey__swatch {
+    width: 18px;
+    height: 10px;
+    border-radius: var(--r-pill);
+    background: var(--ink-3);
+  }
+  .reachkey__swatch--met {
+    background: var(--bone);
+  }
+  .reachkey__swatch--open {
+    background: var(--hatch);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
   }
   .checks {
-    margin-top: var(--s-4);
-    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 2px;
+    margin: var(--s-5) -12px 0;
   }
   .check {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 10px;
-    align-items: start;
-    padding-block: 10px;
-    border-bottom: 1px solid var(--line);
+    gap: 12px;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: var(--r-pill);
     font-size: var(--t-small);
+    transition: background-color 160ms var(--ease-out);
+  }
+  .check:hover,
+  .check:global(.is-hot) {
+    background: var(--ink-2);
   }
   .check__label {
-    display: block;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.3;
   }
-  .check__detail {
-    display: block;
-    margin-top: 2px;
-    color: var(--bone-2);
-    font-size: var(--t-micro);
-  }
-  .check__points {
-    padding-top: 2px;
+  .reachcard :global(.reachbar__seg.is-hot) {
+    outline: 2px solid var(--bone);
+    outline-offset: 2px;
   }
   .reachcard__link {
     display: inline-block;
     margin-top: var(--s-4);
-    color: var(--bone-2);
+    color: var(--bone-3);
     font-size: var(--t-small);
   }
 
+  /* one capsule under both cards: the overall rating, and the way down to the reports */
+  .ratecard {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px var(--s-5);
+    padding: 14px var(--s-6);
+    border-radius: var(--r-pill);
+    text-decoration: none;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .ratecard--sample {
+    border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+    background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px);
+  }
+  .ratecard:hover {
+    background-color: var(--ink-2);
+  }
+  .ratecard__title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bone-2);
+    font-weight: 700;
+  }
+  .ratecard__figure {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .ratecard__figure :global(.pips) {
+    align-self: center;
+    margin-left: 8px;
+  }
+  .ratecard__mean {
+    font-size: var(--t-h2);
+    line-height: 1.1;
+  }
+  .ratecard--sample .ratecard__mean {
+    color: var(--bone-2);
+    font-weight: 700;
+  }
+  .ratecard__of {
+    color: var(--bone-3);
+  }
+  .ratecard__n {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .ratecard__n :global(svg) {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* the section tabs ride along as one capsule */
   .subnav {
     position: sticky;
-    top: 0;
+    top: 12px;
     z-index: 5;
-    border-block: 1px solid var(--line);
-    background: color-mix(in oklab, var(--ink-0) 92%, transparent);
-    backdrop-filter: blur(12px);
   }
   .subnav__inner {
     display: flex;
-    gap: var(--s-1);
+    gap: 2px;
+    width: fit-content;
+    max-width: calc(100% - 2 * var(--s-6));
+    padding: 4px;
+    border-radius: var(--r-pill);
+    background: var(--ink-2);
+    box-shadow: 0 8px 24px rgb(2 5 14 / 0.45);
     overflow-x: auto;
     scrollbar-width: none;
   }
   .subnav a {
     flex: none;
-    padding: 14px 12px;
+    padding: 9px 16px;
+    border-radius: var(--r-pill);
     color: var(--bone-2);
     font-size: var(--t-small);
-    font-weight: 600;
+    font-weight: 700;
     text-decoration: none;
-  }
-  .subnav a:first-child {
-    padding-left: 0;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
   }
   .subnav a:hover {
+    background: var(--ink-3);
     color: var(--bone);
   }
 
   .sections > section {
-    padding-top: var(--s-7);
-    scroll-margin-top: 40px;
+    padding-top: var(--s-8);
+    scroll-margin-top: -8px;
   }
   .sections > section > h2 {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: var(--s-4);
+    margin-bottom: var(--s-5);
   }
   .sections > section:last-child {
     padding-bottom: var(--s-8);
   }
   .sub {
-    margin-top: var(--s-6);
-    margin-bottom: var(--s-3);
-    font-size: var(--t-body);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: var(--s-7);
+    margin-bottom: var(--s-4);
+    font-size: var(--t-h3);
+    font-weight: 800;
+  }
+  .sub .tag {
     font-weight: 700;
-  }
-  .sub--first {
-    margin-top: var(--s-4);
-  }
-  .figures--flush {
-    margin-top: 0;
   }
   .split {
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: var(--s-6);
+    gap: var(--s-5);
     align-items: start;
   }
   .split--even {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-7);
   }
-  .split--even .sub {
-    margin-top: var(--s-6);
+
+  /* section furniture */
+  .count {
+    min-width: 30px;
+    padding: 2px 10px;
+    border-radius: var(--r-pill);
+    background: var(--ink-2);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+    text-align: center;
+  }
+  .sectionhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+    margin-bottom: var(--s-5);
+  }
+  .sectionhead h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sectionhead + .notice {
+    margin-bottom: var(--s-4);
+  }
+  .chartnote {
+    max-width: 70ch;
+    margin-top: var(--s-4);
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+  .blank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    padding: var(--s-5) var(--s-6);
+    border-radius: var(--r-panel);
+    background: var(--ink-1);
+    color: var(--bone-2);
+    font-weight: 700;
+  }
+  /* a longer remark, folded away until asked for */
+  .more {
+    margin-top: 8px;
+    font-size: var(--t-small);
+    font-weight: 500;
+  }
+  .more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 28px;
+    padding: 0 12px;
+    border-radius: var(--r-pill);
+    background: var(--ink-2);
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+  }
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+  .more summary::after {
+    content: "";
+    width: 6px;
+    height: 6px;
+    margin-top: -3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    rotate: 45deg;
+    transition: rotate 160ms var(--ease-out), margin 160ms var(--ease-out);
+  }
+  .more[open] summary::after {
+    margin-top: 3px;
+    rotate: 225deg;
+  }
+  .more summary:hover {
+    background: var(--ink-3);
+    color: var(--bone);
+  }
+  .more p {
+    max-width: 60ch;
+    margin-top: 8px;
+    color: var(--bone-2);
+    line-height: 1.5;
+  }
+  [data-flavor] .more summary {
+    background: color-mix(in oklab, var(--tone) 16%, var(--ink-2));
+    color: var(--soft);
+  }
+  [data-flavor] .more p {
+    color: var(--soft);
   }
 
   /* phone lines */
-  .lines {
-    border-top: 1px solid var(--line);
+  .linetable tbody th,
+  .linetable tbody td {
+    vertical-align: top;
+    padding-block: 20px;
   }
-  .line {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: var(--s-3) var(--s-5);
-    padding-block: var(--s-4);
-    border-bottom: 1px solid var(--line);
+  .lt-line {
+    width: 31%;
   }
-  .line__label {
+  .lt-now {
+    min-width: 168px;
+  }
+  .lt-door {
+    min-width: 150px;
+  }
+  .lt-label {
+    display: block;
     font-size: var(--t-body);
-    font-weight: 600;
+    font-weight: 800;
   }
-  .line__number {
-    display: inline-block;
+  .lt-label :global(.tag) {
+    margin-left: 4px;
+    vertical-align: 0.1em;
+  }
+  .lt-tags {
+    display: block;
     margin-top: 2px;
-    font-size: var(--t-h2);
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+  .lt-route {
+    display: block;
+    margin-top: 10px;
+    max-width: 46ch;
+    color: var(--bone);
+    font-size: var(--t-small);
+    line-height: 1.6;
+  }
+  .lt-route :global(.tag) {
+    margin-right: 4px;
+  }
+  .lt-number {
+    white-space: nowrap;
+  }
+  .lt-tel {
+    font-size: var(--t-h3);
     text-decoration: none;
   }
-  .line__number:hover {
+  .lt-tel:hover {
     color: var(--person);
   }
-  .line__tags {
+  .lt-seen {
+    display: inline-grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    margin-left: 4px;
+    border-radius: 50%;
+    color: var(--bone-3);
+    vertical-align: -5px;
+  }
+  .lt-seen :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+  .lt-weekcell {
     display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-top: 8px;
-  }
-  .line__hours {
-    display: grid;
-    align-content: start;
-    gap: 2px;
-  }
-  .line__summary {
-    color: var(--bone-2);
-    font-size: var(--t-micro);
-  }
-  .line__facts,
-  .facts {
-    display: grid;
-    gap: 8px;
-  }
-  .line__facts > div,
-  .facts > div {
-    display: grid;
-    grid-template-columns: 104px minmax(0, 1fr);
     align-items: center;
-    gap: 10px;
-    font-size: var(--t-small);
+    gap: 12px;
+    white-space: nowrap;
   }
-  .line__facts dt,
-  .facts dt {
-    color: var(--bone-3);
-  }
-  .line__facts :global(.door),
-  .facts :global(.door) {
-    white-space: normal;
-  }
-  .line__notes {
-    grid-column: 1 / -1;
-    display: grid;
-    gap: 6px;
-    max-width: 78ch;
-    color: var(--bone-2);
-    font-size: var(--t-small);
-  }
-  .line__seen {
-    color: var(--bone-3);
-    font-size: var(--t-micro);
+  .linetable :global(.door),
+  .channeltable :global(.door),
+  .tasktable :global(.door) {
+    font-weight: 500;
   }
 
-  /* chat */
+  /* chat and channels */
   .chatcard {
-    padding: var(--s-5);
+    padding: var(--s-6);
   }
   .chatcard__title {
     display: flex;
     align-items: center;
     gap: 10px;
-    margin-bottom: var(--s-4);
+    margin-bottom: var(--s-5);
+    font-weight: 800;
   }
   .chatcard__title :global(svg) {
-    width: 20px;
-    height: 20px;
-    color: var(--bone-2);
+    width: 22px;
+    height: 22px;
+    flex: none;
   }
-  .chatcard__note {
-    margin-top: var(--s-4);
-    padding-top: var(--s-4);
-    border-top: 1px solid var(--line);
-    color: var(--bone-2);
-    font-size: var(--t-small);
+  .chatcard :global(.route__sub) {
+    color: var(--soft);
   }
-  .channels {
-    border-top: 1px solid var(--line);
-  }
-  .channel {
+  .facts {
     display: grid;
-    grid-template-columns: 108px minmax(0, 1fr) auto;
+    gap: var(--s-4);
+    margin-top: var(--s-6);
+  }
+  .facts > div {
+    display: grid;
+    grid-template-columns: 7.5em minmax(0, 1fr);
     gap: var(--s-3);
-    align-items: start;
-    padding-block: 12px;
-    border-bottom: 1px solid var(--line);
-  }
-  .channel .tag {
-    justify-self: start;
-  }
-  .channel__label {
-    font-weight: 600;
-  }
-  .channel__value {
-    margin-inline: 8px 4px;
-    color: var(--bone-2);
+    align-items: center;
     font-size: var(--t-small);
   }
-  .channel__note {
-    margin-top: 2px;
-    color: var(--bone-2);
-    font-size: var(--t-small);
+  .facts dt {
+    color: var(--soft);
   }
-  .channel__staff {
-    color: var(--bone-2);
+  .facts :global(.door) {
+    font-weight: 500;
   }
-  .channel__staff :global(.door) {
-    font-size: var(--t-micro);
-    font-weight: 400;
+  .facts__week {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  [data-flavor] .chips .tag {
+    background: color-mix(in oklab, var(--tone) 16%, var(--ink-2));
+    color: var(--soft);
+  }
+  .chatcard > .more {
+    margin-top: var(--s-5);
+  }
+  .ct-type {
+    width: 1%;
+    white-space: nowrap;
+  }
+  .ct-label {
+    display: block;
+    font-weight: 700;
+  }
+  .ct-value {
+    margin-left: 8px;
+    color: var(--bone);
+    font-weight: 700;
+  }
+  .ct-staff {
     white-space: nowrap;
   }
 
-  /* front door zones */
+  /* who answers first: three seats. A seat a channel lands in lights up in its hue and carries the channel. */
   .zones {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 4px;
-    max-width: 720px;
-    margin-top: var(--s-5);
-  }
-  .zone {
-    --tone: var(--bone-3);
-    display: grid;
-    grid-template-rows: 34px auto auto;
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
-  .zone--person { --tone: var(--person); }
-  .zone--menu { --tone: var(--menu); }
-  .zone--ai { --tone: var(--ai); }
-  .zone__pins {
+  .zone {
     display: flex;
-    gap: 6px;
-    align-items: end;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    min-height: 56px;
+    padding: 10px 24px 10px 10px;
+    border-radius: var(--r-pill);
+    color: var(--bone-3);
+  }
+  .zone :global(.door) {
+    font-size: var(--t-body);
+  }
+  .zone:not(.zone--on) :global(.glyph) {
+    opacity: 0.45;
+  }
+  .zone--on {
+    padding-right: 10px;
+    color: var(--bone);
   }
   .zone__pin {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 5px 10px;
-    border-radius: 9px;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: var(--r-pill);
     background: var(--bone);
     color: var(--ink-0);
     font-size: var(--t-small);
-    font-weight: 700;
+    font-weight: 800;
   }
   .zone__pin :global(svg) {
     width: 15px;
     height: 15px;
   }
-  .zone__bar {
-    height: 10px;
-    background: color-mix(in oklab, var(--tone) 22%, var(--ink-1));
-  }
-  .zone--on .zone__bar {
-    background: var(--tone);
-  }
-  .zone:first-child .zone__bar { border-radius: 5px 0 0 5px; }
-  .zone:last-child .zone__bar { border-radius: 0 5px 5px 0; }
-  .zone__title {
-    color: var(--bone-2);
-  }
-  .zone--on .zone__title {
-    color: var(--bone);
-  }
   .zones__note {
-    margin-top: var(--s-3);
+    margin-top: var(--s-4);
     font-size: var(--t-small);
   }
+  .zones__note :global(.door) {
+    font-weight: 500;
+  }
+  .door__summary {
+    margin-top: var(--s-5);
+  }
 
+  /* dated statements on a time axis, then the same statements as a list */
+  .years {
+    padding: 28px 10px 0;
+  }
+  .years__track {
+    position: relative;
+    height: 4px;
+    border-radius: var(--r-pill);
+    background: var(--ink-3);
+  }
+  /* ticks and the "checked" marker are small filled bars on the axis */
+  .years__tick {
+    position: absolute;
+    top: 8px;
+    width: 2px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--ink-3);
+  }
+  .years__now {
+    position: absolute;
+    top: -9px;
+    width: 3px;
+    height: 22px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--person);
+  }
+  .years__now span {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+    line-height: 1.4;
+  }
+  .years__dot {
+    position: absolute;
+    top: 50%;
+    width: 14px;
+    height: 14px;
+    margin: -7px 0 0 -7px;
+    border-radius: 50%;
+    background: var(--bone);
+    box-shadow: 0 0 0 3px var(--ink-0);
+  }
+  .years__dot::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+  }
+  .years__labels {
+    position: relative;
+    height: 30px;
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+    font-weight: 700;
+  }
+  .years__labels li {
+    position: absolute;
+    top: 12px;
+    padding-left: 6px;
+  }
+  .statements {
+    margin-top: var(--s-3);
+  }
   .timeline {
-    max-width: 82ch;
-    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 6px;
+    margin-top: var(--s-3);
   }
   .timeline__item {
     display: grid;
     grid-template-columns: 92px minmax(0, 1fr);
     gap: var(--s-4);
-    padding-block: 12px;
-    border-bottom: 1px solid var(--line);
+    padding: 16px 24px;
+    border-radius: var(--r-row);
+    background: var(--ink-1);
+    font-size: var(--t-small);
+    scroll-margin-top: 90px;
+  }
+  .timeline__item:target {
+    background: var(--ink-2);
+  }
+  .timeline__item p {
+    max-width: none;
+    margin-top: 0;
   }
   .timeline__date {
     color: var(--bone-2);
-    font-size: var(--t-small);
-    padding-top: 2px;
   }
 
   /* tasks */
-  .tasks {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--s-6);
-    border-top: 1px solid var(--line);
+  .tasktable tbody th,
+  .tasktable tbody td {
+    padding-block: 18px;
   }
-  .task {
-    display: grid;
-    align-content: start;
+  .tt-task {
+    width: 44%;
+  }
+  .tt-label {
+    display: block;
+    font-size: var(--t-body);
+    font-weight: 800;
+  }
+  .pathcell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px var(--s-4);
+  }
+  /* three steps from self-service to needing a person; the lit step is where this request sits */
+  .track {
+    display: inline-grid;
+    grid-template-columns: repeat(3, 22px);
+    gap: 3px;
+    flex: none;
+  }
+  .track i {
+    height: 10px;
+    border-radius: var(--r-pill);
+    background: var(--ink-3);
+  }
+  .track[data-path="online"] i:nth-child(1),
+  .track[data-path="mixed"] i:nth-child(2),
+  .track[data-path="contact"] i:nth-child(3) {
+    background: var(--bone);
+  }
+  .track[data-path="unknown"] i {
+    background: var(--hatch);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+  }
+  .tt-start {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .trackkey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    margin-top: var(--s-4);
+    padding-inline: 24px;
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+  }
+  .trackkey li {
+    display: inline-flex;
+    align-items: center;
     gap: 8px;
-    padding-block: var(--s-4);
-    border-bottom: 1px solid var(--line);
   }
-  .task__head {
+  .escalate {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px 16px;
-  }
-  .task__head :global(.door) {
-    color: var(--bone-2);
-  }
-  .task__label {
-    font-size: var(--t-body);
-  }
-  .task__note {
+    gap: var(--s-3) var(--s-5);
+    margin-top: var(--s-6);
+    padding: 16px 16px 16px 24px;
+    border-radius: var(--r-row);
+    background: var(--ink-1);
     color: var(--bone-2);
     font-size: var(--t-small);
-    max-width: 62ch;
   }
-  .task__link {
+  .escalate strong {
+    color: var(--bone);
+  }
+
+  /* public record */
+  .record {
+    padding: var(--s-6);
+  }
+  .record__source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px var(--s-3);
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .record__source > span:first-child {
+    color: var(--bone);
+    font-size: var(--t-h3);
+    font-weight: 800;
+  }
+  .record__source a {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    justify-self: start;
-    font-size: var(--t-small);
-    font-weight: 600;
+    margin-left: auto;
   }
-  .task__link :global(svg) {
-    width: 16px;
-    height: 16px;
+  .record__source a :global(svg) {
+    width: 14px;
+    height: 14px;
   }
-
-  /* figures: the one numeral voice, in a row */
   .figures {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--s-4) var(--s-5);
-    margin-top: var(--s-5);
-    padding-block: var(--s-4);
-    border-block: 1px solid var(--line);
+    gap: var(--s-5);
+    margin-top: var(--s-6);
+  }
+  .figures > div {
+    border-radius: var(--r-well);
   }
   .figures dt {
     color: var(--bone-2);
@@ -1166,30 +1665,44 @@ const sections = [
   }
   .figures dd.num {
     margin-top: 2px;
-    font-size: 1.75rem;
-    letter-spacing: -0.02em;
-  }
-  .figures__sub {
-    color: var(--bone-3);
-    font-size: var(--t-micro);
+    font-size: var(--t-h1);
+    line-height: 1.15;
   }
   .record + .record,
-  .record + .bench {
-    margin-top: var(--s-6);
+  .record + .survey {
+    margin-top: var(--s-5);
   }
   .record__note {
-    margin-top: var(--s-3);
+    margin-top: var(--s-4);
     font-size: var(--t-small);
+  }
+  .shares--closed {
+    height: 18px;
+  }
+  .closedkey {
+    display: grid;
+    gap: 8px;
+    margin-top: var(--s-4);
+    font-size: var(--t-small);
+  }
+  .closedkey li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    color: var(--bone-2);
+  }
+  .closedkey .num {
+    color: var(--bone);
   }
 
   .bars {
     display: grid;
-    gap: 10px;
-    max-width: 720px;
+    gap: 12px;
   }
   .bar {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 7.5ch;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 7ch;
     gap: var(--s-3);
     align-items: center;
     font-size: var(--t-small);
@@ -1201,37 +1714,57 @@ const sections = [
     text-align: right;
     white-space: nowrap;
   }
-  .split .bar {
-    grid-template-columns: 9ch minmax(0, 1fr) 9ch;
+  .bars--peers .bar {
+    grid-template-columns: 9em minmax(0, 1fr) 6ch;
+  }
+  .bar--self .bar__label {
+    color: var(--bone);
+    font-weight: 800;
+  }
+  .bars--peers .bar:not(.bar--self) .bar__count {
+    color: var(--bone-2);
+    font-weight: 700;
   }
 
+  .survey .sub {
+    margin-top: var(--s-6);
+  }
+  .benches {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--s-5);
+  }
   .bench {
-    max-width: 520px;
-    margin-top: var(--s-5);
+    padding: var(--s-5) var(--s-6);
+    border-radius: var(--r-panel);
+    background: var(--ink-1);
   }
   .bench__label {
     color: var(--bone-2);
     font-size: var(--t-small);
   }
   .bench__value .num {
-    font-size: 1.75rem;
+    font-size: var(--t-h1);
+    line-height: 1.2;
   }
   .bench__rail {
     position: relative;
-    margin-top: 6px;
+    margin-top: 8px;
     padding-bottom: 26px;
   }
   .bench__avg {
     position: absolute;
     top: -4px;
-    width: 2px;
-    height: 16px;
-    margin-left: -1px;
-    background: var(--person);
+    width: 3px;
+    height: 18px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--bone-2);
+    box-shadow: 0 0 0 2px var(--ink-1);
   }
   .bench__avg-label {
     position: absolute;
-    top: 20px;
+    top: 22px;
     left: 50%;
     translate: -50% 0;
     color: var(--bone-2);
@@ -1239,195 +1772,36 @@ const sections = [
     white-space: nowrap;
   }
 
-  /* reports */
-  .notice {
-    max-width: 80ch;
-    padding: 12px 16px;
-    border: 1px dashed var(--bone-3);
-    border-radius: var(--r-control);
-    color: var(--bone-2);
-    font-size: var(--t-small);
-  }
-  /* Sample reports: the whole body is fenced and hatched, so no crop of it can pass for findings. */
-  .reportsbody--sample {
-    margin-top: var(--s-4);
-    padding: var(--s-2) var(--s-5) var(--s-5);
-    border: 1px dashed var(--bone-3);
-    border-radius: var(--r-panel);
-    background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px);
-  }
-  .reportsbody--sample .num {
-    color: var(--bone-2);
-    font-weight: 600;
-  }
-  .reportsbody--sample .outcomes__big .num {
-    font-size: var(--t-h2);
-    letter-spacing: 0;
-  }
-  .reportsbody--sample .outcomes__big {
-    font-size: var(--t-lead);
-    color: var(--bone-2);
-  }
-  .sub .sample {
-    margin-left: 6px;
-  }
-  .survey {
-    margin-top: var(--s-6);
-    padding-top: var(--s-2);
-    border-top: 1px solid var(--line);
-  }
-  .survey__note {
-    max-width: 62ch;
-    margin-bottom: var(--s-4);
-    color: var(--bone-2);
-    font-size: var(--t-small);
-  }
-  .outcomes {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--s-4) var(--s-6);
-    align-items: center;
-    margin-top: var(--s-3);
-  }
-  .outcomes__big {
-    font-size: var(--t-h2);
-    font-weight: 700;
-  }
-  .outcomes__big .num {
-    font-size: 3rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1;
-  }
-  .stack {
-    display: flex;
-    gap: 3px;
-    height: 16px;
-  }
-  .stack__seg {
-    flex-basis: 0;
-    border-radius: 4px;
-  }
-  .stack__seg--resolved,
-  .swatch--resolved {
-    background: var(--bone);
-  }
-  .stack__seg--partial,
-  .swatch--partial {
-    background: repeating-linear-gradient(90deg, var(--bone-2) 0 3px, transparent 3px 6px);
-  }
-  .stack__seg--unresolved,
-  .swatch--unresolved {
-    box-shadow: inset 0 0 0 1.5px var(--bone-3);
-  }
-  .stack__key {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px var(--s-5);
-    margin-top: 10px;
-    color: var(--bone-2);
-    font-size: var(--t-small);
-  }
-  .stack__key li {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .swatch {
-    width: 14px;
-    height: 10px;
-    border-radius: 3px;
-  }
-  .slider {
-    max-width: 460px;
-    padding-top: 34px;
-  }
-  .slider__rail {
-    height: 10px;
-    border-radius: 5px;
-  }
-  .slider__pin {
-    position: absolute;
-    bottom: -4px;
-    width: 3px;
-    height: 18px;
-    margin-left: -1.5px;
-    border-radius: 2px;
-    background: var(--bone);
-  }
-  .slider__pin .num {
-    position: absolute;
-    bottom: 22px;
-    left: 50%;
-    translate: -50% 0;
-    font-size: var(--t-lead);
-  }
-  .slider__ends {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 12px;
-    color: var(--bone-2);
-  }
-  .reportlist {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--s-6);
-    border-top: 1px solid var(--line);
-  }
-  .report {
-    display: grid;
-    align-content: start;
-    gap: 8px;
-    padding-block: var(--s-4);
-    border-bottom: 1px solid var(--line);
-  }
-  .report__head {
+  /* sources */
+  .metas {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
+    gap: 8px 12px;
     font-size: var(--t-small);
   }
-  .report__what {
-    font-weight: 700;
-  }
-  .report__text {
-    max-width: 60ch;
-  }
-  .report__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 16px;
-    color: var(--bone-2);
-    font-size: var(--t-micro);
-  }
-  .reports__add {
-    margin-top: var(--s-5);
-  }
-
   .sources {
     display: grid;
-    gap: 10px;
-    margin-top: var(--s-4);
-    max-width: 86ch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px var(--s-5);
+    margin-top: var(--s-5);
   }
   .source {
     display: grid;
-    grid-template-columns: 26px minmax(0, 1fr);
-    gap: 10px;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 12px;
     align-items: baseline;
-    padding: 4px 6px;
-    margin-left: -6px;
-    border-radius: 8px;
+    padding: 10px 16px;
+    margin-inline: -16px;
+    border-radius: var(--r-well);
     font-size: var(--t-small);
-    scroll-margin-top: 70px;
+    scroll-margin-top: 90px;
   }
   .source:target {
     background: var(--ink-2);
   }
   .source a {
-    font-weight: 600;
+    font-weight: 700;
     overflow-wrap: anywhere;
   }
   .source__meta {
@@ -1441,48 +1815,124 @@ const sections = [
       grid-template-columns: minmax(0, 1fr);
     }
   }
+  /* Below the width the capsule rows need, every row opens into a card. */
+  @media (max-width: 1040px) {
+    .cardtable,
+    .cardtable tbody {
+      display: block;
+    }
+    .cardtable thead {
+      display: none;
+    }
+    .cardtable tbody tr {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px var(--s-4);
+      margin-bottom: 10px;
+      padding: var(--s-5);
+      border-radius: var(--r-panel);
+      background: var(--ink-1);
+    }
+    .cardtable tbody th,
+    .cardtable tbody td {
+      display: block;
+      width: auto;
+      padding: 0;
+      border-radius: 0;
+      background: none;
+    }
+    .cardtable td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 4px;
+      color: var(--bone-3);
+      font-size: var(--t-micro);
+    }
+    .lt-line,
+    .lt-number,
+    .ct-channel,
+    .tt-task,
+    .tt-path,
+    .tt-start {
+      grid-column: 1 / -1;
+    }
+    .lt-tel {
+      font-size: var(--t-h2);
+    }
+    .lt-weekcell {
+      flex-wrap: wrap;
+      gap: 6px 12px;
+    }
+    .tt-start {
+      text-align: left;
+    }
+    .channeltable tbody tr {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+    }
+    .ct-type {
+      width: auto;
+    }
+    .ct-staff {
+      justify-self: end;
+    }
+  }
   @media (max-width: 760px) {
     .hero h1 {
       font-size: var(--t-h1);
     }
-    .hero__summary {
-      font-size: var(--t-body);
+    .call,
+    .reachcard,
+    .chatcard,
+    .record {
+      padding: var(--s-5);
     }
-    .call {
-      padding: var(--s-4);
+    .ratecard {
+      padding: var(--s-4) var(--s-5);
+      border-radius: var(--r-panel);
+    }
+    .ratecard__n {
+      margin-left: 0;
     }
     .call__now,
     .split,
     .split--even,
-    .tasks,
-    .reportlist,
-    .outcomes {
+    .sources {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .split--even {
+      gap: 0;
     }
     .call__actions .btn {
-      flex: 1 1 100%;
+      flex: 1;
     }
-    .line {
-      grid-template-columns: minmax(0, 1fr);
+    .subnav__inner {
+      max-width: calc(100% - 2 * var(--s-4));
+    }
+    .sections > section {
+      padding-top: var(--s-7);
     }
     .figures {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .channel {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-2);
-    }
     .timeline__item {
       grid-template-columns: minmax(0, 1fr);
       gap: 2px;
+      padding: 16px 20px;
     }
-    .bar,
-    .split .bar {
-      grid-template-columns: minmax(0, 1fr) 72px 7.5ch;
+    .bar {
+      grid-template-columns: minmax(0, 1fr) 64px 7ch;
     }
     .zone__pin {
-      padding: 4px 7px;
+      padding: 6px 10px;
       font-size: var(--t-micro);
+    }
+    .trackkey {
+      padding-inline: 0;
+    }
+    .source {
+      margin-inline: 0;
+      padding-inline: 0;
     }
   }
 </style>

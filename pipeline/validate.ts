@@ -78,6 +78,8 @@ for (const slug of slugs) {
     for (const r of file.reports) {
       if (r.sample !== mustBeSample) fail(slug, `report ${r.id} has sample=${r.sample} in ${mustBeSample ? 'reports-sample' : 'reports'}/`);
       if (!r.reachedHuman && r.minutesToHuman !== null) fail(slug, `report ${r.id}: minutesToHuman must be null when no human was reached`);
+      if (r.aiShare === 0 && r.ratings.automation !== null) fail(slug, `report ${r.id}: ratings.automation must be null when no automation was involved`);
+      if (!r.reachedHuman && r.ratings.people !== null) fail(slug, `report ${r.id}: ratings.people must be null when no human was reached`);
     }
   }
 }
