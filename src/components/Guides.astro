@@ -42,7 +42,7 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
                 ))}
                 {step.route && (
                   <Fragment>
-                    <div><dt>{step.title === step.route.tierLabel ? 'Contact' : `Route to human: ${step.route.tierLabel}`}</dt><dd>{step.route.title}{step.route.detail && <span class="step__detail">{step.route.detail}</span>}</dd></div>
+                    <div><dt>{guide.id === 'guide-agent' ? 'Contact' : `Route to human: ${step.route.tierLabel}`}</dt><dd>{step.route.title}{step.route.detail && <span class="step__detail">{step.route.detail}</span>}</dd></div>
                     <div><dt>Answered by</dt><dd><Glyph kind={step.route.door} label={DOOR[step.route.door]} text small /></dd></div>
                     <div><dt>Hours</dt><dd>{step.route.hours ? <OpenHours hours={step.route.hours} /> : 'Not published'}</dd></div>
                   </Fragment>
@@ -55,7 +55,7 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
               </div>
             </div>
             <div class="step__tips">
-              <h4>Pro tips</h4>
+              <h4>Before you move on</h4>
               <ul>
                 {step.tips.map((tip) => <li><span>{tip.text}</span> {tip.sources.length ? <SourceKeys refs={tip.sources} /> : <span class="tag">All companies</span>}</li>)}
               </ul>
@@ -64,10 +64,10 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
         ))}
         <section class="step step--done" aria-label="Resolved" data-done>
           <div class="step__main">
-            <h3 tabindex="-1">Resolved <span class="step__count" data-used></span></h3>
+            <h3 tabindex="-1">Problem solved <span class="step__count" data-used></span></h3>
             <div class="step__links">
-              <a class="btn btn--quiet btn--small" href={report}><Icon name="plus" /> Report form</a>
-              <button class="btn btn--quiet btn--small" type="button" data-restart>Restart</button>
+              <a class="btn btn--quiet btn--small" href={report}><Icon name="plus" /> Share how it went</a>
+              <button class="btn btn--quiet btn--small" type="button" data-restart>Start over</button>
             </div>
           </div>
         </section>
@@ -75,8 +75,8 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
       <footer class="journey__foot">
         <div class="journey__go" data-go>
           <button class="btn btn--quiet btn--small" type="button" disabled data-back>Back</button>
-          <button class="btn btn--quiet btn--small next" type="button" disabled={guide.steps.length < 2} data-next>Next step</button>
-          <button class="btn btn--quiet btn--small" type="button" data-resolved><Icon name="yes" /> Resolved</button>
+          <button class="btn btn--quiet btn--small next" type="button" disabled={guide.steps.length < 2} data-next>{guide.steps.length > 1 ? `Next: ${guide.steps[1].title}` : 'Next'}</button>
+          <button class="btn btn--quiet btn--small" type="button" data-resolved><Icon name="yes" /> This solved it</button>
         </div>
         <p class="journey__source">{guide.id !== 'guide-agent' && <Fragment><span>Method</span> <Glyph kind={METHOD[guide.method].kind} label={METHOD[guide.method].label} text small /></Fragment>} <span>Source</span> <SourceKeys refs={guide.sources} /></p>
       </footer>
@@ -138,6 +138,8 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
         });
         back.disabled = n === 0;
         next.disabled = n === steps.length - 1;
+        next.hidden = next.disabled;
+        if (!next.disabled) next.textContent = `Next: ${marks[n + 1].querySelector('.rail-steps__name')!.textContent}`;
         go.hidden = finished;
         if (finished) journey.querySelector('[data-used]')!.textContent = `Steps used ${n + 1} / ${steps.length}`;
         const title = (finished ? done : steps[n]).querySelector<HTMLElement>('h3')!;
@@ -212,6 +214,9 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
   .journey__foot {
     justify-content: space-between;
     gap: var(--s-3);
+  }
+  .next[hidden] {
+    display: none;
   }
   .journey__go[hidden] {
     display: none;

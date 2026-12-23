@@ -89,7 +89,7 @@ const peers: Bar[] = cfpb
 ---
 <Base
   title={`${f.shortName} customer service | Onhold`}
-  description={`${f.name} customer service. ${primary ? `Phone ${primary.display}. ` : ''}Hours. Routes to human. Refund and cancellation methods. Availability ${c.reach.score} / 100.`}
+  description={`${f.name} customer service. ${primary ? `Phone ${primary.display}. ` : ''}Hours. Routes to human. Refund and cancellation methods. Availability Score ${c.reach.score} / 100.`}
   landing="measures"
 >
   <div class="wrap">
@@ -196,7 +196,7 @@ const peers: Bar[] = cfpb
       <section aria-labelledby="reference-title">
         <h2 id="reference-title">Reference</h2>
         <div class="folds">
-          <Fold title="Availability score" id="availability">
+          <Fold title="Availability Score" id="availability">
             <Fragment slot="meta">{c.reach.score} / 100</Fragment>
             <div class="columns"><Bars rows={checks} /></div>
             <dl class="spec">

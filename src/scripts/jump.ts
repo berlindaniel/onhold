@@ -1,6 +1,5 @@
 /**
  * Top-bar company finder. The list opens with the field and narrows as the visitor types.
- * On the index the same words filter the table.
  */
 import { listbox } from './listbox.ts';
 
@@ -26,7 +25,6 @@ input.addEventListener('click', () => list.open(true));
 input.addEventListener('input', () => {
   list.open(true);
   narrow();
-  document.dispatchEvent(new CustomEvent('onhold:search', { detail: input.value }));
 });
 form.addEventListener('submit', (event) => {
   event.preventDefault();

@@ -335,13 +335,14 @@ Every dropdown is one construct (owner's request, 2026-12-23): company search, p
 - `listbox.ts` runs the keys for the search and the selects: arrows, Enter, Escape. A select also takes Space, Home, End and typed letters.
 - `Select.astro` with `search` is a field to type in, for the company on the report form (owner's request, 2026-12-23). The list narrows with every letter, by short and full name. Only a choice from the list sets the value.
 - The search in the top bar lists logo, name and industry, and narrows while typing.
+- The index has its own search field above the industry tabs, which filters the table with every letter (owner's request, 2026-12-23).
 
 ### Quick menus (`Quick.astro`)
 Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row.
 Rows are name, detail and one status: line status, first response or method. Chat has two halves: the company's documented chat and message options, and a prompt for an AI agent. The prompt is built from cited facts, shown in full and editable, then opened in ChatGPT, Claude, Grok or Perplexity. Gemini takes no prompt from a link, so the prompt is copied and the button says Paste.
 
 ### Guides (`Guides.astro`)
-Pills, one open at a time (owner's request, 2026-12-23). A pill opens a journey: a rail of numbered steps, the documented facts and actions of the current step, and Pro tips beside them. Requests run Check, Start, Track, Escalate, and a step without documented facts is left out. Agent contact has one step per route. A tip carries a source key or the tag General, which is the same for every company. Next step is the filled button. Resolved ends the journey and offers the report form.
+Pills, one open at a time (owner's request, 2026-12-23). A pill opens a journey: a rail of numbered steps, the documented facts and actions of the current step, and Pro tips beside them. Requests run Check the terms, Send the request, Track the result, Escalate if stuck, and a step without documented facts is left out. Agent contact has one step per route, named as an action. Steps and buttons read as things to do (owner's request, 2026-12-23). A tip carries a source key or the tag General, which is the same for every company. Next, which names the step it opens, is the filled button. This solved it ends the journey and offers the report form.
 
 ### Steps (`Rail.astro`, `Order.astro`, `ReportStage.astro`)
 One disc for every step (`.stepdisc`): ringed ahead, filled when current, ticked when passed. The way forward is the ink button (`.btn--go`).
@@ -395,7 +396,7 @@ Call is yellow, everything else is a white capsule with an ink outline. An untou
 
 ### Don't:
 - **Don't** write sentences on a page. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.
-- **Don't** put information in hover labels.
+- **Don't** put information in hover labels. The one exception is the preview on each index column heading (owner's request, 2026-12-23), which also opens on keyboard focus and repeats the Definitions table.
 - **Don't** add a third chart form, a second typeface or another accent colour.
 - **Don't** give a card a grey ground, nest cards, or use side stripes, gradients, blur or shadows.
 - **Don't** recolour or box a company's logo.
