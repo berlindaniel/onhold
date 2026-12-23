@@ -1,11 +1,11 @@
 {
   "slug": "verizon",
-  "runAt": "2026-12-23T05:34:10.584Z",
+  "runAt": "2026-12-23T05:50:40.387Z",
   "pages": [
     {
       "url": "https://www.verizon.com/support/contact-us/",
       "finalUrl": "https://www.verizon.com/digital/nsa/nos/ui/ngd/contactus",
-      "fetchedAt": "2026-12-23T05:34:05.049Z",
+      "fetchedAt": "2026-12-23T05:50:34.385Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -27,7 +27,7 @@
     {
       "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
       "finalUrl": "https://www.verizon.com/support/disconnect-cancel-mobile/",
-      "fetchedAt": "2026-12-23T05:34:07.248Z",
+      "fetchedAt": "2026-12-23T05:50:36.053Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -72,7 +72,7 @@
     {
       "url": "https://www.verizon.com/support/residential/account/manage-service/cancel",
       "finalUrl": "https://www.verizon.com/support/residential/account/manage-service/cancel",
-      "fetchedAt": "2026-12-23T05:34:07.995Z",
+      "fetchedAt": "2026-12-23T05:50:37.403Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -109,7 +109,7 @@
     {
       "url": "https://www.verizon.com/accessibility/",
       "finalUrl": "https://www.verizon.com/accessibility/",
-      "fetchedAt": "2026-12-23T05:34:09.172Z",
+      "fetchedAt": "2026-12-23T05:50:38.860Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

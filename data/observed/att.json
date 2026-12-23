@@ -1,11 +1,11 @@
 {
   "slug": "att",
-  "runAt": "2026-12-23T05:33:17.847Z",
+  "runAt": "2026-12-23T05:49:46.274Z",
   "pages": [
     {
       "url": "https://www.att.com/support/contact-us/",
       "finalUrl": "https://www.att.com/support/contact-us/",
-      "fetchedAt": "2026-12-23T05:33:03.279Z",
+      "fetchedAt": "2026-12-23T05:49:40.218Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -27,7 +27,7 @@
     {
       "url": "https://www.att.com/help/notice-of-dispute/",
       "finalUrl": "https://www.att.com/support/how-to/notice-of-dispute/",
-      "fetchedAt": "2026-12-23T05:33:04.926Z",
+      "fetchedAt": "2026-12-23T05:49:41.801Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -68,7 +68,7 @@
     {
       "url": "https://www.att.com/support/article/wireless/KM1207497/",
       "finalUrl": "https://www.att.com/support/article/wireless/KM1207497/",
-      "fetchedAt": "2026-12-23T05:33:06.517Z",
+      "fetchedAt": "2026-12-23T05:49:43.390Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -122,7 +122,7 @@
     {
       "url": "https://www.att.com/support/contact-us/prepaid",
       "finalUrl": "https://www.att.com/support/prepaid/",
-      "fetchedAt": "2026-12-23T05:33:17.398Z",
+      "fetchedAt": "2026-12-23T05:49:45.116Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

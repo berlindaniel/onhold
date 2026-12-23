@@ -1,16 +1,16 @@
 {
   "slug": "paypal",
-  "runAt": "2026-12-23T05:33:50.117Z",
+  "runAt": "2026-12-23T05:50:20.264Z",
   "pages": [
     {
       "url": "https://www.paypal.com/us/cshelp/contact-us",
       "finalUrl": "https://www.paypal.com/us/cshelp/contact-us",
-      "fetchedAt": "2026-12-23T05:33:43.352Z",
+      "fetchedAt": "2026-12-23T05:50:13.806Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "PayPal Contact Us | PayPal US",
-      "contentHash": "e993546940ef45f7",
+      "contentHash": "9744dbc44e51dcab",
       "phones": [],
       "hoursMentions": [],
       "chatVendors": [],
@@ -27,12 +27,12 @@
     {
       "url": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
       "finalUrl": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
-      "fetchedAt": "2026-12-23T05:33:45.652Z",
+      "fetchedAt": "2026-12-23T05:50:16.174Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How do I contact PayPal customer service? | PayPal US",
-      "contentHash": "be7dfb9536b68111",
+      "contentHash": "72858426443c6013",
       "phones": [],
       "hoursMentions": [],
       "chatVendors": [],
@@ -117,17 +117,17 @@
         "tty": false,
         "community": false
       },
-      "note": null
+      "note": "Last read 2026-12-23; latest attempt: blocked"
     },
     {
       "url": "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072",
       "finalUrl": "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072",
-      "fetchedAt": "2026-12-23T05:33:48.910Z",
+      "fetchedAt": "2026-12-23T05:50:18.750Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "What is PayPal Assistant and what can it do? | PayPal US",
-      "contentHash": "e728cecbcbd8efca",
+      "contentHash": "e248d24419929ce5",
       "phones": [],
       "hoursMentions": [
         "Agents are available every day between 6AM and 6PM"

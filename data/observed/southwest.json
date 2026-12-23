@@ -1,11 +1,11 @@
 {
   "slug": "southwest",
-  "runAt": "2026-12-23T05:33:54.886Z",
+  "runAt": "2026-12-23T05:50:24.942Z",
   "pages": [
     {
       "url": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
       "finalUrl": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
-      "fetchedAt": "2026-12-23T05:33:50.649Z",
+      "fetchedAt": "2026-12-23T05:50:20.546Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -51,7 +51,7 @@
     {
       "url": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
       "finalUrl": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
-      "fetchedAt": "2026-12-23T05:33:51.855Z",
+      "fetchedAt": "2026-12-23T05:50:21.960Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -97,7 +97,7 @@
     {
       "url": "https://support.southwest.com/helpcenter/contact-us",
       "finalUrl": "https://support.southwest.com/helpcenter/contact-us",
-      "fetchedAt": "2026-12-23T05:33:53.437Z",
+      "fetchedAt": "2026-12-23T05:50:23.458Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
