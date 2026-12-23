@@ -93,7 +93,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
           <td class="rv-rating" data-v={r.ratings.overall}>
             <span class="rv-overall">
               <span class="num">{r.ratings.overall}</span>
-              <Pips value={r.ratings.overall} label="Overall" tone={sample ? 'var(--bone-2)' : undefined} />
+              <Pips value={r.ratings.overall} label="Overall" tone={sample ? 'var(--ink-2)' : undefined} />
             </span>
             <span
               class="profile mark"
@@ -111,7 +111,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
           <td class="rv-auto" data-label="Automated" data-v={r.aiShare}>
             <span class="rv-autocell">
               <span class="num">{r.aiShare}%</span>
-              <span class="rail rail--thin" style={`--value:${r.aiShare}; --fill: var(--ai)`}></span>
+              <span class="rail rail--thin" style={`--value:${r.aiShare}; --fill: var(--ink)`}></span>
             </span>
           </td>
           <td class="rv-wait" data-label="Wait" data-v={r.minutesToHuman ?? ''}>
@@ -206,20 +206,20 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
 <style>
   .reviews {
     display: grid;
-    gap: var(--s-4);
+    gap: var(--s-5);
     margin-top: var(--s-4);
   }
   .reviews__filters {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--s-3) var(--s-6);
+    gap: var(--s-4) var(--s-6);
   }
   .filter {
     display: grid;
-    gap: 6px;
+    gap: 12px;
   }
   .filter__label {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
     font-weight: 700;
   }
@@ -232,7 +232,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     padding-top: var(--s-2);
   }
   .reviews__count {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
     white-space: nowrap;
   }
@@ -241,7 +241,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     align-items: center;
     gap: 10px;
     margin-left: auto;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
   }
   .reviews__key .profile {
@@ -258,7 +258,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
   }
   .reviews__sort .field {
     width: auto;
-    background-color: var(--ink-1);
+    background-color: var(--paper-1);
   }
 
   .reviewtable tbody tr {
@@ -266,30 +266,30 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     transition: background-color 160ms var(--ease-out);
   }
   .reviewtable tbody tr:target > * {
-    background: color-mix(in oklab, var(--bone) 13%, transparent);
+    background: color-mix(in oklab, var(--ink) 13%, transparent);
   }
-  /* the highlighted row is brighter, so its quietest text steps up one tone */
+  /* the highlighted row is darker, so its quietest text steps up one tone */
   .reviewtable tbody tr:target :global(.dim),
   .reviewtable tbody tr:target .rv-contacts {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .reviewtable tbody td {
     vertical-align: top;
-    padding-block: 18px;
+    padding-block: 26px;
   }
   .rv-date {
     white-space: nowrap;
   }
   .rv-date time {
     font-weight: 700;
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .rv-origin {
     display: flex;
     align-items: center;
     gap: 3px;
     margin-top: 2px;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-micro);
   }
   .rv-origin :global(svg) {
@@ -300,7 +300,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     font-weight: 700;
   }
   .rv-channel {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
   .rv-overall {
     display: flex;
@@ -328,7 +328,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
   /* not asked: a dashed stub, never a zero */
   .profile i.profile__none {
     height: 0;
-    border-top: 1.5px dashed var(--bone-3);
+    border-top: 1.5px dashed var(--ink-3);
     border-radius: 0;
   }
   .rv-autocell {
@@ -346,7 +346,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     display: block;
     margin-top: 4px;
     padding-left: 33px;
-    color: var(--bone-3);
+    color: var(--ink-3);
     font-size: var(--t-micro);
   }
   .reviewtable__what,
@@ -354,8 +354,8 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     width: 32%;
   }
   .rv-text {
-    color: var(--bone);
-    line-height: 1.45;
+    color: var(--ink);
+    line-height: 1.6;
   }
   .reviews__empty {
     display: flex;
@@ -363,7 +363,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     justify-content: center;
     gap: var(--s-4);
     padding: var(--s-6) 0;
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-weight: 700;
   }
   .reviews__empty[hidden] {
@@ -377,7 +377,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
   }
 
   /* Small screens: each report becomes a card. */
-  @media (max-width: 1100px) {
+  @media (max-width: 1200px) {
     .reviews__sort {
       display: flex;
     }
@@ -391,11 +391,11 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     .reviewtable tbody tr {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 20px 12px;
+      margin-bottom: 14px;
       padding: var(--s-5);
       border-radius: var(--r-panel);
-      background: var(--row, var(--ink-1));
+      background: var(--row, var(--paper-1));
     }
     .reviewtable tbody tr[hidden] {
       display: none;
@@ -441,7 +441,7 @@ const parts = RATING_DIMENSIONS.filter((d) => d.id !== 'overall');
     .rv-wait::before {
       content: attr(data-label);
       display: block;
-      color: var(--bone-3);
+      color: var(--ink-3);
       font-size: var(--t-micro);
     }
     .rv-text {

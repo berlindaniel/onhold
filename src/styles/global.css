@@ -50,57 +50,60 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* The night field: ink navy in four steps. Surfaces are told apart by tone, not by outlines. */
-  --ink-0: #0a0f1e;
-  --ink-1: #111830;
-  --ink-2: #18223f;
-  --ink-3: #26335a;
-  --line: #222d4d;
+  /* White paper. Surfaces are told apart by a warm tint, not by outlines. */
+  --paper-0: #ffffff;
+  --paper-1: #f8f7f3;
+  --paper-2: #efede6;
+  --paper-3: #dcd8cd;
+  --line: #e6e3da;
+  --edge: #8f8b80;        /* the outline of a control */
 
-  /* Bone text, tinted toward the field */
-  --bone: #f2f4fb;
-  --bone-2: #b3bcd6;
-  --bone-3: #8490b3;
+  /* Black ink in three strengths, warm to sit beside the yellow */
+  --ink: #14130f;
+  --ink-2: #4a4841;
+  --ink-3: #69665d;
+  --focus: var(--ink);
 
-  /* Roles. Each has one job. */
-  --person: #ffd447;      /* a person; also the Call action */
-  --person-ink: #1c1600;
-  --menu: #6ccbff;        /* a scripted menu or phone tree */
-  --ai: #bda4ff;          /* an AI assistant */
-  --open: #4fe08d;        /* live status only */
-  --closed: #ff8073;      /* live status only */
+  /* Yellow has one job: a person, and the Call action. Everything automated is black and white. */
+  --person: #ffd447;
+  --person-hover: #f7c51f;
+  --person-ink: #14130f;
+  --person-wash: #fff7db;
+  --open: #0b7a3b;        /* live status only */
+  --closed: #c0341d;      /* live status only */
 
-  /* Rating ramp: one hue, five steps, brightest is best. Marks only, never text. */
-  --rate-5: #f2f4fb;
-  --rate-4: #b3bcd6;
-  --rate-3: #8490b3;
-  --rate-2: #5f6c9c;
-  --rate-1: #424f80;
-  --hatch: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--bone-3) 70%, transparent) 3px 4.5px);
+  /* Rating ramp: one hue, five steps, darkest is best. Marks only, never text. */
+  --rate-5: #14130f;
+  --rate-4: #5a574e;
+  --rate-3: #8f8b80;
+  --rate-2: #b7b2a5;
+  --rate-1: #d3cec1;
+  --hatch: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--ink-3) 70%, transparent) 3px 4.5px);
 
   /* One rounded signage face for words and figures alike */
   --sans: "M PLUS Rounded 1c", ui-rounded, "Hiragino Maru Gothic ProN", ui-sans-serif, system-ui, sans-serif;
 
   /* Fixed type scale */
-  --t-micro: 0.8125rem;   /* 13 */
-  --t-small: 0.875rem;    /* 14 */
+  --t-micro: 0.875rem;    /* 14 */
+  --t-small: 0.9375rem;   /* 15 */
   --t-body: 1rem;         /* 16 */
   --t-lead: 1.125rem;     /* 18 */
-  --t-h3: 1.25rem;        /* 20 */
-  --t-h2: 1.75rem;        /* 28 */
+  --t-h3: 1.375rem;       /* 22 */
+  --t-h2: 2rem;           /* 32 */
   --t-h1: 2.5rem;         /* 40 */
   --t-display: 3.5rem;    /* 56 */
 
+  /* Generous by default; phones take a tighter set below */
   --s-1: 4px;
-  --s-2: 8px;
-  --s-3: 12px;
-  --s-4: 16px;
-  --s-5: 24px;
-  --s-6: 32px;
-  --s-7: 56px;
-  --s-8: 96px;
+  --s-2: 10px;
+  --s-3: 16px;
+  --s-4: 24px;
+  --s-5: 32px;
+  --s-6: 44px;
+  --s-7: 72px;
+  --s-8: 128px;
 
   /* Everything that can be a capsule is one; cards and rows take deep corners */
   --r-pill: 999px;
@@ -110,8 +113,19 @@
   --r-row: 24px;
   --r-panel: 32px;
 
-  --wrap: 1200px;
+  --wrap: 1320px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (max-width: 760px) {
+  :root {
+    --s-2: 8px;
+    --s-3: 14px;
+    --s-4: 20px;
+    --s-5: 24px;
+    --s-6: 32px;
+    --s-7: 60px;
+    --s-8: 88px;
+  }
 }
 
 *,
@@ -121,15 +135,15 @@
 }
 
 html {
-  background: var(--ink-0);
-  color: var(--bone);
+  background: var(--paper-0);
+  color: var(--ink);
   font-family: var(--sans);
   font-size: 100%;
   font-weight: 500;
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-text-size-adjust: 100%;
-  scrollbar-color: var(--ink-3) var(--ink-0);
-  scroll-padding-top: 88px;
+  scrollbar-color: var(--paper-3) var(--paper-0);
+  scroll-padding-top: 104px;
 }
 
 body {
@@ -149,7 +163,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--person);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -188,7 +202,7 @@ a {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
-  text-decoration-color: var(--bone-3);
+  text-decoration-color: var(--ink-3);
 }
 a:hover {
   text-decoration-color: currentColor;
@@ -202,7 +216,7 @@ button, input, select, textarea {
   color: inherit;
 }
 input, textarea {
-  caret-color: var(--person);
+  caret-color: var(--ink);
 }
 
 .wrap {
@@ -230,10 +244,10 @@ input, textarea {
 }
 
 .muted {
-  color: var(--bone-2);
+  color: var(--ink-2);
 }
 .dim {
-  color: var(--bone-3);
+  color: var(--ink-3);
 }
 /* figures: the same face, heavier, every digit one width */
 .num {
@@ -262,32 +276,34 @@ input, textarea {
   text-decoration: none;
 }
 .wordmark svg {
+  flex: none;
   width: 28px;
   height: 28px;
 }
 .nav {
   display: flex;
-  gap: var(--s-1);
+  gap: 6px;
   margin-right: auto;
 }
 .nav a {
-  padding: 9px 16px;
+  padding: 10px 18px;
   border-radius: var(--r-pill);
-  color: var(--bone-2);
+  color: var(--ink-2);
   font-size: var(--t-small);
   font-weight: 700;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 .nav a:hover {
-  background: var(--ink-1);
-  color: var(--bone);
+  background: var(--paper-1);
+  color: var(--ink);
 }
 .nav a[aria-current="page"] {
-  background: var(--ink-2);
-  color: var(--bone);
+  background: var(--ink);
+  color: var(--paper-0);
 }
-@media (max-width: 640px) {
+@media (max-width: 860px) {
   .topbar__inner {
     gap: var(--s-3);
     flex-wrap: wrap;
@@ -295,7 +311,6 @@ input, textarea {
   .nav {
     order: 3;
     width: 100%;
-    margin-inline: -8px;
   }
   .nav a {
     padding: 8px 12px;
@@ -307,11 +322,20 @@ input, textarea {
   }
 }
 
+@media (max-width: 360px) {
+  .nav {
+    gap: 0;
+  }
+  .nav a {
+    padding-inline: 10px;
+  }
+}
+
 /* ---------- footer ---------- */
 
 .footer {
   margin-top: auto;
-  color: var(--bone-3);
+  color: var(--ink-3);
   font-size: var(--t-small);
 }
 .footer__inner {
@@ -334,8 +358,8 @@ input, textarea {
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 48px;
-  padding: 0 22px;
+  min-height: 52px;
+  padding: 0 26px;
   border: 0;
   border-radius: var(--r-control);
   font-weight: 800;
@@ -358,18 +382,20 @@ input, textarea {
   color: var(--person-ink);
 }
 .btn--call:hover {
-  background: #ffe07a;
+  background: var(--person-hover);
 }
 .btn--quiet {
-  background: var(--ink-2);
-  color: var(--bone);
+  background: var(--paper-0);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
 }
 .btn--quiet:hover {
-  background: var(--ink-3);
+  background: var(--ink);
+  color: var(--paper-0);
 }
 .btn--small {
-  min-height: 38px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 18px;
   font-size: var(--t-small);
 }
 .btn[disabled],
@@ -381,51 +407,61 @@ input, textarea {
 
 /* ---------- symbols: what answers first ---------- */
 
+/* yellow disc, a person; ringed keypad, a menu; black disc, an AI. Fill and shape tell them apart, not hue. */
 .glyph {
-  --tone: var(--bone-3);
   display: inline-grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   flex: none;
   border-radius: 50%;
-  border: 1.5px solid transparent;
-  background: color-mix(in oklab, var(--tone) 20%, var(--ink-1));
-  color: var(--tone);
+  border: 2px solid transparent;
+  background: var(--paper-3);
+  color: var(--ink);
 }
 .glyph svg {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
 }
-.glyph--person { --tone: var(--person); }
-.glyph--menu { --tone: var(--menu); }
-.glyph--ai { --tone: var(--ai); }
-.glyph--yes { --tone: var(--bone); }
-.glyph--partial { --tone: var(--bone-2); }
+.glyph--person {
+  background: var(--person);
+  color: var(--person-ink);
+}
+.glyph--menu {
+  border-color: var(--ink);
+  background: var(--paper-0);
+}
+.glyph--ai {
+  background: var(--ink);
+  color: var(--paper-0);
+}
+.glyph--partial { color: var(--ink-2); }
 .glyph--unknown,
 .glyph--unconfirmed {
   background: none;
-  border: 1.5px dashed var(--bone-3);
+  border: 1.5px dashed var(--ink-3);
+  color: var(--ink-3);
 }
 .glyph--none,
 .glyph--no,
 .glyph--unmet {
   background: none;
-  border: 1.5px solid var(--ink-3);
+  border: 1.5px solid var(--rate-2);
+  color: var(--ink-3);
 }
 .glyph--small {
-  width: 26px;
-  height: 26px;
+  width: 30px;
+  height: 30px;
 }
 .glyph--small svg {
-  width: 15px;
-  height: 15px;
+  width: 16px;
+  height: 16px;
 }
 
 .door {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   font-size: var(--t-small);
   font-weight: 700;
   white-space: nowrap;
@@ -447,7 +483,7 @@ input, textarea {
   border-radius: 50%;
   flex: none;
   align-self: center;
-  background: var(--bone-3);
+  background: var(--ink-3);
 }
 .status[data-state="open"] { color: var(--open); }
 .status[data-state="open"] .status__dot { background: var(--open); }
@@ -457,15 +493,17 @@ input, textarea {
   box-shadow: inset 0 0 0 2px var(--closed);
 }
 .status[data-state="unknown"],
-.status[data-state="static"] { color: var(--bone-2); font-weight: 700; }
+.status[data-state="static"] { color: var(--ink-2); font-weight: 700; }
 .status[data-state="unknown"] .status__dot {
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--bone-3);
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
 }
 .status[data-state="static"] .status__dot { display: none; }
 .status-detail {
   display: block;
-  color: var(--bone-2);
+  margin-top: 4px;
+  text-wrap: balance;
+  color: var(--ink-2);
   font-size: var(--t-micro);
   font-weight: 500;
 }
@@ -477,7 +515,7 @@ input, textarea {
   position: relative;
   height: 10px;
   border-radius: var(--r-pill);
-  background: var(--ink-3);
+  background: var(--paper-3);
   overflow: hidden;
 }
 .rail::before {
@@ -486,7 +524,7 @@ input, textarea {
   inset: 0 auto 0 0;
   width: calc(var(--value) * 1%);
   border-radius: inherit;
-  background: var(--fill, var(--bone));
+  background: var(--fill, var(--ink));
 }
 .rail::after {
   content: "";
@@ -505,10 +543,10 @@ input, textarea {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: var(--r-chip);
-  background: var(--ink-2);
-  color: var(--bone-2);
+  background: var(--paper-2);
+  color: var(--ink-2);
   font-size: var(--t-micro);
   font-weight: 700;
   line-height: 1.4;
@@ -525,10 +563,10 @@ input, textarea {
   display: inline-flex;
   align-items: center;
   padding: 3px 10px;
-  border: 1.5px dashed var(--bone-3);
+  border: 1.5px dashed var(--ink-3);
   border-radius: var(--r-pill);
-  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--bone-3) 22%, transparent) 4px 5px);
-  color: var(--bone);
+  background: repeating-linear-gradient(135deg, transparent 0 4px, color-mix(in oklab, var(--ink-3) 22%, transparent) 4px 5px);
+  color: var(--ink);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -553,8 +591,8 @@ input, textarea {
   height: 20px;
   padding: 0 5px;
   border-radius: var(--r-pill);
-  background: var(--ink-3);
-  color: var(--bone-2);
+  background: var(--paper-3);
+  color: var(--ink-2);
   font-size: 0.6875rem;
   font-weight: 800;
   line-height: 1;
@@ -575,27 +613,20 @@ input, textarea {
 /* ---------- panels ---------- */
 
 .panel {
-  background: var(--ink-1);
+  background: var(--paper-1);
   border-radius: var(--r-panel);
 }
 
-/* ---------- flavors: a surface takes its hue from what answers first ---------- */
+/* ---------- flavors: a surface that leads to a person is washed yellow; the rest stay neutral ---------- */
 
 [data-flavor] {
-  --tone: var(--bone-3);
-  --soft: color-mix(in oklab, var(--tone) 34%, var(--bone));
-  background:
-    radial-gradient(110% 130% at 100% 0%, color-mix(in oklab, var(--tone) 20%, transparent), transparent 64%),
-    color-mix(in oklab, var(--tone) 9%, var(--ink-1));
+  --soft: var(--ink-2);
+  --chip: var(--paper-2);
+  background: var(--paper-1);
 }
-[data-flavor="person"] { --tone: var(--person); }
-[data-flavor="menu"] { --tone: var(--menu); }
-[data-flavor="ai"] { --tone: var(--ai); }
-/* no source settles it, or nothing answers: no hue at all. The dashed frame stays reserved for sample data. */
-[data-flavor="unknown"],
-[data-flavor="plain"] {
-  --soft: var(--bone-2);
-  background: var(--ink-1);
+[data-flavor="person"] {
+  --chip: color-mix(in oklab, var(--person) 48%, var(--paper-0));
+  background: var(--person-wash);
 }
 [data-flavor] .muted,
 [data-flavor] .dim {
@@ -605,23 +636,23 @@ input, textarea {
 /* ---------- form controls ---------- */
 
 .field {
-  min-height: 48px;
+  min-height: 52px;
   width: 100%;
   padding: 0 20px;
-  border: 1.5px solid transparent;
+  border: 1.5px solid var(--edge);
   border-radius: var(--r-control);
-  background: var(--ink-1);
+  background-color: var(--paper-0);
   font-weight: 500;
   transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 .field::placeholder {
-  color: var(--bone-3);
+  color: var(--ink-3);
 }
 .field:hover {
-  border-color: var(--ink-3);
+  border-color: var(--ink);
 }
 .field:focus-visible {
-  outline: 2px solid var(--person);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 textarea.field {
@@ -634,7 +665,7 @@ textarea.field {
 select.field {
   appearance: none;
   padding-right: 44px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b3bcd6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314130f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 16px center;
   background-size: 20px;
@@ -650,12 +681,11 @@ select.field {
   display: grid;
   gap: 1px;
   max-width: min(300px, calc(100vw - 16px));
-  padding: 10px 14px 11px;
-  border: 1.5px solid var(--ink-3);
+  padding: 13px 18px 14px;
   border-radius: 16px;
-  background: var(--ink-0);
-  box-shadow: 0 6px 18px rgb(2 5 14 / 0.5);
-  color: var(--bone-2);
+  background: var(--ink);
+  box-shadow: 0 8px 24px rgb(20 19 15 / 0.22);
+  color: var(--paper-3);
   font-size: var(--t-micro);
   line-height: 1.4;
   pointer-events: none;
@@ -665,12 +695,12 @@ select.field {
   display: none;
 }
 .tip__value {
-  color: var(--bone);
+  color: var(--paper-0);
   font-size: var(--t-body);
   font-weight: 800;
 }
 .tip__label {
-  color: var(--bone);
+  color: var(--paper-0);
   font-weight: 700;
 }
 .tip__more {
@@ -697,10 +727,10 @@ select.field {
   transition: outline-color 160ms var(--ease-out);
 }
 .mark.is-tipped {
-  outline-color: var(--bone);
+  outline-color: var(--ink);
 }
 .mark:focus-visible {
-  outline: 2px solid var(--person);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -735,15 +765,15 @@ select.field {
   --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 .8 7.4 5H.6ZM4 11.200.6 7h6.800Z'/%3E%3C/svg%3E");
 }
 .sorthead:hover {
-  background: var(--ink-2);
-  color: var(--bone);
+  background: var(--paper-2);
+  color: var(--ink);
 }
 .sorthead:hover::after {
   opacity: 0.8;
 }
 th[aria-sort="ascending"] .sorthead,
 th[aria-sort="descending"] .sorthead {
-  color: var(--bone);
+  color: var(--ink);
 }
 th[aria-sort="ascending"] .sorthead::after {
   opacity: 1;
@@ -758,15 +788,15 @@ th[aria-sort="descending"] .sorthead::after {
 
 .reachbar {
   display: flex;
-  gap: 3px;
-  height: 10px;
+  gap: 4px;
+  height: 12px;
 }
 .reachbar__seg {
   position: relative;
   flex: var(--w) 1 0;
   min-width: 6px;
   border-radius: var(--r-pill);
-  background: var(--ink-3);
+  background: var(--paper-3);
 }
 /* points earned fill from the left of their own bead */
 .reachbar__seg::before {
@@ -775,12 +805,12 @@ th[aria-sort="descending"] .sorthead::after {
   inset: 0 auto 0 0;
   width: calc(var(--f, 0) * 100%);
   border-radius: inherit;
-  background: var(--bone);
+  background: var(--ink);
 }
 /* no source settles it: hatched, never counted */
 .reachbar__seg[data-status="unconfirmed"] {
   background: var(--hatch);
-  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--bone-3) 45%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
 }
 .reachbar--tall {
   height: 20px;
@@ -797,8 +827,8 @@ th[aria-sort="descending"] .sorthead::after {
 
 .miniweek {
   display: inline-grid;
-  gap: 2px;
-  width: 72px;
+  gap: 3px;
+  width: 84px;
   flex: none;
   vertical-align: middle;
 }
@@ -807,20 +837,20 @@ th[aria-sort="descending"] .sorthead::after {
   display: block;
   height: 3px;
   border-radius: 2px;
-  background: var(--ink-3);
+  background: var(--paper-3);
 }
 .miniweek__row i {
   position: absolute;
   inset-block: 0;
   border-radius: 2px;
-  background: var(--bone-3);
+  background: var(--rate-3);
 }
 .miniweek__row[data-today] i {
-  background: var(--bone);
+  background: var(--ink);
 }
 .miniweek--unknown {
-  height: 33px;
-  border: 1.5px dashed var(--bone-3);
+  height: 39px;
+  border: 1.5px dashed var(--ink-3);
   border-radius: 10px;
 }
 .week__now {
@@ -830,6 +860,7 @@ th[aria-sort="descending"] .sorthead::after {
   margin-left: -1px;
   border-radius: 1px;
   background: var(--person);
+  box-shadow: 0 0 0 1px var(--ink);
 }
 .miniweek .week__now {
   inset-block: -1.5px;
@@ -849,7 +880,7 @@ th[aria-sort="descending"] .sorthead::after {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: linear-gradient(90deg, var(--pip, var(--bone)) calc(var(--fill) * 100%), var(--ink-3) 0);
+  background: linear-gradient(90deg, var(--pip, var(--ink)) calc(var(--fill) * 100%), var(--paper-3) 0);
 }
 .pips i:nth-child(1) { --i: 0; }
 .pips i:nth-child(2) { --i: 1; }
@@ -869,15 +900,15 @@ th[aria-sort="descending"] .sorthead::after {
 
 .shares {
   display: flex;
-  gap: 3px;
-  height: 12px;
+  gap: 4px;
+  height: 14px;
 }
 .shares__seg {
   position: relative;
   flex: var(--n) 1 0;
   min-width: 5px;
   border-radius: var(--r-pill);
-  background: var(--c, var(--bone));
+  background: var(--c, var(--ink));
 }
 .shares__seg::after {
   content: "";
@@ -900,23 +931,23 @@ th[aria-sort="descending"] .sorthead::after {
 }
 
 /* How a request ended: solid, striped, outlined. Shape first, in one colour. */
-.end-resolved { background: var(--bone); }
-.end-partial { background: repeating-linear-gradient(90deg, var(--bone-2) 0 3px, transparent 3px 6px); }
+.end-resolved { background: var(--ink); }
+.end-partial { background: repeating-linear-gradient(90deg, var(--ink-2) 0 3px, transparent 3px 6px); }
 .end-unresolved {
   background: none;
-  box-shadow: inset 0 0 0 1.5px var(--bone-3);
+  box-shadow: inset 0 0 0 1.5px var(--ink-3);
 }
 
 /* ---------- synthetic data: fenced and hatched, so no crop of it can pass for findings ---------- */
 
 .fence {
   padding: var(--s-6);
-  border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+  border: 1.5px dashed color-mix(in oklab, var(--ink-3) 70%, transparent);
   border-radius: var(--r-panel);
-  background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px);
+  background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--ink-3) 9%, transparent) 11px 12px);
 }
 .fence .num {
-  color: var(--bone-2);
+  color: var(--ink-2);
   font-weight: 700;
 }
 @media (max-width: 640px) {
@@ -929,11 +960,11 @@ th[aria-sort="descending"] .sorthead::after {
   display: inline-flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  padding: 9px 18px;
-  border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
+  gap: 8px 16px;
+  padding: 14px 22px;
+  border: 1.5px dashed color-mix(in oklab, var(--ink-3) 70%, transparent);
   border-radius: var(--r-well);
-  color: var(--bone-2);
+  color: var(--ink-2);
   font-size: var(--t-small);
 }
 
@@ -942,12 +973,12 @@ th[aria-sort="descending"] .sorthead::after {
 .grid {
   width: 100%;
   border-collapse: separate;
-  border-spacing: 0 6px;
+  border-spacing: 0 12px;
   font-size: var(--t-small);
 }
 .grid thead th {
-  padding: 0 16px 4px;
-  color: var(--bone-3);
+  padding: 0 18px 6px;
+  color: var(--ink-3);
   font-size: var(--t-micro);
   font-weight: 700;
   text-align: left;
@@ -956,8 +987,8 @@ th[aria-sort="descending"] .sorthead::after {
 }
 .grid tbody th,
 .grid tbody td {
-  padding: 16px;
-  background: var(--row, var(--ink-1));
+  padding: 24px 18px;
+  background: var(--row, var(--paper-1));
   font-weight: 500;
   text-align: left;
   vertical-align: middle;
@@ -965,11 +996,11 @@ th[aria-sort="descending"] .sorthead::after {
 }
 .grid thead th:first-child,
 .grid tbody tr > :first-child {
-  padding-left: 24px;
+  padding-left: 30px;
 }
 .grid thead th:last-child,
 .grid tbody tr > :last-child {
-  padding-right: 24px;
+  padding-right: 30px;
 }
 .grid tbody tr > :first-child {
   border-radius: var(--r-row) 0 0 var(--r-row);
@@ -982,7 +1013,7 @@ th[aria-sort="descending"] .sorthead::after {
 }
 /* inside the sample frame the rows are a faint wash, so the hatch still reads */
 .fence .grid {
-  --row: color-mix(in oklab, var(--bone) 5%, transparent);
+  --row: color-mix(in oklab, var(--paper-2) 80%, transparent);
 }
 
 /* ---------- filter chips ---------- */
@@ -990,31 +1021,31 @@ th[aria-sort="descending"] .sorthead::after {
 .fchips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 .fchip {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 18px;
   border: 1.5px solid transparent;
   border-radius: var(--r-pill);
-  background: var(--ink-2);
-  color: var(--bone-2);
+  background: var(--paper-2);
+  color: var(--ink-2);
   font-size: var(--t-small);
   font-weight: 700;
   cursor: pointer;
   transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
 }
 .fchip:hover {
-  background: var(--ink-3);
-  color: var(--bone);
+  background: var(--paper-3);
+  color: var(--ink);
 }
 .fchip[aria-pressed="true"] {
-  border-color: var(--bone);
-  background: var(--bone);
-  color: var(--ink-0);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-0);
 }
 .fchip .num,
 .fence .fchip .num {

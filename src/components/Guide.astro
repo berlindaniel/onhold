@@ -222,7 +222,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
           <p class="autorate">
             <span class="autorate__label">Automation rated</span>
             <span class="num autorate__mean">{automation.mean.toFixed(1)}</span>
-            <Pips value={automation.mean} label="Automation rating" tone={sample ? 'var(--bone-2)' : undefined} />
+            <Pips value={automation.mean} label="Automation rating" tone={sample ? 'var(--ink-2)' : undefined} />
             <span class="autorate__n"><span class="num">{automation.n}</span> ratings</span>
           </p>
         )}
@@ -258,7 +258,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
   }
   .lane {
     display: grid;
-    gap: var(--s-5);
+    gap: var(--s-6);
     align-content: start;
     padding: var(--s-6);
   }
@@ -301,7 +301,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
   /* routes to a person: one row each, the most direct on top */
   .stops {
     display: grid;
-    gap: var(--s-5);
+    gap: var(--s-6);
   }
   .stop {
     display: grid;
@@ -326,8 +326,8 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: color-mix(in oklab, var(--tone) 18%, var(--ink-1));
-    color: var(--tone);
+    background: var(--person);
+    color: var(--person-ink);
   }
   .stop__disc :global(svg) {
     width: 22px;
@@ -336,7 +336,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
   /* the route that is only there because nothing quicker is documented sits back */
   .stop[data-tier="line"] .stop__disc {
     background: none;
-    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--tone) 40%, transparent);
+    box-shadow: inset 0 0 0 1.5px var(--ink-3);
     color: var(--soft);
   }
   .stop__title {
@@ -356,14 +356,14 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px 14px;
-    margin-top: 10px;
+    gap: 12px 16px;
+    margin-top: 16px;
     color: var(--soft);
     font-size: var(--t-small);
   }
   .stop__meta .tag {
-    background: color-mix(in oklab, var(--tone) 20%, var(--ink-2));
-    color: var(--bone);
+    background: var(--chip);
+    color: var(--ink);
   }
   .stop__meta :global(.door) {
     font-weight: 500;
@@ -381,10 +381,10 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
   }
   .stop__tip {
     max-width: 52ch;
-    margin-top: 10px;
-    padding: 10px 16px;
+    margin-top: 16px;
+    padding: 14px 20px;
     border-radius: var(--r-well);
-    background: color-mix(in oklab, var(--tone) 14%, var(--ink-2));
+    background: var(--chip);
     font-size: var(--t-small);
     font-weight: 700;
     line-height: 1.45;
@@ -400,11 +400,11 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
   /* what can be finished without anyone */
   .jobs {
     display: grid;
-    gap: var(--s-3);
+    gap: var(--s-4);
   }
   .job {
     display: grid;
-    grid-template-columns: 26px minmax(0, 1fr) auto;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
     gap: var(--s-3);
     align-items: center;
     min-height: 38px;
@@ -427,7 +427,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
   }
   .job__label .tag,
   .assistant .tag {
-    background: color-mix(in oklab, var(--tone) 16%, var(--ink-2));
+    background: var(--chip);
     color: var(--soft);
   }
   .assistant,
@@ -453,7 +453,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     line-height: 1.45;
   }
   .needs strong {
-    color: var(--bone);
+    color: var(--ink);
   }
   .needs > span {
     padding-top: 3px;
@@ -464,7 +464,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     display: grid;
     gap: var(--s-4);
     align-content: start;
-    padding: var(--s-5) var(--s-6);
+    padding: var(--s-6);
   }
   .evidence.panel {
     border-radius: var(--r-panel);
@@ -479,27 +479,27 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
   }
   .evidence__none,
   .evidence--blank {
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-weight: 700;
   }
   .evidence--blank {
     grid-column: 1 / -1;
     border-radius: var(--r-panel);
-    background: var(--ink-1);
+    background: var(--paper-1);
   }
   .evidence__foot {
     display: flex;
     flex-wrap: wrap;
     gap: 4px var(--s-5);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .evidence__foot .num {
-    color: var(--bone);
+    color: var(--ink);
   }
   .ways {
     display: grid;
-    gap: 2px;
+    gap: 8px;
   }
   .ways__row {
     display: grid;
@@ -523,7 +523,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     height: 100%;
     min-width: 12px;
     border-radius: var(--r-pill);
-    background: var(--bone-2);
+    background: var(--ink-2);
   }
   .ways__n {
     text-align: right;
@@ -536,7 +536,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     display: flex;
     flex-wrap: wrap;
     gap: 6px var(--s-5);
-    color: var(--bone-2);
+    color: var(--ink-2);
     font-size: var(--t-small);
   }
   .endkey li {
@@ -558,7 +558,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     font-size: var(--t-lead);
   }
   .autorate__n {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
 
   .feed {
@@ -572,7 +572,7 @@ const automation = stats?.dimensions.find((d) => d.id === 'automation') ?? null;
     font-weight: 700;
   }
   .feed__how {
-    color: var(--bone-2);
+    color: var(--ink-2);
   }
 
   @media (max-width: 960px) {
