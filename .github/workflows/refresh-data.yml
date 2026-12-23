@@ -39,6 +39,10 @@ jobs:
       - name: Validate
         run: pnpm validate
 
+      # Pull requests opened by this job do not start the Check workflow, so prove the site builds here.
+      - name: Build with the refreshed data
+        run: pnpm build
+
       - name: Open a pull request if anything changed
         env:
           GH_TOKEN: ${{ github.token }}
