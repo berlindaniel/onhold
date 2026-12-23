@@ -122,6 +122,21 @@ body:
     attributes:
       label: Date of contact
       description: YYYY-MM-DD
+  - type: input
+    id: time
+    attributes:
+      label: Time of contact
+      description: Optional. HH:MM, 24-hour clock, your local time.
+  - type: input
+    id: total-minutes
+    attributes:
+      label: Total minutes
+      description: Optional. Your own time over all contacts.
+  - type: input
+    id: fees
+    attributes:
+      label: Fees paid
+      description: Optional. US dollars.
   - type: textarea
     id: what-happened
     attributes:

@@ -1,0 +1,18 @@
+{
+  "slug": "chase",
+  "snapshots": [
+    {
+      "day": "2026-12-23",
+      "scoringVersion": 1,
+      "availability": 45,
+      "automationFirst": 75,
+      "staffedHours": null,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}

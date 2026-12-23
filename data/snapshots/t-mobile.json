@@ -1,0 +1,18 @@
+{
+  "slug": "t-mobile",
+  "snapshots": [
+    {
+      "day": "2026-12-23",
+      "scoringVersion": 1,
+      "availability": 66,
+      "automationFirst": 100,
+      "staffedHours": 119,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}

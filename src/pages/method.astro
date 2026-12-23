@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Fold from '../components/Fold.astro';
 import Glyph from '../components/Glyph.astro';
+import { BACKEND } from '../lib/backend.ts';
 import { REPO_URL, companies, href } from '../lib/data.ts';
 import { ROUTE_TIERS, STAFFED_SHOWN } from '../lib/guide.ts';
 import { CATEGORY, METHOD, WAY } from '../lib/labels.ts';
 import { MEASURES, WAIT_SCALE } from '../lib/measures.ts';
-import { MIN_REQUEST_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
+import { RANGES, SERIES, WINDOW } from '../lib/trend.ts';
+import { DAY_CAP, MIN_REQUEST_N, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 
 const all = companies();
@@ -22,174 +24,221 @@ const withDot = all.filter((c) => c.record?.dot).length;
   <div class="wrap">
     <header class="pagehead"><h1>Method</h1></header>
 
-    <div class="folds method">
-      <Fold title="Measures" id="measures" open>
-        <table class="data data--stack">
-          <thead><tr><th scope="col">Measure</th><th scope="col">Definition</th><th scope="col">Scale</th><th scope="col">Better value</th><th scope="col">Data</th></tr></thead>
-          <tbody>
-            {MEASURES.map((x) => (
-              <tr>
-                <th scope="row">{x.label}</th>
-                <td data-label="Definition">{x.definition}</td>
-                <td data-label="Scale">{x.scale}</td>
-                <td data-label="Better value">{x.better}</td>
-                <td data-label="Data">{x.origin}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </Fold>
+    <div class="sections method">
+      <section aria-labelledby="scores-title">
+        <h2 id="scores-title">Scores</h2>
+        <div class="folds">
+          <Fold title="Measures" id="measures" open>
+            <table class="data data--stack">
+              <thead><tr><th scope="col">Measure</th><th scope="col">Definition</th><th scope="col">Scale</th><th scope="col">Better value</th><th scope="col">Data</th></tr></thead>
+              <tbody>
+                {MEASURES.map((x) => (
+                  <tr>
+                    <th scope="row">{x.label}</th>
+                    <td data-label="Definition">{x.definition}</td>
+                    <td data-label="Scale">{x.scale}</td>
+                    <td data-label="Better value">{x.better}</td>
+                    <td data-label="Data">{x.origin}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </Fold>
 
-      <Fold title="Data layers" id="layers">
-        <dl class="spec">
-          <div><dt>Cited facts</dt><dd>Phone + hours + chat + channels + request methods. Source and check date per fact.</dd></div>
-          <div><dt>Public record</dt><dd>Official complaint datasets. Published values only.</dd></div>
-          <div><dt>Customer reports</dt><dd>One contact per report. Opinion and experience.</dd></div>
-          <div><dt>Layer mixing</dt><dd>None. Reports excluded from Availability. Public record excluded from all scores.</dd></div>
-        </dl>
-      </Fold>
+          <Fold title="Availability score" id="availability">
+            <Fragment slot="meta">0–100</Fragment>
+            <table class="data data--stack rubric">
+              <thead><tr><th scope="col">Check</th><th scope="col">Points</th><th scope="col">Criterion</th></tr></thead>
+              <tbody>
+                {REACH_RUBRIC.map((row) => (
+                  <tr><th scope="row">{REACH_SHORT[row.id]}</th><td data-label="Points">{row.max}</td><td data-label="Criterion">{row.rule}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <dl class="spec">
+              <div><dt>Not confirmed</dt><dd>0 points. Hatched bar. No source for or against.</dd></div>
+              <div><dt>Not found</dt><dd>0 points. Empty bar. Absent from pages checked.</dd></div>
+              <div><dt>Exclusions</dt><dd>Wait time. Service quality. Use of automation.</dd></div>
+            </dl>
+          </Fold>
 
-      <Fold title="Availability score" id="availability">
-        <Fragment slot="meta">0–100</Fragment>
-        <table class="data data--stack rubric">
-          <thead><tr><th scope="col">Check</th><th scope="col">Points</th><th scope="col">Criterion</th></tr></thead>
-          <tbody>
-            {REACH_RUBRIC.map((row) => (
-              <tr><th scope="row">{REACH_SHORT[row.id]}</th><td data-label="Points">{row.max}</td><td data-label="Criterion">{row.rule}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <dl class="spec">
-          <div><dt>Not confirmed</dt><dd>0 points. Hatched bar. No source for or against.</dd></div>
-          <div><dt>Not found</dt><dd>0 points. Empty bar. Absent from pages checked.</dd></div>
-          <div><dt>Exclusions</dt><dd>Wait time. Service quality. Use of automation.</dd></div>
-        </dl>
-      </Fold>
+          <Fold title="Trend" id="trend">
+            <Fragment slot="meta">Index 0–100</Fragment>
+            <table class="data data--stack rubric">
+              <thead><tr><th scope="col">Line</th><th scope="col">Data</th><th scope="col">Index</th></tr></thead>
+              <tbody>
+                {SERIES.map((s) => (
+                  <tr><th scope="row">{s.label}</th><td data-label="Data">{s.id === 'availability' ? 'Cited' : 'Reports'}</td><td data-label="Index">{s.scale}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <dl class="spec">
+              <div><dt>Range</dt><dd>{RANGES.join(' or ')} days</dd></div>
+              <div><dt>Report lines</dt><dd>Previous {WINDOW} days per point. {MIN_SCORE_N} reports minimum. Sample minimum 3.</dd></div>
+              <div><dt>Agent share</dt><dd>100 less mean automation share</dd></div>
+              <div><dt>Missing day</dt><dd>Gap. No estimate.</dd></div>
+              <div><dt>Past days</dt><dd>Fixed at time of record</dd></div>
+            </dl>
+          </Fold>
 
-      <Fold title="First response" id="front-door">
-        <dl class="spec">
-          <div><dt><Glyph kind="person" label="Agent" text small /></dt><dd>Human answer. No automated step.</dd></div>
-          <div><dt><Glyph kind="menu" label="Menu" text small /></dt><dd>Scripted phone tree or fixed buttons</dd></div>
-          <div><dt><Glyph kind="ai" label="AI" text small /></dt><dd>Conversational assistant. Free speech or text.</dd></div>
-          <div><dt><Glyph kind="unknown" label="Not confirmed" text small /></dt><dd>No source</dd></div>
-          <div><dt>Scoring effect</dt><dd>None</dd></div>
-        </dl>
-      </Fold>
+          <Fold title="Data layers" id="layers">
+            <dl class="spec">
+              <div><dt>Cited facts</dt><dd>Phone + hours + chat + channels + request methods. Source and check date per fact.</dd></div>
+              <div><dt>Public record</dt><dd>Official complaint datasets. Published values only.</dd></div>
+              <div><dt>Customer reports</dt><dd>One contact per report. Opinion and experience.</dd></div>
+              <div><dt>Layer mixing</dt><dd>None. Reports excluded from Availability. Public record excluded from all scores.</dd></div>
+            </dl>
+          </Fold>
+        </div>
+      </section>
 
-      <Fold title="Agent route order" id="guides">
-        <table class="data data--stack rubric">
-          <thead><tr><th scope="col">Route</th><th scope="col">Order</th><th scope="col">Criterion</th></tr></thead>
-          <tbody>
-            {ROUTE_TIERS.map((tier, i) => (
-              <tr><th scope="row">{tier.label}</th><td data-label="Order">{i + 1}</td><td data-label="Criterion">{tier.rule}</td></tr>
-            ))}
-          </tbody>
-        </table>
-        <dl class="spec">
-          <div><dt>Input</dt><dd>Cited facts only. Same rules for all companies.</dd></div>
-          <div><dt>Staffed channels shown</dt><dd>{STAFFED_SHOWN}</dd></div>
-          <div><dt>Effect of reports</dt><dd>None</dd></div>
-        </dl>
-      </Fold>
+      <section aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <div class="folds">
+          <Fold title="First response" id="front-door">
+            <dl class="spec">
+              <div><dt><Glyph kind="person" label="Agent" text small /></dt><dd>Human answer. No automated step.</dd></div>
+              <div><dt><Glyph kind="menu" label="Menu" text small /></dt><dd>Scripted phone tree or fixed buttons</dd></div>
+              <div><dt><Glyph kind="ai" label="AI" text small /></dt><dd>Conversational assistant. Free speech or text.</dd></div>
+              <div><dt><Glyph kind="unknown" label="Not confirmed" text small /></dt><dd>No source</dd></div>
+              <div><dt>Scoring effect</dt><dd>None</dd></div>
+            </dl>
+          </Fold>
 
-      <Fold title="Request methods" id="requests">
-        <dl class="spec">
-          <div><dt><Glyph kind={METHOD.online.kind} label={METHOD.online.label} text small /></dt><dd>Full completion on website or app</dd></div>
-          <div><dt><Glyph kind={METHOD.mixed.kind} label={METHOD.mixed.label} text small /></dt><dd>Online start. Agent needed in some cases.</dd></div>
-          <div><dt><Glyph kind={METHOD.contact.kind} label={METHOD.contact.label} text small /></dt><dd>Call or chat or visit required</dd></div>
-          <div><dt><Glyph kind={METHOD.unknown.kind} label={METHOD.unknown.label} text small /></dt><dd>No source</dd></div>
-        </dl>
-      </Fold>
+          <Fold title="Agent route order" id="guides">
+            <table class="data data--stack rubric">
+              <thead><tr><th scope="col">Route</th><th scope="col">Order</th><th scope="col">Criterion</th></tr></thead>
+              <tbody>
+                {ROUTE_TIERS.map((tier, i) => (
+                  <tr><th scope="row">{tier.label}</th><td data-label="Order">{i + 1}</td><td data-label="Criterion">{tier.rule}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <dl class="spec">
+              <div><dt>Input</dt><dd>Cited facts only. Same rules for all companies.</dd></div>
+              <div><dt>Staffed channels shown</dt><dd>{STAFFED_SHOWN}</dd></div>
+              <div><dt>Effect of reports</dt><dd>None</dd></div>
+            </dl>
+          </Fold>
 
-      <Fold title="Phone status" id="live">
-        <dl class="spec">
-          <div><dt>Input</dt><dd>Published hours + device clock</dd></div>
-          <div><dt>Local time hours</dt><dd>Device timezone</dd></div>
-          <div><dt>Not included</dt><dd>Holiday hours. Outages.</dd></div>
-        </dl>
-      </Fold>
+          <Fold title="Request methods" id="requests">
+            <dl class="spec">
+              <div><dt><Glyph kind={METHOD.online.kind} label={METHOD.online.label} text small /></dt><dd>Full completion on website or app</dd></div>
+              <div><dt><Glyph kind={METHOD.mixed.kind} label={METHOD.mixed.label} text small /></dt><dd>Online start. Agent needed in some cases.</dd></div>
+              <div><dt><Glyph kind={METHOD.contact.kind} label={METHOD.contact.label} text small /></dt><dd>Call or chat or visit required</dd></div>
+              <div><dt><Glyph kind={METHOD.unknown.kind} label={METHOD.unknown.label} text small /></dt><dd>No source</dd></div>
+            </dl>
+          </Fold>
 
-      <Fold title="Public record" id="record">
-        <dl class="spec">
-          <div><dt>Banking source</dt><dd><a href="https://www.consumerfinance.gov/data-research/consumer-complaints/" rel="noopener">CFPB Consumer Complaint Database</a></dd></div>
-          <div><dt>Banking coverage</dt><dd>{withCfpb} companies. Last 12 complete months.</dd></div>
-          <div><dt>Complaints in progress</dt><dd>Excluded from rates</dd></div>
-          <div><dt>Complaint facts</dt><dd>Not verified by CFPB</dd></div>
-          <div><dt>Complaint count</dt><dd>Company size dependent. Rates preferred for comparison.</dd></div>
-          <div><dt>Airline source</dt><dd><a href="https://www.transportation.gov/individuals/aviation-consumer-protection/air-travel-consumer-reports" rel="noopener">DOT Air Travel Consumer Report</a></dd></div>
-          <div><dt>Airline coverage</dt><dd>{withDot} companies loaded</dd></div>
-          <div><dt>Telecom and retail source</dt><dd>None available by company</dd></div>
-          <div><dt>Satisfaction survey</dt><dd>ACSI. Private survey. Total company satisfaction. Not a support measure.</dd></div>
-        </dl>
-      </Fold>
+          <Fold title="Phone status" id="live">
+            <dl class="spec">
+              <div><dt>Input</dt><dd>Published hours + device clock</dd></div>
+              <div><dt>Local time hours</dt><dd>Device timezone</dd></div>
+              <div><dt>Not included</dt><dd>Holiday hours. Outages.</dd></div>
+            </dl>
+          </Fold>
+        </div>
+      </section>
 
-      <Fold title="Customer reports" id="reports">
-        <dl class="spec">
-          {RATING_DIMENSIONS.map((d) => (
-            <div>
-              <dt>{CATEGORY[d.id].label} rating</dt>
-              <dd>{CATEGORY[d.id].measures}{d.id === 'people' ? ' (agent contact only)' : d.id === 'automation' ? ' (automated contact only)' : ''}</dd>
-            </div>
-          ))}
-          <div><dt>Rating scale</dt><dd>1 = poor. 5 = excellent.</dd></div>
-          <div><dt>Quality value</dt><dd>Mean of Overall ratings</dd></div>
-          <div><dt>Speed value</dt><dd>Median minutes to agent. Bar limit {WAIT_SCALE} minutes.</dd></div>
-          <div><dt>Channel value minimum</dt><dd>{MIN_REQUEST_N} reports</dd></div>
-          <div><dt>Access methods recorded</dt><dd>{REACHED_BY.map((way) => <span class="line">{WAY[way.id]}</span>)}</dd></div>
-          <div><dt>Submission</dt><dd><a href={href('/report/')}>Report form</a> to public GitHub issue</dd></div>
-          <div><dt>Review</dt><dd>Privacy and spam check by maintainer</dd></div>
-          <div><dt>Bias</dt><dd>Self-selected reporters. Not a survey.</dd></div>
-        </dl>
-      </Fold>
+      <section aria-labelledby="report-data-title">
+        <h2 id="report-data-title">Reports</h2>
+        <div class="folds">
+          <Fold title="Customer reports" id="reports">
+            <dl class="spec">
+              {RATING_DIMENSIONS.map((d) => (
+                <div>
+                  <dt>{CATEGORY[d.id].label} rating</dt>
+                  <dd>{CATEGORY[d.id].measures}{d.id === 'people' ? ' (agent contact only)' : d.id === 'automation' ? ' (automated contact only)' : ''}</dd>
+                </div>
+              ))}
+              <div><dt>Rating scale</dt><dd>1 = poor. 5 = excellent.</dd></div>
+              <div><dt>Quality value</dt><dd>Mean of Overall ratings</dd></div>
+              <div><dt>Speed value</dt><dd>Median minutes to agent. Bar limit {WAIT_SCALE} minutes.</dd></div>
+              <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} counted reports</dd></div>
+              <div><dt>Daily limit</dt><dd>{DAY_CAP} full-weight reports per company. Shared weight above limit.</dd></div>
+              <div><dt>Channel value minimum</dt><dd>{MIN_REQUEST_N} reports</dd></div>
+              <div><dt>Access methods recorded</dt><dd>{REACHED_BY.map((way) => <span class="line">{WAY[way.id]}</span>)}</dd></div>
+              <div><dt>Submission</dt><dd><a href={href('/report/')}>Report form</a> to {BACKEND ? 'Onhold database' : 'public GitHub issue'}</dd></div>
+              {BACKEND && (
+                <>
+                  <div><dt>Bot test</dt><dd>Cloudflare Turnstile</dd></div>
+                  <div><dt>Email confirmation</dt><dd>Required within 48 hours</dd></div>
+                  <div><dt>Report limit</dt><dd>1 per person per company per 30 days</dd></div>
+                  <div><dt>Manual check triggers</dt><dd><span class="line">Report burst</span><span class="line">Copied comment</span><span class="line">Shared network</span><span class="line">Identical extreme scores</span><span class="line">Disposable email</span></dd></div>
+                  <div><dt>Identity data</dt><dd>None in reports. Email and network address as keyed hashes. Deleted after 90 days.</dd></div>
+                </>
+              )}
+              <div><dt>Review</dt><dd>Privacy and spam check by maintainer</dd></div>
+              <div><dt>Bias</dt><dd>Self-selected reporters. Not a survey.</dd></div>
+            </dl>
+          </Fold>
 
-      {anySample && (
-        <Fold title="Sample data" id="sample">
-          <Fragment slot="meta"><span class="sample">Sample</span></Fragment>
-          <dl class="spec">
-            <div><dt>Status</dt><dd>Synthetic. No real customer reports.</dd></div>
-            <div><dt>Affected values</dt><dd>Speed. Quality. All customer report figures.</dd></div>
-            <div><dt>Unaffected values</dt><dd>Availability. Phone status. Guide. Public record.</dd></div>
-            <div><dt>Distribution</dt><dd>Same for all companies. Company differences = random noise.</dd></div>
-            <div><dt>Marking</dt><dd>SAMPLE tag or dashed frame. Grey figures.</dd></div>
-            <div><dt>Sorting by sample value</dt><dd>Disabled on index</dd></div>
-            <div><dt>Removal</dt><dd>First real report per company</dd></div>
-            <div><dt>Generator</dt><dd><a href={`${REPO_URL}/blob/main/pipeline/make-sample-reports.ts`}>Source code</a></dd></div>
-          </dl>
-        </Fold>
-      )}
+          {anySample && (
+            <Fold title="Sample data" id="sample">
+              <Fragment slot="meta"><span class="sample">Sample</span></Fragment>
+              <dl class="spec">
+                <div><dt>Status</dt><dd>Synthetic. No real customer reports.</dd></div>
+                <div><dt>Affected values</dt><dd>Speed. Quality. All customer report figures.</dd></div>
+                <div><dt>Unaffected values</dt><dd>Availability. Phone status. Guide. Public record.</dd></div>
+                <div><dt>Distribution</dt><dd>Same for all companies. Company differences = random noise.</dd></div>
+                <div><dt>Marking</dt><dd>SAMPLE tag or dashed frame. Grey figures.</dd></div>
+                <div><dt>Sorting by sample value</dt><dd>Disabled on index</dd></div>
+                <div><dt>Removal</dt><dd>{MIN_SCORE_N} counted reports per company</dd></div>
+                <div><dt>Generator</dt><dd><a href={`${REPO_URL}/blob/main/pipeline/make-sample-reports.ts`}>Source code</a></dd></div>
+              </dl>
+            </Fold>
+          )}
+        </div>
+      </section>
 
-      <Fold title="Data collection" id="collecting">
-        <Fragment slot="meta">Weekly</Fragment>
-        <dl class="spec">
-          <div><dt>1 Page read</dt><dd>Automated. Phone numbers + hours + chat signals. robots.txt observed. Refusals observed.</dd></div>
-          <div><dt>2 Research</dt><dd>Hours + first response + agent transfer + policy. Citation required per item.</dd></div>
-          <div><dt>3 Official datasets</dt><dd>Regulator API or report</dd></div>
-          <div><dt>4 Validation</dt><dd>Schema check + citation check + phone number comparison</dd></div>
-          <div><dt>5 Change review</dt><dd>Manual approval before publication</dd></div>
-          <div><dt>Full dataset</dt><dd><a href={href('/data.json')}>JSON file</a></dd></div>
-          <div><dt>Source code</dt><dd><a href={REPO_URL}>GitHub repository</a></dd></div>
-        </dl>
-      </Fold>
+      <section aria-labelledby="data-title">
+        <h2 id="data-title">Data</h2>
+        <div class="folds">
+          <Fold title="Public record" id="record">
+            <dl class="spec">
+              <div><dt>Banking source</dt><dd><a href="https://www.consumerfinance.gov/data-research/consumer-complaints/" rel="noopener">CFPB Consumer Complaint Database</a></dd></div>
+              <div><dt>Banking coverage</dt><dd>{withCfpb} companies. Last 12 complete months.</dd></div>
+              <div><dt>Complaints in progress</dt><dd>Excluded from rates</dd></div>
+              <div><dt>Complaint facts</dt><dd>Not verified by CFPB</dd></div>
+              <div><dt>Complaint count</dt><dd>Company size dependent. Rates preferred for comparison.</dd></div>
+              <div><dt>Airline source</dt><dd><a href="https://www.transportation.gov/individuals/aviation-consumer-protection/air-travel-consumer-reports" rel="noopener">DOT Air Travel Consumer Report</a></dd></div>
+              <div><dt>Airline coverage</dt><dd>{withDot} companies loaded</dd></div>
+              <div><dt>Telecom and retail source</dt><dd>None available by company</dd></div>
+              <div><dt>Satisfaction survey</dt><dd>ACSI. Private survey. Total company satisfaction. Not a support measure.</dd></div>
+            </dl>
+          </Fold>
 
-      <Fold title="Limits and corrections" id="limits">
-        <dl class="spec">
-          <div><dt>Region</dt><dd>US</dd></div>
-          <div><dt>Language</dt><dd>English</dd></div>
-          <div><dt>Companies</dt><dd>{all.length}</dd></div>
-          <div><dt>Data age</dt><dd>Check date per source</dd></div>
-          <div><dt>Limited data flag</dt><dd>Company support pages not readable. Missing routes = not confirmed.</dd></div>
-          <div><dt>Company relationship</dt><dd>None</dd></div>
-          <div><dt>Corrections</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Error report</a> with source. Public change history.</dd></div>
-        </dl>
-      </Fold>
+          <Fold title="Data collection" id="collecting">
+            <Fragment slot="meta">Weekly</Fragment>
+            <dl class="spec">
+              <div><dt>1 Page read</dt><dd>Automated. Phone numbers + hours + chat signals. robots.txt observed. Refusals observed.</dd></div>
+              <div><dt>2 Research</dt><dd>Hours + first response + agent transfer + policy. Citation required per item.</dd></div>
+              <div><dt>3 Official datasets</dt><dd>Regulator API or report</dd></div>
+              <div><dt>4 Validation</dt><dd>Schema check + citation check + phone number comparison</dd></div>
+              <div><dt>5 Change review</dt><dd>Manual approval before publication</dd></div>
+              <div><dt>Full dataset</dt><dd><a href={href('/data.json')}>JSON file</a></dd></div>
+              <div><dt>Source code</dt><dd><a href={REPO_URL}>GitHub repository</a></dd></div>
+            </dl>
+          </Fold>
+
+          <Fold title="Limits and corrections" id="limits">
+            <dl class="spec">
+              <div><dt>Region</dt><dd>US</dd></div>
+              <div><dt>Language</dt><dd>English</dd></div>
+              <div><dt>Companies</dt><dd>{all.length}</dd></div>
+              <div><dt>Data age</dt><dd>Check date per source</dd></div>
+              <div><dt>Limited data flag</dt><dd>Company support pages not readable. Missing routes = not confirmed.</dd></div>
+              <div><dt>Company relationship</dt><dd>None</dd></div>
+              <div><dt>Corrections</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Error report</a> with source. Public change history.</dd></div>
+            </dl>
+          </Fold>
+        </div>
+      </section>
     </div>
   </div>
 </Base>
 
 <style>
-  .method {
-    padding-bottom: var(--s-8);
-  }
   .method dd {
     font-weight: 500;
   }

@@ -4,9 +4,9 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { CompanyFile, ObservedFile, PublicRecord, ReportsFile, type Report } from '../../pipeline/schema.ts';
+import { CompanyFile, ObservedFile, PublicRecord, ReportsFile, SnapshotsFile, type Report, type Snapshot } from '../../pipeline/schema.ts';
 import { verify, type Verification } from '../../pipeline/lib/drift.ts';
-import { frontDoor, pickReports, reach, reportStats, type FrontDoorSummary, type Reach, type ReportStats } from './scoring.ts';
+import { countedReports, frontDoor, pickReports, reach, reportStats, type FrontDoorSummary, type Reach, type ReportStats } from './scoring.ts';
 
 // ONHOLD_DATA lets tests and design work point the build at a fixture directory.
 const DATA = process.env.ONHOLD_DATA ?? join(process.cwd(), 'data');
@@ -20,6 +20,10 @@ export interface Company {
   record: PublicRecord | null;
   reports: Report[];
   stats: ReportStats | null;
+  /** published real reports, and how many of them count after the daily cap */
+  real: { n: number; counted: number };
+  /** daily history, oldest first; empty until the first snapshot is pulled */
+  snapshots: Snapshot[];
   reach: Reach;
   door: FrontDoorSummary;
 }
@@ -54,6 +58,8 @@ export function companies(): Company[] {
         record,
         reports,
         stats: reportStats(reports),
+        real: { n: real.length, counted: countedReports(real) },
+        snapshots: readIf(join(DATA, 'snapshots', `${slug}.json`), SnapshotsFile)?.snapshots ?? [],
         reach: reach(facts),
         door: frontDoor(facts),
       };

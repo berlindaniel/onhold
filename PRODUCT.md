@@ -46,11 +46,11 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 
 - Visitors arrive from search or a shared link, mostly on phones, looking for one company. **(inferred)**
 - Facts are gathered by a repeatable pipeline (`pipeline/`): a registry of companies and seed URLs, an HTTP collector with robots.txt compliance, extractors for phone numbers, hours and chat vendors, official-dataset adapters, and a curated layer for facts a crawler cannot read. Every fact carries a source URL and a checked date.
-- Consumer ratings are collected through structured GitHub issue forms for now (no backend), then ingested into data files by a workflow.
+- Consumer ratings are collected through structured GitHub issue forms for now, then ingested into data files by a workflow. A Supabase backend exists for local use only (2026-12-23, not deployed).
 
 ## Capabilities and Constraints
 
-- Static site only. No server, database or accounts in this phase.
+- The published site is static. No server, database or accounts are deployed in this phase.
 - Public GitHub repo; GitHub Pages hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.
 - Launch decision (owner): the reports layer is seeded with synthetic sample reports so the interface is populated. Every sample report and every figure derived from one is labeled SAMPLE, is generated from one shared random distribution so it says nothing about any company, and never feeds the objective scores. Sample data lives apart from real reports and is removed once real ones arrive.

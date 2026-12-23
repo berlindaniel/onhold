@@ -15,7 +15,13 @@
     "sample-reports": "node pipeline/make-sample-reports.ts",
     "ingest-report": "node pipeline/ingest-report.ts",
     "refresh": "pnpm collect && pnpm public-record && pnpm validate",
-    "read-page": "node pipeline/read-page.ts"
+    "read-page": "node pipeline/read-page.ts",
+    "db:start": "node pipeline/db-env.ts --functions && supabase start -x realtime,storage-api,imgproxy,studio,logflare,vector,supavisor,postgres-meta && supabase migration up && node pipeline/db-env.ts",
+    "db:stop": "supabase stop",
+    "snapshot": "node pipeline/snapshot.ts",
+    "review-reports": "node pipeline/review-reports.ts",
+    "pull-reports": "node pipeline/pull-reports.ts",
+    "test:backend": "node --test pipeline/test/backend.test.ts"
   },
   "engines": {
     "node": ">=24"
@@ -28,6 +34,7 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "playwright": "^1.66.1",
+    "supabase": "^3.7.0",
     "typescript": "^7.1.2"
   },
   "packageManager": "pnpm@12.5.1"

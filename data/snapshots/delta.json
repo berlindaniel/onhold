@@ -1,0 +1,18 @@
+{
+  "slug": "delta",
+  "snapshots": [
+    {
+      "day": "2026-12-23",
+      "scoringVersion": 1,
+      "availability": 80,
+      "automationFirst": 100,
+      "staffedHours": 168,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "slug": "bank-of-america",
+  "snapshots": [
+    {
+      "day": "2026-12-23",
+      "scoringVersion": 1,
+      "availability": 94,
+      "automationFirst": 75,
+      "staffedHours": 99,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}

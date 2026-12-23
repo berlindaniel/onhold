@@ -5,7 +5,7 @@
  *   node pipeline/validate.ts
  */
 import { existsSync } from 'node:fs';
-import { CompanyFile, ObservedFile, PublicRecord, ReportsFile } from './schema.ts';
+import { CompanyFile, ObservedFile, PublicRecord, ReportsFile, SnapshotsFile } from './schema.ts';
 import { companySlugs, paths, readJson } from './lib/io.ts';
 
 const errors: string[] = [];
@@ -70,6 +70,11 @@ for (const slug of slugs) {
 
   if (existsSync(paths.observed(slug))) parse(ObservedFile, paths.observed(slug), slug);
   if (existsSync(paths.publicRecord(slug))) parse(PublicRecord, paths.publicRecord(slug), slug);
+
+  if (existsSync(paths.snapshots(slug))) {
+    const days = parse<SnapshotsFile>(SnapshotsFile, paths.snapshots(slug), slug)?.snapshots.map((s) => s.day) ?? [];
+    if (days.some((day, i) => i > 0 && day <= days[i - 1])) fail(slug, 'snapshots must be one per day, oldest first');
+  }
 
   for (const [path, mustBeSample] of [[paths.reports(slug), false], [paths.sampleReports(slug), true]] as const) {
     if (!existsSync(path)) continue;

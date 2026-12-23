@@ -2,9 +2,11 @@
 import Base from '../layouts/Base.astro';
 import Glyph from '../components/Glyph.astro';
 import Icon from '../components/Icon.astro';
+import { BACKEND } from '../lib/backend.ts';
 import { REPO_URL, companies, href } from '../lib/data.ts';
 import { CATEGORY, WAY } from '../lib/labels.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
+import { MIN_SCORE_N } from '../lib/scoring.ts';
 
 const list = companies()
   .map((c) => ({ slug: c.facts.slug, name: c.facts.shortName }))
@@ -34,7 +36,7 @@ const OUTCOMES = [
     </header>
 
     <div class="layout">
-      <form class="form" data-report-form data-repo={REPO_URL} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label, CATEGORY[id].label]))} novalidate>
+      <form class="form" data-report-form data-repo={REPO_URL} data-endpoint={BACKEND?.submit} data-key={BACKEND?.key} data-sitekey={BACKEND?.siteKey} data-home={href('/')} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label, CATEGORY[id].label]))} data-ways={JSON.stringify(Object.fromEntries(REACHED_BY.map((way) => [way.label, way.id])))} novalidate>
         <fieldset class="group">
           <legend>Contact</legend>
 
@@ -67,6 +69,11 @@ const OUTCOMES = [
           <label class="row" for="date">
             <span class="row__label">Date</span>
             <input class="field field--short" id="date" name="date" type="date" required />
+          </label>
+
+          <label class="row" for="time">
+            <span class="row__label">Start time <span class="dim">(optional)</span></span>
+            <input class="field field--short" id="time" name="time" type="time" />
           </label>
         </fieldset>
 
@@ -129,6 +136,16 @@ const OUTCOMES = [
             <input class="field field--short" id="contacts" name="contacts" type="number" inputmode="numeric" min="1" max="50" value="1" required />
           </label>
 
+          <label class="row" for="totalMinutes">
+            <span class="row__label">Total time (minutes) <span class="dim">(optional)</span></span>
+            <input class="field field--short" id="totalMinutes" name="totalMinutes" type="number" inputmode="numeric" min="0" max="10080" />
+          </label>
+
+          <label class="row" for="cost">
+            <span class="row__label">Fees paid (USD) <span class="dim">(optional)</span></span>
+            <input class="field field--short" id="cost" name="cost" type="number" inputmode="decimal" min="0" max="100000" step="0.01" />
+          </label>
+
         </fieldset>
 
         <fieldset class="group">
@@ -160,26 +177,70 @@ const OUTCOMES = [
           </div>
         </fieldset>
 
+        {BACKEND && (
+          <fieldset class="group">
+            <legend>Confirmation</legend>
+            <label class="row" for="email">
+              <span class="row__label">Email</span>
+              <input class="field field--email" id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint" />
+              <span class="row__hint" id="email-hint">Confirmation link only. Not published.</span>
+            </label>
+            <div class="row">
+              <span class="row__label">Bot test</span>
+              <div class="bottest" data-bot-test></div>
+            </div>
+          </fieldset>
+        )}
+
+        <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
         <p class="form__error" data-error role="alert" hidden></p>
 
         <div class="form__actions">
-          <button class="btn btn--call" type="submit">Continue on GitHub <Icon name="out" /></button>
+          <button class="btn btn--call" type="submit">{BACKEND ? 'Submit report' : <>Continue on GitHub <Icon name="out" /></>}</button>
           <button class="btn btn--quiet" type="button" data-copy-report><Icon name="copy" /> <span data-copy-report-label>Copy text</span></button>
         </div>
       </form>
+
+      <section class="panel receipt" data-receipt tabindex="-1" aria-labelledby="receipt-title" hidden>
+        <h2 id="receipt-title">Confirmation email sent</h2>
+        <dl class="spec">
+          <div><dt>Status</dt><dd>Unconfirmed</dd></div>
+          <div><dt>Company</dt><dd data-receipt-company></dd></div>
+          <div><dt>Email</dt><dd data-receipt-email></dd></div>
+          <div><dt>Next step</dt><dd>Link in email</dd></div>
+          <div><dt>Link expiry</dt><dd>48 hours</dd></div>
+        </dl>
+        <div class="form__actions">
+          <a class="btn btn--call" data-receipt-link href={href('/')}>Company page</a>
+          <a class="btn btn--quiet" href={href('/report/')}>New report</a>
+        </div>
+      </section>
 
       <aside class="side">
         <section class="panel side__card" aria-labelledby="next-title">
           <h2 id="next-title">Process</h2>
           <dl class="spec">
-            <div><dt>Submission</dt><dd>Public GitHub issue</dd></div>
-            <div><dt>Account</dt><dd>GitHub login required</dd></div>
-            <div><dt>No account</dt><dd>Copy text option</dd></div>
+            {BACKEND ? (
+              <>
+                <div><dt>Submission</dt><dd>Onhold database</dd></div>
+                <div><dt>Account</dt><dd>Not required</dd></div>
+                <div><dt>Email</dt><dd>Confirmation link only</dd></div>
+                <div><dt>Email storage</dt><dd>Keyed hash for 90 days</dd></div>
+                <div><dt>Report limit</dt><dd>1 per company per 30 days</dd></div>
+              </>
+            ) : (
+              <>
+                <div><dt>Submission</dt><dd>Public GitHub issue</dd></div>
+                <div><dt>Account</dt><dd>GitHub login required</dd></div>
+                <div><dt>No account</dt><dd>Copy text option</dd></div>
+              </>
+            )}
             <div><dt>Review</dt><dd>Privacy and spam check</dd></div>
             <div><dt>Publication</dt><dd>Company page</dd></div>
             <div><dt>Score effect</dt><dd>Speed + Quality. Not Availability.</dd></div>
+            <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} reports</dd></div>
           </dl>
-          <p class="side__links"><a href={`${REPO_URL}/issues`}>Open reports</a> <a href={href('/method/#reports')}>Method</a></p>
+          <p class="side__links">{!BACKEND && <a href={`${REPO_URL}/issues`}>Open reports</a>} <a href={href('/method/#reports')}>Method</a></p>
         </section>
       </aside>
     </div>
@@ -245,7 +306,7 @@ const OUTCOMES = [
       ['outcome', 'Result status'],
     ];
 
-    function compose(): { title: string; body: string } | null {
+    function compose(forSending = true): { title: string; body: string } | null {
       const checks: [string, string, boolean][] = [
         ...LABELS.map(([name, message]): [string, string, boolean] => [name, message, !value(name)]),
         ['date', 'Date', !date.value],
@@ -253,6 +314,7 @@ const OUTCOMES = [
         ...DIMENSIONS.filter(([id]) => applies(id)).map(([id, , shown]): [string, string, boolean] => [
           `rate-${id}`, `${shown} rating`, !value(`rate-${id}`),
         ]),
+        ...(forSending && form.dataset.endpoint ? [['email', 'Email', !value('email')] as [string, string, boolean]] : []),
       ];
       const missing = checks.filter(([, , bad]) => bad).map(([, message]) => message);
       if (missing.length) {
@@ -278,22 +340,130 @@ const OUTCOMES = [
         section('Contacts', value('contacts')),
         ...DIMENSIONS.map(([id, label]) => section(`Rating: ${label}`, applies(id) ? value(`rate-${id}`) : '')),
         section('Date of contact', value('date')),
+        section('Time of contact', value('time')),
+        section('Total minutes', value('totalMinutes')),
+        section('Fees paid', value('cost')),
         section('What happened', value('text')),
       ].join('\n');
       return { title: `Report: ${value('company')}, ${value('request')} by ${value('channel').replace('_', ' ')}`, body };
+    }
+
+    const number = (name: string) => (value(name) === '' ? null : Number(value(name)));
+    const REACHED_BY = JSON.parse(form.dataset.ways!) as Record<string, string>;
+    const rating = (id: string) => (applies(id) ? number(`rate-${id}`) : null);
+    const slug = () => company.selectedOptions[0].dataset.slug!;
+
+    /** Field names match receive_report() in supabase/migrations. */
+    const row = () => ({
+      company: slug(),
+      contacted_on: value('date'),
+      contacted_hour: value('time') ? Number(value('time').slice(0, 2)) : null,
+      request: value('request'),
+      channel: value('channel'),
+      ai_share: number('aiShare'),
+      reached_human: value('reached') === 'yes',
+      minutes_to_human: number('minutes'),
+      reached_by: REACHED_BY[value('reachedBy')] ?? null,
+      outcome: value('outcome'),
+      contacts: number('contacts'),
+      total_minutes: number('totalMinutes'),
+      cost_usd: number('cost'),
+      rating_overall: rating('overall'),
+      rating_access: rating('access'),
+      rating_speed: rating('speed'),
+      rating_resolution: rating('resolution'),
+      rating_people: rating('people'),
+      rating_automation: rating('automation'),
+      comment: value('text') || null,
+    });
+
+    const fail = (message: string) => { error.textContent = message; error.hidden = false; };
+
+    // Cloudflare Turnstile. Each token works once, so the test starts over after every attempt.
+    interface Turnstile { render(el: HTMLElement, options: Record<string, unknown>): string; reset(id: string): void }
+    let botToken = '';
+    let resetBotTest = () => {};
+    const botTest = form.querySelector<HTMLElement>('[data-bot-test]');
+    if (botTest) {
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onload = () => {
+        const { turnstile } = window as unknown as { turnstile: Turnstile };
+        const id = turnstile.render(botTest, {
+          sitekey: form.dataset.sitekey,
+          theme: 'light',
+          size: botTest.clientWidth < 300 ? 'compact' : 'normal',
+          callback: (token: string) => { botToken = token; },
+          'expired-callback': () => { botToken = ''; },
+          'error-callback': () => { botToken = ''; },
+        });
+        resetBotTest = () => { botToken = ''; turnstile.reset(id); };
+      };
+      script.onerror = () => { botTest.textContent = 'Bot test not loaded. Page reload required.'; };
+      document.head.append(script);
+    }
+
+    const REFUSED: Record<number, string> = {
+      400: 'Report not accepted. Check values.',
+      403: 'Bot test failed. Retry.',
+      429: 'Report limit reached. Retry after 1 hour.',
+    };
+
+    async function send() {
+      const invalid = [...form.elements].find((el) => el instanceof HTMLInputElement && el.offsetParent !== null && !el.checkValidity()) as HTMLInputElement | undefined;
+      if (invalid) {
+        fail(`${invalid.type === 'email' ? 'Not valid' : 'Out of range'}: ${form.querySelector(`label[for="${invalid.id}"] .row__label`)?.firstChild?.textContent?.trim() ?? invalid.name}`);
+        invalid.focus();
+        return;
+      }
+      if (!botToken) {
+        fail('Required: Bot test');
+        return;
+      }
+      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      button.disabled = true;
+      try {
+        const response = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { apikey: form.dataset.key!, 'content-type': 'application/json' },
+          body: JSON.stringify({ report: row(), email: value('email'), token: botToken, website: value('website') }),
+          signal: AbortSignal.timeout(30_000),
+        });
+        if (!response.ok) {
+          fail(REFUSED[response.status] ?? 'Server error. Report not sent.');
+          return;
+        }
+        const receipt = document.querySelector<HTMLElement>('[data-receipt]')!;
+        receipt.querySelector('[data-receipt-company]')!.textContent = value('company');
+        receipt.querySelector('[data-receipt-email]')!.textContent = value('email');
+        receipt.querySelector<HTMLAnchorElement>('[data-receipt-link]')!.href = `${form.dataset.home}c/${slug()}/`;
+        form.hidden = true;
+        receipt.hidden = false;
+        receipt.focus();
+        receipt.scrollIntoView({ block: 'center' });
+      } catch {
+        fail('Connection failed. Report not sent.');
+      } finally {
+        button.disabled = false;
+        resetBotTest();
+      }
     }
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
       const report = compose();
       if (!report) return;
+      if (form.dataset.endpoint) {
+        void send();
+        return;
+      }
       const url = `${form.dataset.repo}/issues/new?${new URLSearchParams({ title: report.title, body: report.body })}`;
       window.open(url, '_blank', 'noopener');
     });
 
     const copy = form.querySelector<HTMLButtonElement>('[data-copy-report]')!;
     copy.addEventListener('click', async () => {
-      const report = compose();
+      const report = compose(false);
       if (!report) return;
       const label = copy.querySelector<HTMLElement>('[data-copy-report-label]')!;
       try {
@@ -354,6 +524,16 @@ const OUTCOMES = [
   }
   .field--short {
     max-width: 220px;
+  }
+  .field--email {
+    max-width: 460px;
+  }
+  .bottest {
+    min-height: 65px;
+    font-size: var(--t-small);
+  }
+  [data-receipt-email] {
+    overflow-wrap: anywhere;
   }
   input[type="date"].field {
     color-scheme: light;
@@ -599,6 +779,24 @@ const OUTCOMES = [
   }
   .side__card h2 {
     font-size: var(--t-h3);
+  }
+  .form[hidden],
+  .receipt[hidden] {
+    display: none;
+  }
+  .receipt {
+    display: grid;
+    align-content: start;
+    gap: var(--s-4);
+    padding: var(--s-6);
+  }
+  .receipt:focus {
+    outline: none;
+  }
+  /* only form-filling bots see this field */
+  .trap {
+    position: absolute;
+    left: -9999px;
   }
   .side__card .spec {
     margin-top: var(--s-3);

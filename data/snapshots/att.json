@@ -1,0 +1,18 @@
+{
+  "slug": "att",
+  "snapshots": [
+    {
+      "day": "2026-12-23",
+      "scoringVersion": 1,
+      "availability": 65,
+      "automationFirst": 100,
+      "staffedHours": null,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}
