@@ -20,12 +20,17 @@ delegated: Astro (static output) + TypeScript + hand-written CSS, deployed to Gi
 
 ## Product Purpose
 
+**Slogan (the owner's words):** "How to reach a person at big companies."
+
+Onhold has two elements, in the owner's words: "1) crowd-sourced ratings/reviews/reports 2) leveraging the data from 1) to feedback into guides for the biggest companies on how to bypass their AI systems to get the most direct line to humans, or how to best leverage their website/ai tools to get what you need the quickest without ever talking to a human."
+
 Onhold is a stats-oriented aggregator of how companies' customer support actually works. For each company it shows:
 
 1. Objective, sourced facts about support channels: phone lines, hours, chatbots and their vendors, routes to a human.
 2. How much of the support flow is automated versus human.
 3. Public-record outcome data where an official dataset exists.
 4. Consumer ratings and reviews of support contacts, including how often refunds, changes and other complex requests succeed.
+5. A guide in two lanes: the most direct documented routes to a person, and what can be done on the website or with the assistant without one. Reports feed it: each lane shows what reporters say worked.
 
 **Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. On the site this reads: "give consumers the facts to hold companies accountable for better, fairer, faster service."
 
@@ -69,6 +74,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 3. Fair to companies: describe automation, do not condemn it; publish corrections and replies.
 4. Answer the immediate question first: how do I reach someone who can fix this, right now?
 5. The method and the data are public and repeatable.
+6. A guide never invents a tip. Its routes and shortcuts come from cited sources by one fixed rule for every company; what reports say sits beside them, counted and labeled.
 
 ## Accessibility & Inclusion
 

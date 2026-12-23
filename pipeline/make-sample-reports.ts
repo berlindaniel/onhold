@@ -12,13 +12,15 @@
  *     headline figure is near-identical everywhere and cannot be read as a ranking
  *   - every rating dimension is dealt the same way: a fixed share of 5s, 4s, 3s, 2s and 1s, handed out
  *     by rank within the company's own sample, so the averages match everywhere
+ *   - the way through to a person is dealt in fixed shares too, so no company's sample suggests a trick
+ *     that works there
  *   - the only per-company input is a random seed derived from its slug, which varies the details
  *   - so any difference between two companies' sample figures is noise, by construction
  *   - every record carries sample: true, and the site labels every figure built from them
  */
 import { rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { CompanyFile, ReportsFile, type RatingDimension, type Report } from './schema.ts';
+import { CompanyFile, ReportsFile, type RatingDimension, type ReachedBy, type Report } from './schema.ts';
 import { DATA, companySlugs, parseArgs, paths, readJson, writeJson } from './lib/io.ts';
 
 const { flags } = parseArgs();
@@ -79,6 +81,32 @@ function dealOutcomes(rand: () => number, count: number): Report['outcome'][] {
   return deck;
 }
 const CONTACTS: Weighted<number> = [[1, 55], [2, 28], [3, 12], [4, 5]];
+
+/**
+ * How sample reporters "got through", dealt in fixed shares among the reports that reached a person
+ * after some automation. A contact with no automation at all was simply answered by a person.
+ * Uses its own random stream, so adding it changed nothing else in the files.
+ */
+const WAY_SHARE: readonly (readonly [ReachedBy, number])[] = [['asked', 0.38], ['key', 0.24], ['handed', 0.22], ['callback', 0.1], ['other', 0.06]];
+function dealWays(slug: string, drafts: { reachedHuman: boolean; aiShare: number; channel: Report['channel'] }[]): (ReachedBy | null)[] {
+  const rand = mulberry32(seedFrom(`onhold-sample-way:${slug}`));
+  const out: (ReachedBy | null)[] = drafts.map((d) => (!d.reachedHuman ? null : d.aiShare <= 5 ? 'answered' : null));
+  const open = drafts.map((d, index) => ({ d, index })).filter(({ d }) => d.reachedHuman && d.aiShare > 5);
+  for (let i = open.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [open[i], open[j]] = [open[j], open[i]];
+  }
+  let cumulative = 0;
+  let from = 0;
+  WAY_SHARE.forEach(([way, part], i) => {
+    cumulative += part;
+    const to = i === WAY_SHARE.length - 1 ? open.length : Math.round(cumulative * open.length);
+    // Pressing a key only happens on the phone; elsewhere the same report asked for a person.
+    for (let k = from; k < to; k++) out[open[k].index] = way === 'key' && open[k].d.channel !== 'phone' ? 'asked' : way;
+    from = Math.max(from, to);
+  });
+  return out;
+}
 
 /** Share of 5s, 4s, 3s, 2s and 1s for each rating dimension. The same for every company. */
 const RATING_SHARE: Record<RatingDimension, readonly number[]> = {
@@ -152,7 +180,7 @@ function makeReports(slug: string, hasPhone: boolean): Report[] {
   const noise = (spread: number) => (rand() + rand() - 1) * spread;
   const count = 24 + Math.floor(rand() * 15);
   const outcomes = dealOutcomes(rand, count);
-  const drafts: Omit<Report, 'ratings'>[] = [];
+  const drafts: Omit<Report, 'ratings' | 'reachedBy'>[] = [];
   const used = new Map<string, number>();
   const latent: Record<RatingDimension, (number | null)[]> = { overall: [], access: [], speed: [], resolution: [], people: [], automation: [] };
 
@@ -212,9 +240,12 @@ function makeReports(slug: string, hasPhone: boolean): Report[] {
     (Object.keys(latent) as RatingDimension[]).map((dimension) => [dimension, dealRatings(latent[dimension], RATING_SHARE[dimension])]),
   ) as Record<RatingDimension, (number | null)[]>;
 
+  const ways = dealWays(slug, drafts);
+
   return drafts
     .map((draft, i): Report => ({
       ...draft,
+      reachedBy: ways[i],
       ratings: {
         overall: dealt.overall[i]!,
         access: dealt.access[i]!,

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
+import Guide from '../../components/Guide.astro';
 import Icon from '../../components/Icon.astro';
 import LineStatus from '../../components/LineStatus.astro';
 import MiniWeek from '../../components/MiniWeek.astro';
@@ -12,7 +13,9 @@ import Route, { type Stop } from '../../components/Route.astro';
 import SourceKeys from '../../components/SourceKeys.astro';
 import WeekStrip from '../../components/WeekStrip.astro';
 import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../lib/data.ts';
+import { personRoutes } from '../../lib/guide.ts';
 import { hoursSummary, staffedHoursPerWeek, type Hours } from '../../lib/hours.ts';
+import { SURFACE } from '../../lib/labels.ts';
 import { REACH_SHORT } from '../../lib/scoring.ts';
 
 export function getStaticPaths() {
@@ -22,6 +25,8 @@ export function getStaticPaths() {
 const c = companies().find((x) => x.facts.slug === Astro.params.slug)!;
 const f = c.facts;
 const primary = f.phones.find((p) => p.primary) ?? null;
+/** The first line of the guide, shown in the call card when it is something other than this number. */
+const topRoute = personRoutes(f)[0] ?? null;
 const sourceIds = Object.keys(f.sources).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 
 const DOOR = {
@@ -123,7 +128,6 @@ const CHANNEL_TYPE: Record<string, string> = {
   sms: 'Text', messaging: 'Messaging', email: 'Email', form: 'Web form', social: 'Social', community: 'Community',
   callback: 'Call back', in_person: 'In person', mail: 'Mail', accessibility: 'Accessibility', app: 'App',
 };
-const SURFACE = { web: 'Website', app: 'App', sms: 'Text', imessage: 'iMessage', whatsapp: 'WhatsApp', facebook: 'Messenger', x: 'X' } as const;
 const REGULATOR = {
   airline: { name: 'US Department of Transportation', url: 'https://airconsumer.dot.gov/consumer/s/oacp-form', what: 'an air travel complaint' },
   banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', what: 'a complaint about a financial product' },
@@ -167,6 +171,7 @@ const reachKey = [
   { cls: 'unmet', label: 'Not found', points: 100 - c.reach.score - c.reach.open },
 ].filter((row) => row.points > 0);
 const sections = [
+  ['guide', 'Guide'],
   ['lines', 'Phone'],
   ['chat', 'Chat'],
   ['front-door', 'Who answers'],
@@ -221,8 +226,15 @@ const sections = [
             </>
           )}
 
-          {primary?.humanRoute && (
+          {primary?.humanRoute ? (
             <p class="call__reach"><span class="tag tag--sign">Reach a person</span> {primary.humanRoute}</p>
+          ) : topRoute && topRoute.tier !== 'line' && (
+            <a class="call__direct" href="#guide">
+              <span class="tag tag--sign">Most direct</span>
+              <span class="call__directname">{topRoute.title}</span>
+              <span class="call__directtier">{topRoute.tierLabel}</span>
+              <Icon name="down" />
+            </a>
           )}
 
           <div class="routes">
@@ -270,13 +282,13 @@ const sections = [
           <a class="reachcard__link" href={href('/method/#reach')}>How it is scored</a>
         </aside>
 
-        {stats && (
-          <a class:list={['ratecard', stats.sample ? 'ratecard--sample' : 'panel']} href="#ratings">
-            <span class="ratecard__title">Rating {stats.sample && <span class="sample">Sample</span>}</span>
+        {stats && !stats.sample && (
+          <a class="ratecard panel" href="#ratings">
+            <span class="ratecard__title">Rating</span>
             <span class="ratecard__figure">
               <span class="num ratecard__mean">{stats.overall.mean!.toFixed(1)}</span>
               <span class="ratecard__of">of 5</span>
-              <Pips value={stats.overall.mean} label="Overall rating" large tone={stats.sample ? 'var(--bone-2)' : undefined} />
+              <Pips value={stats.overall.mean} label="Overall rating" large />
             </span>
             <span class="ratecard__n">{stats.n} reports · {pct(stats.resolvedRate)} resolved <Icon name="down" /></span>
           </a>
@@ -291,6 +303,11 @@ const sections = [
   </nav>
 
   <div class="wrap sections">
+    <section id="guide" aria-labelledby="guide-title">
+      <h2 id="guide-title">Guide</h2>
+      <Guide company={c} />
+    </section>
+
     <section id="lines" aria-labelledby="lines-title">
       <h2 id="lines-title">Phone lines <span class="count num">{f.phones.length}</span></h2>
       {f.phones.length === 0 ? (
@@ -867,6 +884,31 @@ const sections = [
   .call__reach .tag {
     margin-right: 6px;
   }
+  /* when something quicker than this number is documented, the card says so and points at the guide */
+  .call__direct {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px 10px;
+    margin-block: calc(-1 * var(--s-2)) var(--s-6);
+    font-size: var(--t-small);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .call__direct:hover .call__directname {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .call__directtier {
+    color: var(--soft);
+    font-weight: 500;
+  }
+  .call__direct :global(svg) {
+    width: 16px;
+    height: 16px;
+    color: var(--soft);
+  }
   .call__title {
     color: var(--soft);
     font-size: var(--t-body);
@@ -1026,7 +1068,8 @@ const sections = [
     font-size: var(--t-small);
   }
 
-  /* one capsule under both cards: the overall rating, and the way down to the reports */
+  /* one capsule under both cards: the overall rating, and the way down to the reports.
+     Only real reports earn it; sample ratings stay down in the Ratings section. */
   .ratecard {
     grid-column: 1 / -1;
     display: flex;
@@ -1037,10 +1080,6 @@ const sections = [
     border-radius: var(--r-pill);
     text-decoration: none;
     transition: background-color 160ms var(--ease-out);
-  }
-  .ratecard--sample {
-    border: 1.5px dashed color-mix(in oklab, var(--bone-3) 70%, transparent);
-    background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px);
   }
   .ratecard:hover {
     background-color: var(--ink-2);
@@ -1064,10 +1103,6 @@ const sections = [
   .ratecard__mean {
     font-size: var(--t-h2);
     line-height: 1.1;
-  }
-  .ratecard--sample .ratecard__mean {
-    color: var(--bone-2);
-    font-weight: 700;
   }
   .ratecard__of {
     color: var(--bone-3);

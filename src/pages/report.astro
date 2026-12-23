@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Glyph from '../components/Glyph.astro';
 import Icon from '../components/Icon.astro';
 import { REPO_URL, companies, href } from '../lib/data.ts';
-import { RATING_DIMENSIONS } from '../../pipeline/schema.ts';
+import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 
 const list = companies()
   .map((c) => ({ slug: c.facts.slug, name: c.facts.shortName }))
@@ -98,6 +98,16 @@ const OUTCOMES = [
             <span class="row__label">Minutes until you reached a person</span>
             <input class="field field--short" id="minutes" name="minutes" type="number" inputmode="numeric" min="0" max="1440" placeholder="e.g. 12" />
           </label>
+
+          <div class="row" role="radiogroup" aria-labelledby="way-label" aria-describedby="way-hint" data-way-row hidden>
+            <span class="row__label" id="way-label">How you got through <span class="dim">(optional)</span></span>
+            <div class="chips">
+              {REACHED_BY.map((way) => (
+                <label class="chip" data-tip-label={way.ask}><input type="radio" name="reachedBy" value={way.label} /><span>{way.label}</span></label>
+              ))}
+            </div>
+            <p class="row__hint" id="way-hint">Counted in the company's guide.</p>
+          </div>
         </fieldset>
 
         <fieldset class="group">
@@ -184,6 +194,7 @@ const OUTCOMES = [
     const form = document.querySelector<HTMLFormElement>('[data-report-form]')!;
     const error = form.querySelector<HTMLElement>('[data-error]')!;
     const minutesRow = form.querySelector<HTMLElement>('[data-minutes-row]')!;
+    const wayRow = form.querySelector<HTMLElement>('[data-way-row]')!;
     const company = form.elements.namedItem('company') as HTMLSelectElement;
     const date = form.elements.namedItem('date') as HTMLInputElement;
     const text = form.elements.namedItem('text') as HTMLTextAreaElement;
@@ -225,6 +236,7 @@ const OUTCOMES = [
       form.querySelector<HTMLElement>('[data-out="aiShare"]')!.textContent = isSet('aiShare') ? `${value('aiShare')}%` : 'Not set';
       form.querySelector<HTMLElement>('[data-count]')!.textContent = String(text.value.length);
       minutesRow.hidden = value('reached') !== 'yes';
+      wayRow.hidden = minutesRow.hidden;
       for (const [id] of DIMENSIONS) rateRow(id).hidden = !applies(id);
     }
     form.addEventListener('input', refresh);
@@ -266,6 +278,7 @@ const OUTCOMES = [
         section('Automation share', value('aiShare')),
         section('Reached a person', value('reached')),
         section('Minutes to a person', value('reached') === 'yes' ? value('minutes') : ''),
+        section('How you reached a person', value('reached') === 'yes' ? value('reachedBy') : ''),
         section('Outcome', value('outcome')),
         section('Contacts', value('contacts')),
         ...DIMENSIONS.map(([id, label]) => section(`Rating: ${label}`, applies(id) ? value(`rate-${id}`) : '')),

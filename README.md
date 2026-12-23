@@ -1,6 +1,10 @@
 # Onhold
 
-Customer support ratings, wait times and who answers at big companies: a person, a menu or an AI.
+How to reach a person at big companies.
+
+Customer support ratings, wait times and who answers: a person, a menu or an AI. Onhold has two halves:
+crowd-sourced **ratings** of single support contacts, and a **guide** for each company, fed by those reports,
+on the most direct line to a person or the fastest way to get it done without one.
 
 **Mission:** give consumers the facts to hold companies accountable for better, fairer, faster service.
 
@@ -13,6 +17,7 @@ Onhold is a stats-first record of customer support. For each company it shows:
 - **What answers first**: a person, a scripted menu, or an AI assistant, on the phone and in chat.
 - **Public record**: official complaint data where a regulator publishes it (CFPB today).
 - **Ratings and reviews**: consumer reports of single support contacts, rated 1 to 5 on six dimensions, with how much was automated and how it ended. Charted per company and listed newest first.
+- **Guide**: the documented routes to a person, most direct first, and the requests that can be finished online, each with what reports say worked. Built from the cited facts by fixed rules (`src/lib/guide.ts`); no tip is written by hand.
 
 Facts, public record and reports are kept apart and never blended into one number.
 

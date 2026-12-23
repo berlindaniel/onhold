@@ -2,8 +2,9 @@
 import Base from '../layouts/Base.astro';
 import Glyph from '../components/Glyph.astro';
 import { REPO_URL, companies, href } from '../lib/data.ts';
+import { ROUTE_TIERS, STAFFED_SHOWN } from '../lib/guide.ts';
 import { MIN_REQUEST_N, REACH_RUBRIC } from '../lib/scoring.ts';
-import { RATING_DIMENSIONS } from '../../pipeline/schema.ts';
+import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 
 const all = companies();
 const anySample = all.some((c) => c.stats?.sample);
@@ -12,6 +13,7 @@ const toc = [
   ['layers', 'Three layers'],
   ['reach', 'Reach'],
   ['front-door', 'What answers first'],
+  ['guides', 'Guides'],
   ['live', 'Live line status'],
   ['record', 'Public record'],
   ['reports', 'Reports'],
@@ -22,7 +24,7 @@ const toc = [
 ---
 <Base
   title="How Onhold works | Onhold"
-  description="How Onhold collects support facts, scores Reach, describes automation, uses official complaint data and handles consumer reports."
+  description="How Onhold collects support facts, scores Reach, builds each company's guide, uses official complaint data and handles consumer reports."
   current="method"
 >
   <div class="wrap doc">
@@ -35,8 +37,9 @@ const toc = [
     <article class="doc__body">
       <h1>How Onhold works</h1>
       <p class="lead">
-        Onhold records how a company's customer support is set up and how support requests end. It keeps cited facts,
-        official records and consumer reports apart, and shows where each figure came from.
+        Onhold has two halves: ratings from customer reports, and a guide for each company on how to reach a person
+        or get it done without one. It keeps cited facts, official records and consumer reports apart, and shows where
+        each figure came from.
       </p>
 
       <section id="layers">
@@ -121,6 +124,46 @@ const toc = [
         </p>
       </section>
 
+      <section id="guides">
+        <h2>Guides</h2>
+        <p>
+          Each company page opens with a guide in two lanes. Both are worked out from the company's cited facts by the
+          same fixed rules for every company. Nobody writes a guide by hand, and nothing in it is a tip we made up: a
+          shortcut appears only when a source documents it, in that source's words.
+        </p>
+        <h3>Reach a person</h3>
+        <p>Routes to a person are listed most direct first, in this order:</p>
+        <ol class="tiers">
+          {ROUTE_TIERS.map((tier, i) => (
+            <li>
+              <span class="num tiers__rank">{i + 1}</span>
+              <span class="tiers__label">{tier.label}</span>
+              <span class="tiers__rule">{tier.rule}</span>
+            </li>
+          ))}
+        </ol>
+        <p>
+          A route backed by a source ranks ahead of one that is not, so a confirmed chat handover sits above a main
+          line whose first step nobody documents. The guide lists {STAFFED_SHOWN === 1 ? 'one staffed channel' : `${STAFFED_SHOWN} staffed channels`}
+          and links to the rest. The companies table shows the first route of each guide in its Direct route column.
+        </p>
+        <h3>Without a person</h3>
+        <p>
+          This lane lists the requests a source says can be finished on the website or in the app, with a link to where
+          each one starts, then the ones that start online but may need an agent, and the company's chat assistant.
+          Requests that a source says need a call, chat or visit are named too, so nobody hunts for a form that does
+          not exist.
+        </p>
+        <h3>How reports feed the guides</h3>
+        <p>
+          Under each lane sits what reports say about it. A report that reached a person can say how:
+          {REACHED_BY.map((way) => way.label.toLowerCase()).join(', ')}. The guide tallies those answers with the
+          median wait for each, and shows how contacts that never reached a person ended and how the automation was
+          rated. Reports do not reorder the documented routes. They show which ones work in practice, and a pattern
+          in them tells us which source to look for next.
+        </p>
+      </section>
+
       <section id="live">
         <h2>Live line status</h2>
         <p>
@@ -159,8 +202,8 @@ const toc = [
         <h2>Reports</h2>
         <p>
           A report covers one contact with one company. It records the request, the channel, how much was handled by
-          automation on a 0 to 100 slider, whether a person was reached and after how long, the outcome, the number of
-          contacts it took, and a rating from 1 (poor) to 5 (excellent) on each of these:
+          automation on a 0 to 100 slider, whether a person was reached, after how long and by what route, the outcome,
+          the number of contacts it took, and a rating from 1 (poor) to 5 (excellent) on each of these:
         </p>
         <dl class="dimensions">
           {RATING_DIMENSIONS.map((d) => (
@@ -200,7 +243,8 @@ const toc = [
               currently shows synthetic sample reports. They are generated by a script from one random distribution shared
               by every company, with nothing about the company fed in. The same mix of outcomes, and the same share of
               5s, 4s, 3s, 2s and 1s on every rating dimension, is dealt to each company, so their averages match and
-              any difference between two companies' sample figures is noise. Sample figures sit inside a dashed, hatched
+              any difference between two companies' sample figures is noise. The ways sample reporters got through
+              are dealt in fixed shares as well, so no sample suggests a trick that works at one company. Sample figures sit inside a dashed, hatched
               frame and carry the Sample tag, and the companies table cannot be sorted by a sample rating.
             </p>
             <p>
@@ -360,6 +404,39 @@ const toc = [
   }
   .defs dd {
     color: var(--bone-2);
+  }
+
+  /* the order of routes in a guide: capsule rows, rank first */
+  .tiers {
+    display: grid;
+    gap: 6px;
+  }
+  .tiers li {
+    display: grid;
+    grid-template-columns: 2ch 190px minmax(0, 1fr);
+    gap: var(--s-4);
+    align-items: baseline;
+    padding: 16px 24px;
+    border-radius: var(--r-row);
+    background: var(--ink-1);
+  }
+  .tiers__rank {
+    color: var(--bone-2);
+  }
+  .tiers__label {
+    font-weight: 700;
+  }
+  .tiers__rule {
+    color: var(--bone-2);
+  }
+  @media (max-width: 640px) {
+    .tiers li {
+      grid-template-columns: 2ch minmax(0, 1fr);
+      gap: 4px var(--s-3);
+    }
+    .tiers__rule {
+      grid-column: 2;
+    }
   }
 
   .tablewrap {

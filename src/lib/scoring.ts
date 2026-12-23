@@ -10,7 +10,7 @@
  * person = 0, menu = 50, AI assistant = 100, averaged over the channels we can describe.
  * It describes automation. It is not part of Reach and is not a quality score.
  */
-import { RATING_DIMENSIONS, type CompanyFile, type FrontDoor, type RatingDimension, type Report } from '../../pipeline/schema.ts';
+import { RATING_DIMENSIONS, REACHED_BY, type CompanyFile, type FrontDoor, type RatingDimension, type ReachedBy, type Report } from '../../pipeline/schema.ts';
 import { staffedHoursPerWeek } from './hours.ts';
 
 export type CheckStatus = 'met' | 'partial' | 'unmet' | 'unconfirmed';
@@ -171,6 +171,18 @@ export interface ReportStats {
   dimensions: DimensionStat[];
   byRequest: GroupStat<Report['request']>[];
   byChannel: GroupStat<Report['channel']>[];
+  /** what the reports say about each way of getting it done; the guides read this */
+  guide: GuideStats;
+}
+
+/** Report findings the guides show beside the documented routes. */
+export interface GuideStats {
+  /** how reporters got through to a person, most used first */
+  ways: { id: ReachedBy; label: string; n: number; medianMinutes: number | null }[];
+  /** reports that named a way through */
+  waysN: number;
+  /** contacts that never reached a person, and how those ended */
+  noPerson: { n: number; counts: Record<Report['outcome'], number> };
 }
 
 const mean = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
@@ -251,16 +263,40 @@ export function reportStats(reports: Report[]): ReportStats | null {
     dimensions,
     byRequest: groupStats(reports, (r) => r.request),
     byChannel: groupStats(reports, (r) => r.channel),
+    guide: guideStats(reports),
   };
 }
 
-/** The Reach rubric as shown on the method page. Keep in step with reach() above. */
+function guideStats(reports: Report[]): GuideStats {
+  const named = reports.filter((r) => r.reachedBy !== null);
+  const alone = reports.filter((r) => !r.reachedHuman);
+  return {
+    ways: REACHED_BY
+      .map(({ id, label }) => {
+        const subset = named.filter((r) => r.reachedBy === id);
+        return { id, label, n: subset.length, medianMinutes: median(subset.filter((r) => r.minutesToHuman !== null).map((r) => r.minutesToHuman!)) };
+      })
+      .filter((way) => way.n > 0)
+      .sort((a, b) => b.n - a.n),
+    waysN: named.length,
+    noPerson: {
+      n: alone.length,
+      counts: {
+        resolved: alone.filter((r) => r.outcome === 'resolved').length,
+        partial: alone.filter((r) => r.outcome === 'partial').length,
+        unresolved: alone.filter((r) => r.outcome === 'unresolved').length,
+      },
+    },
+  };
+}
+
 /** Two-word names for the seven checks, for places where the full label would crowd the mark. */
 export const REACH_SHORT: Record<string, string> = {
   phone: 'Phone number', hours: 'Staffed hours', chat: 'Agent in chat', callback: 'Call back',
   messaging: 'Messaging', 'in-person': 'In person', access: 'Accessibility',
 };
 
+/** The Reach rubric as shown on the method page. Keep in step with reach() above. */
 export const REACH_RUBRIC = [
   { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'Full points when a number for general customer service appears on a page we can cite.' },
   { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Staffed hours a week divided by 168, times 15. A line open around the clock earns all 15. Unpublished hours earn none.' },
