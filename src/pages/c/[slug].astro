@@ -463,9 +463,21 @@ const sections = [
         </div>
       )}
       {!cfpb && !dot && (
-        <p class="prose">
-          No official complaint dataset that names companies covers {f.shortName} yet. When one does, its figures appear here.
-        </p>
+        f.industry === 'airline' ? (
+          <p class="prose">
+            The US Department of Transportation publishes complaint counts by airline in its Air Travel Consumer Report.
+            Onhold has not loaded those figures for {f.shortName} yet.{' '}
+            <a href="https://www.transportation.gov/individuals/aviation-consumer-protection/air-travel-consumer-reports" rel="noopener">Read the reports at the DOT</a>
+          </p>
+        ) : f.industry === 'banking' ? (
+          <p class="prose">
+            The Consumer Financial Protection Bureau publishes complaints by company. Onhold has not loaded its figures for {f.shortName} yet.
+          </p>
+        ) : (
+          <p class="prose">
+            No official complaint dataset that names companies covers {f.shortName} yet. When one does, its figures appear here.
+          </p>
+        )
       )}
       {f.benchmarks.length > 0 && (
         <div class="survey">
