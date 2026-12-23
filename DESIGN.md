@@ -234,21 +234,22 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 ## Colors
 
 - **Signage Yellow** (`person`, #ffd447): an agent, and the Call action. Agent discs, route discs, the Call button, a documented shortcut, the wordmark tile. Never text or a thin line on white. Hover is `person-hover`.
-- **Line Open Green** (`open`) and **Line Closed Red** (`closed`): live open and closed status only.
+- **Line Open Green** (`open`) and **Line Closed Red** (`closed`): live open and closed status, as text and dot.
+- **Scale** (`scale-0` #c8321c, `scale-1` #e8711a, `scale-2` #eaa400, `scale-3` #6fa814, `scale-4` #15803d; 0 poor, 4 good): every bar that runs from poor to good, and the picked 1 to 5 cells on the report form. Mixed without steps in `src/lib/scale.ts`. Marks only, never text.
 - **Paper 0** page, fields, quiet buttons. **Paper 1** panels, folds, phone cards. **Paper 2** hover and tags. **Paper 3** bar tracks and source keys.
 - **Line** (#e6e3da): the rule between rows of a table or list. **Edge** (#8f8b80): field outlines and the dashed sample frame.
-- **Ink** main text, sourced bars, anything selected. **Ink 2** secondary text. **Ink 3** labels, column heads, sample figures. Ink 3 is not for text on Paper 3.
-- **Rate 3** (#8f8b80): sample bars and comparison bars. **Rate 2**: the outline of a "No" disc.
+- **Ink** main text, bars of plain amounts, anything selected. **Ink 2** secondary text. **Ink 3** labels, column heads, sample figures. Ink 3 is not for text on Paper 3.
+- **Rate 3** (#8f8b80): comparison bars. **Rate 2**: the outline of a "No" disc.
 
 ### Named Rules
 
 **The One Job Rule.** Yellow is an agent or a way to one. Everything automated is black and white.
 
-**The Status Only Rule.** Green and red never mean good or bad.
+**The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, closure types, relief rates) stay ink. Trend lines keep their stroke styles, because there colour and stroke name the measure.
 
 **The Shape First Rule.** No meaning rests on colour alone. Discs differ by symbol and fill, open is a filled dot and closed a ring.
 
-**The Grey Sample Rule.** Sourced figures are ink at 800. Synthetic figures are Ink 3 at 700 with a grey bar and a SAMPLE tag, and their columns cannot be sorted.
+**The Grey Sample Rule.** Sourced figures are ink at 800. Synthetic figures are Ink 3 at 700 with a SAMPLE tag, and their columns cannot be sorted.
 
 ## Typography
 

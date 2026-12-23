@@ -70,10 +70,17 @@
   --person: #ffd447;
   --person-hover: #f7c51f;
   --person-ink: #14130f;
-  --open: #0b7a3b;        /* live status only */
-  --closed: #c0341d;      /* live status only */
+  --open: #0b7a3b;        /* live status text and dot */
+  --closed: #c0341d;      /* live status text and dot */
 
-  /* Rating ramp: one hue, five steps, darkest is best. Marks only, never text. */
+  /* Poor to good. Marks only, never text. Amber is darker than the agent yellow so the two stay apart. */
+  --scale-0: #c8321c;
+  --scale-1: #e8711a;
+  --scale-2: #eaa400;
+  --scale-3: #6fa814;
+  --scale-4: #15803d;
+
+  /* Plain amounts beside the subject of a chart */
   --rate-3: #8f8b80;
   --rate-2: #b7b2a5;
   --hatch: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--ink-3) 70%, transparent) 3px 4.5px);
@@ -749,9 +756,6 @@ th[aria-sort="descending"] .sorthead::after {
   color: var(--ink-3);
   font-weight: 700;
 }
-.measure--sample .rail {
-  --fill: var(--rate-3);
-}
 
 /* ---------- the one chart: label and value, bar beneath ---------- */
 
@@ -1075,9 +1079,6 @@ th[aria-sort="descending"] .sorthead::after {
 .fence .num {
   color: var(--ink-3);
   font-weight: 700;
-}
-.fence .rail {
-  --fill: var(--rate-3);
 }
 .samplenote {
   display: flex;

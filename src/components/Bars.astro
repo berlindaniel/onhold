@@ -1,10 +1,14 @@
 ---
+import { tone } from '../lib/scale.ts';
+
 /** The site's one chart: label and value on a line, bar beneath. */
 export interface Bar {
   label: string;
   value: string;
   /** 0 to 100 */
   fill: number;
+  /** 0 poor to 100 good: colours the bar red to green. Leave out for plain amounts. */
+  good?: number;
   href?: string;
   /** no source settles it: the track is hatched */
   open?: boolean;
@@ -24,7 +28,7 @@ const { title, rows } = Astro.props;
       <li class="bar">
         <span class="bar__label">{row.href ? <a href={row.href}>{row.label}</a> : row.label}</span>
         <span class="bar__value num">{row.value}</span>
-        <span class:list={['rail', row.open && 'rail--open', row.quiet && 'rail--quiet']} style={`--value:${row.fill.toFixed(2)}`} aria-hidden="true"></span>
+        <span class:list={['rail', row.open && 'rail--open', row.quiet && 'rail--quiet']} style={`--value:${row.fill.toFixed(2)}${row.good === undefined ? '' : `;--fill:${tone(row.good)}`}`} aria-hidden="true"></span>
       </li>
     ))}
   </ul>

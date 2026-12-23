@@ -7,6 +7,7 @@ import Measure from '../components/Measure.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
 import { MEASURES, measures } from '../lib/measures.ts';
+import { tone } from '../lib/scale.ts';
 import type { Hours } from '../lib/hours.ts';
 
 const all = companies();
@@ -161,6 +162,12 @@ const rows = all.map((c) => {
           </tr>
         </tbody>
       </table>
+      <p class="scalekey">
+        <span>Bar color</span>
+        <span>Poor</span>
+        <span class="scalekey__steps" aria-hidden="true">{[0, 25, 50, 75, 100].map((v) => <i style={`background:${tone(v)}`}></i>)}</span>
+        <span>Good</span>
+      </p>
       {anySample && (
         <p class="samplenote">
           <span class="sample">Sample</span>
@@ -473,6 +480,30 @@ const rows = all.map((c) => {
     padding-block: var(--s-8);
   }
 
+  .scalekey {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: var(--s-3);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .scalekey > :first-child {
+    flex: 0 0 auto;
+    margin-right: var(--s-3);
+    color: var(--ink-3);
+  }
+  .scalekey__steps {
+    display: flex;
+    gap: 4px;
+  }
+  .scalekey__steps i {
+    width: 28px;
+    height: 10px;
+    border-radius: var(--r-pill);
+  }
+
   /* each row becomes a card: three equal measures over two equal facts */
   @media (max-width: 1080px) {
     .seg {
@@ -567,6 +598,9 @@ const rows = all.map((c) => {
     }
   }
   @media (max-width: 480px) {
+    .scalekey > :first-child {
+      flex-basis: 100%;
+    }
     .index tbody tr {
       padding: var(--s-4);
     }

@@ -14,6 +14,7 @@ import { STAFFED_SHOWN, personRoutes } from '../../lib/guide.ts';
 import { hoursLines, type Hours } from '../../lib/hours.ts';
 import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, METHOD, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
 import { MEASURES, WAIT_SCALE, measures } from '../../lib/measures.ts';
+import { good } from '../../lib/scale.ts';
 import { MIN_SCORE_DAYS, MIN_SCORE_N, REACH_SHORT } from '../../lib/scoring.ts';
 import { RANGES, SERIES, WINDOW, trend } from '../../lib/trend.ts';
 
@@ -48,15 +49,15 @@ const REGULATOR = {
 const stats = c.stats;
 const sample = Boolean(stats?.sample);
 const categories: Bar[] = stats
-  ? stats.dimensions.map((d) => ({ label: CATEGORY[d.id].label, value: d.mean === null ? 'No data' : `${d.mean.toFixed(1)} / 5`, fill: ((d.mean ?? 0) / 5) * 100 }))
+  ? stats.dimensions.map((d) => ({ label: CATEGORY[d.id].label, value: d.mean === null ? 'No data' : `${d.mean.toFixed(1)} / 5`, fill: ((d.mean ?? 0) / 5) * 100, good: good.rating(d.mean ?? 1) }))
   : [];
 const results: Bar[] = stats
-  ? OUTCOME_ORDER.map((id) => ({ label: OUTCOME[id], value: pct(stats[`${id}Rate`]), fill: stats[`${id}Rate`] * 100 }))
+  ? OUTCOME_ORDER.map((id) => ({ label: OUTCOME[id], value: pct(stats[`${id}Rate`]), fill: stats[`${id}Rate`] * 100, good: { resolved: 100, partial: 50, unresolved: 0 }[id] }))
   : [];
 const waits: Bar[] = stats
   ? stats.byChannel
       .filter((row) => row.medianMinutesToHuman !== null)
-      .map((row) => ({ label: CHANNEL[row.key], value: `${row.medianMinutesToHuman} min`, fill: Math.min(100, (row.medianMinutesToHuman! / WAIT_SCALE) * 100) }))
+      .map((row) => ({ label: CHANNEL[row.key], value: `${row.medianMinutesToHuman} min`, fill: Math.min(100, (row.medianMinutesToHuman! / WAIT_SCALE) * 100), good: good.wait(row.medianMinutesToHuman!) }))
   : [];
 
 /* ---- reference ---- */
@@ -64,6 +65,7 @@ const checks: Bar[] = c.reach.checks.map((check) => ({
   label: REACH_SHORT[check.id],
   value: check.status === 'unconfirmed' ? 'Not confirmed' : `${check.points} / ${check.max}`,
   fill: check.status === 'unconfirmed' ? 0 : (check.points / check.max) * 100,
+  good: good.score(check.points, check.max),
   open: check.status === 'unconfirmed',
 }));
 const checkSources = [...new Set(c.reach.checks.flatMap((check) => check.sources))].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
@@ -360,7 +362,7 @@ const peers: Bar[] = cfpb
                   <Bars
                     title={b.label}
                     rows={[
-                      { label: f.shortName, value: `${b.value} / ${b.scale}`, fill: (b.value / b.scale) * 100 },
+                      { label: f.shortName, value: `${b.value} / ${b.scale}`, fill: (b.value / b.scale) * 100, good: good.score(b.value, b.scale) },
                       ...(b.industryAverage === null ? [] : [{ label: 'Industry average', value: `${b.industryAverage} / ${b.scale}`, fill: (b.industryAverage / b.scale) * 100, quiet: true }]),
                     ]}
                   />

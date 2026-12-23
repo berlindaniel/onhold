@@ -19,7 +19,7 @@ related_targets: ["src/pages/c/[slug].astro","src/pages/report.astro","src/pages
 
 **THESIS:** Onhold is a spec sheet for customer service: the same measures, rows and order for every company, so reading one page teaches all of them. It refuses the review site's star averages and opinion cards, and it refuses explaining itself in prose.
 
-**OWN-WORLD:** White paper, black ink, one yellow for an agent. One rounded signage face for words and figures. Five constructs: measure, bars, label and value list, table, fold. Discs for agent, menu and AI, told apart by shape first. Hatched means not confirmed, dashed frame means synthetic. Green and red only on live line status.
+**OWN-WORLD:** White paper, black ink, one yellow for an agent. One rounded signage face for words and figures. Five constructs: measure, bars, label and value list, table, fold. Discs for agent, menu and AI, told apart by shape first. Hatched means not confirmed, dashed frame means synthetic. Red to green on every bar with a poor and a good end (owner's request, 2026-12-23) and on live line status.
 
 **STORY:** The visitor finds their company in the index, compares Availability, Speed and Quality, sees whether the phone line is open and which agent route is the most direct, and opens the page. There they call or chat from two matching panels, or open the one request they came for. Every fact is keyed to a source.
 

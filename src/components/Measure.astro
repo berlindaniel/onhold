@@ -4,6 +4,7 @@
  * (compact) and at the top of a company page.
  */
 import type { MeasureValue } from '../lib/measures.ts';
+import { tone } from '../lib/scale.ts';
 interface Props {
   value: MeasureValue;
   compact?: boolean;
@@ -16,5 +17,5 @@ const { value: m, compact = false } = Astro.props;
       ? <span class="dim">No data</span>
       : <><span class="num">{m.value}</span> <span class="measure__unit">{m.unit}</span></>}
   </span>
-  <span class="rail" style={`--value:${m.fill}`} aria-hidden="true"></span>
+  <span class="rail" style={`--value:${m.fill};--fill:${tone(m.good)}`} aria-hidden="true"></span>
 </span>

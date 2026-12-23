@@ -6,6 +6,7 @@ import { BACKEND } from '../lib/backend.ts';
 import { REPO_URL, companies, href } from '../lib/data.ts';
 import { CATEGORY, WAY } from '../lib/labels.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
+import { good, tone } from '../lib/scale.ts';
 import { MIN_SCORE_N } from '../lib/scoring.ts';
 
 const list = companies()
@@ -158,7 +159,7 @@ const OUTCOMES = [
                   <span class="row__label" id={`rate-${d.id}-label`}>{CATEGORY[d.id].label}</span>
                   <span class="raterow__ask">{CATEGORY[d.id].measures}</span>
                 </span>
-                <span class="rate">
+                <span class="rate" style={[1, 2, 3, 4, 5].map((n) => `--r${n}:${tone(good.rating(n))}`).join(';')}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <label class="rate__cell">
                       <input type="radio" name={`rate-${d.id}`} value={n} aria-label={`${n} of 5`} />
@@ -660,13 +661,19 @@ const OUTCOMES = [
     background: color-mix(in oklab, var(--ink-3) 45%, var(--paper-3));
     color: var(--ink);
   }
-  .rate__cell:has(~ .rate__cell input:checked) span {
-    background: var(--ink-2);
-    color: var(--paper-0);
+  /* red for 1 to green for 5, the same scale as the bars. White figures on the two dark ends. */
+  .rate:has([value="1"]:checked) { --picked: var(--r1); --on: var(--paper-0); }
+  .rate:has([value="2"]:checked) { --picked: var(--r2); }
+  .rate:has([value="3"]:checked) { --picked: var(--r3); }
+  .rate:has([value="4"]:checked) { --picked: var(--r4); }
+  .rate:has([value="5"]:checked) { --picked: var(--r5); --on: var(--paper-0); }
+  .rate__cell:has(~ .rate__cell input:checked) span,
+  .rate__cell:has(input:checked) span {
+    background: var(--picked);
+    color: var(--on, var(--ink));
   }
   .rate__cell:has(input:checked) span {
-    background: var(--ink);
-    color: var(--paper-0);
+    box-shadow: 0 0 0 2px var(--paper-1), 0 0 0 4px var(--ink);
   }
   .rate__cell:has(input:focus-visible) span {
     outline: 2px solid var(--focus);
