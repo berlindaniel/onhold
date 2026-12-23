@@ -5,7 +5,7 @@
  *   node pipeline/pull-reports.ts [--dry-run]
  *
  * Reports that came from GitHub issues (gh-...) stay as they are. Database reports (db-...) are replaced as a
- * set, so one that is no longer published disappears here too.
+ * set, so one that is no longer published disappears here too. Snapshot days the database does not have are kept.
  */
 import { existsSync, rmSync } from 'node:fs';
 import { ReportsFile, SnapshotsFile, type Report } from './schema.ts';
@@ -43,12 +43,14 @@ for (const slug of companySlugs()) {
     text: r.comment, origin: null,
   }) as Report);
   const list = [...kept, ...pulled].sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
-  const days = snapshotRows.filter((s) => s.company === slug).map((s) => ({
+  const recorded = snapshotRows.filter((s) => s.company === slug).map((s) => ({
     day: s.day, scoringVersion: s.scoring_version, availability: s.availability, automationFirst: s.automation_first, staffedHours: s.staffed_hours,
     reports: s.reports, waitMinutes: s.wait_minutes, quality: s.quality, agentShare: s.agent_share, agentRate: s.agent_rate, resolvedRate: s.resolved_rate,
   }));
+  const earlier = (readJsonIfExists<SnapshotsFile>(paths.snapshots(slug))?.snapshots ?? []).filter((s) => !recorded.some((r) => r.day === s.day));
+  const days = [...earlier, ...recorded].sort((a, b) => a.day.localeCompare(b.day));
   reports += pulled.length;
-  snapshots += days.length;
+  snapshots += recorded.length;
   const reportsFile = ReportsFile.parse({ slug, reports: list });
   const snapshotsFile = SnapshotsFile.parse({ slug, snapshots: days });
   if (dry) continue;

@@ -8,14 +8,14 @@
 import type { Report } from '../../pipeline/schema.ts';
 import type { Company } from './data.ts';
 import { WAIT_SCALE } from './measures.ts';
-import { MIN_SCORE_N, dayWeights, weightedMean, weightedMedian } from './scoring.ts';
+import { MIN_SCORE_DAYS, MIN_SCORE_N, dayWeights, receivedOn, reportDays, weightedMean, weightedMedian } from './scoring.ts';
 
 const DAY = 86_400_000;
 /** Each report figure covers this many days, ending on the day it is plotted. */
 export const WINDOW = 30;
 export const RANGES = [30, 90] as const;
 /** Sample lines only have to show what the graph looks like, so they start earlier than real ones. */
-const SAMPLE_MIN = 3;
+const SAMPLE_MIN = { count: 3, days: 1 };
 const MIN_WAITS = 3;
 
 export interface WindowStats {
@@ -31,11 +31,11 @@ const addDays = (day: string, n: number) => new Date(Date.parse(day) + n * DAY).
 const round = (n: number, digits: number) => Number(`${Math.round(Number(`${n}e${digits}`))}e-${digits}`);
 
 /** Report figures for the 30 days ending on `day`. Keep in step with intake.window_stats() in supabase/migrations. */
-export function windowStats(reports: Report[], day: string, min = MIN_SCORE_N): WindowStats {
+export function windowStats(reports: Report[], day: string, min = { count: MIN_SCORE_N, days: MIN_SCORE_DAYS }): WindowStats {
   const from = addDays(day, 1 - WINDOW);
-  const list = reports.filter((r) => r.date >= from && r.date <= day);
+  const list = reports.filter((r) => r.date >= from && r.date <= day && receivedOn(r) <= day);
   const weights = dayWeights(list);
-  const enough = [...weights.values()].reduce((a, b) => a + b, 0) >= min - 1e-9;
+  const enough = [...weights.values()].reduce((a, b) => a + b, 0) >= min.count - 1e-9 && reportDays(list) >= min.days;
   const waits = list.filter((r) => r.minutesToHuman !== null).map((r) => ({ value: r.minutesToHuman!, weight: weights.get(r)! }));
   const average = (of: (r: Report) => number) => weightedMean(list.map((r) => ({ value: of(r), weight: weights.get(r)! })));
   return {

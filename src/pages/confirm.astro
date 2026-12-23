@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { BACKEND } from '../lib/backend.ts';
 import { companies, href } from '../lib/data.ts';
-import { MIN_SCORE_N } from '../lib/scoring.ts';
+import { MIN_SCORE_DAYS, MIN_SCORE_N } from '../lib/scoring.ts';
 
 const names = Object.fromEntries(companies().map((c) => [c.facts.slug, c.facts.shortName]));
 ---
@@ -13,14 +13,18 @@ const names = Object.fromEntries(companies().map((c) => [c.facts.slug, c.facts.s
       <h1>Report confirmation</h1>
     </header>
 
-    <section class="panel card" data-confirm data-endpoint={BACKEND?.confirm} data-key={BACKEND?.key} data-home={href('/')} data-names={JSON.stringify(names)} aria-live="polite">
+    <section class="panel card" data-confirm data-endpoint={BACKEND?.confirm} data-decline={BACKEND?.decline} data-key={BACKEND?.key} data-home={href('/')} data-names={JSON.stringify(names)} aria-live="polite">
       <div class="state" data-state="ready" hidden>
         <dl class="spec">
           <div><dt>Status</dt><dd>Unconfirmed</dd></div>
-          <div><dt>Next step</dt><dd>Confirm report</dd></div>
+          <div><dt>Report content</dt><dd>In email</dd></div>
+          <div><dt>Next step</dt><dd>Confirm or delete</dd></div>
         </dl>
         <p class="error" data-error role="alert" hidden></p>
-        <button class="btn btn--call" type="button" data-go>Confirm report</button>
+        <div class="actions">
+          <button class="btn btn--call" type="button" data-go>Confirm report</button>
+          <button class="btn btn--quiet" type="button" data-not-mine>Not my report</button>
+        </div>
       </div>
 
       <div class="state" data-state="received" hidden>
@@ -28,7 +32,7 @@ const names = Object.fromEntries(companies().map((c) => [c.facts.slug, c.facts.s
           <div><dt>Status</dt><dd>Confirmed</dd></div>
           <div><dt>Company</dt><dd data-company></dd></div>
           <div><dt>Next step</dt><dd>Privacy and spam check</dd></div>
-          <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} reports</dd></div>
+          <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} reports on {MIN_SCORE_DAYS} days</dd></div>
         </dl>
         <a class="btn btn--call" data-link href={href('/')}>Company page</a>
       </div>
@@ -41,6 +45,13 @@ const names = Object.fromEntries(companies().map((c) => [c.facts.slug, c.facts.s
           <div><dt>Report limit</dt><dd>1 per company per 30 days</dd></div>
         </dl>
         <a class="btn btn--call" data-link href={href('/')}>Company page</a>
+      </div>
+
+      <div class="state" data-state="declined" hidden>
+        <dl class="spec">
+          <div><dt>Status</dt><dd>Report deleted</dd></div>
+          <div><dt>Further email</dt><dd>Blocked for 1 year</dd></div>
+        </dl>
       </div>
 
       <div class="state" data-state="invalid">
@@ -56,7 +67,9 @@ const names = Object.fromEntries(companies().map((c) => [c.facts.slug, c.facts.s
   <script>
     const root = document.querySelector<HTMLElement>('[data-confirm]')!;
     const error = root.querySelector<HTMLElement>('[data-error]')!;
-    const button = root.querySelector<HTMLButtonElement>('[data-go]')!;
+    const confirmButton = root.querySelector<HTMLButtonElement>('[data-go]')!;
+    const declineButton = root.querySelector<HTMLButtonElement>('[data-not-mine]')!;
+    const buttons = [confirmButton, declineButton];
     const token = location.hash.slice(1);
     const show = (state: string) => {
       for (const el of root.querySelectorAll<HTMLElement>('[data-state]')) el.hidden = el.dataset.state !== state;
@@ -65,29 +78,34 @@ const names = Object.fromEntries(companies().map((c) => [c.facts.slug, c.facts.s
 
     if (root.dataset.endpoint && /^[0-9a-f]{64}$/.test(token)) show('ready');
 
-    button.addEventListener('click', async () => {
-      button.disabled = true;
+    async function answer(url: string, done: (response: Response) => Promise<void>) {
+      for (const b of buttons) b.disabled = true;
       error.hidden = true;
       try {
-        const response = await fetch(root.dataset.endpoint!, {
+        const response = await fetch(url, {
           method: 'POST',
           headers: { apikey: root.dataset.key!, 'content-type': 'application/json' },
           body: JSON.stringify({ token }),
           signal: AbortSignal.timeout(15_000),
         });
-        if (response.status === 404) return show('invalid');
-        if (!response.ok) return fail('Server error. Report not confirmed.');
-        const { status, company } = (await response.json()) as { status: string; company: string };
-        const names = JSON.parse(root.dataset.names!) as Record<string, string>;
-        for (const el of root.querySelectorAll('[data-company]')) el.textContent = names[company] ?? company;
-        for (const el of root.querySelectorAll<HTMLAnchorElement>('[data-link]')) el.href = `${root.dataset.home}c/${company}/`;
-        show(status === 'repeat' ? 'repeat' : 'received');
+        if (response.status === 404) show('invalid');
+        else if (!response.ok) fail('Server error. Retry.');
+        else await done(response);
       } catch {
-        fail('Connection failed. Report not confirmed.');
+        fail('Connection failed. Retry.');
       } finally {
-        button.disabled = false;
+        for (const b of buttons) b.disabled = false;
       }
-    });
+    }
+
+    confirmButton.addEventListener('click', () => answer(root.dataset.endpoint!, async (response) => {
+      const { status, company } = (await response.json()) as { status: string; company: string };
+      const names = JSON.parse(root.dataset.names!) as Record<string, string>;
+      for (const el of root.querySelectorAll('[data-company]')) el.textContent = names[company] ?? company;
+      for (const el of root.querySelectorAll<HTMLAnchorElement>('[data-link]')) el.href = `${root.dataset.home}c/${company}/`;
+      show(status === 'repeat' ? 'repeat' : 'received');
+    }));
+    declineButton.addEventListener('click', () => answer(root.dataset.decline!, async () => show('declined')));
   </script>
 </Base>
 
@@ -109,6 +127,11 @@ const names = Object.fromEntries(companies().map((c) => [c.facts.slug, c.facts.s
   }
   .state .spec {
     width: 100%;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
   }
   .error {
     padding: 14px 20px;

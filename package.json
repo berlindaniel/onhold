@@ -21,6 +21,8 @@
     "snapshot": "node pipeline/snapshot.ts",
     "review-reports": "node pipeline/review-reports.ts",
     "pull-reports": "node pipeline/pull-reports.ts",
+    "check-backend": "node pipeline/check-backend.ts",
+    "test": "node --test pipeline/test/issue-flags.test.ts",
     "test:backend": "node --test pipeline/test/backend.test.ts"
   },
   "engines": {

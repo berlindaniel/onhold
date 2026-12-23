@@ -1,0 +1,92 @@
+---
+/** What a report leaves behind. Keep in step with supabase/migrations and supabase/functions/submit-report. */
+import Base from '../layouts/Base.astro';
+import { BACKEND } from '../lib/backend.ts';
+import { REPO_URL } from '../lib/data.ts';
+---
+<Base title="Privacy | Onhold" description="Data stored by Onhold. Purpose. Retention. Third parties.">
+  <div class="wrap page">
+    <header class="pagehead">
+      <h1>Privacy</h1>
+    </header>
+
+    <div class="sections">
+      <section aria-labelledby="visit-title">
+        <h2 id="visit-title">Site visit</h2>
+        <dl class="spec panel">
+          <div><dt>Account</dt><dd>None</dd></div>
+          <div><dt>Advertising</dt><dd>None</dd></div>
+          <div><dt>Analytics</dt><dd>None</dd></div>
+          <div><dt>Host</dt><dd>GitHub Pages (network address in host logs)</dd></div>
+        </dl>
+      </section>
+
+      {BACKEND ? (
+        <>
+          <section aria-labelledby="public-title">
+            <h2 id="public-title">Public report data</h2>
+            <dl class="spec panel">
+              <div><dt>Content</dt><dd>All report form fields except email</dd></div>
+              <div><dt>Publication</dt><dd>After email confirmation and review</dd></div>
+              <div><dt>Retention</dt><dd>No limit</dd></div>
+              <div><dt>Unconfirmed report</dt><dd>Deleted after 48 hours</dd></div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="private-title">
+            <h2 id="private-title">Private report data</h2>
+            <dl class="spec panel">
+              <div><dt>Email address</dt><dd>Confirmation link only. Stored as keyed hash for 90 days.</dd></div>
+              <div><dt>Email domain</dt><dd>Fake report check. Stored as keyed hash for 90 days.</dd></div>
+              <div><dt>Not my report</dt><dd>Email block. Stored as keyed hash for 1 year.</dd></div>
+              <div><dt>Network address</dt><dd>Rate limit and fake report check. Stored as salted hash for 90 days. Salt deleted after 3 days.</dd></div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="services-title">
+            <h2 id="services-title">Services</h2>
+            <dl class="spec panel">
+              <div><dt>Database</dt><dd>Supabase</dd></div>
+              <div><dt>Bot test</dt><dd>Cloudflare Turnstile (report form only)</dd></div>
+              <div><dt>Email delivery</dt><dd>Resend (address and message in service logs)</dd></div>
+            </dl>
+          </section>
+        </>
+      ) : (
+        <section aria-labelledby="public-title">
+          <h2 id="public-title">Report data</h2>
+          <dl class="spec panel">
+            <div><dt>Submission</dt><dd>Public GitHub issue with GitHub account name</dd></div>
+            <div><dt>Storage by Onhold</dt><dd>Report form fields and issue link</dd></div>
+            <div><dt>Retention</dt><dd>No limit</dd></div>
+          </dl>
+        </section>
+      )}
+
+      <section aria-labelledby="request-title">
+        <h2 id="request-title">Deletion request</h2>
+        <dl class="spec panel">
+          <div><dt>Method</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Public GitHub issue</a></dd></div>
+          <div><dt>Required</dt><dd>Company + contact date. No private data.</dd></div>
+        </dl>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .page {
+    padding-bottom: var(--s-8);
+  }
+  .sections {
+    display: grid;
+    gap: var(--s-7);
+    max-width: 740px;
+  }
+  .sections h2 {
+    margin-bottom: var(--s-4);
+  }
+  .sections .panel {
+    padding: var(--s-5) var(--s-6);
+  }
+</style>

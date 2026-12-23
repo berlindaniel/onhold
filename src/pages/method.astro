@@ -8,7 +8,7 @@ import { ROUTE_TIERS, STAFFED_SHOWN } from '../lib/guide.ts';
 import { CATEGORY, METHOD, WAY } from '../lib/labels.ts';
 import { MEASURES, WAIT_SCALE } from '../lib/measures.ts';
 import { RANGES, SERIES, WINDOW } from '../lib/trend.ts';
-import { DAY_CAP, MIN_REQUEST_N, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
+import { DAY_CAP, MIN_REQUEST_N, MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 
 const all = companies();
@@ -154,7 +154,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
               <div><dt>Rating scale</dt><dd>1 = poor. 5 = excellent.</dd></div>
               <div><dt>Quality value</dt><dd>Mean of Overall ratings</dd></div>
               <div><dt>Speed value</dt><dd>Median minutes to agent. Bar limit {WAIT_SCALE} minutes.</dd></div>
-              <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} counted reports</dd></div>
+              <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} counted reports on {MIN_SCORE_DAYS} days</dd></div>
               <div><dt>Daily limit</dt><dd>{DAY_CAP} full-weight reports per company. Shared weight above limit.</dd></div>
               <div><dt>Channel value minimum</dt><dd>{MIN_REQUEST_N} reports</dd></div>
               <div><dt>Access methods recorded</dt><dd>{REACHED_BY.map((way) => <span class="line">{WAY[way.id]}</span>)}</dd></div>
@@ -164,7 +164,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
                   <div><dt>Bot test</dt><dd>Cloudflare Turnstile</dd></div>
                   <div><dt>Email confirmation</dt><dd>Required within 48 hours</dd></div>
                   <div><dt>Report limit</dt><dd>1 per person per company per 30 days</dd></div>
-                  <div><dt>Manual check triggers</dt><dd><span class="line">Report burst</span><span class="line">Copied comment</span><span class="line">Shared network</span><span class="line">Identical extreme scores</span><span class="line">Disposable email</span></dd></div>
+                  <div><dt>Manual check triggers</dt><dd><span class="line">Report burst</span><span class="line">Rising volume</span><span class="line">Copied comment</span><span class="line">Shared network</span><span class="line">Identical extreme scores</span><span class="line">Unmatched scores</span><span class="line">Unusual wait</span><span class="line">Disposable or alias email</span><span class="line">Shared email domain</span><span class="line">Listed company email</span><span class="line">Earlier rejected report</span></dd></div>
                   <div><dt>Identity data</dt><dd>None in reports. Email and network address as keyed hashes. Deleted after 90 days.</dd></div>
                 </>
               )}
@@ -183,7 +183,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
                 <div><dt>Distribution</dt><dd>Same for all companies. Company differences = random noise.</dd></div>
                 <div><dt>Marking</dt><dd>SAMPLE tag or dashed frame. Grey figures.</dd></div>
                 <div><dt>Sorting by sample value</dt><dd>Disabled on index</dd></div>
-                <div><dt>Removal</dt><dd>{MIN_SCORE_N} counted reports per company</dd></div>
+                <div><dt>Removal</dt><dd>{MIN_SCORE_N} counted reports on {MIN_SCORE_DAYS} days per company</dd></div>
                 <div><dt>Generator</dt><dd><a href={`${REPO_URL}/blob/main/pipeline/make-sample-reports.ts`}>Source code</a></dd></div>
               </dl>
             </Fold>

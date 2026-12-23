@@ -18,5 +18,5 @@ function check(address: string, publicKey: string) {
 if (url && key) check(url, key);
 
 export const BACKEND = url && key && siteKey
-  ? { submit: `${url}/functions/v1/submit-report`, confirm: `${url}/rest/v1/rpc/confirm_report`, key, siteKey }
+  ? { submit: `${url}/functions/v1/submit-report`, confirm: `${url}/rest/v1/rpc/confirm_report`, decline: `${url}/rest/v1/rpc/decline_report`, key, siteKey }
   : null;

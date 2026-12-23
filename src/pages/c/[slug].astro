@@ -14,7 +14,7 @@ import { STAFFED_SHOWN, personRoutes } from '../../lib/guide.ts';
 import { hoursLines, type Hours } from '../../lib/hours.ts';
 import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, METHOD, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
 import { MEASURES, WAIT_SCALE, measures } from '../../lib/measures.ts';
-import { MIN_SCORE_N, REACH_SHORT } from '../../lib/scoring.ts';
+import { MIN_SCORE_DAYS, MIN_SCORE_N, REACH_SHORT } from '../../lib/scoring.ts';
 import { RANGES, SERIES, WINDOW, trend } from '../../lib/trend.ts';
 
 export function getStaticPaths() {
@@ -248,6 +248,7 @@ const peers: Bar[] = cfpb
             {sample && (
               <p class="samplenote">
                 <span>Real reports {c.real.counted} / {MIN_SCORE_N} minimum</span>
+                <span>Report days {c.real.days} / {MIN_SCORE_DAYS} minimum</span>
                 <span>Synthetic data</span>
                 <span>Same distribution for all companies</span>
                 <a href={href('/method/#sample')}>Sample data spec</a>
