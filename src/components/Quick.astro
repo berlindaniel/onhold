@@ -7,6 +7,8 @@ import type { CompanyFile } from '../../pipeline/schema.ts';
 import Glyph from './Glyph.astro';
 import Icon from './Icon.astro';
 import LineStatus from './LineStatus.astro';
+import MenuRow from './MenuRow.astro';
+import Select from './Select.astro';
 import { chatOptions, type Journey } from '../lib/guide.ts';
 import type { Hours } from '../lib/hours.ts';
 import { DOOR, METHOD } from '../lib/labels.ts';
@@ -21,7 +23,6 @@ const lines = [...f.phones].sort((a, b) => Number(b.primary) - Number(a.primary)
 const primary = lines.find((p) => p.primary) ?? null;
 const chats = chatOptions(f);
 const ready = prompts(f);
-const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefined);
 ---
 <nav class="quick" aria-label="Contact and guides" data-quick>
   {primary && (
@@ -30,14 +31,11 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
       {lines.length > 1 && (
         <details class="menu" name="quick">
           <summary class="btn btn--call" aria-label="All phone numbers"><span class="menu__sign"><Icon name="down" /></span></summary>
-          <div class="menu__panel">
+          <div class="menu-panel menu__panel">
             <p class="menu__title">Phone</p>
-            <ul class="picks">
+            <ul class="menu-rows">
               {lines.map((line) => (
-                <li><a class="pick" href={`tel:${line.number}`}>
-                  <span class="pick__name">{line.label} <span class="pick__detail">{line.display}</span></span>
-                  <LineStatus hours={line.hours as Hours} />
-                </a></li>
+                <li><MenuRow name={line.label} detail={line.display} href={`tel:${line.number}`}><LineStatus hours={line.hours as Hours} /></MenuRow></li>
               ))}
             </ul>
           </div>
@@ -49,26 +47,21 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
   <div class="quick__item">
     <details class="menu" name="quick">
       <summary class="btn btn--quiet"><Icon name="chat" /> Chat <span class="menu__sign"><Icon name="down" /></span></summary>
-      <div class:list={['menu__panel', chats.length > 0 && 'menu__panel--wide']}>
+      <div class:list={['menu-panel', 'menu__panel', chats.length > 0 && 'menu__panel--wide']}>
         {chats.length > 0 && (
           <div>
             <p class="menu__title">{f.shortName} chat</p>
-            <ul class="picks">
+            <ul class="menu-rows">
               {chats.map((chat) => (
-                <li><a class="pick" href={chat.href} rel={outside(chat.href)}>
-                  <span class="pick__name">{chat.label} <span class="pick__detail">{chat.detail}</span></span>
-                  <Glyph kind={chat.door} label={DOOR[chat.door]} text small />
-                </a></li>
+                <li><MenuRow name={chat.label} detail={chat.detail} href={chat.href}><Glyph kind={chat.door} label={DOOR[chat.door]} text small /></MenuRow></li>
               ))}
             </ul>
           </div>
         )}
         <div class="ask" data-ask>
           <p class="menu__title">AI agent prompt</p>
-          <label class="ask__label" for="ask-request">Request</label>
-          <select class="field" id="ask-request" data-request>
-            {ready.map((p) => <option value={p.text}>{p.label}</option>)}
-          </select>
+          <label class="ask__label" for="ask-request" id="ask-request-label">Request</label>
+          <Select id="ask-request" labelledby="ask-request-label" options={ready.map((p) => ({ value: p.text, label: p.label }))} data-request />
           <label class="ask__label" for="ask-prompt">Prompt</label>
           <textarea class="field" id="ask-prompt" rows="6" spellcheck="false" data-prompt>{ready[0].text}</textarea>
           <div class="ask__agents">
@@ -86,14 +79,11 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
   <div class="quick__item">
     <details class="menu" name="quick">
       <summary class="btn btn--quiet">Guides <span class="menu__sign"><Icon name="down" /></span></summary>
-      <div class="menu__panel">
+      <div class="menu-panel menu__panel">
         <p class="menu__title">Guides</p>
-        <ul class="picks">
+        <ul class="menu-rows">
           {guides.map((guide) => (
-            <li><a class="pick" href={`#${guide.id}`}>
-              <span class="pick__name">{guide.title}</span>
-              <Glyph kind={METHOD[guide.method].kind} label={METHOD[guide.method].label} text small />
-            </a></li>
+            <li><MenuRow name={guide.title} href={`#${guide.id}`}><Glyph kind={METHOD[guide.method].kind} label={METHOD[guide.method].label} text small /></MenuRow></li>
           ))}
         </ul>
       </div>
@@ -111,7 +101,7 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
   document.addEventListener('pointerdown', (event) => { if (!(event.target as Element).closest('.menu')) close(); });
   document.addEventListener('keydown', (event) => {
     const open = menus.find((menu) => menu.open);
-    if (event.key !== 'Escape' || !open) return;
+    if (event.key !== 'Escape' || event.defaultPrevented || !open) return;
     close();
     open.querySelector('summary')!.focus();
   });
@@ -120,7 +110,7 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
     menu.addEventListener('focusout', (event) => {
       if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false;
     });
-    menu.addEventListener('click', (event) => { if ((event.target as Element).closest('.pick')) menu.open = false; });
+    menu.addEventListener('click', (event) => { if ((event.target as Element).closest('a.menu-row')) menu.open = false; });
   }
 
   const ask = quick.querySelector<HTMLElement>('[data-ask]')!;
@@ -198,15 +188,8 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
     rotate: 180deg;
   }
   .menu__panel {
-    position: absolute;
-    top: calc(100% + 10px);
     right: 0;
     width: 440px;
-    padding: var(--s-4);
-    border: 2px solid var(--ink);
-    border-radius: var(--r-panel);
-    background: var(--paper-0);
-    animation: menu-open 300ms var(--ease-out);
   }
   .menu__panel--wide {
     display: grid;
@@ -214,67 +197,27 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
     gap: var(--s-5);
     width: 820px;
   }
-  @keyframes menu-open {
-    from { clip-path: inset(0 0 100% 0 round 32px); translate: 0 -8px; }
-    to { clip-path: inset(0 0 0 0 round 32px); translate: 0 0; }
-  }
   .menu__title {
-    padding: 4px 12px 10px;
+    padding: 10px 12px;
     font-size: var(--t-lead);
     font-weight: 800;
   }
-  .picks {
-    display: grid;
-    gap: 2px;
-  }
-  .pick {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: 56px;
-    padding: 8px 12px;
-    border-radius: var(--r-well);
-    color: var(--ink);
-    font-size: var(--t-small);
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .pick:hover {
-    background: var(--paper-1);
-  }
-  .pick__name {
-    min-width: 0;
-    line-height: 1.35;
-  }
-  .pick__detail {
-    display: block;
-    color: var(--ink-3);
-    font-weight: 500;
-    overflow-wrap: anywhere;
-  }
-  .pick :global(.door),
-  .pick :global(.line-status) {
-    flex: none;
-  }
-  .pick :global(.status-detail) {
-    display: none;
-  }
-
   .ask {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 12px 12px;
     align-content: start;
     gap: 8px;
   }
   .ask .menu__title {
-    padding: 4px 0 2px;
+    padding: 10px 0 2px;
   }
   .ask__label {
     color: var(--ink-3);
     font-size: var(--t-small);
     font-weight: 700;
   }
-  .ask .field {
+  .ask :global(.field) {
     font-size: var(--t-small);
   }
   .ask__agents {
@@ -324,12 +267,8 @@ const outside = (url: string) => (url.startsWith('http') ? 'noopener' : undefine
     .quick__item--call {
       flex-basis: 100%;
     }
-    .menu__panel {
-      padding: var(--s-3);
-      border-radius: var(--r-row);
-    }
     /* iOS zooms the page into smaller fields */
-    .ask .field {
+    .ask :global(.field) {
       font-size: 1rem;
     }
     .ask__agents {

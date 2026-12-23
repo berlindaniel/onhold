@@ -1,0 +1,19 @@
+---
+/** One row of any menu on the site: logo or nothing, name over detail, one status at the end. Styles: "menus" in global.css. */
+import Logo from './Logo.astro';
+interface Props {
+  name: string;
+  detail?: string | null;
+  /** slug of a company whose logo leads the row */
+  logo?: string;
+  /** a row with a link goes there; without one it is a choice in a list */
+  href?: string;
+}
+const { name, detail, logo, href, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag class="menu-row" href={href} rel={href?.startsWith('http') ? 'noopener' : undefined} {...rest}>
+  {logo && <Logo slug={logo} name={name} lazy />}
+  <span class="menu-row__name">{name}{detail && <span class="menu-row__detail">{detail}</span>}</span>
+  <slot />
+</Tag>

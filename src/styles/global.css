@@ -327,12 +327,13 @@ input, textarea {
   }
 }
 
-@media (max-width: 360px) {
+@media (max-width: 400px) {
   .nav {
     gap: 0;
   }
   .nav a {
-    padding-inline: 10px;
+    padding-inline: 8px;
+    font-size: var(--t-micro);
   }
 }
 
@@ -415,6 +416,14 @@ input, textarea {
   padding: 0 18px;
   font-size: var(--t-small);
 }
+/* the way forward in a set of steps */
+.btn--go {
+  background: var(--ink);
+  color: var(--paper-0);
+}
+.btn--go:hover {
+  background: var(--ink-2);
+}
 .btn[disabled],
 .btn[aria-disabled="true"] {
   opacity: 0.45;
@@ -473,6 +482,46 @@ input, textarea {
 .glyph--small svg {
   width: 16px;
   height: 16px;
+}
+
+/* ---------- the number of a step: ringed, filled when current, ticked when passed ---------- */
+
+.stepdisc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--edge);
+  border-radius: 50%;
+  background: var(--paper-0);
+  font-size: var(--t-body);
+  font-weight: 800;
+  letter-spacing: 0;
+  line-height: 1;
+  transition: background-color 240ms var(--ease-out), color 240ms var(--ease-out);
+}
+.stepdisc > * {
+  grid-area: 1 / 1;
+}
+.stepdisc svg {
+  width: 22px;
+  height: 22px;
+  opacity: 0;
+}
+[aria-current="step"] > .stepdisc {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-0);
+}
+[data-passed]:not([aria-current]) > .stepdisc {
+  border-color: var(--ink);
+}
+[data-passed]:not([aria-current]) > .stepdisc span {
+  opacity: 0;
+}
+[data-passed]:not([aria-current]) > .stepdisc svg {
+  opacity: 1;
 }
 
 .door {
@@ -654,6 +703,89 @@ select.field {
   background-repeat: no-repeat;
   background-position: right 16px center;
   background-size: 20px;
+}
+
+/* ---------- menus: company search, quick buttons and every select ---------- */
+
+.menu-panel {
+  position: absolute;
+  z-index: 4;
+  top: calc(100% + 10px);
+  width: 100%;
+  padding: 8px;
+  border: 2px solid var(--ink);
+  border-radius: var(--r-row);
+  background: var(--paper-0);
+  animation: menu-open 300ms var(--ease-out);
+}
+.menu-panel[hidden] {
+  display: none;
+}
+@keyframes menu-open {
+  from { clip-path: inset(0 0 100% 0 round 24px); translate: 0 -8px; }
+  to { clip-path: inset(0 0 0 0 round 24px); translate: 0 0; }
+}
+.menu-rows {
+  display: grid;
+  gap: 2px;
+}
+.menu-rows[role="listbox"] {
+  max-height: min(420px, 60vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.menu-rows > [hidden] {
+  display: none;
+}
+.menu-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  padding: 6px 12px;
+  border-radius: 14px;
+  color: var(--ink);
+  font-size: var(--t-small);
+  font-weight: 700;
+  line-height: 1.35;
+  text-decoration: none;
+  cursor: pointer;
+}
+.menu-rows:not([role="listbox"]) .menu-row:hover,
+[data-active] > .menu-row {
+  background: var(--paper-2);
+}
+.menu-row .logo {
+  --tall: 26px;
+  --wide: 40px;
+}
+.menu-row__name {
+  flex: 1;
+  min-width: 0;
+}
+.menu-row__detail {
+  display: block;
+  color: var(--ink-3);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.menu-row > :is(.door, .line-status) {
+  flex: none;
+}
+.menu-row .status-detail {
+  display: none;
+}
+.menu-row__tick {
+  display: none;
+  flex: none;
+}
+.menu-row__tick svg {
+  width: 20px;
+  height: 20px;
+}
+[aria-selected="true"] > .menu-row .menu-row__tick {
+  display: inline-flex;
 }
 
 /* ---------- sortable column headings ---------- */
@@ -1151,9 +1283,6 @@ th[aria-sort="descending"] .sorthead::after {
 /* ---------- between pages ---------- */
 
 /* An index row and a company page hold the same parts, so the parts travel (names: Travel.astro). */
-@view-transition {
-  navigation: auto;
-}
 @keyframes read {
   from { transform: translateX(-101%); }
 }

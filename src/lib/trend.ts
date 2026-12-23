@@ -131,12 +131,17 @@ export function joins(days: TrendDay[], s: Series): string {
   return known.slice(1).map((to, k) => (to.i - known[k].i > 1 ? `M${known[k].i} ${known[k].y}L${to.i} ${to.y}` : '')).join('');
 }
 
-/** The number above a graph: the mean of the daily values in the range, or the last recorded value when the range has none. */
-export function summary(days: TrendDay[], s: Series, range: (typeof RANGES)[number]): { value: string; note: string } | null {
+/** The mean of the daily values in the range, or the last recorded value when the range has none. */
+export function average(days: TrendDay[], s: Series, range: (typeof RANGES)[number]): { value: number; note: string } | null {
   const known = days.slice(-1 - range.span).map((d) => d.values[s.id]).filter((v) => v !== null);
-  if (known.length) return { value: s.value(known.reduce((a, b) => a + b, 0) / known.length), note: `${range.id} average` };
+  if (known.length) return { value: known.reduce((a, b) => a + b, 0) / known.length, note: `${range.id} average` };
   const last = days.findLast((d) => d.values[s.id] !== null);
-  return last ? { value: s.value(last.values[s.id]!), note: `Last ${last.day}` } : null;
+  return last ? { value: last.values[s.id]!, note: `Last ${last.day}` } : null;
+}
+/** The number above a graph, as shown. */
+export function summary(days: TrendDay[], s: Series, range: (typeof RANGES)[number]): { value: string; note: string } | null {
+  const top = average(days, s, range);
+  return top && { value: s.value(top.value), note: top.note };
 }
 
 export interface Change {

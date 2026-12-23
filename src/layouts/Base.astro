@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import Logo from '../components/Logo.astro';
+import MenuRow from '../components/MenuRow.astro';
 import Travel from '../components/Travel.astro';
 import { INDUSTRIES, REPO_URL, companies, formatDate, href } from '../lib/data.ts';
 
@@ -46,21 +46,18 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
         </a>
         <nav class="nav" aria-label="Main">
           <a href={href('/')} aria-current={current === 'companies' ? 'page' : undefined}>Companies</a>
-          <a href={href('/method/')} aria-current={current === 'method' ? 'page' : undefined}>Method</a>
+          <a href={href('/method/')} aria-current={current === 'method' ? 'page' : undefined}>Our Methods</a>
           <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>Report form</a>
         </nav>
         <form class="jump topbar__action" role="search" data-jump>
           <label class="visually-hidden" for="jump-input">Company name</label>
           <span class="jump__icon"><Icon name="search" /></span>
           <input class="field jump__input" id="jump-input" type="search" name="q" placeholder="Company name" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jump-list" />
-          <div class="jump__panel" data-jump-panel hidden>
-            <ul id="jump-list" role="listbox" aria-label="Companies">
+          <div class="menu-panel jump__panel" data-jump-panel hidden>
+            <ul class="menu-rows" id="jump-list" role="listbox" aria-label="Companies">
               {targets.map(({ facts }) => (
                 <li role="option" id={`jump-${facts.slug}`} aria-selected="false" data-name={`${facts.shortName} ${facts.name}`.toLowerCase()}>
-                  <a href={href(`/c/${facts.slug}/`)} tabindex="-1">
-                    <Logo slug={facts.slug} name={facts.shortName} lazy />
-                    <span>{facts.shortName} <span class="jump__industry">{INDUSTRIES[facts.industry].label}</span></span>
-                  </a>
+                  <MenuRow name={facts.shortName} detail={INDUSTRIES[facts.industry].label} logo={facts.slug} href={href(`/c/${facts.slug}/`)} tabindex="-1" />
                 </li>
               ))}
             </ul>
@@ -82,7 +79,7 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
           {latestCheck && <div><dt>Data checked</dt><dd>{formatDate(latestCheck)}</dd></div>}
         </dl>
         <ul class="footer__links">
-          <li><a href={href('/method/')}>Method</a></li>
+          <li><a href={href('/method/')}>Our Methods</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
           <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Data correction</a></li>
           <li><a href={REPO_URL}>Source data</a></li>
@@ -144,65 +141,12 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314130f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 7 10 10m0-10L7 17'/%3E%3C/svg%3E") center / 20px;
     cursor: pointer;
   }
-  /* the same menu as the quick buttons of a company page */
   .jump__panel {
-    position: absolute;
-    top: calc(100% + 10px);
     right: 0;
     width: max(100%, min(300px, 100vw - 40px));
-    overflow: hidden;
-    border: 2px solid var(--ink);
-    border-radius: var(--r-row);
-    background: var(--paper-0);
-    animation: jump-open 300ms var(--ease-out);
-  }
-  .jump__panel[hidden] {
-    display: none;
-  }
-  @keyframes jump-open {
-    from { clip-path: inset(0 0 100% 0 round 24px); translate: 0 -8px; }
-    to { clip-path: inset(0 0 0 0 round 24px); translate: 0 0; }
-  }
-  .jump__panel ul {
-    display: grid;
-    gap: 2px;
-    max-height: min(436px, 60vh);
-    padding: 8px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-  }
-  .jump__panel li[hidden] {
-    display: none;
-  }
-  .jump__panel a {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    min-height: 56px;
-    padding: 6px 12px;
-    border-radius: var(--r-well);
-    color: var(--ink);
-    font-size: var(--t-small);
-    font-weight: 700;
-    line-height: 1.35;
-    text-decoration: none;
-  }
-  .jump__panel a:hover,
-  .jump__panel [aria-selected="true"] a {
-    background: var(--paper-2);
-  }
-  .jump__panel :global(.logo) {
-    --tall: 26px;
-    --wide: 40px;
-  }
-  .jump__industry {
-    display: block;
-    color: var(--ink-3);
-    font-weight: 500;
   }
   .jump__none {
-    padding: 20px;
+    padding: 14px 12px;
     color: var(--ink-2);
     font-size: var(--t-small);
     font-weight: 700;
