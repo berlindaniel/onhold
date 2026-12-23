@@ -1,0 +1,18 @@
+---
+/** Live status with the published hours beneath. Hours the status already states are not repeated. */
+import LineStatus from './LineStatus.astro';
+import { hoursLines, type Hours } from '../lib/hours.ts';
+interface Props {
+  hours: Hours;
+}
+const { hours } = Astro.props;
+const lines = hours.kind === 'always' || hours.kind === 'unknown' ? [] : hoursLines(hours);
+---
+<span class="openhours"><LineStatus hours={hours} />{lines.map((line) => <span class="openhours__line">{line}</span>)}</span>
+
+<style>
+  .openhours__line {
+    display: block;
+    margin-top: 4px;
+  }
+</style>

@@ -39,6 +39,6 @@ export function prompts(f: CompanyFile): { label: string; text: string }[] {
         ...(phone ? [`- Phone: ${phone.display}`] : []),
       ]),
     })),
-    { label: 'Agent contact', text: build('Reach a human agent', routes) },
+    { label: 'Reach a human', text: build('Reach a human agent', routes) },
   ];
 }

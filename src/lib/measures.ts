@@ -17,8 +17,8 @@ export interface MeasureValue {
 export const WAIT_SCALE = 60;
 
 export const MEASURES = [
-  { id: 'availability', label: 'Availability', definition: 'Documented agent access and staffed hours', scale: '0–100', better: 'Higher', origin: 'Cited sources' },
-  { id: 'speed', label: 'Speed', definition: 'Median wait for agent (all reports)', scale: 'Minutes', better: 'Lower', origin: 'Customer reports' },
+  { id: 'availability', label: 'Availability', definition: 'Documented human access and staffed hours', scale: '0–100', better: 'Higher', origin: 'Cited sources' },
+  { id: 'speed', label: 'Speed', definition: 'Median wait for human (all reports)', scale: 'Minutes', better: 'Lower', origin: 'Customer reports' },
   { id: 'quality', label: 'Quality', definition: 'Mean customer rating (all reports)', scale: '1–5', better: 'Higher', origin: 'Customer reports' },
 ] as const;
 

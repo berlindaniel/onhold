@@ -10,7 +10,7 @@ const { value } = Astro.props;
 const NAME = { up: 'Up', down: 'Down', flat: 'Level' } as const;
 ---
 {value && ('from' in value ? (
-  <p class="change"><span class="change__span">First monthly change {value.from}</span></p>
+  <p class="change"><span class="change__span">Monthly change from {value.from}</span></p>
 ) : (
   <p class="change">
     <span class="change__disc" data-direction={value.direction} style={value.direction === 'flat' ? undefined : `--tone:${tone(value.better ? 100 : 0)}`}>

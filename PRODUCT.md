@@ -54,7 +54,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 - Public GitHub repo; GitHub Pages hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.
 - Launch decision (owner): the reports layer is seeded with synthetic sample reports so the interface is populated. Every sample report and every figure derived from one is labeled SAMPLE, is generated from one shared random distribution so it says nothing about any company, and never feeds the objective scores. Sample data lives apart from real reports and is removed once real ones arrive.
-- Terminology on the site: **Availability** (documented agent access and staffed hours, 0 to 100; called `reach` in code and data), **First response** (what answers first on each channel: agent, menu or AI; `frontDoor` in code), **Agent** (a human), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
+- Terminology on the site: **Availability** (documented human access and staffed hours, 0 to 100; called `reach` in code and data), **Answered by** (what answers first on each channel: human, menu or AI; `frontDoor` in code), **Human** (a person at the company; "agent" alone is not used, since visitors read it as AI), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
 - Undecided: long-term backend for ratings, moderation policy at scale, company right-of-reply workflow beyond GitHub issues, coverage beyond the US.
 
 ## Brand Commitments

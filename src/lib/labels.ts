@@ -20,14 +20,14 @@ export const OUTCOME: Record<Report['outcome'], string> = {
 };
 export const OUTCOME_ORDER: Report['outcome'][] = ['resolved', 'partial', 'unresolved'];
 
-/** First response on a channel. */
-export const DOOR = { person: 'Agent', menu: 'Menu', ai: 'AI', unknown: 'Not confirmed', none: 'No channel' } as const;
+/** Who or what answers a channel first. */
+export const DOOR = { person: 'Human', menu: 'Menu', ai: 'AI', unknown: 'Not confirmed', none: 'No channel' } as const;
 
 /** How a request gets done. */
 export const METHOD = {
   online: { kind: 'yes', label: 'Online' },
-  mixed: { kind: 'partial', label: 'Online + agent' },
-  contact: { kind: 'person', label: 'Agent' },
+  mixed: { kind: 'partial', label: 'Online + human' },
+  contact: { kind: 'person', label: 'Human' },
   unknown: { kind: 'unknown', label: 'Not confirmed' },
 } as const satisfies Record<CompanyFile['tasks'][number]['path'], { kind: string; label: string }>;
 
@@ -39,10 +39,10 @@ export const CHANNEL_TYPE: Record<CompanyFile['channels'][number]['type'], strin
 /** Shown names for the rating categories. The schema labels stay as they are: the issue ingester matches on them. */
 export const CATEGORY: Record<RatingDimension, { label: string; measures: string }> = {
   overall: { label: 'Overall', measures: 'Total experience' },
-  access: { label: 'Access', measures: 'Contact with correct agent or tool' },
+  access: { label: 'Access', measures: 'Contact with right person or tool' },
   speed: { label: 'Speed', measures: 'Time from first contact to answer' },
   resolution: { label: 'Result', measures: 'Result against request' },
-  people: { label: 'Agent', measures: 'Agent performance' },
+  people: { label: 'Human help', measures: 'Human performance' },
   automation: { label: 'Automation', measures: 'Menu or bot performance' },
 };
 export const WAY: Record<ReachedBy, string> = {

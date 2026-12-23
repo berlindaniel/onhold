@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Fold from '../components/Fold.astro';
 import Glyph from '../components/Glyph.astro';
 import Icon from '../components/Icon.astro';
 import { BACKEND } from '../lib/backend.ts';
@@ -7,7 +8,6 @@ import { REPO_URL, companies, href } from '../lib/data.ts';
 import { CATEGORY, WAY } from '../lib/labels.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 import { good, tone } from '../lib/scale.ts';
-import { MIN_SCORE_N } from '../lib/scoring.ts';
 
 const list = companies()
   .map((c) => ({ slug: c.facts.slug, name: c.facts.shortName }))
@@ -72,10 +72,6 @@ const OUTCOMES = [
             <input class="field field--short" id="date" name="date" type="date" required />
           </label>
 
-          <label class="row" for="time">
-            <span class="row__label">Start time <span class="dim">(optional)</span></span>
-            <input class="field field--short" id="time" name="time" type="time" />
-          </label>
         </fieldset>
 
         <fieldset class="group">
@@ -95,7 +91,7 @@ const OUTCOMES = [
           </div>
 
           <div class="row" role="radiogroup" aria-labelledby="reached-label">
-            <span class="row__label" id="reached-label">Agent reached</span>
+            <span class="row__label" id="reached-label">Human reached</span>
             <div class="chips">
               <label class="chip"><input type="radio" name="reached" value="yes" required /><span>Yes</span></label>
               <label class="chip"><input type="radio" name="reached" value="no" required /><span>No</span></label>
@@ -103,7 +99,7 @@ const OUTCOMES = [
           </div>
 
           <label class="row" for="minutes" data-minutes-row hidden>
-            <span class="row__label">Wait for agent (minutes)</span>
+            <span class="row__label">Wait for human (minutes)</span>
             <input class="field field--short" id="minutes" name="minutes" type="number" inputmode="numeric" min="0" max="1440" placeholder="12" />
           </label>
 
@@ -131,21 +127,6 @@ const OUTCOMES = [
               ))}
             </div>
           </div>
-
-          <label class="row" for="contacts">
-            <span class="row__label">Total contacts</span>
-            <input class="field field--short" id="contacts" name="contacts" type="number" inputmode="numeric" min="1" max="50" value="1" required />
-          </label>
-
-          <label class="row" for="totalMinutes">
-            <span class="row__label">Total time (minutes) <span class="dim">(optional)</span></span>
-            <input class="field field--short" id="totalMinutes" name="totalMinutes" type="number" inputmode="numeric" min="0" max="10080" />
-          </label>
-
-          <label class="row" for="cost">
-            <span class="row__label">Fees paid (USD) <span class="dim">(optional)</span></span>
-            <input class="field field--short" id="cost" name="cost" type="number" inputmode="decimal" min="0" max="100000" step="0.01" />
-          </label>
 
         </fieldset>
 
@@ -178,6 +159,31 @@ const OUTCOMES = [
           </div>
         </fieldset>
 
+        <div class="folds">
+          <Fold title="More details" id="more">
+            <Fragment slot="meta">Optional</Fragment>
+              <label class="row" for="time">
+                <span class="row__label">Start time</span>
+                <input class="field field--short" id="time" name="time" type="time" />
+              </label>
+
+              <label class="row" for="contacts">
+                <span class="row__label">Total contacts</span>
+                <input class="field field--short" id="contacts" name="contacts" type="number" inputmode="numeric" min="1" max="50" value="1" required />
+              </label>
+
+              <label class="row" for="totalMinutes">
+                <span class="row__label">Total time (minutes)</span>
+                <input class="field field--short" id="totalMinutes" name="totalMinutes" type="number" inputmode="numeric" min="0" max="10080" />
+              </label>
+
+              <label class="row" for="cost">
+                <span class="row__label">Fees paid (USD)</span>
+                <input class="field field--short" id="cost" name="cost" type="number" inputmode="decimal" min="0" max="100000" step="0.01" />
+              </label>
+          </Fold>
+        </div>
+
         {BACKEND && (
           <fieldset class="group">
             <legend>Confirmation</legend>
@@ -198,7 +204,7 @@ const OUTCOMES = [
 
         <div class="form__actions">
           <button class="btn btn--call" type="submit">{BACKEND ? 'Submit report' : <>Continue on GitHub <Icon name="out" /></>}</button>
-          <button class="btn btn--quiet" type="button" data-copy-report><Icon name="copy" /> <span data-copy-report-label>Copy text</span></button>
+          <button class="btn btn--quiet" type="button" data-copy-report><Icon name="copy" /> <span data-copy-report-label>Copy report</span></button>
         </div>
       </form>
 
@@ -233,15 +239,13 @@ const OUTCOMES = [
               <>
                 <div><dt>Submission</dt><dd>Public GitHub issue</dd></div>
                 <div><dt>Account</dt><dd>GitHub login required</dd></div>
-                <div><dt>No account</dt><dd>Copy text option</dd></div>
+                <div><dt>No account</dt><dd>Copy report option</dd></div>
               </>
             )}
             <div><dt>Review</dt><dd>Privacy and spam check</dd></div>
             <div><dt>Publication</dt><dd>Company page</dd></div>
-            <div><dt>Score effect</dt><dd>Speed + Quality. Not Availability.</dd></div>
-            <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} reports</dd></div>
           </dl>
-          <p class="side__links">{!BACKEND && <a href={`${REPO_URL}/issues`}>Open reports</a>} <a href={href('/method/#reports')}>Method</a></p>
+          <p class="side__links">{!BACKEND && <a href={`${REPO_URL}/issues`}>Open reports</a>} <a href={href('/method/#reports')}>Reports method</a></p>
         </section>
       </aside>
     </div>
@@ -303,7 +307,7 @@ const OUTCOMES = [
       ['company', 'Company'],
       ['request', 'Request'],
       ['channel', 'Channel'],
-      ['reached', 'Agent reached'],
+      ['reached', 'Human reached'],
       ['outcome', 'Result status'],
     ];
 
@@ -414,6 +418,7 @@ const OUTCOMES = [
       const invalid = [...form.elements].find((el) => el instanceof HTMLInputElement && el.offsetParent !== null && !el.checkValidity()) as HTMLInputElement | undefined;
       if (invalid) {
         fail(`${invalid.type === 'email' ? 'Not valid' : 'Out of range'}: ${form.querySelector(`label[for="${invalid.id}"] .row__label`)?.firstChild?.textContent?.trim() ?? invalid.name}`);
+        invalid.closest('details')?.setAttribute('open', '');
         invalid.focus();
         return;
       }
@@ -431,7 +436,7 @@ const OUTCOMES = [
           signal: AbortSignal.timeout(30_000),
         });
         if (!response.ok) {
-          fail(REFUSED[response.status] ?? 'Server error. Report not sent.');
+          fail(REFUSED[response.status] ?? 'Server error. Report not sent. Retry later.');
           return;
         }
         const receipt = document.querySelector<HTMLElement>('[data-receipt]')!;
@@ -443,7 +448,7 @@ const OUTCOMES = [
         receipt.focus();
         receipt.scrollIntoView({ block: 'center' });
       } catch {
-        fail('Connection failed. Report not sent.');
+        fail('Connection failed. Report not sent. Retry.');
       } finally {
         button.disabled = false;
         resetBotTest();
@@ -473,7 +478,7 @@ const OUTCOMES = [
       } catch {
         label.textContent = 'Copy failed';
       }
-      setTimeout(() => (label.textContent = 'Copy text'), 2200);
+      setTimeout(() => (label.textContent = 'Copy report'), 2200);
     });
   </script>
 </Base>

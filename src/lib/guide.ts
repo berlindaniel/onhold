@@ -12,11 +12,11 @@ type Channel = CompanyFile['channels'][number];
 
 /** Why a route to a person ranks where it does, most direct first. The method page prints this list. */
 export const ROUTE_TIERS = [
-  { id: 'person', icon: 'person', label: 'Direct answer', rule: 'Agent first. No menu. No assistant.' },
+  { id: 'person', icon: 'person', label: 'Direct answer', rule: 'Human first. No menu. No assistant.' },
   { id: 'callback', icon: 'callback', label: 'Callback', rule: 'Outbound call from company' },
-  { id: 'shortcut', icon: 'phone', label: 'Phone shortcut', rule: 'Documented key or phrase for agent' },
-  { id: 'handoff', icon: 'chat', label: 'Chat transfer', rule: 'Confirmed transfer from chat to agent' },
-  { id: 'staffed', icon: 'people', label: 'Staffed channel', rule: 'Agent-staffed text or message or social or email or in-person channel' },
+  { id: 'shortcut', icon: 'phone', label: 'Phone shortcut', rule: 'Documented key or phrase for human' },
+  { id: 'handoff', icon: 'chat', label: 'Chat transfer', rule: 'Confirmed transfer from chat to human' },
+  { id: 'staffed', icon: 'people', label: 'Staffed channel', rule: 'Human-staffed text or message or social or email or in-person channel' },
   { id: 'line', icon: 'phone', label: 'Main line', rule: 'Main phone number without documented shortcut' },
 ] as const;
 export type RouteTier = (typeof ROUTE_TIERS)[number]['id'];
@@ -171,7 +171,7 @@ export const STAGES = [
   { id: 'check', label: 'Check', rule: 'Deadlines + fees + conditions', tip: 'Ready before start: order or account number + dates' },
   { id: 'start', label: 'Start', rule: 'Documented page or number', tip: 'Screenshot of confirmation' },
   { id: 'track', label: 'Track', rule: 'Documented times', tip: 'Calendar reminder on last day of documented time' },
-  { id: 'escalate', label: 'Escalate', rule: 'First agent route + regulator', tip: 'Written record: agent name + time + case number' },
+  { id: 'escalate', label: 'Escalate', rule: 'First route to human + regulator', tip: 'Written record: name + time + case number' },
 ] as const;
 const ESCALATE = /^cfpb|escalation|arbitration/i;
 const TRACK = /\btime\b|acknowledgement|response|reply|status update|effective date|destination|follow-up|validity|expiry|reactivation|equipment return|no refund received/i;
@@ -204,7 +204,7 @@ export function journeys(f: CompanyFile): Journey[] {
 
   const contact: Journey = {
     id: 'guide-agent',
-    title: 'Agent contact',
+    title: 'Reach a human',
     method: 'contact',
     sources: [...new Set(shown.flatMap((route) => route.sources))],
     steps: shown.map((route): Step => ({
