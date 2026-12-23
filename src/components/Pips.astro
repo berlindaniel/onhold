@@ -1,0 +1,17 @@
+---
+/** A rating on a five-cell meter. Takes whole ratings and averages alike. */
+interface Props {
+  value: number | null;
+  label: string;
+  large?: boolean;
+  /** CSS colour for the filled cells; defaults to bone */
+  tone?: string;
+}
+const { value, label, large = false, tone } = Astro.props;
+---
+<span
+  class:list={['pips', large && 'pips--large']}
+  style={`--v:${value ?? 0}${tone ? `; --pip:${tone}` : ''}`}
+  role="img"
+  aria-label={value === null ? `${label}: not rated` : `${label}: ${value} of 5`}
+><i></i><i></i><i></i><i></i><i></i></span>

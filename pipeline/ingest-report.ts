@@ -10,7 +10,7 @@
  * and what the site's form composes. Unknown sections are ignored.
  */
 import { readFileSync } from 'node:fs';
-import { CompanyFile, Report, ReportsFile } from './schema.ts';
+import { CompanyFile, RATING_DIMENSIONS, Report, ReportsFile } from './schema.ts';
 import { companySlugs, parseArgs, paths, readJson, readJsonIfExists, writeJson } from './lib/io.ts';
 
 const { flags } = parseArgs();
@@ -69,7 +69,14 @@ const channel = oneOf('Channel', {
 const outcome = oneOf('Outcome', { resolved: 'resolved', partial: 'partial', unresolved: 'unresolved', 'not resolved': 'unresolved' });
 const reached = oneOf('Reached a person', { yes: 'yes', no: 'no' });
 const aiShare = number('Automation share', 0, 100);
-const ease = number('Ease', 1, 5);
+// One "Rating: <dimension>" section each, 1 to 5. Agents and Automation are optional,
+// and only count when that part of the contact happened.
+const ratings = Object.fromEntries(RATING_DIMENSIONS.map(({ id, label }) => {
+  const optional = id === 'people' || id === 'automation';
+  const applies = id === 'people' ? reached === 'yes' : id === 'automation' ? (aiShare ?? 0) > 0 : true;
+  const value = applies ? number(`Rating: ${label}`, 1, 5, !optional) : null;
+  return [id, value === null ? null : Math.round(value)];
+}));
 const contacts = number('Contacts', 1, 50);
 const minutes = reached === 'yes' ? number('Minutes to a person', 0, 1440, false) : null;
 const dateRaw = get('Date of contact').match(/\d{4}-\d{2}-\d{2}/)?.[0];
@@ -90,7 +97,7 @@ const report = Report.parse({
   minutesToHuman: minutes,
   outcome,
   contacts: Math.round(contacts!),
-  ease,
+  ratings,
   text,
   origin: issueUrl,
 });

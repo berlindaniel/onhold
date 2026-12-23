@@ -10,7 +10,7 @@ Onhold is a stats-first record of customer support. For each company it shows:
   changes and cancellations done. Each fact cites its source.
 - **What answers first**: a person, a scripted menu, or an AI assistant, on the phone and in chat.
 - **Public record**: official complaint data where a regulator publishes it (CFPB today).
-- **Reports**: consumer ratings of single support contacts, with sliders for how much was automated.
+- **Ratings and reviews**: consumer reports of single support contacts, rated 1 to 5 on six dimensions, with how much was automated and how it ended. Charted per company and listed newest first.
 
 Facts, public record and reports are kept apart and never blended into one number.
 

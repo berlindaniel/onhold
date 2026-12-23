@@ -22,9 +22,9 @@ const tz = hours.kind === 'weekly' ? hours.tz : 'local';
 {hours.kind !== 'unknown' && (
   <div class="week" role="img" aria-label={`Staffed hours: ${hoursSummary(hours)}`} data-week-tz={tz}>
     {rows.map((segments, day) => (
-      <div class="week__row" data-day={day}>
+      <div class="week__row" data-week-row data-day={day}>
         <span class="week__day" aria-hidden="true">{LETTER[day]}</span>
-        <span class="week__track">
+        <span class="week__track" data-week-track>
           {segments.map((s) => <span class="week__open" style={`left:${s.left.toFixed(2)}%;width:${s.width.toFixed(2)}%`}></span>)}
         </span>
       </div>
@@ -72,14 +72,6 @@ const tz = hours.kind === 'weekly' ? hours.tz : 'local';
   }
   .week__row[data-today] .week__open {
     background: var(--bone);
-  }
-  .week__track :global(.week__now) {
-    position: absolute;
-    inset-block: -3px;
-    width: 2px;
-    margin-left: -1px;
-    border-radius: 1px;
-    background: var(--person);
   }
   .week__axis {
     display: flex;

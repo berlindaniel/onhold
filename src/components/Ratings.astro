@@ -1,0 +1,572 @@
+---
+/**
+ * Customer ratings for one company: the overall figure and its spread, each dimension as
+ * shares of 5 to 1, how requests ended, and every report plotted against automation and wait.
+ * Synthetic sample data is fenced, hatched and tagged on every heading.
+ */
+import DotPlot, { type Dot } from './DotPlot.astro';
+import Glyph from './Glyph.astro';
+import Pips from './Pips.astro';
+import type { Company } from '../lib/data.ts';
+import { pct } from '../lib/data.ts';
+import { CHANNEL, OUTCOME, OUTCOME_ORDER, REQUEST } from '../lib/labels.ts';
+import { MIN_REQUEST_N, type GroupStat } from '../lib/scoring.ts';
+
+interface Props {
+  company: Company;
+}
+const { company: c } = Astro.props;
+const stats = c.stats!;
+const name = c.facts.shortName;
+const tag = stats.sample;
+const noun = stats.sample ? 'sample reports' : 'reports';
+const share = (count: number, of: number) => `${Math.round((count / of) * 100)}%`;
+const peak = Math.max(...stats.overall.counts);
+
+const shape = (r: (typeof c.reports)[number]): Dot['shape'] => (r.reachedHuman ? 'circle' : 'diamond');
+const who = (r: (typeof c.reports)[number]) => (r.reachedHuman ? 'Reached a person' : 'Automation only');
+const what = (r: (typeof c.reports)[number]) => `${REQUEST[r.request]}, ${CHANNEL[r.channel].toLowerCase()}`;
+
+const byAutomation: Dot[] = c.reports.map((r) => ({
+  id: r.id,
+  x: r.aiShare,
+  band: 5 - r.ratings.overall,
+  shape: shape(r),
+  fill: r.outcome,
+  tip: `${r.ratings.overall} of 5`,
+  tipLabel: what(r),
+  tipMore: `${r.aiShare}% automated|${who(r)}|${OUTCOME[r.outcome].label}`,
+  href: `#review-${r.id}`,
+}));
+
+const WAIT_BANDS = ['Phone', 'Chat', 'Other'];
+const waitBand = (r: (typeof c.reports)[number]) => (r.channel === 'phone' ? 0 : r.channel === 'chat' ? 1 : 2);
+const waited = c.reports.filter((r) => r.minutesToHuman !== null);
+const waitMax = Math.max(30, Math.ceil(Math.max(0, ...waited.map((r) => r.minutesToHuman!)) / 15) * 15);
+const byWait: Dot[] = waited.map((r) => ({
+  id: r.id,
+  x: r.minutesToHuman!,
+  band: waitBand(r),
+  shape: 'circle',
+  fill: r.outcome,
+  tip: `${r.minutesToHuman} min`,
+  tipLabel: what(r),
+  tipMore: `Rated ${r.ratings.overall} of 5|${OUTCOME[r.outcome].label}`,
+  href: `#review-${r.id}`,
+}));
+const waitTicks = Array.from({ length: waitMax / 15 + 1 }, (_, i) => ({ at: i * 15, label: String(i * 15) }));
+
+const breakdowns: { id: string; title: string; head: string; rows: (GroupStat<string> & { name: string })[] }[] = [
+  { id: 'by-request', title: 'By request', head: 'Request', rows: stats.byRequest.map((row) => ({ ...row, name: REQUEST[row.key] })) },
+  { id: 'by-channel', title: 'By channel', head: 'Channel', rows: stats.byChannel.map((row) => ({ ...row, name: CHANNEL[row.key] })) },
+];
+const mostReports = Math.max(...breakdowns.flatMap((b) => b.rows.map((row) => row.n)));
+---
+<div class:list={['ratings', tag && 'fence']}>
+  <div class="ratings__top">
+    <div class="overall">
+      <h3 class="sub sub--flush">Overall {tag && <span class="sample">Sample</span>}</h3>
+      <p class="overall__figure">
+        <span class="num overall__mean">{stats.overall.mean!.toFixed(1)}</span>
+        <span class="overall__of">of 5</span>
+        <Pips value={stats.overall.mean} label="Overall rating" large tone={tag ? 'var(--bone-2)' : undefined} />
+      </p>
+      <p class="overall__n">{stats.n} {noun}</p>
+      <ol class="histo" aria-label="How many reports gave each overall rating" data-tipgroup>
+        {stats.overall.counts.map((count, i) => (
+          <li
+            class="histo__row mark"
+            tabindex={i === 0 ? 0 : -1}
+            data-tip={`${count} of ${stats.overall.n}`}
+            data-tip-label={`Rated ${5 - i} of 5 overall`}
+            data-tip-more={share(count, stats.overall.n)}
+          >
+            <span class="num histo__star">{5 - i}</span>
+            <span class="histo__track"><span class:list={['histo__bar', `rate-${5 - i}`]} style={`width:${(count / peak) * 100}%`}></span></span>
+            <span class="num histo__count">{count}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    <div class="dims">
+      <div class="dims__head">
+        <h3 class="sub sub--flush">By dimension {tag && <span class="sample">Sample</span>}</h3>
+        <ul class="ramp" aria-label="Key: share of reports giving each rating">
+          <li>Share rating it</li>
+          {[5, 4, 3, 2, 1].map((star) => <li><span class:list={['swatch', `rate-${star}`]}></span><span class="num">{star}</span></li>)}
+        </ul>
+      </div>
+      <ul class="dims__list">
+        {stats.dimensions.map((dim) => (
+          <li class="dim-row">
+            <span class="dim-row__label">{dim.label}</span>
+            {dim.mean === null ? (
+              <span class="dim-row__none dim">No ratings yet</span>
+            ) : (
+              <>
+                <span class="num dim-row__mean">{dim.mean.toFixed(1)}</span>
+                <span class="shares" role="img" aria-label={`${dim.label}: ${dim.counts.map((count, i) => `${count} rated it ${5 - i}`).join(', ')}`} data-tipgroup>
+                  {dim.counts.map((count, i) => count > 0 && (
+                    <span
+                      class:list={['shares__seg', 'mark', `rate-${5 - i}`]}
+                      style={`--n:${count}`}
+                      tabindex="-1"
+                      data-tip={share(count, dim.n)}
+                      data-tip-label={`${dim.label}: rated ${5 - i} of 5`}
+                      data-tip-more={`${count} of ${dim.n} ${noun}`}
+                    ></span>
+                  ))}
+                </span>
+                <span class="dim-row__n num">{dim.n}</span>
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+      <p class="chartnote">
+        Brighter is better. The last column counts the reports that rated each dimension: Agents is only asked when a person was
+        reached, Automation only when a menu, bot or assistant took part.
+      </p>
+    </div>
+  </div>
+
+  <div class="ended">
+    <div class="ended__bar">
+      <h3 class="sub">How requests ended {tag && <span class="sample">Sample</span>}</h3>
+      <div class="shares shares--tall" role="img" aria-label={OUTCOME_ORDER.map((o) => `${pct(stats.counts[o] / stats.n)} ${OUTCOME[o].label.toLowerCase()}`).join(', ')} data-tipgroup>
+        {OUTCOME_ORDER.map((o, i) => stats.counts[o] > 0 && (
+          <span
+            class:list={['shares__seg', 'mark', `end-${o}`]}
+            style={`--n:${stats.counts[o]}`}
+            tabindex={i === 0 ? 0 : -1}
+            data-tip={pct(stats.counts[o] / stats.n)}
+            data-tip-label={OUTCOME[o].label}
+            data-tip-more={`${stats.counts[o]} of ${stats.n} ${noun}`}
+          ></span>
+        ))}
+      </div>
+      <ul class="keyrow">
+        {OUTCOME_ORDER.map((o) => (
+          <li><span class:list={['swatch', `end-${o}`]}></span> {OUTCOME[o].short} <span class="num">{pct(stats.counts[o] / stats.n)}</span></li>
+        ))}
+      </ul>
+    </div>
+    <dl class="tiles">
+      <div>
+        <dt>Reached a person</dt>
+        <dd class="num">{pct(stats.reachedHumanRate)}</dd>
+      </div>
+      <div>
+        <dt>Median wait</dt>
+        <dd class="num">{stats.medianMinutesToHuman === null ? 'n/a' : <>{stats.medianMinutesToHuman}<span class="tiles__unit"> min</span></>}</dd>
+      </div>
+      <div>
+        <dt>Contacts needed</dt>
+        <dd class="num">{stats.meanContacts.toFixed(1)}</dd>
+      </div>
+      <div>
+        <dt>Automated</dt>
+        <dd class="num">{stats.meanAiShare}%</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div class="plots">
+    <div>
+      <h3 class="sub">Automation and rating {tag && <span class="sample">Sample</span>}</h3>
+      <DotPlot
+        dots={byAutomation}
+        bands={['5', '4', '3', '2', '1']}
+        bandTitle="Rating"
+        max={100}
+        ticks={[{ at: 0, label: '0%' }, { at: 25, label: '25' }, { at: 50, label: '50' }, { at: 75, label: '75' }, { at: 100, label: '100%' }]}
+        axisTitle="Share of the contact handled by automation"
+        label={`Each of ${stats.n} ${noun} by overall rating and how much of the contact was automated. The same reports are listed in the reviews table.`}
+      />
+    </div>
+    <div>
+      <h3 class="sub">Wait for a person {tag && <span class="sample">Sample</span>}</h3>
+      {stats.wait ? (
+        <DotPlot
+          dots={byWait}
+          bands={WAIT_BANDS}
+          max={waitMax}
+          ticks={waitTicks}
+          reference={{ at: stats.wait.median, label: `Median ${stats.wait.median} min` }}
+          span={{ from: stats.wait.q1, to: stats.wait.q3 }}
+          axisTitle="Minutes until a person was helping"
+          label={`Minutes until a person was reached, for the ${stats.wait.n} ${noun} that reached one. Median ${stats.wait.median} minutes; the middle half waited ${stats.wait.q1} to ${stats.wait.q3} minutes.`}
+        />
+      ) : (
+        <p class="muted">No report here reached a person yet.</p>
+      )}
+    </div>
+    <ul class="keyrow keyrow--plots">
+      <li><span class="dotkey dotkey--circle"></span> Reached a person</li>
+      <li><span class="dotkey dotkey--diamond"></span> Automation only</li>
+      <li><span class="dotkey dotkey--circle dotkey--plain"></span> Resolved</li>
+      <li><span class="dotkey dotkey--circle dotkey--plain dotkey--partial"></span> Partly</li>
+      <li><span class="dotkey dotkey--circle dotkey--plain dotkey--unresolved"></span> Not resolved</li>
+      {stats.wait && <li><span class="spankey"></span> Middle half of waits, {stats.wait.q1} to {stats.wait.q3} min</li>}
+      <li class="keyrow__note">One mark per report. Select a mark to read it.</li>
+    </ul>
+  </div>
+
+  <div class="breakdowns">
+    {breakdowns.map((b) => (
+      <div>
+        <h3 class="sub">{b.title} {tag && <span class="sample">Sample</span>}</h3>
+        <table class="grid breakdown" id={`${c.facts.slug}-${b.id}`} data-sortable>
+          <caption class="visually-hidden">{name} {noun} {b.title.toLowerCase()}. Column headings sort the table.</caption>
+          <thead>
+            <tr>
+              <th scope="col" data-sort="text"><button type="button" class="sorthead">{b.head}</button></th>
+              <th scope="col" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Reports</button></th>
+              <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Rating</button></th>
+              <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Resolved</button></th>
+            </tr>
+          </thead>
+          <tbody>
+            {b.rows.map((row) => (
+              <tr>
+                <th scope="row" data-v={row.name.toLowerCase()}>{row.name}</th>
+                <td data-v={row.n}>
+                  <span class="cellbar">
+                    <span class="num">{row.n}</span>
+                    <span class="rail rail--thin" style={`--value:${(row.n / mostReports) * 100}; --fill: var(--bone-3)`}></span>
+                  </span>
+                </td>
+                <td data-v={row.mean ?? ''}>
+                  {row.mean === null ? <span class="dim">Too few</span> : (
+                    <span class="cellrate"><span class="num">{row.mean.toFixed(1)}</span><Pips value={row.mean} label={`${row.name} rating`} tone={tag ? 'var(--bone-2)' : undefined} /></span>
+                  )}
+                </td>
+                <td data-v={row.resolvedRate === null ? '' : Math.round(row.resolvedRate * 100)}>
+                  {row.resolvedRate === null ? <span class="dim">Too few</span> : (
+                    <span class="cellbar">
+                      <span class="num">{pct(row.resolvedRate)}</span>
+                      <span class="rail rail--thin" style={`--value:${row.resolvedRate * 100}`}></span>
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    <p class="chartnote breakdowns__note">A row shows averages once it has {MIN_REQUEST_N} reports.</p>
+  </div>
+</div>
+
+<style>
+  .ratings {
+    display: grid;
+    gap: var(--s-6);
+    margin-top: var(--s-4);
+  }
+  .ratings :global(.sub) {
+    margin-top: 0;
+  }
+  .ratings :global(.sub .sample) {
+    margin-left: 6px;
+  }
+  .chartnote {
+    max-width: 70ch;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+
+  .ratings__top {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: var(--s-6) var(--s-7);
+    align-items: start;
+  }
+  .overall__figure {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+  .overall__mean {
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .overall__of {
+    margin-right: 6px;
+    color: var(--bone-2);
+    font-size: var(--t-lead);
+  }
+  .overall__figure :global(.pips) {
+    align-self: center;
+  }
+  .overall__n {
+    margin-top: 4px;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .histo {
+    display: grid;
+    gap: 2px;
+    margin-top: var(--s-4);
+  }
+  .histo__row {
+    display: grid;
+    grid-template-columns: 1.5ch minmax(0, 1fr) 2.5ch;
+    align-items: center;
+    gap: 10px;
+    padding-block: 4px;
+    border-radius: 4px;
+    font-size: var(--t-small);
+  }
+  .histo__star {
+    color: var(--bone-2);
+    font-weight: 600;
+  }
+  .histo__track {
+    display: block;
+    height: 10px;
+  }
+  .histo__bar {
+    display: block;
+    height: 100%;
+    min-width: 2px;
+    border-radius: 0 4px 4px 0;
+    background: var(--c);
+  }
+  .histo__count {
+    text-align: right;
+  }
+
+  .dims__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+    margin-bottom: var(--s-3);
+  }
+  .ramp {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--bone-2);
+    font-size: var(--t-micro);
+  }
+  .ramp li {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ramp .num {
+    font-weight: 600;
+  }
+  .dims__list {
+    border-top: 1px solid var(--line);
+  }
+  .dim-row {
+    display: grid;
+    grid-template-columns: 9.5em 3ch minmax(0, 1fr) 2.5ch;
+    align-items: center;
+    gap: var(--s-4);
+    padding-block: 13px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dim-row__label {
+    font-weight: 600;
+  }
+  .dim-row__mean {
+    font-size: var(--t-lead);
+  }
+  .dim-row__n {
+    color: var(--bone-3);
+    font-size: var(--t-micro);
+    text-align: right;
+  }
+  .dim-row__none {
+    grid-column: 2 / -1;
+    font-size: var(--t-small);
+  }
+  .dims .chartnote {
+    margin-top: var(--s-3);
+  }
+
+  .ended {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--s-5) var(--s-7);
+    align-items: end;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+  .ended :global(.sub) {
+    margin-bottom: var(--s-3);
+  }
+  .shares--tall {
+    height: 18px;
+    gap: 3px;
+  }
+  .shares--tall :global(.shares__seg),
+  .shares--tall :global(.shares__seg:first-child),
+  .shares--tall :global(.shares__seg:last-child) {
+    border-radius: 4px;
+  }
+  .keyrow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px var(--s-5);
+    margin-top: 10px;
+    color: var(--bone-2);
+    font-size: var(--t-small);
+  }
+  .keyrow li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .keyrow__note {
+    color: var(--bone-3);
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .tiles dt {
+    color: var(--bone-2);
+    font-size: var(--t-small);
+    line-height: 1.3;
+  }
+  .tiles dd {
+    margin-top: 2px;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  .tiles__unit {
+    font-size: var(--t-body);
+    letter-spacing: 0;
+  }
+
+  .plots {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--s-4) var(--s-7);
+    align-items: start;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+  .plots :global(.sub) {
+    margin-bottom: var(--s-2);
+  }
+  .keyrow--plots {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .dotkey {
+    width: 11px;
+    height: 11px;
+    flex: none;
+    border: 1.5px solid var(--bone-2);
+    background: var(--bone-2);
+  }
+  .dotkey--circle {
+    border-radius: 50%;
+    border-color: var(--person);
+    background: var(--person);
+  }
+  .dotkey--diamond {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    border-color: var(--ai);
+    background: var(--ai);
+    rotate: 45deg;
+  }
+  .dotkey--plain {
+    border-color: var(--bone-2);
+    background: var(--bone-2);
+  }
+  .dotkey--partial {
+    background: repeating-linear-gradient(90deg, var(--bone-2) 0 2px, transparent 2px 4px);
+  }
+  .dotkey--unresolved {
+    background: none;
+  }
+  .spankey {
+    width: 22px;
+    height: 11px;
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--bone-3) 22%, transparent);
+  }
+
+  .breakdowns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-4) var(--s-7);
+    align-items: start;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+  .breakdowns :global(.sub) {
+    margin-bottom: var(--s-3);
+  }
+  .breakdowns__note {
+    grid-column: 1 / -1;
+  }
+  .breakdown tbody th {
+    font-weight: 600;
+  }
+  .cellbar {
+    display: grid;
+    grid-template-columns: 4ch minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-width: 96px;
+  }
+  .cellrate {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  @media (max-width: 900px) {
+    .ratings__top,
+    .ended,
+    .plots,
+    .breakdowns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .overall {
+      max-width: 360px;
+    }
+  }
+  @media (max-width: 560px) {
+    .dim-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px var(--s-3);
+    }
+    .dim-row :global(.shares) {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+    .dim-row__n {
+      display: none;
+    }
+    .tiles {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cellbar {
+      grid-template-columns: 4ch;
+      min-width: 0;
+    }
+    .cellbar :global(.rail) {
+      display: none;
+    }
+    .cellrate :global(.pips) {
+      display: none;
+    }
+  }
+</style>

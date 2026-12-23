@@ -1,6 +1,6 @@
 /**
  * Everything the site shows, as one JSON file: curated facts, computed scores,
- * public record and report statistics. Built with the site, so it is always in step.
+ * public record, report statistics and the reports themselves. Built with the site, so it is always in step.
  */
 import type { APIRoute } from 'astro';
 import { companies } from '../lib/data.ts';
@@ -24,6 +24,7 @@ export const GET: APIRoute = () => {
       },
       publicRecord: c.record,
       reportStats: c.stats,
+      reports: c.reports,
     })),
   };
   return new Response(JSON.stringify(body, null, 2), { headers: { 'content-type': 'application/json; charset=utf-8' } });

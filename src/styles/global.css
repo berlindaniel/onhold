@@ -56,6 +56,14 @@
   --open: #4fe08d;        /* live status only */
   --closed: #ff8073;      /* live status only */
 
+  /* Rating ramp: one hue, five steps, brightest is best. Marks only, never text. */
+  --rate-5: #f2f4fb;
+  --rate-4: #b3bcd6;
+  --rate-3: #8490b3;
+  --rate-2: #5f6c9c;
+  --rate-1: #424f80;
+  --hatch: repeating-linear-gradient(135deg, transparent 0 3px, color-mix(in oklab, var(--bone-3) 70%, transparent) 3px 4.5px);
+
   --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Atkinson Hyperlegible Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
@@ -600,6 +608,377 @@ select.field {
   background-repeat: no-repeat;
   background-position: right 10px center;
   background-size: 20px;
+}
+
+/* ---------- hover labels ---------- */
+
+.tip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  display: grid;
+  gap: 1px;
+  max-width: min(300px, calc(100vw - 16px));
+  padding: 8px 11px 9px;
+  border: 1px solid var(--ink-3);
+  border-radius: 10px;
+  background: var(--ink-0);
+  box-shadow: 0 4px 14px rgb(2 5 14 / 0.5);
+  color: var(--bone-2);
+  font-size: var(--t-micro);
+  line-height: 1.4;
+  pointer-events: none;
+  animation: tip-in 140ms var(--ease-out);
+}
+.tip[hidden] {
+  display: none;
+}
+.tip__value {
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: var(--t-small);
+  font-weight: 700;
+}
+.tip__label {
+  color: var(--bone);
+  font-weight: 600;
+}
+.tip__more {
+  display: grid;
+  gap: 1px;
+  margin-top: 2px;
+}
+.tip__more[hidden],
+.tip__value[hidden],
+.tip__label[hidden] {
+  display: none;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    clip-path: inset(40% 0 0 0 round 10px);
+  }
+}
+/* a mark answers the pointer */
+.mark {
+  cursor: default;
+  outline: 1.5px solid transparent;
+  outline-offset: 1.5px;
+  transition: outline-color 160ms var(--ease-out);
+}
+.mark.is-tipped {
+  outline-color: var(--bone);
+}
+.mark:focus-visible {
+  outline: 2px solid var(--person);
+  outline-offset: 2px;
+}
+
+/* ---------- sortable column headings ---------- */
+
+.sorthead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  margin: -5px -7px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: 1.25;
+  text-align: inherit;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.sorthead::after {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 12px;
+  background: currentColor;
+  opacity: 0.4;
+  -webkit-mask: var(--sort-icon) center / contain no-repeat;
+  mask: var(--sort-icon) center / contain no-repeat;
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 .8 7.4 5H.6ZM4 11.200.6 7h6.800Z'/%3E%3C/svg%3E");
+}
+.sorthead:hover {
+  background: var(--ink-2);
+  color: var(--bone);
+}
+.sorthead:hover::after {
+  opacity: 0.8;
+}
+th[aria-sort="ascending"] .sorthead,
+th[aria-sort="descending"] .sorthead {
+  color: var(--bone);
+}
+th[aria-sort="ascending"] .sorthead::after {
+  opacity: 1;
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 2.500 7.600 8.500H.4Z'/%3E%3C/svg%3E");
+}
+th[aria-sort="descending"] .sorthead::after {
+  opacity: 1;
+  --sort-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 12'%3E%3Cpath d='M4 9.500.4 3.500h7.200Z'/%3E%3C/svg%3E");
+}
+
+/* ---------- the Reach bar: one segment per check, as wide as its points ---------- */
+
+.reachbar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+}
+.reachbar__seg {
+  position: relative;
+  flex: var(--w) 1 0;
+  min-width: 3px;
+  border-radius: 2px;
+  background: var(--ink-3);
+}
+.reachbar__seg:first-child { border-radius: 4px 2px 2px 4px; }
+.reachbar__seg:last-child { border-radius: 2px 4px 4px 2px; }
+/* points earned fill from the left of their own segment */
+.reachbar__seg::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--f, 0) * 100%);
+  border-radius: inherit;
+  background: var(--bone);
+}
+/* no source settles it: hatched, never counted */
+.reachbar__seg[data-status="unconfirmed"] {
+  background: var(--hatch);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--bone-3) 45%, transparent);
+}
+/* the hit area is taller than the mark */
+.reachbar__seg::after {
+  content: "";
+  position: absolute;
+  inset: -9px -1px;
+}
+.reachbar--tall {
+  height: 14px;
+  gap: 3px;
+}
+.reachbar--tall .reachbar__seg { border-radius: 3px; }
+.reachbar--tall .reachbar__seg:first-child { border-radius: 7px 3px 3px 7px; }
+.reachbar--tall .reachbar__seg:last-child { border-radius: 3px 7px 7px 3px; }
+
+/* ---------- a week of staffed hours, small: seven rows, each 24 hours wide ---------- */
+
+.miniweek {
+  display: inline-grid;
+  gap: 1.5px;
+  width: 72px;
+  flex: none;
+  vertical-align: middle;
+}
+.miniweek__row {
+  position: relative;
+  display: block;
+  height: 3px;
+  border-radius: 1px;
+  background: var(--ink-3);
+}
+.miniweek__row i {
+  position: absolute;
+  inset-block: 0;
+  border-radius: 1px;
+  background: var(--bone-3);
+}
+.miniweek__row[data-today] i {
+  background: var(--bone);
+}
+.miniweek--unknown {
+  height: 30px;
+  border: 1px dashed var(--bone-3);
+  border-radius: 4px;
+}
+.week__now {
+  position: absolute;
+  inset-block: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: var(--person);
+}
+.miniweek .week__now {
+  inset-block: -1.5px;
+}
+
+/* ---------- ratings: a five-cell meter, and stacked shares on the rating ramp ---------- */
+
+.pips {
+  --v: 0;
+  display: inline-flex;
+  gap: 2px;
+  flex: none;
+  vertical-align: middle;
+}
+.pips i {
+  --fill: clamp(0, calc(var(--v) - var(--i)), 1);
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--pip, var(--bone)) calc(var(--fill) * 100%), var(--ink-3) 0);
+}
+.pips i:nth-child(1) { --i: 0; }
+.pips i:nth-child(2) { --i: 1; }
+.pips i:nth-child(3) { --i: 2; }
+.pips i:nth-child(4) { --i: 3; }
+.pips i:nth-child(5) { --i: 4; }
+.pips--large i {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+.shares {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+}
+.shares__seg {
+  position: relative;
+  flex: var(--n) 1 0;
+  min-width: 2px;
+  border-radius: 2px;
+  background: var(--c, var(--bone));
+}
+.shares__seg:first-child { border-radius: 5px 2px 2px 5px; }
+.shares__seg:last-child { border-radius: 2px 5px 5px 2px; }
+.shares__seg:only-child { border-radius: 5px; }
+.shares__seg::after {
+  content: "";
+  position: absolute;
+  inset: -9px -1px;
+}
+.rate-5 { --c: var(--rate-5); }
+.rate-4 { --c: var(--rate-4); }
+.rate-3 { --c: var(--rate-3); }
+.rate-2 { --c: var(--rate-2); }
+.rate-1 { --c: var(--rate-1); }
+
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  flex: none;
+  border-radius: 3px;
+  background: var(--c);
+}
+
+/* How a request ended: solid, striped, outlined. Shape first, in one colour. */
+.end-resolved { background: var(--bone); }
+.end-partial { background: repeating-linear-gradient(90deg, var(--bone-2) 0 3px, transparent 3px 6px); }
+.end-unresolved {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--bone-3);
+}
+
+/* ---------- synthetic data: fenced and hatched, so no crop of it can pass for findings ---------- */
+
+.fence {
+  padding: var(--s-5);
+  border: 1px dashed var(--bone-3);
+  border-radius: var(--r-panel);
+  background: repeating-linear-gradient(135deg, transparent 0 11px, color-mix(in oklab, var(--bone-3) 9%, transparent) 11px 12px);
+}
+.fence .num {
+  color: var(--bone-2);
+  font-weight: 600;
+}
+.notice {
+  max-width: 80ch;
+  padding: 12px 16px;
+  border: 1px dashed var(--bone-3);
+  border-radius: var(--r-control);
+  color: var(--bone-2);
+  font-size: var(--t-small);
+}
+
+/* ---------- data tables inside a page section ---------- */
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--t-small);
+}
+.grid thead th {
+  padding: 0 12px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--bone-2);
+  font-size: var(--t-micro);
+  font-weight: 600;
+  text-align: left;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.grid tbody th,
+.grid tbody td {
+  padding: 12px;
+  border-bottom: 1px solid var(--line);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+}
+.grid thead th:first-child,
+.grid tbody tr > :first-child {
+  padding-left: 0;
+}
+.grid thead th:last-child,
+.grid tbody tr > :last-child {
+  padding-right: 0;
+}
+.grid .is-num {
+  text-align: right;
+}
+.grid tbody tr[hidden] {
+  display: none;
+}
+
+/* ---------- filter chips ---------- */
+
+.fchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ink-3);
+  border-radius: 10px;
+  background: var(--ink-1);
+  color: var(--bone-2);
+  font-size: var(--t-small);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+.fchip:hover {
+  border-color: var(--bone-3);
+  color: var(--bone);
+}
+.fchip[aria-pressed="true"] {
+  border-color: var(--bone);
+  background: var(--bone);
+  color: var(--ink-0);
+}
+.fchip .num,
+.fence .fchip .num {
+  color: inherit;
+  font-size: var(--t-micro);
+  font-weight: 600;
+  opacity: 0.75;
 }
 
 @media (prefers-reduced-motion: reduce) {

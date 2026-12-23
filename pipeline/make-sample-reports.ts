@@ -10,13 +10,15 @@
  *   - every company draws from the SAME distribution below; nothing about the company feeds in
  *   - every company gets the same mix of outcomes (58% resolved, 22% partly, 20% not), so the
  *     headline figure is near-identical everywhere and cannot be read as a ranking
+ *   - every rating dimension is dealt the same way: a fixed share of 5s, 4s, 3s, 2s and 1s, handed out
+ *     by rank within the company's own sample, so the averages match everywhere
  *   - the only per-company input is a random seed derived from its slug, which varies the details
  *   - so any difference between two companies' sample figures is noise, by construction
  *   - every record carries sample: true, and the site labels every figure built from them
  */
 import { rmSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { CompanyFile, ReportsFile, type Report } from './schema.ts';
+import { CompanyFile, ReportsFile, type RatingDimension, type Report } from './schema.ts';
 import { DATA, companySlugs, parseArgs, paths, readJson, writeJson } from './lib/io.ts';
 
 const { flags } = parseArgs();
@@ -77,6 +79,35 @@ function dealOutcomes(rand: () => number, count: number): Report['outcome'][] {
   return deck;
 }
 const CONTACTS: Weighted<number> = [[1, 55], [2, 28], [3, 12], [4, 5]];
+
+/** Share of 5s, 4s, 3s, 2s and 1s for each rating dimension. The same for every company. */
+const RATING_SHARE: Record<RatingDimension, readonly number[]> = {
+  overall: [0.22, 0.3, 0.22, 0.14, 0.12],
+  access: [0.24, 0.28, 0.22, 0.16, 0.1],
+  speed: [0.16, 0.26, 0.26, 0.2, 0.12],
+  resolution: [0.34, 0.24, 0.16, 0.12, 0.14],
+  people: [0.34, 0.32, 0.18, 0.1, 0.06],
+  automation: [0.12, 0.22, 0.28, 0.22, 0.16],
+};
+
+/**
+ * Hand out ratings by rank. `latent` holds a made-up satisfaction value per report (null = not asked).
+ * The highest values get the 5s, and so on down, in the fixed shares above.
+ */
+function dealRatings(latent: (number | null)[], share: readonly number[]): (number | null)[] {
+  const asked = latent.map((value, index) => ({ value, index })).filter((x): x is { value: number; index: number } => x.value !== null);
+  asked.sort((a, b) => b.value - a.value || a.index - b.index);
+  const out: (number | null)[] = latent.map(() => null);
+  let cumulative = 0;
+  let from = 0;
+  share.forEach((part, i) => {
+    cumulative += part;
+    const to = i === share.length - 1 ? asked.length : Math.round(cumulative * asked.length);
+    for (let k = from; k < to; k++) out[asked[k].index] = 5 - i;
+    from = Math.max(from, to);
+  });
+  return out;
+}
 const AI_MEAN: Record<Report['channel'], number> = { phone: 35, chat: 58, app: 62, sms: 50, social: 20, email: 25, in_person: 5 };
 
 const NOUN: Record<Report['request'], string> = {
@@ -90,68 +121,117 @@ const TEXT = {
     'The automated part took my details, then an agent picked up and finished the {r}.',
     'Asked for an agent early, waited {m} minutes, and the {r} went through.',
     'Agent was clear about the steps. The {r} was confirmed by email the same day.',
+    'Had to repeat my details once after the handover, but the agent fixed the {r} quickly.',
+    'About {m} minutes on hold, then a short call. The {r} showed up on my account that evening.',
   ],
   resolvedAuto: [
     'The assistant handled the {r} from start to finish. Did not need an agent.',
     'Did the whole {r} through the automated flow in a few minutes.',
+    'Followed the prompts and the {r} was done before I thought to ask for a person.',
   ],
   partial: [
     'Got part of what I asked for. It took {c} contacts and the rest is still open.',
     'The {r} was accepted but I was told to wait for a follow-up that has not come yet.',
     'Agent could do some of the {r} and passed the rest to another team.',
+    'Half of the {r} went through. I was given a reference number for the rest.',
   ],
   unresolvedHuman: [
     'Spoke to a person after {m} minutes but they could not complete the {r}.',
     'Was transferred twice and the {r} is still not done after {c} contacts.',
+    'The agent was polite but said the {r} had to go to a different department, which never called back.',
   ],
   unresolvedAuto: [
     'Could not get past the automated assistant to anyone who could help with the {r}.',
     'The assistant kept offering help articles. Gave up on the {r} for now.',
+    'Asked for an agent several times and was sent back to the start of the menu each time.',
   ],
 } as const;
 
 function makeReports(slug: string, hasPhone: boolean): Report[] {
   const rand = mulberry32(seedFrom(`onhold-sample:${slug}`));
-  const count = 18 + Math.floor(rand() * 15);
+  const noise = (spread: number) => (rand() + rand() - 1) * spread;
+  const count = 24 + Math.floor(rand() * 15);
   const outcomes = dealOutcomes(rand, count);
-  const reports: Report[] = [];
+  const drafts: Omit<Report, 'ratings'>[] = [];
+  const used = new Map<string, number>();
+  const latent: Record<RatingDimension, (number | null)[]> = { overall: [], access: [], speed: [], resolution: [], people: [], automation: [] };
+
   for (let i = 0; i < count; i++) {
     const request = pick(rand, REQUEST);
     let channel = pick(rand, CHANNEL);
     if (channel === 'phone' && !hasPhone) channel = 'chat';
     const outcome = outcomes[i];
     const aiShare = Math.round(clamp(AI_MEAN[channel] + (rand() + rand() + rand() - 1.5) * 60, 0, 100) / 5) * 5;
-    const reachedHuman = aiShare < 95 && rand() < 0.82;
+    // A contact handled mostly by people reached one by definition; a fully automated one did not.
+    const reachedHuman = aiShare <= 15 ? true : aiShare < 95 && rand() < 0.8;
     // log-normal-ish wait, median near 11 minutes
     const minutesToHuman = reachedHuman ? Math.round(clamp(Math.exp(2.4 + (rand() + rand() - 1) * 1.6), 1, 75)) : null;
     const contacts = outcome === 'resolved' ? pick(rand, CONTACTS) : clamp(pick(rand, CONTACTS) + 1, 1, 5);
-    const easeBase = { resolved: 4.1, partial: 2.9, unresolved: 1.7 }[outcome];
-    const ease = Math.round(clamp(easeBase + (rand() - 0.5) * 1.8 - (contacts - 1) * 0.3, 1, 5));
     const bucket =
       outcome === 'resolved' ? (reachedHuman ? TEXT.resolvedHuman : TEXT.resolvedAuto)
       : outcome === 'partial' ? TEXT.partial
       : reachedHuman ? TEXT.unresolvedHuman : TEXT.unresolvedAuto;
-    const text = rand() < 0.62
-      ? bucket[Math.floor(rand() * bucket.length)]
+    // Take the least-used wording in the bucket, so the same sentence does not repeat back to back.
+    const fewest = Math.min(...bucket.map((line) => used.get(line) ?? 0));
+    const fresh = bucket.filter((line) => (used.get(line) ?? 0) === fewest);
+    const wording = fresh[Math.floor(rand() * fresh.length)];
+    const text = rand() < 0.86
+      ? (used.set(wording, fewest + 1), wording)
           .replace('{m}', String(minutesToHuman ?? 10))
           .replace('{c}', String(Math.max(2, contacts)))
           .replace('{r}', NOUN[request])
       : null;
-    const date = new Date(ANCHOR - Math.floor(rand() * 90) * 86_400_000).toISOString().slice(0, 10);
-    reports.push({
+    const date = new Date(ANCHOR - Math.floor(rand() * 120) * 86_400_000).toISOString().slice(0, 10);
+
+    // Made-up satisfaction values. They only decide the order in which the fixed shares are dealt.
+    const resolution = { resolved: 4.4, partial: 2.9, unresolved: 1.5 }[outcome] + noise(0.9);
+    const speed = (reachedHuman ? 4.6 - minutesToHuman! / 14 : outcome === 'resolved' ? 4.4 : 2) - (contacts - 1) * 0.6 + noise(0.8);
+    const access = (reachedHuman ? 4.4 - minutesToHuman! / 18 : outcome === 'resolved' ? 4 : 1.6) - (aiShare / 100) * 0.6 + noise(0.8);
+    const people = reachedHuman ? { resolved: 4.4, partial: 3.6, unresolved: 2.6 }[outcome] + noise(1) : null;
+    const automation = aiShare > 0
+      ? 3 + (outcome === 'resolved' && !reachedHuman ? 1.3 : 0) - (outcome !== 'resolved' && !reachedHuman ? 1.3 : 0) - (aiShare > 70 && reachedHuman ? 0.4 : 0) + noise(1.1)
+      : null;
+    const side = [people, automation].filter((v): v is number => v !== null);
+    const overall = 0.45 * resolution + 0.2 * access + 0.2 * speed + 0.15 * (side.length ? side.reduce((a, b) => a + b, 0) / side.length : resolution) + noise(0.5);
+    latent.overall.push(overall);
+    latent.access.push(access);
+    latent.speed.push(speed);
+    latent.resolution.push(resolution);
+    latent.people.push(people);
+    latent.automation.push(automation);
+
+    drafts.push({
       id: `sample-${slug}-${String(i + 1).padStart(2, '0')}`,
       sample: true,
-      date, request, channel, aiShare, reachedHuman, minutesToHuman, outcome, contacts, ease, text,
+      date, request, channel, aiShare, reachedHuman, minutesToHuman, outcome, contacts, text,
       origin: null,
     });
   }
-  return reports.sort((a, b) => b.date.localeCompare(a.date));
+
+  const dealt = Object.fromEntries(
+    (Object.keys(latent) as RatingDimension[]).map((dimension) => [dimension, dealRatings(latent[dimension], RATING_SHARE[dimension])]),
+  ) as Record<RatingDimension, (number | null)[]>;
+
+  return drafts
+    .map((draft, i): Report => ({
+      ...draft,
+      ratings: {
+        overall: dealt.overall[i]!,
+        access: dealt.access[i]!,
+        speed: dealt.speed[i]!,
+        resolution: dealt.resolution[i]!,
+        people: dealt.people[i],
+        automation: dealt.automation[i],
+      },
+    }))
+    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
 }
 
 for (const slug of companySlugs()) {
   const company = CompanyFile.parse(readJson(paths.company(slug)));
   const reports = makeReports(slug, company.phones.length > 0);
   const resolved = reports.filter((r) => r.outcome === 'resolved').length;
-  console.log(`${slug.padEnd(16)} ${reports.length} sample reports, ${Math.round((resolved / reports.length) * 100)}% resolved (same mix for every company)`);
+  const overall = reports.reduce((sum, r) => sum + r.ratings.overall, 0) / reports.length;
+  console.log(`${slug.padEnd(16)} ${reports.length} sample reports, ${Math.round((resolved / reports.length) * 100)}% resolved, overall ${overall.toFixed(1)} of 5 (same mix for every company)`);
   if (!flags.has('dry-run')) writeJson(paths.sampleReports(slug), ReportsFile.parse({ slug, reports }));
 }

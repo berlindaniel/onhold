@@ -10,7 +10,7 @@
  * person = 0, menu = 50, AI assistant = 100, averaged over the channels we can describe.
  * It describes automation. It is not part of Reach and is not a quality score.
  */
-import type { CompanyFile, FrontDoor, Report } from '../../pipeline/schema.ts';
+import { RATING_DIMENSIONS, type CompanyFile, type FrontDoor, type RatingDimension, type Report } from '../../pipeline/schema.ts';
 import { staffedHoursPerWeek } from './hours.ts';
 
 export type CheckStatus = 'met' | 'partial' | 'unmet' | 'unconfirmed';
@@ -132,27 +132,58 @@ export function frontDoor(company: CompanyFile): FrontDoorSummary {
 
 /* ---------- consumer reports ---------- */
 
+export interface DimensionStat {
+  id: RatingDimension;
+  label: string;
+  /** reports that rated this dimension */
+  n: number;
+  mean: number | null;
+  /** how many gave 5, 4, 3, 2, 1, in that order */
+  counts: [number, number, number, number, number];
+}
+
+export interface GroupStat<K extends string> {
+  key: K;
+  n: number;
+  /** mean overall rating; null below MIN_REQUEST_N reports */
+  mean: number | null;
+  resolvedRate: number | null;
+  reachedHumanRate: number | null;
+  medianMinutesToHuman: number | null;
+}
+
 export interface ReportStats {
   n: number;
   /** true when every report counted is a synthetic sample */
   sample: boolean;
+  counts: Record<Report['outcome'], number>;
   resolvedRate: number;
   partialRate: number;
   unresolvedRate: number;
   reachedHumanRate: number;
   medianMinutesToHuman: number | null;
+  /** quartiles of the wait for a person, in minutes */
+  wait: { n: number; q1: number; median: number; q3: number; max: number } | null;
   meanAiShare: number;
-  meanEase: number;
   meanContacts: number;
-  byRequest: { request: Report['request']; n: number; resolvedRate: number }[];
+  overall: DimensionStat;
+  /** every dimension except overall, in display order */
+  dimensions: DimensionStat[];
+  byRequest: GroupStat<Report['request']>[];
+  byChannel: GroupStat<Report['channel']>[];
 }
 
 const mean = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length;
+const round1 = (n: number) => Math.round(n * 10) / 10;
+function quantile(sorted: number[], q: number): number {
+  const at = (sorted.length - 1) * q;
+  const lo = Math.floor(at);
+  const hi = Math.ceil(at);
+  return Math.round(sorted[lo] + (sorted[hi] - sorted[lo]) * (at - lo));
+}
 function median(list: number[]): number | null {
   if (!list.length) return null;
-  const sorted = [...list].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
+  return quantile([...list].sort((a, b) => a - b), 0.5);
 }
 
 /** Real reports replace sample reports entirely as soon as one exists. */
@@ -160,31 +191,66 @@ export function pickReports(real: Report[], sample: Report[]): Report[] {
   return real.length ? real : sample;
 }
 
+/** A breakdown row needs this many reports before it shows an average. */
 export const MIN_REQUEST_N = 3;
+
+function dimensionStat(reports: Report[], id: RatingDimension, label: string): DimensionStat {
+  const values = reports.map((r) => r.ratings[id]).filter((v): v is number => v !== null);
+  return {
+    id,
+    label,
+    n: values.length,
+    mean: values.length ? round1(mean(values)) : null,
+    counts: [5, 4, 3, 2, 1].map((star) => values.filter((v) => v === star).length) as DimensionStat['counts'],
+  };
+}
+
+function groupStats<K extends string>(reports: Report[], keyOf: (r: Report) => K): GroupStat<K>[] {
+  return [...new Set(reports.map(keyOf))]
+    .map((key) => {
+      const subset = reports.filter((r) => keyOf(r) === key);
+      const enough = subset.length >= MIN_REQUEST_N;
+      return {
+        key,
+        n: subset.length,
+        mean: enough ? round1(mean(subset.map((r) => r.ratings.overall))) : null,
+        resolvedRate: enough ? subset.filter((r) => r.outcome === 'resolved').length / subset.length : null,
+        reachedHumanRate: enough ? subset.filter((r) => r.reachedHuman).length / subset.length : null,
+        medianMinutesToHuman: enough ? median(subset.filter((r) => r.minutesToHuman !== null).map((r) => r.minutesToHuman!)) : null,
+      };
+    })
+    .sort((a, b) => b.n - a.n || a.key.localeCompare(b.key));
+}
 
 export function reportStats(reports: Report[]): ReportStats | null {
   if (!reports.length) return null;
   const n = reports.length;
-  const rate = (pred: (r: Report) => boolean) => reports.filter(pred).length / n;
-  const requests = [...new Set(reports.map((r) => r.request))];
+  const count = (pred: (r: Report) => boolean) => reports.filter(pred).length;
+  const counts = {
+    resolved: count((r) => r.outcome === 'resolved'),
+    partial: count((r) => r.outcome === 'partial'),
+    unresolved: count((r) => r.outcome === 'unresolved'),
+  };
+  const waits = reports.filter((r) => r.minutesToHuman !== null).map((r) => r.minutesToHuman!).sort((a, b) => a - b);
+  const [overall, ...dimensions] = RATING_DIMENSIONS.map(({ id, label }) => dimensionStat(reports, id, label));
   return {
     n,
     sample: reports.every((r) => r.sample),
-    resolvedRate: rate((r) => r.outcome === 'resolved'),
-    partialRate: rate((r) => r.outcome === 'partial'),
-    unresolvedRate: rate((r) => r.outcome === 'unresolved'),
-    reachedHumanRate: rate((r) => r.reachedHuman),
-    medianMinutesToHuman: median(reports.filter((r) => r.minutesToHuman !== null).map((r) => r.minutesToHuman!)),
+    counts,
+    resolvedRate: counts.resolved / n,
+    partialRate: counts.partial / n,
+    unresolvedRate: counts.unresolved / n,
+    reachedHumanRate: count((r) => r.reachedHuman) / n,
+    medianMinutesToHuman: median(waits),
+    wait: waits.length
+      ? { n: waits.length, q1: quantile(waits, 0.25), median: quantile(waits, 0.5), q3: quantile(waits, 0.75), max: waits[waits.length - 1] }
+      : null,
     meanAiShare: Math.round(mean(reports.map((r) => r.aiShare))),
-    meanEase: Math.round(mean(reports.map((r) => r.ease)) * 10) / 10,
-    meanContacts: Math.round(mean(reports.map((r) => r.contacts)) * 10) / 10,
-    byRequest: requests
-      .map((request) => {
-        const subset = reports.filter((r) => r.request === request);
-        return { request, n: subset.length, resolvedRate: subset.filter((r) => r.outcome === 'resolved').length / subset.length };
-      })
-      .filter((row) => row.n >= MIN_REQUEST_N)
-      .sort((a, b) => b.n - a.n),
+    meanContacts: round1(mean(reports.map((r) => r.contacts))),
+    overall,
+    dimensions,
+    byRequest: groupStats(reports, (r) => r.request),
+    byChannel: groupStats(reports, (r) => r.channel),
   };
 }
 
