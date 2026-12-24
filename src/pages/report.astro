@@ -224,8 +224,6 @@ const AFTER = BACKEND
         <dl class="spec">
           <div><dt>Status</dt><dd>Automatic checks</dd></div>
           <div><dt>Company</dt><dd data-receipt-company></dd></div>
-          <div><dt>Delete code</dt><dd><code data-receipt-code></code></dd></div>
-          <div><dt>Code use</dt><dd><a href={href('/delete/')}>Report deletion</a>. Shown once.</dd></div>
         </dl>
         <div class="form__actions">
           <a class="btn btn--call" data-receipt-link href={href('/')}>Company page</a>
@@ -499,9 +497,8 @@ const AFTER = BACKEND
       429: 'Report limit reached. Retry after 1 hour.',
     };
 
-    const randomHex = () => [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
-    // One id and delete code per filled-in report, so that a retry after a lost answer stores it once.
-    let sending: { id: string; code: string } | null = null;
+    // One id per filled-in report, so that a retry after a lost answer stores it once.
+    const id = crypto.randomUUID();
     const checked = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.checked ?? false;
 
     async function send() {
@@ -516,11 +513,10 @@ const AFTER = BACKEND
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({
-            id: (sending ??= { id: crypto.randomUUID(), code: randomHex() }).id,
+            id,
             report: row(),
             token: botToken,
             website: value('website'),
-            delete_code: sending.code,
             consent: { version: Number(form.dataset.consent), publish: true, model: checked('useModel'), commercial: checked('useCommercial') },
           }),
           signal: AbortSignal.timeout(30_000),
@@ -531,8 +527,6 @@ const AFTER = BACKEND
         }
         const receipt = document.querySelector<HTMLElement>('[data-receipt]')!;
         receipt.querySelector('[data-receipt-company]')!.textContent = value('company');
-        const { received_on } = (await response.json()) as { received_on: string };
-        receipt.querySelector('[data-receipt-code]')!.textContent = `${received_on.replaceAll('-', '')}-${sending!.code}`;
         receipt.querySelector<HTMLAnchorElement>('[data-receipt-link]')!.href = `${form.dataset.home}c/${slug()}/`;
         form.hidden = true;
         receipt.hidden = false;
@@ -624,9 +618,6 @@ const AFTER = BACKEND
   .bottest {
     min-height: 65px;
     font-size: var(--t-small);
-  }
-  [data-receipt-code] {
-    overflow-wrap: anywhere;
   }
   .consent {
     display: flex;

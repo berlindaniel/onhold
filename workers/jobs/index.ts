@@ -12,7 +12,7 @@ import postgres from 'postgres';
 interface Env {
   HYPERDRIVE: Hyperdrive;
   FILES: R2Bucket;
-  /** Private. reports/<day received>/<all, or the first digits of the delete code's hash>.jsonl.gz */
+  /** Private. reports/<day received>/<all, or the first digits of the report id>.jsonl.gz */
   ARCHIVE: R2Bucket;
 }
 
@@ -62,18 +62,6 @@ async function archive(env: Env, sql: postgres.Sql): Promise<boolean> {
   });
 }
 
-/** Reports deleted by their reporter after they were archived. */
-async function removeLate(env: Env, sql: postgres.Sql) {
-  const waiting = await sql<{ day: string; part: string; hashes: string[] }[]>`
-    select day::text as day, part, to_json(hashes) as hashes from public.late_deletions()`;
-  for (const { day, part, hashes } of waiting) {
-    const lines = await readLines(env, archived(day, part));
-    const gone = lines.map((line) => JSON.parse(line) as { delete_hash: string }).filter((r) => hashes.includes(r.delete_hash));
-    if (gone.length) await writeLines(env, archived(day, part), lines.filter((line) => !hashes.includes((JSON.parse(line) as { delete_hash: string }).delete_hash)));
-    await sql`select public.late_deletions_done(${day}::date, ${hashes}::text[], ${sql.json(gone as never)})`;
-  }
-}
-
 export default {
   async scheduled(controller, env, ctx): Promise<void> {
     const sql = postgres(env.HYPERDRIVE.connectionString, { max: 1, fetch_types: false });
@@ -87,7 +75,6 @@ export default {
       const [{ changed }] = await sql<{ changed: string[] }[]>`select to_json(public.refresh_stats()) as changed`;
       if (daily || changed.length) await publish(env, sql, daily ? null : changed);
       for (let lots = 0; lots < ARCHIVE_LOTS && (await archive(env, sql)); ) lots++;
-      await removeLate(env, sql);
     } finally {
       ctx.waitUntil(sql.end());
     }

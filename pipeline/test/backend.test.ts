@@ -7,7 +7,7 @@
  */
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import postgres from 'postgres';
 import { DB_URL, db, isLocal } from '../lib/db.ts';
 import type { Report } from '../schema.ts';
@@ -27,7 +27,6 @@ const today = new Date().toISOString().slice(0, 10);
 const daysAgo = (n: number) => new Date(Date.parse(today) - n * 86_400_000).toISOString().slice(0, 10);
 const RUN = `${process.pid}-${Date.now()}`;
 const address = () => `198.51.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
-const secret = () => randomUUID().replaceAll('-', '') + randomUUID().replaceAll('-', '');
 
 const report = (over: Record<string, unknown> = {}) => ({
   company: A, contacted_on: today, contacted_hour: 14, request: 'refund', channel: 'phone', ai_share: 30,
@@ -35,7 +34,7 @@ const report = (over: Record<string, unknown> = {}) => ({
   rating_overall: 4, rating_access: 4, rating_speed: 3, rating_resolution: 5, rating_people: 5, rating_automation: 2, comment: null, ...over,
 });
 
-interface Sender { id?: string; address?: string; token?: string; website?: string; origin?: string; deleteCode?: string; consent?: unknown }
+interface Sender { id?: string; address?: string; token?: string; website?: string; origin?: string; consent?: unknown }
 /** Through the intake Worker, like the form. Every call is a new address unless given. */
 const submit = (body: unknown, s: Sender = {}) =>
   fetch(`${INTAKE}/v1/reports`, {
@@ -43,7 +42,7 @@ const submit = (body: unknown, s: Sender = {}) =>
     headers: { origin: s.origin ?? SITE, 'content-type': 'application/json', 'cf-connecting-ip': s.address ?? address() },
     body: JSON.stringify({
       id: s.id ?? randomUUID(), report: body, token: s.token ?? 'test', website: s.website ?? '',
-      delete_code: s.deleteCode ?? secret(), consent: s.consent ?? { version: 1, publish: true, model: true, commercial: false },
+      consent: s.consent ?? { version: 1, publish: true, model: true, commercial: false },
     }),
   }).then(async (r) => { await r.text(); return r.status; });
 
@@ -74,7 +73,7 @@ const status = (expected: number) => (error: { status?: number; message: string 
 
 /** A queue message as the consumer would hand it to the database. */
 const item = (over: Record<string, unknown> = {}, more: Record<string, unknown> = {}) => ({
-  id: randomUUID(), created_at: new Date().toISOString(), report: report(over), address: address(), delete_hash: secret(), consent: { version: 1, model: true, commercial: false }, ...more,
+  id: randomUUID(), created_at: new Date().toISOString(), report: report(over), address: address(), consent: { version: 1, model: true, commercial: false }, ...more,
 });
 const ingest = (items: unknown[]) => sql`select public.ingest_batch(${sql.json(items as never)})`;
 /** Straight into the table, for tests about figures and not about intake. */
@@ -137,9 +136,8 @@ test('a comment that may name someone is held while the rest of the report publi
 
 test('sending twice stores once, whether the form or the queue repeats', async () => {
   const id = randomUUID();
-  const deleteCode = secret();
-  await send({}, { id, deleteCode });
-  assert.equal(await submit(report(), { id, deleteCode }), 202);
+  await send({}, { id });
+  assert.equal(await submit(report(), { id }), 202);
   const redelivered = item();
   await ingest([redelivered]);
   await ingest([redelivered, redelivered]);
@@ -188,25 +186,22 @@ test('one network is limited at the edge each minute and in the database each ho
   assert.equal(n, 30);
 });
 
-test('the reporter can delete with the receipt code', async () => {
-  const deleteCode = secret();
-  const row = await send({ comment: 'please remove me later on' }, { deleteCode });
+test('a removed report leaves nothing behind, and the public cannot remove one', async () => {
+  const row = await send({ comment: 'please remove me later on' });
   await score();
-  const code = `${today.replaceAll('-', '')}-${deleteCode}`;
-  await assert.rejects(rpc('delete_report', { code: `20000101-${deleteCode}` }), status(404));
-  assert.equal(await rpc('delete_report', { code }), 'deleted');
+  await assert.rejects(rpc('delete_report', { code: 'any' }), status(404));
+  await sql`select intake.erase(${row.id})`;
   assert.equal(await rowOf(row.id), undefined);
   for (const table of ['comments', 'bands', 'senders', 'receipts']) {
     assert.equal((await sql`select 1 from ${sql(`intake.${table}`)} where report_id = ${row.id}`).length, 0, table);
   }
   assert.equal((await sql`select 1 from intake.deletions where report_id = ${row.id}`).length, 1);
-  for (const wrong of [code, deleteCode, `20261399-${deleteCode}`]) await assert.rejects(rpc('delete_report', { code: wrong }), status(404), wrong);
 });
 
 test('the public cannot write, moderate, run jobs or read private columns', async () => {
   const denied = (error: { status?: number }) => { assert.ok([401, 403, 404].includes(error.status!), String(error.status)); return true; };
   for (const [name, body] of [
-    ['ingest_batch', { items: [] }], ['archive_lot', {}], ['late_deletions', {}], ['late_deletions_done', { day: today, hashes: [], gone: [] }], ['score_reports', {}], ['refresh_stats', {}], ['maintain', {}],
+    ['ingest_batch', { items: [] }], ['archive_lot', {}], ['score_reports', {}], ['refresh_stats', {}], ['maintain', {}],
     ['live_figures', {}], ['review_queue', {}], ['review_summary', {}], ['moderate', { ids: [], action: 'publish' }], ['take_snapshot', { facts: [] }],
   ] as const) await assert.rejects(rpc(name, body), denied, name);
   await assert.rejects(db('reports', { method: 'POST', body: { company: A } }), denied);
@@ -320,15 +315,14 @@ test('the modeling view never uses a snapshot from the day of the contact or lat
   assert.ok(DB_URL);
 });
 
-test('reports older than 90 days move to the archive, figures stay, and the delete code still works', async () => {
+test('reports older than 90 days move to the archive and figures stay', async () => {
   const cron = () => fetch(`${JOBS}/__scheduled?cron=*+*+*+*+*`).catch(() => { throw new Error(`No jobs Worker at ${JOBS}. Run pnpm workers:jobs`); });
   await clean();
   const day = daysAgo(100);
-  const codes = [secret(), secret()];
-  const old = await Promise.all(codes.map(async (c, i) => item(
+  const old = [0, 1].map((i) => item(
     { company: B, contacted_on: day, ...(i ? { comment: 'My name is Jordan and nobody helped', comment_state: 'held' } : {}) },
-    { created_at: `${day}T12:00:00.000Z`, delete_hash: createHash('sha256').update(c).digest('hex') },
-  )));
+    { created_at: `${day}T12:00:00.000Z` },
+  ));
   await ingest(old);
   // As it stood when the reports were new: summed then, and not again.
   await sql`update public.reports set status = 'published', scored_at = now() where id in ${sql(old.map((i) => i.id))}`;
@@ -342,18 +336,29 @@ test('reports older than 90 days move to the archive, figures stay, and the dele
     await refresh();
     assert.equal((await sql`select n from intake.day_stats where company = ${B}`)[0].n, 2);
     assert.equal((await sql`select reports from export.archived where day = ${day}`)[0].reports, 1);
-
-    const late = `${day.replaceAll('-', '')}-${codes[0]}`;
-    assert.equal(await rpc('delete_report', { code: late }), 'scheduled');
-    await cron();
-    await until(async () => (await sql`select 1 from intake.deletions where report_id = ${old[0].id}`).length, 'archived report found and removed');
-    const [release] = await sql`select first_release, last_release from export.rows where report_id = ${old[0].id}`;
-    assert.ok(release, 'the releases that may hold it are known');
-    assert.equal((await sql`select 1 from intake.late_deletions`).length, 0);
-    assert.equal(await rpc('delete_report', { code: `${day.replaceAll('-', '')}-${codes[1]}` }), 'deleted');
   } finally {
     await sql`delete from export.archived where day = ${day}`;
     await sql`delete from export.rows where report_id = ${old[0].id}`;
-    await sql`delete from intake.deletions where report_id in ${sql(old.map((i) => i.id))}`;
+  }
+});
+
+test('a busy day is archived in parts, by the first digits of the report id', async () => {
+  await clean();
+  const day = daysAgo(101);
+  const ids = ['0', '7', '7', 'f'].map((digit) => digit + randomUUID().slice(1));
+  await ingest(ids.map((id) => item({ company: B, contacted_on: day }, { id, created_at: `${day}T12:00:00.000Z` })));
+  await sql`update public.reports set status = 'published', scored_at = now() where id in ${sql(ids)}`;
+  await sql`insert into export.archived values (${day}, 0, 1)`;
+  try {
+    const parts: [string, string[]][] = [];
+    for (let i = 0; i < 3; i++) {
+      const [lot] = await sql`select part, lines from public.archive_lot()`;
+      parts.push([lot.part, (lot.lines as string).split('\n').map((line) => JSON.parse(line).id).sort()]);
+    }
+    assert.deepEqual(parts, [['0', [ids[0]]], ['7', [ids[1], ids[2]].sort()], ['f', [ids[3]]]]);
+    assert.equal((await sql`select 1 from public.reports where id in ${sql(ids)}`).length, 0);
+  } finally {
+    await sql`delete from export.archived where day = ${day}`;
+    await sql`delete from export.rows where report_id in ${sql(ids)}`;
   }
 });

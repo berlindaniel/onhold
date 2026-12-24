@@ -61,8 +61,9 @@ every push to `main`. The Workers are deployed by hand.
    The company page shows them in "Last 30 days" beside the figures built into the page.
 6. **Archive** (`archive_lot()`, run by the jobs Worker). After 90 days a report leaves the database for a gzipped JSONL
    file in `onhold-archive`, one file per day, or several for a busy day. Reports waiting for a decision stay. Rollups stay.
-7. **Deletion.** The reporter's code is the day of receipt and a secret. `delete_report()` removes the report at once, or,
-   once archived, records the code's hash and the jobs Worker takes the line out of the file.
+7. **Removal.** Reporters cannot remove a report themselves: it holds no identity to check. A maintainer does it on
+   request with `select intake.erase('<report id>')`. An archived report is a line in `reports/<day>/`, in the file named
+   after the first digits of its id, or `all`.
 
 ### Weights
 
@@ -126,7 +127,7 @@ refused rows 30 days.
 
 | Role | May |
 | --- | --- |
-| anonymous (public key) | read published columns; delete a report with its code |
+| anonymous (public key) | read published columns |
 | `onhold_worker` | ingest, score, roll up, read live figures, archive, housekeeping |
 | `onhold_crawler` | read and write `crawl` |
 | `onhold_export` | read the three export views, record a release |
@@ -197,6 +198,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `supabase/migrations/20261224110000_export.sql` | Data products. |
 | `supabase/migrations/20261224120000_scoring_speed.sql` | Scoring keeps its speed on a busy day. |
 | `supabase/migrations/20261224130000_one_report_and_archive.sql` | One kind of report, and an archive. |
+| `supabase/migrations/20261224140000_no_delete_code.sql` | No delete code. |
 
 ### Pipeline scripts
 

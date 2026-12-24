@@ -17,7 +17,7 @@ const item = () => {
   const rating = () => 1 + Math.floor(Math.random() * 5);
   const comment = Math.random() < 0.3 ? `report ${randomUUID()} about waiting on hold for a long time` : null;
   return {
-    id: randomUUID(), created_at: new Date().toISOString(), delete_hash: randomUUID().replaceAll('-', '') + randomUUID().replaceAll('-', ''), consent: { version: 1, model: true, commercial: true },
+    id: randomUUID(), created_at: new Date().toISOString(), consent: { version: 1, model: true, commercial: true },
     address: randomUUID(),
     report: {
       company: COMPANY, contacted_on: new Date(Date.now() - Math.random() * 20 * 86_400_000).toISOString().slice(0, 10), contacted_hour: 12,

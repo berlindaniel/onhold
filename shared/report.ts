@@ -44,8 +44,6 @@ export const Submission = z.object({
   token: z.string().max(2048),
   /** hidden form field: people leave it empty */
   website: z.string().max(200).default(''),
-  /** made by the sender and shown to them once, after the day it was received; deletes the report */
-  delete_code: z.string().regex(/^[0-9a-f]{64}$/),
   consent: z.object({
     version: z.literal(CONSENT_VERSION),
     publish: z.literal(true),

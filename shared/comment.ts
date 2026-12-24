@@ -2,7 +2,7 @@
  * What happens to a comment before it is stored: invisible characters go, contact details are blanked, and
  * anything that may still name a person is held for a reviewer. Also the fingerprints used to find copies.
  *
- * The rules are patterns, not understanding. They miss things; the delete code and corrections cover the rest.
+ * The rules are patterns, not understanding. They miss things; corrections cover the rest.
  */
 
 /** Control and invisible characters could hide text from a reviewer. */
