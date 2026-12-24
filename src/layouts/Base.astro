@@ -49,21 +49,23 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
           <a href={href('/method/')} aria-current={current === 'method' ? 'page' : undefined}>Our Methods</a>
           <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>Report form</a>
         </nav>
-        <form class="jump topbar__action" role="search" data-jump>
-          <label class="visually-hidden" for="jump-input">Company name</label>
-          <span class="jump__icon"><Icon name="search" /></span>
-          <input class="field jump__input" id="jump-input" type="search" name="q" placeholder="Company name" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jump-list" />
-          <div class="menu-panel jump__panel" data-jump-panel hidden>
-            <ul class="menu-rows" id="jump-list" role="listbox" aria-label="Companies">
-              {targets.map(({ facts }) => (
-                <li role="option" id={`jump-${facts.slug}`} aria-selected="false" data-name={`${facts.shortName} ${facts.name}`.toLowerCase()}>
-                  <MenuRow name={facts.shortName} detail={INDUSTRIES[facts.industry].label} logo={facts.slug} href={href(`/c/${facts.slug}/`)} tabindex="-1" />
-                </li>
-              ))}
-            </ul>
-            <p class="jump__none" data-jump-none hidden>Company not listed</p>
-          </div>
-        </form>
+        {current !== 'companies' && (
+          <form class="jump topbar__action" role="search" data-jump>
+            <label class="visually-hidden" for="jump-input">Company name</label>
+            <span class="jump__icon"><Icon name="search" /></span>
+            <input class="field jump__input" id="jump-input" type="search" name="q" placeholder="Company name" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jump-list" />
+            <div class="menu-panel jump__panel" data-jump-panel hidden>
+              <ul class="menu-rows" id="jump-list" role="listbox" aria-label="Companies">
+                {targets.map(({ facts }) => (
+                  <li role="option" id={`jump-${facts.slug}`} aria-selected="false" data-name={`${facts.shortName} ${facts.name}`.toLowerCase()}>
+                    <MenuRow name={facts.shortName} detail={INDUSTRIES[facts.industry].label} logo={facts.slug} href={href(`/c/${facts.slug}/`)} tabindex="-1" />
+                  </li>
+                ))}
+              </ul>
+              <p class="jump__none" data-jump-none hidden>Company not listed</p>
+            </div>
+          </form>
+        )}
       </div>
     </header>
 

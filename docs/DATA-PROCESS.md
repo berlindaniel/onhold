@@ -140,7 +140,7 @@ a name, so read a sample of published comments.
 
 ### Figures over time
 
-`pnpm snapshot`, once a day, writes one row per company to `company_snapshots`: Availability from the cited facts, and
+`pnpm snapshot`, once a day, writes one row per company to `company_snapshots`: Availability Score from the cited facts, and
 report figures for the last 30 days. It also runs housekeeping. `backend.yml` commits only these snapshots;
 reports never enter the repository. Raise `SCORING_VERSION` when a scoring rule changes.
 
@@ -250,7 +250,7 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 
 | Score | Source | Defined in |
 | --- | --- | --- |
-| Availability, 0 to 100 (`reach` in code) | curated facts only | `reach()` in `src/lib/scoring.ts` |
+| Availability Score, 0 to 100 (`reach` in code) | curated facts only | `reach()` in `src/lib/scoring.ts` |
 | Speed, Quality | reports, or sample reports | `measures()` in `src/lib/measures.ts` |
 | What answers first | curated facts only | `frontDoor()` |
 | Ratings and report figures | reports, or sample reports | `reportStats()` |
