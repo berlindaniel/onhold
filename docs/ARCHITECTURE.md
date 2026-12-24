@@ -82,6 +82,10 @@ again in a browser (`pipeline/lib/browser.ts`, by the same rules). With `--db` i
 schema: sources and how often they are due, runs, observations and changes. The site build still reads the latest
 reading from `data/observed/`.
 
+A company enters the database through the daily snapshot, which adds every file in `data/companies/`. Until then a report
+about it is set aside. Its industry must be one the check on `public.companies` lists, so the migration for a new industry
+goes to production before the first company of that industry is merged.
+
 `pipeline/propose-facts.ts` asks Claude for candidate facts and keeps only those whose quote is on the page. It writes a
 checklist to `data/candidates/` (not committed). A person edits `data/companies/`. `pipeline/load-facts.ts` records each
 version of those files in `crawl.facts`.
@@ -200,6 +204,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `supabase/migrations/20261224120000_scoring_speed.sql` | Scoring keeps its speed on a busy day. |
 | `supabase/migrations/20261224130000_one_report_and_archive.sql` | One kind of report, and an archive. |
 | `supabase/migrations/20261224140000_no_delete_code.sql` | No delete code. |
+| `supabase/migrations/20261224150000_more_industries.sql` | Insurance, utilities and travel. |
 
 ### Pipeline scripts
 

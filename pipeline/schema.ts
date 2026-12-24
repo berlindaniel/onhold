@@ -163,7 +163,7 @@ export const Benchmark = z.object({
   sources: sourceRefs,
 });
 
-export const Industry = z.enum(['airline', 'telecom', 'banking', 'retail-tech']);
+export const Industry = z.enum(['airline', 'telecom', 'banking', 'retail-tech', 'insurance', 'utilities', 'travel']);
 
 export const CompanyFile = z.object({
   slug: z.string().regex(/^[a-z0-9-]+$/),

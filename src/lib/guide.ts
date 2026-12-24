@@ -147,6 +147,9 @@ export const REGULATOR: Record<CompanyFile['industry'], { name: string; url: str
   banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', scope: 'Financial products' },
   telecom: { name: 'Federal Communications Commission', url: 'https://consumercomplaints.fcc.gov/', scope: 'Phone + internet + TV' },
   'retail-tech': { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', scope: 'Business practices' },
+  insurance: { name: 'State insurance department', url: 'https://content.naic.org/state-insurance-departments', scope: 'Insurance policies and claims' },
+  utilities: { name: 'State utility commission', url: 'https://www.naruc.org/about-naruc/our-mission/regulatory-commissions/', scope: 'Electricity and gas service' },
+  travel: { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', scope: 'Business practices' },
 };
 
 export interface Tip {

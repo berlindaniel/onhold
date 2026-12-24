@@ -35,6 +35,9 @@ export const INDUSTRIES = {
   telecom: { label: 'Telecom', singular: 'Telecom' },
   banking: { label: 'Banking', singular: 'Banking' },
   'retail-tech': { label: 'Retail and tech', singular: 'Retail and tech' },
+  insurance: { label: 'Insurance', singular: 'Insurance' },
+  utilities: { label: 'Utilities', singular: 'Utility' },
+  travel: { label: 'Travel', singular: 'Travel' },
 } as const;
 
 let cache: Company[] | null = null;

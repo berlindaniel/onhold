@@ -88,6 +88,9 @@ descriptors: no sentences, commas or closing full stops, and nothing the `note` 
 - telecom: cancel (service), refund (billing credit or dispute), change (plan), complaint
 - banking: dispute (card charge), close_account, refund (fee), complaint
 - retail-tech: refund (return), cancel (order or subscription), dispute, complaint
+- insurance: claim (file or track), cancel (policy), dispute (appeal a denied claim), complaint
+- utilities: change (start, stop or move service), dispute (bill), claim (damage), complaint; list the outage and emergency line in `phones`
+- travel: cancel (booking or trip), refund, change (booking), claim (damage or lost property), complaint
 
 ### Automation (`automation`)
 `summary`: one or two neutral sentences on where automation sits in the support flow.
