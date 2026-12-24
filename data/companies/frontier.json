@@ -1,0 +1,413 @@
+{
+  "slug": "frontier",
+  "name": "Frontier Airlines",
+  "shortName": "Frontier",
+  "industry": "airline",
+  "domain": "flyfrontier.com",
+  "hq": "Denver, CO",
+  "seeds": [
+    "https://www.flyfrontier.com/customer-service/",
+    "https://faq.flyfrontier.com/help/how-do-i-contact-frontier-airlines",
+    "https://www.flyfrontier.com/refund-options/"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": "Frontier Airlines"
+  },
+  "summary": "Frontier lists one phone number, web chat and WhatsApp, and says its agents are available 24 hours a day, 7 days a week. An AI agent offers self-service on digital and voice channels and hands over to people when needed. Changes, cancellations and most refunds can be made online or in the app.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+16023335925",
+      "display": "602-333-5925",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "General customer service"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "Frontier's vendor, NiCE Cognigy, says an AI agent offers natural language self-service on voice channels and hands over to customer care representatives when needed.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s9"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "whatsapp"
+    ],
+    "url": "https://www.flyfrontier.com/chat-with-us/",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": null,
+    "vendor": "NiCE Cognigy",
+    "note": "Frontier says its agents are available 24/7 by phone, chat or text. Vendor NiCE Cognigy says the AI agent answers common questions, offers self-service options and hands over to live agents when needed.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2",
+      "s3",
+      "s9"
+    ]
+  },
+  "channels": [
+    {
+      "type": "messaging",
+      "label": "WhatsApp",
+      "value": "720-902-3969",
+      "url": "https://api.whatsapp.com/send/?phone=17209023969&text&type=phone_number&app_absent=0",
+      "staffedByPeople": true,
+      "note": "Listed beside phone and chat, where Frontier says its agents are available 24/7.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Complaint and compliment form",
+      "value": null,
+      "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-complaint-form/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1",
+        "s10"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Accessibility request form",
+      "value": null,
+      "url": "https://frontiercswprod.powerappsportals.com/contact-us/accessibility-request-form/",
+      "staffedByPeople": null,
+      "note": "For assistive services while traveling.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Customer Relations postal address",
+      "value": "Frontier Airlines, Attn: Customer Relations, 4545 Airport Way, Denver, CO 80239",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Refund a ticket",
+      "path": "mixed",
+      "url": "https://www.flyfrontier.com/refund-options/",
+      "note": "Frontier tickets are generally nonrefundable. A full refund is available within 24 hours of purchase if travel is 7 or more days away, or when Frontier cancels a flight or delays it more than 3 hours (domestic) or 6 hours (international) and the customer does not travel. Card refunds are processed within 7 business days and other payments within 20 calendar days.",
+      "specs": [
+        {
+          "label": "Window",
+          "value": "24 hours from purchase"
+        },
+        {
+          "label": "Condition",
+          "value": "Travel 7 or more days away"
+        },
+        {
+          "label": "Eligible: delayed flight not taken",
+          "value": "Over 3 hours domestic or 6 hours international"
+        },
+        {
+          "label": "Web",
+          "value": "Self-service link or refund form"
+        },
+        {
+          "label": "Refund time: credit card",
+          "value": "7 business days"
+        },
+        {
+          "label": "Refund time: other payment",
+          "value": "20 calendar days"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a flight",
+      "path": "online",
+      "url": "https://faq.flyfrontier.com/help/how-to-change-flight-time-or-date",
+      "note": "Changes are made on the website or in the app with last name and confirmation code. For Basic Fares and Standard Tickets bought on or after September 25, 2026, the fee is $149 per passenger, per direction, at 59 days or less before departure; earlier purchases have lower fees. Bundles and Economy Fare have no change fee. Fare differences may apply.",
+      "specs": [
+        {
+          "label": "Change fee: 59 days or less",
+          "value": "$149 per passenger per direction"
+        },
+        {
+          "label": "Condition: that fee",
+          "value": "Basic or Standard bought on or after Sept 25 2026"
+        },
+        {
+          "label": "Exclusion: no change fee",
+          "value": "Bundles and Economy Fare"
+        },
+        {
+          "label": "Web",
+          "value": "My Trips then Change Flights"
+        },
+        {
+          "label": "App",
+          "value": "Frontier mobile app"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a flight",
+      "path": "online",
+      "url": "https://faq.flyfrontier.com/help/can-i-cancel-my-reservation",
+      "note": "Cancel online or in the app before departure to keep the ticket's value. Bookings made on or after September 25, 2026 carry a $149 cancellation fee per passenger, per direction; earlier bookings pay $99 or $129. The rest becomes travel credit. Bundles have no cancellation fee.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Before departure"
+        },
+        {
+          "label": "Cancellation fee",
+          "value": "$149 per passenger per direction"
+        },
+        {
+          "label": "Condition: that fee",
+          "value": "Booked on or after Sept 25 2026"
+        },
+        {
+          "label": "Exclusion: no fee",
+          "value": "Bundles"
+        },
+        {
+          "label": "Refund form",
+          "value": "Travel credit less any fee"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report delayed or damaged baggage",
+      "path": "mixed",
+      "url": "https://faq.flyfrontier.com/help/bags-delayed-damage-and-missing-items-my-bag-has-been-damaged-what-should-i-do",
+      "note": "Report a damaged or delayed bag to a Frontier representative at the airport within 4 hours of arrival. Customers who could not report it at the airport can submit the online baggage form, and claim updates are provided through the claim process.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "4 hours from arrival"
+        },
+        {
+          "label": "Start point",
+          "value": "Frontier representative at the airport"
+        },
+        {
+          "label": "Web: if not reported at the airport",
+          "value": "Delayed or Damaged Baggage Form"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s13",
+        "s14"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "online",
+      "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-complaint-form/",
+      "note": "Complaints can be sent through Frontier's online form. Its Customer Service Plan says written complaints are acknowledged within 30 days and answered in substance within 60 days.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Complaint and compliment form"
+        },
+        {
+          "label": "Acknowledgement",
+          "value": "30 days"
+        },
+        {
+          "label": "Response time",
+          "value": "60 days"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s11"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An AI agent built on NiCE Cognigy offers natural language self-service on Frontier's digital and voice channels, according to the vendor. It hands over to customer care representatives when needed.",
+    "statements": [
+      {
+        "date": "2022-11-26",
+        "text": "Frontier confirmed to NPR that customers could no longer call a live agent. It pointed them to a website chatbot, 24/7 live chat, social media and WhatsApp. Its customer service page has since listed a phone number with agents available 24/7.",
+        "sources": [
+          "s1",
+          "s15"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Airlines 2026",
+      "value": 69,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s16"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Customer Service",
+      "url": "https://www.flyfrontier.com/customer-service/",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How do I contact Frontier Airlines?",
+      "url": "https://faq.flyfrontier.com/help/how-do-i-contact-frontier-airlines",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Chat With Us",
+      "url": "https://www.flyfrontier.com/chat-with-us/",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Refund Options",
+      "url": "https://www.flyfrontier.com/refund-options/",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Can I get a refund if I cancel my flight?",
+      "url": "https://faq.flyfrontier.com/help/can-i-get-a-refund-if-i-cancel-my-flight",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "How do I change my flight time or date?",
+      "url": "https://faq.flyfrontier.com/help/how-to-change-flight-time-or-date",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Will I be charged a fee to change my reservation?",
+      "url": "https://faq.flyfrontier.com/help/will-i-be-charged-a-fee-to-change-my-reservation",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Can I cancel my reservation?",
+      "url": "https://faq.flyfrontier.com/help/can-i-cancel-my-reservation",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "How Frontier Airlines is transforming customer service with AI",
+      "url": "https://www.cognigy.com/en/case-study/frontier-airlines",
+      "publisher": "NiCE Cognigy",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Share Feedback: Complaint Form",
+      "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-complaint-form/",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Customer Service Plan",
+      "url": "https://www.flyfrontier.com/legal/customer-service-plan/",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Airline Consumer Contacts",
+      "url": "https://www.transportation.gov/airconsumer/airline-consumer-contacts",
+      "publisher": "U.S. Department of Transportation",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "My bag has been damaged, what should I do?",
+      "url": "https://faq.flyfrontier.com/help/bags-delayed-damage-and-missing-items-my-bag-has-been-damaged-what-should-i-do",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "My bag is delayed, what should I do?",
+      "url": "https://faq.flyfrontier.com/help/bags-delayed-damage-and-missing-items-my-bag-is-delayed-who-can-i-talk-to",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Frontier Airlines drops its customer service line",
+      "url": "https://www.npr.org/2022/11/26/1139291958/frontier-airlines-drops-its-customer-service-line",
+      "publisher": "NPR",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

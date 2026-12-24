@@ -14,7 +14,7 @@
   ],
   "datasets": { "cfpbCompany": "BANK OF AMERICA, NATIONAL ASSOCIATION", "dotCarrier": null },
   "summary": "Bank of America lists phone lines by topic, with general account service on 800-432-1000 during posted hours and automated support around the clock. Its Erica virtual assistant in the mobile app can connect customers to a specialist by phone or chat, and appointments, financial centers and social messaging are also offered.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "customer-service",
@@ -117,6 +117,7 @@
     "available": true,
     "name": "Erica",
     "surfaces": ["app", "web"],
+    "url": null,
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": { "kind": "unknown" },
@@ -233,7 +234,7 @@
       "task": "refund",
       "label": "Request a fee refund",
       "path": "unknown",
-      "url": null,
+      "url": "https://promotions.bankofamerica.com/deposits/balanceconnect/overdraft",
       "note": "No Bank of America page reviewed describes how to request a fee refund. Its overdraft page lists an Overdraft Item Fee of $10, rising to $15 per item effective February 19, 2027.",
       "specs": [
         {"label": "Process", "value": "Not published"},
@@ -288,15 +289,15 @@
     }
   ],
   "sources": {
-    "s1": { "title": "Bank of America Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
-    "s2": { "title": "Checking & Savings Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
-    "s3": { "title": "Credit Card Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s1": { "title": "Bank of America Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "Checking & Savings Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "Credit Card Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-24" },
     "s4": { "title": "Privacy & Security Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
     "s5": { "title": "International Customer Service & Contact Numbers", "url": "https://www.bankofamerica.com/customer-service/contact-us/international/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
     "s6": { "title": "Bank of America About Us (contact page)", "url": "https://www.bankofamerica.com/customer-service/contact-us/about-bank-of-america/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
     "s7": { "title": "Accessible Banking Services: Contact Bank of America", "url": "https://www.bankofamerica.com/accessible-banking/contact-us/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
     "s8": { "title": "Services for People Who Are Deaf & Hard Of Hearing", "url": "https://www.bankofamerica.com/accessible-banking/hearing-services/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
-    "s9": { "title": "Erica - Virtual Financial Assistant", "url": "https://promotions.bankofamerica.com/digitalbanking/mobilebanking/erica", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
+    "s9": { "title": "Erica - Virtual Financial Assistant", "url": "https://promotions.bankofamerica.com/digitalbanking/mobilebanking/erica", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-24" },
     "s10": { "title": "How to Contact Bank of America FAQs - Chat, Email, Phone", "url": "https://www.bankofamerica.com/deposits/contact-bank-of-america-faqs/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
     "s11": { "title": "How to Dispute a Charge and Check the Status of Your Claim", "url": "https://www.bankofamerica.com/help/how-to-dispute-a-charge/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },
     "s12": { "title": "Bank of America Account Frequently Asked Questions", "url": "https://www.bankofamerica.com/help/account-information-faqs/", "publisher": "Bank of America", "kind": "company", "checkedAt": "2026-12-23" },

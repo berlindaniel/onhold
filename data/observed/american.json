@@ -1,20 +1,49 @@
 {
   "slug": "american",
-  "runAt": "2026-12-23T05:49:35.360Z",
+  "runAt": "2026-12-24T22:02:11.239Z",
   "pages": [
     {
       "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/american-customer-service.html",
-      "fetchedAt": "2026-12-23T05:49:32.044Z",
+      "fetchedAt": "2026-12-24T22:01:54.834Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact American customer support | American Airlines",
-      "contentHash": "938bf2bb4301bddc",
+      "contentHash": "d4f6af3775a94184",
       "phones": [],
       "hoursMentions": [
         "Get quick answers to your travel questions 24 / 7 with American’s virtual assistant or chat with us live."
       ],
+      "emails": [],
+      "socials": [
+        "facebook.com/AmericanAirlines",
+        "x.com/americanair"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "How to change or cancel your trip",
+          "url": "https://www.aa.com/web/i18n/customer-service/faqs/reservations-tickets-faqs.html"
+        },
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html"
+        },
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer&locale=en_US"
+        },
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -29,12 +58,12 @@
     {
       "url": "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/reservations-and-ticket-changes.html",
-      "fetchedAt": "2026-12-23T05:49:33.782Z",
+      "fetchedAt": "2026-12-24T22:01:59.752Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Reservations and ticket changes | American Airlines",
-      "contentHash": "5895052910a6a370",
+      "contentHash": "b5559a8af90494da",
       "phones": [
         {
           "number": "+18004337300",
@@ -76,7 +105,7 @@
           "number": "+14008187333",
           "display": "400-818-7333",
           "via": "text",
-          "context": "anese: 24 hoursKorean: 10 a.m. – 7 p.m. (AET)Mandarin: 24 hours China 400-818-7333 Mandarin Chinese: 24 hoursEnglish: 24 hours Hong Kong 3057-9197 Manda"
+          "context": "ese: 24 hours Korean: 10 a.m. – 7 p.m. (AET) Mandarin: 24 hours China 400-818-7333 Mandarin Chinese: 24 hours English: 24 hours Hong Kong 3057-9197 Mand"
         },
         {
           "number": "+18007440006",
@@ -127,35 +156,50 @@
           "context": "1-721-581-0145 24 hours St. Vincent* 800-744-0006 24 hours Trinidad* 868-821-6000 24 hours Turks and Caicos* 800-744-0006 24 hours *Ticketing charges a"
         },
         {
+          "number": "+16015803454",
+          "display": "601-580-3454",
+          "via": "text",
+          "context": "p.m. English: 24 hours Chile* 2-2760-6822 24 hours Colombia* Bogota: 601-580-3454 Outside of Bogota: 01-800-751-1484 24 hours Costa Rica* 4001-6372 24"
+        },
+        {
           "number": "+18009046000",
           "display": "800-904-6000",
           "via": "text",
-          "context": "as 800-2512-4692 24 hours Mexico* Mexico City: 55-5209-1400Toll free: 800-904-6000 24 hours Nicaragua* 7513-7318 24 hours Panama* 269-6022 24 hours Para"
+          "context": "s 800-2512-4692 24 hours Mexico* Mexico City: 55-5209-1400 Toll free: 800-904-6000 24 hours Nicaragua* 7513-7318 24 hours Panama* 269-6022 24 hours Para"
         },
         {
           "number": "+18008500685",
           "display": "800-850-0685",
           "via": "text",
-          "context": "English: 24 hours Qatar 00800-100-669 English: 24 hours Saudi Arabia 800-850-0685(Etihad Atheeb / GO Telecom fixed lines, Mobily & Zain mobile networks"
+          "context": "English: 24 hours Qatar 00800-100-669 English: 24 hours Saudi Arabia 800-850-0685 (Etihad Atheeb / GO Telecom fixed lines, Mobily & Zain mobile network"
         },
         {
           "number": "+18008440652",
           "display": "800-844-0652",
           "via": "text",
-          "context": "Etihad Atheeb / GO Telecom fixed lines, Mobily & Zain mobile networks)800-844-0652(Saudi Telecom Company fixed and mobile networks) English: 24 hours Un"
+          "context": "tihad Atheeb / GO Telecom fixed lines, Mobily & Zain mobile networks) 800-844-0652 (Saudi Telecom Company fixed and mobile networks) English: 24 hours U"
         }
       ],
-      "hoursMentions": [
-        "– 10 a.m.Monday – Friday:7 a.m.",
-        "German:Monday – Friday8 a.m.",
-        "– 6 p.m.Saturday – Sunday9 a.m.",
-        "French:Monday – Friday8 a.m.",
-        "Italian / English:Monday – Friday8 a.m.",
-        "Portuguese:Monday – Friday7 a.m.",
-        "– 5 p.m.Saturday – Sunday8 a.m.",
-        "German / French / Italian:Monday – Friday8 a.m.",
-        "Hebrew:Sunday – Thursday9 a.m."
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/AmericanAirlines",
+        "x.com/americanair"
       ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer&locale=en_US"
+        },
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -163,6 +207,114 @@
         "callback": false,
         "textSupport": false,
         "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.aa.com/web/i18n/customer-service/contact-american/special-assistance.html",
+      "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/special-assistance.html",
+      "fetchedAt": "2026-12-24T22:02:04.505Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Special Assistance | American Airlines",
+      "contentHash": "8789088a45496df1",
+      "phones": [
+        {
+          "number": "+18002377976",
+          "display": "800-237-7976",
+          "via": "text",
+          "context": "cial Assistance To make accessibility arrangements, call us for help: 800-237-7976 For hearing or speech-impaired assistance: 800-735-2988 Contact Reser"
+        },
+        {
+          "number": "+18007352988",
+          "display": "800-735-2988",
+          "via": "text",
+          "context": "us for help: 800-237-7976 For hearing or speech-impaired assistance: 800-735-2988 Contact Reservations for all other questions Contact Reservations Dia"
+        },
+        {
+          "number": "+18008923624",
+          "display": "800-892-3624",
+          "via": "text",
+          "context": "Team Call us if you had a special assistance issue on a previous trip 800-892-3624 Back to top Help Contact American Receipts and refunds FAQs Agency re"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/AmericanAirlines",
+        "x.com/americanair"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer&locale=en_US"
+        },
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.aa.com/web/i18n/customer-service/contact-american/aadvantage-customer-service.html",
+      "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/aadvantage-customer-service.html",
+      "fetchedAt": "2026-12-24T22:02:08.503Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "AAdvantage® customer service | American Airlines",
+      "contentHash": "eeb783af05323860",
+      "phones": [
+        {
+          "number": "+18008828880",
+          "display": "800-882-8880",
+          "via": "text",
+          "context": "dvantage® Customer Service Account service Within the U.S. and Canada 800-882-8880 or your AAdvantage® status reservation number Daily 24 hours Outside"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/AmericanAirlines",
+        "x.com/americanair"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer&locale=en_US"
+        },
+        {
+          "task": "refund",
+          "label": "Receipts and refunds",
+          "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html?from=comp_footer"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
         "community": false
       },
       "note": null

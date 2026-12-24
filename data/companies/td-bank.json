@@ -1,0 +1,492 @@
+{
+  "slug": "td-bank",
+  "name": "TD Bank",
+  "shortName": "TD Bank",
+  "industry": "banking",
+  "domain": "td.com",
+  "hq": "Mount Laurel, NJ",
+  "seeds": [
+    "https://www.td.com/us/en/personal-banking/contact-us",
+    "https://www.td.com/us/en/personal-banking/security-center",
+    "https://www.td.com/us/en/personal-banking/universal-footer/accessibility"
+  ],
+  "datasets": {
+    "cfpbCompany": "TD BANK US HOLDING COMPANY",
+    "dotCarrier": null
+  },
+  "summary": "TD Bank says live customer service is available 24/7 on its main US line (888-751-9000), with an automated banking system on the same number. Customers can also call from inside the app with TD ASAP, which it says reaches a live agent faster. A virtual assistant is offered on the website and a chatbot in the app.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General customer service",
+      "number": "+18887519000",
+      "display": "888-751-9000",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Checking and savings",
+        "Debit cards",
+        "Debit card disputes",
+        "Account closure"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "TD Bank lists an automated banking system and live customer service on this same number, both 24/7 in English and Spanish.",
+      "callback": null,
+      "humanRoute": "TD Bank says signing in to its app first and calling with TD ASAP reaches a live agent faster.",
+      "shortcut": "Call with TD ASAP in the TD Bank app",
+      "sources": [
+        "s1",
+        "s3",
+        "s2"
+      ]
+    },
+    {
+      "id": "credit-cards",
+      "label": "TD credit cards",
+      "number": "+18885618861",
+      "display": "888-561-8861",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Credit cards",
+        "Credit card disputes",
+        "Credit card fraud"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "fraud",
+      "label": "Fraud and online security",
+      "number": "+18008938554",
+      "display": "800-893-8554",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Fraud",
+        "Suspicious emails, texts or calls",
+        "Disclosed information"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility and relay calls",
+      "number": "+18662513552",
+      "display": "866-251-3552",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Relay calls",
+        "Alternate format statements",
+        "Accessibility feedback"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cross-border",
+      "label": "Cross-border banking (US and Canada)",
+      "number": "+18777002913",
+      "display": "877-700-2913",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accounts in both the US and Canada"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.td.com/us/en/personal-banking/contact-us?#virtual-assistant",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The contact page has an 'Ask our Virtual Assistant' button that TD Bank says helps find answers with links to common questions, and the TD Bank app includes a chatbot. No page reviewed says either can pass a customer to a person.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "TD ASAP in the TD Bank app",
+      "value": null,
+      "url": "https://www.td.com/us/en/personal-banking/mobile-app",
+      "staffedByPeople": true,
+      "note": "Calls live customer service from inside the app after signing in. TD Bank says this reduces wait time and identifies the caller.",
+      "sources": [
+        "s4",
+        "s2"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Stores (branches) and appointments",
+      "value": null,
+      "url": "https://www.td.com/us/en/personal-banking/book-appointment",
+      "staffedByPeople": true,
+      "note": "Appointments with a banking specialist are offered in a store or by phone.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@TDBank_US",
+      "url": "https://twitter.com/TDBank_US",
+      "staffedByPeople": null,
+      "note": "TD Bank invites direct messages for feedback.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://www.facebook.com/TDBank",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Feedback survey",
+      "value": null,
+      "url": "https://tddigital.td.com/jfe/form/SV_0kPhlaBnesPrKzY",
+      "staffedByPeople": null,
+      "note": "Linked from the contact page.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessible formats",
+      "value": "866-251-3552",
+      "url": "https://www.td.com/us/en/personal-banking/universal-footer/accessibility",
+      "staffedByPeople": null,
+      "note": "Callers can dial 711 or use a preferred relay service. Statements are available in Braille, large print, e-text or audio.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.td.com/us/en/personal-banking/search?query=How%20do%20I%20dispute%20a%20TD%20Bank%20Visa%C2%AE%20Debit%20or%20Credit%20Card%20transaction%20that%20I%20don%27t%20recognize,%20is%20incorrect%20or%20fraudulent&source=1",
+      "note": "Debit card disputes can be made online within the transaction, at a TD Bank location or by phone at 888-751-9000, though not every transaction can be disputed online. Credit card disputes cannot be submitted online. Pending charges cannot be disputed. TD Bank says debit card reviews typically take 45 to 90 days and credit card reviews up to 90 days.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Posted transactions only"
+        },
+        {
+          "label": "Deadline for deposit accounts",
+          "value": "60 days from first statement"
+        },
+        {
+          "label": "Web for debit cards",
+          "value": "Within the transaction in account history"
+        },
+        {
+          "label": "Phone for debit cards",
+          "value": "888-751-9000"
+        },
+        {
+          "label": "Phone for credit cards",
+          "value": "888-561-8861"
+        },
+        {
+          "label": "Response time for debit cards",
+          "value": "45-90 days"
+        },
+        {
+          "label": "Response time for credit cards",
+          "value": "Two billing cycles up to 90 days"
+        },
+        {
+          "label": "Provisional credit for debit cards",
+          "value": "10 business days if eligible"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a checking or savings account",
+      "path": "contact",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/personalacctagree-en.pdf",
+      "note": "The deposit agreement says an account can be closed only at a zero balance, by visiting a store, calling 888-751-9000 or sending a written request. A written request must be signed and notarized and include the account number and mailing address. Emptying the account does not close it, and fees may continue.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Zero balance"
+        },
+        {
+          "label": "Phone",
+          "value": "888-751-9000"
+        },
+        {
+          "label": "In person",
+          "value": "Any store"
+        },
+        {
+          "label": "Mail",
+          "value": "Signed and notarized letter to a store"
+        },
+        {
+          "label": "Fees",
+          "value": "May continue until closure is processed"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get an overdraft fee refunded",
+      "path": "online",
+      "url": "https://www.td.com/us/en/personal-banking/overdraft-services",
+      "note": "TD Bank charges $35 per overdraft, up to three per day, when a checking account is overdrawn by more than $50. It refunds the fee if the available balance is back to at least $0 by 11 PM ET the next business day, for example by an online transfer from another TD account.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "11 PM ET next business day"
+        },
+        {
+          "label": "Condition",
+          "value": "Available balance of $0 or more"
+        },
+        {
+          "label": "Overdraft fee",
+          "value": "$35"
+        },
+        {
+          "label": "Fee limit",
+          "value": "Three per day"
+        },
+        {
+          "label": "No fee",
+          "value": "Overdrawn $50 or less"
+        },
+        {
+          "label": "Web or app",
+          "value": "Transfer from another TD account"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.td.com/us/en/personal-banking/contact-us",
+      "note": "TD Bank's contact page offers phone, stores, direct messages on X and a feedback survey, and does not describe a separate complaint process. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "888-751-9000"
+        },
+        {
+          "label": "Web",
+          "value": "Feedback survey"
+        },
+        {
+          "label": "CFPB complaint",
+          "value": "Online or 855-411-2372"
+        },
+        {
+          "label": "CFPB response time",
+          "value": "15 days (most companies)"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s11"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "A virtual assistant on the TD Bank website and a chatbot in its app answer common questions, and an automated banking system shares the main phone number with live customer service. TD's North American contact center staff use a generative AI assistant to look up answers during calls.",
+    "statements": [
+      {
+        "date": "2026-07-31",
+        "text": "TD said a generative AI assistant had been rolled out to more than 3,600 front-line contact center colleagues in North America, supports about 265,000 conversations a month, and that calls to second-level support were down almost 30% in fiscal 2026.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Super Regional Banks 2026",
+      "value": 80,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.td.com/us/en/personal-banking/contact-us",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Security Center",
+      "url": "https://www.td.com/us/en/personal-banking/security-center",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Accessibility at TD Bank",
+      "url": "https://www.td.com/us/en/personal-banking/universal-footer/accessibility",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "TD Bank app",
+      "url": "https://www.td.com/us/en/personal-banking/mobile-app",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Help Center: How do I dispute a debit or credit card transaction?",
+      "url": "https://www.td.com/us/en/personal-banking/search?query=How%20do%20I%20dispute%20a%20TD%20Bank%20Visa%C2%AE%20Debit%20or%20Credit%20Card%20transaction%20that%20I%20don%27t%20recognize,%20is%20incorrect%20or%20fraudulent&source=1",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Help Center: How long does it take for my transaction dispute to be resolved?",
+      "url": "https://www.td.com/us/en/personal-banking/search?query=How%20long%20does%20it%20take%20for%20my%20transaction%20dispute%20to%20be%20resolved&source=1",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Personal Deposit Account Agreement (PDF)",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/personalacctagree-en.pdf",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Overdraft Services",
+      "url": "https://www.td.com/us/en/personal-banking/overdraft-services",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Your guide to TD's Grace Period (PDF)",
+      "url": "https://www.td.com/content/dam/tdb/document/pdf/personal-banking/overdraft-grace-period-en.pdf",
+      "publisher": "TD Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "How do Canadians feel about using AI at work? (July 31, 2026)",
+      "url": "https://stories.td.com/ca/en/article/ai-at-work",
+      "publisher": "TD Bank Group",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Submit a complaint",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "ACSI Banks 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/banks/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

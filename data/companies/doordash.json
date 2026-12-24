@@ -1,0 +1,425 @@
+{
+  "slug": "doordash",
+  "name": "DoorDash",
+  "shortName": "DoorDash",
+  "industry": "retail-tech",
+  "domain": "doordash.com",
+  "hq": "San Francisco, CA",
+  "seeds": [
+    "https://help.doordash.com/en-us/consumers/subcategory/general",
+    "https://help.doordash.com/es-us/consumers",
+    "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "DoorDash publishes one phone line for diners, a separate number on its Spanish help pages, and chat in the app, all listed as available 24/7. Its help pages point diners first to the Help button on an order, where most order problems, refunds and cancellations are handled through on-screen prompts.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-support",
+      "label": "Customer support",
+      "number": "+18554310459",
+      "display": "855-431-0459",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Order problems",
+        "Refunds and credits",
+        "Account help"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "An AWS case study says people who contact DoorDash support are guided through a self-service voice system built on Amazon Lex, a conversational AI service, and that most calls were still passed to live agents. DoorDash publishes the same number for diners and Dashers.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "spanish",
+      "label": "Customer support in Spanish",
+      "number": "+18558348733",
+      "display": "855-834-8733",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Support in Spanish"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "security-incident",
+      "label": "November 2026 security incident",
+      "number": "+18339185951",
+      "display": "833-918-5951",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Questions about the November 2026 data incident"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "06:00",
+            "close": "20:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "DoorDash asks callers to give engagement number B177701. The line is closed on major holidays.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://doordash.com/orders/help?chat=true",
+    "frontDoor": "menu",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Diners open an order, choose Help and follow prompts, which end in a resolution or a chat with an agent. DoorDash says chat and call support are available 24/7.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s6",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Automated help system",
+      "value": null,
+      "url": "https://www.doordash.com/orders/help",
+      "staffedByPeople": null,
+      "note": "DoorDash describes it as guided support for delivery issues. It covers current and past orders.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Informal dispute resolution",
+      "value": "Informal.Resolution@doordash.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For legal claims. DoorDash's terms ask for your name, the phone number and email on the account, and a description of the claim.",
+      "sources": [
+        "s8"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Report a missing, wrong or undelivered order",
+      "path": "mixed",
+      "url": "https://help.doordash.com/en-us/consumers/article/my-order-was-missing-an-item-incorrect-order",
+      "note": "Open the order, choose Help, then Missing or incorrect items or Order never arrived. The result can be a credit, a refund or a redelivery. A refund can take 3 to 10 business days once the charge has posted; a pending charge can take up to 3 business days to drop off. DoorDash says to contact support after 10 business days.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Clear photos of the items received"
+        },
+        {
+          "label": "Start point",
+          "value": "Orders > Help > Order Issues"
+        },
+        {
+          "label": "Possible results",
+          "value": "Credit or refund or redelivery"
+        },
+        {
+          "label": "Refund time: posted charge",
+          "value": "3–10 business days"
+        },
+        {
+          "label": "Refund time: pending charge",
+          "value": "Up to 3 business days"
+        },
+        {
+          "label": "Escalation",
+          "value": "Contact support after 10 business days"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel an order",
+      "path": "mixed",
+      "url": "https://help.doordash.com/en-us/consumers/article/how-do-i-cancel-my-order",
+      "note": "An order can be cancelled before it is delivered. For orders that are not late, DoorDash generally gives a full refund if the restaurant has not confirmed and no Dasher is assigned, and no refund once both have happened.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Before delivery"
+        },
+        {
+          "label": "Eligible for full refund",
+          "value": "Restaurant not confirmed and no Dasher assigned"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No refund once restaurant confirmed and Dasher assigned"
+        },
+        {
+          "label": "Start point",
+          "value": "Orders > Help > Cancel Order"
+        },
+        {
+          "label": "Escalation",
+          "value": "Live agent if self-help does not cover the problem"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel DashPass",
+      "path": "online",
+      "url": "https://help.doordash.com/en-us/consumers/article/how-do-i-cancel-my-dashpass-subscription",
+      "note": "Cancel in the app or on doordash.com at least 24 hours before the next scheduled payment. Benefits last to the end of the billing period, but end at once if you cancel during a free period.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "24 hours before next payment"
+        },
+        {
+          "label": "Condition: free period",
+          "value": "Benefits end at once"
+        },
+        {
+          "label": "Start point",
+          "value": "Account > Manage DashPass > Cancel Membership"
+        },
+        {
+          "label": "Acknowledgement",
+          "value": "Confirmation by email"
+        }
+      ],
+      "sources": [
+        "s11"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Report a charge or order you do not recognize",
+      "path": "contact",
+      "url": "https://help.doordash.com/en-us/consumers/article/how-does-doordash-keep-my-account-protected",
+      "note": "DoorDash says activity you do not recognize can mean the account is compromised and asks you to contact support. For unauthorized charges on a payment card it advises contacting your bank.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Order or activity you do not recognize"
+        },
+        {
+          "label": "Phone",
+          "value": "855-431-0459"
+        },
+        {
+          "label": "Card charge",
+          "value": "Report to your bank"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://help.doordash.com/en-us/consumers",
+      "note": "DoorDash's terms send complaints about the service to its Customer Support page. A legal claim starts with an emailed notice and an informal dispute resolution conference, which must happen before arbitration.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Customer Support page"
+        },
+        {
+          "label": "Phone",
+          "value": "855-431-0459"
+        },
+        {
+          "label": "Escalation",
+          "value": "Informal.Resolution@doordash.com"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s8"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Order help starts with on-screen prompts that can settle a problem without an agent. An AWS case study says callers meet a self-service voice system first and that it cut transfers to agents by 49 percent.",
+    "statements": [
+      {
+        "date": "2026-05-06",
+        "text": "On DoorDash's first-quarter 2026 earnings call, CEO Tony Xu listed customer support among the areas the company is working to improve and said it is having an agentic revolution of its own.",
+        "sources": [
+          "s14"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": {
+      "title": "General (Customer Support)",
+      "url": "https://help.doordash.com/en-us/consumers/subcategory/general",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Building a Generative AI Contact Center Solution for DoorDash",
+      "url": "https://aws.amazon.com/solutions/case-studies/doordash-bedrock-case-study/",
+      "publisher": "Amazon Web Services",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Something else (Dasher Support)",
+      "url": "https://help.doordash.com/en-us/dashers/article/something-else",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Soporte para Clientes",
+      "url": "https://help.doordash.com/es-us/consumers",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "What to know about a recent DoorDash security incident",
+      "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "How do I cancel my order?",
+      "url": "https://help.doordash.com/en-us/consumers/article/how-do-i-cancel-my-order",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "What can I do if I did not receive my order?",
+      "url": "https://help.doordash.com/en-us/consumers/article/i-never-received-my-doordash-order",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Consumer Terms and Conditions",
+      "url": "https://help.doordash.com/en-us/legal/article/cx-terms-and-conditions",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "How can I report a missing or incorrect item from my order?",
+      "url": "https://help.doordash.com/en-us/consumers/article/my-order-was-missing-an-item-incorrect-order",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "How can I check the status of my Credit or Refund?",
+      "url": "https://help.doordash.com/en-us/consumers/article/how-can-i-check-the-status-of-my-credit-or-refund",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "How do I cancel my DashPass subscription?",
+      "url": "https://help.doordash.com/en-us/consumers/article/how-do-i-cancel-my-dashpass-subscription",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "How does DoorDash and Caviar keep my account protected?",
+      "url": "https://help.doordash.com/en-us/consumers/article/how-does-doordash-keep-my-account-protected",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "I don't recognize a Caviar charge on my bank statement.",
+      "url": "https://help.doordash.com/en-us/consumers/article/i-dont-recognize-a-caviar-charge-on-my-bank-statement",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "DoorDash Q1 Earnings Call Highlights",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/doordash-q1-earnings-call-highlights-000745889.html",
+      "publisher": "Yahoo Finance",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

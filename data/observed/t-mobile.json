@@ -1,16 +1,16 @@
 {
   "slug": "t-mobile",
-  "runAt": "2026-12-23T05:50:29.648Z",
+  "runAt": "2026-12-24T22:02:23.088Z",
   "pages": [
     {
       "url": "https://www.t-mobile.com/contact-us",
       "finalUrl": "https://www.t-mobile.com/contact-us",
-      "fetchedAt": "2026-12-23T05:50:25.058Z",
+      "fetchedAt": "2026-12-24T22:02:18.605Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact Us | T-Mobile",
-      "contentHash": "e32308a76491edf0",
+      "contentHash": "5c9baa8b97df89f4",
       "phones": [
         {
           "number": "+18008662453",
@@ -89,6 +89,15 @@
         "Start with 24/7 support in the T-Life app.",
         "Customer Care Representatives are available daily from 4 a.m."
       ],
+      "emails": [],
+      "socials": [
+        "facebook.com/TMobile",
+        "instagram.com/tmobile",
+        "x.com/TMobile"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -103,7 +112,7 @@
     {
       "url": "https://www.t-mobile.com/support/account/cancel-service",
       "finalUrl": "https://www.t-mobile.com/support/account/cancel-service",
-      "fetchedAt": "2026-12-23T05:50:26.814Z",
+      "fetchedAt": "2026-12-24T22:02:20.233Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -111,6 +120,17 @@
       "contentHash": "7fc6baaf8c87358a",
       "phones": [],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Cancel an account of a deceased family member",
+          "url": "https://www.t-mobile.com/support/account/cancel-an-account-of-a-deceased-family-member"
+        }
+      ],
+      "options": [],
       "chatVendors": [
         {
           "vendor": "LivePerson",
@@ -130,7 +150,7 @@
     {
       "url": "https://www.t-mobile.com/support",
       "finalUrl": "https://www.t-mobile.com/support",
-      "fetchedAt": "2026-12-23T05:50:28.161Z",
+      "fetchedAt": "2026-12-24T22:02:21.581Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -138,6 +158,11 @@
       "contentHash": "6f16cf4835bcf5eb",
       "phones": [],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [
         {
           "vendor": "LivePerson",

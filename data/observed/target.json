@@ -1,0 +1,185 @@
+{
+  "slug": "target",
+  "runAt": "2026-12-24T22:02:29.804Z",
+  "pages": [
+    {
+      "url": "https://corporate.target.com/about/contact-help",
+      "finalUrl": "https://corporate.target.com/about/contact-help",
+      "fetchedAt": "2026-12-24T22:02:24.854Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact & Help | Target Corporation",
+      "contentHash": "00fa0b4242e7325a",
+      "phones": [
+        {
+          "number": "+18004400680",
+          "display": "800-440-0680",
+          "via": "tel-link",
+          "context": "Call us at +1-800-440-0680"
+        },
+        {
+          "number": "+16126963400",
+          "display": "612-696-3400",
+          "via": "tel-link",
+          "context": "Call us at +1-612-696-3400"
+        },
+        {
+          "number": "+18007753110",
+          "display": "800-775-3110",
+          "via": "tel-link",
+          "context": "Call us at +1-800-775-3110"
+        },
+        {
+          "number": "+18005442943",
+          "display": "800-544-2943",
+          "via": "tel-link",
+          "context": "Target GiftCard: +1-800-544-2943"
+        },
+        {
+          "number": "+18004246888",
+          "display": "800-424-6888",
+          "via": "tel-link",
+          "context": "Target Circle Mastercard: +1-800-424-6888"
+        },
+        {
+          "number": "+18887297331",
+          "display": "888-729-7331",
+          "via": "tel-link",
+          "context": "Target Circle Debit Card: +1-888-729-7331"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "abuse@target.com",
+        "investorrelations@target.com",
+        "press@target.com"
+      ],
+      "socials": [
+        "facebook.com/Target",
+        "facebook.com/Target.Careers",
+        "facebook.com/groups",
+        "instagram.com/Target",
+        "instagram.com/TargetStyle",
+        "instagram.com/TeamTarget",
+        "x.com/TargetNews",
+        "x.com/asktarget",
+        "x.com/target",
+        "x.com/targetnews"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.target.com/help/contact-us/target-com-order-experience",
+      "finalUrl": "https://www.target.com/help/contact-us/target-com-order-experience",
+      "fetchedAt": "2026-12-24T22:02:26.439Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Target.com order experience : Contact Us : Target",
+      "contentHash": "5551b2b4809eec92",
+      "phones": [
+        {
+          "number": "+18005913869",
+          "display": "800-591-3869",
+          "via": "tel-link",
+          "context": "1-800-591-3869"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/target",
+        "instagram.com/target",
+        "x.com/Target"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Edit or cancel an order",
+          "url": "https://www.target.com/help/article/000063898"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.target.com/help/contact-us/target-circle-card",
+      "finalUrl": "https://www.target.com/help/contact-us/target-circle-card",
+      "fetchedAt": "2026-12-24T22:02:28.319Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Target Circle™ Card : Contact Us : Target",
+      "contentHash": "695d7f6170e59181",
+      "phones": [
+        {
+          "number": "+18004246888",
+          "display": "800-424-6888",
+          "via": "tel-link",
+          "context": "1-800-424-6888"
+        },
+        {
+          "number": "+16128159922",
+          "display": "612-815-9922",
+          "via": "tel-link",
+          "context": "1-612-815-9922"
+        },
+        {
+          "number": "+18887297331",
+          "display": "888-729-7331",
+          "via": "tel-link",
+          "context": "1-888-729-7331"
+        },
+        {
+          "number": "+18338404332",
+          "display": "833-840-4332",
+          "via": "tel-link",
+          "context": "1-833-840-4332"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/target",
+        "instagram.com/target",
+        "x.com/Target"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

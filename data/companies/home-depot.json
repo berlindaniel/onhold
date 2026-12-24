@@ -1,0 +1,309 @@
+{
+  "slug": "home-depot",
+  "name": "The Home Depot",
+  "shortName": "Home Depot",
+  "industry": "retail-tech",
+  "domain": "homedepot.com",
+  "hq": "Atlanta, GA",
+  "seeds": [
+    "https://ir.homedepot.com/investor-resources/contact-investor-relations",
+    "https://ir.homedepot.com/investor-resources/investor-documents"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "The Home Depot offers support by phone, chat and text message, and says conversational AI now answers on all three. Its investor site lists a main customer service number, 800-466-3337, and a Customer Care line for store issues.",
+  "coverageNote": "Homedepot.com could not be read by our tools, so this page rests on Home Depot's corporate and investor sites and news reports. Hours and routes marked not confirmed may be published there.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18004663337",
+      "display": "800-466-3337",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "General customer service"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Home Depot said in January 2026 that conversational AI had replaced menu-driven automation in its phone, chat and SMS customer service. It did not name the phone numbers.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "store-care",
+      "label": "Customer Care (store issues)",
+      "number": "+18005533199",
+      "display": "800-553-3199",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Store issues",
+        "Store questions"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Home Depot's investor site says to call this line about a store issue to speak directly with a Customer Care Store Specialist.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "store-support-center",
+      "label": "Store Support Center (corporate office)",
+      "number": "+18006540688",
+      "display": "800-654-0688",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Corporate office",
+        "Customer Care issues"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "sms"
+    ],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": "Google Cloud (Gemini Enterprise for Customer Experience)",
+    "note": "Home Depot said in January 2026 that conversational AI was live in its customer service chat and SMS. The pages read do not say how the chat hands over to a person. Magic Apron, a separate assistant on the site and app, answers project and product questions.",
+    "shortcut": null,
+    "sources": [
+      "s3",
+      "s6"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Customer service by text message",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Home Depot says its conversational AI is live across SMS, chat and phone. The pages read do not print the number to text.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Customer Care page",
+      "value": "homedepot.com/c/Contact_Us",
+      "url": "https://www.homedepot.com/c/Contact_Us",
+      "staffedByPeople": null,
+      "note": "Linked from Home Depot's investor contact page for customers with a store issue or question.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Magic Apron",
+      "value": null,
+      "url": null,
+      "staffedByPeople": false,
+      "note": "AI assistant for product, project and store questions, in the Home Depot app and by QR code in US stores.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return an item for a refund",
+      "path": "unknown",
+      "url": "https://www.homedepot.com/c/Return_Policy",
+      "note": "SlashGear reported in August 2026 that most merchandise can be returned within 90 days with proof of purchase, or within a year when bought on a Home Depot consumer, Pro Xtra or commercial account card. Shorter windows apply: 48 hours for major appliances, 7 days for items such as air conditioners, generators, pumps and portable heaters, and 30 days for furniture, consumer electronics and holiday decor.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "90 days (most items)"
+        },
+        {
+          "label": "Return window: Home Depot cards",
+          "value": "1 year"
+        },
+        {
+          "label": "Return window: major appliances",
+          "value": "48 hours"
+        },
+        {
+          "label": "Return window: furniture and electronics",
+          "value": "30 days"
+        },
+        {
+          "label": "Return window: holiday decor",
+          "value": "30 days and unused"
+        },
+        {
+          "label": "Return window: generators and air conditioners",
+          "value": "7 days and unused"
+        },
+        {
+          "label": "Condition",
+          "value": "Proof of purchase"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Raise a store issue or complaint",
+      "path": "contact",
+      "url": "https://ir.homedepot.com/investor-resources/contact-investor-relations",
+      "note": "For a store related issue or question, Home Depot's investor site says to call Customer Care at 800-553-3199 to speak directly with a Customer Care Store Specialist. It gives the Store Support Center, 800-654-0688, for all other inquiries including Customer Care issues.",
+      "specs": [
+        {
+          "label": "Phone: store issues",
+          "value": "800-553-3199"
+        },
+        {
+          "label": "Web",
+          "value": "Customer Care page"
+        },
+        {
+          "label": "Escalation",
+          "value": "Store Support Center at 800-654-0688"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Home Depot says conversational AI built with Google Cloud answers its customer service chat, SMS and phone channels. Since April 2026 it has also been moving calls to US stores to an AI voice agent that can pass callers to an associate.",
+    "statements": [
+      {
+        "date": "2026-01-11",
+        "text": "Home Depot said it was replacing menu-driven automation with conversational AI from Google Cloud, live across SMS, chat and phone, and was testing AI voice agents in select stores.",
+        "sources": [
+          "s3"
+        ]
+      },
+      {
+        "date": "2026-04-22",
+        "text": "Home Depot said AI voice agents would answer calls to US stores, handling order status, stock and store questions, with a direct path to an associate. A 50-store pilot came first, with all US stores planned over the coming year.",
+        "sources": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Specialty Retailers 2026",
+      "value": 81,
+      "scale": 100,
+      "industryAverage": 80,
+      "year": 2026,
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Investor Relations",
+      "url": "https://ir.homedepot.com/investor-resources/contact-investor-relations",
+      "publisher": "The Home Depot",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Investor Documents",
+      "url": "https://ir.homedepot.com/investor-resources/investor-documents",
+      "publisher": "The Home Depot",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "The Home Depot and Google Cloud Launch Agentic AI Tools to Help Customers and Associates Bring Projects from 'How-to' to 'Done'",
+      "url": "https://corporate.homedepot.com/news/partnerships/home-depot-and-google-cloud-launch-agentic-ai-tools-help-customers-and-associates",
+      "publisher": "The Home Depot",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Trying To Make A Return? Home Depot Just Changed The Rules For These Products",
+      "url": "https://www.slashgear.com/2228035/home-depot-return-rule-change-july-2026/",
+      "publisher": "SlashGear",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "The Home Depot Delivers Customer Store Phone Support Four Times Faster Using Google Cloud's Gemini Enterprise for Customer Experience",
+      "url": "https://corporate.homedepot.com/news/company/home-depot-delivers-customer-store-phone-support-four-times-faster-using-google-clouds",
+      "publisher": "The Home Depot",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "The Home Depot Expands Magic Apron to Deliver Personalized & Localized In-Store Guidance",
+      "url": "https://corporate.homedepot.com/news/company/home-depot-expands-magic-apron-deliver-personalized-localized-store-guidance",
+      "publisher": "The Home Depot",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

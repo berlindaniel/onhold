@@ -1,0 +1,393 @@
+{
+  "slug": "spectrum",
+  "runAt": "2026-12-24T21:59:47.075Z",
+  "pages": [
+    {
+      "url": "https://www.spectrum.com/contact-us",
+      "finalUrl": "https://www.spectrum.com/contact-spectrum?opredirect=contact-us",
+      "fetchedAt": "2026-12-24T21:59:36.899Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Spectrum Customer Service & Support",
+      "contentHash": "45c6ea5610705841",
+      "phones": [
+        {
+          "number": "+18558609068",
+          "display": "855-860-9068",
+          "via": "tel-link",
+          "context": "Call 855-860-9068"
+        },
+        {
+          "number": "+18886928635",
+          "display": "888-692-8635",
+          "via": "tel-link",
+          "context": "Call 888-692-8635"
+        },
+        {
+          "number": "+18669916500",
+          "display": "866-991-6500",
+          "via": "tel-link",
+          "context": "We’re here to help! Chat with us online or call 855.860.9068 Monday-Sunday, 7 AM-2 AM ET to get started with Spectrum Internet, Stream TV or Home Phone. For questions about Spectrum Mobile, call 866.991.6500 or visit Spe"
+        },
+        {
+          "number": "+18339490036",
+          "display": "833-949-0036",
+          "via": "tel-link",
+          "context": "If you’re already a Spectrum customer, you can reach customer service at 833.949.0036 for 24/7 account and billing support."
+        }
+      ],
+      "hoursMentions": [
+        "Available Monday-Sunday, 7AM-2AM ET.",
+        "Get help finding the right Spectrum plan for your home with our live chat – available 24/7.",
+        "Chat with us online or call 855.860.9068 Monday-Sunday, 7 AM-2 AM ET to get started with Spectrum Internet, Stream TV or Home Phone.",
+        "If you’re already a Spectrum customer, you can reach customer service at 833.949.0036 for 24/7 account and billing support."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.spectrum.com/policies/annual-notice",
+      "finalUrl": "https://www.spectrum.com/policies/annual-notice",
+      "fetchedAt": "2026-12-24T21:59:39.788Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Charter Communications FCC Annual Notices and Complaint Procedures",
+      "contentHash": "c702bd305541a8ae",
+      "phones": [
+        {
+          "number": "+18339490036",
+          "display": "833-949-0036",
+          "via": "json-ld",
+          "context": "ContactPoint: customer support"
+        },
+        {
+          "number": "+18558609068",
+          "display": "855-860-9068",
+          "via": "json-ld",
+          "context": "ContactPoint: sales"
+        },
+        {
+          "number": "+18557577328",
+          "display": "855-757-7328",
+          "via": "text",
+          "context": "of the rate card or channel lineup, call Spectrum Customer Service at 1-855-757-7328 (residential) or 1-800-314-7195 (business). In Hawaii, call 1-808-582"
+        },
+        {
+          "number": "+18003147195",
+          "display": "800-314-7195",
+          "via": "text",
+          "context": "up, call Spectrum Customer Service at 1-855-757-7328 (residential) or 1-800-314-7195 (business). In Hawaii, call 1-808-582-6100 (residential) or 1-808-582"
+        },
+        {
+          "number": "+18085826100",
+          "display": "808-582-6100",
+          "via": "text",
+          "context": "-757-7328 (residential) or 1-800-314-7195 (business). In Hawaii, call 1-808-582-6100 (residential) or 1-808-582-6284 (business). More detailed information"
+        },
+        {
+          "number": "+18085826284",
+          "display": "808-582-6284",
+          "via": "text",
+          "context": "-314-7195 (business). In Hawaii, call 1-808-582-6100 (residential) or 1-808-582-6284 (business). More detailed information about the services, including S"
+        },
+        {
+          "number": "+18447621301",
+          "display": "844-762-1301",
+          "via": "text",
+          "context": "ity of Spectrum’s products and services, including installation, dial 844-762-1301 or visit spectrum.com/choose-spectrum/access This page can also be ac"
+        },
+        {
+          "number": "+18003824586",
+          "display": "800-382-4586",
+          "via": "text",
+          "context": "RA/Consumer-Services/File-a-Complaint and/or contact the Authority at 1-800-382-4586 (toll-free within CT) or 1-860-827-2622 (outside CT). • Hawaii: Custo"
+        },
+        {
+          "number": "+18608272622",
+          "display": "860-827-2622",
+          "via": "text",
+          "context": "d/or contact the Authority at 1-800-382-4586 (toll-free within CT) or 1-860-827-2622 (outside CT). • Hawaii: Customers may request assistance from the Haw"
+        },
+        {
+          "number": "+18085862620",
+          "display": "808-586-2620",
+          "via": "text",
+          "context": "lu, Hawaii 96809, by email at cabletv@dcca.hawaii.gov, or by phone at 1-808-586-2620 (Oahu), 1-808-974-4000 ext. 62620 (Hawaii), 1-808-984-2400 ext. 62620"
+        },
+        {
+          "number": "+18089744000",
+          "display": "808-974-4000",
+          "via": "text",
+          "context": "ail at cabletv@dcca.hawaii.gov, or by phone at 1-808-586-2620 (Oahu), 1-808-974-4000 ext. 62620 (Hawaii), 1-808-984-2400 ext. 62620 (Maui), or 1-808-274-3"
+        },
+        {
+          "number": "+18089842400",
+          "display": "808-984-2400",
+          "via": "text",
+          "context": "y phone at 1-808-586-2620 (Oahu), 1-808-974-4000 ext. 62620 (Hawaii), 1-808-984-2400 ext. 62620 (Maui), or 1-808-274-3141 ext. 62620 (Kauai). • Maine: Cus"
+        },
+        {
+          "number": "+18082743141",
+          "display": "808-274-3141",
+          "via": "text",
+          "context": "08-974-4000 ext. 62620 (Hawaii), 1-808-984-2400 ext. 62620 (Maui), or 1-808-274-3141 ext. 62620 (Kauai). • Maine: Customers may communicate their views an"
+        },
+        {
+          "number": "+12076268800",
+          "display": "207-626-8800",
+          "via": "text",
+          "context": "of Attorney General, Consumer Protection Division may be contacted at 1-207-626-8800; Office of the Maine AG: Contact the Consumer Protection Division ; o"
+        },
+        {
+          "number": "+18003926066",
+          "display": "800-392-6066",
+          "via": "text",
+          "context": "of the Department of Telecommunications and Cable (DTC) toll free at 1-800-392-6066 or may write to that Dept. at One Federal Street, Suite 0740, Boston"
+        },
+        {
+          "number": "+18002929555",
+          "display": "800-292-9555",
+          "via": "text",
+          "context": "may request assistance from the Michigan Public Service Commission at 1-800-292-9555 or at michigan.gov/mpsc. • New Hampshire: Customers may request assis"
+        },
+        {
+          "number": "+16032713643",
+          "display": "603-271-3643",
+          "via": "text",
+          "context": "he Attorney General, 1 Granite Place South, Concord, NH 03301; Phone: (603) 271-3643; Fax: (603) 271-2110. • New Jersey: Customers may request assistance"
+        },
+        {
+          "number": "+16032712110",
+          "display": "603-271-2110",
+          "via": "text",
+          "context": "1 Granite Place South, Concord, NH 03301; Phone: (603) 271-3643; Fax: (603) 271-2110. • New Jersey: Customers may request assistance from the Complaint Of"
+        },
+        {
+          "number": "+18006240331",
+          "display": "800-624-0331",
+          "via": "text",
+          "context": "loor, Post Office Box 350, Trenton, NJ 08625. Customers may also call 1-800-624-0331. For the Borough of Palisades Park, customers may contact the Complai"
+        },
+        {
+          "number": "+18003423377",
+          "display": "800-342-3377",
+          "via": "text",
+          "context": "rtment of Public Service. They may be contacted at dps.ny.gov, Phone: 1-800-342-3377, Hearing/Speech Impaired: TDD1-800-662-1220, Fax: 518-472-8502, Mail:"
+        },
+        {
+          "number": "+15184728502",
+          "display": "518-472-8502",
+          "via": "text",
+          "context": "one: 1-800-342-3377, Hearing/Speech Impaired: TDD1-800-662-1220, Fax: 518-472-8502, Mail: Office of Consumer Services, New York State Department of Publ"
+        },
+        {
+          "number": "+18006224496",
+          "display": "800-622-4496",
+          "via": "text",
+          "context": "service quality, PEG access programming and other concerns by calling 1-800-622-4496, sending an email to PSD.consumer@vermont.gov or writing 112 State St"
+        },
+        {
+          "number": "+18007348390",
+          "display": "800-734-8390",
+          "via": "text",
+          "context": "idays, between the hours of 7:45 a.m. and 4:30 p.m. TTY/TDD number is 1-800-734-8390. Feedback can be provided to The Public Utility Commission by calling"
+        },
+        {
+          "number": "+18028282358",
+          "display": "802-828-2358",
+          "via": "text",
+          "context": "Feedback can be provided to The Public Utility Commission by calling 1-802-828-2358 or in writing to the Commission at 112 State Street, Montpelier, VT 0"
+        },
+        {
+          "number": "+18003445113",
+          "display": "800-344-5113",
+          "via": "text",
+          "context": "aring before the Commission. You may reach the Commission by phone at 1-800-344-5113; or via the PSC website: https://www.psc.state.wv.us. You may also co"
+        },
+        {
+          "number": "+12024187200",
+          "display": "202-418-7200",
+          "via": "text",
+          "context": "Bureau, 445 12th St., S.W., Room 3-C 830, Washington, DC 20554; phone 202-418-7200; website www.fcc.gov. ©2026 Charter Communications. All rights reserv"
+        }
+      ],
+      "hoursMentions": [
+        "Customer service is available 24/7.",
+        "Assistance is available Monday through Friday, except state holidays, between the hours of 7:45 a.m."
+      ],
+      "emails": [
+        "cabletv@dcca.hawaii.gov",
+        "psd.consumer@vermont.gov"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "complaint",
+          "label": "portal.ct.gov/PURA/Consumer-Services/File-a-Complaint",
+          "url": "http://www.dpuc.state.ct.us/PURACAIU.NSF/RevWebIntake?OpenForm"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
+      "finalUrl": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
+      "fetchedAt": "2026-12-24T21:59:41.288Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Mobile Customer Support | Spectrum Mobile",
+      "contentHash": "8fc6e834e4311940",
+      "phones": [
+        {
+          "number": "+18667822681",
+          "display": "866-782-2681",
+          "via": "tel-link",
+          "context": "866-782-2681"
+        },
+        {
+          "number": "+18669916500",
+          "display": "866-991-6500",
+          "via": "tel-link",
+          "context": "866-991-6500"
+        }
+      ],
+      "hoursMentions": [
+        "Spectrum Mobile customer support is available by phone 24/7.",
+        "Add or upgrade your Spectrum Mobile service by calling Monday-Sunday, 7AM-11PM ET.",
+        "Chat with a live agent 24/7 to get the answers you need.",
+        "Spanish-speaking chat agents are available Monday–Sunday, 11AM–8PM ET.",
+        "Spectrum is the only provider that offers 24/7/365 100% U.S.-based phone support for all our customers.",
+        "24/7 Account & Billing Phone Support for all products",
+        "24/7 Technical Phone Support for all products",
+        "Does Spectrum Mobile have 24/7 customer service?",
+        "Contact Spectrum Mobile 24/7 at 866.782.2681 for technical support, account or billing assistance.",
+        "To order new service or customize your Spectrum Mobile plan and devices, contact Spectrum Mobile at 866.991.6500, Monday-Sunday, 7AM-11PM ET."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/spectrum",
+        "instagram.com/getspectrum",
+        "x.com/getspectrum"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://community.spectrum.net/discussion/173794/new-to-the-spectrum-community-please-take-a-moment-to-review-the-following-important-information",
+      "finalUrl": "https://community.spectrum.net/discussion/173794/new-to-the-spectrum-community-please-take-a-moment-to-review-the-following-important-information",
+      "fetchedAt": "2026-12-24T21:59:43.705Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "New to the Spectrum Community? Please take a moment to review the following important information! — Spectrum Community",
+      "contentHash": "b5774b78dbb4f02b",
+      "phones": [
+        {
+          "number": "+18557077328",
+          "display": "855-707-7328",
+          "via": "text",
+          "context": "ove, transfer or cancel service, please call us at 1-855-70-SPECTRUM (855-707-7328) To review or pay your bill or to be notified of possible service imp"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "cancel services",
+          "url": "https://community.spectrum.net/discussions?tagID=159"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://corporate.charter.com/newsroom/spectrum-launches-new-disability-support-team",
+      "finalUrl": "https://corporate.charter.com/newsroom/spectrum-launches-new-disability-support-team",
+      "fetchedAt": "2026-12-24T21:59:45.448Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Spectrum Launches New Disability Support Team",
+      "contentHash": "708ba3a7b487815b",
+      "phones": [
+        {
+          "number": "+18447621301",
+          "display": "844-762-1301",
+          "via": "text",
+          "context": "he new Disability Support team. Spectrum provides a toll-free number (844-762-1301), found on its web page dedicated for disabled tech support (https://"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/Spectrum",
+        "instagram.com/getspectrum",
+        "x.com/charternewsroom",
+        "x.com/getspectrum"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

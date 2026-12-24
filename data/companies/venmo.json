@@ -1,0 +1,392 @@
+{
+  "slug": "venmo",
+  "name": "Venmo",
+  "shortName": "Venmo",
+  "industry": "banking",
+  "domain": "venmo.com",
+  "hq": "San Jose, CA",
+  "seeds": [
+    "https://help.venmo.com/cs/contact-us",
+    "https://help.venmo.com/cs/articles/venmo-credit-card-security-vhel278",
+    "https://www.venmo.com/legal/us-user-agreement"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Venmo, a PayPal service, directs customers first to a virtual assistant that answers 24/7, with agents available through chat in its app during the day. Its general phone line, 855-812-4430, is open 8 a.m. to 8 p.m. Central every day; Synchrony Bank supports the Venmo Credit Card.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "Venmo general support",
+      "number": "+18558124430",
+      "display": "855-812-4430",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Account access",
+        "Payments and settings",
+        "Disputes and errors"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "credit-card",
+      "label": "Venmo Credit Card (Synchrony Bank)",
+      "number": "+18558786462",
+      "display": "855-878-6462",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Venmo Credit Card disputes",
+        "Unauthorized transactions",
+        "Lost or stolen Venmo Credit Card"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Venmo virtual assistant",
+    "surfaces": [
+      "app"
+    ],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Chicago",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "open": "08:00",
+          "close": "19:45"
+        }
+      ]
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "In the app: Me, Settings, Get Help, Chat With Us, then ask for an agent. The virtual assistant answers 24/7; Venmo lists app messages with support from 8 a.m. to 7:45 p.m. Central.",
+    "shortcut": "Ask for an agent",
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "mail",
+      "label": "Mail (error resolution)",
+      "value": "PayPal, Inc., Attn: Venmo Error Resolution Department, P.O. Box 45950, Omaha, NE 68145-0950",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Accessibility feedback",
+      "value": null,
+      "url": "https://www.venmo.com/accessibility",
+      "staffedByPeople": null,
+      "note": "Venmo's accessibility statement directs feedback to its Contact Us page.",
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a Venmo transaction",
+      "path": "mixed",
+      "url": "https://help.venmo.com/cs/articles/opening-a-dispute-vhel113",
+      "note": "Most transactions are disputed in the app under Need Help?; Venmo Debit Card and online purchases go through support, and Venmo Credit Card charges go to Synchrony Bank. Purchase disputes must be opened within 180 days and other errors within 60 days of the statement; a decision is typically made within 14 days, though some cases take 30 days or longer.",
+      "specs": [
+        {
+          "label": "Deadline: item not received or not as described",
+          "value": "180 days from payment"
+        },
+        {
+          "label": "Deadline: other errors",
+          "value": "60 days from first statement"
+        },
+        {
+          "label": "App",
+          "value": "Transaction then Need Help?"
+        },
+        {
+          "label": "Exclusion: Debit Card and online purchases",
+          "value": "Through Venmo support"
+        },
+        {
+          "label": "Exclusion: Venmo Credit Card",
+          "value": "Synchrony Bank at 855-878-6462"
+        },
+        {
+          "label": "Response time",
+          "value": "Typically 14 days"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s6",
+        "s7",
+        "s3"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a payment",
+      "path": "mixed",
+      "url": "https://help.venmo.com/cs/articles/cancel-payment-vhel148",
+      "note": "Venmo says a payment cannot be canceled once it is sent, because the money goes to the recipient right away. A payment pending on an unverified phone number or email can be taken back; for a payment to a stranger, Venmo asks customers to contact support.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Pending payment to an unverified recipient"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Completed payments"
+        },
+        {
+          "label": "Payment to a stranger",
+          "value": "Contact with Venmo support"
+        },
+        {
+          "label": "Payment to the wrong friend",
+          "value": "Repayment request to the friend"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get a refund for a Venmo Debit Card purchase",
+      "path": "contact",
+      "url": "https://help.venmo.com/cs/articles/what-should-i-do-if-i-am-not-satisfied-with-a-venmo-debit-card-purchase-vhel287",
+      "note": "Venmo asks customers to contact the merchant first and its support team if that does not settle it; it does not guarantee a refund. A refund takes 1 to 5 business days to process once the merchant issues it and goes to the Venmo balance.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Merchant"
+        },
+        {
+          "label": "Refund time",
+          "value": "1 to 5 business days after merchant issues it"
+        },
+        {
+          "label": "Refund destination",
+          "value": "Venmo balance"
+        },
+        {
+          "label": "Escalation",
+          "value": "Venmo support"
+        }
+      ],
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a Venmo account",
+      "path": "online",
+      "url": "https://help.venmo.com/cs/articles/close-my-venmo-account-vhel267",
+      "note": "Accounts are closed from account settings on the web or in the app, at no cost. Money must be moved out first and pending transactions completed; closing a personal profile also closes its business profile.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Zero balance and no pending transactions"
+        },
+        {
+          "label": "Fee",
+          "value": "None"
+        },
+        {
+          "label": "Web",
+          "value": "Account settings then Close my Venmo account"
+        },
+        {
+          "label": "App",
+          "value": "Settings then Account then Close Venmo Account"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s2"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://help.venmo.com/cs/contact-us",
+      "note": "Venmo's user agreement says disputes with Venmo may be reported to customer service online or by calling 855-812-4430. California residents may also complain to the state's Department of Financial Protection and Innovation. The CFPB accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {
+          "label": "App",
+          "value": "Chat With Us under Get Help"
+        },
+        {
+          "label": "Phone",
+          "value": "855-812-4430"
+        },
+        {
+          "label": "Escalation: CFPB complaint",
+          "value": "Online or 855-411-2372"
+        },
+        {
+          "label": "Escalation: California residents",
+          "value": "DFPI online or 866-275-2677"
+        },
+        {
+          "label": "CFPB response time",
+          "value": "15 days (most companies)"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s1",
+        "s11"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "A virtual assistant answers first in Venmo's chat, around the clock, and Venmo's help pages tell customers to ask it for an agent. No source reviewed describes what answers first on the phone line.",
+    "statements": []
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": {
+      "title": "Venmo Help Center: Contact Us",
+      "url": "https://help.venmo.com/cs/contact-us",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Venmo User Agreement",
+      "url": "https://www.venmo.com/legal/us-user-agreement",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Venmo Credit Card Security",
+      "url": "https://help.venmo.com/cs/articles/venmo-credit-card-security-vhel278",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Opening a Dispute",
+      "url": "https://help.venmo.com/cs/articles/opening-a-dispute-vhel113",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Venmo Accessibility Statement",
+      "url": "https://www.venmo.com/accessibility",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Dispute Filing Timeframes",
+      "url": "https://help.venmo.com/cs/articles/dispute-filing-timeframes--vhel359",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Following up on a Dispute",
+      "url": "https://help.venmo.com/cs/articles/following-up-on-a-dispute-vhel125",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Cancel Payment",
+      "url": "https://help.venmo.com/cs/articles/cancel-payment-vhel148",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "What should I do if I am not satisfied with a Venmo Debit Card purchase?",
+      "url": "https://help.venmo.com/cs/articles/what-should-i-do-if-i-am-not-satisfied-with-a-venmo-debit-card-purchase-vhel287",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Close My Venmo Account",
+      "url": "https://help.venmo.com/cs/articles/close-my-venmo-account-vhel267",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Submit a complaint",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,478 @@
+{
+  "slug": "google",
+  "name": "Google",
+  "shortName": "Google",
+  "industry": "retail-tech",
+  "domain": "google.com",
+  "hq": "Mountain View, CA",
+  "seeds": [
+    "https://support.google.com/fi/answer/6209387?hl=en",
+    "https://store.google.com/us/magazine/locations?hl=en-US",
+    "https://fi.google.com/about/support-simple",
+    "https://support.google.com/accessibility/answer/7641084?hl=en",
+    "https://about.google/company-info/contact-google/"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Google publishes phone numbers for the Google Store and Google Fi but no general consumer line. Pixel owners can request a chat or a call after signing in, and Google One members can use chat, phone or email. Google says you cannot call it for help signing in to an account.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "google-store",
+      "label": "Google Store support",
+      "number": "+18558363987",
+      "display": "855-836-3987",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Pixel phones bought from the Google Store",
+        "Warranty help"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": true,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "google-store-locations",
+      "label": "Google Store locations",
+      "number": "+18775335656",
+      "display": "877-533-5656",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "General questions for Google Store shops"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "google-fi",
+      "label": "Google Fi Wireless",
+      "number": "+18448255234",
+      "display": "844-825-5234",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Google Fi phone plans"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://support.google.com/pixelphone/gethelp",
+    "frontDoor": "menu",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "For Pixel devices: describe the issue, tap Next step, then Chat or Get a call. The Google Store says Pixel experts are available 24/7 by phone or chat. The My Pixel app also has an AI agent for troubleshooting. Google says dedicated support is not offered for all of its products.",
+    "shortcut": null,
+    "sources": [
+      "s4",
+      "s5",
+      "s6",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "callback",
+      "label": "Get a call about a Pixel device",
+      "value": null,
+      "url": "https://support.google.com/pixelphone/gethelp",
+      "staffedByPeople": true,
+      "note": "On the phone, open Settings, Tips & support, then Contact us. On the web, choose Contact us at the bottom of any Pixel Phone Help page. Both lead to Chat or Get a call.",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Google One member support",
+      "value": "Google One app > Menu > Help > Contact us",
+      "url": "https://support.google.com/googleone/answer/17311711?hl=en&co=GENIE.Platform%3DAndroid",
+      "staffedByPeople": null,
+      "note": "Members can use chat, a phone call or email for help with membership, storage and Google One features.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Google Disability Support",
+      "value": null,
+      "url": "https://support.google.com/accessibility/answer/7641084?hl=en",
+      "staffedByPeople": true,
+      "note": "Phone, chat, email, Be My Eyes and American Sign Language. English phone and chat run Monday to Friday, 4 am to 7 pm Pacific; ASL runs 8 am to 5 pm Pacific. The team cannot help with access to a Google Account.",
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Google Store locations",
+      "value": null,
+      "url": "https://store.google.com/us/magazine/locations?hl=en-US",
+      "staffedByPeople": true,
+      "note": "Staff troubleshoot software and repair Pixel hardware. Walk-ins are welcome and Google suggests booking an appointment.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@MadeByGoogle",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Google lists this account for questions about Pixel phones.",
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return a Google Store purchase",
+      "path": "online",
+      "url": "https://support.google.com/store/answer/15620209?hl=en",
+      "note": "Most items can be returned within 15 calendar days of receipt. Items bought from November 9 to December 31, 2026 can be returned until January 15, 2027 or within the standard window, whichever is later. After starting the return you have 14 days to complete it, and the refund comes no more than 14 days after Google receives the device.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "15 calendar days from receipt"
+        },
+        {
+          "label": "Deadline: bought Nov 9 – Dec 31 2026",
+          "value": "Jan 15 2027 or the standard window if later"
+        },
+        {
+          "label": "Exclusion",
+          "value": "SIM cards and items bought from other retailers"
+        },
+        {
+          "label": "Start point",
+          "value": "Google Store order history > Return"
+        },
+        {
+          "label": "Window to send it back",
+          "value": "14 days from starting the return"
+        },
+        {
+          "label": "Refund time",
+          "value": "Up to 14 days after Google receives the device"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Refund a Google Play purchase",
+      "path": "online",
+      "url": "https://support.google.com/googleplay/answer/15574897?hl=en",
+      "note": "Request the refund online or choose Report a problem next to the order on the Google Play website. A decision usually comes within one day and can take up to four. After 48 hours Google points to the app's developer.",
+      "specs": [
+        {
+          "label": "Window",
+          "value": "48 hours from purchase then ask the developer"
+        },
+        {
+          "label": "Start point",
+          "value": "Google Play order history > Report a problem"
+        },
+        {
+          "label": "Response time",
+          "value": "Usually 1 day and up to 4 days"
+        },
+        {
+          "label": "Escalation",
+          "value": "App developer"
+        }
+      ],
+      "sources": [
+        "s12"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a Google Play subscription",
+      "path": "online",
+      "url": "https://play.google.com/store/account/subscriptions",
+      "note": "Open subscriptions in Google Play, choose the subscription and tap Cancel subscription. Access lasts for the time already paid. Uninstalling the app does not cancel.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Signed in to the account that holds the subscription"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Remaining payments on a payment plan"
+        },
+        {
+          "label": "Start point",
+          "value": "Google Play > Subscriptions > Cancel subscription"
+        },
+        {
+          "label": "Access ends",
+          "value": "End of the paid period"
+        }
+      ],
+      "sources": [
+        "s13"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Report a Google Play charge you do not recognize",
+      "path": "online",
+      "url": "https://payments.google.com/payments/u/0/unauthorizedtransactions",
+      "note": "Google can act on card and PayPal charges within 120 days of the transaction, and on mobile carrier billing within 60 days. Google says to expect an email update, typically within 7 business days. After the deadline, contact the card company, PayPal or carrier.",
+      "specs": [
+        {
+          "label": "Deadline: card or PayPal",
+          "value": "120 days from transaction"
+        },
+        {
+          "label": "Deadline: mobile carrier billing",
+          "value": "60 days from transaction"
+        },
+        {
+          "label": "Start point",
+          "value": "Unauthorized purchases form"
+        },
+        {
+          "label": "Response time",
+          "value": "Typically 7 business days by email"
+        },
+        {
+          "label": "Escalation",
+          "value": "Fraud department of the card company or carrier"
+        }
+      ],
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Get back into a Google Account",
+      "path": "online",
+      "url": "https://support.google.com/accounts/answer/7682439?hl=en",
+      "note": "Recovery is online only. Google says you cannot call it for help signing in and that it does not work with any service that claims to provide account or password support. There is no limit on attempts. A change to recovery details can take up to 7 days to take effect.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Recovery phone number or recovery email"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No phone help with signing in"
+        },
+        {
+          "label": "Start point",
+          "value": "Google Account recovery page"
+        },
+        {
+          "label": "Attempts",
+          "value": "No limit"
+        },
+        {
+          "label": "Response time: recovery detail change",
+          "value": "Up to 7 days to take effect"
+        }
+      ],
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Some Google help pages now open Ask Google Help, an AI assistant, before the full article. Pixel support still offers a chat or a call after a short form, and the My Pixel app includes an AI agent for troubleshooting.",
+    "statements": [
+      {
+        "date": "2026-10-20",
+        "text": "Slashdot, quoting 9to5Google, reported that Google had begun replacing some support articles with Ask Google Help, a Gemini-powered page that summarizes the article and answers follow-up questions. Pixel help still opened regular articles.",
+        "sources": [
+          "s16"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Cell Phones 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s17"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "What to do about a warranty issue - Google Fi Wireless Help",
+      "url": "https://support.google.com/fi/answer/6209387?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Google Store Locations",
+      "url": "https://store.google.com/us/magazine/locations?hl=en-US",
+      "publisher": "Google Store",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Contact Google Fi Wireless Support Phone Number",
+      "url": "https://fi.google.com/about/support-simple",
+      "publisher": "Google Fi Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Get help with your Pixel phone - Pixel Phone Help",
+      "url": "https://support.google.com/pixelphone/answer/7109524?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Google Store Hardware Support: Device Repair, Orders & More",
+      "url": "https://store.google.com/us/magazine/support?hl=en-US",
+      "publisher": "Google Store",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "The My Pixel App: Tips, Support, Guides + More for Your Pixel Devices",
+      "url": "https://store.google.com/magazine/my-pixel",
+      "publisher": "Google Store",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "How Ask Google Help uses and protects your data",
+      "url": "https://support.google.com/gemini/answer/18072786?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Get help with Google One support - Google One Help",
+      "url": "https://support.google.com/googleone/answer/17311711?hl=en&co=GENIE.Platform%3DAndroid",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Contact the Google Disability Support team - Google Accessibility Help",
+      "url": "https://support.google.com/accessibility/answer/7641084?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "About the Google Store return policy - Google Store Help",
+      "url": "https://support.google.com/store/answer/13806656?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "1. Start your return - Google Store Help",
+      "url": "https://support.google.com/store/answer/15620209?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Request a refund on Google Play - Google Play Help",
+      "url": "https://support.google.com/googleplay/answer/15574897?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Cancel, pause, or change a subscription on Google Play",
+      "url": "https://support.google.com/googleplay/answer/7018481?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Report charges you don't recognize - Google Play Help",
+      "url": "https://support.google.com/googleplay/answer/2851610?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "How to recover your Google Account or Gmail",
+      "url": "https://support.google.com/accounts/answer/7682439?hl=en",
+      "publisher": "Google",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Google Support Pages Start Defaulting to AI Chatbots",
+      "url": "https://tech.slashdot.org/story/26/10/20/199206/google-support-pages-start-defaulting-to-ai-chatbots",
+      "publisher": "Slashdot",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

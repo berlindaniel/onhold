@@ -1,0 +1,558 @@
+{
+  "slug": "pnc",
+  "name": "PNC Bank",
+  "shortName": "PNC",
+  "industry": "banking",
+  "domain": "pnc.com",
+  "hq": "Pittsburgh, PA",
+  "seeds": [
+    "https://www.pnc.com/en/customer-service/contact-us.html",
+    "https://www.pnc.com/en/security-privacy/reporting-fraud.html",
+    "https://www.pnc.com/en/customer-service/card-management.html",
+    "https://www.pnc.com/en/personal-banking/banking/services/telephone-banking-services.html"
+  ],
+  "datasets": {
+    "cfpbCompany": "PNC Bank N.A.",
+    "dotCarrier": null
+  },
+  "summary": "PNC lists separate lines for deposit accounts (888-762-2265), credit cards (800-558-8472) and mortgages, with representatives on the deposit line seven days a week during set hours and automated Voice Banking at any time. It also offers branches, appointments and a customer service account on X. Its contact page does not list a chat.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "deposit-accounts",
+      "label": "Personal deposit accounts",
+      "number": "+18887622265",
+      "display": "888-762-2265",
+      "vanity": "1-888-PNC-BANK",
+      "primary": true,
+      "handles": [
+        "Checking and savings",
+        "Debit cards",
+        "Online banking help",
+        "Identity theft"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "PNC describes an automated Voice Banking system on this number, available at any time, where authenticated callers say what they need in their own words.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "credit-cards",
+      "label": "Personal credit cards",
+      "number": "+18005588472",
+      "display": "800-558-8472",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Credit cards",
+        "Lost or stolen cards",
+        "Card disputes",
+        "Unauthorized card use"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "PNC's contact page describes this line as live and automated account information, available 24/7.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "id": "fraud-disclosure",
+      "label": "Fraud response and disclosed information",
+      "number": "+18007622035",
+      "display": "800-762-2035",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Responded to a possible scam",
+        "Disclosed personal information"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "mortgage",
+      "label": "Mortgage customer service",
+      "number": "+18008225626",
+      "display": "800-822-5626",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Mortgages"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          },
+          {
+            "days": [
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s13"
+      ]
+    },
+    {
+      "id": "spanish",
+      "label": "Spanish-language sales and service",
+      "number": "+18664652762",
+      "display": "866-465-2762",
+      "vanity": "1-866-HOLA-PNC",
+      "primary": false,
+      "handles": [
+        "Service in Spanish"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "app",
+      "web"
+    ],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": "LivePerson",
+    "note": "Based on a 2022 article by PNC's messaging vendor, which said customers can message with agents in the app and on the web, and on PNC's December 2026 digital agreement, which names chat among the ways customers communicate with it. PNC's public help pages do not describe where to open it or its hours.",
+    "shortcut": null,
+    "sources": [
+      "s9",
+      "s8"
+    ]
+  },
+  "channels": [
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@PNCBank_Help",
+      "url": "https://twitter.com/PNCBank_Help",
+      "staffedByPeople": null,
+      "note": "PNC describes its official accounts as answering service questions and asks customers not to include account numbers.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://www.facebook.com/pncbank/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Instagram",
+      "value": "@pncbank",
+      "url": "https://www.instagram.com/pncbank/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Branches and appointments",
+      "value": null,
+      "url": "https://www.pnc.com/en/apps/appointment-setting/schedule-appointment.html",
+      "staffedByPeople": true,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessible formats",
+      "value": "711",
+      "url": "https://www.pnc.com/en/customer-service/accessible-banking.html",
+      "staffedByPeople": null,
+      "note": "PNC accepts relay calls and offers statements and cards in accessible formats through 888-762-2265 or a branch. Sign language interpreters can be requested from a branch.",
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.pnc.com/en/customer-service/card-management.html#dispute",
+      "note": "Debit card disputes can be submitted in Online Banking under Help, Manage Accounts, Dispute a Transaction. Credit card disputes are made by phone at 800-558-8472 or at a branch. For electronic transfer errors on deposit accounts, PNC must hear within 60 days after it sent the first statement showing the error, and decides within 10 business days or takes up to 45 days (90 for card purchases).",
+      "specs": [
+        {
+          "label": "Deadline for deposit accounts",
+          "value": "60 days from first statement"
+        },
+        {
+          "label": "Web for debit cards",
+          "value": "Online Banking under Help then Manage Accounts"
+        },
+        {
+          "label": "Phone for credit cards",
+          "value": "800-558-8472"
+        },
+        {
+          "label": "In person",
+          "value": "Branch"
+        },
+        {
+          "label": "Response time for deposit accounts",
+          "value": "10 business days"
+        },
+        {
+          "label": "Extended response time",
+          "value": "45 days or 90 for card purchases"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a checking or savings account",
+      "path": "unknown",
+      "url": "https://www.pnc.com/content/dam/pnc-com/pdf/personal/Checking/Account-Agreement-Personal-Accounts.pdf",
+      "note": "The account agreement says a customer can close an account at any time and that PNC may ask for the request in writing. PNC is not required to close it until outstanding items are paid and disputes are resolved, and it mails a check for any positive balance. It does not say where to send the request.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Outstanding items paid"
+        },
+        {
+          "label": "Condition for open disputes",
+          "value": "Resolved first"
+        },
+        {
+          "label": "Written request",
+          "value": "May be required"
+        },
+        {
+          "label": "Final balance",
+          "value": "Check by mail"
+        },
+        {
+          "label": "Request method",
+          "value": "Not published"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Avoid an overdraft fee",
+      "path": "unknown",
+      "url": "https://www.pnc.com/en/personal-banking/banking/services/low-cash-mode.html",
+      "note": "Low Cash Mode, offered with Virtual Wallet accounts in the PNC app, gives at least 24 hours of Extra Time to bring the Spend balance to at least $0 before overdraft fees apply. PNC lists one $36 overdraft item fee per day at most. The pages reviewed do not describe how to request a refund of a fee already charged.",
+      "specs": [
+        {
+          "label": "Window",
+          "value": "At least 24 hours"
+        },
+        {
+          "label": "Eligible",
+          "value": "Virtual Wallet accounts"
+        },
+        {
+          "label": "Condition",
+          "value": "Spend balance of $0 or more"
+        },
+        {
+          "label": "Overdraft fee",
+          "value": "$36"
+        },
+        {
+          "label": "Fee limit",
+          "value": "One per day"
+        },
+        {
+          "label": "Refund of a charged fee",
+          "value": "Process not published"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "unknown",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "note": "PNC's contact page lists phone, social media and branch contacts but does not describe a separate complaint process. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {
+          "label": "Bank process",
+          "value": "Not published"
+        },
+        {
+          "label": "CFPB complaint",
+          "value": "Online or 855-411-2372"
+        },
+        {
+          "label": "CFPB response time",
+          "value": "15 days (most companies)"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s12"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "PNC describes Voice Banking, an automated system on its main phone number, that lets callers check balances, transfer funds and order checks by speaking naturally. It says its new mobile app is designed to support generative AI assistance that will be expanded over time.",
+    "statements": [
+      {
+        "date": "2022-11-28",
+        "text": "LivePerson said PNC, which began offering in-app messaging with agents in 2019, would handle about 150,000 messaging conversations a month by the end of 2022, with 90% of customers getting what they needed without calling.",
+        "sources": [
+          "s9"
+        ]
+      },
+      {
+        "date": "2026-01-16",
+        "text": "CEO Bill Demchak said PNC gained 30 points of operating leverage between 2022 and 2025 through automation in its retail and care center operations, and expects another 40 points from AI between 2025 and 2030.",
+        "sources": [
+          "s10"
+        ]
+      },
+      {
+        "date": "2026-07-07",
+        "text": "PNC announced a new mobile app on a platform it says is designed to support embedded generative AI, including intelligent assistance and enhanced self-service to be expanded over time.",
+        "sources": [
+          "s11"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Super Regional Banks 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact PNC",
+      "url": "https://www.pnc.com/en/customer-service/contact-us.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "PNC Voice Banking",
+      "url": "https://www.pnc.com/en/personal-banking/banking/services/telephone-banking-services.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Reporting Fraud",
+      "url": "https://www.pnc.com/en/security-privacy/reporting-fraud.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Debit & Credit Card Help",
+      "url": "https://www.pnc.com/en/customer-service/card-management.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Accessible Banking",
+      "url": "https://www.pnc.com/en/customer-service/accessible-banking.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Account Agreement for Consumer Checking, Savings and Money Market Accounts, effective September 20, 2026 (PDF)",
+      "url": "https://www.pnc.com/content/dam/pnc-com/pdf/personal/Checking/Account-Agreement-Personal-Accounts.pdf",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Low Cash Mode",
+      "url": "https://www.pnc.com/en/personal-banking/banking/services/low-cash-mode.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Digital Services Agreement, revised December 19, 2026 (PDF)",
+      "url": "https://www.pnc.com/content/dam/digital-assets/en/documents/digital_services_agreement.pdf",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Customer communication preferences make PNC Bank's asynchronous messaging strategy even more successful (November 28, 2022)",
+      "url": "https://www.liveperson.com/blog/pnc-bank-messaging-strategy/",
+      "publisher": "LivePerson",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "PNC Says Automation Added 30 Points of Operating Leverage Since 2022 (January 16, 2026)",
+      "url": "https://www.pymnts.com/earnings/2026/pnc-says-automation-added-30-points-of-operating-leverage-since-2022/",
+      "publisher": "PYMNTS",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "PNC's New Mobile App Delivers an Intuitive, Personalized Experience (July 7, 2026)",
+      "url": "https://pnc.mediaroom.com/2026-07-07-PNCs-New-Mobile-App-Delivers-an-Intuitive,-Personalized-Experience-to-Help-Clients-Seamlessly-Manage-Their-Day-to-Day-Financial-Lives",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Submit a complaint",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Mortgage Customer Service",
+      "url": "https://www.pnc.com/en/customer-service/mortgage-customer-service.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "ACSI Banks 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/banks/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

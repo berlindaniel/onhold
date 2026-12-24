@@ -7,14 +7,14 @@
   "hq": "Seattle, WA",
   "seeds": [
     "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
-    "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V"
+    "https://www.aboutamazon.com/news/transportation/delivering-smiles-and-amazon-packages"
   ],
   "datasets": {
     "cfpbCompany": null,
     "dotCarrier": null
   },
   "summary": "Amazon routes support through the Customer Service page on its site and app, where an automated assistant answers first and customers can ask for a chat or a phone call with an associate, available 24/7. Amazon's current contact guide prints no phone number; returns and Prime cancellation are done from account pages.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "customer-service",
@@ -31,7 +31,7 @@
         "kind": "always"
       },
       "frontDoor": "menu",
-      "frontDoorNote": "Amazon's current contact guide prints no phone number; this one appears in a 2019 Amazon article and in 2026 press. Business Insider reported in June 2026 that callers speak with a bot before reaching a person and are asked to verify with a code or link sent by text.",
+      "frontDoorNote": "Amazon's current contact guide prints no phone number; this one is shown in a 2019 Amazon article that is still published and in 2026 press. Business Insider reported in June 2026 that callers speak with a bot before reaching a person and are asked to verify with a code or link sent by text.",
       "callback": null,
       "humanRoute": null,
       "sources": [
@@ -47,6 +47,7 @@
       "web",
       "app"
     ],
+    "url": "https://www.amazon.com/hz/contact-us/foresight/hubgateway",
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": {
@@ -162,13 +163,15 @@
       "task": "cancel",
       "label": "Cancel an order",
       "path": "unknown",
-      "url": null,
-      "note": "Amazon says its AI assistant, Alexa for Shopping (formerly Rufus), can assist with order modifications and cancellations. The Amazon pages cited here state no order-cancellation deadline.",
+      "url": "https://www.amazon.com/gp/css/order-history",
+      "note": "Orders are listed under Your Orders. Amazon says its AI assistant, Alexa for Shopping (formerly Rufus), can assist with order modifications and cancellations. The Amazon pages cited here state no order-cancellation deadline.",
       "specs": [
+        {"label": "Order list", "value": "Your Orders"},
         {"label": "Assistant", "value": "Alexa for Shopping"},
         {"label": "Cancellation deadline", "value": "Not published"}
       ],
       "sources": [
+        "s4",
         "s10"
       ]
     },
@@ -260,14 +263,14 @@
       "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
       "publisher": "Amazon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s2": {
       "title": "Delivering smiles and Amazon packages (December 13, 2019)",
       "url": "https://www.aboutamazon.com/news/transportation/delivering-smiles-and-amazon-packages",
       "publisher": "Amazon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s3": {
       "title": "4 ways to contact Amazon customer service",
@@ -323,7 +326,7 @@
       "url": "https://www.aboutamazon.com/news/retail/amazon-rufus-ai-assistant-personalized-shopping-features",
       "publisher": "Amazon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s11": {
       "title": "Alexa for Shopping adds 100+ new capabilities to make shopping even faster and easier",

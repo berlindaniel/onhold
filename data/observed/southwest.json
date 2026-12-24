@@ -1,16 +1,16 @@
 {
   "slug": "southwest",
-  "runAt": "2026-12-23T05:50:24.942Z",
+  "runAt": "2026-12-24T21:59:08.568Z",
   "pages": [
     {
       "url": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
       "finalUrl": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
-      "fetchedAt": "2026-12-23T05:50:20.546Z",
+      "fetchedAt": "2026-12-24T21:58:50.298Z",
       "status": 200,
       "outcome": "ok",
-      "via": "http",
-      "title": null,
-      "contentHash": "e3b0c44298fc1c14",
+      "via": "browser",
+      "title": "Contact Information | Southwest Airlines",
+      "contentHash": "27ce7bad91320923",
       "phones": [
         {
           "number": "+18004359792",
@@ -29,9 +29,125 @@
           "display": "800-826-6667",
           "via": "json-ld",
           "context": "ContactPoint: baggage tracking"
+        },
+        {
+          "number": "+18552023403",
+          "display": "855-202-3403",
+          "via": "text",
+          "context": "SWA (1-800-435-9792) Calling from Aruba 588-2900 Calling from Bahamas 1-855-202-3403 1-855-202-3402 (en español) Calling from Belize 0-800-0078684 0-800-2"
+        },
+        {
+          "number": "+18552023402",
+          "display": "855-202-3402",
+          "via": "text",
+          "context": "9792) Calling from Aruba 588-2900 Calling from Bahamas 1-855-202-3403 1-855-202-3402 (en español) Calling from Belize 0-800-0078684 0-800-247-5463 (en esp"
+        },
+        {
+          "number": "+18007519039",
+          "display": "800-751-9039",
+          "via": "text",
+          "context": "-012-1916 0-800-012-1917 (en español) Calling from Dominican Republic 1-800-751-9039 1-800-751-9038 (en español) Calling from Grand Cayman 1-844-670-7914"
+        },
+        {
+          "number": "+18007519038",
+          "display": "800-751-9038",
+          "via": "text",
+          "context": "-012-1917 (en español) Calling from Dominican Republic 1-800-751-9039 1-800-751-9038 (en español) Calling from Grand Cayman 1-844-670-7914 1-844-670-7990"
+        },
+        {
+          "number": "+18446707914",
+          "display": "844-670-7914",
+          "via": "text",
+          "context": "1-800-751-9039 1-800-751-9038 (en español) Calling from Grand Cayman 1-844-670-7914 1-844-670-7990 (en español) Calling from Jamaica 1-800-425-8130 1-800"
+        },
+        {
+          "number": "+18446707990",
+          "display": "844-670-7990",
+          "via": "text",
+          "context": "1-800-751-9038 (en español) Calling from Grand Cayman 1-844-670-7914 1-844-670-7990 (en español) Calling from Jamaica 1-800-425-8130 1-800-425-8089 (en e"
+        },
+        {
+          "number": "+18004258130",
+          "display": "800-425-8130",
+          "via": "text",
+          "context": "ayman 1-844-670-7914 1-844-670-7990 (en español) Calling from Jamaica 1-800-425-8130 1-800-425-8089 (en español) Calling from Mexico 800-083-1179 800-083-"
+        },
+        {
+          "number": "+18004258089",
+          "display": "800-425-8089",
+          "via": "text",
+          "context": "-7914 1-844-670-7990 (en español) Calling from Jamaica 1-800-425-8130 1-800-425-8089 (en español) Calling from Mexico 800-083-1179 800-083-1178 (en españo"
+        },
+        {
+          "number": "+18337924899",
+          "display": "833-792-4899",
+          "via": "text",
+          "context": "Mexico 800-083-1179 800-083-1178 (en español) Getaways by Southwest® 1-833-SWA-GTWY (1-833-792-4899) Chase Card Services for Rapid Rewards Credit Cardmem"
+        },
+        {
+          "number": "+18007920001",
+          "display": "800-792-0001",
+          "via": "text",
+          "context": "33-792-4899) Chase Card Services for Rapid Rewards Credit Cardmembers 1-800-792-0001 1-302-594-8200 (if calling from outside the U.S.) Southwest Rapid Rew"
+        },
+        {
+          "number": "+13025948200",
+          "display": "302-594-8200",
+          "via": "text",
+          "context": "ase Card Services for Rapid Rewards Credit Cardmembers 1-800-792-0001 1-302-594-8200 (if calling from outside the U.S.) Southwest Rapid Rewards Debit Card"
+        },
+        {
+          "number": "+18006158230",
+          "display": "800-615-8230",
+          "via": "text",
+          "context": "outside the U.S.) Southwest Rapid Rewards Debit Card Customer Service 1-800-615-8230 Existing Hotel Reservations 1-888-850-3958 1-866-938-1297 (En español"
+        },
+        {
+          "number": "+18888503958",
+          "display": "888-850-3958",
+          "via": "text",
+          "context": "ebit Card Customer Service 1-800-615-8230 Existing Hotel Reservations 1-888-850-3958 1-866-938-1297 (En español) Teletypewriter (TTY) 1-800-533-1305 Autom"
+        },
+        {
+          "number": "+18669381297",
+          "display": "866-938-1297",
+          "via": "text",
+          "context": "mer Service 1-800-615-8230 Existing Hotel Reservations 1-888-850-3958 1-866-938-1297 (En español) Teletypewriter (TTY) 1-800-533-1305 Automated Flight Inf"
+        },
+        {
+          "number": "+18005331305",
+          "display": "800-533-1305",
+          "via": "text",
+          "context": "tions 1-888-850-3958 1-866-938-1297 (En español) Teletypewriter (TTY) 1-800-533-1305 Automated Flight Information 1-888-SWA-TRIP (1-888-792-8747) Rapid Re"
+        },
+        {
+          "number": "+18887928747",
+          "display": "888-792-8747",
+          "via": "text",
+          "context": "ñol) Teletypewriter (TTY) 1-800-533-1305 Automated Flight Information 1-888-SWA-TRIP (1-888-792-8747) Rapid Rewards 1-800-445-5764 Group Travel Services 1"
+        },
+        {
+          "number": "+18004335368",
+          "display": "800-433-5368",
+          "via": "text",
+          "context": "P (1-888-792-8747) Rapid Rewards 1-800-445-5764 Group Travel Services 1-800-433-5368 Related Articles After your tripOther Our mailing addressOther How ca"
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/Southwest",
+        "instagram.com/southwestair"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Travel Funds, Refunds, & Reimbursements",
+          "url": "https://support.southwest.com/helpcenter/pathway/travel-funds-refunds-reimbursements-receipts?clk=GFOOTER-CUSTOMER-PURCH-REFUND"
+        }
+      ],
+      "options": [],
       "chatVendors": [
         {
           "vendor": "Salesforce (Embedded Service / Agentforce)",
@@ -43,20 +159,20 @@
         "virtualAssistant": false,
         "callback": false,
         "textSupport": false,
-        "tty": false,
+        "tty": true,
         "community": false
       },
-      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+      "note": null
     },
     {
       "url": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
       "finalUrl": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
-      "fetchedAt": "2026-12-23T05:50:21.960Z",
+      "fetchedAt": "2026-12-24T21:58:56.505Z",
       "status": 200,
       "outcome": "ok",
-      "via": "http",
-      "title": null,
-      "contentHash": "e3b0c44298fc1c14",
+      "via": "browser",
+      "title": "After Your Trip Contact Information | Southwest Airlines",
+      "contentHash": "16966a7c60b31858",
       "phones": [
         {
           "number": "+18004359792",
@@ -75,9 +191,35 @@
           "display": "800-826-6667",
           "via": "json-ld",
           "context": "ContactPoint: baggage tracking"
+        },
+        {
+          "number": "+18662899673",
+          "display": "866-289-9673",
+          "via": "text",
+          "context": "ions 1-800-I-FLY-SWA (1-800-435-9792) Articles left at TSA checkpoint 1-866-289-9673 or tsa.gov Rapid Rewards 1-800-445-5764 Baggage 1-888-202-1024 Relate"
+        },
+        {
+          "number": "+18882021024",
+          "display": "888-202-1024",
+          "via": "text",
+          "context": "kpoint 1-866-289-9673 or tsa.gov Rapid Rewards 1-800-445-5764 Baggage 1-888-202-1024 Related Articles Contact numbersOther Our mailing addressOther How ca"
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/Southwest",
+        "instagram.com/southwestair"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Travel Funds, Refunds, & Reimbursements",
+          "url": "https://support.southwest.com/helpcenter/pathway/travel-funds-refunds-reimbursements-receipts?clk=GFOOTER-CUSTOMER-PURCH-REFUND"
+        }
+      ],
+      "options": [],
       "chatVendors": [
         {
           "vendor": "Salesforce (Embedded Service / Agentforce)",
@@ -92,17 +234,17 @@
         "tty": false,
         "community": false
       },
-      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+      "note": null
     },
     {
       "url": "https://support.southwest.com/helpcenter/contact-us",
       "finalUrl": "https://support.southwest.com/helpcenter/contact-us",
-      "fetchedAt": "2026-12-23T05:50:23.458Z",
+      "fetchedAt": "2026-12-24T21:59:02.768Z",
       "status": 200,
       "outcome": "ok",
-      "via": "http",
-      "title": null,
-      "contentHash": "e3b0c44298fc1c14",
+      "via": "browser",
+      "title": "Contact Us | Southwest Airlines",
+      "contentHash": "ff3d164bf3e58221",
       "phones": [
         {
           "number": "+18004359792",
@@ -124,6 +266,25 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/Southwest",
+        "instagram.com/southwestair"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Ticket RefundRequest ticket refund consideration.",
+          "url": "https://support.southwest.com/helpcenter/request-ticket-refund?clk=HC_ContactUs_Ticket"
+        },
+        {
+          "task": "refund",
+          "label": "Travel Funds, Refunds, & Reimbursements",
+          "url": "https://support.southwest.com/helpcenter/pathway/travel-funds-refunds-reimbursements-receipts?clk=GFOOTER-CUSTOMER-PURCH-REFUND"
+        }
+      ],
+      "options": [],
       "chatVendors": [
         {
           "vendor": "Salesforce (Embedded Service / Agentforce)",
@@ -138,7 +299,7 @@
         "tty": false,
         "community": false
       },
-      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+      "note": null
     }
   ]
 }

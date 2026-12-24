@@ -1,0 +1,579 @@
+{
+  "slug": "target",
+  "name": "Target",
+  "shortName": "Target",
+  "industry": "retail-tech",
+  "domain": "target.com",
+  "hq": "Minneapolis, MN",
+  "seeds": [
+    "https://corporate.target.com/about/contact-help",
+    "https://www.target.com/help/contact-us/target-com-order-experience",
+    "https://www.target.com/help/contact-us/target-circle-card"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Target sorts contact options by topic on its Contact Us page: each topic lists help articles, then chat and a phone number. Target.com orders and Target Circle 360 use 800-591-3869, stores use 800-440-0680, and many order problems can be fixed from the order itself.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "target-com",
+      "label": "Target.com Guest Services",
+      "number": "+18005913869",
+      "display": "800-591-3869",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Online orders",
+        "Target Circle 360",
+        "Missing items"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "07:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Target's contact page prints no hours; these are the hours a July 2026 federal recall notice gives for this number.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "guest-relations",
+      "label": "Guest Relations (stores)",
+      "number": "+18004400680",
+      "display": "800-440-0680",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Store experience",
+        "Suspicious messages"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    },
+    {
+      "id": "circle-credit",
+      "label": "Target Circle Credit Card",
+      "number": "+18004246888",
+      "display": "800-424-6888",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Credit card"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s6"
+      ]
+    },
+    {
+      "id": "circle-debit",
+      "label": "Target Circle Debit Card",
+      "number": "+18887297331",
+      "display": "888-729-7331",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Debit card"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s6"
+      ]
+    },
+    {
+      "id": "giftcard",
+      "label": "Target GiftCard",
+      "number": "+18005442943",
+      "display": "800-544-2943",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Gift cards"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s7"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Target Chat",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.target.com/help/contact-us",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Target says Target Chat connects customers with a team member. 'Start chat' shows on Target.com, or in the app's Help Center after choosing Contact and a topic, only when chat is available. OpenAI said in November 2025 that Target's Guest Assist tool also answers customer questions, with personal support when needed.",
+    "shortcut": null,
+    "sources": [
+      "s8",
+      "s9",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "accessibility",
+      "label": "Relay service",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed beside the phone numbers on Target's contact pages.",
+      "sources": [
+        "s2",
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@AskTarget",
+      "url": "https://x.com/AskTarget",
+      "staffedByPeople": null,
+      "note": "Listed on Target's corporate contact page.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Report a suspicious message",
+      "value": "abuse@target.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For emails, texts, calls or websites that appear to be from Target.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Store returns and Drive Up returns",
+      "value": null,
+      "url": "https://www.target.com/returns",
+      "staffedByPeople": true,
+      "note": "Returns can be made in a store, or from the car with Drive Up through the Target app.",
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return an item for a refund",
+      "path": "online",
+      "url": "https://www.target.com/returns",
+      "note": "Returns can be started online, then made in a store, by Drive Up or by mail. Most unopened items sold by Target can be returned within 90 days, electronics and entertainment within 30 days, Apple and Beats within 14 days, and Target Owned Brand items within one year with a receipt. For purchases from November 1 to December 24, 2026, electronics can be returned until January 24, 2027 and Apple, Beats and mobile phones until January 8, 2027. Target Circle Card refunds take up to 2 days after approval, other cards up to 5 days; mailed returns take 7 to 10 more business days to be approved.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "90 days (most unopened items)"
+        },
+        {
+          "label": "Return window: Target brands",
+          "value": "1 year with receipt"
+        },
+        {
+          "label": "Return window: electronics",
+          "value": "30 days"
+        },
+        {
+          "label": "Return window: Apple and Beats",
+          "value": "14 days"
+        },
+        {
+          "label": "Holiday deadline: electronics",
+          "value": "Jan 24 2027 (bought Nov 1 – Dec 24 2026)"
+        },
+        {
+          "label": "Holiday deadline: Apple and Beats",
+          "value": "Jan 8 2027 (bought Nov 1 – Dec 24 2026)"
+        },
+        {
+          "label": "Start point",
+          "value": "Target.com/returns or the Target app"
+        },
+        {
+          "label": "Refund time: Target Circle Card",
+          "value": "Up to 2 days after approval"
+        },
+        {
+          "label": "Refund time: other cards",
+          "value": "Up to 5 days after approval"
+        },
+        {
+          "label": "Refund time: return by mail",
+          "value": "7–10 more business days for approval"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel an order",
+      "path": "online",
+      "url": "https://www.target.com/help/article/000063898",
+      "note": "Open the order in the Target app or on Target.com and select Cancel items or Request cancellation. The option only shows for items that have not yet processed for shipping. Target emails the result. After that point the customer can refuse the delivery or return the order.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Item not yet processed for shipping"
+        },
+        {
+          "label": "App",
+          "value": "Purchases > order > Cancel items"
+        },
+        {
+          "label": "Web",
+          "value": "Orders > item > Request cancellation"
+        },
+        {
+          "label": "Fee",
+          "value": "None (temporary card hold possible)"
+        },
+        {
+          "label": "Acknowledgement",
+          "value": "Email with the cancellation status"
+        },
+        {
+          "label": "If stuck",
+          "value": "Refuse the delivery or return the order"
+        }
+      ],
+      "sources": [
+        "s13"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report a missing or damaged item",
+      "path": "mixed",
+      "url": "https://www.target.com/help/articles/orders-purchases/order-issues",
+      "note": "Open the order and select Fix an issue, which only shows for eligible items, then follow the prompts for a refund or replacement. Replacements ship free, subject to availability. Damaged items can also go back to a store with a valid receipt or by mail. For other cases Target gives 800-591-3869.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Items that show \"Fix an issue\""
+        },
+        {
+          "label": "Start point",
+          "value": "Order > Fix an issue"
+        },
+        {
+          "label": "Outcome",
+          "value": "Refund or free replacement"
+        },
+        {
+          "label": "Damaged items",
+          "value": "Store return with receipt or return by mail"
+        },
+        {
+          "label": "Phone",
+          "value": "800-591-3869"
+        }
+      ],
+      "sources": [
+        "s14",
+        "s2"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel Target Circle 360",
+      "path": "online",
+      "url": "https://www.target.com/help/article/000211153",
+      "note": "Target says to cancel a Target Circle 360 membership in the Membership section of the Target account. Opting out of the free Target Circle program does not cancel Target Circle 360 or a Target Circle Card.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Target account > Membership"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Leaving Target Circle does not cancel Circle 360"
+        },
+        {
+          "label": "Free trial",
+          "value": "14 days"
+        },
+        {
+          "label": "Phone",
+          "value": "800-591-3869"
+        }
+      ],
+      "sources": [
+        "s15",
+        "s16",
+        "s3"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://www.target.com/help/contact-us/store-experience",
+      "note": "Target's store experience page offers chat and 800-440-0680, and its order page offers chat and 800-591-3869. The pages read list no separate complaints form or address.",
+      "specs": [
+        {
+          "label": "Phone: stores",
+          "value": "800-440-0680"
+        },
+        {
+          "label": "Phone: Target.com orders",
+          "value": "800-591-3869"
+        },
+        {
+          "label": "Relay service",
+          "value": "711"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s2"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Target describes its chat as a conversation with a team member. AI tools named by Target and OpenAI help service-center staff and answer some customer questions, and Target's app and site also have an AI shopping assistant.",
+    "statements": [
+      {
+        "date": "2025-10",
+        "text": "Target began a beta of Ask Target, an AI assistant on its website and app that finds and compares products and checks stock. Adweek reported that it does not shop on a customer's behalf.",
+        "sources": [
+          "s17"
+        ]
+      },
+      {
+        "date": "2025-11-19",
+        "text": "OpenAI and Target said Agent Assist helps service-center staff with price matches, returns and other issues, and that Guest Assist helps customers resolve questions, with personal support when needed.",
+        "sources": [
+          "s9"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI General Merchandise Retailers 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s18"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s18"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact & Help",
+      "url": "https://corporate.target.com/about/contact-help",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Contact Us: Target.com order experience",
+      "url": "https://www.target.com/help/contact-us/target-com-order-experience",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Contact Us: Target Circle 360",
+      "url": "https://www.target.com/help/contact-us/target-circle-360",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Target Recalls Cat & Jack Children's Sandals (July 16, 2026)",
+      "url": "https://www.cpsc.gov/Recalls/2026/Target-Recalls-Cat-Jack-Childrens-Sandals-Due-to-Risk-of-Serious-Injury-or-Death-from-Choking-Hazard",
+      "publisher": "US Consumer Product Safety Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Contact Us: Store experience",
+      "url": "https://www.target.com/help/contact-us/store-experience",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Contact Us: Target Circle Card",
+      "url": "https://www.target.com/help/contact-us/target-circle-card",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Contact Us: Target GiftCard",
+      "url": "https://www.target.com/help/contact-us/target-giftcard",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How do I use Target Chat?",
+      "url": "https://www.target.com/help/article/000062739",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "OpenAI and Target launch the Target app in ChatGPT",
+      "url": "https://openai.com/index/target-partnership/",
+      "publisher": "OpenAI",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Target Return Policy",
+      "url": "https://www.target.com/returns",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Returns",
+      "url": "https://www.target.com/help/articles/returns-exchanges/returns",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Holiday help FAQs",
+      "url": "https://www.target.com/help/articles/holiday-help/holiday-help-faqs",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "How do I cancel an item from my Target order?",
+      "url": "https://www.target.com/help/article/000063898",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Order issues",
+      "url": "https://www.target.com/help/articles/orders-purchases/order-issues",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Target Circle Terms",
+      "url": "https://www.target.com/help/article/000211153",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "About Target Circle 360",
+      "url": "https://www.target.com/help/articles/target-circle/about-target-circle-360",
+      "publisher": "Target",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Target's New AI Assistant Is Just For Browsing, For Now",
+      "url": "https://www.adweek.com/commerce/targets-new-ai-assistant-is-just-for-browsing-for-now/",
+      "publisher": "Adweek",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

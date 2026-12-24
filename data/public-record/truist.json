@@ -1,0 +1,73 @@
+{
+  "slug": "truist",
+  "fetchedAt": "2026-12-24T21:57:10.837Z",
+  "cfpb": {
+    "company": "TRUIST FINANCIAL CORPORATION",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 6041,
+    "timelyRate": 0.999503393477901,
+    "reliefRate": 0.09843249620765211,
+    "monetaryReliefRate": 0.03775493005225013,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 5349
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 360
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 224
+      },
+      {
+        "label": "In progress",
+        "count": 108
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Checking or savings account",
+        "count": 2455
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 1259
+      },
+      {
+        "label": "Debt collection",
+        "count": 558
+      },
+      {
+        "label": "Mortgage",
+        "count": 489
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Managing an account",
+        "count": 1423
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 746
+      },
+      {
+        "label": "Improper use of your report",
+        "count": 393
+      },
+      {
+        "label": "Closing an account",
+        "count": 356
+      },
+      {
+        "label": "Trouble during payment process",
+        "count": 273
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=TRUIST+FINANCIAL+CORPORATION&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

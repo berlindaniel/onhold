@@ -1,0 +1,123 @@
+{
+  "slug": "walmart",
+  "runAt": "2026-12-24T22:02:04.161Z",
+  "pages": [
+    {
+      "url": "https://corporate.walmart.com/about/contact",
+      "finalUrl": "https://corporate.walmart.com/about/contact",
+      "fetchedAt": "2026-12-24T22:02:01.001Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Walmart",
+      "contentHash": "f7e07f4b3e3a5c31",
+      "phones": [
+        {
+          "number": "+18009256278",
+          "display": "800-925-6278",
+          "via": "text",
+          "context": "line chat and more. You may also contact our customer service team at 1-800-925-6278 (1-800-WALMART). Customer support is available in American Sign Langu"
+        },
+        {
+          "number": "+18004386278",
+          "display": "800-438-6278",
+          "via": "text",
+          "context": "ons Email Investor Relations Walmart's transfer agent: Computershare (1-800-438-6278) Request Materials (annual report, proxy statement, 10-K or 10-Q) Sup"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "ir@walmart.com"
+      ],
+      "socials": [
+        "facebook.com/walmart",
+        "instagram.com/walmart",
+        "x.com/WalmartNews"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://corporate.walmart.com/financial-help-center",
+      "finalUrl": "https://corporate.walmart.com/financial-help-center",
+      "fetchedAt": "2026-12-24T22:02:02.399Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Financial Help Center",
+      "contentHash": "1764a9bf829b68d6",
+      "phones": [
+        {
+          "number": "+18667961537",
+          "display": "866-796-1537",
+          "via": "text",
+          "context": ", MoneyCards and gift cards. OnePay CashRewards MasterCard OnePay.com (866) 796-1537 | Available 24/7 OnePay Walmart Spend Card OnePay.com (866)-664-0886"
+        },
+        {
+          "number": "+18666640886",
+          "display": "866-664-0886",
+          "via": "text",
+          "context": "(866) 796-1537 | Available 24/7 OnePay Walmart Spend Card OnePay.com (866)-664-0886 | Available 24/7 Walmart MoneyCard walmartmoneycard.com Customer Serv"
+        },
+        {
+          "number": "+18779374098",
+          "display": "877-937-4098",
+          "via": "text",
+          "context": "ailable 24/7 Walmart MoneyCard walmartmoneycard.com Customer Service: 877-937-4098 Walmart Visa Gift Card walmartgift.com Customer Service: 866-633-9096"
+        },
+        {
+          "number": "+18666339096",
+          "display": "866-633-9096",
+          "via": "text",
+          "context": "877-937-4098 Walmart Visa Gift Card walmartgift.com Customer Service: 866-633-9096 Bluebird American Express Debit Card bluebird.com 866-545-7847 Vanill"
+        },
+        {
+          "number": "+18665457847",
+          "display": "866-545-7847",
+          "via": "text",
+          "context": "rvice: 866-633-9096 Bluebird American Express Debit Card bluebird.com 866-545-7847 Vanilla Visa Gift Card vanillavisa.com 800-571-1376 Sam's Club Credit"
+        },
+        {
+          "number": "+18005711376",
+          "display": "800-571-1376",
+          "via": "text",
+          "context": "Card bluebird.com 866-545-7847 Vanilla Visa Gift Card vanillavisa.com 800-571-1376 Sam's Club Credit Card Sam's Club Credit Card Help #f2f2f2 About News"
+        }
+      ],
+      "hoursMentions": [
+        "(866) 796-1537 | Available 24/7",
+        "(866)-664-0886 | Available 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/walmart",
+        "instagram.com/walmart",
+        "x.com/WalmartNews"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

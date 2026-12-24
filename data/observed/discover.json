@@ -1,0 +1,244 @@
+{
+  "slug": "discover",
+  "runAt": "2026-12-24T22:02:00.772Z",
+  "pages": [
+    {
+      "url": "https://www.discover.com/credit-cards/contact-us/",
+      "finalUrl": "https://www.discover.com/credit-cards/contact-us/",
+      "fetchedAt": "2026-12-24T22:01:54.774Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Discover Credit Cards",
+      "contentHash": "9b943d72c488d2b7",
+      "phones": [
+        {
+          "number": "+18003472683",
+          "display": "800-347-2683",
+          "via": "tel-link",
+          "context": "Call Now"
+        },
+        {
+          "number": "+12248887777",
+          "display": "224-888-7777",
+          "via": "text",
+          "context": "specialists who may not always be available. * Call Now OUTSIDE U.S. 1-224-888-7777 (English/Español) Hearing/Speech Impaired Dial 711 (Relay Service) *C"
+        }
+      ],
+      "hoursMentions": [
+        "Real human customer service 24/7",
+        "Discover has live customer service agents—24/7.",
+        "Certain specialized customer service agents may not be available 24/7.",
+        "Please note, however, that certain specialized agents may not be available 24/7."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/discover",
+        "instagram.com/discover",
+        "x.com/discover"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.discover.com/online-banking/contact-us/",
+      "finalUrl": "https://www.discover.com/online-banking/contact-us/",
+      "fetchedAt": "2026-12-24T22:01:56.330Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Online Banking | Discover",
+      "contentHash": "989ec652563ae890",
+      "phones": [
+        {
+          "number": "+18003477000",
+          "display": "800-347-7000",
+          "via": "tel-link",
+          "context": "Call"
+        },
+        {
+          "number": "+18002909885",
+          "display": "800-290-9885",
+          "via": "tel-link",
+          "context": "1-800-290-9885"
+        },
+        {
+          "number": "+18007677344",
+          "display": "800-767-7344",
+          "via": "tel-link",
+          "context": "1-800-767-7344"
+        },
+        {
+          "number": "+18009831245",
+          "display": "800-983-1245",
+          "via": "tel-link",
+          "context": "1-800-983-1245"
+        },
+        {
+          "number": "+18777371931",
+          "display": "877-737-1931",
+          "via": "tel-link",
+          "context": "1-877-737-1931"
+        },
+        {
+          "number": "+18665987726",
+          "display": "866-598-7726",
+          "via": "tel-link",
+          "context": "1-866-598-7726"
+        },
+        {
+          "number": "+18882048999",
+          "display": "888-204-8999",
+          "via": "tel-link",
+          "context": "1-888-204-8999"
+        },
+        {
+          "number": "+18014513737",
+          "display": "801-451-3737",
+          "via": "tel-link",
+          "context": "1-801-451-3737"
+        },
+        {
+          "number": "+18003477454",
+          "display": "800-347-7454",
+          "via": "json-ld",
+          "context": "ContactPoint: For calls from a TDD/TTY device"
+        },
+        {
+          "number": "+18665155283",
+          "display": "866-515-5283",
+          "via": "json-ld",
+          "context": "ContactPoint: Opening Bank Accounts for Trust"
+        },
+        {
+          "number": "+13023237810",
+          "display": "302-323-7810",
+          "via": "json-ld",
+          "context": "ContactPoint: For calls outside the U.S."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/discover",
+        "x.com/discover"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.discover.com/personal-loans/contact-us/",
+      "finalUrl": "https://www.discover.com/personal-loans/contact-us/",
+      "fetchedAt": "2026-12-24T22:01:57.933Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Discover Personal Loans",
+      "contentHash": "ab504a632baabb56",
+      "phones": [
+        {
+          "number": "+18662481255",
+          "display": "866-248-1255",
+          "via": "tel-link",
+          "context": "1-866-248-1255 Monday - Friday, 8 a.m. - 11 p.m. ET Saturday - Sunday, 9 a.m. - 6 p.m. ET"
+        },
+        {
+          "number": "+18772562632",
+          "display": "877-256-2632",
+          "via": "json-ld",
+          "context": "ContactPoint: Pay by phone"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Friday, 8 a.m.",
+        "Saturday - Sunday, 9 a.m.",
+        "Make payments through our automated voice system 24/7."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/discover",
+        "x.com/Discover"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
+      "finalUrl": "https://www.capitalone.com/help-center/contact-us/feedback/",
+      "fetchedAt": "2026-12-24T22:01:59.346Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Complaints & feedback | Capital One Help Center",
+      "contentHash": "aa061c3757f540f4",
+      "phones": [
+        {
+          "number": "+18443488660",
+          "display": "844-348-8660",
+          "via": "tel-link",
+          "context": "Call Capital One customer support at 1-844-348-8660."
+        },
+        {
+          "number": "+18003472683",
+          "display": "800-347-2683",
+          "via": "tel-link",
+          "context": "Call Discover customer support at 1-800-DISCOVER (1-800-347-2683)."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/capitalone",
+        "instagram.com/capitalone",
+        "x.com/askcapitalone",
+        "x.com/capitalone"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

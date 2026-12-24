@@ -1,0 +1,191 @@
+{
+  "slug": "td-bank",
+  "runAt": "2026-12-24T22:02:52.623Z",
+  "pages": [
+    {
+      "url": "https://www.td.com/us/en/personal-banking/contact-us",
+      "finalUrl": "https://www.td.com/us/en/personal-banking/contact-us",
+      "fetchedAt": "2026-12-24T22:02:48.336Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "TD Bank Contact Us - Customer Service & Product Help Phone Numbers",
+      "contentHash": "5798b94d61e0454c",
+      "phones": [
+        {
+          "number": "+18887519000",
+          "display": "888-751-9000",
+          "via": "tel-link",
+          "context": "1-888-751-9000 1-888-751-9000"
+        },
+        {
+          "number": "+18885618861",
+          "display": "888-561-8861",
+          "via": "tel-link",
+          "context": "1-888-561-8861 1-888-561-8861"
+        },
+        {
+          "number": "+18663254516",
+          "display": "866-325-4516",
+          "via": "tel-link",
+          "context": "1-866-325-4516 1-866-325-4516"
+        },
+        {
+          "number": "+18777002913",
+          "display": "877-700-2913",
+          "via": "tel-link",
+          "context": "1-877-700-2913 1-877-700-2913"
+        },
+        {
+          "number": "+18007422651",
+          "display": "800-742-2651",
+          "via": "tel-link",
+          "context": "1-800-742-2651, option 3 1-800-742-2651, option 3"
+        },
+        {
+          "number": "+18773004020",
+          "display": "877-300-4020",
+          "via": "tel-link",
+          "context": "1-877-300-4020 1-877-300-4020"
+        },
+        {
+          "number": "+18008156849",
+          "display": "800-815-6849",
+          "via": "tel-link",
+          "context": "1-800-815-6849 1-800-815-6849"
+        },
+        {
+          "number": "+18662351248",
+          "display": "866-235-1248",
+          "via": "tel-link",
+          "context": "1-866-235-1248 1-866-235-1248"
+        }
+      ],
+      "hoursMentions": [
+        "Or call customer support, available 24/7",
+        "Our 24/7 cross-border banking support line can answer your questions"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/TDBank",
+        "instagram.com/TDBank_US",
+        "x.com/TDBank_US"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.td.com/us/en/personal-banking/security-center",
+      "finalUrl": "https://www.td.com/us/en/personal-banking/security-center",
+      "fetchedAt": "2026-12-24T22:02:49.440Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Security Center: Privacy & Identity Theft Protection | TD Bank",
+      "contentHash": "0ccdd340a2efcd90",
+      "phones": [
+        {
+          "number": "+18887519000",
+          "display": "888-751-9000",
+          "via": "tel-link",
+          "context": "TD Bank ATM/Visa® Debit Card 1-888-751-9000, available 24/7"
+        },
+        {
+          "number": "+18885618861",
+          "display": "888-561-8861",
+          "via": "tel-link",
+          "context": "TD Bank Visa Credit Card 1-888-561-8861, available 24/7"
+        },
+        {
+          "number": "+18008938554",
+          "display": "800-893-8554",
+          "via": "tel-link",
+          "context": "1-800-893-8554"
+        }
+      ],
+      "hoursMentions": [
+        "TD Bank ATM/Visa® Debit Card 1-888-751-9000, available 24/7",
+        "TD Bank Visa Credit Card 1-888-561-8861, available 24/7",
+        "Or you can report fraud by calling 1-800-893-8554, available 24/7",
+        "Call 24/7 Customer Service at 1-888-751-9000 to enroll."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/TDBank",
+        "instagram.com/TDBank_US",
+        "x.com/TDBank_US"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.td.com/us/en/personal-banking/universal-footer/accessibility",
+      "finalUrl": "https://www.td.com/us/en/personal-banking/universal-footer/accessibility",
+      "fetchedAt": "2026-12-24T22:02:50.986Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessibility at TD Bank",
+      "contentHash": "d229784d5430cef7",
+      "phones": [
+        {
+          "number": "+18662513552",
+          "display": "866-251-3552",
+          "via": "tel-link",
+          "context": "1-866-251-3552"
+        },
+        {
+          "number": "+18887519000",
+          "display": "888-751-9000",
+          "via": "tel-link",
+          "context": "Bank by phone: Call 1-888-751-9000 to access your account information and conduct transactions 24/7 with this easy-to-follow automated system available in English and Spanish."
+        }
+      ],
+      "hoursMentions": [
+        "Bank by phone: Call 1-888-751-9000 to access your account information and conduct transactions 24/7 with this easy-to-follow automated system available in English and Spanish.",
+        "Live customer service: Help is available 24/7 at 1-888-751-9000 in English and Spanish."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/TDBank",
+        "instagram.com/TDBank_US",
+        "x.com/TDBank_US"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

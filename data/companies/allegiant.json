@@ -1,0 +1,235 @@
+{
+  "slug": "allegiant",
+  "name": "Allegiant Air",
+  "shortName": "Allegiant",
+  "industry": "airline",
+  "domain": "allegiantair.com",
+  "hq": "Las Vegas, NV",
+  "seeds": [
+    "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Launches-Travel-with-Confidence-Policy-Offering-Flexible-Travel-Options-to-Remove-Uncertainty-from-Travel-Planning/default.aspx",
+    "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Completes-Acquisition-of-Sun-Country-Airlines-Creating-the-Leading-Leisure-Focused-U-S--Airline/default.aspx",
+    "https://bishopairport.org/flights/flights-overview/airlines-and-reservations/allegiant"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": "Allegiant Air"
+  },
+  "summary": "Allegiant says customers can reach its Customer Care team by phone, chat, text or email, and points to the contact page on allegiantair.com for details. It bought Sun Country Airlines in 2026; each airline still handles its own reservations and customer service.",
+  "coverageNote": "Allegiantair.com could not be read by our tools, so this page rests on Allegiant press releases, federal records and the websites of airports it serves. For other contact details, Allegiant points to allegiantair.com/contactus.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-care",
+      "label": "Customer Care and reservations",
+      "number": "+17025058888",
+      "display": "702-505-8888",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Reservations",
+        "Customer service"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Allegiant's own contact page could not be read. Three airports that Allegiant serves list this number; Bishop International Airport gives the 24/7 hours.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s5",
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.allegiantair.com/contactus",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Los_Angeles",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "open": "05:00",
+          "close": "18:00"
+        }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "A March 2026 Allegiant press release lists chat among the ways to reach Customer Care. Bishop International Airport says live chat runs Monday to Friday, 5 a.m. to 6 p.m. Pacific, from the contact page. No source read says who answers first.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text messaging",
+      "value": null,
+      "url": "https://www.allegiantair.com/contactus",
+      "staffedByPeople": null,
+      "note": "Allegiant lists text among the ways to reach Customer Care and points to this page for the details.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Email to Customer Care",
+      "value": null,
+      "url": "https://www.allegiantair.com/contactus",
+      "staffedByPeople": null,
+      "note": "Allegiant lists email among the ways to reach Customer Care and points to this page for the details.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Customer Relations postal address",
+      "value": "Allegiant Travel Company, ATTN: Customer Relations, PO Box 371477, Las Vegas, NV 89137",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Change a flight",
+      "path": "unknown",
+      "url": "https://www.allegiantair.com/contactus",
+      "note": "Allegiant's standard change rules could not be read. For its limited-time Travel with Confidence policy in March 2026, it told customers to call, chat, text or email Customer Care to adjust an itinerary. Trips booked with Sun Country are managed through Sun Country.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Customer Care by phone or chat or text or email"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Sun Country bookings (contact Sun Country)"
+        },
+        {
+          "label": "Phone",
+          "value": "702-505-8888"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a flight",
+      "path": "unknown",
+      "url": "https://www.allegiantair.com/contactus",
+      "note": "Allegiant's standard cancellation rules could not be read. Under its limited-time Travel with Confidence policy in March 2026, a cancellation with a refund had to be processed by the Customer Care team.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Customer Care by phone or chat or text or email"
+        },
+        {
+          "label": "Phone",
+          "value": "702-505-8888"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "unknown",
+      "url": "https://www.allegiantair.com/contactus",
+      "note": "The Department of Transportation lists allegiantair.com/contactus and a Las Vegas postal address for Allegiant Customer Relations.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "allegiantair.com/contactus"
+        },
+        {
+          "label": "Mail",
+          "value": "PO Box 371477 Las Vegas NV 89137"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "No source we could read describes where automation sits in Allegiant's customer support.",
+    "statements": []
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": {
+      "title": "Allegiant Launches \"Travel with Confidence\" Policy",
+      "url": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Launches-Travel-with-Confidence-Policy-Offering-Flexible-Travel-Options-to-Remove-Uncertainty-from-Travel-Planning/default.aspx",
+      "publisher": "Allegiant Travel Company",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Airline Consumer Contacts",
+      "url": "https://www.transportation.gov/airconsumer/airline-consumer-contacts",
+      "publisher": "U.S. Department of Transportation",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Allegiant Completes Acquisition of Sun Country Airlines",
+      "url": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Completes-Acquisition-of-Sun-Country-Airlines-Creating-the-Leading-Leisure-Focused-U-S--Airline/default.aspx",
+      "publisher": "Allegiant Travel Company",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Allegiant",
+      "url": "https://bishopairport.org/flights/flights-overview/airlines-and-reservations/allegiant",
+      "publisher": "Bishop International Airport",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Airline Information",
+      "url": "https://www.flyoma.com/flight-information/airline-information/",
+      "publisher": "Omaha Airport Authority",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Airlines and Contact Information",
+      "url": "https://www.sfairport.com/flights-travel/airlines-contact-info",
+      "publisher": "Sioux Falls Regional Airport",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "slug": "metro",
+  "runAt": "2026-12-24T22:02:18.430Z",
+  "pages": [
+    {
+      "url": "https://www.metrobyt-mobile.com/contact-us",
+      "finalUrl": "https://www.metrobyt-mobile.com/contact-us",
+      "fetchedAt": "2026-12-24T22:02:12.418Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us: Customer Service & Support | Metro by T-Mobile",
+      "contentHash": "22583a1f5902d57a",
+      "phones": [
+        {
+          "number": "+18334437077",
+          "display": "833-443-7077",
+          "via": "tel-link",
+          "context": "833-443-7077"
+        },
+        {
+          "number": "+18888638768",
+          "display": "888-863-8768",
+          "via": "tel-link",
+          "context": "Join today—call 888-8-METRO-8 or shop online and get free shipping and no activation fees."
+        },
+        {
+          "number": "+18003162075",
+          "display": "800-316-2075",
+          "via": "tel-link",
+          "context": "Call: 1-800-316-2075 Or visit: https://fastclaim.com/metro/"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/metrobytmobile",
+        "instagram.com/metrobytmobile",
+        "x.com/metrobytmobile"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.metrobyt-mobile.com/about/accessibility",
+      "finalUrl": "https://www.metrobyt-mobile.com/about/accessibility",
+      "fetchedAt": "2026-12-24T22:02:13.864Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "View Our Accessibility Policy | Metro by T-Mobile",
+      "contentHash": "ba2446069de1f87d",
+      "phones": [
+        {
+          "number": "+18334437077",
+          "display": "833-443-7077",
+          "via": "tel-link",
+          "context": "833-443-7077"
+        },
+        {
+          "number": "+18888638768",
+          "display": "888-863-8768",
+          "via": "text",
+          "context": "ting the proper rate plan and service activation. Dial 1-888-8metro8 (1-888-863-8768) for Customer Service. Customers should be aware that TTY does not wo"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/metrobytmobile",
+        "instagram.com/metrobytmobile",
+        "x.com/metrobytmobile"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.metrobyt-mobile.com/support",
+      "finalUrl": "https://www.metrobyt-mobile.com/support",
+      "fetchedAt": "2026-12-24T22:02:15.309Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Support Home: Metro by T-Mobile",
+      "contentHash": "0a0d1cf29411f8b0",
+      "phones": [
+        {
+          "number": "+18334437077",
+          "display": "833-443-7077",
+          "via": "tel-link",
+          "context": "833-443-7077"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/metrobytmobile",
+        "instagram.com/metrobytmobile",
+        "x.com/metrobytmobile"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.metrobyt-mobile.com/support/security/how-to-avoid-account-takeover-fraud",
+      "finalUrl": "https://www.metrobyt-mobile.com/support/security/how-to-avoid-account-takeover-fraud",
+      "fetchedAt": "2026-12-24T22:02:16.797Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How Metro by T-Mobile Helps Customers Fight Account Takeover Fraud | Metro by T-Mobile",
+      "contentHash": "ea8d44a5479a27ec",
+      "phones": [
+        {
+          "number": "+18334437077",
+          "display": "833-443-7077",
+          "via": "tel-link",
+          "context": "833-443-7077"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/metrobytmobile",
+        "instagram.com/metrobytmobile",
+        "x.com/metrobytmobile"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

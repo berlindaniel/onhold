@@ -1,20 +1,37 @@
 {
   "slug": "amazon",
-  "runAt": "2026-12-23T05:49:31.960Z",
+  "runAt": "2026-12-24T22:02:56.733Z",
   "pages": [
     {
       "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
       "finalUrl": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
-      "fetchedAt": "2026-12-23T05:49:28.760Z",
+      "fetchedAt": "2026-12-24T22:02:53.685Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How to contact Amazon customer service: A complete guide",
-      "contentHash": "fd1d9fd0755c8d9c",
+      "contentHash": "fb6f21a3281b2e36",
       "phones": [],
       "hoursMentions": [
+        "How to contact Amazon Customer Service 24/7",
+        "Get convenient service, your way, 24/7",
         "You can connect with a friendly Customer Service associate 24/7 to solve any issue, large or small."
       ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Amazon",
+        "instagram.com/amazon",
+        "x.com/amazonnews"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "How do I check my refund status?",
+          "url": "https://www.amazon.com/gp/css/order-history"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -22,21 +39,39 @@
         "callback": false,
         "textSupport": false,
         "tty": false,
-        "community": false
+        "community": true
       },
       "note": null
     },
     {
-      "url": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V",
-      "finalUrl": "https://www.amazon.com/gp/help/customer/display.html?nodeId=GSD587LKW72HKU2V",
-      "fetchedAt": "2026-12-23T05:49:30.353Z",
+      "url": "https://www.aboutamazon.com/news/transportation/delivering-smiles-and-amazon-packages",
+      "finalUrl": "https://www.aboutamazon.com/news/transportation/delivering-smiles-and-amazon-packages",
+      "fetchedAt": "2026-12-24T22:02:54.920Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
-      "title": "Support Options and Customer Service - Amazon Customer Service",
-      "contentHash": "66cb74cc7f5acb45",
-      "phones": [],
-      "hoursMentions": [],
+      "title": "Delivering smiles and Amazon packages",
+      "contentHash": "3661a37afdd5b1fe",
+      "phones": [
+        {
+          "number": "+18882804331",
+          "display": "888-280-4331",
+          "via": "text",
+          "context": "help customers with any matters related to their package delivery at 1 (888) 280-4331 or via chat. We also want to know when a delivery goes right - so we"
+        }
+      ],
+      "hoursMentions": [
+        "Amazon’s customer service is available 24/7 to help customers with any matters related to their package delivery at 1 (888) 280-4331 or via chat."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Amazon",
+        "instagram.com/amazon",
+        "x.com/amazonnews"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -44,7 +79,7 @@
         "callback": false,
         "textSupport": false,
         "tty": false,
-        "community": false
+        "community": true
       },
       "note": null
     }

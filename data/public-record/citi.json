@@ -1,0 +1,73 @@
+{
+  "slug": "citi",
+  "fetchedAt": "2026-12-24T21:56:37.802Z",
+  "cfpb": {
+    "company": "CITIBANK, N.A.",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 25647,
+    "timelyRate": 0.9999610090848832,
+    "reliefRate": 0.44133086000710425,
+    "monetaryReliefRate": 0.20247069503098236,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 14155
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 6052
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 5130
+      },
+      {
+        "label": "In progress",
+        "count": 310
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Credit card",
+        "count": 13577
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 4675
+      },
+      {
+        "label": "Checking or savings account",
+        "count": 4060
+      },
+      {
+        "label": "Debt collection",
+        "count": 2679
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 5354
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 3033
+      },
+      {
+        "label": "Managing an account",
+        "count": 2395
+      },
+      {
+        "label": "Other features, terms, or problems",
+        "count": 1653
+      },
+      {
+        "label": "Fees or interest",
+        "count": 1561
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=CITIBANK%2C+N.A.&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

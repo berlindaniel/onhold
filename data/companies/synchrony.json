@@ -1,0 +1,236 @@
+{
+  "slug": "synchrony",
+  "name": "Synchrony",
+  "shortName": "Synchrony",
+  "industry": "banking",
+  "domain": "synchrony.com",
+  "hq": "Stamford, CT",
+  "seeds": [
+    "https://www.synchrony.com/help/contact-us",
+    "https://www.synchrony.com/banking/contact-synchrony-bank"
+  ],
+  "datasets": { "cfpbCompany": "SYNCHRONY FINANCIAL", "dotCarrier": null },
+  "summary": "Synchrony issues store and co-branded credit cards, each with its own support number, and lists 866-419-4096 for customers unsure where to start. Its savings line has automated service 24/7 and bankers daily, and both cards and savings accounts have chat.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General line (finding the right department)",
+      "number": "+18664194096",
+      "display": "866-419-4096",
+      "vanity": null,
+      "primary": true,
+      "handles": ["Any product, when unsure where to start"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "savings",
+      "label": "Synchrony Bank savings products",
+      "number": "+18662265638",
+      "display": "866-226-5638",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Savings, money market and CD accounts", "Errors on electronic transfers"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "22:00" },
+          { "days": ["sat", "sun"], "open": "08:00", "close": "17:00" }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Synchrony lists a 24/7 automated telephone service on this line, with bankers available during posted hours.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s2", "s1", "s3"]
+    },
+    {
+      "id": "carecredit",
+      "label": "CareCredit credit card",
+      "number": "+18668937864",
+      "display": "866-893-7864",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Existing CareCredit accounts"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "pay-in-4",
+      "label": "Pay Later: Pay in 4",
+      "number": "+18559453576",
+      "display": "855-945-3576",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Pay in 4 loans"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1", "s4"]
+    },
+    {
+      "id": "pay-monthly",
+      "label": "Pay Later: Pay Monthly",
+      "number": "+18443734960",
+      "display": "844-373-4960",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Pay Monthly loans"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1", "s4"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": ["web"],
+    "url": "https://www.synchrony.com/banking/contact-synchrony-bank",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Savings customers start a chat with bankers on the Synchrony Bank contact page. Card customers choose their store or card on Synchrony's contact page, go to that card's site and select the chat icon, or sign in and select Chat Now.",
+    "shortcut": null,
+    "sources": ["s2", "s1"]
+  },
+  "channels": [
+    {
+      "type": "messaging",
+      "label": "Chat for store and co-branded cards",
+      "value": null,
+      "url": "https://www.synchrony.com/help/contact-us",
+      "staffedByPeople": true,
+      "note": "The page describes these steps for chatting with an agent: choose the card partner, select Account access, then use the chat icon on the card's own site.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "messaging",
+      "label": "Secure messages",
+      "value": null,
+      "url": "https://www.synchrony.com/help/contact-us",
+      "staffedByPeople": true,
+      "note": "Sent from Messages after signing in to a card account, or from the Inbox of a savings account. Synchrony asks for at least 3 business days for a representative to reply.",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (savings accounts)",
+      "value": "Synchrony Bank, P.O. Box 669802, Dallas, TX 75266-0955",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s2", "s3"]
+    },
+    {
+      "type": "accessibility",
+      "label": "Accessibility help",
+      "value": "Number on back of card or statement",
+      "url": "https://www.synchrony.com/web-accessibility-statement",
+      "staffedByPeople": null,
+      "note": "For savings accounts, Synchrony asks customers with hearing impairments to call through an operator relay service.",
+      "sources": ["s5", "s2"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.synchrony.com/blog/spending/understanding-your-credit-card-statement",
+      "note": "Synchrony says an error on a card statement can usually be reported by calling the number on the back of the card or signing in to the online account, and that the window to dispute a charge is often up to 60 days from the statement date.",
+      "specs": [
+        { "label": "Deadline", "value": "Often 60 days from statement date" },
+        { "label": "Web", "value": "Online account for the card" },
+        { "label": "Phone", "value": "Number on back of card" }
+      ],
+      "sources": ["s6"]
+    },
+    {
+      "task": "dispute",
+      "label": "Report an error on a savings account transfer",
+      "path": "contact",
+      "url": "https://www.synchrony.com/banking/account-disclosures",
+      "note": "The deposit account agreement asks customers to call 866-226-5638 or write within 60 days of the first statement showing the error. Synchrony decides within 10 business days, or may take up to 45 days with a provisional credit; new accounts, point-of-sale and foreign transactions may take up to 90 days.",
+      "specs": [
+        { "label": "Deadline", "value": "60 days from first statement" },
+        { "label": "Phone", "value": "866-226-5638" },
+        { "label": "Response time", "value": "10 business days" },
+        { "label": "Response time: longer review", "value": "Up to 45 days with provisional credit" },
+        { "label": "Response time: new account or card purchase", "value": "Up to 90 days" }
+      ],
+      "sources": ["s3"]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a CD early",
+      "path": "unknown",
+      "url": "https://www.synchrony.com/banking/account-disclosures",
+      "note": "Early withdrawal costs 90 days of simple interest on terms of 12 months or less, 180 days on terms of more than 12 but less than 48 months, and 365 days on longer terms. There is no penalty in the 10-day grace period after maturity, or on a No Penalty CD after its first 6 days.",
+      "specs": [
+        { "label": "Fee: 12 months or less", "value": "90 days of interest" },
+        { "label": "Fee: over 12 and under 48 months", "value": "180 days of interest" },
+        { "label": "Fee: 48 months or more", "value": "365 days of interest" },
+        { "label": "Window without fee", "value": "10 days after maturity" },
+        { "label": "Exclusion: No Penalty CD", "value": "No fee after first 6 days" }
+      ],
+      "sources": ["s3"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.synchrony.com/help/contact-us",
+      "note": "No separate Synchrony complaint page was found; the contact page lists 866-419-4096 for customers unsure which department to reach. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        { "label": "Phone", "value": "866-419-4096" },
+        { "label": "Escalation: CFPB complaint", "value": "Online or 855-411-2372" },
+        { "label": "CFPB response time", "value": "15 days (most companies)" }
+      ],
+      "sources": ["s1", "s7"]
+    }
+  ],
+  "automation": {
+    "summary": "The savings phone line has an automated service around the clock, with bankers during posted hours. Synchrony introduced a virtual assistant, Sydney, for cardholder chat in 2018; its current contact pages do not name it or say what answers chat first.",
+    "statements": [
+      {
+        "date": "2018-10-22",
+        "text": "Synchrony announced Sydney, an AI virtual assistant that answers cardholders' text-based questions, said more than 20 retailers had deployed it, and said it had reduced live chat volume by more than 50 percent.",
+        "sources": ["s8"]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": { "title": "Synchrony Customer Service: Contact Us", "url": "https://www.synchrony.com/help/contact-us", "publisher": "Synchrony", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "Contact Us: Synchrony Bank Customer Support", "url": "https://www.synchrony.com/banking/contact-synchrony-bank", "publisher": "Synchrony", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "Synchrony Bank Account Agreement and Disclosures", "url": "https://www.synchrony.com/document/account-agreement.pdf", "publisher": "Synchrony", "kind": "company", "checkedAt": "2026-12-24" },
+    "s4": { "title": "What is Synchrony Pay Later?", "url": "https://www.synchrony.com/financing/paylater", "publisher": "Synchrony", "kind": "company", "checkedAt": "2026-12-24" },
+    "s5": { "title": "Accessibility Statement", "url": "https://www.synchrony.com/web-accessibility-statement", "publisher": "Synchrony", "kind": "company", "checkedAt": "2026-12-24" },
+    "s6": { "title": "Understanding Your Credit Card Statement", "url": "https://www.synchrony.com/blog/spending/understanding-your-credit-card-statement", "publisher": "Synchrony", "kind": "company", "checkedAt": "2026-12-24" },
+    "s7": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-24" },
+    "s8": { "title": "Synchrony Harnesses AI to Transform Customer Experience", "url": "https://www.synchrony.com/contenthub/newsroom/synchrony-harnesses-ai-to-transform-customer-experience.html", "publisher": "Synchrony", "kind": "company", "checkedAt": "2026-12-24" }
+  }
+}

@@ -15,7 +15,7 @@
     "dotCarrier": null
   },
   "summary": "T-Mobile publishes one customer service number, staffed daily from 4 a.m. to 9 p.m. Pacific, and points customers to its T-Life app first for 24/7 support and live agent chat. Its cancel page asks customers to call.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "customer-service",
@@ -126,6 +126,7 @@
     "surfaces": [
       "app"
     ],
+    "url": null,
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": {
@@ -149,9 +150,10 @@
     },
     "loginRequired": null,
     "vendor": null,
-    "note": "T-Mobile's contact page says to start with 24/7 support in the T-Life app, and that live agent chat is available in T-Life from 4 a.m. until 12 a.m. Pacific Time. A T-Mobile AI engineering director has described an AI chatbot the company launched.",
+    "note": "T-Mobile's contact page says to start with 24/7 support in the T-Life app, and that live agent chat is available in T-Life from 4 a.m. until 12 a.m. Pacific Time. Its device return page also mentions a chat bubble on the support site. A T-Mobile AI engineering director has described an AI chatbot the company launched.",
     "sources": [
       "s5",
+      "s9",
       "s1"
     ]
   },
@@ -196,6 +198,70 @@
       ],
       "sources": [
         "s6"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a plan",
+      "path": "online",
+      "url": "https://www.t-mobile.com/support/account/add-or-remove-services",
+      "note": "Plans are changed after signing in, in the T-Life app under Account and Change Plan, or on T-Mobile.com under Your plan and Change plan.",
+      "specs": [
+        {"label": "App", "value": "T-Life > Account > Change Plan"},
+        {"label": "Web", "value": "T-Mobile.com > Your plan > Change plan"},
+        {"label": "Sign-in", "value": "Required"}
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return a new device",
+      "path": "mixed",
+      "url": "https://www.t-mobile.com/support/devices/return-a-new-device",
+      "note": "Devices bought in a T-Mobile store can be returned to a store within 14 days; online orders, shipped or picked up in store, within 20 days. T-Mobile says a restocking fee of $25 to $75, based on the full retail price, may apply and refunds may take up to 30 days. For accounts active more than 30 days, a return by mail starts with a call to 1-800-937-8997 or the chat bubble on its site.",
+      "specs": [
+        {"label": "Return window: store purchase", "value": "14 days"},
+        {"label": "Return window: online order", "value": "20 days"},
+        {"label": "Restocking fee", "value": "$25–$75 by device price"},
+        {"label": "In person", "value": "Any T-Mobile store"},
+        {"label": "Phone", "value": "800-937-8997"},
+        {"label": "Refund time", "value": "Up to 30 days"}
+      ],
+      "sources": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a charge on a bill",
+      "path": "contact",
+      "url": "https://www.t-mobile.com/responsibility/legal/terms-and-conditions",
+      "note": "T-Mobile's terms say to contact it first through T-Mobile.com, by calling 888-898-3087 or 611, or by mail to T-Mobile Customer Relations, P.O. Box 37380, Albuquerque, NM 87176-7380. If that does not resolve it, the dispute must be sent in writing within 60 days of first receiving the bill, and disputed charges must still be paid until it is resolved, unless the law says otherwise.",
+      "specs": [
+        {"label": "Phone", "value": "888-898-3087 or 611"},
+        {"label": "Written notice deadline", "value": "60 days from first receiving the bill"},
+        {"label": "Payment during dispute", "value": "Required"}
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Escalate an unresolved dispute",
+      "path": "contact",
+      "url": "https://www.t-mobile.com/responsibility/legal/terms-and-conditions",
+      "note": "T-Mobile's terms say that if a claim is not resolved within 60 days despite good faith efforts, either side may start arbitration or a small claims case. Arbitration starts with a letter to T-Mobile's registered agent and to the American Arbitration Association.",
+      "specs": [
+        {"label": "Condition", "value": "Unresolved after 60 days"},
+        {"label": "Escalation", "value": "Arbitration or small claims court"},
+        {"label": "Arbitration request", "value": "Letter to registered agent and the AAA"}
+      ],
+      "sources": [
+        "s7"
       ]
     }
   ],
@@ -283,14 +349,42 @@
       "url": "https://www.t-mobile.com/contact-us",
       "publisher": "T-Mobile",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s6": {
       "title": "Cancel service support",
       "url": "https://www.t-mobile.com/support/account/cancel-service",
       "publisher": "T-Mobile",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Terms & Conditions",
+      "url": "https://www.t-mobile.com/responsibility/legal/terms-and-conditions",
+      "publisher": "T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Manage your plan, benefits, & services",
+      "url": "https://www.t-mobile.com/support/account/add-or-remove-services",
+      "publisher": "T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "How to return a new device",
+      "url": "https://www.t-mobile.com/support/devices/return-a-new-device",
+      "publisher": "T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Return Policy",
+      "url": "https://www.t-mobile.com/responsibility/legal/return-policy",
+      "publisher": "T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
     }
   }
 }

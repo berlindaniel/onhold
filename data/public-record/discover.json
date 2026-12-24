@@ -1,0 +1,69 @@
+{
+  "slug": "discover",
+  "fetchedAt": "2026-12-24T21:56:45.804Z",
+  "cfpb": {
+    "company": "DISCOVER BANK",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 2469,
+    "timelyRate": 1,
+    "reliefRate": 0.19279060348319157,
+    "monetaryReliefRate": 0.05224787363304982,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 1993
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 347
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 129
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Credit card",
+        "count": 1102
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 911
+      },
+      {
+        "label": "Debt collection",
+        "count": 259
+      },
+      {
+        "label": "Checking or savings account",
+        "count": 129
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Incorrect information on your report",
+        "count": 666
+      },
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 545
+      },
+      {
+        "label": "Problem with a company's investigation into an existing problem",
+        "count": 235
+      },
+      {
+        "label": "Improper use of your report",
+        "count": 161
+      },
+      {
+        "label": "Other features, terms, or problems",
+        "count": 88
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=DISCOVER+BANK&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

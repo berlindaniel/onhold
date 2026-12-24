@@ -1,16 +1,16 @@
 {
   "slug": "capital-one",
-  "runAt": "2026-12-23T05:50:02.691Z",
+  "runAt": "2026-12-24T21:58:46.373Z",
   "pages": [
     {
       "url": "https://www.capitalone.com/help-center/contact-us/",
       "finalUrl": "https://www.capitalone.com/help-center/contact-us/",
-      "fetchedAt": "2026-12-23T05:49:56.813Z",
+      "fetchedAt": "2026-12-24T21:58:38.972Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Call Capital One Customer Service | Capital One Help Center",
-      "contentHash": "eea24797360dbf6a",
+      "contentHash": "45f8fd4b8cea6fc3",
       "phones": [
         {
           "number": "+18773834802",
@@ -38,6 +38,27 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/capitalone",
+        "instagram.com/capitalone",
+        "x.com/askcapitalone",
+        "x.com/capitalone"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Understanding the credit card dispute process",
+          "url": "https://www.capitalone.com/help-center/fraud-disputes/dispute-credit-charge/"
+        },
+        {
+          "task": "dispute",
+          "label": "Filing a credit bureau dispute",
+          "url": "https://www.capitalone.com/help-center/credit-cards/disputing-items-on-your-credit-report/"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -52,12 +73,12 @@
     {
       "url": "https://www.capitalone.com/bank/customer-service/",
       "finalUrl": "https://www.capitalone.com/bank/customer-service/",
-      "fetchedAt": "2026-12-23T05:49:58.258Z",
+      "fetchedAt": "2026-12-24T21:58:40.419Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Bank Customer Service | Capital One",
-      "contentHash": "884d9a12afc6a63e",
+      "contentHash": "214a847c560655db",
       "phones": [
         {
           "number": "+18006552265",
@@ -67,6 +88,16 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/capitalone",
+        "instagram.com/capitalone",
+        "x.com/askcapitalone",
+        "x.com/capitalone"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -81,12 +112,12 @@
     {
       "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
       "finalUrl": "https://www.capitalone.com/help-center/contact-us/feedback/",
-      "fetchedAt": "2026-12-23T05:49:59.728Z",
+      "fetchedAt": "2026-12-24T21:58:41.882Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Complaints & feedback | Capital One Help Center",
-      "contentHash": "58cb21b79b481401",
+      "contentHash": "aa061c3757f540f4",
       "phones": [
         {
           "number": "+18443488660",
@@ -102,6 +133,16 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/capitalone",
+        "instagram.com/capitalone",
+        "x.com/askcapitalone",
+        "x.com/capitalone"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -116,12 +157,12 @@
     {
       "url": "https://www.capitalone.com/accessibility/",
       "finalUrl": "https://www.capitalone.com/accessibility/",
-      "fetchedAt": "2026-12-23T05:50:01.202Z",
+      "fetchedAt": "2026-12-24T21:58:43.353Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Accessibility & Accommodations | Capital One",
-      "contentHash": "73579280f7a851f7",
+      "contentHash": "f8fc2110f49fe6d2",
       "phones": [
         {
           "number": "+18339971234",
@@ -130,10 +171,70 @@
           "context": "24/7 Call Support 1-833-997-1234"
         }
       ],
-      "hoursMentions": [],
+      "hoursMentions": [
+        "24/7 Call Support"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/capitalone",
+        "instagram.com/capitalone",
+        "x.com/askcapitalone",
+        "x.com/capitalone"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.capitalone.com/bank/security-fraud-protection/",
+      "finalUrl": "https://www.capitalone.com/bank/security-fraud-protection/",
+      "fetchedAt": "2026-12-24T21:58:44.921Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Banking Security Features & Fraud Protection | Capital One",
+      "contentHash": "a2e63d56e56b6589",
+      "phones": [
+        {
+          "number": "+18884640727",
+          "display": "888-464-0727",
+          "via": "tel-link",
+          "context": "If a debit card transaction was not made by you or an authorized account user, please call us immediately at 888-464-0727. You can also click on the transaction online and follow the “Report a Problem” link to learn more"
+        },
+        {
+          "number": "+18006552265",
+          "display": "800-655-2265",
+          "via": "tel-link",
+          "context": "As a Capital One customer, you get a wide range of fraud protection features to help you bank online with confidence—including real-time alerts, debit card protection and more. You can also call us at 800-655-2265 if you"
+        }
+      ],
+      "hoursMentions": [
+        "Automated services are available 24 hours a day, 7 days a week.",
+        "Customer Service Bankers are available Sunday-Saturday 8 a.m.-11 p.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/capitalone",
+        "instagram.com/capitalone",
+        "x.com/askcapitalone",
+        "x.com/capitalone"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
         "virtualAssistant": false,
         "callback": false,
         "textSupport": false,

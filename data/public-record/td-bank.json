@@ -1,0 +1,73 @@
+{
+  "slug": "td-bank",
+  "fetchedAt": "2026-12-24T21:57:04.773Z",
+  "cfpb": {
+    "company": "TD BANK US HOLDING COMPANY",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 6479,
+    "timelyRate": 1,
+    "reliefRate": 0.24712460063897765,
+    "monetaryReliefRate": 0.11980830670926518,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 4713
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 797
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 750
+      },
+      {
+        "label": "In progress",
+        "count": 219
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Checking or savings account",
+        "count": 1665
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 1636
+      },
+      {
+        "label": "Credit card",
+        "count": 1506
+      },
+      {
+        "label": "Debt collection",
+        "count": 923
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Incorrect information on your report",
+        "count": 1142
+      },
+      {
+        "label": "Managing an account",
+        "count": 987
+      },
+      {
+        "label": "Problem with a company's investigation into an existing problem",
+        "count": 458
+      },
+      {
+        "label": "Took or threatened to take negative or legal action",
+        "count": 436
+      },
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 410
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=TD+BANK+US+HOLDING+COMPANY&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

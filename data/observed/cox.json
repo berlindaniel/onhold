@@ -1,0 +1,122 @@
+{
+  "slug": "cox",
+  "runAt": "2026-12-24T22:02:42.417Z",
+  "pages": [
+    {
+      "url": "https://forums.cox.com/conversations/internet/connectivity/6af25be7a536d19d2e1e6267",
+      "finalUrl": "https://forums.cox.com/conversations/internet/connectivity/6af25be7a536d19d2e1e6267",
+      "fetchedAt": "2026-12-24T22:02:36.116Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "‎Connectivity | Cox Community",
+      "contentHash": "a6597b7eb90b414f",
+      "phones": [
+        {
+          "number": "+18002343993",
+          "display": "800-234-3993",
+          "via": "text",
+          "context": "ing issues and I will be glad to help. Please contact us via phone at 1-800-234-3993 or → Chat with us instantly at spectrum.net/Chat → Send a message for"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sprinklr",
+          "evidence": "n href=\"https://prod-care-community-cdn.sprinklr.com/community/vendor.bddf0a243b7725e992f0.j"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://forums.cox.com/conversations/phone/cox-landline-service/6ac70fdcbd498340fe4e91d5",
+      "finalUrl": "https://forums.cox.com/conversations/phone/cox-landline-service/6ac70fdcbd498340fe4e91d5",
+      "fetchedAt": "2026-12-24T22:02:37.652Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "‎Cox landline service | Cox Community",
+      "contentHash": "79ce07eb5fad8508",
+      "phones": [
+        {
+          "number": "+18002343993",
+          "display": "800-234-3993",
+          "via": "text",
+          "context": "p in any way I can. To get assistance, please contact us via phone at 1-800-234-3993 or via Facebook/X using @GetSpectrum. Thanks, -Lisa 1 1 I ingridmel18"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sprinklr",
+          "evidence": "n href=\"https://prod-care-community-cdn.sprinklr.com/community/vendor.bddf0a243b7725e992f0.j"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.cox.com/residential-shop/limited-accessibility.html",
+      "finalUrl": "https://www.cox.com/residential-shop/limited-accessibility.html",
+      "fetchedAt": "2026-12-24T22:02:39.783Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Limited Accessibility - Residential Shop",
+      "contentHash": "b8a9a873838d986a",
+      "phones": [
+        {
+          "number": "+18446015898",
+          "display": "844-601-5898",
+          "via": "text",
+          "context": ", see Account Types. If you need assistance, please give us a call at 1-844-601-5898. My Account Shop Internet Cox Mobile TV Smart Home Home Phone / Landl"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/coxcommunications",
+        "instagram.com/coxcommunications",
+        "x.com/CoxComm"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

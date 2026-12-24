@@ -1,11 +1,11 @@
 {
   "slug": "united",
-  "runAt": "2026-12-23T05:50:34.264Z",
+  "runAt": "2026-12-24T22:02:01.679Z",
   "pages": [
     {
       "url": "https://www.united.com/en/us/contact",
       "finalUrl": "https://www.united.com/en/us/contact",
-      "fetchedAt": "2026-12-23T05:50:29.926Z",
+      "fetchedAt": "2026-12-24T22:01:54.783Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -13,6 +13,11 @@
       "contentHash": "e3b0c44298fc1c14",
       "phones": [],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -25,31 +30,56 @@
       "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
     },
     {
-      "url": "https://www.united.com/en/us/fly/text-messaging.html",
-      "finalUrl": "https://www.united.com/en/us/fly/text-messaging.html",
-      "fetchedAt": "2026-12-23T05:50:31.308Z",
+      "url": "https://cloud.enews.united.com/text-messaging-terms.html",
+      "finalUrl": "https://cloud.enews.united.com/text-messaging-terms.html",
+      "fetchedAt": "2026-12-24T22:01:57.947Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
-      "title": null,
-      "contentHash": "e3b0c44298fc1c14",
-      "phones": [],
+      "title": "Text Messaging | United Airlines",
+      "contentHash": "6cabdaadc7b67199",
+      "phones": [
+        {
+          "number": "+18008648331",
+          "display": "800-864-8331",
+          "via": "text",
+          "context": "text \"HELP\" to 71529 from your mobile device or call 1-800-UNITED-1 (1-800-864-8331). Flight status notification service Our flight status notification s"
+        }
+      ],
       "hoursMentions": [],
-      "chatVendors": [],
+      "emails": [
+        "media@united.com"
+      ],
+      "socials": [],
+      "textCodes": [
+        "26266",
+        "71529"
+      ],
+      "taskLinks": [],
+      "options": [
+        "Reply ‘Y’ or ‘Yes’ to complete the opt-in.",
+        "Help: For additional information, reply \"HELP\" from your mobile device or call your local reservations office."
+      ],
+      "chatVendors": [
+        {
+          "vendor": "LivePerson",
+          "evidence": "nc=\"\" id=\"lp-ui-framework\" src=\"https://lpcdn.lpsnmedia.net/le_unified_window/10.28.2.0-release_558"
+        }
+      ],
       "signals": {
         "liveChat": false,
         "virtualAssistant": false,
         "callback": false,
-        "textSupport": false,
+        "textSupport": true,
         "tty": false,
-        "community": false
+        "community": true
       },
-      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+      "note": null
     },
     {
       "url": "https://www.united.com/en/us/baggage/bag-help/",
       "finalUrl": "https://www.united.com/en/us/baggage/bag-help/",
-      "fetchedAt": "2026-12-23T05:50:32.723Z",
+      "fetchedAt": "2026-12-24T22:01:59.853Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -57,6 +87,11 @@
       "contentHash": "e3b0c44298fc1c14",
       "phones": [],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,

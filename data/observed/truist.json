@@ -1,0 +1,254 @@
+{
+  "slug": "truist",
+  "runAt": "2026-12-24T22:02:31.432Z",
+  "pages": [
+    {
+      "url": "https://www.truist.com/contact",
+      "finalUrl": "https://www.truist.com/contact",
+      "fetchedAt": "2026-12-24T22:02:26.987Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Truist Bank Customer Service & Contact Numbers",
+      "contentHash": "24e59c0960a8905b",
+      "phones": [
+        {
+          "number": "+18444878478",
+          "display": "844-487-8478",
+          "via": "tel-link",
+          "context": "If you have an immediate need, dial 844-4TRUIST (844-487-8478) for domestic calls or +1-910-914-8250 when outside the U.S. To report fraud, 24/7, select option 1. Truist teammates can be reached during the following hour"
+        },
+        {
+          "number": "+19109148250",
+          "display": "910-914-8250",
+          "via": "tel-link",
+          "context": "If you have an immediate need, dial 844-4TRUIST (844-487-8478) for domestic calls or +1-910-914-8250 when outside the U.S. To report fraud, 24/7, select option 1. Truist teammates can be reached during the following hour"
+        },
+        {
+          "number": "+18006347928",
+          "display": "800-634-7928",
+          "via": "tel-link",
+          "context": "Auto loans 844-4TRUIST (844-487-8478) Loans 844-4TRUIST (844-487-8478) Apply for a mortgage 800-634-7928 Mon - Fri, 8 am - 8 pm ET Sat: 9 am - 3 pm Speak with a mortgage professional 855-445-0999 Manage existing mortgage"
+        },
+        {
+          "number": "+18554450999",
+          "display": "855-445-0999",
+          "via": "tel-link",
+          "context": "Auto loans 844-4TRUIST (844-487-8478) Loans 844-4TRUIST (844-487-8478) Apply for a mortgage 800-634-7928 Mon - Fri, 8 am - 8 pm ET Sat: 9 am - 3 pm Speak with a mortgage professional 855-445-0999 Manage existing mortgage"
+        },
+        {
+          "number": "+18552574040",
+          "display": "855-257-4040",
+          "via": "tel-link",
+          "context": "Auto loans 844-4TRUIST (844-487-8478) Loans 844-4TRUIST (844-487-8478) Apply for a mortgage 800-634-7928 Mon - Fri, 8 am - 8 pm ET Sat: 9 am - 3 pm Speak with a mortgage professional 855-445-0999 Manage existing mortgage"
+        },
+        {
+          "number": "+18778929761",
+          "display": "877-892-9761",
+          "via": "tel-link",
+          "context": "Premier care center 877-892-9761 Truist trade 800-694-4284"
+        },
+        {
+          "number": "+18006944284",
+          "display": "800-694-4284",
+          "via": "tel-link",
+          "context": "Premier care center 877-892-9761 Truist trade 800-694-4284"
+        },
+        {
+          "number": "+18002955744",
+          "display": "800-295-5744",
+          "via": "tel-link",
+          "context": "If your mortgage originated with SunTrust, contact (800) 634-7928. If your mortgage originated with BB&T, contact (800) 295-5744."
+        },
+        {
+          "number": "+18778385287",
+          "display": "877-838-5287",
+          "via": "tel-link",
+          "context": "877-838-5287."
+        },
+        {
+          "number": "+18005596134",
+          "display": "800-559-6134",
+          "via": "tel-link",
+          "context": "800-559-6134"
+        },
+        {
+          "number": "+19809858303",
+          "display": "980-985-8303",
+          "via": "json-ld",
+          "context": "BankOrCreditUnion,Corporation: Truist Bank Headquarters"
+        },
+        {
+          "number": "+18882286654",
+          "display": "888-228-6654",
+          "via": "text",
+          "context": "ter for online banking. Need help with online or mobile banking? Call 888-228-6654. <p>How do I order checks?</p> Personal Check Orders For First-time C"
+        }
+      ],
+      "hoursMentions": [
+        "To report fraud, 24/7, select option 1.",
+        "Monday through Friday – 8 AM to 8 PM EST",
+        "Saturday – 8 AM to 5 PM EST",
+        "To report fraud (24/7 support)",
+        "800-634-7928 Mon - Fri, 8 am - 8 pm ET Sat: 9 am - 3 pm"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.truist.com/fraud-and-security/report-fraud",
+      "finalUrl": "https://www.truist.com/fraud-and-security/report-fraud",
+      "fetchedAt": "2026-12-24T22:02:28.444Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to Report Fraudulent and Suspicious Activity | Truist",
+      "contentHash": "cc9141cb2c457058",
+      "phones": [
+        {
+          "number": "+18444878478",
+          "display": "844-487-8478",
+          "via": "tel-link",
+          "context": "For all claim types, call us: 844-4TRUIST (844-487-8478)"
+        },
+        {
+          "number": "+18004485493",
+          "display": "800-448-5493",
+          "via": "tel-link",
+          "context": "For ACH and wire claims, status updates are typically available the next business day. Call 800-448-5493 (options 3, 3, 3; Mon-Fri, 7 a.m. - 7 p.m. ET)."
+        },
+        {
+          "number": "+18664729786",
+          "display": "866-472-9786",
+          "via": "tel-link",
+          "context": "For all other products, call 866-472-9786."
+        },
+        {
+          "number": "+18668024955",
+          "display": "866-802-4955",
+          "via": "tel-link",
+          "context": "A claim agent will contact you in the event additional information is required when reviewing the claim. However, you are welcome to contact the Truist Enterprise Fraud Management team to inquire on the status of your cl"
+        },
+        {
+          "number": "+19809858303",
+          "display": "980-985-8303",
+          "via": "json-ld",
+          "context": "BankOrCreditUnion,Corporation: Truist Bank Headquarters"
+        }
+      ],
+      "hoursMentions": [
+        "Call 800-448-5493 (options 3, 3, 3; Mon-Fri, 7 a.m."
+      ],
+      "emails": [
+        "emailabuse@truist.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Dispute Tracker",
+          "url": "https://bank.truist.com/redirect?tkn1=DISPUTETRACKER"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.truist.com/contact/products-and-services-directory",
+      "finalUrl": "https://www.truist.com/contact/products-and-services-directory",
+      "fetchedAt": "2026-12-24T22:02:29.928Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Product & Service Directory: Customer Service Contact Info | Truist",
+      "contentHash": "149b712c41c213c0",
+      "phones": [
+        {
+          "number": "+18444878478",
+          "display": "844-487-8478",
+          "via": "tel-link",
+          "context": "844-4TRUIST (844-487-8478)"
+        },
+        {
+          "number": "+19809858303",
+          "display": "980-985-8303",
+          "via": "json-ld",
+          "context": "BankOrCreditUnion,Corporation: Truist Bank Headquarters"
+        },
+        {
+          "number": "+19109148250",
+          "display": "910-914-8250",
+          "via": "text",
+          "context": "UIST (844-487-8478) select option 1, then option 4. Outside the U.S.: +1-910-914-8250 Not Applicable Outside the US +1-910-914-8250 Not Applicable Online a"
+        },
+        {
+          "number": "+18882286654",
+          "display": "888-228-6654",
+          "via": "text",
+          "context": "tside the US +1-910-914-8250 Not Applicable Online and mobile banking 888-228-6654 Not Applicable Personal checking accounts 844-4TRUIST (844-487-8478)"
+        },
+        {
+          "number": "+18006347928",
+          "display": "800-634-7928",
+          "via": "text",
+          "context": "Applicable Loans 844-4TRUIST (844-487-8478) Not Applicable Mortgages 800-634-7928 Mon - Fri, 8 am - 8 pm ET Sat: 9 am - 3 pm Not Applicable Insurance –"
+        },
+        {
+          "number": "+18662382420",
+          "display": "866-238-2420",
+          "via": "text",
+          "context": "78) Delta SkyMiles® Business Debit Card 844-4TRUIST Merchant Services 866-238-2420 (sales) 877-672-4228 (client support) Truist Equipment Finance 844-4T"
+        },
+        {
+          "number": "+18776724228",
+          "display": "877-672-4228",
+          "via": "text",
+          "context": "usiness Debit Card 844-4TRUIST Merchant Services 866-238-2420 (sales) 877-672-4228 (client support) Truist Equipment Finance 844-4TRUIST (844-487-8478)"
+        }
+      ],
+      "hoursMentions": [
+        "To report fraud (24/7 support)",
+        "Mon - Fri, 8 am - 8 pm ET",
+        "Sat: 9 am - 3 pm"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

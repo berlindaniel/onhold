@@ -1,0 +1,209 @@
+{
+  "slug": "synchrony",
+  "runAt": "2026-12-24T22:02:53.346Z",
+  "pages": [
+    {
+      "url": "https://www.synchrony.com/help/contact-us",
+      "finalUrl": "https://www.synchrony.com/help/contact-us",
+      "fetchedAt": "2026-12-24T22:02:50.266Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Synchrony Customer Service: Contact Us",
+      "contentHash": "506f31bc6a0dfb62",
+      "phones": [
+        {
+          "number": "+18664194096",
+          "display": "866-419-4096",
+          "via": "tel-link",
+          "context": "If you can’t find the right department below, check out our FAQs or give us a call: 1-866-419-4096"
+        },
+        {
+          "number": "+18668937864",
+          "display": "866-893-7864",
+          "via": "tel-link",
+          "context": "Manage Your Account: 1-866-893-7864"
+        },
+        {
+          "number": "+18006770718",
+          "display": "800-677-0718",
+          "via": "tel-link",
+          "context": "Apply for an Account*: 1-800-677-0718"
+        },
+        {
+          "number": "+18662265638",
+          "display": "866-226-5638",
+          "via": "tel-link",
+          "context": "To manage an existing account or open a new account, please call Synchrony Bank at: 1-866-226-5638"
+        },
+        {
+          "number": "+18559453576",
+          "display": "855-945-3576",
+          "via": "tel-link",
+          "context": "For Pay in 4: 1-855-945-3576"
+        },
+        {
+          "number": "+18443734960",
+          "display": "844-373-4960",
+          "via": "tel-link",
+          "context": "For Pay in Monthly: 1-844-373-4960"
+        },
+        {
+          "number": "+18662209432",
+          "display": "866-220-9432",
+          "via": "tel-link",
+          "context": "Contact us: 1-866-220-9432"
+        },
+        {
+          "number": "+18003331082",
+          "display": "800-333-1082",
+          "via": "tel-link",
+          "context": "1-800-333-1082"
+        },
+        {
+          "number": "+18668380655",
+          "display": "866-838-0655",
+          "via": "tel-link",
+          "context": "1-866-838-0655"
+        },
+        {
+          "number": "+18008599975",
+          "display": "800-859-9975",
+          "via": "tel-link",
+          "context": "1-800-859-9975"
+        },
+        {
+          "number": "+18003003046",
+          "display": "800-300-3046",
+          "via": "tel-link",
+          "context": "1-800-300-3046"
+        },
+        {
+          "number": "+18667961609",
+          "display": "866-796-1609",
+          "via": "tel-link",
+          "context": "MyLowe's Pro Rewards American Express® Card: 1-866-796-1609"
+        },
+        {
+          "number": "+18004441408",
+          "display": "800-444-1408",
+          "via": "tel-link",
+          "context": "MyLowe's Pro Rewards Credit Card: 1-800-444-1408"
+        },
+        {
+          "number": "+18662327443",
+          "display": "866-232-7443",
+          "via": "tel-link",
+          "context": "Lowe's Commercial Account Credit Card: 1-866-232-7443"
+        },
+        {
+          "number": "+18556599789",
+          "display": "855-659-9789",
+          "via": "tel-link",
+          "context": "Phillips 66® - Conoco® - 76® Commercial Credit Card Account: 1-855-659-9789"
+        },
+        {
+          "number": "+18003626196",
+          "display": "800-362-6196",
+          "via": "tel-link",
+          "context": "Direct Credit: 1-800-362-6196"
+        },
+        {
+          "number": "+18662202760",
+          "display": "866-220-2760",
+          "via": "tel-link",
+          "context": "Business Mastercard: 1-866-220-2760"
+        },
+        {
+          "number": "+18002035764",
+          "display": "800-203-5764",
+          "via": "tel-link",
+          "context": "Business Credit Card: 1-800-203-5764"
+        },
+        {
+          "number": "+18776277925",
+          "display": "877-627-7925",
+          "via": "tel-link",
+          "context": "The Toro Company Commercial Credit Card Services: 1-877-627-7925"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Saturday: 8AM-12AM ET",
+        "Sunday: 11AM-9PM ET",
+        "Monday - Friday: 8AM-8PM ET",
+        "Monday - Friday: 8AM-12AM ET",
+        "Saturday: 10AM-6PM ET",
+        "Monday - Friday: 10AM-7PM ET"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/synchronyfinancial",
+        "instagram.com/synchrony"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.synchrony.com/banking/contact-synchrony-bank",
+      "finalUrl": "https://www.synchrony.com/banking/contact-synchrony-bank",
+      "fetchedAt": "2026-12-24T22:02:51.640Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Synchrony Bank Customer Support",
+      "contentHash": "b070b5fbd4176d38",
+      "phones": [
+        {
+          "number": "+18662265638",
+          "display": "866-226-5638",
+          "via": "tel-link",
+          "context": "1-866-226-5638 For hearing impaired service, please use an operator relay service to call. For international customers: 937-534-3624"
+        },
+        {
+          "number": "+19375343624",
+          "display": "937-534-3624",
+          "via": "tel-link",
+          "context": "For international customers: 937-534-3624"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 automated telephone service",
+        "Monday - Friday: 8:00 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/synchronyfinancial",
+        "instagram.com/synchrony"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Verint",
+          "evidence": "/syc/js/bankrates.js\"></script><div id=\"verint-iva-ui-root\"></div> <div class=\"page-c"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

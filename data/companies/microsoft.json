@@ -1,0 +1,323 @@
+{
+  "slug": "microsoft",
+  "name": "Microsoft",
+  "shortName": "Microsoft",
+  "industry": "retail-tech",
+  "domain": "microsoft.com",
+  "hq": "Redmond, WA",
+  "seeds": [
+    "https://support.microsoft.com/en-us/support/",
+    "https://support.microsoft.com/en-us/accounts-billing/manage/get-an-exchange-or-refund-on-devices-bought-from-microsoft",
+    "https://www.microsoft.com/en-us/accessibility/disability-answer-desk"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Microsoft routes most consumer support through Get Help, which offers self-help first and then a web chat or a call back from an agent. It publishes a sales support number on weekdays and a Disability Answer Desk line every day. Xbox support starts with an AI virtual agent on its own site.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "sales-support",
+      "label": "Microsoft Sales Support",
+      "number": "+18006427676",
+      "display": "800-642-7676",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Purchases",
+        "Returns and exchanges",
+        "Late refunds"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri"],
+            "open": "06:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "disability-answer-desk",
+      "label": "Disability Answer Desk",
+      "number": "+18009365900",
+      "display": "800-936-5900",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accessibility support"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri"],
+            "open": "05:00",
+            "close": "21:00"
+          },
+          {
+            "days": ["sat", "sun"],
+            "open": "06:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Get Help",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://support.microsoft.com/contactus",
+    "frontDoor": "menu",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Describe the problem on the web or in the Get Help app in Windows. If self-help does not solve it, choose Contact Support, pick the product, then choose to chat with a support agent in the browser.",
+    "shortcut": "Contact Support",
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "callback",
+      "label": "Call back from a support agent",
+      "value": "Get Help > Contact Support",
+      "url": "https://support.microsoft.com/en-us/support/get-help/get-help-for-microsoft-personal-account-users",
+      "staffedByPeople": true,
+      "note": "Give a phone number and an agent calls you. Microsoft says the call should come shortly after the request, though times vary.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Xbox support chat",
+      "value": null,
+      "url": "https://support.xbox.com/en-US/contact-us",
+      "staffedByPeople": null,
+      "note": "An automated virtual agent answers 24/7. Xbox says to ask it if you need to contact support; a live agent is available during support hours, which the page does not list.",
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Disability Answer Desk by video",
+      "value": "ASL videophone 503-427-1234",
+      "url": "https://www.microsoft.com/en-us/accessibility/disability-answer-desk",
+      "staffedByPeople": true,
+      "note": "American Sign Language by videophone, Monday to Friday, 8:30 am to 5 pm Pacific. Live video for blind and low-vision users runs the same hours as the phone line. The page also has a chat.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return a device bought from Microsoft",
+      "path": "mixed",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/manage/get-an-exchange-or-refund-on-devices-bought-from-microsoft",
+      "note": "Most physical products can be returned within 60 days of delivery, in like-new condition with the original packaging. Some devices are excluded, including the ROG Xbox Ally. Microsoft says refunds are generally processed within 3 to 5 business days after it receives and accepts the item.",
+      "specs": [
+        {"label": "Deadline", "value": "60 days from delivery"},
+        {"label": "Condition", "value": "Like new in original packaging"},
+        {"label": "Exclusion", "value": "ROG Xbox Ally and most digital goods"},
+        {"label": "Start point", "value": "Microsoft account > Order history"},
+        {"label": "Phone", "value": "800-642-7676"},
+        {"label": "Refund time", "value": "3–5 business days after Microsoft accepts the item"}
+      ],
+      "sources": [
+        "s2",
+        "s7"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a Microsoft subscription",
+      "path": "online",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/cancel-your-microsoft-subscription",
+      "note": "Cancel from the Subscriptions page of a Microsoft account. In most cases a refund is possible within 30 days of the first purchase, or of the latest renewal charge once per product. Subscriptions bought through Apple or Google Play are cancelled there.",
+      "specs": [
+        {"label": "Window for a refund", "value": "30 days from first purchase or latest renewal"},
+        {"label": "Exclusion", "value": "Bought through Apple or Google Play"},
+        {"label": "Start point", "value": "account.microsoft.com/services"},
+        {"label": "Refund decision", "value": "Shown during cancellation"}
+      ],
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Check a charge you do not recognize",
+      "path": "mixed",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/how-to-investigate-a-billing-charge-from-microsoft",
+      "note": "Use Investigate on the Manage your payments page of a Microsoft account. Microsoft lists family purchases and retried charges among the likely causes. If your card details were stolen, it says to contact the bank, because disputing the charge alone does not stop new ones.",
+      "specs": [
+        {"label": "Condition", "value": "Rule out family purchases and retried charges"},
+        {"label": "Start point", "value": "Manage your payments > Investigate"},
+        {"label": "Card details stolen", "value": "Contact your bank"},
+        {"label": "Escalation", "value": "Get Help > Contact Support"}
+      ],
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Escalate a dispute",
+      "path": "contact",
+      "url": "https://www.microsoft.com/en-us/servicesagreement",
+      "note": "If customer service cannot resolve a dispute, Microsoft's agreement asks for a Notice of Dispute, by its online form or by mail to Redmond, before arbitration. Small claims court is an option without the notice.",
+      "specs": [
+        {"label": "Condition", "value": "Customer service could not resolve it"},
+        {"label": "Start point", "value": "Notice of Dispute form online or by mail"},
+        {"label": "Escalation", "value": "Small claims court or arbitration"}
+      ],
+      "sources": [
+        "s11"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Get Help offers search results and troubleshooters before it offers an agent. Xbox support opens with an AI-powered virtual agent that can pass a player to a live agent during support hours.",
+    "statements": [
+      {
+        "date": "2024-12-13",
+        "text": "Microsoft said Support Virtual Agent, an AI-powered feature on the Xbox support site, was rolling out to all US players. Players can ask for a live agent during support hours if it cannot solve the issue.",
+        "sources": [
+          "s6"
+        ]
+      },
+      {
+        "date": "2025-07-09",
+        "text": "TechCrunch, citing Bloomberg, reported that chief commercial officer Judson Althoff told staff AI had saved Microsoft more than $500 million in its call center the previous year.",
+        "sources": [
+          "s12"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": {
+      "title": "Contact Microsoft customer support",
+      "url": "https://support.microsoft.com/en-us/support/",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Get an exchange or refund on devices bought from Microsoft",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/manage/get-an-exchange-or-refund-on-devices-bought-from-microsoft",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Disability Answer Desk Support",
+      "url": "https://www.microsoft.com/en-us/accessibility/disability-answer-desk",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Get Help for Microsoft personal account users",
+      "url": "https://support.microsoft.com/en-us/support/get-help/get-help-for-microsoft-personal-account-users",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Get more help | XBOX Support",
+      "url": "https://support.xbox.com/en-US/contact-us",
+      "publisher": "Xbox",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Support Virtual Agent is Here to Help [Update: Rolling Out to All US Users]",
+      "url": "https://news.xbox.com/en-us/2024/12/13/support-virtual-agent-is-here-to-help/",
+      "publisher": "Xbox Wire",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Microsoft Store Refund & Return Policy",
+      "url": "https://www.microsoft.com/en-us/store/b/returns",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Cancel your Microsoft subscription",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/cancel-your-microsoft-subscription",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Microsoft subscription refund policy",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/microsoft-subscription-refund-policy",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "How to investigate a billing charge from Microsoft",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/how-to-investigate-a-billing-charge-from-microsoft",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Microsoft Services Agreement",
+      "url": "https://www.microsoft.com/en-us/servicesagreement",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Microsoft shares $500M in AI savings internally days after cutting 9,000 jobs",
+      "url": "https://techcrunch.com/2025/07/09/microsoft-shares-500m-in-ai-savings-internally-days-after-cutting-9000-jobs/",
+      "publisher": "TechCrunch",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

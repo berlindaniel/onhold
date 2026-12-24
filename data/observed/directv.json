@@ -1,0 +1,180 @@
+{
+  "slug": "directv",
+  "runAt": "2026-12-24T21:58:38.746Z",
+  "pages": [
+    {
+      "url": "https://www.directv.com/customer-service",
+      "finalUrl": "https://www.directv.com/customer-service",
+      "fetchedAt": "2026-12-24T21:58:32.807Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "DIRECTV Customer Service - Phone Support & Chat",
+      "contentHash": "a6717a022962655c",
+      "phones": [
+        {
+          "number": "+18005315000",
+          "display": "800-531-5000",
+          "via": "tel-link",
+          "context": "Call us at 800.531.5000"
+        }
+      ],
+      "hoursMentions": [
+        "Business hours: Mon-Sun, 8:00 AM to 9:00 PM CT",
+        "Mon-Sun, 8:00 AM to 9:00 PM CT"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.directv.com/support/article/000093538",
+      "finalUrl": "https://www.directv.com/support/article/000093538",
+      "fetchedAt": "2026-12-24T21:58:34.320Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Move your DIRECTV service to a new address | DIRECTV Support",
+      "contentHash": "8eab7b5221413e7e",
+      "phones": [
+        {
+          "number": "+18775691131",
+          "display": "877-569-1131",
+          "via": "text",
+          "context": "back and choose again Moving DIRECTV is as easy as 1-2-3: Call us at 877-569-1131 to get started; schedule moves up to 60 days in advance. Move - Leave"
+        },
+        {
+          "number": "+18664733831",
+          "display": "866-473-3831",
+          "via": "text",
+          "context": "r the internet, eliminating the need for a satellite dish. Call us at 866-473-3831 for details. Learn more about moving with DIRECTV or check out our Mo"
+        },
+        {
+          "number": "+18772764855",
+          "display": "877-276-4855",
+          "via": "text",
+          "context": "ew location, ask your representative about DIRECTV via Internet. Call 877-276-4855 to discuss which option works best for your new home. What If I Am Un"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/directv",
+        "instagram.com/directv",
+        "x.com/directv"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.directv.com/support/article/000098196",
+      "finalUrl": "https://www.directv.com/support/article/000098196",
+      "fetchedAt": "2026-12-24T21:58:35.777Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Reconnect your DIRECTV service | DIRECTV Support",
+      "contentHash": "0663bd2a698be827",
+      "phones": [
+        {
+          "number": "+18445112096",
+          "display": "844-511-2096",
+          "via": "tel-link",
+          "context": "844.511.2096"
+        },
+        {
+          "number": "+18005315000",
+          "display": "800-531-5000",
+          "via": "tel-link",
+          "context": "800.531.5000"
+        }
+      ],
+      "hoursMentions": [
+        "For information and help reconnecting, you can chat with us or you can call 844.511.2096--we're available 7 AM - 9 PM CT Monday-Friday and 8 AM - 9 PM CT Saturday-Sunday.",
+        "If you’d prefer to reconnect with an agent, you can call 800.531.5000—we’re available 24/7."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/directv",
+        "instagram.com/directv",
+        "x.com/directv"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.directv.com/corporate/accessibility/",
+      "finalUrl": "https://www.directv.com/corporate/accessibility/",
+      "fetchedAt": "2026-12-24T21:58:37.240Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "DIRECTV Accessibility",
+      "contentHash": "5fbb48b398a566ab",
+      "phones": [
+        {
+          "number": "+18663444980",
+          "display": "866-344-4980",
+          "via": "text",
+          "context": "ity questions and concerns Email: closedcaptioning@directv.com Phone: 866.344.4980 Mailing address: DIRECTV ATTN: Mr. Peterson Associate Director 2260 E"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "closedcaptioning@directv.com"
+      ],
+      "socials": [
+        "facebook.com/directv",
+        "instagram.com/directv",
+        "x.com/directv"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

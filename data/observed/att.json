@@ -1,18 +1,23 @@
 {
   "slug": "att",
-  "runAt": "2026-12-23T05:49:46.274Z",
+  "runAt": "2026-12-24T22:03:08.951Z",
   "pages": [
     {
       "url": "https://www.att.com/support/contact-us/",
       "finalUrl": "https://www.att.com/support/contact-us/",
-      "fetchedAt": "2026-12-23T05:49:40.218Z",
+      "fetchedAt": "2026-12-24T22:02:56.987Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "AT&T Customer Service - Phone Numbers & Live Chat",
-      "contentHash": "d03147c9a0aae165",
+      "contentHash": "f39cb988be60fb67",
       "phones": [],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -27,12 +32,12 @@
     {
       "url": "https://www.att.com/help/notice-of-dispute/",
       "finalUrl": "https://www.att.com/support/how-to/notice-of-dispute/",
-      "fetchedAt": "2026-12-23T05:49:41.801Z",
+      "fetchedAt": "2026-12-24T22:02:58.499Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Resolving Issues with AT&T | AT&T Support",
-      "contentHash": "fe3260cf5384c391",
+      "contentHash": "f5b5b66d591d6a04",
       "phones": [
         {
           "number": "+18003310500",
@@ -50,10 +55,21 @@
           "number": "+18002882020",
           "display": "800-288-2020",
           "via": "text",
-          "context": "800.331.0500* AT&T Prepaid℠: 800.901.9878* Internet, TV, or landline: 800.288.2020 *Or 611 from any AT&T phone See more ways to contact AT&TNeed a littl"
+          "context": "800.331.0500* AT&T Prepaid℠: 800.901.9878* Internet, TV, or landline: 800.288.2020 *Or 611 from any AT&T phone See more ways to contact AT&T Need a litt"
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Submit Notice of Dispute",
+          "url": "https://noticeofdispute.att.com/"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -68,12 +84,12 @@
     {
       "url": "https://www.att.com/support/article/wireless/KM1207497/",
       "finalUrl": "https://www.att.com/support/article/wireless/KM1207497/",
-      "fetchedAt": "2026-12-23T05:49:43.390Z",
+      "fetchedAt": "2026-12-24T22:03:01.390Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Support Options for People With Disabilities - AT&T Wireless Customer Support",
-      "contentHash": "1e6a2a53e18980da",
+      "contentHash": "f034e2a3f6f809f2",
       "phones": [
         {
           "number": "+18002882020",
@@ -103,6 +119,11 @@
       "hoursMentions": [
         "Monday – Friday: 9 a.m."
       ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [
         {
           "vendor": "Nuance (Microsoft)",
@@ -122,12 +143,12 @@
     {
       "url": "https://www.att.com/support/contact-us/prepaid",
       "finalUrl": "https://www.att.com/support/prepaid/",
-      "fetchedAt": "2026-12-23T05:49:45.116Z",
+      "fetchedAt": "2026-12-24T22:03:03.237Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "AT&T Prepaid support for AT&T Prepaid customers - AT&T® Official Site",
-      "contentHash": "2c5edc9f85d3ab01",
+      "contentHash": "157822da236e1dab",
       "phones": [
         {
           "number": "+18009019878",
@@ -142,12 +163,68 @@
           "context": "+1.408.962.1025 +1.408.962.1025"
         }
       ],
-      "hoursMentions": [],
+      "hoursMentions": [
+        "Mon – Sat: 9 a.m.",
+        "Mon - Fri: 9 a.m.",
+        "Available 24/7"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [
+        "75421"
+      ],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.att.com/support/article/my-account/KM1159583/",
+      "finalUrl": "https://www.att.com/support/article/my-account/KM1159583/",
+      "fetchedAt": "2026-12-24T22:03:07.601Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Learn When to Contact Fraud or Check Your Account - AT&T Bill & account Customer Support",
+      "contentHash": "fc9c5bb573cbd029",
+      "phones": [
+        {
+          "number": "+18778445584",
+          "display": "877-844-5584",
+          "via": "tel-link",
+          "context": "877.844.5584"
+        },
+        {
+          "number": "+18773792319",
+          "display": "877-379-2319",
+          "via": "tel-link",
+          "context": "877.379.2319"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Nuance (Microsoft)",
+          "evidence": "e(); }</script><script src=\"https://att.inq.com/chatskins/launch/inqChatLaunch10004119.js\" defer="
+        }
+      ],
       "signals": {
         "liveChat": false,
         "virtualAssistant": false,
-        "callback": false,
+        "callback": true,
         "textSupport": false,
         "tty": false,
         "community": false

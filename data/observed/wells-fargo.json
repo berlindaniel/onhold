@@ -1,0 +1,393 @@
+{
+  "slug": "wells-fargo",
+  "runAt": "2026-12-24T22:02:22.035Z",
+  "pages": [
+    {
+      "url": "https://www.wellsfargo.com/help/contact-us/",
+      "finalUrl": "https://www.wellsfargo.com/help/contact-us/",
+      "fetchedAt": "2026-12-24T22:02:15.856Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Wells Fargo Customer Service Contact Us Numbers | Wells Fargo",
+      "contentHash": "a2bf3633c4c7cec7",
+      "phones": [
+        {
+          "number": "+18008693557",
+          "display": "800-869-3557",
+          "via": "text",
+          "context": "litary Banking Services - General, Affluent, Military General Banking 1-800-869-3557 24 hours a day, 7 days a week Wells Fargo Premier Client Service 1-80"
+        },
+        {
+          "number": "+18007424932",
+          "display": "800-742-4932",
+          "via": "text",
+          "context": "3557 24 hours a day, 7 days a week Wells Fargo Premier Client Service 1-800-742-4932 24 hours a day, 7 days a week Learn More > ExpressSend® Service 1-800"
+        },
+        {
+          "number": "+18005560605",
+          "display": "800-556-0605",
+          "via": "text",
+          "context": "-4932 24 hours a day, 7 days a week Learn More > ExpressSend® Service 1-800-556-0605 24 hours a day, 7 days a week Learn More > Wells Fargo Online ® 1-800"
+        },
+        {
+          "number": "+18009564442",
+          "display": "800-956-4442",
+          "via": "text",
+          "context": "-0605 24 hours a day, 7 days a week Learn More > Wells Fargo Online ® 1-800-956-4442 24 hours a day, 7 days a week Wells Fargo Military Banking 1-855-USA-"
+        },
+        {
+          "number": "+18558722932",
+          "display": "855-872-2932",
+          "via": "text",
+          "context": "0-956-4442 24 hours a day, 7 days a week Wells Fargo Military Banking 1-855-USA-2WFB (1-855-872-2932) Learn More > Debit and Credit Cards Debit and Credit"
+        },
+        {
+          "number": "+18006424720",
+          "display": "800-642-4720",
+          "via": "text",
+          "context": "ebit Card FAQs Debit Card Alerts FAQs Credit Cards Account Management 1-800-642-4720 International Collect Calls 1-925-825-7600 24 hours a day, 7 days a w"
+        },
+        {
+          "number": "+19258257600",
+          "display": "925-825-7600",
+          "via": "text",
+          "context": "t Cards Account Management 1-800-642-4720 International Collect Calls 1-925-825-7600 24 hours a day, 7 days a week Retail Credit Card 1-877-805-7744 Mon -"
+        },
+        {
+          "number": "+18778057744",
+          "display": "877-805-7744",
+          "via": "text",
+          "context": "Calls 1-925-825-7600 24 hours a day, 7 days a week Retail Credit Card 1-877-805-7744 Mon - Fri: 8 am - 6 pm Central Time Apply Apply for a credit card > A"
+        },
+        {
+          "number": "+18009679521",
+          "display": "800-967-9521",
+          "via": "text",
+          "context": "a credit card > Application Status for Wells Fargo Visa Credit Cards 1-800-967-9521 24 hours a day, 7 days a week Redeem Rewards 1-877-517-1358 Fraud To"
+        },
+        {
+          "number": "+18775171358",
+          "display": "877-517-1358",
+          "via": "text",
+          "context": "dit Cards 1-800-967-9521 24 hours a day, 7 days a week Redeem Rewards 1-877-517-1358 Fraud To file a fraud claim or for fraud questions, call the number o"
+        },
+        {
+          "number": "+18662348271",
+          "display": "866-234-8271",
+          "via": "text",
+          "context": "ortgages and Loans Mortgages and Loans Home Mortgage Customer Service 1-866-234-8271 Mon – Fri: 7 am - 10 pm Sat: 8 am - 2 pm Central Time Financing 1-877"
+        },
+        {
+          "number": "+18779379357",
+          "display": "877-937-9357",
+          "via": "text",
+          "context": "-8271 Mon – Fri: 7 am - 10 pm Sat: 8 am - 2 pm Central Time Financing 1-877-937-9357 Mon – Fri: 7 am - 8 pm Saturday: 8 am - 6 pm Central Time Apply for a"
+        },
+        {
+          "number": "+18669367272",
+          "display": "866-936-7272",
+          "via": "text",
+          "context": "entral Time Apply for a mortgage > Mortgage Military Customer Service 1-866-936-7272 Mon – Fri: 6 am - 8 pm Sat: 8 am - 2 pm Central Time Mortgage FAQs >"
+        },
+        {
+          "number": "+18664393557",
+          "display": "866-439-3557",
+          "via": "text",
+          "context": "Time Mortgage FAQs > Home Equity Customer Service 1-866- HE-WELLS ( 1-866-439-3557 ) Mon – Fri: 7 am - 9 pm Sat: 8 am - 2 pm Central Time Auto Loans 1-"
+        },
+        {
+          "number": "+18002898004",
+          "display": "800-289-8004",
+          "via": "text",
+          "context": "57 ) Mon – Fri: 7 am - 9 pm Sat: 8 am - 2 pm Central Time Auto Loans 1-800-289-8004 Mon – Thurs: 7 am - 10 pm Fri: 7 am - 9 pm Sat: 7 am - 5:30 pm Centra"
+        },
+        {
+          "number": "+18775266332",
+          "display": "877-526-6332",
+          "via": "text",
+          "context": "Central Time Auto Loans FAQs > Personal Loans To open a new account: 1-877-526-6332 Mon – Fri: 8 am - 7 pm Central Time Learn more about Personal Loans >"
+        },
+        {
+          "number": "+18009462626",
+          "display": "800-946-2626",
+          "via": "text",
+          "context": "nal Loans > Personal Loan FAQs > Servicing: Personal Lines of Credit: 1-800-946-2626 Mon – Fri: 7 am - 7 pm Central Time Personal Loans 1-877-269-6056 Mon"
+        },
+        {
+          "number": "+18772696056",
+          "display": "877-269-6056",
+          "via": "text",
+          "context": "it: 1-800-946-2626 Mon – Fri: 7 am - 7 pm Central Time Personal Loans 1-877-269-6056 Mon – Fri: 7 am - 7 pm Central Time Flex Loans 1-877-269-6056 Mon – F"
+        },
+        {
+          "number": "+18662817436",
+          "display": "866-281-7436",
+          "via": "text",
+          "context": "lls Fargo Advisors Full Service Brokerage Current Brokerage Customers 1-866-281-7436 Mon – Fri: 8 am – 12 am Eastern Time New Customers 1-866-243-0931 Mon"
+        },
+        {
+          "number": "+18662430931",
+          "display": "866-243-0931",
+          "via": "text",
+          "context": "ers 1-866-281-7436 Mon – Fri: 8 am – 12 am Eastern Time New Customers 1-866-243-0931 Mon – Fri: 9:00 am - 8:00 pm Eastern Time How Do I... Access my accou"
+        },
+        {
+          "number": "+18008723377",
+          "display": "800-872-3377",
+          "via": "text",
+          "context": "on WellsTrade® Online Brokerage Existing WellsTrade Account Questions 1-800-TRADERS (872-3377) Mon - Fri: 8 am - 12 am Eastern Time New Customers 1-877-5"
+        },
+        {
+          "number": "+18775737997",
+          "display": "877-573-7997",
+          "via": "text",
+          "context": "TRADERS (872-3377) Mon - Fri: 8 am - 12 am Eastern Time New Customers 1-877-573-7997 Mon - Fri: 9:00 am - 8:00 pm Eastern Time How Do I... Manage my accou"
+        },
+        {
+          "number": "+18552835565",
+          "display": "855-283-5565",
+          "via": "text",
+          "context": "AQs Intuitive Investor® Existing Intuitive Investor account questions 1-855-283-5565 Mon - Fri: 8 am - 12 am Eastern Time New Customers 1-855-283-5567 Mon"
+        },
+        {
+          "number": "+18552835567",
+          "display": "855-283-5567",
+          "via": "text",
+          "context": "ons 1-855-283-5565 Mon - Fri: 8 am - 12 am Eastern Time New Customers 1-855-283-5567 Mon - Fri: 8:00 am - 8:00 pm Eastern Time IRAs Current IRA Customers"
+        },
+        {
+          "number": "+18774934727",
+          "display": "877-493-4727",
+          "via": "text",
+          "context": "-281-7436 Mon - Fri: 8 am - 12 am Eastern Time New IRAs and Rollovers 1-877-493-4727 Mon - Fri: 9:00 am - 8:00 pm Eastern Time How Do I... Open an IRA Tra"
+        },
+        {
+          "number": "+18003523705",
+          "display": "800-352-3705",
+          "via": "text",
+          "context": "d Managed Investments Existing Trust and Managed Investment Questions 1-800-352-3705 Mon – Fri: 7 am – 9 pm Eastern Time Private Wealth 1-888-715-0380 Mon"
+        },
+        {
+          "number": "+18887150380",
+          "display": "888-715-0380",
+          "via": "text",
+          "context": "ons 1-800-352-3705 Mon – Fri: 7 am – 9 pm Eastern Time Private Wealth 1-888-715-0380 Monday – Friday, 9:00 am - 8:00 pm ET Learn More > First Clearing Acc"
+        },
+        {
+          "number": "+18665523312",
+          "display": "866-552-3312",
+          "via": "text",
+          "context": "riday, 9:00 am - 8:00 pm ET Learn More > First Clearing Access Online 1-866-552-3312 Mon - Fri: 8:00 am - midnight Sat - Sun: 9:00 am - 6:00 pm Eastern Ti"
+        }
+      ],
+      "hoursMentions": [
+        "24 hours a day, 7 days a week",
+        "Mon - Fri: 8 am - 6 pm",
+        "Mon – Fri: 7 am - 10 pm",
+        "Sat: 8 am - 2 pm",
+        "Mon – Fri: 7 am - 8 pm",
+        "Saturday: 8 am - 6 pm",
+        "Mon – Fri: 6 am - 8 pm",
+        "Mon – Fri: 7 am - 9 pm",
+        "Mon – Thurs: 7 am - 10 pm",
+        "Fri: 7 am - 9 pm",
+        "Sat: 7 am - 5:30 pm",
+        "Mon – Fri: 8 am - 7 pm"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Cancel",
+          "url": "https://www.wellsfargo.com/help/contact-us/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.wellsfargo.com/privacy-security/fraud/report/",
+      "finalUrl": "https://www.wellsfargo.com/privacy-security/fraud/report/",
+      "fetchedAt": "2026-12-24T22:02:17.363Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report Fraud or Suspicious Activity | Wells Fargo",
+      "contentHash": "fcbb6e4ed9221d6c",
+      "phones": [
+        {
+          "number": "+18008693557",
+          "display": "800-869-3557",
+          "via": "text",
+          "context": "nd report anything suspicious right away. For personal accounts, call 1-800-869-3557. For Business Banking Accounts, call 1-800-225-5935. Bill pay, Zelle®"
+        },
+        {
+          "number": "+18002255935",
+          "display": "800-225-5935",
+          "via": "text",
+          "context": "al accounts, call 1-800-869-3557. For Business Banking Accounts, call 1-800-225-5935. Bill pay, Zelle®, direct pay, online transfers, ExpressSend®, and di"
+        },
+        {
+          "number": "+18668675568",
+          "display": "866-867-5568",
+          "via": "text",
+          "context": "on your account, including Wells Fargo Online® profile changes, call 1-866-867-5568. Learn more about how to avoid online payment and wire transfer scams"
+        },
+        {
+          "number": "+18002893557",
+          "display": "800-289-3557",
+          "via": "text",
+          "context": "ct fraud on your commercial account in the US, Canada or Mexico, call 1-800-289-3557. If calling from a country that supports UIFN (Universal Internationa"
+        },
+        {
+          "number": "+18005489554",
+          "display": "800-548-9554",
+          "via": "text",
+          "context": "s Debit card claim status: You can review your status online, or call 1-800-548-9554, Monday-Friday 7:00 a.m.-12:00 a.m. EST. Credit card claim status: Yo"
+        },
+        {
+          "number": "+18004237618",
+          "display": "800-423-7618",
+          "via": "text",
+          "context": "iday 7:00 a.m.-12:00 a.m. EST. Credit card claim status: You can call 1-800-423-7618, Monday-Friday 7:00 a.m.-12:00 a.m. EST. Related resources: Fraud and"
+        }
+      ],
+      "hoursMentions": [
+        "Debit card claim status: You can review your status online, or call 1-800-548-9554, Monday-Friday 7:00 a.m.-12:00 a.m.",
+        "Credit card claim status: You can call 1-800-423-7618, Monday-Friday 7:00 a.m.-12:00 a.m."
+      ],
+      "emails": [
+        "reportphish@wellsfargo.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.wellsfargo.com/help/feedback/",
+      "finalUrl": "https://www.wellsfargo.com/help/feedback/",
+      "fetchedAt": "2026-12-24T22:02:18.787Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Share Your Wells Fargo Feedback, Compliments, or Complaints",
+      "contentHash": "d8d1e2b288f7b3d9",
+      "phones": [
+        {
+          "number": "+18449312273",
+          "display": "844-931-2273",
+          "via": "text",
+          "context": "so we can better serve you. By phone Call us to speak with a banker. 1-844-WF1-CARE (1-844-931-2273) Mon - Fri: 7 am - 9 pm Sat: 7 am - 9 pm Central Time"
+        }
+      ],
+      "hoursMentions": [
+        "Mon - Fri: 7 am - 9 pm",
+        "Sat: 7 am - 9 pm"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.wellsfargo.com/help/credit-cards/credit-card-faqs/",
+      "finalUrl": "https://www.wellsfargo.com/help/credit-cards/credit-card-faqs/",
+      "fetchedAt": "2026-12-24T22:02:20.338Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Credit Card Questions - Increase Credit Limits - Wells Fargo",
+      "contentHash": "4119c360eae86949",
+      "phones": [
+        {
+          "number": "+18009564442",
+          "display": "800-956-4442",
+          "via": "text",
+          "context": "our credit card account in the Add Account dropdown list, please call 1-800-956-4442. How do I track my rewards earnings? How do I track my rewards earnin"
+        },
+        {
+          "number": "+18775171358",
+          "display": "877-517-1358",
+          "via": "text",
+          "context": "ay apply. You may also call the Wells Fargo Rewards Service Center at 1-877-517-1358 to have your balance provided by the automated telephone system or to"
+        },
+        {
+          "number": "+18006424720",
+          "display": "800-642-4720",
+          "via": "text",
+          "context": "and select Request Balance Transfer under Account Management. Or call 1-800-642-4720. Read more about balance transfers. How do I switch to online stateme"
+        },
+        {
+          "number": "+18008693557",
+          "display": "800-869-3557",
+          "via": "text",
+          "context": "argo checking account, you can enroll online, or call us to enroll at 1-800-869-3557. If you do not have a Wells Fargo checking account, compare and apply"
+        },
+        {
+          "number": "+18003900533",
+          "display": "800-390-0533",
+          "via": "text",
+          "context": "le. For questions about a dispute you have already filed, please call 1-800-390-0533. It is important that you understand the merchant’s terms and conditi"
+        }
+      ],
+      "hoursMentions": [
+        "24 hours a day, 7 days a week"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "What if I have a dispute on my credit card?",
+          "url": "https://www.wellsfargo.com/help/credit-cards/credit-card-faqs/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

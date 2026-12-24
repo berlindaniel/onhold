@@ -1,0 +1,235 @@
+{
+  "slug": "frontier",
+  "runAt": "2026-12-24T22:02:02.923Z",
+  "pages": [
+    {
+      "url": "https://www.flyfrontier.com/customer-service/",
+      "finalUrl": "https://www.flyfrontier.com/customer-service/",
+      "fetchedAt": "2026-12-24T22:01:59.726Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Customer Service | Frontier Airlines",
+      "contentHash": "5e9028e7d8985e6e",
+      "phones": [
+        {
+          "number": "+16023335925",
+          "display": "602-333-5925",
+          "via": "tel-link",
+          "context": "Call 602-333-5925"
+        }
+      ],
+      "hoursMentions": [
+        "Our agents are available 24/7."
+      ],
+      "emails": [
+        "media@flyfrontier.com"
+      ],
+      "socials": [
+        "facebook.com/flyfrontier",
+        "instagram.com/flyfrontier",
+        "x.com/FlyFrontier"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Rebooking/Refund Options",
+          "url": "https://travel.flyfrontier.com/"
+        },
+        {
+          "task": "cancel",
+          "label": "Change and Cancel Policies",
+          "url": "https://faq.flyfrontier.com/help/voluntary-cancel-or-change"
+        },
+        {
+          "task": "refund",
+          "label": "Refund Request",
+          "url": "https://www.flyfrontier.com/refund-options/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://faq.flyfrontier.com/help/how-do-i-contact-frontier-airlines",
+      "finalUrl": "https://faq.flyfrontier.com/help/how-do-i-contact-frontier-airlines",
+      "fetchedAt": "2026-12-24T22:02:01.280Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Frontier Contact | Customer support | Frontier Airline",
+      "contentHash": "980cf68f006c510d",
+      "phones": [
+        {
+          "number": "+16023335925",
+          "display": "602-333-5925",
+          "via": "text",
+          "context": "You can reach our Customer Service team in the following ways: Call: 602-333-5925 Chat: Start a live chat Text: Message us on WhatsApp Share Feedback:"
+        }
+      ],
+      "hoursMentions": [
+        "Our agents are available 24/7."
+      ],
+      "emails": [
+        "media@flyfrontier.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Where can I find my history of payments, refunds, and credit card charges?",
+          "url": "https://faq.flyfrontier.com/help/where-can-i-find-my-history-of-payments-refunds-and-credit-card-charges"
+        },
+        {
+          "task": "cancel",
+          "label": "Will my bundle be refunded if I cancel my trip?",
+          "url": "https://faq.flyfrontier.com/help/will-my-bundle-be-refunded-if-i-cancel-my-trip"
+        },
+        {
+          "task": "cancel",
+          "label": "Can I cancel my reservation?",
+          "url": "https://faq.flyfrontier.com/help/can-i-cancel-my-reservation"
+        },
+        {
+          "task": "refund",
+          "label": "Can I get a refund if I cancel my flight?",
+          "url": "https://faq.flyfrontier.com/help/can-i-get-a-refund-if-i-cancel-my-flight"
+        },
+        {
+          "task": "change",
+          "label": "How do I change my flight time or date?",
+          "url": "https://faq.flyfrontier.com/help/how-to-change-flight-time-or-date"
+        },
+        {
+          "task": "change",
+          "label": "Will I be charged a fee to change my reservation?",
+          "url": "https://faq.flyfrontier.com/help/will-i-be-charged-a-fee-to-change-my-reservation"
+        },
+        {
+          "task": "refund",
+          "label": "Do I get a refund if my flight is changed or cancelled by Frontier?",
+          "url": "https://faq.flyfrontier.com/help/do-i-get-a-refund-if-my-flight-is-changed-or-cancelled-by-frontier"
+        },
+        {
+          "task": "cancel",
+          "label": "What is Cancel for Any Reason?",
+          "url": "https://faq.flyfrontier.com/help/what-is-cancel-for-any-reason"
+        },
+        {
+          "task": "refund",
+          "label": "Can I get a refund for bags or seats?",
+          "url": "https://faq.flyfrontier.com/help/can-i-get-a-refund-for-bags-or-seats"
+        },
+        {
+          "task": "refund",
+          "label": "Can I cancel my GoWild Pass and receive a refund?",
+          "url": "https://faq.flyfrontier.com/help/can-i-cancel-my-gowild-pass-and-receive-a-refund"
+        },
+        {
+          "task": "cancel",
+          "label": "How do I change, cancel, or manage a missed GoWild flight?",
+          "url": "https://faq.flyfrontier.com/help/how-do-i-change-cancel-or-manage-a-missed-gowild-flight"
+        },
+        {
+          "task": "change",
+          "label": "What happens if I cancel or change my flight?",
+          "url": "https://faq.flyfrontier.com/help/what-happens-if-i-cancel-or-change-my-flight"
+        },
+        {
+          "task": "cancel",
+          "label": "How to cancel Frontier Miles account?",
+          "url": "https://faq.flyfrontier.com/help/how-to-cancel-frontier-miles-account"
+        },
+        {
+          "task": "refund",
+          "label": "What if I’ve already paid for my checked bags? Can I get a refund?",
+          "url": "https://faq.flyfrontier.com/help/frontier-airlines-world-mastercard-free-checked-bag-benefit-5d46762-what-if-ive-already-paid-for-my-checked-bags-can-i-get-a-refund"
+        },
+        {
+          "task": "cancel",
+          "label": "How do I cancel my Discount Den Membership?",
+          "url": "https://faq.flyfrontier.com/help/how-do-i-cancel-my-discount-den-membership"
+        },
+        {
+          "task": "refund",
+          "label": "Can I get a refund on a voucher if I cancel my reservation voluntarily?",
+          "url": "https://faq.flyfrontier.com/help/can-i-get-a-refund-on-a-voucher-if-i-cancel-my-reservation-voluntarily"
+        },
+        {
+          "task": "complaint",
+          "label": "compliment or complaint",
+          "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-complaint-form/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.flyfrontier.com/refund-options/",
+      "finalUrl": "https://www.flyfrontier.com/refund-options/",
+      "fetchedAt": "2026-12-24T22:02:02.818Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Refund Options | Frontier Airlines",
+      "contentHash": "a0b165fc8ba3bb34",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/flyfrontier",
+        "instagram.com/flyfrontier",
+        "x.com/FlyFrontier"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "24-hour Cancel and Refund",
+          "url": "https://www.flyfrontier.com/travel/my-trips/manage-trip/"
+        },
+        {
+          "task": "refund",
+          "label": "Rebooking/Refund Options",
+          "url": "https://travel.flyfrontier.com/login"
+        },
+        {
+          "task": "refund",
+          "label": "Apply for a Refund",
+          "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-refund/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

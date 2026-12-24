@@ -1,0 +1,295 @@
+{
+  "slug": "straight-talk",
+  "name": "Straight Talk Wireless",
+  "shortName": "Straight Talk",
+  "industry": "telecom",
+  "domain": "straighttalk.com",
+  "hq": "Miami, FL",
+  "seeds": [
+    "https://www.straighttalk.com/support/contact",
+    "https://www.straighttalk.com/accessibility",
+    "https://www.straighttalk.com/support/terms-conditions",
+    "https://www.straighttalk.com/support"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Straight Talk, run by Verizon Value, has its own customer care line, 877-430-2355, and an accessibility line, both separate from Verizon's. Its contact page lists online chat from 8 a.m. to 3 a.m. Eastern every day and text self-service at 611611. Phones bought at Walmart are returned to Walmart.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-care",
+      "label": "Customer care",
+      "number": "+18774302355",
+      "display": "877-430-2355",
+      "vanity": "1-877-430-CELL",
+      "primary": true,
+      "handles": [
+        "Account and service",
+        "Activation",
+        "Technical issues"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "An undated letter from the president of Verizon Value says customers of its brands can use an AI assistant 24/7 instead of navigating menus or waiting on hold; it does not name this line.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility",
+      "number": "+18777999989",
+      "display": "877-799-9989",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Customers with visual, speech, physical or cognitive disabilities",
+        "Website accessibility problems"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.straighttalk.com/support/contact",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The contact page says online chat is open from 8 a.m. to 3 a.m. Eastern, 7 days a week, and calls it real-time. It does not say whether a person or an assistant answers.",
+    "sources": [
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text helpline",
+      "value": "Text 611611",
+      "url": "https://dsweb.straighttalk.com/611611/help/",
+      "staffedByPeople": false,
+      "note": "Self-service by keyword 24/7. Text SUPPORT for troubleshooting, ACCT for the renewal date or LOST to report a lost or stolen phone.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "My Straight Talk app",
+      "value": null,
+      "url": "https://www.straighttalk.com/app",
+      "staffedByPeople": null,
+      "note": "Straight Talk says the app manages lines, refills or changes plans, shows data usage and activates devices, in English and Spanish.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "unknown",
+      "url": "https://www.straighttalk.com/support/terms-conditions",
+      "note": "Straight Talk's terms let customers cancel at any time or simply not renew. Plans are not refundable. Moving the number to another carrier needs a Number Transfer PIN and ends service at once, with any unused days lost.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Any time or by not renewing"
+        },
+        {
+          "label": "Moving the number",
+          "value": "Number Transfer PIN required"
+        },
+        {
+          "label": "Refund for unused days",
+          "value": "None"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return a device",
+      "path": "mixed",
+      "url": "https://www.straighttalk.com/support/terms-conditions",
+      "note": "Devices bought at straighttalk.com can be returned within 30 days of delivery, using the instructions in the box and with the customer paying postage. Walmart purchases follow Walmart's policy and go back to the store. Processing takes up to 30 business days and the credit shows within 1 to 2 billing cycles.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "30 days from delivery"
+        },
+        {
+          "label": "Condition",
+          "value": "Like new in original packaging with all accessories"
+        },
+        {
+          "label": "Not eligible",
+          "value": "SIM kits and plans"
+        },
+        {
+          "label": "Fee",
+          "value": "Return postage"
+        },
+        {
+          "label": "Walmart purchase",
+          "value": "Walmart store and Walmart policy"
+        },
+        {
+          "label": "Refund time",
+          "value": "Up to 30 business days"
+        },
+        {
+          "label": "Credit on card statement",
+          "value": "1 to 2 billing cycles"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change your plan",
+      "path": "online",
+      "url": "https://www.straighttalk.com/app",
+      "note": "Plans can be refilled or changed at any time in the My Straight Talk app. Starting a new plan cycle ends the current one, and unused data and service days are lost.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Unused data and days are lost when a new cycle starts"
+        },
+        {
+          "label": "App",
+          "value": "My Straight Talk"
+        },
+        {
+          "label": "Window",
+          "value": "Any time"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s2"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send a legal notice or dispute",
+      "path": "contact",
+      "url": "https://www.straighttalk.com/support/terms-conditions",
+      "note": "Straight Talk's terms send disputes to arbitration and say notices to the company go by email to VZValueNOD@verizon.com or by mail to the Verizon Value Legal Department, One Verizon Way, Basking Ridge, NJ 07920-1097.",
+      "specs": [
+        {
+          "label": "Email",
+          "value": "VZValueNOD@verizon.com"
+        },
+        {
+          "label": "Mail",
+          "value": "Verizon Value Legal Department in Basking Ridge NJ"
+        },
+        {
+          "label": "Escalation",
+          "value": "Arbitration"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Straight Talk offers keyword self-service by text at 611611. An undated letter from the president of Verizon Value, which runs Straight Talk, says customers of its brands can get support 24/7 from an AI assistant, with customer service agents for more complex issues.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Wireless phone service (value MVNOs) 2026",
+      "value": 80,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.straighttalk.com/support/contact",
+      "publisher": "Straight Talk",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Straight Talk Wireless Terms and Conditions of Service",
+      "url": "https://www.straighttalk.com/support/terms-conditions",
+      "publisher": "Straight Talk",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Delivering a Better Customer Experience (letter from Nancy Clark)",
+      "url": "https://www.verizon.com/about/sites/default/files/Nancy-Clark-Verizon-Value-Letter-Customers.pdf",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Accessibility",
+      "url": "https://www.straighttalk.com/accessibility",
+      "publisher": "Straight Talk",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "611611 Help",
+      "url": "https://dsweb.straighttalk.com/611611/help/",
+      "publisher": "Straight Talk",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Straight Talk App",
+      "url": "https://www.straighttalk.com/app",
+      "publisher": "Straight Talk",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

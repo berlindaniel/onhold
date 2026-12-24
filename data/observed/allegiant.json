@@ -1,0 +1,128 @@
+{
+  "slug": "allegiant",
+  "runAt": "2026-12-24T22:02:06.627Z",
+  "pages": [
+    {
+      "url": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Launches-Travel-with-Confidence-Policy-Offering-Flexible-Travel-Options-to-Remove-Uncertainty-from-Travel-Planning/default.aspx",
+      "finalUrl": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Launches-Travel-with-Confidence-Policy-Offering-Flexible-Travel-Options-to-Remove-Uncertainty-from-Travel-Planning/default.aspx",
+      "fetchedAt": "2026-12-24T22:02:01.871Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Allegiant Travel Company - Allegiant Launches \"Travel with Confidence\" Policy, Offering Flexible Travel Options to Remove Uncertainty from Travel Planning",
+      "contentHash": "bb6ff8bec24380c9",
+      "phones": [
+        {
+          "number": "+17028002020",
+          "display": "702-800-2020",
+          "via": "text",
+          "context": "tos, is available at http://gofly.us/iiFa303wrtF Media Contact Phone: 702-800-2020 Email: mediarelations@allegiantair.com Category: News View original c"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "customer.relations@allegiantair.com",
+        "ir@allegiantair.com",
+        "mediarelations@allegiantair.com"
+      ],
+      "socials": [
+        "facebook.com/Allegiant",
+        "x.com/Allegiant"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Completes-Acquisition-of-Sun-Country-Airlines-Creating-the-Leading-Leisure-Focused-U-S--Airline/default.aspx",
+      "finalUrl": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Completes-Acquisition-of-Sun-Country-Airlines-Creating-the-Leading-Leisure-Focused-U-S--Airline/default.aspx",
+      "fetchedAt": "2026-12-24T22:02:03.306Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Allegiant Travel Company - Allegiant Completes Acquisition of Sun Country Airlines, Creating the Leading Leisure-Focused U.S. Airline",
+      "contentHash": "2e1f106e59c01e24",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [
+        "customer.relations@allegiantair.com",
+        "ir@allegiantair.com",
+        "mediarelations@allegiantair.com"
+      ],
+      "socials": [
+        "facebook.com/Allegiant",
+        "x.com/Allegiant"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://bishopairport.org/flights/flights-overview/airlines-and-reservations/allegiant",
+      "finalUrl": "https://bishopairport.org/flights/flights-overview/airlines-and-reservations/allegiant",
+      "fetchedAt": "2026-12-24T22:02:04.958Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Allegiant | Flint Bishop Airport",
+      "contentHash": "ed2f5ba326726625",
+      "phones": [
+        {
+          "number": "+17025058888",
+          "display": "702-505-8888",
+          "via": "tel-link",
+          "context": "(702) 505-8888"
+        },
+        {
+          "number": "+18102356560",
+          "display": "810-235-6560",
+          "via": "tel-link",
+          "context": "3425 West Bristol Road Flint, MI 48507-3183 (810) 235-6560"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 Call Center: (702) 505-8888",
+        "Live Chat – available Monday through Friday, from 5 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/BishopInternationalAirport",
+        "instagram.com/fntairport",
+        "x.com/FNTAirport"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

@@ -13,7 +13,7 @@
   ],
   "datasets": { "cfpbCompany": "JPMORGAN CHASE & CO.", "dotCarrier": null },
   "summary": "Chase runs separate phone lines by product, led by personal banking (800-935-9935) and credit cards (800-432-3117), alongside branches, secure messages and social media. It says account information is available by phone 24 hours a day but does not publish representative hours for the main line; a virtual assistant is available in the mobile app.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "personal-banking",
@@ -103,6 +103,7 @@
     "available": true,
     "name": "Chase Digital Assistant",
     "surfaces": ["app"],
+    "url": null,
     "frontDoor": "ai",
     "humanHandoff": null,
     "humanHours": { "kind": "unknown" },
@@ -219,7 +220,7 @@
       "task": "refund",
       "label": "Request a fee refund",
       "path": "unknown",
-      "url": null,
+      "url": "https://www.chase.com/personal/checking/overdraft-services/faqs",
       "note": "No Chase page reviewed describes how to request a fee refund. Chase's overdraft FAQ says no $34 Overdraft Fee is charged if the account is overdrawn by $50 or less at the end of the business day, or is brought to that level by 11 PM ET on the next business day.",
       "specs": [
         {"label": "Process", "value": "Not published"},
@@ -275,16 +276,16 @@
     }
   ],
   "sources": {
-    "s1": { "title": "Chase Customer Service: We can help you!", "url": "https://www.chase.com/digital/customer-service", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s1": { "title": "Chase Customer Service: We can help you!", "url": "https://www.chase.com/digital/customer-service", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-24" },
     "s2": { "title": "How to report fraud", "url": "https://www.chase.com/digital/resources/privacy-security/security/report-fraud", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
     "s3": { "title": "Web Accessibility", "url": "https://www.chase.com/digital/resources/accessibility", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
-    "s4": { "title": "Mortgage Customer Service & Support", "url": "https://www.chase.com/personal/mortgage/mortgage-contact-us", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s4": { "title": "Mortgage Customer Service & Support", "url": "https://www.chase.com/personal/mortgage/mortgage-contact-us", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-24" },
     "s5": { "title": "Disputing a Charge", "url": "https://www.chase.com/personal/credit-cards/dispute", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
     "s6": { "title": "Account Closure: Frequently Asked Questions", "url": "https://www.chase.com/personal/personal-account/faqs/close-account", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
-    "s7": { "title": "Chase Digital Assistant", "url": "https://www.chase.com/digital/customer-service/digital-assistant", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s7": { "title": "Chase Digital Assistant", "url": "https://www.chase.com/digital/customer-service/digital-assistant", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-24" },
     "s8": { "title": "Secure Message Center", "url": "https://www.chase.com/digital/login-secure-message", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
     "s9": { "title": "List of services generally offered as of 12/31/2025 (PDF)", "url": "https://www.chase.com/content/dam/chase-ux/documents/digital/resources/general_products_and_services_offered_at_branches.pdf", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
-    "s10": { "title": "Overdraft Services FAQs", "url": "https://www.chase.com/personal/checking/overdraft-services/faqs", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-23" },
+    "s10": { "title": "Overdraft Services FAQs", "url": "https://www.chase.com/personal/checking/overdraft-services/faqs", "publisher": "Chase", "kind": "company", "checkedAt": "2026-12-24" },
     "s11": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-23" },
     "s12": { "title": "2025 Investor Day: Consumer & Community Banking transcript (May 19, 2025)", "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/events/2025/jpmc-2025-investor-day/ccb.pdf", "publisher": "JPMorgan Chase", "kind": "company", "checkedAt": "2026-12-23" },
     "s13": { "title": "2026 Company Update transcript (February 23, 2026)", "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2026-company-updates/company-update-full-event-transcript.pdf", "publisher": "JPMorgan Chase", "kind": "company", "checkedAt": "2026-12-23" },

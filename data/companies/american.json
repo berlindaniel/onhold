@@ -7,14 +7,16 @@
   "hq": "Fort Worth, TX",
   "seeds": [
     "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
-    "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp"
+    "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp",
+    "https://www.aa.com/web/i18n/customer-service/contact-american/special-assistance.html",
+    "https://www.aa.com/web/i18n/customer-service/contact-american/aadvantage-customer-service.html"
   ],
   "datasets": {
     "cfpbCompany": null,
     "dotCarrier": "American Airlines"
   },
   "summary": "American runs an English reservations line for the U.S. and Canada around the clock and offers chat on aa.com and in its app, where a virtual assistant answers and live chat is available. The airline says customers can book, change or cancel trips online.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "reservations",
@@ -59,6 +61,49 @@
       "sources": [
         "s14"
       ]
+    },
+    {
+      "id": "special-assistance",
+      "label": "Special Assistance",
+      "number": "+18002377976",
+      "display": "800-237-7976",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accessibility arrangements",
+        "Wheelchair and medical device requests"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s20"
+      ]
+    },
+    {
+      "id": "aadvantage",
+      "label": "AAdvantage account service",
+      "number": "+18008828880",
+      "display": "800-882-8880",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "AAdvantage accounts"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s21"
+      ]
     }
   ],
   "chat": {
@@ -68,6 +113,7 @@
       "web",
       "app"
     ],
+    "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": {
@@ -134,14 +180,20 @@
     {
       "task": "refund",
       "label": "Refund a ticket",
-      "path": "unknown",
-      "url": null,
-      "note": "When a refund is due, federal rules define a prompt refund as one made within 7 business days of the request for credit card purchases and within 20 calendar days for other forms of payment.",
+      "path": "online",
+      "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html",
+      "note": "Refunds for tickets bought from American are requested and tracked online; tickets bought from an agency or another website go back to that seller. American says it refunds a ticket cancelled within 24 hours of purchase if it was booked at least 7 days before departure, processes credit card refunds within 7 business days and other payments within 20 days of a complete request, and takes requests up to 1 year from the ticket issue date. Federal rules set the same 7 and 20 day limits.",
       "specs": [
-        {"label": "Refund time: credit card", "value": "7 business days (federal rule)"},
-        {"label": "Refund time: other payment", "value": "20 calendar days (federal rule)"}
+        {"label": "Web", "value": "Request a refund form"},
+        {"label": "Request deadline", "value": "1 year from ticket issue date"},
+        {"label": "Full refund window", "value": "24 hours from purchase if booked 7+ days before departure"},
+        {"label": "Exclusion", "value": "Tickets bought from an agency or another website"},
+        {"label": "Refund time: credit card", "value": "7 business days"},
+        {"label": "Refund time: other payment", "value": "20 days from complete request"}
       ],
       "sources": [
+        "s16",
+        "s17",
         "s11"
       ]
     },
@@ -149,60 +201,68 @@
       "task": "change",
       "label": "Change a flight",
       "path": "online",
-      "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
-      "note": "American lists changing or canceling a trip among the manage-trip options in its app. During a January 2026 winter storm it said customers could reschedule on its mobile app, on aa.com or by calling Reservations.",
+      "url": "https://www.aa.com/web/i18n/customer-service/faqs/reservations-tickets-faqs.html#changereservation",
+      "note": "Trips are changed online through Change trip, on aa.com or in the American app. American says Basic Economy tickets cannot be changed after 24 hours, with an exception for some trips that begin in Europe.",
       "specs": [
+        {"label": "Web", "value": "Find your trip > Change trip"},
         {"label": "App", "value": "Manage trip"},
-        {"label": "Web and phone", "value": "Offered during Jan 2026 winter storm"}
+        {"label": "Exclusion", "value": "Basic Economy after 24 hours"}
       ],
       "sources": [
-        "s8",
-        "s1",
-        "s15"
+        "s18",
+        "s8"
       ]
     },
     {
       "task": "cancel",
       "label": "Cancel a flight",
       "path": "online",
-      "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
-      "note": "American lists canceling a trip among the manage-trip options in its app. Federal rules require airline customer service plans to let reservations be held at the quoted fare or cancelled without penalty for at least 24 hours when booked a week or more before departure.",
+      "url": "https://www.aa.com/web/i18n/customer-service/faqs/reservations-tickets-faqs.html#changereservation",
+      "note": "Trips are cancelled online through Cancel trip, on aa.com or in the American app. American allows a cancellation for a refund within 24 hours of first buying the ticket if it was booked at least 7 days before departure, in line with federal rules; after that, non-refundable fares are not refunded.",
       "specs": [
+        {"label": "Web", "value": "Find your trip > Cancel trip"},
         {"label": "App", "value": "Manage trip"},
-        {"label": "Hold or free cancellation", "value": "24 hours minimum (federal rule)"},
+        {"label": "Full refund window", "value": "24 hours from purchase"},
         {"label": "Condition", "value": "Booked 7+ days before departure"}
       ],
       "sources": [
+        "s18",
         "s8",
-        "s9",
-        "s15"
+        "s9"
       ]
     },
     {
       "task": "claim",
       "label": "Baggage claim",
-      "path": "unknown",
-      "url": null,
-      "note": "On domestic flights using large aircraft, federal rules bar airlines from limiting their liability for lost, damaged or delayed baggage to less than $4,700 per passenger.",
+      "path": "mixed",
+      "url": "https://www.aa.com/web/i18n/travel-info/baggage/delayed-or-damaged-baggage.html",
+      "note": "A bag report is filed before leaving the airport, by scanning the QR code at Baggage Claim or with an agent; for flights within the U.S. American asks for delayed bags to be reported within 4 hours of arrival. Bags missing 5 or more days need an online claim with the 13-character file ID from the report. On domestic flights using large aircraft, federal rules bar airlines from limiting their liability for lost, damaged or delayed baggage to less than $4,700 per passenger.",
       "specs": [
+        {"label": "Start point", "value": "QR code at Baggage Claim or airport agent"},
+        {"label": "Deadline: delayed bag (US flights)", "value": "4 hours from arrival"},
+        {"label": "Claim form", "value": "Online after 5 days missing"},
+        {"label": "Claim requirement", "value": "13-character file ID from the bag report"},
         {"label": "Liability cap: domestic", "value": "Not below $4700 per passenger (federal rule)"},
         {"label": "Aircraft scope", "value": "Large aircraft"}
       ],
       "sources": [
+        "s19",
         "s12"
       ]
     },
     {
       "task": "complaint",
       "label": "File a complaint",
-      "path": "unknown",
-      "url": null,
-      "note": "Federal rules require airlines to acknowledge a written complaint within 30 days and send a substantive written response within 60 days.",
+      "path": "online",
+      "url": "https://www.aa.com/contact/forms?topic=CR#/",
+      "note": "Complaints go through the Compliments and complaints topic of the online contact form. Federal rules require airlines to acknowledge a written complaint within 30 days and send a substantive written response within 60 days.",
       "specs": [
+        {"label": "Web", "value": "Contact form > Compliments and complaints"},
         {"label": "Acknowledgement", "value": "30 days (federal rule)"},
         {"label": "Written response", "value": "60 days (federal rule)"}
       ],
       "sources": [
+        "s22",
         "s10"
       ]
     }
@@ -350,14 +410,63 @@
       "url": "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp",
       "publisher": "American Airlines",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s15": {
       "title": "Contact American customer support",
       "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
       "publisher": "American Airlines",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Receipts and refunds support",
+      "url": "https://www.aa.com/web/i18n/customer-service/contact-american/receipts-and-refunds.html",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Customer service FAQs",
+      "url": "https://www.aa.com/web/i18n/customer-service/faqs/customer-service-faqs.html",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "Reservations and tickets FAQs",
+      "url": "https://www.aa.com/web/i18n/customer-service/faqs/reservations-tickets-faqs.html",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s19": {
+      "title": "Delayed or damaged bags",
+      "url": "https://www.aa.com/web/i18n/travel-info/baggage/delayed-or-damaged-baggage.html",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s20": {
+      "title": "Contact Special Assistance",
+      "url": "https://www.aa.com/web/i18n/customer-service/contact-american/special-assistance.html",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s21": {
+      "title": "AAdvantage customer service",
+      "url": "https://www.aa.com/web/i18n/customer-service/contact-american/aadvantage-customer-service.html",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s22": {
+      "title": "Contact American: questions, comments and suggestions",
+      "url": "https://www.aa.com/contact/forms?topic=CR#/",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
     }
   }
 }

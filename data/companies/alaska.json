@@ -1,0 +1,452 @@
+{
+  "slug": "alaska",
+  "name": "Alaska Airlines",
+  "shortName": "Alaska",
+  "industry": "airline",
+  "domain": "alaskaair.com",
+  "hq": "Seattle, WA",
+  "seeds": [
+    "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
+    "https://www.alaskaair.com/content/about-us/help-contact"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": "Alaska Airlines"
+  },
+  "summary": "Alaska lists a reservations line open 24 hours a day, a Customer Care line for questions after a flight, and chat and text messaging. Trips can be changed or cancelled online or in the shared Alaska Hawaiian app. Sister airline Hawaiian keeps its own Help Center.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "reservations",
+      "label": "Reservations and pre-flight questions",
+      "number": "+18002527522",
+      "display": "800-252-7522",
+      "vanity": "1-800-ALASKAAIR",
+      "primary": true,
+      "handles": [
+        "Reservations",
+        "Pre-flight questions"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "customer-care",
+      "label": "Customer Care after a flight",
+      "number": "+18006545669",
+      "display": "800-654-5669",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Post-flight questions",
+        "Complaints"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessible services",
+      "number": "+18005030101",
+      "display": "800-503-0101",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accessible services help"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "atmos-rewards",
+      "label": "Atmos Rewards account",
+      "number": "+18339028667",
+      "display": "833-902-8667",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Loyalty account"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "sms"
+    ],
+    "url": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Alaska's contact page tells customers to click its chat icon or text 82008. It does not say who answers first or give chat hours.",
+    "shortcut": null,
+    "sources": [
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text messaging",
+      "value": "Text 82008",
+      "url": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
+      "staffedByPeople": null,
+      "note": "Message and data rates may apply. Reply STOP to opt out.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Feedback and complaints page",
+      "value": null,
+      "url": "https://www.alaskaair.com/content/about-us/feedback",
+      "staffedByPeople": null,
+      "note": "Linked from the footer of Alaska's site. The Department of Transportation lists alaskaair.com/feedback as Alaska's consumer contact.",
+      "sources": [
+        "s2",
+        "s5"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Alaska Hawaiian app",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "One app for both airlines since April 2026. It can change or cancel a flight.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Customer Relations postal address",
+      "value": "Alaska Airlines, Attn: Customer Relations, P.O. Box 68900, Seattle, WA 98168",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay service for hearing or speech disabilities",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Refund a ticket",
+      "path": "unknown",
+      "url": "https://www.alaskaair.com/content/about-us/customer-commitment/customer-commitment-process-refund",
+      "note": "The contract of carriage says refunds for eligible tickets are issued within 7 business days for credit card purchases and 20 business days for cash, check or other forms of payment. No refund is given for refundable tickets surrendered more than 12 months after the original issue date. Tickets bought through a travel agency are refunded by the agency.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "12 months from original ticket issue date"
+        },
+        {
+          "label": "Condition: travel agency tickets",
+          "value": "Refunded by the agency"
+        },
+        {
+          "label": "Refund time: credit card",
+          "value": "7 business days"
+        },
+        {
+          "label": "Refund time: other payment",
+          "value": "20 business days"
+        }
+      ],
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a flight",
+      "path": "online",
+      "url": "https://www.alaskaair.com/trips",
+      "note": "Alaska's Help Center sends customers to the Trips page, signed in or with the confirmation code. The Alaska Hawaiian app can also change a flight, including a switch to an earlier or later flight on the same day.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Trips page"
+        },
+        {
+          "label": "Web",
+          "value": "Sign in or use the confirmation code"
+        },
+        {
+          "label": "App",
+          "value": "Alaska Hawaiian app"
+        },
+        {
+          "label": "App: same-day switch",
+          "value": "Earlier or later flight"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a flight",
+      "path": "online",
+      "url": "https://www.alaskaair.com/trips",
+      "note": "Flights can be cancelled from the Trips page or in the Alaska Hawaiian app. Under the contract of carriage, refund-restricted tickets stay valid for one year from the original issue date, and tickets that are both nonrefundable and nonchangeable have no remaining value if unused.",
+      "specs": [
+        {
+          "label": "Exclusion",
+          "value": "No value left on nonrefundable and nonchangeable tickets"
+        },
+        {
+          "label": "Start point",
+          "value": "Trips page"
+        },
+        {
+          "label": "App",
+          "value": "Alaska Hawaiian app"
+        },
+        {
+          "label": "Window: use of nonrefundable value",
+          "value": "1 year from original ticket issue date"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report delayed or damaged baggage",
+      "path": "unknown",
+      "url": "https://www.alaskaair.com/content/travel-info/baggage/baggage-claim/delayed-damaged-missing",
+      "note": "For trips within the U.S., the contract of carriage says loss, damage or delay must be reported to an Alaska representative in person or in writing within 24 hours, and written proof of loss presented within 45 days. For international trips, claims must be made in writing within 7 days of receiving the bag, or within 21 days of its return if it was delayed.",
+      "specs": [
+        {
+          "label": "Report deadline: domestic",
+          "value": "24 hours in person or in writing"
+        },
+        {
+          "label": "Claim deadline: domestic",
+          "value": "45 days in writing"
+        },
+        {
+          "label": "Claim deadline: international damage",
+          "value": "7 days from receipt of the bag"
+        },
+        {
+          "label": "Claim deadline: international delay",
+          "value": "21 days from return of the bag"
+        }
+      ],
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "mixed",
+      "url": "https://www.alaskaair.com/content/about-us/feedback",
+      "note": "Alaska links a Feedback and complaints page, and its Customer Care line takes post-flight questions and complaints from 7am to 7pm PT Monday to Friday and 8am to 5pm PT on Saturday. The Department of Transportation also lists a postal address for Customer Relations.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Feedback and complaints page"
+        },
+        {
+          "label": "Phone",
+          "value": "800-654-5669"
+        },
+        {
+          "label": "Mail",
+          "value": "P.O. Box 68900 Seattle WA 98168"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s2",
+        "s5"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Alaska offers chat and text messaging but does not say on its contact page whether an automated assistant answers first. Flight changes and cancellations are self-service on its site and in its app.",
+    "statements": [
+      {
+        "date": "2026-04-22",
+        "text": "Hawaiian Airlines moved to the passenger service system Alaska uses, and the two airlines launched a single app with self-service features that include changing or cancelling a flight.",
+        "sources": [
+          "s4",
+          "s6"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Airlines 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact us",
+      "url": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
+      "publisher": "Alaska Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Help Center",
+      "url": "https://www.alaskaair.com/content/about-us/help-contact",
+      "publisher": "Alaska Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Contract of Carriage, revised August 25, 2026",
+      "url": "https://www.alaskaair.com/content/legal/contract-of-carriage/view-all",
+      "publisher": "Alaska Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Alaska Airlines, Hawaiian Airlines transition to shared passenger service system",
+      "url": "https://news.alaskaair.com/company/alaska-airlines-hawaiian-airlines-transition-to-shared-passenger-service-system-to-deliver-a-more-seamless-guest-experience/",
+      "publisher": "Alaska Airlines News",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Airline Consumer Contacts",
+      "url": "https://www.transportation.gov/airconsumer/airline-consumer-contacts",
+      "publisher": "U.S. Department of Transportation",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "A technical milestone for the Alaska and Hawaiian combination",
+      "url": "https://news.alaskaair.com/alaska-airlines/a-technical-milestone-for-the-alaska-and-hawaiian-combination-and-what-it-means-for-your-travel/",
+      "publisher": "Alaska Airlines News",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

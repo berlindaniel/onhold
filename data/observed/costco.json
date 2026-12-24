@@ -1,0 +1,248 @@
+{
+  "slug": "costco",
+  "runAt": "2026-12-24T22:02:12.192Z",
+  "pages": [
+    {
+      "url": "https://www.costco.com/f/-/member-privileges-conditions",
+      "finalUrl": "https://www.costco.com/f/-/member-privileges-conditions",
+      "fetchedAt": "2026-12-24T22:02:03.037Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Member Privileges and Conditions | Costco",
+      "contentHash": "21c14e1f111b44a4",
+      "phones": [
+        {
+          "number": "+18007742678",
+          "display": "800-774-2678",
+          "via": "text",
+          "context": "or stolen cards to any Costco membership counter immediately or call 1-800-774-2678. Cards remain the property of Costco and must be returned upon reques"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/costco",
+        "instagram.com/Costco"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://investor.costco.com/resources/investor-contacts/default.aspx",
+      "finalUrl": "https://investor.costco.com/resources/investor-contacts/default.aspx",
+      "fetchedAt": "2026-12-24T22:02:05.217Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Costco Wholesale Corporation - Resources - Investor Contacts",
+      "contentHash": "8bc00730b3cc37f1",
+      "phones": [
+        {
+          "number": "+18009552292",
+          "display": "800-955-2292",
+          "via": "tel-link",
+          "context": "For Costco Customer Service please call 1-800-955-2292"
+        },
+        {
+          "number": "+14253138100",
+          "display": "425-313-8100",
+          "via": "tel-link",
+          "context": "For the Costco Corporate Office please call 425-313-8100"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "investor@costco.com",
+        "isinfo@costco.com"
+      ],
+      "socials": [
+        "facebook.com/Costco",
+        "instagram.com/costco"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://productsupport.costco.com/customer/article/calluscostco/",
+      "finalUrl": "https://productsupport.costco.com/customer/article/calluscostco/",
+      "fetchedAt": "2026-12-24T22:02:06.719Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Costco Technical and Warranty Services | Article | Call Us",
+      "contentHash": "4a8a5e96948bc0e3",
+      "phones": [
+        {
+          "number": "+18668610450",
+          "display": "866-861-0450",
+          "via": "tel-link",
+          "context": "1-866-861-0450"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Sunday.....5am - 8pm PT"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Costco",
+        "instagram.com/costco"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.costco.com/Pharmacy/pharmacy-customer-service.html",
+      "finalUrl": "https://www.costco.com/Pharmacy/pharmacy-customer-service.html",
+      "fetchedAt": "2026-12-24T22:02:08.786Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Customer Service | Costco",
+      "contentHash": "9875e1879ff1e549",
+      "phones": [
+        {
+          "number": "+18006076861",
+          "display": "800-607-6861",
+          "via": "text",
+          "context": "y Member Service. How can we help you? Pharmacy Member Service Phone: 1-800-607-6861 Fax: 1-800-633-0334 Email: webpharmacy@costco.com Visit Costco Corona"
+        },
+        {
+          "number": "+18006330334",
+          "display": "800-633-0334",
+          "via": "text",
+          "context": "w can we help you? Pharmacy Member Service Phone: 1-800-607-6861 Fax: 1-800-633-0334 Email: webpharmacy@costco.com Visit Costco Coronavirus Updates - Lear"
+        }
+      ],
+      "hoursMentions": [
+        "Pharmacy is available 24/7 to refill prescriptions, order new prescriptions and check prescription status.",
+        "Monday-Friday, 5:00 a.m."
+      ],
+      "emails": [
+        "webpharmacy@costco.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.costcotravel.com/info/contact-us",
+      "finalUrl": "https://www.costcotravel.com/info/contact-us",
+      "fetchedAt": "2026-12-24T22:02:10.229Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Costco Travel",
+      "contentHash": "7ca597d4357357db",
+      "phones": [
+        {
+          "number": "+18669217925",
+          "display": "866-921-7925",
+          "via": "tel-link",
+          "context": "For drivers under the age of 25, additional fees and/or restrictions may apply.For information and assistance in completing your reservation, please call:1-866-921-7925"
+        },
+        {
+          "number": "+18663174711",
+          "display": "866-317-4711",
+          "via": "tel-link",
+          "context": "From U.S. or Canada 1-866-317-4711 From Europe, Cook Islands, Fiji or Tahiti 001-1-866-317-4711 From Costa Rica or Mexico 00-1-866-317-4711 From The Caribbean 1-1-866-317-4711 Travel Insurance 1-844-246-8470"
+        },
+        {
+          "number": "+18442468470",
+          "display": "844-246-8470",
+          "via": "tel-link",
+          "context": "From U.S. or Canada 1-866-317-4711 From Europe, Cook Islands, Fiji or Tahiti 001-1-866-317-4711 From Costa Rica or Mexico 00-1-866-317-4711 From The Caribbean 1-1-866-317-4711 Travel Insurance 1-844-246-8470"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Friday 5 a.m.",
+        "Saturday - Sunday 6 a.m."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Need to Cancel?",
+          "url": "https://www.costcotravel.com/travel-offers/cancel-info"
+        },
+        {
+          "task": "cancel",
+          "label": "Cruise Cancellation Information",
+          "url": "https://costco-travel-us-mbr.custhelp.com/app/answers/detail/a_id/9489"
+        },
+        {
+          "task": "cancel",
+          "label": "Hotel (Room-Only) Cancellation Information",
+          "url": "https://costco-travel-us-mbr.custhelp.com/app/answers/detail/a_id/6294"
+        },
+        {
+          "task": "cancel",
+          "label": "Rental Car Cancellation Information",
+          "url": "https://costco-travel-us-mbr.custhelp.com/app/answers/detail/a_id/3689"
+        },
+        {
+          "task": "cancel",
+          "label": "Vacation Package Cancellation Information",
+          "url": "https://costco-travel-us-mbr.custhelp.com/app/answers/detail/a_id/3641/kw/How%20do%20I%20cancel%20my%20vacation%20package%3F"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

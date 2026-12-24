@@ -1,0 +1,368 @@
+{
+  "slug": "starlink",
+  "name": "Starlink",
+  "shortName": "Starlink",
+  "industry": "telecom",
+  "domain": "starlink.com",
+  "hq": "Starbase, TX",
+  "seeds": [
+    "https://starlink.com/support/article/bdb63773-e93b-74e8-8e12-2da2fb6d534e",
+    "https://starlink.com/support"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Starlink answers its 24/7 US phone line and its chat with Grok, an AI assistant. Chat and support tickets open inside the Starlink app or account. Cancellations, returns, most plan changes and billing disputes are handled in the online account.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-support",
+      "label": "Customer support",
+      "number": "+18884678275",
+      "display": "888-467-8275",
+      "vanity": "888-GO-STARLINK",
+      "primary": true,
+      "handles": [
+        "Service problems",
+        "Billing",
+        "Shipping",
+        "Orders"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "Grok Voice, an AI agent, takes both support and sales calls on this line.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "puerto-rico",
+      "label": "Puerto Rico",
+      "number": "+18446143915",
+      "display": "1-844-614-3915",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Customers in Puerto Rico"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Grok",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://starlink.com/support/tickets?sourceType=web_link&sourceValue=help_center_landing",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": true,
+    "vendor": "xAI (Grok)",
+    "note": "In the app, tap Support, Messages, then Contact Starlink Support. On starlink.com, sign in and open My Account, Messages, New Ticket. The Grok-powered assistant answers there, or the customer can create a ticket.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Support request without an account",
+      "value": null,
+      "url": "https://starlink.com/support/guest-contact",
+      "staffedByPeople": null,
+      "note": "For people who have no account or cannot get into it.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Support ticket",
+      "value": null,
+      "url": "https://starlink.com/support/tickets?sourceType=web_link&sourceValue=help_center_landing",
+      "staffedByPeople": null,
+      "note": "Opened from Messages in the app or the online account.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Notices of dispute",
+      "value": "starlinkresolutions@spacex.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For the written notice the US terms require before arbitration.",
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "online",
+      "url": "https://starlink.com/support/article/9d43bef2-36fe-bcd1-9f6a-e0304e9cf22e",
+      "note": "Service is cancelled from the account home page and stays active until the date already paid for. Cancel before the next invoice is generated to avoid the next month's charge. A change fee of $249 or $325 applies during a commitment period, and a rented kit is due back within 30 days.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Account home page then Cancel Service"
+        },
+        {
+          "label": "Deadline",
+          "value": "Before the next invoice is generated"
+        },
+        {
+          "label": "Fee: commitment period",
+          "value": "$249 or $325 change fee"
+        },
+        {
+          "label": "Deadline: rented kit return",
+          "value": "30 days after cancellation"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No refund for the time already paid"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s5"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return a kit for a refund",
+      "path": "online",
+      "url": "https://starlink.com/support/article/a522bcf2-1e26-981f-1530-c05052fe2b9c",
+      "note": "A purchased kit can go back within 30 days of the payment due date for a full refund, and the service has to be cancelled as part of the return. Starlink emails a prepaid label. Kits bought from a retailer go back to that retailer.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "30 days from the payment due date"
+        },
+        {
+          "label": "Condition",
+          "value": "Service must be cancelled"
+        },
+        {
+          "label": "Web",
+          "value": "Subscriptions then I would like to return my hardware"
+        },
+        {
+          "label": "Return shipping",
+          "value": "Prepaid label by email"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Kits bought from a retailer"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s5"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a service plan",
+      "path": "mixed",
+      "url": "https://starlink.com/support/article/903869c7-4eff-bf52-76c8-2af222799734",
+      "note": "Plans are changed in the online account before 12:00 a.m. UTC on the billing day; later changes wait for the next billing day. Customers on the 12-month Residential plan have to contact support and pay a prorated change fee.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Subscription then Manage then Change Plan"
+        },
+        {
+          "label": "Deadline",
+          "value": "Before 12:00 AM UTC on the billing day"
+        },
+        {
+          "label": "Exclusion: 12-month Residential plan",
+          "value": "Contact support"
+        },
+        {
+          "label": "Fee: 12-month Residential plan",
+          "value": "Prorated change fee"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a bill",
+      "path": "online",
+      "url": "https://starlink.com/legal/documents/DOC-1020-91087-64?regionCode=US",
+      "note": "The US terms say billing disputes go through the account in the Starlink Customer Portal and that undisputed amounts must still be paid on time.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Account in the Starlink Customer Portal"
+        },
+        {
+          "label": "Condition",
+          "value": "Undisputed amounts stay due"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send a Notice of Dispute",
+      "path": "online",
+      "url": "https://starlink.com/legal/documents/DOC-1020-91087-64?regionCode=US",
+      "note": "Before arbitration, the US terms require a written notice to starlinkresolutions@spacex.com that describes the issue and the resolution wanted. Arbitration can start if it is not resolved within 60 days.",
+      "specs": [
+        {
+          "label": "Email",
+          "value": "starlinkresolutions@spacex.com"
+        },
+        {
+          "label": "Condition",
+          "value": "Describe the issue and the resolution wanted"
+        },
+        {
+          "label": "Response time",
+          "value": "60 days before arbitration can start"
+        },
+        {
+          "label": "Escalation",
+          "value": "American Arbitration Association"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Grok, an AI assistant, answers first on the US phone line and in chat. It can troubleshoot, ship replacement hardware and take orders.",
+    "statements": [
+      {
+        "date": "2026-10-19",
+        "text": "Business Insider reported that SpaceX said Grok Voice answers about 20,000 Starlink calls a day and resolves about 70 percent of them without a human agent.",
+        "sources": [
+          "s9",
+          "s2"
+        ]
+      },
+      {
+        "date": "2026-08-24",
+        "text": "SpaceXAI said Starlink uses Grok Voice to resolve more than 15,000 support and sales calls a day, including hardware diagnosis and replacement shipments.",
+        "sources": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Starlink Customer Support",
+      "url": "https://starlink.com/support/article/bdb63773-e93b-74e8-8e12-2da2fb6d534e",
+      "publisher": "Starlink",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How Starlink handles 20,000 calls a day on Grok Voice",
+      "url": "https://x.ai/stories/starlink",
+      "publisher": "xAI",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Starlink Uses Grok Voice for 15,000 Calls a Day",
+      "url": "https://teslanorth.com/2026/08/25/starlink-grok-voice-15000-calls",
+      "publisher": "Tesla North",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Starlink Terms of Service (United States)",
+      "url": "https://starlink.com/legal/documents/DOC-1020-91087-64?regionCode=US",
+      "publisher": "Starlink",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "How do I cancel service?",
+      "url": "https://starlink.com/support/article/9d43bef2-36fe-bcd1-9f6a-e0304e9cf22e",
+      "publisher": "Starlink",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "How do I return my Starlink kit?",
+      "url": "https://starlink.com/support/article/a522bcf2-1e26-981f-1530-c05052fe2b9c",
+      "publisher": "Starlink",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How do I change my service plan?",
+      "url": "https://starlink.com/support/article/903869c7-4eff-bf52-76c8-2af222799734",
+      "publisher": "Starlink",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Call Starlink customer service and Grok answers (in Japanese)",
+      "url": "https://www.businessinsider.jp/article/2610-starlink-customer-service-grok/",
+      "publisher": "Business Insider Japan",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

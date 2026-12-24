@@ -1,0 +1,73 @@
+{
+  "slug": "us-bank",
+  "fetchedAt": "2026-12-24T21:57:15.379Z",
+  "cfpb": {
+    "company": "U.S. BANCORP",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 7432,
+    "timelyRate": 1,
+    "reliefRate": 0.29468013468013465,
+    "monetaryReliefRate": 0.07892255892255892,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 5237
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 1602
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 586
+      },
+      {
+        "label": "In progress",
+        "count": 7
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Checking or savings account",
+        "count": 2751
+      },
+      {
+        "label": "Credit card",
+        "count": 2146
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 951
+      },
+      {
+        "label": "Mortgage",
+        "count": 707
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Managing an account",
+        "count": 1328
+      },
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 622
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 610
+      },
+      {
+        "label": "Closing an account",
+        "count": 488
+      },
+      {
+        "label": "Opening an account",
+        "count": 426
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=U.S.+BANCORP&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

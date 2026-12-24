@@ -1,0 +1,410 @@
+{
+  "slug": "cricket",
+  "name": "Cricket Wireless",
+  "shortName": "Cricket",
+  "industry": "telecom",
+  "domain": "cricketwireless.com",
+  "hq": "Atlanta, GA",
+  "seeds": [
+    "https://www.cricketwireless.com/contactus",
+    "https://www.cricketwireless.com/support",
+    "https://www.cricketwireless.com/support/accessibility/hearing-aid-compatibility-and-tty",
+    "https://www.cricketwireless.com/support/fraud-protection/fraud"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Cricket has its own support line, 800-274-2538 (1-800-CRICKET), separate from AT&T's and closed on Sundays. A virtual assistant answers chat around the clock, and the contact page lists longer hours for chat than for calls, including Sundays. Plan changes and online returns can be started on its website.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-support",
+      "label": "Customer support",
+      "number": "+18002742538",
+      "display": "800-274-2538",
+      "vanity": "1-800-CRICKET",
+      "primary": true,
+      "handles": [
+        "Account and billing",
+        "Lost or stolen phones",
+        "Unauthorized charges",
+        "SIM swap and port-out fraud"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "09:00",
+            "close": "21:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "12:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1",
+        "s3",
+        "s4"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Cricket Chat",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.cricketwireless.com/contactus",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/New_York",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat"
+          ],
+          "open": "09:00",
+          "close": "23:00"
+        },
+        {
+          "days": [
+            "sun"
+          ],
+          "open": "10:00",
+          "close": "23:00"
+        }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Support pages offer a virtual assistant 24/7 and send customers who want to speak with an expert to the contact page, which lists chat Monday to Saturday 9 a.m. to 11 p.m. and Sunday 10 a.m. to 11 p.m. Eastern.",
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Cricket stores",
+      "value": null,
+      "url": "https://www.cricketwireless.com/stores",
+      "staffedByPeople": true,
+      "note": "Hours vary by store. Devices bought in a store can only be returned or exchanged at that store.",
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "myCricket app",
+      "value": null,
+      "url": "https://www.cricketwireless.com/support/apps-and-services/mycricket-app",
+      "staffedByPeople": null,
+      "note": "Cricket says the app takes payments, shows data usage, changes plans and adds features.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "unknown",
+      "url": "https://www.cricketwireless.com/terms",
+      "note": "Cricket's terms let customers cancel at any time, with no refund or credit for the unused part of the month. Auto Pay is cancelled separately in the online account, by dialing 611 or by calling customer care.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Any time"
+        },
+        {
+          "label": "Refund for unused service",
+          "value": "None"
+        },
+        {
+          "label": "Charges owed",
+          "value": "Until the account is cancelled"
+        },
+        {
+          "label": "Stopping Auto Pay",
+          "value": "Online account or 611 or customer care"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return a device",
+      "path": "mixed",
+      "url": "https://www.cricketwireless.com/support/orders-and-activations/returns-and-exchanges",
+      "note": "Online purchases must be requested for return within 7 days of delivery, through the return portal or customer support, and received within 45 days of the request. In-store purchases go back to the same store within 7 days. Approved online refunds are issued within 10 business days of receipt.",
+      "specs": [
+        {
+          "label": "Deadline to request",
+          "value": "7 days from delivery or in-store purchase"
+        },
+        {
+          "label": "Condition",
+          "value": "Like new with original contents and packaging"
+        },
+        {
+          "label": "Fee",
+          "value": "None online or up to $25 in store if parts are missing"
+        },
+        {
+          "label": "Online purchase",
+          "value": "Return portal or customer support"
+        },
+        {
+          "label": "Store purchase",
+          "value": "Same store"
+        },
+        {
+          "label": "Deadline to arrive",
+          "value": "45 days from the online return request"
+        },
+        {
+          "label": "Refund time",
+          "value": "10 business days from receipt"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change your plan",
+      "path": "online",
+      "url": "https://www.cricketwireless.com/support/plans-and-features/change-my-phone-plan",
+      "note": "Plans are changed online or in the myCricket app and start on the first day of the next monthly cycle. Cricket allows two plan changes per billing cycle and advises scheduling a change more than 3 days before the next month of service.",
+      "specs": [
+        {
+          "label": "Limit",
+          "value": "2 plan changes per billing cycle"
+        },
+        {
+          "label": "Start point",
+          "value": "Online account or myCricket app"
+        },
+        {
+          "label": "Recommended window",
+          "value": "3 days or more before the next month of service"
+        },
+        {
+          "label": "Effective date",
+          "value": "First day of the next monthly cycle"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a payment or charge",
+      "path": "contact",
+      "url": "https://www.cricketwireless.com/terms",
+      "note": "Customers have 180 days to notify customer service or submit a Notice of Dispute; one section of the terms counts from the payment date and another from the payment due date. After a complete notice, the other side has 60 days to investigate before arbitration or small claims court can begin.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "180 days from payment or payment due date (terms state both)"
+        },
+        {
+          "label": "Phone",
+          "value": "800-274-2538 or 611 from a Cricket phone"
+        },
+        {
+          "label": "Escalation",
+          "value": "Notice of Dispute form"
+        },
+        {
+          "label": "Response time after notice",
+          "value": "60 days"
+        },
+        {
+          "label": "If still stuck",
+          "value": "Arbitration or small claims court"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s9"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "File a Cricket Protect claim",
+      "path": "online",
+      "url": "https://www.cricketwireless.com/support/protect-my-device/file-a-claim",
+      "note": "Customers with Cricket Protect file a claim at asurion.com/cricket within 60 days of the incident and pay a non-refundable deductible of $10 to $250. Claims approved by 7 p.m. Eastern are shipped and in most cases delivered the next business day.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Lines with Cricket Protect"
+        },
+        {
+          "label": "Deadline",
+          "value": "60 days from the incident"
+        },
+        {
+          "label": "Fee",
+          "value": "$10 to $250 deductible"
+        },
+        {
+          "label": "Web",
+          "value": "asurion.com/cricket"
+        },
+        {
+          "label": "Replacement delivery",
+          "value": "Next business day in most cases"
+        }
+      ],
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Cricket's support pages offer a virtual assistant in chat 24/7. Its contact page also shows answers labeled as generated using artificial intelligence.",
+    "statements": [
+      {
+        "date": "2022-07-28",
+        "text": "Cricket said it had enhanced its chat and was exploring artificial intelligence technology to give customers new support options.",
+        "sources": [
+          "s11"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Wireless phone service (full-service MVNOs) 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact us",
+      "url": "https://www.cricketwireless.com/contactus",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Support Home",
+      "url": "https://www.cricketwireless.com/support",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Fraud",
+      "url": "https://www.cricketwireless.com/support/fraud-protection/fraud",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Hearing Aid Compatibility and TTY",
+      "url": "https://www.cricketwireless.com/support/accessibility/hearing-aid-compatibility-and-tty",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Returns & Exchanges",
+      "url": "https://www.cricketwireless.com/support/orders-and-activations/returns-and-exchanges",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "What is the myCricket App?",
+      "url": "https://www.cricketwireless.com/support/apps-and-services/mycricket-app",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Cricket Wireless Terms and Conditions of Service",
+      "url": "https://www.cricketwireless.com/terms",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How to Change My Plan",
+      "url": "https://www.cricketwireless.com/support/plans-and-features/change-my-phone-plan",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Arbitration and Notice of Dispute",
+      "url": "https://www.cricketwireless.com/legal-info/arbitration.html",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Cricket Protect: File a Claim",
+      "url": "https://www.cricketwireless.com/support/protect-my-device/file-a-claim",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Cricket Wireless Takes Top Spot in Customer Care",
+      "url": "https://www.cricketwireless.com/the-cricket-connection/customer-care-performance.html",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "slug": "synchrony",
+  "fetchedAt": "2026-12-24T21:57:00.462Z",
+  "cfpb": {
+    "company": "SYNCHRONY FINANCIAL",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 17273,
+    "timelyRate": 0.9622532275806172,
+    "reliefRate": 0.15736516467720768,
+    "monetaryReliefRate": 0.08736953940378726,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 13483
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 1398
+      },
+      {
+        "label": "In progress",
+        "count": 1272
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 1120
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Credit card",
+        "count": 10091
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 3580
+      },
+      {
+        "label": "Debt collection",
+        "count": 2901
+      },
+      {
+        "label": "Checking or savings account",
+        "count": 279
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 2663
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 2347
+      },
+      {
+        "label": "Fees or interest",
+        "count": 2260
+      },
+      {
+        "label": "Took or threatened to take negative or legal action",
+        "count": 1380
+      },
+      {
+        "label": "Closing your account",
+        "count": 960
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=SYNCHRONY+FINANCIAL&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

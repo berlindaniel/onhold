@@ -1,0 +1,318 @@
+{
+  "slug": "american-express",
+  "runAt": "2026-12-24T21:59:41.371Z",
+  "pages": [
+    {
+      "url": "https://www.americanexpress.com/en-us/support/contacts/",
+      "finalUrl": "https://www.americanexpress.com/en-us/support/contacts/",
+      "fetchedAt": "2026-12-24T21:59:36.924Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact American Express | Phone Numbers and Addresses | Amex US",
+      "contentHash": "89ad841521df93c5",
+      "phones": [
+        {
+          "number": "+18005284800",
+          "display": "800-528-4800",
+          "via": "tel-link",
+          "context": "1-800-528-4800"
+        },
+        {
+          "number": "+18004729297",
+          "display": "800-472-9297",
+          "via": "tel-link",
+          "context": "1-800-472-9297"
+        },
+        {
+          "number": "+18882971244",
+          "display": "888-297-1244",
+          "via": "tel-link",
+          "context": "1-888-297-1244"
+        },
+        {
+          "number": "+18772393491",
+          "display": "877-239-3491",
+          "via": "tel-link",
+          "context": "1-877-239-3491"
+        },
+        {
+          "number": "+18009540559",
+          "display": "800-954-0559",
+          "via": "tel-link",
+          "context": "1-800-954-0559"
+        },
+        {
+          "number": "+18772974438",
+          "display": "877-297-4438",
+          "via": "tel-link",
+          "context": "1-877-297-4438"
+        },
+        {
+          "number": "+18002217282",
+          "display": "800-221-7282",
+          "via": "tel-link",
+          "context": "1-800-221-7282"
+        },
+        {
+          "number": "+18334213385",
+          "display": "833-421-3385",
+          "via": "tel-link",
+          "context": "833-421-3385"
+        },
+        {
+          "number": "+18004466307",
+          "display": "800-446-6307",
+          "via": "tel-link",
+          "context": "1-800-446-6307"
+        },
+        {
+          "number": "+18442731384",
+          "display": "844-273-1384",
+          "via": "tel-link",
+          "context": "1-844-273-1384"
+        },
+        {
+          "number": "+18772212639",
+          "display": "877-221-2639",
+          "via": "tel-link",
+          "context": "1-877-221-2639"
+        },
+        {
+          "number": "+18885562436",
+          "display": "888-556-2436",
+          "via": "tel-link",
+          "context": "1-888-556-2436"
+        },
+        {
+          "number": "+18004923344",
+          "display": "800-492-3344",
+          "via": "tel-link",
+          "context": "1-800-492-3344"
+        },
+        {
+          "number": "+18005196736",
+          "display": "800-519-6736",
+          "via": "tel-link",
+          "context": "1-800-519-6736 Mon - Fri: 9 am - 12 am EST"
+        },
+        {
+          "number": "+18005671083",
+          "display": "800-567-1083",
+          "via": "tel-link",
+          "context": "1-800-567-1083"
+        },
+        {
+          "number": "+18005282122",
+          "display": "800-528-2122",
+          "via": "tel-link",
+          "context": "1-800-528-2122"
+        },
+        {
+          "number": "+18888008564",
+          "display": "888-800-8564",
+          "via": "tel-link",
+          "context": "888-800-8564"
+        },
+        {
+          "number": "+18446174612",
+          "display": "844-617-4612",
+          "via": "tel-link",
+          "context": "844-617-4612"
+        },
+        {
+          "number": "+18004923932",
+          "display": "800-492-3932",
+          "via": "tel-link",
+          "context": "1-800-492-3932"
+        },
+        {
+          "number": "+18005975500",
+          "display": "800-597-5500",
+          "via": "tel-link",
+          "context": "1-800-597-5500"
+        },
+        {
+          "number": "+18889868263",
+          "display": "888-986-8263",
+          "via": "tel-link",
+          "context": "1-888-986-8263"
+        },
+        {
+          "number": "+18443584025",
+          "display": "844-358-4025",
+          "via": "tel-link",
+          "context": "1-844-358-4025"
+        },
+        {
+          "number": "+18554312430",
+          "display": "855-431-2430",
+          "via": "tel-link",
+          "context": "1-855-431-2430"
+        },
+        {
+          "number": "+18442649373",
+          "display": "844-264-9373",
+          "via": "tel-link",
+          "context": "1-844-264-9373"
+        },
+        {
+          "number": "+18554971040",
+          "display": "855-497-1040",
+          "via": "tel-link",
+          "context": "1-855-497-1040"
+        },
+        {
+          "number": "+18002973001",
+          "display": "800-297-3001",
+          "via": "tel-link",
+          "context": "1-800-297-3001"
+        },
+        {
+          "number": "+18002973004",
+          "display": "800-297-3004",
+          "via": "tel-link",
+          "context": "1-800-297-3004"
+        },
+        {
+          "number": "+18887816972",
+          "display": "888-781-6972",
+          "via": "tel-link",
+          "context": "1-888-781-6972"
+        },
+        {
+          "number": "+18005285200",
+          "display": "800-528-5200",
+          "via": "tel-link",
+          "context": "1-800-528-5200"
+        },
+        {
+          "number": "+18004452639",
+          "display": "800-445-2639",
+          "via": "tel-link",
+          "context": "1-800-445-2639"
+        },
+        {
+          "number": "+18002972977",
+          "display": "800-297-2977",
+          "via": "tel-link",
+          "context": "1-800-297-2977"
+        },
+        {
+          "number": "+18002973276",
+          "display": "800-297-3276",
+          "via": "tel-link",
+          "context": "1-800-297-3276"
+        }
+      ],
+      "hoursMentions": [
+        "8 am - 11 pm EST, 7 days",
+        "Mon – Fri: 8 am - 12 am EST",
+        "Sat: 10 am - 6:30 pm EST",
+        "8 am - 12 am EST, 7 days",
+        "Mon – Fri: 9 am - 10 pm ET (excluding holidays)",
+        "Mon – Fri: 9:00 am – 7:00 pm EST (hours may vary up to 9 pm EST)",
+        "Mon - Fri: 9 am - 9 pm EST",
+        "Mon - Fri: 9:00 am - 6:00 pm EST",
+        "Mon – Fri: 9:00 am – 7:00 pm EST (hours may vary up to 9:00 pm EST)",
+        "Mon - Fri: 9 am - 12 am EST",
+        "Weekends: 9 am - 6 pm EST",
+        "Mon - Fri: 8 am - 12 am EST"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/AmericanExpressUS",
+        "instagram.com/AmericanExpress",
+        "x.com/americanexpress"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.americanexpress.com/us/customer-service/faq.contact-american-express-overseas.html",
+      "finalUrl": "https://www.americanexpress.com/us/customer-service/faq.contact-american-express-overseas.html",
+      "fetchedAt": "2026-12-24T21:59:38.422Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to Contact Amex While Overseas or International | Amex US",
+      "contentHash": "0d25a438ba9638d6",
+      "phones": [
+        {
+          "number": "+13363931111",
+          "display": "336-393-1111",
+          "via": "text",
+          "context": "sking the operator to use the access code for the country you're in + 336-393-1111. If you're using a cell phone, your service provider may charge you f"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/AmericanExpressUS",
+        "instagram.com/AmericanExpress",
+        "x.com/americanexpress"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.americanexpress.com/us/customer-service/",
+      "finalUrl": "https://www.americanexpress.com/us/customer-service/",
+      "fetchedAt": "2026-12-24T21:59:39.958Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "American Express Customer Service and Help Center | Amex US",
+      "contentHash": "dd3449b11910c52d",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/AmericanExpressUS",
+        "instagram.com/AmericanExpress",
+        "x.com/americanexpress"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Open a Dispute",
+          "url": "https://global.americanexpress.com/account-management/inquiry-disputes?intlink=us_helpCenterHub_topQueries_Openadispute"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

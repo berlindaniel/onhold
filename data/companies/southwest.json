@@ -12,7 +12,7 @@
   ],
   "datasets": { "cfpbCompany": null, "dotCarrier": "Southwest Airlines" },
   "summary": "Southwest publishes a main customer service number plus separate lines for baggage, Rapid Rewards and TTY, without listing phone hours. Its Help Center offers online request forms and a chat assistant, and cancellations and refund requests can be made online.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "customer-service",
@@ -94,6 +94,7 @@
     "available": true,
     "name": null,
     "surfaces": ["web", "app"],
+    "url": "https://support.southwest.com/helpcenter/",
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": { "kind": "unknown" },
@@ -162,7 +163,7 @@
       "task": "cancel",
       "label": "Cancel a flight",
       "path": "online",
-      "url": null,
+      "url": "https://support.southwest.com/helpcenter/article/cancel-flight",
       "note": "Southwest charges no cancel fees on any fare type and asks customers to cancel at least 10 minutes before scheduled departure. An unchanged reservation cancelled within 24 hours of booking is fully refundable if it was booked a week or more before departure.",
       "specs": [
         {"label": "Cancel fee", "value": "None"},
@@ -170,7 +171,7 @@
         {"label": "Full refund window", "value": "24 hours from booking"},
         {"label": "Full refund condition", "value": "Unchanged and booked 7+ days before departure"}
       ],
-      "sources": ["s4", "s9", "s5"]
+      "sources": ["s14", "s4", "s9", "s5"]
     },
     {
       "task": "claim",
@@ -237,18 +238,19 @@
     }
   ],
   "sources": {
-    "s1": { "title": "Contact Information: more phone numbers and contact options", "url": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s2": { "title": "After Your Trip Contact Information", "url": "https://support.southwest.com/helpcenter/article/After-Your-Trip", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s3": { "title": "Contact Us", "url": "https://support.southwest.com/helpcenter/contact-us", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
+    "s1": { "title": "Contact Information: more phone numbers and contact options", "url": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "After Your Trip Contact Information", "url": "https://support.southwest.com/helpcenter/article/After-Your-Trip", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "Contact Us", "url": "https://support.southwest.com/helpcenter/contact-us", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-24" },
     "s4": { "title": "Customer Service Plan (Rev #26-02, effective 10/16/2026)", "url": "https://www.southwest.com/assets/pdfs/corporate-commitments/customer-service-plan.pdf", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
     "s5": { "title": "Refund Policy", "url": "https://support.southwest.com/helpcenter/article/refund-policy", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
     "s6": { "title": "Request a ticket refund", "url": "https://support.southwest.com/helpcenter/request-ticket-refund", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
     "s7": { "title": "My baggage is missing, delayed, or damaged", "url": "https://support.southwest.com/helpcenter/article/lost-damaged-delayed-baggage", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
     "s8": { "title": "Our mailing address", "url": "https://support.southwest.com/helpcenter/article/Our-mailing-address", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
     "s9": { "title": "Fare Types and Benefits", "url": "https://www.southwest.com/airfare-types-benefits/", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
-    "s10": { "title": "Southwest Airlines gives every traveler always-on service with Agentforce", "url": "https://www.salesforce.com/customer-stories/southwest-airlines/agentic-self-service/", "publisher": "Salesforce", "kind": "press", "checkedAt": "2026-12-23" },
+    "s10": { "title": "Southwest Airlines gives every traveler always-on service with Agentforce", "url": "https://www.salesforce.com/customer-stories/southwest-airlines/agentic-self-service/", "publisher": "Salesforce", "kind": "press", "checkedAt": "2026-12-24" },
     "s11": { "title": "Southwest Airlines Partners with Amazon Web Services (AWS) to Accelerate AI Capabilities and Technology Modernization", "url": "https://investors.southwest.com/news-events/press-releases/detail/1932/southwest-airlines-partners-with-amazon-web-services-aws-to-accelerate-ai-capabilities-and-technology-modernization", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-23" },
     "s12": { "title": "Southwest Airlines Co. Form 10-K for fiscal year 2024", "url": "https://www.sec.gov/Archives/edgar/data/92380/000009238025000024/luv-20241231.htm", "publisher": "Southwest Airlines Co. (SEC filing)", "kind": "company", "checkedAt": "2026-12-23" },
-    "s13": { "title": "ACSI Travel Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" }
+    "s13": { "title": "ACSI Travel Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" },
+    "s14": { "title": "Cancel My Flight", "url": "https://support.southwest.com/helpcenter/article/cancel-flight", "publisher": "Southwest Airlines", "kind": "company", "checkedAt": "2026-12-24" }
   }
 }

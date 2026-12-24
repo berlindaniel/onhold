@@ -59,6 +59,28 @@ pages and sees which chat hosts a page calls. `--render-empty` does so only for 
 text; the weekly job uses it. Both need `pnpm exec playwright install chromium`, keep the same rules and add the
 collector token to the browser's user agent.
 
+## Which companies
+
+A company is listed when all of these hold:
+
+1. It sells to US consumers and is still open to customers.
+2. It is named in the latest [ACSI](https://theacsi.com/) study for its industry, or it is a large national brand chosen by hand
+   (Allegiant, American Express, Discover, Synchrony, PayPal, Cash App, Venmo, Microsoft and DoorDash).
+3. It has its own support. A brand whose customers call the parent company's number gets no page of its own.
+
+Industries are seeded in this order: airlines, telecom, banking and retail and tech first, then insurance, utilities and other
+travel. A new industry also needs its value in `Industry` (`pipeline/schema.ts`), `INDUSTRIES` (`src/lib/data.ts`) and `REGULATOR`
+(`src/lib/guide.ts`), and a migration for the check on `companies.industry`. Apply the migration before merging the first
+company of that industry, or the daily snapshot fails.
+
+Left out on purpose: Spirit Airlines stopped flying on 2026-05-02. Sun Country belongs to Allegiant but still has its own
+support; it is a candidate. Netflix is researched but waits for a person to confirm its phone number: its main site does not
+allow automated readers, and without the number its Availability Score would read 0.
+
+When a company closes, merges its support into another or changes its name, edit or remove its file in a pull request that cites
+the announcement. Cox (bought by Charter in August 2026) and Discover (moving to Capital One through early 2027) are the
+ones to watch.
+
 ## Adding a company
 
 1. Copy `data/companies/_example.json` to `data/companies/<slug>.json`.
@@ -68,7 +90,11 @@ collector token to the browser's user agent.
 4. `pnpm collect <slug>` and read the drift report. Fix anything it contradicts.
 5. `pnpm public-record <slug>` if a dataset covers the company.
 6. `pnpm sample-reports` if sample data is still in use (see below).
-7. `pnpm dev`, read the page, open a pull request.
+7. Add a logo and its row in `src/assets/logos/SOURCES.md`. Without one the site shows the first letter of the name.
+8. `pnpm dev`, read the page, open a pull request.
+
+Put `humanRoute` on a line only if it helps any caller. The guide ranks such a line above the main number, so a
+route on a specialised line (disability, fraud, store issues) belongs in `frontDoorNote`.
 
 The research brief works as a prompt for an AI agent as written. Give the agent the brief, the
 schema and the example file, and review its "could not confirm" list before merging. An agent's
