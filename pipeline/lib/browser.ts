@@ -4,7 +4,7 @@
  * first, visits are spaced, and the user agent carries the collector's own name.
  */
 import type { Browser } from 'playwright';
-import { TIMEOUT_MS, USER_AGENT, politeWait } from './fetch.ts';
+import { Disallowed, TIMEOUT_MS, USER_AGENT, politeWait, robotsAllow } from './fetch.ts';
 
 /** Time for scripts to fill the page after it loads. */
 const SETTLE_MS = 4000;
@@ -33,6 +33,7 @@ export async function renderPage(url: string): Promise<Rendered> {
     });
     await politeWait(url);
     const res = await tab.goto(url, { waitUntil: 'domcontentloaded', timeout: TIMEOUT_MS * 2 });
+    if (!(await robotsAllow(tab.url()))) throw new Disallowed(tab.url());
     await tab.waitForTimeout(SETTLE_MS);
     return { status: res?.status() ?? null, finalUrl: tab.url(), html: await tab.content(), hosts: [...hosts] };
   } finally {

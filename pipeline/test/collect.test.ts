@@ -1,9 +1,12 @@
 /** The collector's pure parts: what is read off a page, what counts as a change, and which proposed facts stand. */
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { test } from 'node:test';
 import * as cheerio from 'cheerio';
 import { extractEmails, extractOptions, extractSocials, extractTaskLinks, extractTextCodes, pageText } from '../lib/extract.ts';
 import { changes } from '../lib/changes.ts';
+import { Disallowed, politeFetch } from '../lib/fetch.ts';
 import { checkQuotes } from '../lib/quotes.ts';
 import type { ObservedPage } from '../schema.ts';
 
@@ -33,4 +36,24 @@ test('reports what was added and removed between two readings', () => {
 test('drops a proposed fact whose quote is not on the page', () => {
   const facts = [{ quote: 'press 0  to reach a PERSON.' }, { quote: 'Press 9 for a manager.' }, { quote: 'a' }];
   assert.deepEqual(checkQuotes(facts, text), { kept: [facts[0]], dropped: 2 });
+});
+
+test('does not follow a redirect to a page robots.txt disallows', async () => {
+  const asked: string[] = [];
+  const server = createServer((req, res) => {
+    asked.push(req.url!);
+    if (req.url === '/robots.txt') return void res.end('User-agent: *\nDisallow: /private');
+    if (req.url === '/moved') return void res.writeHead(302, { location: '/private' }).end();
+    if (req.url === '/renamed') return void res.writeHead(301, { location: '/page' }).end();
+    res.end('ok');
+  }).listen(0);
+  try {
+    const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
+    await assert.rejects(politeFetch(`${origin}/moved`), Disallowed);
+    assert.ok(!asked.includes('/private'));
+    const res = await politeFetch(`${origin}/renamed`);
+    assert.equal(res.url, `${origin}/page`);
+  } finally {
+    server.close();
+  }
 });

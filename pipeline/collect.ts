@@ -29,7 +29,7 @@ import {
   extractTextCodes, looksLikeBotWall, pageText,
 } from './lib/extract.ts';
 import { closeBrowser, renderPage } from './lib/browser.ts';
-import { BLOCKED_STATUS, USER_AGENT, politeFetch, robotsAllow } from './lib/fetch.ts';
+import { BLOCKED_STATUS, Disallowed, USER_AGENT, politeFetch, robotsAllow } from './lib/fetch.ts';
 import { connect, dueSources, finishRun, record, startRun } from './lib/crawl-db.ts';
 import { driftReport } from './lib/drift.ts';
 
@@ -91,6 +91,12 @@ function observe(page: ObservedPage, html: string, extraHaystack = ''): Observed
   };
 }
 
+const unread = (page: ObservedPage, err: unknown): ObservedPage => ({
+  ...page,
+  outcome: err instanceof Disallowed ? 'disallowed' : 'error',
+  note: err instanceof Error ? err.message.split('\n')[0] : String(err),
+});
+
 async function collectHttp(url: string): Promise<ObservedPage> {
   const page = emptyPage(url, 'http');
   try {
@@ -101,7 +107,7 @@ async function collectHttp(url: string): Promise<ObservedPage> {
     if (!res.ok) return { ...page, outcome: 'error', note: `HTTP ${res.status}` };
     return observe(page, await res.text());
   } catch (err) {
-    return { ...page, outcome: 'error', note: err instanceof Error ? err.message : String(err) };
+    return unread(page, err);
   }
 }
 
@@ -114,7 +120,7 @@ async function collectBrowser(url: string): Promise<ObservedPage> {
     if (status && BLOCKED_STATUS.includes(status)) return { ...page, outcome: 'blocked', note: `HTTP ${status}` };
     return observe(page, html, hosts.join('\n'));
   } catch (err) {
-    return { ...page, outcome: 'error', note: err instanceof Error ? err.message.split('\n')[0] : String(err) };
+    return unread(page, err);
   }
 }
 
