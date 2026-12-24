@@ -6,6 +6,7 @@ import Fold from '../../components/Fold.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
 import Guides from '../../components/Guides.astro';
 import Icon from '../../components/Icon.astro';
+import LiveReports from '../../components/LiveReports.astro';
 import Logo from '../../components/Logo.astro';
 import Measure from '../../components/Measure.astro';
 import OpenHours from '../../components/OpenHours.astro';
@@ -191,6 +192,7 @@ const peers: Bar[] = cfpb
             )}
           </div>
         ) : <p class="dim">No reports</p>}
+        <LiveReports slug={f.slug} />
       </section>
 
       <section aria-labelledby="reference-title">

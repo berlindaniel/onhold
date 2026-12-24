@@ -71,7 +71,7 @@ export function companies(): Company[] {
   return cache;
 }
 
-/** Site-relative link that respects the GitHub Pages base path. */
+/** Site-relative link that respects the configured base path. */
 export function href(path = '/'): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return `${base}${path.startsWith('/') ? path : `/${path}`}`;

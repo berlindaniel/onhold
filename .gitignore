@@ -16,3 +16,14 @@ dist/
 .impeccable/tmp/
 .impeccable/questions/
 .impeccable/hook.cache.json
+
+# Cloudflare Workers: local secrets and state
+.dev.vars
+.dev.vars.*
+.wrangler/
+
+# Model-proposed facts waiting for a person
+data/candidates/
+
+# Built data releases
+exports/

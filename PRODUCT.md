@@ -10,7 +10,7 @@ web
 
 ## Stack
 
-delegated: Astro (static output) + TypeScript + hand-written CSS, deployed to GitHub Pages by a GitHub Actions workflow. Chosen because every page is generated from versioned data files, the site needs almost no client JavaScript, and the brief fixes GitHub as the host for now. Data pipeline is plain Node scripts in the same repo.
+delegated: Astro (static output) + TypeScript + hand-written CSS, published to Cloudflare at onhold.fyi by a GitHub Actions workflow. Chosen because every page is generated from versioned data files, the site needs almost no client JavaScript, and static files cost nothing to serve (owner's choice of host and domain, 2026-12-24). Data pipeline is plain Node scripts in the same repo.
 
 ## Users
 
@@ -46,16 +46,16 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 
 - Visitors arrive from search or a shared link, mostly on phones, looking for one company. **(inferred)**
 - Facts are gathered by a repeatable pipeline (`pipeline/`): a registry of companies and seed URLs, an HTTP collector with robots.txt compliance, extractors for phone numbers, hours and chat vendors, official-dataset adapters, and a curated layer for facts a crawler cannot read. Every fact carries a source URL and a checked date.
-- Consumer ratings are collected through structured GitHub issue forms for now, then ingested into data files by a workflow. A Supabase backend exists for local use only (2026-12-23, not deployed).
+- Consumer ratings are collected by the site's report form and stored in a database (Cloudflare and Supabase, in production since 2026-12-24). `docs/ARCHITECTURE.md` describes it.
 
 ## Capabilities and Constraints
 
-- The published site is static. No server, database or accounts are deployed in this phase.
-- Public GitHub repo; GitHub Pages hosting.
+- The published site is static. Reports go to a separate backend; visitors have no accounts.
+- Public GitHub repo; Cloudflare hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.
 - Launch decision (owner): the reports layer is seeded with synthetic sample reports so the interface is populated. Every sample report and every figure derived from one is labeled SAMPLE, is generated from one shared random distribution so it says nothing about any company, and never feeds the objective scores. Sample data lives apart from real reports and is removed once real ones arrive.
 - Terminology on the site: **Availability** (documented human access and staffed hours, 0 to 100; called `reach` in code and data), **Answered by** (what answers first on each channel: human, menu or AI; `frontDoor` in code), **Human** (a person at the company; "agent" alone is not used, since visitors read it as AI), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
-- Undecided: long-term backend for ratings, moderation policy at scale, company right-of-reply workflow beyond GitHub issues, coverage beyond the US.
+- Undecided: moderation policy at scale, company right-of-reply workflow beyond GitHub issues, coverage beyond the US.
 
 ## Brand Commitments
 

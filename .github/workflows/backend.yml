@@ -1,6 +1,7 @@
 name: Daily snapshot
 
-# Records each company's figures for the day, copies published reports into data/ and redeploys.
+# Records each company's figures for the day, copies the daily figures into data/ and redeploys.
+# Reports themselves stay out of this public repository: a deleted report could not be removed from its history.
 # Does nothing until the PUBLIC_SUPABASE_URL repository variable is set.
 on:
   schedule:
@@ -34,13 +35,13 @@ jobs:
         env:
           SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
         run: node pipeline/snapshot.ts
-      - run: node pipeline/pull-reports.ts
+      - run: node pipeline/pull-reports.ts --snapshots-only
       - run: pnpm validate
       - name: Commit and redeploy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          git add data/reports data/snapshots 2>/dev/null || git add data/snapshots
+          git add data/snapshots
           if git diff --cached --quiet; then echo "No changes."; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

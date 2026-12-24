@@ -1,6 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "src/**/*", "pipeline/**/*"],
+  "include": [".astro/types.d.ts", "src/**/*", "pipeline/**/*", "shared/**/*"],
   "exclude": ["dist", "node_modules"],
   "compilerOptions": {
     "allowImportingTsExtensions": true,

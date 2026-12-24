@@ -47,8 +47,9 @@ const round = (n: number, digits: number) => Number(`${Math.round(Number(`${n}e$
 export function windowStats(reports: Report[], day: string, min = { count: MIN_SCORE_N, days: MIN_SCORE_DAYS }): WindowStats {
   const from = addDays(day, 1 - WINDOW);
   const list = reports.filter((r) => r.date >= from && r.date <= day && receivedOn(r) <= day);
-  const weights = dayWeights(list);
-  const enough = [...weights.values()].reduce((a, b) => a + b, 0) >= min.count - 1e-9 && reportDays(list) >= min.days;
+  // Weights depend on every report received by then, not only those in the window.
+  const weights = dayWeights(reports.filter((r) => receivedOn(r) <= day));
+  const enough = list.reduce((sum, r) => sum + weights.get(r)!, 0) >= min.count - 1e-9 && reportDays(list) >= min.days;
   const waits = list.filter((r) => r.minutesToHuman !== null).map((r) => ({ value: r.minutesToHuman!, weight: weights.get(r)! }));
   const average = (of: (r: Report) => number) => weightedMean(list.map((r) => ({ value: of(r), weight: weights.get(r)! })));
   return {

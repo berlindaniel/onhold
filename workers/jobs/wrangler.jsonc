@@ -1,0 +1,18 @@
+// Scoring, rollups, the published files and the archive.
+{
+  "name": "onhold-jobs",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "routes": [{ "pattern": "live.onhold.fyi", "custom_domain": true }],
+  "triggers": { "crons": ["* * * * *", "23 3 * * *"] },
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "onhold-public" },
+    // Whole reports. Never give this bucket a public address.
+    { "binding": "ARCHIVE", "bucket_name": "onhold-archive" }
+  ],
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "7480c78fa64445beae31a4d42007d7c4", "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:54322/postgres" }
+  ],
+  "observability": { "enabled": true }
+}

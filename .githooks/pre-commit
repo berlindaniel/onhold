@@ -1,0 +1,4 @@
+#!/bin/sh
+# Keeps docs/ARCHITECTURE.md current. See pipeline/docs.ts. Installed by `pnpm install` (core.hooksPath).
+command -v node >/dev/null 2>&1 || exit 0
+exec node pipeline/docs.ts --hook

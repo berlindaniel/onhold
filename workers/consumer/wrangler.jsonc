@@ -1,0 +1,19 @@
+// Queue to database. Secret: QUEUE_KEY.
+{
+  "name": "onhold-consumer",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Reads a queue only, so it needs no address.
+  "workers_dev": false,
+  "queues": {
+    "consumers": [
+      { "queue": "onhold-reports", "max_batch_size": 100, "max_batch_timeout": 1, "max_retries": 20, "retry_delay": 30, "dead_letter_queue": "onhold-reports-dead" }
+    ]
+  },
+  // `wrangler hyperdrive create` gives the id. It should log in as a role granted only onhold_worker.
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "7480c78fa64445beae31a4d42007d7c4", "localConnectionString": "postgresql://postgres:postgres@127.0.0.1:54322/postgres" }
+  ],
+  "observability": { "enabled": true }
+}

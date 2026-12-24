@@ -226,6 +226,15 @@ export const ObservedPage = z.object({
     context: z.string(),
   })),
   hoursMentions: z.array(z.string()),
+  emails: z.array(z.string()).default([]),
+  /** Handles as "site/name", e.g. "x.com/DeltaAssist" */
+  socials: z.array(z.string()).default([]),
+  /** Short codes the page says to text */
+  textCodes: z.array(z.string()).default([]),
+  /** Links that look like a way to do a task yourself */
+  taskLinks: z.array(z.object({ task: z.string(), label: z.string(), url: z.string() })).default([]),
+  /** Sentences that describe a phone menu or chat choice, e.g. "Press 0" */
+  options: z.array(z.string()).default([]),
   chatVendors: z.array(z.object({ vendor: z.string(), evidence: z.string() })),
   signals: z.object({
     liveChat: z.boolean(),

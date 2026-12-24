@@ -189,3 +189,81 @@ export function pageText($: cheerio.CheerioAPI): string {
   clone('script, style, noscript, svg, template, iframe').remove();
   return clone('body').text().replace(/[ \t\f\v]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
 }
+
+export function extractEmails($: cheerio.CheerioAPI, bodyText: string): string[] {
+  const found = new Set<string>();
+  const add = (raw: string) => {
+    const email = raw.trim().toLowerCase().replace(/\.$/, '');
+    if (/^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(email)) found.add(email);
+  };
+  $('a[href^="mailto:"]').each((_, el) => add(($(el).attr('href') ?? '').slice(7).split('?')[0]));
+  for (const m of bodyText.matchAll(/[\w.%+-]+@[\w-]+(?:\.[\w-]+)+/g)) add(m[0]);
+  return [...found].sort().slice(0, 10);
+}
+
+const SOCIAL_HOSTS: Record<string, string> = {
+  'x.com': 'x.com', 'twitter.com': 'x.com', 'facebook.com': 'facebook.com', 'm.me': 'm.me', 'instagram.com': 'instagram.com', 'wa.me': 'wa.me',
+};
+const NOT_A_HANDLE = /^(share|sharer|sharer\.php|intent|home|search|hashtag|dialog|plugins|tr|p)$/i;
+
+export function extractSocials($: cheerio.CheerioAPI): string[] {
+  const found = new Set<string>();
+  $('a[href*="//"]').each((_, el) => {
+    try {
+      const url = new URL($(el).attr('href') ?? '', 'https://invalid.example');
+      const site = SOCIAL_HOSTS[url.hostname.replace(/^www\./, '')];
+      const handle = url.pathname.split('/')[1];
+      if (site && handle && !NOT_A_HANDLE.test(handle)) found.add(`${site}/${handle}`);
+    } catch {
+      /* not a link */
+    }
+  });
+  return [...found].sort().slice(0, 10);
+}
+
+export function extractTextCodes(bodyText: string): string[] {
+  const found = new Set<string>();
+  for (const m of bodyText.matchAll(/\btext\b[^.\n]{0,40}?\b(?:to|at)\s+(\d{5,6})\b/gi)) found.add(m[1]);
+  return [...found].sort();
+}
+
+const TASK_WORDS: [string, RegExp][] = [
+  ['refund', /\brefunds?\b/i],
+  ['change', /\b(change|modify|reschedule)\b.{0,30}\b(flight|trip|booking|reservation|order|plan|appointment)\b/i],
+  ['cancel', /\bcancel(?:lation)?\b/i],
+  ['dispute', /\bdispute\b/i],
+  ['complaint', /\b(complaint|complain)\b/i],
+  ['claim', /\b(file|make|start|submit|track)\b.{0,30}\bclaim\b/i],
+  ['close_account', /\b(close|delete)\b.{0,15}\baccount\b/i],
+];
+
+export function extractTaskLinks($: cheerio.CheerioAPI, pageUrl: string): { task: string; label: string; url: string }[] {
+  const found = new Map<string, { task: string; label: string; url: string }>();
+  $('a[href]').each((_, el) => {
+    const label = squeeze($(el).text()).slice(0, 80);
+    const task = TASK_WORDS.find(([, re]) => re.test(label))?.[0];
+    if (!task) return;
+    try {
+      const url = new URL($(el).attr('href') ?? '', pageUrl);
+      if (!/^https?:$/.test(url.protocol)) return;
+      url.hash = '';
+      found.set(`${task} ${url.href}`, { task, label, url: url.href });
+    } catch {
+      /* not a link */
+    }
+  });
+  return [...found.values()].slice(0, 20);
+}
+
+const OPTION = /\bpress\s+(?:\d|zero|star|pound)\b|\b(?:say|type|reply(?: with)?)\s+["“'‘][^"”'’]{1,30}["”'’]|\b(?:phone|voice) menu\b/i;
+
+/** Sentences that tell a caller or chatter which choice to make. */
+export function extractOptions(bodyText: string): string[] {
+  const out = new Set<string>();
+  for (const chunk of bodyText.split(/(?<=[.!?])\s+|\n+/)) {
+    const s = squeeze(chunk);
+    if (s.length >= 6 && s.length <= 240 && OPTION.test(s)) out.add(s);
+    if (out.size >= 10) break;
+  }
+  return [...out];
+}

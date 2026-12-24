@@ -19,6 +19,13 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Architecture doc
+        env:
+          BASE: ${{ github.base_ref }}
+        run: |
+          if [ -z "$BASE" ]; then node pipeline/docs.ts --check; exit; fi
+          git fetch --no-tags --unshallow origin "$BASE"
+          node pipeline/docs.ts --check --since "origin/$BASE"
       - name: Validate data
         run: pnpm validate
       - name: Type check
