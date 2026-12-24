@@ -1,0 +1,320 @@
+{
+  "slug": "booking-com",
+  "name": "Booking.com",
+  "shortName": "Booking.com",
+  "industry": "travel",
+  "domain": "booking.com",
+  "hq": "Amsterdam, Netherlands",
+  "seeds": [
+    "https://www.booking.com/customer-service.html",
+    "https://www.booking.com/content/terms.html"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Booking.com says its agents can be reached 24/7 by message or phone, but the public pages we read print no US phone number. It points customers to the Help Center, the app or the booking itself. An AI tool is the first point of contact for many questions and can pass them to a person.",
+  "coverageNote": "Booking.com's Help Center could not be read by our tools. Booking.com says it can be called 24/7, but the pages we could read print no number.",
+  "checkedAt": "2026-12-24",
+  "phones": [],
+  "chat": {
+    "available": true,
+    "name": "AI Trip Support",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.booking.com/customer-service.html",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Booking.com describes AI Trip Support as a first point of contact that hands complex questions to a customer service representative, and lists the US among the countries where it is live. Its customer service page says agents are always available by message or phone.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s3",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "messaging",
+      "label": "Message to customer service",
+      "value": null,
+      "url": "https://www.booking.com/customer-service.html",
+      "staffedByPeople": true,
+      "note": "Booking.com says its agents reply to messages about a booking as soon as possible, and suggests calling for anything urgent.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Message to the property",
+      "value": null,
+      "url": "https://secure.booking.com/inbox",
+      "staffedByPeople": null,
+      "note": "Booking.com suggests contacting the property for details about a stay.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Dispute Resolution page",
+      "value": null,
+      "url": "https://secure.booking.com/dispute_resolution.en-us.html",
+      "staffedByPeople": null,
+      "note": "Form for the written notice that US customers must give before starting arbitration.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a booking",
+      "path": "online",
+      "url": "https://secure.booking.com/mytrips.en-us.html",
+      "note": "A booking with free cancellation can be cancelled without a fee in time. Otherwise the property sets the fee, which is listed in the booking's cancellation policy.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Cancellation policy listed in the booking"
+        },
+        {
+          "label": "Fee: free cancellation booking",
+          "value": "None before the deadline"
+        },
+        {
+          "label": "Fee: late or non-refundable booking",
+          "value": "Set by the property"
+        },
+        {
+          "label": "Web",
+          "value": "Manage your booking"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a booking",
+      "path": "online",
+      "url": "https://secure.booking.com/mytrips.en-us.html",
+      "note": "Changes are made from the confirmation email or on Booking.com. Depending on the property's policy, customers can change dates, check-in times, guest details, room type or card details.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Property's policy"
+        },
+        {
+          "label": "Web",
+          "value": "Manage your booking or the confirmation email"
+        },
+        {
+          "label": "Changes offered",
+          "value": "Dates / check-in times / guest details / room type"
+        },
+        {
+          "label": "If stuck",
+          "value": "Help Center (24 hours a day)"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get a refund",
+      "path": "mixed",
+      "url": "https://www.booking.com/customer-service.html",
+      "note": "Any refund after a cancellation or no-show depends on the property's policy. If the property charged the card, the property handles the refund. Customer service handles payment questions and Booking.com Rewards refunds.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Property's cancellation or no-show policy"
+        },
+        {
+          "label": "Start point: property charged the card",
+          "value": "The property"
+        },
+        {
+          "label": "Start point: payment to Booking.com",
+          "value": "Booking.com customer service"
+        },
+        {
+          "label": "Rewards refund",
+          "value": "Booking.com customer service"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Handle a damage payment request",
+      "path": "unknown",
+      "url": "https://www.booking.com/content/terms.html",
+      "note": "Guests should report damage to staff before checkout. Where a property has a damage policy, it has 14 days to send a payment request through Booking.com, up to a limit shown when booking. The policy does not cover ordinary wear and tear or general cleaning.",
+      "specs": [
+        {
+          "label": "Deadline to report damage",
+          "value": "Before checkout"
+        },
+        {
+          "label": "Window for the property's request",
+          "value": "14 days"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Ordinary wear and tear and general cleaning"
+        },
+        {
+          "label": "Maximum charge",
+          "value": "Limit shown when booking"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "mixed",
+      "url": "https://www.booking.com/customer-service.html",
+      "note": "Complaints go to customer service through the booking, the app or the Help Center, and Booking.com suggests calling for an immediate answer. An unresolved complaint needs written notice through the Dispute Resolution page, and either side can start arbitration if it is not settled in 60 days.",
+      "specs": [
+        {
+          "label": "Web and app",
+          "value": "Your booking or the Help Center"
+        },
+        {
+          "label": "Phone",
+          "value": "Suggested for an immediate answer"
+        },
+        {
+          "label": "Escalation",
+          "value": "Written notice through the Dispute Resolution page"
+        },
+        {
+          "label": "Review period before arbitration",
+          "value": "60 days"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Booking.com uses AI Trip Support as a first point of contact online and AI Voice Support on English-language phone lines. It says both can pass a customer to a human agent.",
+    "statements": [
+      {
+        "date": "2025-10-09",
+        "text": "Booking.com described AI Trip Support as a first point of contact that is live in the US, and AI Voice Support as a tool on its English-speaking phone lines. It said both hand over to a person when needed.",
+        "sources": [
+          "s3"
+        ]
+      },
+      {
+        "date": "2025-10-24",
+        "text": "Booking.com told Which? it was not replacing customer service with AI, that AI Voice Support resolves some requests such as cancellations, and that customers are connected to a human agent when required.",
+        "sources": [
+          "s4"
+        ]
+      },
+      {
+        "date": "2026-02-18",
+        "text": "Parent company Booking Holdings said its customer service cost per booking fell by about 10% year over year with the help of generative AI.",
+        "sources": [
+          "s5"
+        ]
+      },
+      {
+        "date": "2026-11-03",
+        "text": "Booking Holdings said AI agents let customers cancel a booking or get answers without contacting customer service, and that it offers service in over 40 languages with both AI agents and people around the clock.",
+        "sources": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Travel Agencies 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Booking.com Customer Service",
+      "url": "https://www.booking.com/customer-service.html",
+      "publisher": "Booking.com",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Customer terms of service (updated December 10, 2026)",
+      "url": "https://www.booking.com/content/terms.html",
+      "publisher": "Booking.com",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Booking.com Debuts Agentic AI Innovations, Adding to its Robust Suite of GenAI Tools for Customers",
+      "url": "https://www.hospitalitynet.org/news/4129287/bookingcom-debuts-agentic-ai-innovations-adding-to-its-robust-suite-of-genai-tools-for-customers",
+      "publisher": "Hospitality Net (Booking.com press release)",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Booking.com replaces customer service staff with AI",
+      "url": "https://www.which.co.uk/news/article/booking.com-replaces-customer-service-staff-with-ai-a3Pev2k03sgS",
+      "publisher": "Which?",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "AI Cuts Booking Holdings Customer Service Costs 10% as Volumes Rise",
+      "url": "https://www.pymnts.com/earnings/2026/ai-cuts-booking-holdings-customer-service-costs-10-as-volumes-rise/",
+      "publisher": "PYMNTS",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Booking Holdings (BKNG) Q3 2026 Earnings Call Transcript",
+      "url": "https://www.webull.com/news/15866225097808897",
+      "publisher": "Webull",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

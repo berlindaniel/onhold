@@ -1,0 +1,272 @@
+{
+  "slug": "enterprise",
+  "runAt": "2026-12-24T22:50:12.461Z",
+  "pages": [
+    {
+      "url": "https://www.enterprise.com/en/help/contact.html",
+      "finalUrl": "https://www.enterprise.com/en/help/contact.html",
+      "fetchedAt": "2026-12-24T22:50:07.923Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Enterprise Rent-A-Car",
+      "contentHash": "5b8fdc4f08542ce6",
+      "phones": [
+        {
+          "number": "+18552669289",
+          "display": "855-266-9289",
+          "via": "tel-link",
+          "context": "+1 855-266-9289"
+        },
+        {
+          "number": "+18774160000",
+          "display": "877-416-0000",
+          "via": "tel-link",
+          "context": "1-877-416-0000"
+        },
+        {
+          "number": "+18336330739",
+          "display": "833-633-0739",
+          "via": "tel-link",
+          "context": "1-833-633-0739"
+        },
+        {
+          "number": "+18552669565",
+          "display": "855-266-9565",
+          "via": "tel-link",
+          "context": "+1 855-266-9565"
+        },
+        {
+          "number": "+18003076666",
+          "display": "800-307-6666",
+          "via": "tel-link",
+          "context": "+1 800-307-6666"
+        },
+        {
+          "number": "+18665076222",
+          "display": "866-507-6222",
+          "via": "tel-link",
+          "context": "+1 866-507-6222"
+        },
+        {
+          "number": "+18662254284",
+          "display": "866-225-4284",
+          "via": "tel-link",
+          "context": "+1 866-225-4284"
+        },
+        {
+          "number": "+18778815500",
+          "display": "877-881-5500",
+          "via": "tel-link",
+          "context": "1-877-881-5500"
+        },
+        {
+          "number": "+18664589227",
+          "display": "866-458-9227",
+          "via": "tel-link",
+          "context": "1-866-4-LUX-CAR"
+        },
+        {
+          "number": "+18882277253",
+          "display": "888-227-7253",
+          "via": "tel-link",
+          "context": "1-888-227-7253"
+        },
+        {
+          "number": "+18887368287",
+          "display": "888-736-8287",
+          "via": "tel-link",
+          "context": "1-888-736-8287"
+        },
+        {
+          "number": "+18772335338",
+          "display": "877-233-5338",
+          "via": "tel-link",
+          "context": "1-877-233-5338"
+        },
+        {
+          "number": "+18003258838",
+          "display": "800-325-8838",
+          "via": "tel-link",
+          "context": "1-800-325-8838"
+        },
+        {
+          "number": "+18884803722",
+          "display": "888-480-3722",
+          "via": "tel-link",
+          "context": "Direct Dealer Program: 1-888-480-3722"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with us Monday-Friday between the hours of 8:00 AM and 5:00 PM Central | Closed Weekends and Holidays"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/enterprise",
+        "instagram.com/enterprise"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "View/Modify/Cancel Reservation",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html"
+        },
+        {
+          "task": "cancel",
+          "label": "View/Modify/Cancel",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html?icid=header.reservations.car.rental-_-modify-_-ENUS.NULL"
+        },
+        {
+          "task": "cancel",
+          "label": "View/Modify/Cancel",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html?icid=footer.reservations-_-modify-_-ENUS.NULL"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sierra",
+          "evidence": "<script type=\"module\" src=\"https://sierra.chat/agent/MONKDRQBnYfdMcUBnYfdMloxGID3vUYiG"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-general/accident-in-rental-car.html",
+      "finalUrl": "https://www.enterprise.com/en/car-rental-faqs/us-general/accident-in-rental-car.html",
+      "fetchedAt": "2026-12-24T22:50:09.461Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "What Should I Do If I Get Into an Accident In A Rental Car? | Enterprise Rent-A-Car",
+      "contentHash": "05b1a36555ca818a",
+      "phones": [
+        {
+          "number": "+18003076666",
+          "display": "800-307-6666",
+          "via": "text",
+          "context": "assistance and file a police report. Then call Roadside Assistance at 1-800-307-6666, which is available 24 hours a day, to report the incident after auth"
+        }
+      ],
+      "hoursMentions": [
+        "Then call Roadside Assistance at 1-800-307-6666, which is available 24 hours a day, to report the incident after authorities have been engaged."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/enterprise",
+        "instagram.com/enterprise"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "View/Modify/Cancel Reservation",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html"
+        },
+        {
+          "task": "cancel",
+          "label": "View/Modify/Cancel",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html?icid=header.reservations.car.rental-_-modify-_-ENUS.NULL"
+        },
+        {
+          "task": "cancel",
+          "label": "View/Modify/Cancel",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html?icid=footer.reservations-_-modify-_-ENUS.NULL"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.enterprise.com/en/help/customers-with-disabilities.html",
+      "finalUrl": "https://www.enterprise.com/en/help/customers-with-disabilities.html",
+      "fetchedAt": "2026-12-24T22:50:10.899Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Customers with Disabilities | Enterprise Rent-A-Car",
+      "contentHash": "70768ea384129c99",
+      "phones": [
+        {
+          "number": "+18662254284",
+          "display": "866-225-4284",
+          "via": "tel-link",
+          "context": "At Enterprise, we take website accessibility seriously. If for some reason you are having trouble with our website, we are available 24/7 to assist at (866) 225-4284."
+        },
+        {
+          "number": "+18662241750",
+          "display": "866-224-1750",
+          "via": "tel-link",
+          "context": "In the U.S., Wheelchair Getaways and Wheel-Accessible Van Rentals are such ventures. You can contact Wheelchair Getaways at www.wheelchairgetaways.com or 1-866-224-1750 and Accessible Van Rentals with Wheelers at www.whe"
+        },
+        {
+          "number": "+18006422042",
+          "display": "800-642-2042",
+          "via": "tel-link",
+          "context": "We don't. In many major U.S. metropolitan areas, specialty companies offer vehicles equipped with wheelchair lifts and other devices for short- and long-term rentals. Wheelchair Getaways is one of those companies, and yo"
+        },
+        {
+          "number": "+18004561371",
+          "display": "800-456-1371",
+          "via": "text",
+          "context": "Accessible Van Rentals with Wheelers at www.wheelersvanrentals.com or 1-800-456-1371. Please note that Enterprise is only providing this information as a"
+        }
+      ],
+      "hoursMentions": [
+        "If for some reason you are having trouble with our website, we are available 24/7 to assist at (866) 225-4284."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/enterprise",
+        "instagram.com/enterprise"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "View/Modify/Cancel Reservation",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html"
+        },
+        {
+          "task": "cancel",
+          "label": "View/Modify/Cancel",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html?icid=header.reservations.car.rental-_-modify-_-ENUS.NULL"
+        },
+        {
+          "task": "cancel",
+          "label": "View/Modify/Cancel",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html?icid=footer.reservations-_-modify-_-ENUS.NULL"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

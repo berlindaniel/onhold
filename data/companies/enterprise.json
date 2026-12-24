@@ -1,0 +1,456 @@
+{
+  "slug": "enterprise",
+  "name": "Enterprise Rent-A-Car",
+  "shortName": "Enterprise",
+  "industry": "travel",
+  "domain": "enterprise.com",
+  "hq": "St. Louis, MO",
+  "seeds": [
+    "https://www.enterprise.com/en/help/contact.html",
+    "https://www.enterprise.com/en/car-rental-faqs/us-general/accident-in-rental-car.html",
+    "https://www.enterprise.com/en/help/customers-with-disabilities.html"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Enterprise publishes separate lines for customer service, reservations and roadside assistance, plus a Spanish reservations line. Its Contact Us page opens a chat on weekdays from 8 AM to 5 PM Central. Questions about a deposit or a charge go to the branch that rented the car.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18552669565",
+      "display": "855-266-9565",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Customer service and support"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "Roadside assistance",
+      "number": "+18003076666",
+      "display": "800-307-6666",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Breakdowns",
+        "Accidents",
+        "Towing"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "reservations",
+      "label": "Reservations",
+      "number": "+18552669289",
+      "display": "855-266-9289",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "New bookings",
+        "Help with reservations"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "spanish",
+      "label": "Reservations in Spanish",
+      "number": "+18774160000",
+      "display": "877-416-0000",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Reservations in Spanish"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "disabilities",
+      "label": "Customers with disabilities",
+      "number": "+18662254284",
+      "display": "866-225-4284",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Adaptive driving devices",
+        "Website accessibility help"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Enterprise states 24/7 for help with its website. It accepts relay calls.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.enterprise.com/en/help/contact.html",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Chicago",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The Chat with Us link on the Contact Us page lists these hours and is closed on weekends and holidays. Enterprise does not say whether a person or an assistant answers.",
+    "shortcut": null,
+    "sources": [
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Lost and found report",
+      "value": null,
+      "url": "https://www.enterpriselostandfound.com/brandlist/9a1e0c8dd500522a205594c78ec9d310e0813eaa",
+      "staffedByPeople": null,
+      "note": "Lists participating rental locations. Enterprise offers an online Lost and Found form for locations that are not listed.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Renting branch",
+      "value": "Phone number at the top of your rental contract",
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Enterprise sends renters to the branch to cancel after pickup, to extend a non-airport rental and to go over charges.",
+      "sources": [
+        "s6",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls",
+      "value": "866-225-4284",
+      "url": "https://www.enterprise.com/en/help/customers-with-disabilities.html",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a booking",
+      "path": "mixed",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-reservations/change-cancel-reservation.html",
+      "note": "Bookings that were not prepaid have no cancellation fee. A prepaid US booking is refunded minus $50 if cancelled more than 24 hours before pickup, and minus $100 if cancelled later or not picked up. After pickup, contact the renting location.",
+      "specs": [
+        {
+          "label": "Fee: not prepaid",
+          "value": "None"
+        },
+        {
+          "label": "Fee: prepaid over 24 hours before pickup",
+          "value": "$50"
+        },
+        {
+          "label": "Fee: prepaid under 24 hours before pickup",
+          "value": "$100"
+        },
+        {
+          "label": "Fee: prepaid no-show",
+          "value": "$100"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Third-party bookings are cancelled with the seller"
+        },
+        {
+          "label": "Web: before pickup",
+          "value": "View/Modify/Cancel page"
+        },
+        {
+          "label": "Phone: after pickup",
+          "value": "Renting location"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change or extend a rental",
+      "path": "mixed",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-reservations/extend-rental-reservation.html",
+      "note": "Bookings can be changed online before pickup with the confirmation number and name, and new dates or places can change the rate. A rental already under way can only be extended by phone: the Contact Us numbers for airport rentals, the renting location for others.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Rate can change with new dates or place"
+        },
+        {
+          "label": "Condition: extension",
+          "value": "New hold on your credit or debit card"
+        },
+        {
+          "label": "Web: before pickup",
+          "value": "View/Modify/Cancel page"
+        },
+        {
+          "label": "Phone: extend an airport rental",
+          "value": "Numbers on the Contact Us page"
+        },
+        {
+          "label": "Phone: extend a branch rental",
+          "value": "Renting location (number on rental contract)"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s6"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get a deposit back or question a charge",
+      "path": "contact",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-deposits-and-payments/car-rental-deposit-refunds.html",
+      "note": "A deposit held on a credit card is released when the car is returned. Debit card refunds typically take 5 to 10 business days, and cash, check or money order refunds are mailed by check within 20 business days. Fuel, damage and late return charges are taken off the deposit.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Fuel and damage and late charges come off the deposit"
+        },
+        {
+          "label": "Start point",
+          "value": "Check your rental receipt"
+        },
+        {
+          "label": "Phone",
+          "value": "Branch you rented from"
+        },
+        {
+          "label": "Refund time: credit card",
+          "value": "Hold released at return"
+        },
+        {
+          "label": "Refund time: debit card",
+          "value": "5–10 business days"
+        },
+        {
+          "label": "Refund time: cash or check",
+          "value": "20 business days by mailed check"
+        },
+        {
+          "label": "Escalation",
+          "value": "Call the branch after 10 business days"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report an accident or a lost item",
+      "path": "mixed",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-general/accident-in-rental-car.html",
+      "note": "After an accident Enterprise asks renters to call 911 or local authorities and file a police report, then call roadside assistance, which files a damage report and arranges a tow. Lost items are reported on its lost and found website.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "File a police report first"
+        },
+        {
+          "label": "Phone: accident or breakdown",
+          "value": "800-307-6666 (24 hours)"
+        },
+        {
+          "label": "Web: lost item",
+          "value": "Enterprise lost and found website"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s5"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://www.enterprise.com/en/help/contact.html",
+      "note": "The Contact Us page lists a customer service number and a weekday chat. It gives no separate complaint form or reply time.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "855-266-9565"
+        },
+        {
+          "label": "Web",
+          "value": "Chat on the Contact Us page"
+        },
+        {
+          "label": "Chat hours",
+          "value": "Mon–Fri 8 AM–5 PM Central"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Enterprise's help pages do not describe an automated assistant on its phone lines or in its chat.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Car Rentals 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s9"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.enterprise.com/en/help/contact.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "What should I do if I get into an accident in my rental car?",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-general/accident-in-rental-car.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "What should I do if my rental car breaks down?",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-roadside-assistance/rental-car-breaks-down.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Customers with Disabilities",
+      "url": "https://www.enterprise.com/en/help/customers-with-disabilities.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "What should I do if I left something in my rental car?",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-general/lost-and-found.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "How do I change or cancel my rental car reservation?",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-reservations/change-cancel-reservation.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "How do I extend my rental car reservation?",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-reservations/extend-rental-reservation.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How do rental car deposit refunds work?",
+      "url": "https://www.enterprise.com/en/car-rental-faqs/us-deposits-and-payments/car-rental-deposit-refunds.html",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

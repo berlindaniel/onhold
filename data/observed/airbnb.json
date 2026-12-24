@@ -1,0 +1,149 @@
+{
+  "slug": "airbnb",
+  "runAt": "2026-12-24T22:38:39.315Z",
+  "pages": [
+    {
+      "url": "https://www.airbnb.com/help/article/1542",
+      "finalUrl": "https://www.airbnb.com/help/article/1542",
+      "fetchedAt": "2026-12-24T22:38:34.145Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Airbnb: Vacation Rentals, Cabins, Beach Houses, Unique Homes & Experiences",
+      "contentHash": "05ada3a7c4e2c3c0",
+      "phones": [
+        {
+          "number": "+14158005959",
+          "display": "415-800-5959",
+          "via": "tel-link",
+          "context": "You can also call us at +1-415-800-5959. If you receive a call from us and have any concerns, you can hang up and call us back at that number."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/airbnb",
+        "instagram.com/airbnb",
+        "x.com/airbnb"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "complaint",
+          "label": "Submit a complaint",
+          "url": "https://www.airbnb.com/help/article/1542"
+        },
+        {
+          "task": "complaint",
+          "label": "submit a complaint",
+          "url": "https://www.airbnb.com/help/article/3996"
+        },
+        {
+          "task": "refund",
+          "label": "When you’ll get your refund",
+          "url": "https://www.airbnb.com/help/article/1967"
+        },
+        {
+          "task": "cancel",
+          "label": "Cancellation options",
+          "url": "https://www.airbnb.com/help/article/2701/extenuating-circumstances-policy-and-the-coronavirus-covid19"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.airbnb.com/help/article/971",
+      "finalUrl": "https://www.airbnb.com/help/article/971",
+      "fetchedAt": "2026-12-24T22:38:36.228Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Airbnb: Vacation Rentals, Cabins, Beach Houses, Unique Homes & Experiences",
+      "contentHash": "afb90af6455e0a18",
+      "phones": [
+        {
+          "number": "+18442342500",
+          "display": "844-234-2500",
+          "via": "text",
+          "context": "d reporting suspicious phone calls You can always call us directly at 1-844-234-2500. Fraudsters can disguise their real caller ID to make calls look like"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "noreply@customer-research.airbnb.com",
+        "noreply@qemailserver.com"
+      ],
+      "socials": [
+        "facebook.com/airbnb",
+        "instagram.com/airbnb",
+        "x.com/airbnb"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Cancellation options",
+          "url": "https://www.airbnb.com/help/article/2701/extenuating-circumstances-policy-and-the-coronavirus-covid19"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.airbnb.com/help/article/4237",
+      "finalUrl": "https://www.airbnb.com/help/article/4237",
+      "fetchedAt": "2026-12-24T22:38:37.986Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Airbnb: Vacation Rentals, Cabins, Beach Houses, Unique Homes & Experiences",
+      "contentHash": "6ded7a6d3cf7d110",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/airbnb",
+        "instagram.com/airbnb",
+        "x.com/airbnb"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Cancellation options",
+          "url": "https://www.airbnb.com/help/article/2701/extenuating-circumstances-policy-and-the-coronavirus-covid19"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

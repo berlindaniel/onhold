@@ -1,0 +1,241 @@
+{
+  "slug": "pge",
+  "runAt": "2026-12-24T22:38:46.223Z",
+  "pages": [
+    {
+      "url": "https://www.pge.com/en/contact-us.html",
+      "finalUrl": "https://www.pge.com/en/contact-us.html",
+      "fetchedAt": "2026-12-24T22:38:40.333Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | PG&E",
+      "contentHash": "d3afb4136321239f",
+      "phones": [
+        {
+          "number": "+18776606789",
+          "display": "877-660-6789",
+          "via": "tel-link",
+          "context": "1-877-660-6789"
+        },
+        {
+          "number": "+18007435000",
+          "display": "800-743-5000",
+          "via": "tel-link",
+          "context": "If you see downed powerlines, stay away. Don’t exit your car or home. Call 9-1-1. Then call PG&E at 1-800-743-5000."
+        },
+        {
+          "number": "+18777434112",
+          "display": "877-743-4112",
+          "via": "tel-link",
+          "context": "Solar customers: 1-877-743-4112"
+        },
+        {
+          "number": "+18008939555",
+          "display": "800-893-9555",
+          "via": "tel-link",
+          "context": "中文: 1-800-893-9555 Tiếng Việt: 1-800-298-8438 TTD/TTY: 7-1-1 (California Relay Service)"
+        },
+        {
+          "number": "+18002988438",
+          "display": "800-298-8438",
+          "via": "tel-link",
+          "context": "中文: 1-800-893-9555 Tiếng Việt: 1-800-298-8438 TTD/TTY: 7-1-1 (California Relay Service)"
+        },
+        {
+          "number": "+18004684743",
+          "display": "800-468-4743",
+          "via": "tel-link",
+          "context": "Business customers: 1-800-468-4743"
+        },
+        {
+          "number": "+18773113276",
+          "display": "877-311-3276",
+          "via": "tel-link",
+          "context": "Agricultural customers: 1-877-311-3276"
+        },
+        {
+          "number": "+18777437782",
+          "display": "877-743-7782",
+          "via": "tel-link",
+          "context": "Call: 1-877-743-7782"
+        },
+        {
+          "number": "+18006606789",
+          "display": "800-660-6789",
+          "via": "tel-link",
+          "context": "Spanish (español): 1-800-660-6789"
+        }
+      ],
+      "hoursMentions": [
+        "Monday-Friday, 7 a.m.",
+        "Contact us Monday-Friday between 7 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/pacificgasandelectric",
+        "instagram.com/accounts",
+        "x.com/pge4me"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.pge.com/en/newsroom/safety-action-center/safety-resources/safety-action-center-faqs.html",
+      "finalUrl": "https://www.pge.com/en/newsroom/safety-action-center/safety-resources/safety-action-center-faqs.html",
+      "fetchedAt": "2026-12-24T22:38:41.844Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Safety Action Center FAQs | PG&E",
+      "contentHash": "aee6564fec13da01",
+      "phones": [
+        {
+          "number": "+18776606789",
+          "display": "877-660-6789",
+          "via": "tel-link",
+          "context": "1-877-660-6789"
+        },
+        {
+          "number": "+18007435000",
+          "display": "800-743-5000",
+          "via": "tel-link",
+          "context": "Leave the area immediately, call 9-1-1 and then PG&E at 1-800-743-5000"
+        },
+        {
+          "number": "+18007435002",
+          "display": "800-743-5002",
+          "via": "tel-link",
+          "context": "24-hour Power Outage Information Line: 1-800-PGE-5002 (1-800-743-5002)"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "scamreporting@pge.com"
+      ],
+      "socials": [
+        "facebook.com/pacificgasandelectric",
+        "instagram.com/accounts",
+        "x.com/pge4me"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.pge.com/en/contact-us/report-an-emergency.html",
+      "finalUrl": "https://www.pge.com/en/contact-us/report-an-emergency.html",
+      "fetchedAt": "2026-12-24T22:38:43.324Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report an Emergency | PG&E",
+      "contentHash": "cf802d4586cfb2dc",
+      "phones": [
+        {
+          "number": "+18776606789",
+          "display": "877-660-6789",
+          "via": "tel-link",
+          "context": "1-877-660-6789"
+        },
+        {
+          "number": "+18007435000",
+          "display": "800-743-5000",
+          "via": "tel-link",
+          "context": "If you see downed powerlines, stay away. Don’t exit your car or home. Call 9-1-1. Then call PG&E at 1-800-743-5000."
+        },
+        {
+          "number": "+18007435002",
+          "display": "800-743-5002",
+          "via": "tel-link",
+          "context": "24-hour Power Outage Information Line: 1-800-PGE-5002 (1-800-743-5002)"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/pacificgasandelectric",
+        "instagram.com/accounts",
+        "x.com/pge4me"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.pge.com/en/contact-us/report-an-issue.html",
+      "finalUrl": "https://www.pge.com/en/contact-us/report-an-issue.html",
+      "fetchedAt": "2026-12-24T22:38:44.701Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report an Issue | PG&E",
+      "contentHash": "bc59bbfe5400ff82",
+      "phones": [
+        {
+          "number": "+18776606789",
+          "display": "877-660-6789",
+          "via": "tel-link",
+          "context": "1-877-660-6789"
+        },
+        {
+          "number": "+18007435000",
+          "display": "800-743-5000",
+          "via": "tel-link",
+          "context": "If you see downed powerlines, stay away. Don’t exit your car or home. Call 9-1-1. Then call PG&E at 1-800-743-5000."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/pacificgasandelectric",
+        "instagram.com/accounts",
+        "x.com/pge4me"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "slug": "cigna",
+  "name": "Cigna Healthcare",
+  "shortName": "Cigna",
+  "industry": "insurance",
+  "domain": "cigna.com",
+  "hq": "Bloomfield, CT",
+  "seeds": [
+    "https://www.cigna.com/contact-us",
+    "https://www.cigna.com/contact-us/contact-numbers"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Cigna Healthcare runs a customer service line, 800-997-1654, that it says is open 24/7/365, and offers live chat on weekdays after sign-in to myCigna. It stops offering individual and family medical plans on January 1, 2027. Its former Medicare plans now belong to HealthSpring, a Health Care Service Corporation brand.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "Customer service",
+      "number": "+18009971654",
+      "display": "800-997-1654",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Coverage",
+        "Benefits",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Coverage and claims (medical, dental, vision)",
+      "number": "+18002446224",
+      "display": "800-244-6224",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Claims",
+        "Denied claims",
+        "Individual and family plans",
+        "Lost dental ID cards"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "website",
+      "label": "Website assistance",
+      "number": "+18008532713",
+      "display": "800-853-2713",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "myCigna help",
+        "Accessibility help"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "id": "behavioral",
+      "label": "Behavioral health benefits",
+      "number": "+18004335768",
+      "display": "800-433-5768",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Mental health benefits"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "09:30",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "id": "individual-billing",
+      "label": "Billing for individual dental plans",
+      "number": "+18774845967",
+      "display": "877-484-5967",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Payments",
+        "Individual dental plans"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://my.cigna.com/web/secure/consumer/contact-us",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/New_York",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "open": "09:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Live Chat opens after sign-in to myCigna and is offered in English to customers with certain products or services. myCigna also has an AI virtual assistant, in a phased rollout since June 2025, that Cigna says connects customers to a customer service advocate when more help is needed.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "mail",
+      "label": "Mail (medical claims)",
+      "value": "Cigna Healthcare, PO Box 182223, Chattanooga, TN 37422-7223",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Dental claims go to PO Box 188037 in Chattanooga. Vision claims have separate addresses.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Email (supplemental health claims)",
+      "value": "SuppHealthClaims@Cigna.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For Accidental Injury, Critical Illness and Hospital Care claims.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Claim and appeal forms",
+      "value": null,
+      "url": "https://www.cigna.com/individuals-families/member-guide/customer-forms",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay calls",
+      "value": "711",
+      "url": "https://www.cigna.com/legal/members/accessibility",
+      "staffedByPeople": null,
+      "note": "Available 24 hours a day, 365 days a year.",
+      "sources": [
+        "s4",
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File a claim",
+      "path": "mixed",
+      "url": "https://www.cigna.com/individuals-families/member-guide/claims-and-eobs",
+      "note": "In-network providers usually file the claim. Members can view, manage or submit a claim in myCigna, or mail the claim form for their type of care to the address on the form. Out-of-network claims on individual dental plans must arrive within 12 months of the service.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "In-network providers usually file the claim"
+        },
+        {
+          "label": "Deadline for individual dental plans",
+          "value": "12 months after an out-of-network service"
+        },
+        {
+          "label": "Web",
+          "value": "myCigna account"
+        },
+        {
+          "label": "Mail",
+          "value": "Claim form to the address on the form"
+        },
+        {
+          "label": "Phone",
+          "value": "800-244-6224"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Appeal a denied claim",
+      "path": "contact",
+      "url": "https://www.cigna.com/individuals-families/member-guide/appeals-grievances",
+      "note": "Members of employer plans start by calling customer service at the number on their ID card within 180 calendar days of the payment or denial notice. Cigna gives its decision in writing within 30 days for pre-service and medical necessity appeals and within 60 days for administrative appeals after care. Rights and time limits on individual plans vary by state.",
+      "specs": [
+        {
+          "label": "Deadline for employer plans",
+          "value": "180 days from the payment or denial notice"
+        },
+        {
+          "label": "Deadline for individual plans",
+          "value": "Varies by state (see the policy)"
+        },
+        {
+          "label": "Phone",
+          "value": "Number on the ID card"
+        },
+        {
+          "label": "Form",
+          "value": "Medical Appeal Request on the Customer Forms page"
+        },
+        {
+          "label": "Response time before care or medical necessity",
+          "value": "30 days"
+        },
+        {
+          "label": "Response time for administrative appeals",
+          "value": "60 days"
+        },
+        {
+          "label": "Escalation",
+          "value": "Independent external review"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Leave an individual or family plan",
+      "path": "mixed",
+      "url": "https://www.cigna.com/individuals-families/shop-plans/health-insurance-plans",
+      "note": "Cigna will not offer, renew or continue Individual and Family medical plans from January 1, 2027. Individual and Family dental plans continue. Members can enroll in a new medical plan through their state or federal Marketplace, where HealthCare.gov lists open enrollment for 2027 as November 1 to January 31.",
+      "specs": [
+        {
+          "label": "Condition for individual medical plans",
+          "value": "No renewal from January 1 2027"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Individual dental plans continue in 2027"
+        },
+        {
+          "label": "Start point for a new plan",
+          "value": "State or federal Marketplace or a broker"
+        },
+        {
+          "label": "Window on HealthCare.gov",
+          "value": "Nov 1-Jan 31 for 2027"
+        },
+        {
+          "label": "Start point to end a Marketplace plan",
+          "value": "HealthCare.gov account"
+        },
+        {
+          "label": "Former Cigna Medicare plans",
+          "value": "HealthSpring at healthspring.com"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint or grievance",
+      "path": "contact",
+      "url": "https://www.cigna.com/individuals-families/member-guide/appeals-grievances",
+      "note": "Cigna asks members to call Customer Service at the number on their ID card first. If the concern is not resolved, the representative explains how to appeal. For insured and HMO plans, the state insurance department or another agency may also help.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "Number on the ID card"
+        },
+        {
+          "label": "Form",
+          "value": "Customer Forms page or myCigna Forms Center"
+        },
+        {
+          "label": "Escalation",
+          "value": "State insurance department (insured and HMO plans)"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An AI virtual assistant in the myCigna portal answers questions about coverage, claims and care options and connects customers to an advocate when needed. The pages reviewed do not describe what answers first on Cigna's phone lines.",
+    "statements": [
+      {
+        "date": "2025-06-12",
+        "text": "Cigna Healthcare introduced a generative AI virtual assistant in the myCigna portal, in a phased rollout. It said the assistant connects customers to a customer service advocate if more help is needed.",
+        "sources": [
+          "s5"
+        ]
+      },
+      {
+        "date": "2025-06-12",
+        "text": "Cigna said early results showed two out of three customers with access to the assistant used it proactively and more than four out of five found it helpful.",
+        "sources": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Health Insurance 2026",
+      "value": 74,
+      "scale": 100,
+      "industryAverage": 75,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.cigna.com/contact-us",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Contact Phone Numbers",
+      "url": "https://www.cigna.com/contact-us/contact-numbers",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Claims and Explanation of Benefits",
+      "url": "https://www.cigna.com/individuals-families/member-guide/claims-and-eobs",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Accessibility",
+      "url": "https://www.cigna.com/legal/members/accessibility",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Cigna Healthcare Unveils AI-Powered Digital Tools (June 12, 2025)",
+      "url": "https://newsroom.cigna.com/cigna-healthcare-unveils-industry-leading-ai-powered-digital-tools",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Customer Forms",
+      "url": "https://www.cigna.com/individuals-families/member-guide/customer-forms",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Transparency in Coverage",
+      "url": "https://www.cigna.com/individuals-families/shop-plans/transparency-in-coverage",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How to File an Appeal or Grievance",
+      "url": "https://www.cigna.com/individuals-families/member-guide/appeals-grievances",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Individual and Family health insurance plans",
+      "url": "https://www.cigna.com/individuals-families/shop-plans/health-insurance-plans",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "How do I cancel my Marketplace plan?",
+      "url": "https://www.healthcare.gov/how-to-cancel-a-marketplace-plan/",
+      "publisher": "HealthCare.gov",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "HealthSpring plans offer customers many options for 2026 (October 1, 2025)",
+      "url": "https://www.healthspring.com/newsroom/healthspring-plans-offer-customers-many-options-for-2026",
+      "publisher": "HealthSpring",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "ACSI Health Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/health-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "slug": "usaa",
+  "runAt": "2026-12-24T22:38:41.515Z",
+  "pages": [
+    {
+      "url": "https://www.usaa.com/support/",
+      "finalUrl": "https://www.usaa.com/support/",
+      "fetchedAt": "2026-12-24T22:38:34.089Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "USAA Customer Service and Support | USAA",
+      "contentHash": "03c574c728ea49e6",
+      "phones": [
+        {
+          "number": "+12105318722",
+          "display": "210-531-8722",
+          "via": "tel-link",
+          "context": "210-531-USAA (8722)800-531-USAA (8722)"
+        },
+        {
+          "number": "+18005318722",
+          "display": "800-531-8722",
+          "via": "tel-link",
+          "context": "210-531-USAA (8722)800-531-USAA (8722)"
+        },
+        {
+          "number": "+18005318555",
+          "display": "800-531-8555",
+          "via": "tel-link",
+          "context": "24/7 roadside assistance phone number800-531-8555"
+        },
+        {
+          "number": "+18005318877",
+          "display": "800-531-8877",
+          "via": "tel-link",
+          "context": "Fax number800-531-8877"
+        },
+        {
+          "number": "+18005318669",
+          "display": "800-531-8669",
+          "via": "tel-link",
+          "context": "Claims fax number800-531-8669"
+        },
+        {
+          "number": "+18005315717",
+          "display": "800-531-5717",
+          "via": "tel-link",
+          "context": "Fax number800-531-5717"
+        },
+        {
+          "number": "+18002928294",
+          "display": "800-292-8294",
+          "via": "tel-link",
+          "context": "Phone number and hours of operation800-292-8294"
+        },
+        {
+          "number": "+18005310341",
+          "display": "800-531-0341",
+          "via": "tel-link",
+          "context": "New loans phone number and hours operation800-531-0341 Monday to Friday, 7 a.m. to 8 p.m. CT Saturday and Sunday, Closed"
+        },
+        {
+          "number": "+18005318781",
+          "display": "800-531-8781",
+          "via": "tel-link",
+          "context": "Loans in process hone number and hours of operation800-531-8781 Monday to Friday, 8 a.m. to 5 p.m. CT Saturday and Sunday, Closed"
+        },
+        {
+          "number": "+18554308489",
+          "display": "855-430-8489",
+          "via": "tel-link",
+          "context": "Nationstar servicing phone number and hours of operation855-430-8489 Monday to Friday, 7 a.m. to 7 p.m. CT Saturday, 7 a.m. to 3 p.m. CT Sunday, Closed"
+        },
+        {
+          "number": "+18005310678",
+          "display": "800-531-0678",
+          "via": "tel-link",
+          "context": "Policy service phone number and hours of operationCall: 800-531-0678"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 roadside assistance phone number",
+        "Monday to Friday, 7:30 a.m.",
+        "Monday to Friday, 7 a.m.",
+        "Monday to Friday, 8 a.m.",
+        "Open 24/7",
+        "Monday to Friday, 12 a.m.",
+        "Brokerage: Monday to Friday, 7:30 a.m.",
+        "Mutual funds: Monday to Friday, 7:30 a.m.",
+        "Monday to Friday, 1 a.m.",
+        "Monday to Friday, 2 a.m."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim for auto or property",
+          "url": "https://www.usaa.com/inet/wc/insurance-file-claims-auto-property"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usaa.com/support/insurance/claims/",
+      "finalUrl": "https://www.usaa.com/support/insurance/claims/",
+      "fetchedAt": "2026-12-24T22:38:35.614Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Claims Center: File a Claim, Check Status Online | USAA",
+      "contentHash": "912e9680f79164bc",
+      "phones": [
+        {
+          "number": "+12105318722",
+          "display": "210-531-8722",
+          "via": "tel-link",
+          "context": "If you can’t find the information you need, give us a call at 800-531-USAA (8722)."
+        },
+        {
+          "number": "+18005318722",
+          "display": "800-531-8722",
+          "via": "text",
+          "context": "d help? If you can’t find the information you need, give us a call at 800-531-USAA (8722). Ready to report your claim? Report a claim Report a claim Sta"
+        }
+      ],
+      "hoursMentions": [
+        "Remember, the best place to report, track and manage your claim 24/7 is in our claims center on usaa.com or the USAA Mobile App."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usaa.com/support/insurance/claims/roadside-assistance/",
+      "finalUrl": "https://www.usaa.com/support/insurance/claims/roadside-assistance/",
+      "fetchedAt": "2026-12-24T22:38:37.066Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "24/7 Roadside Assistance | USAA",
+      "contentHash": "2d3ded65e4e24363",
+      "phones": [
+        {
+          "number": "+18005318555",
+          "display": "800-531-8555",
+          "via": "tel-link",
+          "context": "We've negotiated special rates for these services, and the rate is usually less than what's available if you called a tow driver directly. For roadside, call 800-531-8555."
+        },
+        {
+          "number": "+18005318722",
+          "display": "800-531-8722",
+          "via": "tel-link",
+          "context": "If you need help moving your car after an accident, call 800-531-USAA (8722). Or you can file an auto claim on usaa.com or on the USAA Mobile App."
+        }
+      ],
+      "hoursMentions": [
+        "Remember, if your car breaks down, roadside assistance is there for you 24/7."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usaa.com/support/insurance/auto/cancel/",
+      "finalUrl": "https://www.usaa.com/support/insurance/auto/cancel/",
+      "fetchedAt": "2026-12-24T22:38:38.541Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Cancel your Auto Insurance Policy | USAA",
+      "contentHash": "980f6a1fec22c6fb",
+      "phones": [
+        {
+          "number": "+18005318722",
+          "display": "800-531-8722",
+          "via": "tel-link",
+          "context": "You can discuss your coverage options and adjust your policy by calling us at 800-531-USAA (8722)."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usaa.com/support/security/report-fraud/",
+      "finalUrl": "https://www.usaa.com/support/security/report-fraud/",
+      "fetchedAt": "2026-12-24T22:38:40.020Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report Fraud and Suspicious Activity | USAA",
+      "contentHash": "adf3c3efd6b8a42f",
+      "phones": [
+        {
+          "number": "+18009514539",
+          "display": "800-951-4539",
+          "via": "tel-link",
+          "context": "Call 800-951-4539"
+        },
+        {
+          "number": "+18009456759",
+          "display": "800-945-6759",
+          "via": "tel-link",
+          "context": "Call 800-945-6759"
+        },
+        {
+          "number": "+18777627256",
+          "display": "877-762-7256",
+          "via": "tel-link",
+          "context": "Call 877-762-7256"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "abuse@usaa.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

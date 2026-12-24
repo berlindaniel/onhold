@@ -1,0 +1,387 @@
+{
+  "slug": "lyft",
+  "name": "Lyft",
+  "shortName": "Lyft",
+  "industry": "travel",
+  "domain": "lyft.com",
+  "hq": "San Francisco, CA",
+  "seeds": [
+    "https://help.lyft.com/hc/en-us",
+    "https://help.lyft.com/hc/en-us/all/articles/5533816871-service-animal-policy-riders",
+    "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Lyft's rider help pages give no general support number. Help starts in the app, where an AI assistant answers and passes harder cases to people, and the website contact form needs a sign-in. A safety team takes calls around the clock through a Call Me button, and the Service Animal Hotline has its own number.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "app"
+    ],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": true,
+    "vendor": "Anthropic Claude via Amazon Bedrock",
+    "note": "Open Help in the app menu to chat with support. Lyft says its AI assistant is available 24/7 in English and Spanish and sends riders to a human specialist when needed. It lists 24/7 phone and chat only for its safety team.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2",
+      "s3",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Contact Us form",
+      "value": null,
+      "url": "https://help.lyft.com/hc/en-us/all/requests/loginprompt?ticket_form_id=724707",
+      "staffedByPeople": null,
+      "note": "Needs a sign-in, with options for people without an account or locked out of one. Replies appear in the Support Inbox on the app's Help page.",
+      "sources": [
+        "s5",
+        "s1"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Critical response line (safety only)",
+      "value": "Tap Call Me",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012926187-Zero-tolerance-drug-and-alcohol-policy",
+      "staffedByPeople": null,
+      "note": "Tap Call Me in this article to reach the critical response team at any hour about safety during a ride. Lyft prints no number for the line and says to call 911 first in an emergency.",
+      "sources": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Service Animal Hotline",
+      "value": "1-844-554-1297",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/5533816871-service-animal-policy-riders",
+      "staffedByPeople": null,
+      "note": "For riders with a service animal who were refused a ride or had a problem.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Lyft Silver phone support (older adults)",
+      "value": "App > Get help > Call me",
+      "url": "https://www.lyft.com/rider/silver",
+      "staffedByPeople": true,
+      "note": "Riders who use Lyft Silver can ask for a call with a live agent from 8 AM to 9 PM Eastern.",
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a ride",
+      "path": "online",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
+      "note": "Edit the ride in the app and tap Cancel ride. A fee may apply more than 30 seconds after a driver accepts, after the driver arrives, or after three cancellations in 15 minutes. For scheduled rides it may apply within 1 hour of pickup once a driver is matched. A pending charge for a cancelled ride clears within 5 to 7 business days.",
+      "specs": [
+        {
+          "label": "Free cancellation",
+          "value": "30 seconds after a driver accepts"
+        },
+        {
+          "label": "Free cancellation: scheduled ride",
+          "value": "Up to 1 hour before pickup"
+        },
+        {
+          "label": "Fee",
+          "value": "Varies with demand"
+        },
+        {
+          "label": "App",
+          "value": "Edit the ride > Cancel ride"
+        },
+        {
+          "label": "Refund time: pending charge",
+          "value": "5–7 business days"
+        },
+        {
+          "label": "Escalation",
+          "value": "Dispute the fee in Ride history"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Dispute a ride charge",
+      "path": "online",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012925707-Ride-pricing-and-charges",
+      "note": "Choose the ride in Ride history and select Dispute ride charge. The price can differ from the upfront quote if you changed the destination or added a stop. Lyft's terms say charges are non-refundable except where the law requires it.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Changed destination or added stop raises the price"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Terms treat charges as non-refundable"
+        },
+        {
+          "label": "App",
+          "value": "Profile > Ride history > Ride > Dispute ride charge"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a scheduled ride",
+      "path": "online",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115013078668-Scheduled-rides-for-riders",
+      "note": "A scheduled ride can be edited up to 1 hour before pickup. Tap Trip at the bottom of the home screen, then Details under the ride.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "1 hour before pickup"
+        },
+        {
+          "label": "App",
+          "value": "Trip > Details"
+        }
+      ],
+      "sources": [
+        "s11"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Get a lost item back",
+      "path": "online",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012922987-Lost-found-for-passengers",
+      "note": "Report the item in the app or from the emailed receipt to call or message the driver for 24 hours after the ride. A lost phone, or a driver who cannot be reached, goes through an online form. A returned item costs $20, paid to the driver, unless a lost phone comes back on a paid return ride. Lyft does not reimburse the value of lost items.",
+      "specs": [
+        {
+          "label": "Window: driver contact",
+          "value": "24 hours after the ride"
+        },
+        {
+          "label": "Fee",
+          "value": "$20 return fee"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No reimbursement for lost items"
+        },
+        {
+          "label": "Start point",
+          "value": "Lyft app or link in the ride receipt"
+        },
+        {
+          "label": "Web: lost phone or no contact",
+          "value": "Lost item form in Lyft Help"
+        }
+      ],
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Report a driver or a safety problem",
+      "path": "online",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115013077888",
+      "note": "Lyft takes safety reports through forms and says its safety team works 24 hours a day, 7 days a week. Other feedback on a driver goes through the Submit feedback on driver option in Help.",
+      "specs": [
+        {
+          "label": "Web: safety",
+          "value": "Report a safety incident page"
+        },
+        {
+          "label": "App: driver feedback",
+          "value": "Help > Submit feedback on driver"
+        },
+        {
+          "label": "Phone: safety only",
+          "value": "Tap Call Me in the zero-tolerance article"
+        },
+        {
+          "label": "Response",
+          "value": "Support Inbox on the app's Help page"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s10",
+        "s6",
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An AI assistant built on Anthropic's Claude handles the first contact for riders and drivers and passes complex cases to human agents. Lyft says more than half of requests are resolved in under three minutes.",
+    "statements": [
+      {
+        "date": "2025-02-06",
+        "text": "Lyft said the AI assistant in its customer care, built on Anthropic's Claude, cut average resolution time by 87% and sends customers to a human specialist when they need more hands-on help.",
+        "sources": [
+          "s3",
+          "s15"
+        ]
+      },
+      {
+        "date": "2025-12-01",
+        "text": "Lyft said an intent agent built with AWS replaced menus in its support, works 24/7 in English and Spanish, and resolves more than half of requests in under three minutes.",
+        "sources": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Rideshare 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s16"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Service animal policy for US riders",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/5533816871-service-animal-policy-riders",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "AWS and Lyft: Bringing Agentic AI to life for Riders and Drivers",
+      "url": "https://www.lyft.com/blog/posts/aws-and-lyft-bringing-agentic-ai-to-life-for-riders-and-drivers",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Lyft and Anthropic Team Up to Redefine Customer-Obsessed AI",
+      "url": "https://www.lyft.com/blog/posts/lyft-and-anthropic-team-up-to-redefine-customer-obsessed-ai",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Safety for Riders and Drivers",
+      "url": "https://www.lyft.com/safety",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Log in to contact us",
+      "url": "https://help.lyft.com/hc/en-us/all/requests/loginprompt?ticket_form_id=724707",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Zero-tolerance drug and alcohol policy",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012926187-Zero-tolerance-drug-and-alcohol-policy",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Report a safety incident or citation",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115013077888",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Lyft Silver",
+      "url": "https://www.lyft.com/rider/silver",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Lyft Silver (Lyft Help)",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/9612492794-Lyft-Silver",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Cancel and no-show policy for riders",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Scheduled rides for riders",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115013078668-Scheduled-rides-for-riders",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Ride pricing and charges",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012925707-Ride-pricing-and-charges",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Lyft Terms of Service",
+      "url": "https://www.lyft.com/terms",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Lost & found for riders",
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012922987-Lost-found-for-passengers",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Lyft's new AI customer assistant is powered by Anthropic's Claude",
+      "url": "https://techcrunch.com/2025/02/06/lyfts-new-ai-customer-assistant-is-powered-by-anthropics-claude/",
+      "publisher": "TechCrunch",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

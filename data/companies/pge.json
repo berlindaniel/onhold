@@ -1,0 +1,576 @@
+{
+  "slug": "pge",
+  "name": "Pacific Gas and Electric (PG&E)",
+  "shortName": "PG&E",
+  "industry": "utilities",
+  "domain": "pge.com",
+  "hq": "Oakland, CA",
+  "seeds": [
+    "https://www.pge.com/en/contact-us.html",
+    "https://www.pge.com/en/newsroom/safety-action-center/safety-resources/safety-action-center-faqs.html",
+    "https://www.pge.com/en/contact-us/report-an-emergency.html",
+    "https://www.pge.com/en/contact-us/report-an-issue.html"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "PG&E supplies gas and electricity in northern and central California. Support is by phone and through the online account, and its contact pages list no chat. A virtual assistant named Peggy takes calls. For a gas leak or downed power line, PG&E says to call 911 first, then PG&E.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Residential customer service",
+      "number": "+18776606789",
+      "display": "1-877-660-6789",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Payment plans",
+        "Start or stop service",
+        "Gas and electric"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "PG&E says its virtual assistant Peggy lets callers speak freely instead of pressing numbers. Outside staffed hours the line still takes emergencies and automated requests.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s10",
+        "s14"
+      ]
+    },
+    {
+      "id": "emergency",
+      "label": "Gas leak or downed power line (after 911)",
+      "number": "+18007435000",
+      "display": "1-800-743-5000",
+      "vanity": "1-800-PGE-5000",
+      "primary": false,
+      "handles": [
+        "Gas leaks",
+        "Downed power lines",
+        "Gas outages"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "PG&E tells callers to follow the prompts to report an emergency. One PG&E page gives 1-877-660-6789 for the same purpose.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s4",
+        "s2",
+        "s16"
+      ]
+    },
+    {
+      "id": "outage",
+      "label": "Power outage information",
+      "number": "+18007435002",
+      "display": "1-800-743-5002",
+      "vanity": "1-800-PGE-5002",
+      "primary": false,
+      "handles": [
+        "Power outages",
+        "Restoration updates"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "PolyAI, which built Peggy, says the assistant answers the outage line and gives an update for the caller's location.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s12"
+      ]
+    },
+    {
+      "id": "spanish",
+      "label": "Customer service in Spanish",
+      "number": "+18006606789",
+      "display": "1-800-660-6789",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Spanish",
+        "Billing",
+        "Residential service"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s13"
+      ]
+    },
+    {
+      "id": "solar",
+      "label": "Solar customers",
+      "number": "+18777434112",
+      "display": "1-877-743-4112",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Solar billing",
+        "Start service with solar"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": false,
+    "name": null,
+    "surfaces": [],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "PG&E's contact page and its help article on reaching a representative list phone lines and self-service, and no chat.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s15"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "PG&E Report It",
+      "value": null,
+      "url": "https://www.pge.com/en/outages-and-safety/outage-preparedness-and-support/general-outage-resources/report-it-mobile-app.html",
+      "staffedByPeople": null,
+      "note": "Website or app for problems that are not an emergency, such as trees near power lines or damaged PG&E equipment.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X and Facebook",
+      "value": "@pge4me",
+      "url": "https://twitter.com/pge4me",
+      "staffedByPeople": null,
+      "note": "Linked from PG&E's contact page.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "California Relay Service",
+      "value": "Dial 711",
+      "url": "https://www.pge.com/en/account/customer-service/language-and-assistive-services.html",
+      "staffedByPeople": null,
+      "note": "For TTY, video relay and other relay calls. PG&E also offers bills in Braille and large print.",
+      "sources": [
+        "s13"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "mixed",
+      "url": "https://www.pge.com/en/account/service-requests/start-stop-transfer-service.html",
+      "note": "Service can start or stop the same day in most cases, and a start can be booked up to 60 days ahead. Newly built homes, past credit issues and most solar accounts need a call. Service cannot be moved to another person's name, except to a surviving spouse.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Start or stop or transfer in the online account"
+        },
+        {
+          "label": "Window: start date",
+          "value": "Same day in most cases or up to 60 days ahead"
+        },
+        {
+          "label": "Condition: call needed",
+          "value": "New build or past credit issue or most solar accounts"
+        },
+        {
+          "label": "Phone",
+          "value": "1-877-660-6789"
+        },
+        {
+          "label": "Phone: solar",
+          "value": "1-877-743-4112"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a bill or set up a payment plan",
+      "path": "mixed",
+      "url": "https://www.pge.com/en/account/billing-and-assistance/pay-my-bill/payment-plan-and-due-date-extension.html",
+      "note": "Billing problems go to customer service, not claims. If PG&E and the customer cannot agree, the customer can send the disputed amount to the California Public Utilities Commission (CPUC), and service stays on during its review. A residential customer who cannot pay the full amount need not deposit it. Payment plans are set up online or by phone with a first installment due at sign-up.",
+      "specs": [
+        {
+          "label": "Start point: bill dispute",
+          "value": "Customer service at 1-877-660-6789"
+        },
+        {
+          "label": "Escalation: bill dispute",
+          "value": "Send the disputed bill and a statement to the CPUC"
+        },
+        {
+          "label": "Condition: service stays on",
+          "value": "Disputed amount deposited with the CPUC"
+        },
+        {
+          "label": "Web: payment plan",
+          "value": "Payment Arrangements in the online account"
+        },
+        {
+          "label": "Fee: payment plan",
+          "value": "First installment due at sign-up"
+        },
+        {
+          "label": "Exclusion: online payment plan",
+          "value": "Active plan or AMP or Budget Billing"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s8",
+        "s5"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for damage or spoiled food",
+      "path": "online",
+      "url": "https://www.pge.com/en/account/customer-service/claims.html",
+      "note": "PG&E says online is the fastest way to file and aims to decide within 30 days. Food claims must be filed and settled within one year of the incident, and property damage claims within three years. It generally does not pay for losses caused by weather or other events outside its control. Homes without power for 48 hours or more in a severe storm may get $25 to $100 automatically.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Online claim form"
+        },
+        {
+          "label": "Email: supporting documents",
+          "value": "ClaimDocs@pge.com"
+        },
+        {
+          "label": "Deadline: food",
+          "value": "Filed and settled within 1 year"
+        },
+        {
+          "label": "Deadline: property damage",
+          "value": "Filed and settled within 3 years"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Losses from weather or events outside PG&E control"
+        },
+        {
+          "label": "Response time",
+          "value": "30 days (goal)"
+        },
+        {
+          "label": "Escalation",
+          "value": "Small claims court up to $12500"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Complain to the state regulator",
+      "path": "online",
+      "url": "https://www.cpuc.ca.gov/consumer-support/file-a-complaint/utility-complaint",
+      "note": "The California Public Utilities Commission's Consumer Affairs Branch takes complaints about PG&E. It asks customers to try the utility first and says its online form is the fastest route. A formal complaint is the next step if the informal one does not help.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Contact PG&E first"
+        },
+        {
+          "label": "Web",
+          "value": "CPUC online complaint form"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-649-7570 (CPUC)"
+        },
+        {
+          "label": "Escalation",
+          "value": "Formal complaint to the CPUC"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s5"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Peggy, a virtual assistant, answers calls in natural speech and handles routing, outage updates and billing questions. PG&E also gives its phone agents an AI tool that suggests answers during calls.",
+    "statements": [
+      {
+        "date": "2026-05-22",
+        "text": "PG&E said its first AI tools for contact center staff were Agent Assist, which suggests answers to representatives during calls, and call tagging, which labels calls by topic.",
+        "sources": [
+          "s11"
+        ]
+      },
+      {
+        "date": "2025-12-16",
+        "text": "PG&E said it uses AI to help process customer claims, alongside the virtual assistant Peggy and Agent Assist.",
+        "sources": [
+          "s17"
+        ]
+      },
+      {
+        "date": "2025-10-06",
+        "text": "PG&E introduced Peggy as a new virtual assistant for phone calls, saying customers can speak freely and that pressing numbers on the phone would soon end.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities: West 2026",
+      "value": 65,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s18"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.pge.com/en/contact-us.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Report an Emergency",
+      "url": "https://www.pge.com/en/contact-us/report-an-emergency.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Safety Action Center FAQs",
+      "url": "https://www.pge.com/en/newsroom/safety-action-center/safety-resources/safety-action-center-faqs.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Report an Issue",
+      "url": "https://www.pge.com/en/contact-us/report-an-issue.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Claims",
+      "url": "https://www.pge.com/en/account/customer-service/claims.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Start/Stop/Transfer Service",
+      "url": "https://www.pge.com/en/account/service-requests/start-stop-transfer-service.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Payment Plan and Due Date Extension",
+      "url": "https://www.pge.com/en/account/billing-and-assistance/pay-my-bill/payment-plan-and-due-date-extension.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Electric Rule No. 10, Disputed Bills",
+      "url": "https://www.pge.com/tariffs/assets/pdf/tariffbook/ELEC_RULES_10.pdf",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Utility Complaint",
+      "url": "https://www.cpuc.ca.gov/consumer-support/file-a-complaint/utility-complaint",
+      "publisher": "California Public Utilities Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Our Customers Are at the Heart of Every Action (October 6, 2025)",
+      "url": "https://www.pge.com/en/newsroom/currents/customer-service/our-customers-are-at-the-heart-of-every-action-.html",
+      "publisher": "PG&E Currents",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Customer at the Heart, Powered by AI (May 22, 2026)",
+      "url": "https://www.pge.com/en/newsroom/currents/customer-service/customer-at-the-heart--powered-by-ai--.html",
+      "publisher": "PG&E Currents",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "PG&E Case Study: 35,000 Labor Hours Saved with PolyAI",
+      "url": "https://poly.ai/customers/pge",
+      "publisher": "PolyAI",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Language & Assistive Services",
+      "url": "https://www.pge.com/en/account/customer-service/language-and-assistive-services.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Company Profile",
+      "url": "https://www.pge.com/en/about/company-information/company-profile.html",
+      "publisher": "PG&E",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "How do I speak to a representative? (November 19, 2026)",
+      "url": "https://help.pge.com/s/article/How-do-I-speak-to-a-representative?language=en_US",
+      "publisher": "PG&E Help Center",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "How do I report a gas leak?",
+      "url": "https://help.pge.com/s/article/How-do-I-report-a-gas-leak?language=en_US",
+      "publisher": "PG&E Help Center",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "PG&E Recognized for Advancing Customer-Focused Technology (December 16, 2025)",
+      "url": "https://www.pge.com/en/newsroom/currents/customer-service/pg-e-wins-chartwell-award-and-showcased-as-industry-case-study.html",
+      "publisher": "PG&E Currents",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

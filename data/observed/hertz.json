@@ -1,0 +1,240 @@
+{
+  "slug": "hertz",
+  "runAt": "2026-12-24T22:50:07.719Z",
+  "pages": [
+    {
+      "url": "https://hertz.my.site.com/supporthub/article/What-Hertz-support-numbers-are-available-for-specific-types-of-assistance",
+      "finalUrl": "https://hertz.my.site.com/supporthub/article/What-Hertz-support-numbers-are-available-for-specific-types-of-assistance",
+      "fetchedAt": "2026-12-24T22:49:47.558Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "What Hertz support numbers are available for specific types of assistance?",
+      "contentHash": "cae37c6366c2106e",
+      "phones": [
+        {
+          "number": "+18775998916",
+          "display": "877-599-8916",
+          "via": "tel-link",
+          "context": "Customer Support(877) 599-8916"
+        },
+        {
+          "number": "+18006545060",
+          "display": "800-654-5060",
+          "via": "tel-link",
+          "context": "Emergency Roadside Service(800) 654-5060"
+        },
+        {
+          "number": "+18007044473",
+          "display": "800-704-4473",
+          "via": "tel-link",
+          "context": "Insurance Replacement Support(800) 704-4473"
+        },
+        {
+          "number": "+18006542280",
+          "display": "800-654-2280",
+          "via": "tel-link",
+          "context": "Hearing Impaired (TDD)(800) 654-2280"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        },
+        {
+          "vendor": "Decagon",
+          "evidence": "ogle.com https://auth.hertz.com https://decagon.ai https://*.decagon.ai https://cdn.optimi"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-cannot-view-my-reservation-online-on-Hertz",
+      "finalUrl": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-cannot-view-my-reservation-online-on-Hertz",
+      "fetchedAt": "2026-12-24T22:49:53.534Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Cannot View Reservation",
+      "contentHash": "e6c3450beea0a736",
+      "phones": [
+        {
+          "number": "+18775998916",
+          "display": "877-599-8916",
+          "via": "tel-link",
+          "context": "Customer Support(877) 599-8916"
+        },
+        {
+          "number": "+18006545060",
+          "display": "800-654-5060",
+          "via": "tel-link",
+          "context": "Emergency Roadside Service(800) 654-5060"
+        },
+        {
+          "number": "+18007044473",
+          "display": "800-704-4473",
+          "via": "tel-link",
+          "context": "Insurance Replacement Support(800) 704-4473"
+        },
+        {
+          "number": "+18006542280",
+          "display": "800-654-2280",
+          "via": "tel-link",
+          "context": "Hearing Impaired (TDD)(800) 654-2280"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Change or Cancel",
+          "url": "https://hertz.my.site.com/supporthub/topic/Change-or-Cancel"
+        },
+        {
+          "task": "change",
+          "label": "View, Modify or Cancel Reservation",
+          "url": "https://hertz.my.site.com/supporthub/article/How-to-view-modify-or-cancel-reservation-on-Hertz-com"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        },
+        {
+          "vendor": "Decagon",
+          "evidence": "ogle.com https://auth.hertz.com https://decagon.ai https://*.decagon.ai https://cdn.optimi"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-need-roadside-assistance",
+      "finalUrl": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-need-roadside-assistance",
+      "fetchedAt": "2026-12-24T22:49:59.922Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Roadside Assistance",
+      "contentHash": "8b0005f2873705de",
+      "phones": [
+        {
+          "number": "+18775998916",
+          "display": "877-599-8916",
+          "via": "tel-link",
+          "context": "Customer Support(877) 599-8916"
+        },
+        {
+          "number": "+18006545060",
+          "display": "800-654-5060",
+          "via": "tel-link",
+          "context": "Emergency Roadside Service(800) 654-5060"
+        },
+        {
+          "number": "+18007044473",
+          "display": "800-704-4473",
+          "via": "tel-link",
+          "context": "Insurance Replacement Support(800) 704-4473"
+        },
+        {
+          "number": "+18006542280",
+          "display": "800-654-2280",
+          "via": "tel-link",
+          "context": "Hearing Impaired (TDD)(800) 654-2280"
+        },
+        {
+          "number": "+17872002761",
+          "display": "787-200-2761",
+          "via": "text",
+          "context": "Roadside Service at 800-654-5060. For assistance in Puerto Rico, call 787-200-2761. We're here to provide quick support for mechanical issues or any une"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        },
+        {
+          "vendor": "Decagon",
+          "evidence": "ogle.com https://auth.hertz.com https://decagon.ai https://*.decagon.ai https://cdn.optimi"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.hertz.com/rentacar/reservation/reviewmodifycancel/templates/rentalTerms.jsp?KEYWORD=CANCELLATIONUSA&EOAG=LAX",
+      "finalUrl": "https://www.hertz.com/rentacar/reservation/reviewmodifycancel/templates/rentalTerms.jsp?KEYWORD=CANCELLATIONUSA&EOAG=LAX",
+      "fetchedAt": "2026-12-24T22:50:06.013Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Rental Terms",
+      "contentHash": "4ea5a84436b54988",
+      "phones": [
+        {
+          "number": "+18006543131",
+          "display": "800-654-3131",
+          "via": "text",
+          "context": "all other prepaid rental extensions, please contact Customer Care at 800-654-3131. 5. Approximate rental charges are based on available information at"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

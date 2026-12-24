@@ -1,0 +1,256 @@
+{
+  "slug": "progressive",
+  "runAt": "2026-12-24T22:38:54.147Z",
+  "pages": [
+    {
+      "url": "https://www.progressive.com/contact-us/",
+      "finalUrl": "https://www.progressive.com/contact-us/",
+      "fetchedAt": "2026-12-24T22:38:48.176Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Progressive via Chat, Email, or Phone | Progressive",
+      "contentHash": "8b821e376d00ea26",
+      "phones": [
+        {
+          "number": "+18553473939",
+          "display": "855-347-3939",
+          "via": "tel-link",
+          "context": "1-855-347-3939, Call us"
+        },
+        {
+          "number": "+18886714405",
+          "display": "888-671-4405",
+          "via": "tel-link",
+          "context": "General Customer Service 1-888-671-4405 Just tell us what you need: Report an accident File a claim Make a change to my policy Check my bill Start a quote Buy a policy Need roadside assistance General Fax 1-877-280-5587"
+        },
+        {
+          "number": "+18772805587",
+          "display": "877-280-5587",
+          "via": "tel-link",
+          "context": "General Customer Service 1-888-671-4405 Just tell us what you need: Report an accident File a claim Make a change to my policy Check my bill Start a quote Buy a policy Need roadside assistance General Fax 1-877-280-5587"
+        },
+        {
+          "number": "+18777771783",
+          "display": "877-777-1783",
+          "via": "tel-link",
+          "context": "1-877-777-1783 Monday - Friday: 8:00am to 8:00pm Eastern Time"
+        },
+        {
+          "number": "+18882409839",
+          "display": "888-240-9839",
+          "via": "text",
+          "context": "ide assistance General Fax 1-877-280-5587 Commercial Customer Service 1-888-240-9839 Monday-Friday: 24 hours Saturday-Sunday: 6:30 AM - 2:00 AM EST Report"
+        },
+        {
+          "number": "+18882880770",
+          "display": "888-288-0770",
+          "via": "text",
+          "context": "Saturday-Sunday: 6:30 AM - 2:00 AM EST Report Fraud or Identity Theft 1-888-288-0770 Daily: 7:00 AM - 10:00 PM EST Servicio al Cliente y Reclamos en Españ"
+        },
+        {
+          "number": "+18339514271",
+          "display": "833-951-4271",
+          "via": "text",
+          "context": "ily: 7:00 AM - 10:00 PM EST Servicio al Cliente y Reclamos en Español 1-833-951-4271 Departamento de Atención al Cliente: 6:00 AM - 12:00 AM EST a diario"
+        }
+      ],
+      "hoursMentions": [
+        "Call 24/7",
+        "Start here for quick, easy self-service 24/7.",
+        "You can call us 24/7.",
+        "Saturday-Sunday: 6:30 AM - 2:00 AM EST",
+        "Daily: 7:00 AM - 10:00 PM EST",
+        "Departamento de Atención al Cliente: 6:00 AM - 12:00 AM EST a diario",
+        "Departamento de Reclamos: 7:00 AM - 7:30 PM CST a diario",
+        "Monday - Friday: 8:00am to 8:00pm Eastern Time"
+      ],
+      "emails": [
+        "investor_relations@progressive.com",
+        "phishing@email.progressive.com",
+        "securityconcern@email.progressive.com"
+      ],
+      "socials": [
+        "facebook.com/progressive",
+        "instagram.com/progressive",
+        "x.com/progressive"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.progressive.com/claims/roadside-assistance/",
+      "finalUrl": "https://www.progressive.com/claims/roadside-assistance/",
+      "fetchedAt": "2026-12-24T22:38:49.689Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Roadside Assistance & Trip Interruption Claims | Progressive",
+      "contentHash": "8a9e1280f8672647",
+      "phones": [
+        {
+          "number": "+18007764737",
+          "display": "800-776-4737",
+          "via": "tel-link",
+          "context": "1-800-776-4737, Call us"
+        },
+        {
+          "number": "+18777771783",
+          "display": "877-777-1783",
+          "via": "tel-link",
+          "context": "1-877-777-1783 Monday - Friday: 8:00am to 8:00pm Eastern Time"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 roadside assistance and trip interruption",
+        "Progressive's 24/7 Roadside Assistance is an extra coverage you can add to your policy.",
+        "Monday - Friday: 8:00am to 8:00pm Eastern Time"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/progressive",
+        "instagram.com/progressive",
+        "x.com/progressive"
+      ],
+      "textCodes": [
+        "99354"
+      ],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.progressive.com/auto/faq/",
+      "finalUrl": "https://www.progressive.com/auto/faq/",
+      "fetchedAt": "2026-12-24T22:38:51.145Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Car Insurance FAQ | Progressive",
+      "contentHash": "c2a2d9a284bef8c3",
+      "phones": [
+        {
+          "number": "+18553473939",
+          "display": "855-347-3939",
+          "via": "tel-link",
+          "context": "1-855-347-3939, Call us"
+        },
+        {
+          "number": "+18007764737",
+          "display": "800-776-4737",
+          "via": "tel-link",
+          "context": "You can get an online quote in as little as four minutes with Progressive. If you prefer to chat with someone about your options, you can also call 1-800-776-4737 for questions about auto insurance or to quote over the p"
+        },
+        {
+          "number": "+18777771783",
+          "display": "877-777-1783",
+          "via": "tel-link",
+          "context": "1-877-777-1783 Monday - Friday: 8:00am to 8:00pm Eastern Time"
+        }
+      ],
+      "hoursMentions": [
+        "Yes, you can add Progressive's 24/7 Roadside Assistance to your policy.",
+        "Does Progressive have 24/7 customer service?",
+        "Progressive representatives are available to help you 24/7 — just call 1-800-776-4737.",
+        "Monday - Friday: 8:00am to 8:00pm Eastern Time"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/progressive",
+        "instagram.com/progressive",
+        "x.com/progressive"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "log in and file a claim",
+          "url": "https://www.progressive.com/rp/login"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.progressive.com/claims/",
+      "finalUrl": "https://www.progressive.com/claims/",
+      "fetchedAt": "2026-12-24T22:38:52.681Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "File or View Your Insurance Claim | Progressive",
+      "contentHash": "707ad8b828f98d18",
+      "phones": [
+        {
+          "number": "+18007764737",
+          "display": "800-776-4737",
+          "via": "tel-link",
+          "context": "1-800-776-4737, Call us"
+        },
+        {
+          "number": "+18775377878",
+          "display": "877-537-7878",
+          "via": "tel-link",
+          "context": "Claims center Roadside help"
+        },
+        {
+          "number": "+18777771783",
+          "display": "877-777-1783",
+          "via": "tel-link",
+          "context": "1-877-777-1783 Monday - Friday: 8:00am to 8:00pm Eastern Time"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Friday: 8:00am to 8:00pm Eastern Time"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/progressive",
+        "instagram.com/progressive",
+        "x.com/progressive"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

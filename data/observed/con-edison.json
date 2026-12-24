@@ -1,0 +1,257 @@
+{
+  "slug": "con-edison",
+  "runAt": "2026-12-24T22:38:40.112Z",
+  "pages": [
+    {
+      "url": "https://www.coned.com/en/contact-us",
+      "finalUrl": "https://www.coned.com/en/contact-us",
+      "fetchedAt": "2026-12-24T22:38:34.201Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us: Emergencies, Service Issues & Support | Con Edison",
+      "contentHash": "37bf4ccdf6c5c3bc",
+      "phones": [
+        {
+          "number": "+18007526633",
+          "display": "800-752-6633",
+          "via": "tel-link",
+          "context": "1-800-752-6633"
+        },
+        {
+          "number": "+18009149112",
+          "display": "800-914-9112",
+          "via": "tel-link",
+          "context": "1-800-914-9112"
+        },
+        {
+          "number": "+18772626633",
+          "display": "877-262-6633",
+          "via": "tel-link",
+          "context": "1-877-262-6633"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/ConEdison",
+        "instagram.com/conedison",
+        "x.com/conedison"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a Claim",
+          "url": "https://www.coned.com/en/services-and-outages/claim-form"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.coned.com/en/services-and-outages/service-management-page",
+      "finalUrl": "https://www.coned.com/en/services-and-outages/service-management-page",
+      "fetchedAt": "2026-12-24T22:38:35.642Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Start, Move, or Stop Service | Con Edison",
+      "contentHash": "5385917ff6c3a8dd",
+      "phones": [
+        {
+          "number": "+18007526633",
+          "display": "800-752-6633",
+          "via": "text",
+          "context": "Auto Pay Project Center Pay My Bill Careers Error: Please call us at 1-800-752-6633 to complete this request. Email Address When autocomplete results are"
+        },
+        {
+          "number": "+18777796943",
+          "display": "877-779-6943",
+          "via": "text",
+          "context": "account. Don’t have one? Register now to manage your service or call 1-877-779-6943. If you have a business account, you’ll need to call us to manage you"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/ConEdison",
+        "instagram.com/conedison",
+        "x.com/conedison"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a Claim",
+          "url": "https://www.coned.com/en/services-and-outages/claim-form"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety",
+      "finalUrl": "https://www.coned.com/en/safety/energy-safety/gas-safety",
+      "fetchedAt": "2026-12-24T22:38:37.103Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Gas Safety Tips, Resources, and Guides | Con Edison",
+      "contentHash": "089227f9277d6f64",
+      "phones": [
+        {
+          "number": "+17182227175",
+          "display": "718-222-7175",
+          "via": "tel-link",
+          "context": "Report Energy Theft Tampering with wires, pipes, or other electric or gas equipment, or stealing energy, is dangerous and illegal. If you suspect this is happening, please report it anonymously and we’ll check it out. CA"
+        },
+        {
+          "number": "+18007526633",
+          "display": "800-752-6633",
+          "via": "text",
+          "context": "Auto Pay Project Center Pay My Bill Careers Error: Please call us at 1-800-752-6633 to complete this request. Email Address When autocomplete results are"
+        },
+        {
+          "number": "+17186434050",
+          "display": "718-643-4050",
+          "via": "text",
+          "context": "far away. 3. Call 911 or 1-800-752-6633. National Grid customers call 1-718-643-4050. Smell Gas, Act Fast Even if the odor isn’t very strong, you should s"
+        }
+      ],
+      "hoursMentions": [
+        "811 is free and calls are answered 24/7."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/ConEdison",
+        "instagram.com/conedison",
+        "x.com/conedison"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a Claim",
+          "url": "https://www.coned.com/en/services-and-outages/claim-form"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/special-services",
+      "finalUrl": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/special-services",
+      "fetchedAt": "2026-12-24T22:38:38.609Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Special Services and Protections | Con Edison",
+      "contentHash": "674030054cc0f5ac",
+      "phones": [
+        {
+          "number": "+18006422308",
+          "display": "800-642-2308",
+          "via": "tel-link",
+          "context": "Hearing-impaired customers who use telephone-teletype equipment (TDD) can make billing and service inquiries through Con Edison’s TDD service at 1-800-642-2308."
+        },
+        {
+          "number": "+18004049097",
+          "display": "800-404-9097",
+          "via": "tel-link",
+          "context": "Sign up by logging in to My Account or by calling Senior Direct at 1-800-404-9097, Monday through Friday, 8:30 a.m. to 5 p.m. You can talk to our specially trained representatives about your billing options, governmental"
+        },
+        {
+          "number": "+12123584565",
+          "display": "212-358-4565",
+          "via": "tel-link",
+          "context": "If you need help signing up for My Account, using self-service, or getting payment assistance, please call 1-212-358-4565."
+        },
+        {
+          "number": "+18772391999",
+          "display": "877-239-1999",
+          "via": "tel-link",
+          "context": "Email us or call 1-877-239-1999 to learn how your organization can lower its bills."
+        },
+        {
+          "number": "+18007526633",
+          "display": "800-752-6633",
+          "via": "text",
+          "context": "Auto Pay Project Center Pay My Bill Careers Error: Please call us at 1-800-752-6633 to complete this request. Email Address When autocomplete results are"
+        },
+        {
+          "number": "+18775826633",
+          "display": "877-582-6633",
+          "via": "text",
+          "context": "ion. Download the Certification of Medical Emergency form. Call us at 1-877-582-6633. To complete your registration, your equipment must be certified by a"
+        },
+        {
+          "number": "+16466542629",
+          "display": "646-654-2629",
+          "via": "text",
+          "context": "or security personnel. Download the form and either email us, fax to (646) 654-2629, mail it to: Con Edison Attn: Central Support Operations 4 Irving Pla"
+        }
+      ],
+      "hoursMentions": [
+        "Sign up by logging in to My Account or by calling Senior Direct at 1-800-404-9097, Monday through Friday, 8:30 a.m.",
+        "Your emergency contact should be available 24/7 and should be knowledgeable about the electric facilities at the location."
+      ],
+      "emails": [
+        "emergencycontacts@coned.com",
+        "lifesupportequipment@coned.com",
+        "ratechange@coned.com"
+      ],
+      "socials": [
+        "facebook.com/ConEdison",
+        "instagram.com/conedison",
+        "x.com/conedison"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a Claim",
+          "url": "https://www.coned.com/en/services-and-outages/claim-form"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

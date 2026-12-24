@@ -1,0 +1,447 @@
+{
+  "slug": "georgia-power",
+  "name": "Georgia Power",
+  "shortName": "Georgia Power",
+  "industry": "utilities",
+  "domain": "georgiapower.com",
+  "hq": "Atlanta, GA",
+  "seeds": [
+    "https://www.georgiapower.com/about/safety/fraud-protection.html",
+    "https://www.georgiapower.com/about/outages.html",
+    "https://www.georgiapower.com/about/outages/restoration.html",
+    "https://www.georgiapower.com/residential/billing-payment-options.html",
+    "https://www.georgiapower.com/residential/billing-payment-options/understanding-deposits.html"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Georgia Power, a Southern Company business, supplies electricity in Georgia. Residential customer service answers on weekdays at 1-888-660-5890; outages and downed power lines go to 1-888-891-0938, 24 hours a day. Service can be started, stopped or moved online.",
+  "coverageNote": "Georgia Power's contact and support pages sit on Southern Company's account site, which could not be read. This file rests on other Georgia Power pages and the Georgia Public Service Commission.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Residential customer service",
+      "number": "+18886605890",
+      "display": "1-888-660-5890",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "Account questions",
+        "Scam reports"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Georgia Power says bills can also be paid from a bank account on this line at any time.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s6"
+      ]
+    },
+    {
+      "id": "outage-emergency",
+      "label": "Outage and downed power line",
+      "number": "+18888910938",
+      "display": "1-888-891-0938",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Outage status",
+        "Downed power line"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "For a downed line, Georgia Power says to call 911 or this number so the line can be barricaded.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "reconnection",
+      "label": "Reconnection after a meter or wiring repair",
+      "number": "+18777493931",
+      "display": "1-877-749-3931",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Reconnection after repair",
+        "Storm repair reimbursement"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "id": "card-payment",
+      "label": "Pay by card (BillMatrix)",
+      "number": "+18006722402",
+      "display": "1-800-672-2402",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Credit or debit card payment"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Run by BillMatrix, a separate company that handles card payments.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": false,
+    "name": null,
+    "surfaces": [],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "No chat is mentioned on the Georgia Power pages that could be read. The contact page itself could not be read.",
+    "shortcut": null,
+    "sources": []
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Report an outage by text",
+      "value": "Text OUT to 42797",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "The same short code (GAPWR) manages outage alerts.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Online outage report",
+      "value": null,
+      "url": "https://customerservice2.southerncompany.com/Outages/Report/Location?mnuOpco=GPC",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s4",
+        "s9"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Contact page",
+      "value": null,
+      "url": "https://customerservice2.southerncompany.com/CustService/ContactUs?mnuOpco=GPC",
+      "staffedByPeople": null,
+      "note": "Linked from the home page and the residential page as Contact Us. Its contents could not be read.",
+      "sources": [
+        "s3",
+        "s9"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Georgia Power app",
+      "value": null,
+      "url": "https://play.google.com/store/apps/details?id=com.southernco.gpc.occnativemobileapp",
+      "staffedByPeople": null,
+      "note": "Reports outages, takes payments and sends bill and outage alerts.",
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://customerservice2.southerncompany.com/CustService/ServiceRequests?mnuOpco=GPC",
+      "note": "Requests can be made online or by calling 1-888-660-5890. Service is connected or disconnected Monday to Friday except business holidays, and requests entered before midnight are eligible for the next day. Stopping service needs the account number and access code from the bill. A move adds an Account Establishment Charge to the first bill.",
+      "specs": [
+        {
+          "label": "Information needed",
+          "value": "Account number and access code from the bill"
+        },
+        {
+          "label": "Fee: move",
+          "value": "Account Establishment Charge on the first bill"
+        },
+        {
+          "label": "Web",
+          "value": "Start or stop or transfer request"
+        },
+        {
+          "label": "Phone",
+          "value": "1-888-660-5890"
+        },
+        {
+          "label": "Connection time",
+          "value": "Next weekday if requested before midnight"
+        }
+      ],
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Question a bill or avoid disconnection",
+      "path": "contact",
+      "url": "https://www.georgiapower.com/residential/billing-payment-options.html",
+      "note": "Georgia Power sends account questions to 1-888-660-5890. The Georgia Public Service Commission says residential service may be disconnected when a bill is not paid within 45 days of the statement date, after written notice at least five days ahead. A customer disconnected in error who cannot settle it with the utility must ask the commission to investigate within 10 days of receiving the disputed bill.",
+      "specs": [
+        {
+          "label": "Deadline: disconnection",
+          "value": "45 days unpaid from the statement date"
+        },
+        {
+          "label": "Deadline: PSC review",
+          "value": "10 days from receiving the disputed bill"
+        },
+        {
+          "label": "Condition: disconnection",
+          "value": "Written notice at least 5 days before"
+        },
+        {
+          "label": "Phone",
+          "value": "1-888-660-5890"
+        },
+        {
+          "label": "Escalation",
+          "value": "Georgia Public Service Commission at 800-282-5813"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Get storm repair costs back",
+      "path": "contact",
+      "url": "https://www.georgiapower.com/about/outages/restoration.html",
+      "note": "Residential customers whose service entrance is damaged in a major storm may get up to $450 toward repairs by a certified electrician at their primary owned home. Rental, commercial and secondary properties are excluded. After the repair, call 1-877-749-3931 for reconnection and reimbursement. No page read describes other damage claims.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Service entrance damaged in a major storm at an owned primary home"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Rental and commercial and secondary homes"
+        },
+        {
+          "label": "Condition",
+          "value": "Repair by a certified electrician"
+        },
+        {
+          "label": "Reimbursement",
+          "value": "Up to $450"
+        },
+        {
+          "label": "Phone",
+          "value": "1-877-749-3931 after the repair"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint with the state",
+      "path": "online",
+      "url": "https://psc.ga.gov/services-resources/file-consumer-complaint/",
+      "note": "The Georgia Public Service Commission takes complaints from Georgia Power customers through an online form, where the status can also be checked. Its toll-free number is 800-282-5813.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Georgia Power customers (not EMC or city utilities)"
+        },
+        {
+          "label": "Web",
+          "value": "Georgia PSC complaint form"
+        },
+        {
+          "label": "Phone",
+          "value": "800-282-5813"
+        },
+        {
+          "label": "Status update",
+          "value": "Online complaint status page"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s13",
+        "s10"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "The Georgia Power pages that could be read do not describe a chat assistant or an automated phone menu.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities: South 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 75,
+      "year": 2026,
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Fraud Protection & Awareness",
+      "url": "https://www.georgiapower.com/about/safety/fraud-protection.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Understanding Deposits",
+      "url": "https://www.georgiapower.com/residential/billing-payment-options/understanding-deposits.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Manage Your Account (residential FAQs)",
+      "url": "https://www.georgiapower.com/residential.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Report an Outage & Track Restoration",
+      "url": "https://www.georgiapower.com/about/outages.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Georgia Power teams prepared to respond to Winter Storm Fern",
+      "url": "https://www.georgiapower.com/news-hub/weather-&-safety/georgia-power-teams-prepared-to-respond-to-winter-storm-fern.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Billing & Payment Options",
+      "url": "https://www.georgiapower.com/residential/billing-payment-options.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Power Restoration Process",
+      "url": "https://www.georgiapower.com/about/outages/restoration.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Outage FAQs & Storm Resources",
+      "url": "https://www.georgiapower.com/about/outages/storm-outage-faqs.html",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Georgia Power home page",
+      "url": "https://www.georgiapower.com/",
+      "publisher": "Georgia Power",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Contact the GPSC",
+      "url": "https://psc.ga.gov/contact-the-gpsc/",
+      "publisher": "Georgia Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Electric Disconnection",
+      "url": "https://psc.ga.gov/about-the-psc/consumer-corner/electric/consumer-rights/electric-disconnection/",
+      "publisher": "Georgia Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "File Consumer Complaint",
+      "url": "https://psc.ga.gov/services-resources/file-consumer-complaint/",
+      "publisher": "Georgia Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Consumer Corner",
+      "url": "https://psc.ga.gov/about-the-psc/consumer-corner/",
+      "publisher": "Georgia Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

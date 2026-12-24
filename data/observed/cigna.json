@@ -1,0 +1,220 @@
+{
+  "slug": "cigna",
+  "runAt": "2026-12-24T22:47:34.365Z",
+  "pages": [
+    {
+      "url": "https://www.cigna.com/contact-us",
+      "finalUrl": "https://www.cigna.com/contact-us",
+      "fetchedAt": "2026-12-24T22:47:31.244Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Customer Service | Cigna Healthcare",
+      "contentHash": "f49262b114f24181",
+      "phones": [
+        {
+          "number": "+18009971654",
+          "display": "800-997-1654",
+          "via": "tel-link",
+          "context": "1 (800) 997-1654"
+        },
+        {
+          "number": "+18008532713",
+          "display": "800-853-2713",
+          "via": "tel-link",
+          "context": "1 (800) 853-2713"
+        },
+        {
+          "number": "+18002446224",
+          "display": "800-244-6224",
+          "via": "tel-link",
+          "context": "Phone Number1 (800) 244-622424 hours a day, 365 days a year"
+        },
+        {
+          "number": "+18008353784",
+          "display": "800-835-3784",
+          "via": "tel-link",
+          "context": "Phone Number1 (800) 835-378424 hours a day, 365 days a year"
+        },
+        {
+          "number": "+18004335768",
+          "display": "800-433-5768",
+          "via": "tel-link",
+          "context": "Phone Number1 (800) 433-576824 hours a day, 365 days a year"
+        }
+      ],
+      "hoursMentions": [
+        "Call Us 24/7/365",
+        "Mon – Fri, 9 am – 8 pm, ET",
+        "24 hours a day, 365 days a year"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://my.cigna.com/web/public/guest"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.cigna.com/contact-us/contact-numbers",
+      "finalUrl": "https://www.cigna.com/contact-us/contact-numbers",
+      "fetchedAt": "2026-12-24T22:47:32.120Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Phone Numbers | Cigna Healthcare",
+      "contentHash": "64e37f9e05ce0244",
+      "phones": [
+        {
+          "number": "+18002446224",
+          "display": "800-244-6224",
+          "via": "tel-link",
+          "context": "Lost Dental ID Cards/Dental Plan Questions1 (800) 244-622424 hours a day, 365 days a year"
+        },
+        {
+          "number": "+18008354387",
+          "display": "800-835-4387",
+          "via": "tel-link",
+          "context": "Cigna Home Delivery Pharmacy℠1 (800) 835-438724 hours a day, 365 days a year"
+        },
+        {
+          "number": "+18774845967",
+          "display": "877-484-5967",
+          "via": "tel-link",
+          "context": "Billing/Payments1 (877) 484-5967Monday - Friday, 8 am – 8 pm, ET"
+        },
+        {
+          "number": "+18004335768",
+          "display": "800-433-5768",
+          "via": "tel-link",
+          "context": "General Information1 (800) 433-5768Monday - Friday, 9:30 am – 9 pm, ET"
+        },
+        {
+          "number": "+18008283485",
+          "display": "800-828-3485",
+          "via": "tel-link",
+          "context": "Group Universal Life1 (800) 828-3485"
+        },
+        {
+          "number": "+18002616242",
+          "display": "800-261-6242",
+          "via": "tel-link",
+          "context": "Cigna Access1 (800) 261-624224 hours a day, 365 days a year"
+        },
+        {
+          "number": "+18007543207",
+          "display": "800-754-3207",
+          "via": "tel-link",
+          "context": "Accidental Injury, Critical Illness, or Hospital Care Claims1 (800) 754-3207Monday - Friday, 7 am – 7 pm, CT"
+        },
+        {
+          "number": "+18772446215",
+          "display": "877-244-6215",
+          "via": "tel-link",
+          "context": "Phone Number1 (877) 244-6215Monday - Friday, 8 am – 8 pm, ETOr visit our broker website to get an online quote and review individual plans and pricing."
+        },
+        {
+          "number": "+18007535190",
+          "display": "800-753-5190",
+          "via": "tel-link",
+          "context": "Individual Insurance in New Jersey1 (800) 753-5190"
+        },
+        {
+          "number": "+18004566575",
+          "display": "800-456-6575",
+          "via": "tel-link",
+          "context": "Phone Number1 (800) 456-6575"
+        },
+        {
+          "number": "+18006030125",
+          "display": "800-603-0125",
+          "via": "tel-link",
+          "context": "Eligibility/BillingPhone: 1 (800) 603-0125Fax: 1 (603) 268-7830"
+        },
+        {
+          "number": "+18607877968",
+          "display": "860-787-7968",
+          "via": "tel-link",
+          "context": "Ralph GiacobbeSenior Vice President, Investor Relations1 (860) 787-7968Ralph.Giacobbe@TheCignaGroup.com"
+        },
+        {
+          "number": "+18602269879",
+          "display": "860-226-9879",
+          "via": "tel-link",
+          "context": "Mike CromptonLead Principal, Investor Relations1 (860) 226-9879Michael.Crompton@cigna.com"
+        },
+        {
+          "number": "+18007608864",
+          "display": "800-760-8864",
+          "via": "tel-link",
+          "context": "Phone Numbers1 (800) 760-8864 (domestic)1 (201) 680-6578 (international)"
+        },
+        {
+          "number": "+12016806578",
+          "display": "201-680-6578",
+          "via": "tel-link",
+          "context": "Phone Numbers1 (800) 760-8864 (domestic)1 (201) 680-6578 (international)"
+        },
+        {
+          "number": "+16032687973",
+          "display": "603-268-7973",
+          "via": "text",
+          "context": "care Small Group Sales Two College Park Drive Hooksett, NH 03106 Fax: (603) 268-7973 or email us New Jersey: Small Group Sales 1 (800) 456-6575 Member Ser"
+        },
+        {
+          "number": "+16032687830",
+          "display": "603-268-7830",
+          "via": "text",
+          "context": "0 Scranton, PA 18505 Eligibility/Billing Phone: 1 (800) 603-0125 Fax: 1 (603) 268-7830 Cigna Healthcare Employer Services PO Box 2010 Concord, NH 03302 Info"
+        }
+      ],
+      "hoursMentions": [
+        "24 hours a day, 365 days a year",
+        "Monday - Friday, 8 am – 8 pm, ET",
+        "Monday - Friday, 9:30 am – 9 pm, ET",
+        "Monday - Friday, 7 am – 7 pm, CT"
+      ],
+      "emails": [
+        "legalandpublicaffairs-incominglegal@cigna.com",
+        "michael.crompton@cigna.com",
+        "ralph.giacobbe@thecignagroup.com",
+        "sales@cigna-isg.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://my.cigna.com/web/public/guest"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

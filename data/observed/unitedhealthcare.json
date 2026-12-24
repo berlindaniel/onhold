@@ -1,0 +1,266 @@
+{
+  "slug": "unitedhealthcare",
+  "runAt": "2026-12-24T22:47:37.624Z",
+  "pages": [
+    {
+      "url": "https://retiree.uhc.com/main",
+      "finalUrl": "https://retiree.uhc.com/main",
+      "fetchedAt": "2026-12-24T22:47:31.124Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Home | UnitedHealthcare Retiree",
+      "contentHash": "79562304053effda",
+      "phones": [
+        {
+          "number": "+18777140178",
+          "display": "877-714-0178",
+          "via": "text",
+          "context": "'s available to you. [Icons, a smartphone, a laptop] [On-screen text: 1-877-714-0178, TTY 711, retiree.uhc.com. Benefits, features and/or devices may vary"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=PPO&Entity=PACIFICARE_PPO",
+      "finalUrl": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=PPO&Entity=PACIFICARE_PPO",
+      "fetchedAt": "2026-12-24T22:47:32.699Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "UnitedHealthcare Insurance Co., Inc. - PPO 2025-26 Edition",
+      "contentHash": "9f6ff590580d2bc9",
+      "phones": [
+        {
+          "number": "+18666332446",
+          "display": "866-633-2446",
+          "via": "text",
+          "context": "s, and more go to http://www.myuhc.com Customer service phone number: 866-633-2446 Customer service TTY/TDD number: TTY 711 Customer service normal busi"
+        }
+      ],
+      "hoursMentions": [
+        "7AM-8PM, Mon-Fri"
+      ],
+      "emails": [
+        "cdii@chhs.ca.gov"
+      ],
+      "socials": [
+        "facebook.com/OfficeOfThePatientAdvocate"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://reportcard.opa.ca.gov/profile.aspx?Entity=PACIFICARE&EntityType=HMO",
+      "finalUrl": "https://reportcard.opa.ca.gov/profile.aspx?Entity=PACIFICARE&EntityType=HMO",
+      "fetchedAt": "2026-12-24T22:47:34.031Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "UnitedHealthcare of California - HMO 2025-26 Edition",
+      "contentHash": "570ce12df9546fc5",
+      "phones": [
+        {
+          "number": "+18006248822",
+          "display": "800-624-8822",
+          "via": "text",
+          "context": "s, and more go to http://www.myuhc.com Customer service phone number: 800-624-8822 Customer service TTY/TDD number: 711 Customer service normal business"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "cdii@chhs.ca.gov"
+      ],
+      "socials": [
+        "facebook.com/OfficeOfThePatientAdvocate"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/BrochureJson?brochureNumber=73-890&year=2026",
+      "finalUrl": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/BrochureJson?brochureNumber=73-890&year=2026",
+      "fetchedAt": "2026-12-24T22:47:36.082Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Choice Open Access brochure",
+      "contentHash": "c040b00d7caff5f9",
+      "phones": [
+        {
+          "number": "+18778359861",
+          "display": "877-835-9861",
+          "via": "text",
+          "context": "dHealthcare Insurance Company, Inc. www.uhcfeds.com Customer Service: 877-835-9861 2026 IMPORTANT: Rates Changes for 2026 Summary of Benefits Choice Ope"
+        },
+        {
+          "number": "+18007721213",
+          "display": "800-772-1213",
+          "via": "text",
+          "context": "istration (SSA) online at www.socialsecurity.gov , or call the SSA at 800-772-1213 TTY 800-325-0778. Additional Premium for Medicare’s High Income Memb"
+        },
+        {
+          "number": "+18003250778",
+          "display": "800-325-0778",
+          "via": "text",
+          "context": "line at www.socialsecurity.gov , or call the SSA at 800-772-1213 TTY 800-325-0778. Additional Premium for Medicare’s High Income Members Income-Related"
+        },
+        {
+          "number": "+18006334227",
+          "display": "800-633-4227",
+          "via": "text",
+          "context": "aces: Visit www.medicare.gov for personalized help. Call 800-MEDICARE 800-633-4227, TTY 877-486-2048. Table of Contents (Page numbers solely appear in t"
+        },
+        {
+          "number": "+18774862048",
+          "display": "877-486-2048",
+          "via": "text",
+          "context": "dicare.gov for personalized help. Call 800-MEDICARE 800-633-4227, TTY 877-486-2048. Table of Contents (Page numbers solely appear in the printed brochur"
+        },
+        {
+          "number": "+18443597736",
+          "display": "844-359-7736",
+          "via": "text",
+          "context": "be an error. If the provider does not resolve the matter, call us at 1-844-359-7736 and explain the situation. If we do not resolve the issue: CALL - THE"
+        },
+        {
+          "number": "+18774997295",
+          "display": "877-499-7295",
+          "via": "text",
+          "context": ". If we do not resolve the issue: CALL - THE HEALTHCARE FRAUD HOTLINE 1-877-499-7295 OR go to www.opm.gov/our-inspector-general/hotline-to-report-fraud-w"
+        },
+        {
+          "number": "+18778359761",
+          "display": "877-835-9761",
+          "via": "text",
+          "context": "provides Care Coordinators for complex conditions and can be reached 877-835-9761 for assistance. Plan Facilities Plan facilities are hospitals and oth"
+        },
+        {
+          "number": "+12026060737",
+          "display": "202-606-0737",
+          "via": "text",
+          "context": "or by calling us at 1-877-835-9861. You may also call OPM’s FEHB 3 at 202-606-0737 between 8 a.m. and 5 p.m. Eastern Time to ask for the simultaneous re"
+        },
+        {
+          "number": "+18006624357",
+          "display": "800-662-4357",
+          "via": "text",
+          "context": "n-save-life-during-opioid-overdose Or call SAMHSA’s National Helpline 1-800-662-HELP (4357) or go to https://www.findtreatment.samhsa.gov/. $0 Benefit Des"
+        },
+        {
+          "number": "+18662302505",
+          "display": "866-230-2505",
+          "via": "text",
+          "context": "o receive the reward by different means. You may call us toll-free at 1-866-230-2505 or at the number on your health plan ID card, and we will work with y"
+        },
+        {
+          "number": "+18554274682",
+          "display": "855-427-4682",
+          "via": "text",
+          "context": "ith your health. We’re here to help. Call Optum Specialty Pharmacy at 1-855-427-4682 to learn more and transfer your prescriptions. Or, call the number on"
+        },
+        {
+          "number": "+18555239355",
+          "display": "855-523-9355",
+          "via": "text",
+          "context": "etter and live life to the fullest. Visit www.uhchearing.com or call 1-855-523-9355, Monday through Friday, 8:00 am to 8:00 pm CT. Please reference code"
+        },
+        {
+          "number": "+18446204814",
+          "display": "844-620-4814",
+          "via": "text",
+          "context": "services. To enroll visit http://cloud.uhone.uhc.com/federal or call 1-844-620-4814 (worldwide 24-hour a day). Accidental Insurance - Program options tha"
+        },
+        {
+          "number": "+12026060755",
+          "display": "202-606-0755",
+          "via": "text",
+          "context": "an quickly review your claim on appeal. You may call OPM's FEHB 3 at 202-606-0755 between 8 a.m. and 5 p.m. Eastern Time. Please remember that we do no"
+        },
+        {
+          "number": "+18778883337",
+          "display": "877-888-3337",
+          "via": "text",
+          "context": "oll in a dental and/or vision plan on www.BENEFEDS.gov or by phone at 1-877-888-3337, (TTY 1-877-889-5680), you will be asked to provide information on yo"
+        },
+        {
+          "number": "+18778895680",
+          "display": "877-889-5680",
+          "via": "text",
+          "context": "r vision plan on www.BENEFEDS.gov or by phone at 1-877-888-3337, (TTY 1-877-889-5680), you will be asked to provide information on your FEHB plan so that"
+        },
+        {
+          "number": "+18444818821",
+          "display": "844-481-8821",
+          "via": "text",
+          "context": "bout UnitedHealthcare Retiree Advantage and how to enroll, call us at 1-844-481-8821, 8 a.m. to 8 p.m., local time 7 days per week, For TTY for the deaf,"
+        }
+      ],
+      "hoursMentions": [
+        "Expert support — Members get 24/7 telephone access to specially trained pharmacists who can provide answers, patient education materials, proactive refill monitoring, counseling on side effects and more.",
+        "(24/7 virtual visits).",
+        "A doctor can diagnose common conditions by phone or video 24/7",
+        "24/7 online support and mobile app through our myuhc portal or directly through our myuhc mobile app.",
+        "24/7 support for easier access to services",
+        "Pharmacists to answer questions 24/7",
+        "24/7 online support and mobile app",
+        "The Quit for Life mobile app, which offers 24/7 urge management support",
+        "Visit www.uhchearing.com or call 1-855-523-9355, Monday through Friday, 8:00 am to 8:00 pm CT."
+      ],
+      "emails": [
+        "contraception@opm.gov"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

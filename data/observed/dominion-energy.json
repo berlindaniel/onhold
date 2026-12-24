@@ -1,0 +1,229 @@
+{
+  "slug": "dominion-energy",
+  "runAt": "2026-12-24T22:39:03.344Z",
+  "pages": [
+    {
+      "url": "https://www.dominionenergy.com/virginia/customer-support",
+      "finalUrl": "https://www.dominionenergy.com/virginia/customer-support",
+      "fetchedAt": "2026-12-24T22:38:55.795Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Customer Support | Virginia | Dominion Energy",
+      "contentHash": "248cda9c52c9fd21",
+      "phones": [
+        {
+          "number": "+18663664357",
+          "display": "866-366-4357",
+          "via": "tel-link",
+          "context": "Within the US: 866-366-4357 International: 001-757-857-2112"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Friday, 8 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/dominionenergy",
+        "instagram.com/dominionenergy",
+        "x.com/dominionenergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.dominionenergy.com/virginia/report-outage-or-emergency",
+      "finalUrl": "https://www.dominionenergy.com/virginia/report-outage-or-emergency",
+      "fetchedAt": "2026-12-24T22:38:57.427Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report Outage or Emergency | Virginia | Dominion Energy",
+      "contentHash": "43abfe1394ab9ee4",
+      "phones": [
+        {
+          "number": "+18663664357",
+          "display": "866-366-4357",
+          "via": "tel-link",
+          "context": "Downed power lines? Stay away. Do not touch! Call 866-366-4357"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/dominionenergy",
+        "instagram.com/dominionenergy",
+        "x.com/dominionenergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.dominionenergy.com/south-carolina/customer-support",
+      "finalUrl": "https://www.dominionenergy.com/south-carolina/customer-support",
+      "fetchedAt": "2026-12-24T22:38:58.864Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Customer Support | South Carolina | Dominion Energy",
+      "contentHash": "23dfc9a82bdd6f96",
+      "phones": [
+        {
+          "number": "+18883334465",
+          "display": "888-333-4465",
+          "via": "tel-link",
+          "context": "Downed/Sparking Lines: 888-333-4465"
+        },
+        {
+          "number": "+18008150083",
+          "display": "800-815-0083",
+          "via": "tel-link",
+          "context": "Gas Leaks: 800-815-0083"
+        },
+        {
+          "number": "+18002517234",
+          "display": "800-251-7234",
+          "via": "tel-link",
+          "context": "South Carolina Customer Support: 800-251-7234"
+        }
+      ],
+      "hoursMentions": [
+        "Tap the button to chat with us Monday - Friday, 8am to 5pm ET.",
+        "Monday - Friday, 8 a.m.",
+        "For emergencies, help is available 24/7 Please call us at:",
+        "For non-emergency inquiries, customer service representatives are available Monday-Friday, 7 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/dominionenergy",
+        "instagram.com/dominionenergy",
+        "x.com/dominionenergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a Property or Damage Claim",
+          "url": "https://www.dominionenergy.com/south-carolina/customer-support/file-a-claim"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.dominionenergy.com/south-carolina/report-outage-or-emergency",
+      "finalUrl": "https://www.dominionenergy.com/south-carolina/report-outage-or-emergency",
+      "fetchedAt": "2026-12-24T22:39:00.360Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report Outage or Emergency | South Carolina | Dominion Energy",
+      "contentHash": "c0907ab5dc9f6f27",
+      "phones": [
+        {
+          "number": "+18883334465",
+          "display": "888-333-4465",
+          "via": "tel-link",
+          "context": "Downed power lines? Stay away. Do not touch! Call 1-888-333-4465"
+        },
+        {
+          "number": "+18008150083",
+          "display": "800-815-0083",
+          "via": "tel-link",
+          "context": "Gas leak? From a secure place, call Dominion Energy at 1-800-815-0083"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/dominionenergy",
+        "instagram.com/dominionenergy",
+        "x.com/dominionenergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.dominionenergy.com/north-carolina/customer-support",
+      "finalUrl": "https://www.dominionenergy.com/north-carolina/customer-support",
+      "fetchedAt": "2026-12-24T22:39:01.853Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Customer Support | North Carolina | Dominion Energy",
+      "contentHash": "4b708a1b37eecba3",
+      "phones": [
+        {
+          "number": "+18663664357",
+          "display": "866-366-4357",
+          "via": "tel-link",
+          "context": "Within the US: 866-366-4357 International: 001-757-857-2112"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Friday, 8 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/dominionenergy",
+        "instagram.com/dominionenergy",
+        "x.com/dominionenergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

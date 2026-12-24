@@ -1,0 +1,514 @@
+{
+  "slug": "avis",
+  "name": "Avis",
+  "shortName": "Avis",
+  "industry": "travel",
+  "domain": "avis.com",
+  "hq": "Parsippany, NJ",
+  "seeds": [
+    "https://www.avis.com/en/customer-service/worldwide-telephone-numbers",
+    "https://www.avis.com/en/customer-service",
+    "https://www.avis.com/en/customer-service/faqs/usa/customer-service",
+    "https://www.avis.com/en/customer-service/tty-and-tdd-information"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Avis publishes separate lines for customer service, reservations, rental extensions, roadside assistance and TTY. Customer service can also be reached by email or through an online portal that needs a sign-in, and bookings can be viewed, changed or cancelled on the website.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18003527900",
+      "display": "800-352-7900",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Customer service in the US",
+        "Older receipts"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "Roadside assistance",
+      "number": "+18003542847",
+      "display": "800-354-2847",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Breakdowns",
+        "Accidents",
+        "Lost keys"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "extensions",
+      "label": "Extend or cancel a rental",
+      "number": "+18002304898",
+      "display": "800-230-4898",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Extending a rental after pickup",
+        "Cancelling a booking",
+        "Avis.com help"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6",
+        "s2"
+      ]
+    },
+    {
+      "id": "reservations",
+      "label": "Rates and reservations",
+      "number": "+18006333469",
+      "display": "800-633-3469",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "New bookings",
+        "Relay operator calls"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s7"
+      ]
+    },
+    {
+      "id": "tty",
+      "label": "TTY and TDD",
+      "number": "+18003312323",
+      "display": "800-331-2323",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "TTY and TDD calls"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:30",
+            "close": "19:30"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Not a voice line.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s7",
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Avis publishes a page of answers written for a chat assistant, which can pass a renter to a live agent. No Avis page we read says where the chat opens. Avis First renters have a concierge in the Avis app.",
+    "shortcut": null,
+    "sources": [
+      "s8"
+    ]
+  },
+  "channels": [
+    {
+      "type": "email",
+      "label": "Customer service email",
+      "value": "custserv@avis.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Customer service portal",
+      "value": null,
+      "url": "https://avis.us.abgcustomerservice.com/",
+      "staffedByPeople": null,
+      "note": "Sign in to contact customer service or describe your experience.",
+      "sources": [
+        "s1",
+        "s9"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Lost and Found report",
+      "value": null,
+      "url": "https://www.lostreturns.com/index.php?page=Partners.BrandVideoLayout&Key=79a5bae17b21485c9ec96f19394b4841a4478b8c",
+      "staffedByPeople": null,
+      "note": "Search by rental location. If yours is not listed, Avis says to call the return location.",
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a booking",
+      "path": "online",
+      "url": "https://www.avis.com/en/reservation/view-modify-cancel",
+      "note": "Pay at counter bookings have no cancellation fee. A prepaid booking costs $50 to cancel more than 24 hours before pickup and $150 within 24 hours. Bookings held with a card that was not charged cost $75 if not cancelled at least 24 hours before pickup. Avis also takes cancellations by phone.",
+      "specs": [
+        {
+          "label": "Fee: pay at counter",
+          "value": "None"
+        },
+        {
+          "label": "Fee: prepaid over 24 hours before pickup",
+          "value": "$50"
+        },
+        {
+          "label": "Fee: prepaid under 24 hours before pickup",
+          "value": "$150"
+        },
+        {
+          "label": "Fee: card hold under 24 hours or no-show",
+          "value": "$75"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Agency bookings follow the agency's rules"
+        },
+        {
+          "label": "Web",
+          "value": "View/Modify/Cancel page"
+        },
+        {
+          "label": "Phone",
+          "value": "800-230-4898"
+        },
+        {
+          "label": "Acknowledgement",
+          "value": "Confirmation by email"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s11"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Refund a prepaid rental",
+      "path": "online",
+      "url": "https://www.avis.com/en/customer-service/faqs/usa/reservations",
+      "note": "Cancel online before the pickup time and request the refund there. Avis credits the card used to prepay, minus the fee, within about seven business days. Nothing is refunded for a no-show or for returning the car early.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Before the pickup time"
+        },
+        {
+          "label": "Fee",
+          "value": "$50 or $150 within 24 hours of pickup"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No refund for a no-show or an early return"
+        },
+        {
+          "label": "Web",
+          "value": "View/Modify/Cancel page"
+        },
+        {
+          "label": "Refund time",
+          "value": "About 7 business days"
+        },
+        {
+          "label": "Escalation",
+          "value": "Customer service on 800-352-7900"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s1"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change or extend a rental",
+      "path": "mixed",
+      "url": "https://www.avis.com/en/reservation/view-modify-cancel",
+      "note": "Bookings can be changed online with the last name and confirmation number. To keep a car longer after pickup, call 800-230-4898 or use Extend Rental in the app. US corporate locations charge a service fee of up to $15, and a late fee of up to $15 a day applies if you do not call within 7 hours of the return time.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Rate can change"
+        },
+        {
+          "label": "Fee: extension",
+          "value": "Up to $15 at corporate locations"
+        },
+        {
+          "label": "Fee: late without calling",
+          "value": "Up to $15 a day"
+        },
+        {
+          "label": "Deadline: extension",
+          "value": "Within 7 hours of the return time"
+        },
+        {
+          "label": "Web: before pickup",
+          "value": "View/Modify/Cancel page"
+        },
+        {
+          "label": "App: extend",
+          "value": "Trips > Extend Rental"
+        },
+        {
+          "label": "Phone: extend",
+          "value": "800-230-4898"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s8",
+        "s11"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report an accident or a lost item",
+      "path": "mixed",
+      "url": "https://www.avis.com/en/customer-service/claims-and-accident-form",
+      "note": "After an accident, call the police, complete the online Accident/Incident Report, call roadside assistance and tell your own insurer. Avis says renters typically hear back 30 to 60 days after the incident. Fleet Response and Viking Client Services manage its damage claims. Lost items are reported online.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Complete the whole report to avoid delay"
+        },
+        {
+          "label": "Web: accident",
+          "value": "Claims / Accident Form"
+        },
+        {
+          "label": "Phone: accident or breakdown",
+          "value": "800-354-2847 (24/7)"
+        },
+        {
+          "label": "Web: lost item",
+          "value": "Avis Lost and Found"
+        },
+        {
+          "label": "Response time: damage claim",
+          "value": "30–60 days from the incident"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s12",
+        "s10"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "mixed",
+      "url": "https://avis.us.abgcustomerservice.com/",
+      "note": "Avis points customers to its portal to contact customer service or describe an experience. It needs a sign-in. Customer service also takes calls and email.",
+      "specs": [
+        {
+          "label": "Sign-in",
+          "value": "Portal account or Avis account"
+        },
+        {
+          "label": "Web",
+          "value": "Avis customer service portal"
+        },
+        {
+          "label": "Phone",
+          "value": "800-352-7900"
+        },
+        {
+          "label": "Email",
+          "value": "custserv@avis.com"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s9",
+        "s3"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Avis publishes a page of answers written for a chat assistant. The page tells the assistant when to pass a renter to a live agent, and says it cannot extend a rental.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Car Rentals 2026",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s13"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Avis Customer Service",
+      "url": "https://www.avis.com/en/customer-service",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Avis Car Rental International Phone Numbers",
+      "url": "https://www.avis.com/en/customer-service/worldwide-telephone-numbers",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Customer Service FAQ",
+      "url": "https://www.avis.com/en/customer-service/faqs/usa/customer-service",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Extended Roadside Assistance",
+      "url": "https://www.avis.com/en/products-and-services/protections/extended-roadside-assistance",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Claims / Accident Form",
+      "url": "https://www.avis.com/en/customer-service/claims-and-accident-form",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Reservations FAQ",
+      "url": "https://www.avis.com/en/customer-service/faqs/usa/reservations",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "TTY / TDD Information",
+      "url": "https://www.avis.com/en/customer-service/tty-and-tdd-information",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "KB FAQs",
+      "url": "https://www.avis.com/en/customer-service/faqs/usa/ai-faqs",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Avis Customer Service: Sign In",
+      "url": "https://avis.us.abgcustomerservice.com/",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Avis Lost and Found",
+      "url": "https://www.lostreturns.com/index.php?page=Partners.BrandVideoLayout&Key=79a5bae17b21485c9ec96f19394b4841a4478b8c",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "View / Modify / Cancel",
+      "url": "https://www.avis.com/en/reservation/view-modify-cancel",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Claims & Accident FAQ",
+      "url": "https://www.avis.com/en/customer-service/faqs/usa/claims-accident",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

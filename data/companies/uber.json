@@ -1,0 +1,394 @@
+{
+  "slug": "uber",
+  "name": "Uber",
+  "shortName": "Uber",
+  "industry": "travel",
+  "domain": "uber.com",
+  "hq": "San Francisco, CA",
+  "seeds": [
+    "https://help.uber.com/riders",
+    "https://www.uber.com/us/en/contact/",
+    "https://help.uber.com/en/riders/article/report-a-zero-tolerance-complaint?nodeId=f5b8ae8d-746f-4eb2-a08e-4cad0ca6d463"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Uber says it has no customer service number for riders. Support starts with Help in the app or a sign-in at help.uber.com, which Uber Eats customers also use. Uber prints 1-800-285-6172 for safety incidents only and 1-833-USE-UBER for ride requests only.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "app",
+      "web"
+    ],
+    "url": "https://help.uber.com/riders",
+    "frontDoor": "menu",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "This is messaging, not live chat. Riders pick a trip and a problem category, then write to a support team that Uber says works 24/7 and aims to reply within 24 hours by email and app notification.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "messaging",
+      "label": "Support messages about a trip",
+      "value": "App > Your Trips > Help",
+      "url": "https://help.uber.com/riders",
+      "staffedByPeople": true,
+      "note": "Uber says messages go to its support team, which works 24/7 and aims to reply within 24 hours. Earlier messages stay in the Help section of the app.",
+      "sources": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Safety Incident Reporting Line (safety only)",
+      "value": "1-800-285-6172",
+      "url": "https://help.uber.com/riders/article/safety-incident-reporting-line?nodeId=d3551d19-cb72-43c5-813f-8042009ecc01",
+      "staffedByPeople": null,
+      "note": "Uber says this line is strictly for safety-related help and to call 911 first in an emergency. It does not handle fares, refunds or lost items. 1-833-USE-UBER is a separate line for ride requests, not customer service.",
+      "sources": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Premium support call (Uber's most dedicated riders)",
+      "value": null,
+      "url": "https://help.uber.com/en/riders/article/call-uber-now?nodeId=3e6181fa-6415-4506-846f-ee038a48615c",
+      "staffedByPeople": null,
+      "note": "Uber offers a 24-hour call with an agent to riders it calls its most dedicated. Callers confirm the phone number linked to their account.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a ride",
+      "path": "online",
+      "url": "https://help.uber.com/en/riders/article/canceling-an-uber-trip?nodeId=56270015-1d1d-4c08-a460-3b94a090de23",
+      "note": "A ride can be cancelled in the app before or after a driver is matched. A fee may apply once a driver has accepted; it varies by place and is shown before you confirm. Uber says there is no fee if the driver is running late or has made no progress to the pickup.",
+      "specs": [
+        {
+          "label": "Fee: after driver match",
+          "value": "Varies and shown before you confirm"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No fee if the driver is late or not making progress"
+        },
+        {
+          "label": "App",
+          "value": "Ride details > Cancel ride"
+        },
+        {
+          "label": "Escalation",
+          "value": "Review my cancellation fee form"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get a fare or fee reviewed",
+      "path": "online",
+      "url": "https://help.uber.com/riders/section/fare-review?nodeId=16decb08-ae67-4cb8-ad8e-176dd6446ea5",
+      "note": "Uber reviews fares above the upfront price, duplicate charges, wait-time fees and cancellation fees through forms in Help. Its terms treat charges as final unless Uber decides otherwise, and ask for requests within the time shown in the app or within 30 days of the charge.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Time shown in the app or 30 days from the charge"
+        },
+        {
+          "label": "Condition",
+          "value": "Added stops or route changes can raise the fare"
+        },
+        {
+          "label": "App",
+          "value": "Account > Help > Trip Issues and Refunds"
+        },
+        {
+          "label": "Web",
+          "value": "Fare review page at help.uber.com"
+        },
+        {
+          "label": "Response time",
+          "value": "24 hours (target)"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s2"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a scheduled ride",
+      "path": "online",
+      "url": "https://help.uber.com/en/riders/article/canceling-an-uber-trip?nodeId=56270015-1d1d-4c08-a460-3b94a090de23",
+      "note": "Open Trips from the profile icon, choose Upcoming, pick the trip and select Edit time. Cancelling the trip instead may bring a fee once a driver is matched.",
+      "specs": [
+        {
+          "label": "App",
+          "value": "Profile > Trips > Upcoming > Edit time"
+        },
+        {
+          "label": "Fee: cancelling after driver match",
+          "value": "May apply"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Get a lost item back",
+      "path": "online",
+      "url": "https://help.uber.com/en/riders/article/forgot-something-in-an-uber-we-will-help-you-find-it?nodeId=feab9beb-9eac-47a2-b63a-6915d8821e1d",
+      "note": "Call the driver through Find Lost Item in the app. If the phone itself is lost, sign in at help.uber.com to be connected. After 24 hours without contact Uber's team steps in and usually sends an update within 24 hours. A return fee goes to the driver, and Uber does not guarantee the item will be found.",
+      "specs": [
+        {
+          "label": "Fee",
+          "value": "Return fee charged if the item comes back"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No guarantee the item is found"
+        },
+        {
+          "label": "App",
+          "value": "Activity > Trip > Find Lost Item"
+        },
+        {
+          "label": "Web: lost phone",
+          "value": "Sign in at help.uber.com > Help with a trip"
+        },
+        {
+          "label": "Response time",
+          "value": "Usually within 24 hours"
+        },
+        {
+          "label": "Escalation",
+          "value": "Report to Uber if no contact after 24 hours"
+        }
+      ],
+      "sources": [
+        "s14",
+        "s15"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Complain about a driver or vehicle",
+      "path": "online",
+      "url": "https://help.uber.com/riders/article/share-driver-or-vehicle-feedback?nodeId=88b47516-35f0-4084-9455-96b7e1374463",
+      "note": "Sign in and choose a feedback form, or describe the problem if none fits. Safety incidents have their own reporting line, which Uber says is only for safety.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Share driver or vehicle feedback form"
+        },
+        {
+          "label": "Phone: safety incidents only",
+          "value": "1-800-285-6172"
+        },
+        {
+          "label": "Response time",
+          "value": "24 hours (target)"
+        }
+      ],
+      "sources": [
+        "s16",
+        "s3",
+        "s4",
+        "s2"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Riders choose a trip and a problem category before a message reaches Uber's support team. Uber cut 10% of its customer service team in July 2026 and gave AI as one of the reasons.",
+    "statements": [
+      {
+        "date": "2026-07-23",
+        "text": "Uber cut 10% of jobs in Community Operations, its customer service team, press reports citing Bloomberg said. A spokesperson gave continuing to embrace AI as one of the aims.",
+        "sources": [
+          "s17",
+          "s18"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Rideshare 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s19"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Support Resources for Uber Riders",
+      "url": "https://help.uber.com/riders",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How to contact support",
+      "url": "https://help.uber.com/en/riders/article/how-to-contact-support?nodeId=4c69afef-5739-4842-9e98-ed0087b873db",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Report a zero-tolerance complaint",
+      "url": "https://help.uber.com/en/riders/article/report-a-zero-tolerance-complaint?nodeId=f5b8ae8d-746f-4eb2-a08e-4cad0ca6d463",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Safety Incident Reporting Line",
+      "url": "https://help.uber.com/riders/article/safety-incident-reporting-line?nodeId=d3551d19-cb72-43c5-813f-8042009ecc01",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Call to ride: 1-833-USE-UBER",
+      "url": "https://www.uber.com/us/en/ride/call-to-ride/",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Call Uber now",
+      "url": "https://help.uber.com/en/riders/article/call-uber-now?nodeId=3e6181fa-6415-4506-846f-ee038a48615c",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Canceling an Uber trip",
+      "url": "https://help.uber.com/en/riders/article/canceling-an-uber-trip?nodeId=56270015-1d1d-4c08-a460-3b94a090de23",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Cancellation fees explained",
+      "url": "https://help.uber.com/en/riders/article/cancellation-fees-explained?nodeId=9dcdbc61-d270-417d-8d43-677ae9c9a30c",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Am I charged for canceling?",
+      "url": "https://help.uber.com/riders/article/am-i-charged-for-cancelling?nodeId=24e75a3b-cf44-44e4-abae-8c2dce3b07a3",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Fare review",
+      "url": "https://help.uber.com/riders/section/fare-review?nodeId=16decb08-ae67-4cb8-ad8e-176dd6446ea5",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Review change in upfront trip price",
+      "url": "https://help.uber.com/riders/article/review-change-in-upfront-trip-price?nodeId=f5a6c432-2a21-431e-966d-623087cb24e2",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Dispute my cancellation fee",
+      "url": "https://help.uber.com/en/riders/article/dispute-my-cancellation-fee?nodeId=3e5b1b46-5d7e-438f-ab57-3fc78e61059d",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "General Terms of Use",
+      "url": "https://www.uber.com/us/en/legal/general-terms-of-use/",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Forgot something in an Uber? We will help you find it!",
+      "url": "https://help.uber.com/en/riders/article/forgot-something-in-an-uber-we-will-help-you-find-it?nodeId=feab9beb-9eac-47a2-b63a-6915d8821e1d",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "I couldn't reach my driver about a lost item",
+      "url": "https://help.uber.com/en/riders/article/i-couldnt-reach-my-driver-about-a-lost-item?nodeId=1b8351c8-0b41-4512-b96f-2eac71533803",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Share driver or vehicle feedback",
+      "url": "https://help.uber.com/riders/article/share-driver-or-vehicle-feedback?nodeId=88b47516-35f0-4084-9455-96b7e1374463",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Uber lays off 10 percent of its customer service team in favor of using AI",
+      "url": "https://www.engadget.com/2221547/uber-lays-off-10-percent-customer-service-team-ai/",
+      "publisher": "Engadget",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "Uber cuts 10% of customer-service jobs and, for the first time, blames AI",
+      "url": "https://thenextweb.com/news/uber-customer-service-layoffs-10-percent-ai",
+      "publisher": "The Next Web",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s19": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

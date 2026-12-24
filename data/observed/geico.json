@@ -1,0 +1,320 @@
+{
+  "slug": "geico",
+  "runAt": "2026-12-24T22:38:47.887Z",
+  "pages": [
+    {
+      "url": "https://www.geico.com/contact-us/phone/",
+      "finalUrl": "https://www.geico.com/contact-us/phone/",
+      "fetchedAt": "2026-12-24T22:38:40.592Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact GEICO | GEICO",
+      "contentHash": "0e1d53d833e3a52d",
+      "phones": [
+        {
+          "number": "+18002077847",
+          "display": "800-207-7847",
+          "via": "tel-link",
+          "context": "(800) 207-7847"
+        },
+        {
+          "number": "+18004243426",
+          "display": "800-424-3426",
+          "via": "tel-link",
+          "context": "(800) 424-3426"
+        },
+        {
+          "number": "+18002418098",
+          "display": "800-241-8098",
+          "via": "tel-link",
+          "context": "(800) 241-8098"
+        },
+        {
+          "number": "+18006454827",
+          "display": "800-645-4827",
+          "via": "tel-link",
+          "context": "(800) MILITARY(800) 645-4827"
+        },
+        {
+          "number": "+18004429253",
+          "display": "800-442-9253",
+          "via": "tel-link",
+          "context": "(800) 44-CYCLE(800) 44-29253"
+        },
+        {
+          "number": "+18665099444",
+          "display": "866-509-9444",
+          "via": "tel-link",
+          "context": "(866) 509-9444"
+        },
+        {
+          "number": "+18005661575",
+          "display": "800-566-1575",
+          "via": "tel-link",
+          "context": "Important Information: If you currently have an active flood insurance policy, please call us for the most accurate quote at (800) 566-1575."
+        },
+        {
+          "number": "+18883951200",
+          "display": "888-395-1200",
+          "via": "tel-link",
+          "context": "Call (888) 395-1200 or log in to your current Homeowners, Renters, or Condo policy to review your policy and contact a customer service agent to discuss your jewelry insurance options."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Track a GEICO Claim",
+          "url": "https://claims.geico.com/ClaimsExpress/Locate"
+        },
+        {
+          "task": "claim",
+          "label": "File a Claim with an Insurance Partner",
+          "url": "https://claims.geico.com/ReportClaim?_branch_match_id=1463550889205646684"
+        },
+        {
+          "task": "claim",
+          "label": "File A New Claim",
+          "url": "https://geico.app.link/static/claims"
+        },
+        {
+          "task": "claim",
+          "label": "Track/Manage An Existing Claim",
+          "url": "https://geico.app.link/static/claims/dashboard"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.geico.com/contact-us/",
+      "finalUrl": "https://www.geico.com/contact-us/",
+      "fetchedAt": "2026-12-24T22:38:41.984Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | GEICO",
+      "contentHash": "4d6d1a352b7be673",
+      "phones": [
+        {
+          "number": "+18557162302",
+          "display": "855-716-2302",
+          "via": "tel-link",
+          "context": "Since GEICO partners with other companies to provide Flood insurance, please select the appropriate address below or call us at (855) 716-2302."
+        },
+        {
+          "number": "+18008413005",
+          "display": "800-841-3005",
+          "via": "tel-link",
+          "context": "Since GEICO partners with other companies to provide Mobile Home insurance, please select the appropriate address below or call us at (800) 841-3005."
+        },
+        {
+          "number": "+18662725192",
+          "display": "866-272-5192",
+          "via": "tel-link",
+          "context": "CorrespondenceMailing addresses will differ based on the type of correspondence. To better assist you please call (866) 272-5192. If your correspondence is not claims related, you may mail it to:GEICO Umbrella PolicyPO B"
+        },
+        {
+          "number": "+18008411587",
+          "display": "800-841-1587",
+          "via": "tel-link",
+          "context": "Call (800) 841-1587 to speak with a friendly, licensed agent."
+        }
+      ],
+      "hoursMentions": [
+        "Chat with GEICO AI 24/7 or connect with a live chat agent during normal service hours."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Track claim",
+          "url": "https://geico.app.link/static/claims/dashboard"
+        },
+        {
+          "task": "cancel",
+          "label": "GEICO Car Insurance Cancellation",
+          "url": "https://www.geico.com/information/faq/cancel-insurance/"
+        },
+        {
+          "task": "claim",
+          "label": "Track a GEICO Claim",
+          "url": "https://claims.geico.com/ClaimsExpress/Locate"
+        },
+        {
+          "task": "claim",
+          "label": "File a Claim with an Insurance Partner",
+          "url": "https://claims.geico.com/ReportClaim?_branch_match_id=1463550889205646684"
+        }
+      ],
+      "options": [
+        "If prompted to speak to the Interactive Voice Response (IVR), say \"cancel insurance policy\" and then \"auto.\""
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.geico.com/claims/",
+      "finalUrl": "https://www.geico.com/claims/",
+      "fetchedAt": "2026-12-24T22:38:43.681Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Claims Center | GEICO",
+      "contentHash": "be884aa40786a18f",
+      "phones": [
+        {
+          "number": "+18008413000",
+          "display": "800-841-3000",
+          "via": "tel-link",
+          "context": "Report a claim, track your progress, and get answers to common questions about repairs, rentals, and more — all in one place. Still need help? Give us a call at (800)-841-3000"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Track a GEICO Claim",
+          "url": "https://claims.geico.com/ClaimsExpress/Locate"
+        },
+        {
+          "task": "claim",
+          "label": "File a Claim with an Insurance Partner",
+          "url": "https://claims.geico.com/ReportClaim?_branch_match_id=1463550889205646684"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.geico.com/claims/after-fire-damage/",
+      "finalUrl": "https://www.geico.com/claims/after-fire-damage/",
+      "fetchedAt": "2026-12-24T22:38:44.988Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "What To Do After Fire Damage | GEICO",
+      "contentHash": "782bb3fe50afbe5d",
+      "phones": [
+        {
+          "number": "+18008413000",
+          "display": "800-841-3000",
+          "via": "tel-link",
+          "context": "You can report the claim online or call (800) 841-3000. Our claims representatives are available 24 hours a day, 7 days a week to help you. Even if you do not have comprehensive physical damage coverage, you should still"
+        }
+      ],
+      "hoursMentions": [
+        "Our claims representatives are available 24 hours a day, 7 days a week to help you.",
+        "We're here for you 24 hours a day, 7 days a week."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Track a GEICO Claim",
+          "url": "https://claims.geico.com/ClaimsExpress/Locate"
+        },
+        {
+          "task": "claim",
+          "label": "File a Claim with an Insurance Partner",
+          "url": "https://claims.geico.com/ReportClaim?_branch_match_id=1463550889205646684"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.geico.com/information/faq/cancel-insurance/",
+      "finalUrl": "https://www.geico.com/information/faq/cancel-insurance/",
+      "fetchedAt": "2026-12-24T22:38:46.410Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to Cancel Your GEICO Car Insurance Policy | GEICO",
+      "contentHash": "8c68096d93458cc4",
+      "phones": [
+        {
+          "number": "+18008411587",
+          "display": "800-841-1587",
+          "via": "tel-link",
+          "context": "Call (800) 841-1587 to speak with a friendly, licensed agent."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Track a GEICO Claim",
+          "url": "https://claims.geico.com/ClaimsExpress/Locate"
+        },
+        {
+          "task": "claim",
+          "label": "File a Claim with an Insurance Partner",
+          "url": "https://claims.geico.com/ReportClaim?_branch_match_id=1463550889205646684"
+        }
+      ],
+      "options": [
+        "If prompted to speak to the Interactive Voice Response (IVR), say \"cancel insurance policy\" and then \"auto.\""
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

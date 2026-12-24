@@ -1,0 +1,439 @@
+{
+  "slug": "liberty-mutual",
+  "name": "Liberty Mutual",
+  "shortName": "Liberty Mutual",
+  "industry": "insurance",
+  "domain": "libertymutual.com",
+  "hq": "Boston, MA",
+  "seeds": [
+    "https://www.libertymutual.com/customer-support",
+    "https://www.libertymutual.com/customer-support/frequently-asked-questions",
+    "https://www.libertymutual.com/customer-support/claims-support",
+    "https://www.libertymutual.com/vehicle/auto-insurance/coverage/roadside-assistance",
+    "https://www.libertymutual.com/cancelling-your-policy"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Liberty Mutual steers customers to their online account first and lists 800-290-8711 for policy and billing questions, saying to call \"anytime\" but giving no opening hours. Claims and roadside lines run 24/7. The Safeco brand was retired on April 25, 2026, and its products are now sold as Liberty Mutual.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Policy and billing customer service",
+      "number": "+18002908711",
+      "display": "800-290-8711",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Policy questions",
+        "Billing",
+        "Cancellations"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Claims",
+      "number": "+18002252467",
+      "display": "800-225-2467",
+      "vanity": "800-2CLAIMS",
+      "primary": false,
+      "handles": [
+        "File a claim",
+        "Claim status"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "24-hour roadside assistance",
+      "number": "+18777623101",
+      "display": "877-762-3101",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Towing",
+        "Jump start",
+        "Lockout",
+        "Flat tire",
+        "Fuel delivery"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": false,
+    "name": null,
+    "surfaces": [],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Liberty Mutual's support pages list phone, mail and the online account but no chat. Its site terms mention an informational chat service on certain pages without naming them.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Your insurance agent",
+      "value": null,
+      "url": "https://www.libertymutual.com/customer-support/frequently-asked-questions",
+      "staffedByPeople": true,
+      "note": "For policies bought through an agency. Safeco customers kept their agents when that brand was retired.",
+      "sources": [
+        "s2",
+        "s15"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Liberty Mutual mobile app",
+      "value": null,
+      "url": "https://www.libertymutual.com/mobile-app",
+      "staffedByPeople": null,
+      "note": "Files and manages claims, requests roadside help, pays bills and changes policies.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@AskLiberty",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed on the corporate contact page for customer service concerns or inquiries.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://www.facebook.com/libertymutual",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (corporate headquarters)",
+      "value": "Liberty Mutual Group, Inc., 175 Berkeley Street, Boston, MA 02116",
+      "url": "https://www.libertymutual.com/customer-support/frequently-asked-questions",
+      "staffedByPeople": null,
+      "note": "Bills are paid to a separate address in New York, listed on the same page.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File or track a claim",
+      "path": "online",
+      "url": "https://www.libertymutual.com/claims-center",
+      "note": "Claims can be filed online at any time, typically in 10 minutes or less, or by phone at 800-225-2467. A claims representative gets back within 1 to 2 business days. Payment by debit card or PayPal takes minutes, a bank transfer 1 to 2 days and a mailed check 7 to 10 days.",
+      "specs": [
+        {
+          "label": "Web or app",
+          "value": "File a claim in about 10 minutes"
+        },
+        {
+          "label": "Phone",
+          "value": "800-225-2467 any time"
+        },
+        {
+          "label": "Response time",
+          "value": "1 to 2 business days"
+        },
+        {
+          "label": "Track",
+          "value": "Online account"
+        },
+        {
+          "label": "Payment time",
+          "value": "Minutes by debit card or PayPal"
+        },
+        {
+          "label": "Payment time by check",
+          "value": "7 to 10 days"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s4",
+        "s2"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a policy",
+      "path": "contact",
+      "url": "https://www.libertymutual.com/cancelling-your-policy",
+      "note": "Liberty Mutual says to call 800-290-8711 to cancel. The process and any fee depend on state insurance rules, and a customer who switches midterm may be entitled to a refund for the time left.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "No gap before the new policy starts"
+        },
+        {
+          "label": "Fee",
+          "value": "Varies by state"
+        },
+        {
+          "label": "Phone",
+          "value": "800-290-8711"
+        },
+        {
+          "label": "Refund",
+          "value": "Possible for time left on the policy"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s10"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Disagree with an auto claim decision",
+      "path": "contact",
+      "url": "https://www.libertymutual.com/claims-center/claims-faq/auto-claims-disclosures",
+      "note": "Liberty Mutual lists the steps by state, most often the state insurance department. New Jersey customers can appeal in writing to an internal committee, which finishes its review within 10 business days and sends notice within 3 business days of the decision.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Your claims representative"
+        },
+        {
+          "label": "Phone",
+          "value": "800-225-2467"
+        },
+        {
+          "label": "Response time in New Jersey",
+          "value": "10 business days after a written appeal"
+        },
+        {
+          "label": "Escalation",
+          "value": "State insurance department"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s4",
+        "s12"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send a complaint",
+      "path": "online",
+      "url": "https://www.libertymutualgroup.com/about-lm/corporate-information/contact-us",
+      "note": "The corporate contact page has a Complaints link that opens an email to PSTwebform2020@libertymutual.com. It gives no response time.",
+      "specs": [
+        {
+          "label": "Email",
+          "value": "PSTwebform2020@libertymutual.com"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Liberty Mutual's support pages describe online self-service and phone lines and do not mention an AI assistant for service or claims. The company says it uses AI to help with claims, pricing and fraud checks, and that people make the decisions.",
+    "statements": [
+      {
+        "date": "2026-05-28",
+        "text": "Liberty Mutual launched an app inside ChatGPT that gives auto insurance quotes by conversation in seven states, then sends users to its website. It planned to reach more than 40 states by the end of the year.",
+        "sources": [
+          "s13"
+        ]
+      },
+      {
+        "date": "2026-01",
+        "text": "Liberty Mutual published a consumer notice saying it may use AI to help with work such as claims processing, pricing and fraud detection, and that decisions are made by people.",
+        "sources": [
+          "s14"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Property & Casualty Insurance 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s16"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Liberty Mutual Customer Service",
+      "url": "https://www.libertymutual.com/customer-support",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Frequently Asked Questions",
+      "url": "https://www.libertymutual.com/customer-support/frequently-asked-questions",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Cancelling Your Policy",
+      "url": "https://www.libertymutual.com/cancelling-your-policy",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Claims Support",
+      "url": "https://www.libertymutual.com/customer-support/claims-support",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Contact Us (corporate site)",
+      "url": "https://www.libertymutualgroup.com/about-lm/corporate-information/contact-us",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "24-Hour Roadside Assistance",
+      "url": "https://www.libertymutual.com/vehicle/auto-insurance/coverage/roadside-assistance",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Terms and Conditions",
+      "url": "https://www.libertymutualgroup.com/about-lm/corporate-information/terms-and-conditions",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Mobile App",
+      "url": "https://www.libertymutual.com/mobile-app",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Claims Center",
+      "url": "https://www.libertymutual.com/claims-center",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "How to Switch Car Insurance Companies in 3 Steps",
+      "url": "https://www.libertymutual.com/insurance-resources/auto/how-to-switch-car-insurance-companies",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Auto Claims Disclosures",
+      "url": "https://www.libertymutual.com/claims-center/claims-faq/auto-claims-disclosures",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Auto Insurance Claims Process",
+      "url": "https://www.libertymutual.com/claims-center/auto-insurance-claims",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Liberty Mutual Insurance Launches Conversational AI Quoting App in ChatGPT (May 28, 2026)",
+      "url": "https://insurance-canada.ca/2026/06/04/liberty-mutual-launch-conversational-ai-quoting-app/",
+      "publisher": "Insurance-Canada.ca",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Notice of Use of Artificial Intelligence - US Consumer (January 2026)",
+      "url": "https://www.libertymutualgroup.com/general/about-lm/corporate-information/liberty-mutual-notice-use-artificial-intelligence-us-consumer",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Liberty Mutual Insurance Retires Safeco Brand (April 27, 2026)",
+      "url": "https://www.libertymutualgroup.com/about-lm/news/articles/liberty-mutual-insurance-retires-safeco-brand",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "ACSI Property and Casualty Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/property-and-casualty-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

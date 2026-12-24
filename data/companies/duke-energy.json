@@ -1,0 +1,762 @@
+{
+  "slug": "duke-energy",
+  "name": "Duke Energy",
+  "shortName": "Duke Energy",
+  "industry": "utilities",
+  "domain": "duke-energy.com",
+  "hq": "Charlotte, NC",
+  "seeds": [
+    "https://be-right-back.duke-energy.com/home",
+    "https://www.duke-energy.com/safety-and-preparedness/overhead-power-lines",
+    "https://www.duke-energy.com/safety-and-preparedness/natural-gas-safety",
+    "https://www.duke-energy.com/customer-service"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Duke Energy supplies electricity in NC, SC, FL, IN, OH and KY, and natural gas in OH and KY. Phone numbers differ by state, and NC and SC have two sets: Duke Energy Carolinas and Duke Energy Progress. Home customer service answers weekdays, 7 a.m. to 7 p.m., in every state. Outages can be reported by text in all of them.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service-carolinas",
+      "label": "Home customer service (NC and SC: Duke Energy Carolinas)",
+      "number": "+18007779898",
+      "display": "1-800-777-9898",
+      "vanity": null,
+      "primary": true,
+      "area": "NC and SC: Duke Energy Carolinas",
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "North Carolina",
+        "South Carolina"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "customer-service-progress",
+      "label": "Home customer service (NC and SC: Duke Energy Progress)",
+      "number": "+18004522777",
+      "display": "1-800-452-2777",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "North Carolina",
+        "South Carolina"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "customer-service-florida",
+      "label": "Home customer service (Florida)",
+      "number": "+18007008744",
+      "display": "1-800-700-8744",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "Florida"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "customer-service-indiana",
+      "label": "Home customer service (Indiana)",
+      "number": "+18005212232",
+      "display": "1-800-521-2232",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "Indiana"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "customer-service-ohio-kentucky",
+      "label": "Home customer service (Ohio and Kentucky)",
+      "number": "+18005446900",
+      "display": "1-800-544-6900",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "Ohio",
+        "Kentucky"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "outage-carolinas",
+      "label": "Outage and downed power line (NC and SC: Duke Energy Carolinas)",
+      "number": "+18007693766",
+      "display": "1-800-769-3766",
+      "vanity": "1-800-POWERON",
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed power line",
+        "North Carolina",
+        "South Carolina"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "id": "outage-progress",
+      "label": "Outage and downed power line (NC and SC: Duke Energy Progress)",
+      "number": "+18004196356",
+      "display": "1-800-419-6356",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed power line",
+        "North Carolina",
+        "South Carolina"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "id": "outage-florida",
+      "label": "Outage and downed power line (Florida)",
+      "number": "+18002288485",
+      "display": "1-800-228-8485",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed power line",
+        "Florida"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "id": "outage-indiana",
+      "label": "Outage and downed power line (Indiana)",
+      "number": "+18003433525",
+      "display": "1-800-343-3525",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed power line",
+        "Indiana"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "id": "outage-ohio-kentucky",
+      "label": "Outage and downed power line (Ohio and Kentucky)",
+      "number": "+18005435599",
+      "display": "1-800-543-5599",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed power line",
+        "Ohio",
+        "Kentucky"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "id": "gas-emergency",
+      "label": "Gas leak, along with 911 (Ohio and Kentucky)",
+      "number": "+18006344300",
+      "display": "1-800-634-4300",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Gas leak",
+        "Natural gas emergency",
+        "Ohio",
+        "Kentucky"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Duke Energy says to leave the area first, then call 911 and this number.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5",
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "id": "gas-emergency-piedmont",
+      "label": "Gas leak, or 911 (Piedmont Natural Gas customers)",
+      "number": "+18007527504",
+      "display": "1-800-752-7504",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Gas leak",
+        "Natural gas emergency"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.duke-energy.com/customer-service",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/New_York",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ]
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "The customer service page offers Live Chat with specialists after sign-in.",
+    "shortcut": null,
+    "sources": [
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Report an outage by text (all states)",
+      "value": "Text OUT to 57801",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Works from the mobile phone linked to the electric account. Texting REG signs up for outage alerts.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Online outage report",
+      "value": null,
+      "url": "https://outagereport.duke-energy.com/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Email form",
+      "value": null,
+      "url": "https://www.duke-energy.com/customer-service/email-us",
+      "staffedByPeople": null,
+      "note": "Duke Energy says to allow 2 to 3 business days for a response.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY or TDD relay",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "General correspondence (all states except Florida)",
+      "value": "Duke Energy, P.O. Box 1327, Charlotte, NC 28201",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Florida customers write to P.O. Box 14042, St. Petersburg, FL 33733.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://www.duke-energy.com/start-stop-move/landing",
+      "note": "Duke Energy's start, stop and move page handles new service, ending service and moving to another address it serves. It also links to temporary disconnection and account changes after a death.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "New address must be served by Duke Energy to move service"
+        },
+        {
+          "label": "Web",
+          "value": "Start or stop or move page"
+        },
+        {
+          "label": "Phone",
+          "value": "Home customer service number for the state"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s2"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Get more time to pay a bill",
+      "path": "online",
+      "url": "https://www.duke-energy.com/home/billing/assistance/due-date-extensions",
+      "note": "A due date extension adds up to 10 business days in total, in up to two requests in 12 months, for active accounts with no overdue balance and no installment plan. For a past-due balance, an installment plan spreads payments with no down payment. Missing a payment ends the plan.",
+      "specs": [
+        {
+          "label": "Eligible: extension",
+          "value": "Active account with no overdue balance or installment plan"
+        },
+        {
+          "label": "Deadline extension",
+          "value": "Up to 10 business days (two requests in 12 months)"
+        },
+        {
+          "label": "Eligible: installment plan",
+          "value": "Residential customers with a past-due balance or deposit"
+        },
+        {
+          "label": "Down payment",
+          "value": "None for an installment plan"
+        },
+        {
+          "label": "Web",
+          "value": "Sign in to My Account"
+        },
+        {
+          "label": "Escalation",
+          "value": "State utility commission"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for damage",
+      "path": "online",
+      "url": "https://www.duke-energy.com/customer-service/report-claim",
+      "note": "Claims start with an online form and are handled by Sedgwick, an outside administrator. Duke Energy does not pay for food loss, outages or damage caused by weather, animals or third parties, and deducts depreciation. The time limit follows each state's statute of limitations. A denied claim can be appealed through the Sedgwick representative.",
+      "specs": [
+        {
+          "label": "Exclusion",
+          "value": "Food loss and weather and animal and third-party damage"
+        },
+        {
+          "label": "Deadline",
+          "value": "State statute of limitations"
+        },
+        {
+          "label": "Condition",
+          "value": "Repair estimates or receipts and photos"
+        },
+        {
+          "label": "Web",
+          "value": "Online claim form"
+        },
+        {
+          "label": "Escalation",
+          "value": "Appeal through the Sedgwick claims representative"
+        }
+      ],
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://www.duke-energy.com/customer-service/email-us",
+      "note": "Duke Energy takes questions by phone, chat and email form, and says email takes 2 to 3 business days. If it is not settled, state regulators step in. In North Carolina the Public Staff gives the utility 10 days to respond. In Florida the Public Service Commission takes calls at 800-342-3552.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Customer service by phone or chat or email form"
+        },
+        {
+          "label": "Response time: email",
+          "value": "2 to 3 business days"
+        },
+        {
+          "label": "Response time: NC Public Staff case",
+          "value": "Utility has 10 days to respond"
+        },
+        {
+          "label": "Escalation: Florida",
+          "value": "Public Service Commission at 800-342-3552"
+        },
+        {
+          "label": "Escalation: North Carolina",
+          "value": "NC Public Staff Consumer Services"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s11",
+        "s12"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Duke Energy lists live chat with specialists and does not describe an assistant or a phone menu that answers first. Its app uses AI to explain bills to customers in the Carolinas.",
+    "statements": [
+      {
+        "date": "2026-06-29",
+        "text": "Duke Energy launched AI-powered Bill Insights in its app for Duke Energy Carolinas home customers, with Duke Energy Progress to follow in mid-July. It explains in plain language what drove the month's bill, including weather.",
+        "sources": [
+          "s13"
+        ]
+      },
+      {
+        "date": "2026-02-12",
+        "text": "Duke Energy said it uses AI to scan websites, social media and paid ads for scams, including fake customer service numbers, and flags them for removal by the hosting platforms.",
+        "sources": [
+          "s14"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Be Right Back (emergency, outage and billing numbers by state)",
+      "url": "https://be-right-back.duke-energy.com/home",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Residential Customer Service",
+      "url": "https://www.duke-energy.com/customer-service",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Overhead Power Lines",
+      "url": "https://www.duke-energy.com/safety-and-preparedness/overhead-power-lines",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Florida Storm Ready",
+      "url": "https://www.duke-energy.com/Customer-Landing-Pages/Florida-Storm-Ready",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Natural Gas Safety",
+      "url": "https://www.duke-energy.com/safety-and-preparedness/natural-gas-safety",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Power Outage Information",
+      "url": "https://www.duke-energy.com/outages",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Start, Stop or Move Service",
+      "url": "https://www.duke-energy.com/start-stop-move/landing",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Due Date Extensions",
+      "url": "https://www.duke-energy.com/home/billing/assistance/due-date-extensions",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Installment Plans",
+      "url": "https://www.duke-energy.com/home/billing/assistance/installment-plans",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Report Liability Claims",
+      "url": "https://www.duke-energy.com/customer-service/report-claim",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Consumer Services Division Programs and FAQ",
+      "url": "https://publicstaff.nc.gov/consumer-services-division-programs-and-faq",
+      "publisher": "NC Public Staff",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Contact Information",
+      "url": "https://www.floridapsc.com/contact-information",
+      "publisher": "Florida Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "New this summer: An easier way to understand your energy bill (Duke Energy press release)",
+      "url": "https://www.stocktitan.net/news/DUK/new-this-summer-an-easier-way-to-understand-your-energy-9eu5qth38xh0.html",
+      "publisher": "Stock Titan",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Duke Energy leverages AI to protect customers and combat scams",
+      "url": "https://investors.duke-energy.com/news/news-details/2026/Duke-Energy-leverages-AI-to-protect-customers-and-combat-scams/default.aspx",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

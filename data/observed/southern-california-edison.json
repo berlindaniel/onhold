@@ -1,0 +1,240 @@
+{
+  "slug": "southern-california-edison",
+  "runAt": "2026-12-24T22:38:52.407Z",
+  "pages": [
+    {
+      "url": "https://www.sce.com/customer-service-center/help-center/my-account/other/contact-sce",
+      "finalUrl": "https://www.sce.com/customer-service-center/help-center/my-account/other/contact-sce",
+      "fetchedAt": "2026-12-24T22:38:46.368Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to Contact SCE | Help Center | SCE",
+      "contentHash": "1b652f85e6693d33",
+      "phones": [
+        {
+          "number": "+18006554555",
+          "display": "800-655-4555",
+          "via": "tel-link",
+          "context": "For assistance, contact SCE Customer Service at 1-800-655-4555 or TTY: 1-800-352-8580, Monday through Friday 7am – 7pm and Saturday from 8am – 5pm, excluding holidays. Power outages & electrical safety issues support is "
+        },
+        {
+          "number": "+18003528580",
+          "display": "800-352-8580",
+          "via": "tel-link",
+          "context": "For assistance, contact SCE Customer Service at 1-800-655-4555 or TTY: 1-800-352-8580, Monday through Friday 7am – 7pm and Saturday from 8am – 5pm, excluding holidays. Power outages & electrical safety issues support is "
+        }
+      ],
+      "hoursMentions": [
+        "For assistance, contact SCE Customer Service at 1-800-655-4555 or TTY: 1-800-352-8580, Monday through Friday 7am – 7pm and Saturday from 8am – 5pm, excluding holidays.",
+        "Power outages & electrical safety issues support is available 24 hours a day, 7 days a week, including holidays.",
+        "The AskSCE chatbot is available 24/7."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/SCE",
+        "instagram.com/SCE",
+        "instagram.com/SCE%20target=",
+        "x.com/SCE"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.sce.com/outages-safety/report-outage-safety-issue",
+      "finalUrl": "https://www.sce.com/outages-safety/report-outage-safety-issue",
+      "fetchedAt": "2026-12-24T22:38:47.874Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report Power Outage or Safety Issue | SCE",
+      "contentHash": "0168b13b6598d32c",
+      "phones": [
+        {
+          "number": "+18006111911",
+          "display": "800-611-1911",
+          "via": "tel-link",
+          "context": "To report a safety issue, including an object caught in a power line, call 1-800-611-1911."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/SCE",
+        "instagram.com/SCE",
+        "x.com/SCE"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
+      "finalUrl": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
+      "fetchedAt": "2026-12-24T22:38:49.372Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Submit Claim - Customer Service Support | SCE",
+      "contentHash": "424874876ada26f7",
+      "phones": [
+        {
+          "number": "+16265692573",
+          "display": "626-569-2573",
+          "via": "text",
+          "context": "e account number, and contact information. Email: claims@sce.com Fax: (626) 569-2573 US Mail: Southern California Edison Company, Attn: Claims Department,"
+        },
+        {
+          "number": "+18006497570",
+          "display": "800-649-7570",
+          "via": "text",
+          "context": "ividual claims. For more information about the role of the CPUC, call 1-800-649-7570 or visit www.cpuc.ca.gov. Need help with your Claim? We are committed"
+        },
+        {
+          "number": "+18002513311",
+          "display": "800-251-3311",
+          "via": "text",
+          "context": "the filing and evaluation process as easily and promptly as possible. 1-800-251-3311 English: 1-800-251-3311 ESPAÑOL: 1-800-441-2233 한국어: 1-800-628-3061 中"
+        },
+        {
+          "number": "+18004412233",
+          "display": "800-441-2233",
+          "via": "text",
+          "context": "promptly as possible. 1-800-251-3311 English: 1-800-251-3311 ESPAÑOL: 1-800-441-2233 한국어: 1-800-628-3061 中文: 1-800-843-8343 TIẾNG VIỆT: 1-800-327-3031 Cam"
+        },
+        {
+          "number": "+18006283061",
+          "display": "800-628-3061",
+          "via": "text",
+          "context": ". 1-800-251-3311 English: 1-800-251-3311 ESPAÑOL: 1-800-441-2233 한국어: 1-800-628-3061 中文: 1-800-843-8343 TIẾNG VIỆT: 1-800-327-3031 Cambodian: 1-800-843-13"
+        },
+        {
+          "number": "+18008438343",
+          "display": "800-843-8343",
+          "via": "text",
+          "context": "glish: 1-800-251-3311 ESPAÑOL: 1-800-441-2233 한국어: 1-800-628-3061 中文: 1-800-843-8343 TIẾNG VIỆT: 1-800-327-3031 Cambodian: 1-800-843-1309 Related Document"
+        },
+        {
+          "number": "+18003273031",
+          "display": "800-327-3031",
+          "via": "text",
+          "context": "OL: 1-800-441-2233 한국어: 1-800-628-3061 中文: 1-800-843-8343 TIẾNG VIỆT: 1-800-327-3031 Cambodian: 1-800-843-1309 Related Documents Owner Authorization Agree"
+        },
+        {
+          "number": "+18008431309",
+          "display": "800-843-1309",
+          "via": "text",
+          "context": "800-628-3061 中文: 1-800-843-8343 TIẾNG VIỆT: 1-800-327-3031 Cambodian: 1-800-843-1309 Related Documents Owner Authorization Agreement Form Owner Authorizat"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "claims@sce.com"
+      ],
+      "socials": [
+        "facebook.com/SCE",
+        "instagram.com/SCE",
+        "x.com/SCE"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "file a claim,",
+          "url": "https://www.sce.com/apps/cmr"
+        },
+        {
+          "task": "cancel",
+          "label": "Owner Authorization Cancellation Form",
+          "url": "https://www.sce.com/sites/default/files/custom-files/PDF_Files/OwnerAuthAgreementCancellationForm_AA_final_082025.pdf"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.sce.com/outages-safety/safety-resources-support/emergency-support-center",
+      "finalUrl": "https://www.sce.com/outages-safety/safety-resources-support/emergency-support-center",
+      "fetchedAt": "2026-12-24T22:38:50.884Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Emergency Support Center | SCE",
+      "contentHash": "bc30fbaf9abc9596",
+      "phones": [
+        {
+          "number": "+18002507339",
+          "display": "800-250-7339",
+          "via": "text",
+          "context": "e been impacted by a disaster, SCE is here to help. Please call us at 1-800-250-7339 Monday through Saturday from 8 a.m. to 5 p.m. Support for Customers A"
+        },
+        {
+          "number": "+18002513311",
+          "display": "800-251-3311",
+          "via": "text",
+          "context": "ere to provide guidance and support every step of the way. Call us at 1-800-251-3311 or submit your claim online. Learn More About Claims Support for Inco"
+        }
+      ],
+      "hoursMentions": [
+        "Please call us at 1-800-250-7339 Monday through Saturday from 8 a.m."
+      ],
+      "emails": [
+        "customer.generation@sce.com"
+      ],
+      "socials": [
+        "facebook.com/SCE",
+        "instagram.com/SCE",
+        "x.com/SCE"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "submit your claim online",
+          "url": "https://www.sce.com/apps/cmr"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

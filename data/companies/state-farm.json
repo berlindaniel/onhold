@@ -1,0 +1,492 @@
+{
+  "slug": "state-farm",
+  "name": "State Farm",
+  "shortName": "State Farm",
+  "industry": "insurance",
+  "domain": "statefarm.com",
+  "hq": "Bloomington, IL",
+  "seeds": [
+    "https://www.statefarm.com/contact-us",
+    "https://www.statefarm.com/customer-care/faqs/insurance",
+    "https://www.statefarm.com/claims/home-and-property",
+    "https://www.statefarm.com/claims/get-roadside-assistance"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "State Farm serves customers through local agents backed by a general line (800-782-8332), a claims line (800-732-5246) and a roadside line (877-627-5757). Claims can be filed and tracked online or in the app. Policies cannot be cancelled online.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General customer service",
+      "number": "+18007828332",
+      "display": "800-782-8332",
+      "vanity": "800-STATE-FARM",
+      "primary": true,
+      "handles": [
+        "Policy questions",
+        "Quotes",
+        "Comments"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "State Farm says calls in business hours go to an agent near the caller, and calls after hours and on weekends go to a Customer Care Center representative. It lists 877-274-0543 for Spanish.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Auto, home and property claims",
+      "number": "+18007325246",
+      "display": "800-732-5246",
+      "vanity": "800-SF-CLAIM",
+      "primary": false,
+      "handles": [
+        "File a claim",
+        "Claim status"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "Emergency roadside service",
+      "number": "+18776275757",
+      "display": "877-627-5757",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Towing",
+        "Jump start",
+        "Lockout",
+        "Flat tire"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "State Farm says this number reaches its roadside service provider.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s6"
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "Insurance bill payments",
+      "number": "+18004400998",
+      "display": "800-440-0998",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Pay a bill"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "id": "customer-service-alt",
+      "label": "Customer service (second number)",
+      "number": "+18557337333",
+      "display": "855-733-7333",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Customer service",
+        "Online account questions"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": false,
+    "name": null,
+    "surfaces": [],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "State Farm's contact page and help pages list phone numbers, agents and a comment form but no chat. The app has secure messages, listed under other channels.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s8"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Local State Farm agent",
+      "value": null,
+      "url": "https://www.statefarm.com/agent/",
+      "staffedByPeople": true,
+      "note": "Agents handle policy questions, changes and cancellations, and can take a claim.",
+      "sources": [
+        "s1",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Secure messages in the State Farm app",
+      "value": null,
+      "url": "https://www.statefarm.com/insurance/auto/claims-customer-service",
+      "staffedByPeople": null,
+      "note": "The app also takes photos and receipts for a claim and sends status alerts.",
+      "sources": [
+        "s8",
+        "s10"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Comment form",
+      "value": null,
+      "url": "https://apps.statefarm.com/CustomerForms/GeneralContactUsForm.htm",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (corporate headquarters)",
+      "value": "One State Farm Plaza, Bloomington, IL 61710",
+      "url": "https://www.statefarm.com/contact-us",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls",
+      "value": "711",
+      "url": "https://www.statefarm.com/contact-us",
+      "staffedByPeople": null,
+      "note": "For customers who are deaf, hard of hearing or do not use their voice to communicate.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File or track a claim",
+      "path": "online",
+      "url": "https://www.statefarm.com/claims",
+      "note": "Auto and home claims can be filed online, in the app, through an agent or by phone at 800-732-5246 at any hour. For minor outside damage, the app's Photo Estimate tool can bring a first estimate and payout as early as 48 hours after photos are sent. It is not available in Massachusetts or Rhode Island.",
+      "specs": [
+        {
+          "label": "Web or app",
+          "value": "File a claim on the claims page"
+        },
+        {
+          "label": "Phone",
+          "value": "800-732-5246 any time"
+        },
+        {
+          "label": "Track",
+          "value": "Online or in the app"
+        },
+        {
+          "label": "Payment time with Photo Estimate",
+          "value": "As early as 48 hours after photos"
+        },
+        {
+          "label": "Photo Estimate exclusion",
+          "value": "Massachusetts and Rhode Island"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a policy",
+      "path": "contact",
+      "url": "https://www.statefarm.com/help-center/account-management/account-essentials/cancel-policy-sf",
+      "note": "State Farm says policies cannot be cancelled online. Customers call or visit their local agent with the policy number, name and date of birth. There is no cancellation fee, and a cancellation by phone usually takes effect at once or on a chosen later date.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "New policy in place before cancelling"
+        },
+        {
+          "label": "Fee",
+          "value": "None"
+        },
+        {
+          "label": "Phone",
+          "value": "Your local State Farm agent"
+        },
+        {
+          "label": "In person",
+          "value": "Agent office"
+        },
+        {
+          "label": "Have ready",
+          "value": "Policy number plus name and date of birth"
+        },
+        {
+          "label": "Effective",
+          "value": "Usually at once or on a date you choose"
+        }
+      ],
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Question a claim settlement",
+      "path": "contact",
+      "url": "https://www.statefarm.com/claims/settling-claim",
+      "note": "State Farm sends questions about a settlement, or about the value it puts on a totaled vehicle, to the claim associate or the agent. The claims pages reviewed do not describe a formal appeal.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Claim associate or State Farm agent"
+        },
+        {
+          "label": "Phone",
+          "value": "800-732-5246"
+        },
+        {
+          "label": "Total loss basis",
+          "value": "Actual cash value less any deductible"
+        },
+        {
+          "label": "Escalation",
+          "value": "Appeal process not published"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send a comment or complaint",
+      "path": "mixed",
+      "url": "https://www.statefarm.com/contact-us",
+      "note": "The contact page lists a comment form and 800-782-8332 for comments or questions. It does not describe a separate complaint process.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Leave a comment link on the contact page"
+        },
+        {
+          "label": "Phone",
+          "value": "800-782-8332"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "State Farm's contact pages point customers to agents, phone lines and online self-service. The company says it is piloting an AI virtual assistant for first reports of a loss and giving its agents an AI assistant of their own.",
+    "statements": [
+      {
+        "date": "2026-05-12",
+        "text": "State Farm said it is piloting an AI-powered virtual assistant for initial loss reporting, to connect customers to support services and gather information. It said claims professionals make coverage and payment decisions.",
+        "sources": [
+          "s13"
+        ]
+      },
+      {
+        "date": "2026-05-12",
+        "text": "State Farm said it is rolling out Navi, an AI assistant inside its agent management platform that helps agents find price quotes and policy details.",
+        "sources": [
+          "s13"
+        ]
+      },
+      {
+        "date": "2026-02-05",
+        "text": "State Farm said it is among the first companies to use OpenAI's Frontier platform, with the goal of strengthening what its agents and employees can do for customers.",
+        "sources": [
+          "s14"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Property & Casualty Insurance 2026",
+      "value": 81,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.statefarm.com/contact-us",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Insurance FAQ",
+      "url": "https://www.statefarm.com/customer-care/faqs/insurance",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Dover Bay Insurance Claims",
+      "url": "https://doverbay.statefarm.com/claims/",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Home & Property Claims",
+      "url": "https://www.statefarm.com/claims/home-and-property",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Car Accident Claims Help",
+      "url": "https://www.statefarm.com/claims/auto",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Get Roadside Assistance",
+      "url": "https://www.statefarm.com/claims/get-roadside-assistance",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "How Do I Pay My State Farm Bill?",
+      "url": "https://www.statefarm.com/help-center/account-management/billing-payments/payments/pay-my-bill-sf",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Personalized & Easy Auto Claims Support",
+      "url": "https://www.statefarm.com/insurance/auto/claims-customer-service",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "How to cancel your insurance policy",
+      "url": "https://www.statefarm.com/help-center/account-management/account-essentials/cancel-policy-sf",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "State Farm Claims",
+      "url": "https://www.statefarm.com/claims",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Settling a Claim",
+      "url": "https://www.statefarm.com/claims/settling-claim",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Total Loss Auto Claims",
+      "url": "https://www.statefarm.com/claims/auto/total-loss",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "State Farm Details Next Gen Good Neighbor 'Human + Digital' Approach (May 12, 2026)",
+      "url": "https://www.statefarm.com/newsroom/news-releases/human-digital-approach-to-deliver-unmatched-customer-experience",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "State Farm Advances AI Vision Through Collaboration with OpenAI (February 5, 2026)",
+      "url": "https://www.statefarm.com/newsroom/statefarm-blog/advances-ai-vision-through-collaboration",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Property and Casualty Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/property-and-casualty-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

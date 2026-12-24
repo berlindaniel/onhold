@@ -1,0 +1,447 @@
+{
+  "slug": "geico",
+  "name": "GEICO",
+  "shortName": "GEICO",
+  "industry": "insurance",
+  "domain": "geico.com",
+  "hq": "Bethesda, MD",
+  "seeds": [
+    "https://www.geico.com/contact-us/phone/",
+    "https://www.geico.com/contact-us/",
+    "https://www.geico.com/claims/",
+    "https://www.geico.com/claims/after-fire-damage/",
+    "https://www.geico.com/information/faq/cancel-insurance/"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "GEICO points customers first to its website, its app and the GEICO AI Assistant, which it says is open around the clock and can pass a chat to a live agent. Separate phone lines handle sales and service, claims, roadside help and property policies. Its claims line is open 24 hours a day.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "sales-service",
+      "label": "Sales and service",
+      "number": "+18002077847",
+      "display": "800-207-7847",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Policy questions",
+        "Policy changes",
+        "Quotes"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Claims",
+      "number": "+18008413000",
+      "display": "800-841-3000",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "File a claim",
+        "Claim status",
+        "Claim questions"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "Emergency roadside service",
+      "number": "+18004243426",
+      "display": "800-424-3426",
+      "vanity": "800-42-GEICO",
+      "primary": false,
+      "handles": [
+        "Towing",
+        "Jump start",
+        "Lockout",
+        "Flat tire"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    },
+    {
+      "id": "auto-policy",
+      "label": "Auto policy cancellation and storage",
+      "number": "+18008411587",
+      "display": "800-841-1587",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Cancel auto insurance",
+        "Stored vehicles"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "GEICO says callers may meet a voice menu. To cancel, it says to say \"cancel insurance policy\" and then \"auto\", and to have the policy number ready.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s6"
+      ]
+    },
+    {
+      "id": "property",
+      "label": "Property insurance",
+      "number": "+18002418098",
+      "display": "800-241-8098",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Homeowners",
+        "Renters",
+        "Condo",
+        "Mobile home",
+        "Flood"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "GEICO AI Assistant",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.geico.com/contact-us/",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": false,
+    "vendor": null,
+    "note": "The assistant answers 24/7. Live chat agents are available during what GEICO calls normal service hours, which it does not list. Without signing in, the assistant answers general questions only.",
+    "shortcut": "Ask to switch to a human",
+    "sources": [
+      "s2",
+      "s7",
+      "s8",
+      "s11"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "GEICO Mobile app",
+      "value": null,
+      "url": "https://geico.app.link/static/contact-us-app",
+      "staffedByPeople": null,
+      "note": "Files and tracks claims, requests roadside help and manages policies.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Local GEICO agents",
+      "value": null,
+      "url": "https://www.geico.com/insurance-agents/",
+      "staffedByPeople": true,
+      "note": "GEICO says customers can meet a local agent or schedule an appointment.",
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (addresses by policy type and state)",
+      "value": null,
+      "url": "https://www.geico.com/contact-us/auto-mail/",
+      "staffedByPeople": null,
+      "note": "The contact page lists a separate address for each kind of policy.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Help with material on the site",
+      "value": "800-861-8380",
+      "url": "https://www.geico.com/web-and-mobile/accessibility/",
+      "staffedByPeople": null,
+      "note": "GEICO says it can provide site material by other means.",
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File or track a claim",
+      "path": "online",
+      "url": "https://claims.geico.com/ReportClaim",
+      "note": "Claims can be reported online or in the GEICO Mobile app in as little as 2 minutes, or by phone at 800-841-3000, where representatives are available 24 hours a day. A claim can be tracked with a name and claim number. GEICO says a car claim may be settled in as little as 48 hours.",
+      "specs": [
+        {
+          "label": "Web or app",
+          "value": "Report a claim in as little as 2 minutes"
+        },
+        {
+          "label": "Phone",
+          "value": "800-841-3000 any time"
+        },
+        {
+          "label": "Track",
+          "value": "GEICO Claims Express with name and claim number"
+        },
+        {
+          "label": "Settlement time",
+          "value": "As little as 48 hours for a car claim"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s4",
+        "s11",
+        "s12"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel an auto policy",
+      "path": "contact",
+      "url": "https://www.geico.com/information/faq/cancel-insurance/",
+      "note": "GEICO says to call 800-841-1587 to cancel a car insurance policy with a licensed agent. There is no cancellation fee, but North Carolina policies may be subject to a short rate premium calculation.",
+      "specs": [
+        {
+          "label": "Fee",
+          "value": "None"
+        },
+        {
+          "label": "Exception",
+          "value": "North Carolina may use a short rate calculation"
+        },
+        {
+          "label": "Phone",
+          "value": "800-841-1587"
+        },
+        {
+          "label": "At the voice menu",
+          "value": "Say \"cancel insurance policy\" then \"auto\""
+        },
+        {
+          "label": "Have ready",
+          "value": "Policy number"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s2"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a policy",
+      "path": "online",
+      "url": "https://www.geico.com/contact-us/",
+      "note": "Drivers, vehicles and coverage can be changed online or in GEICO Mobile. GEICO's live chat also handles auto policy changes such as adding a vehicle or a driver.",
+      "specs": [
+        {
+          "label": "Web or app",
+          "value": "Manage policy or Manage drivers & vehicles"
+        },
+        {
+          "label": "Chat",
+          "value": "Auto policy changes"
+        },
+        {
+          "label": "Phone",
+          "value": "800-207-7847"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s6",
+        "s8",
+        "s1"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Question a claim decision",
+      "path": "contact",
+      "url": "https://www.geico.com/claims/",
+      "note": "GEICO says customers can speak with a claims representative about a claim and gives 800-841-3000 for questions during the process. The claims pages reviewed do not describe a formal appeal.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Your claims representative"
+        },
+        {
+          "label": "Phone",
+          "value": "800-841-3000"
+        },
+        {
+          "label": "Escalation",
+          "value": "Appeal process not published"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s12"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "The GEICO AI Assistant is the first step in chat, on the website and in the app. GEICO says it can confirm payments, retrieve documents and guide a policy change, and that a customer can ask for a human at any time.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Property & Casualty Insurance 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s13"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact GEICO",
+      "url": "https://www.geico.com/contact-us/phone/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Contact Us",
+      "url": "https://www.geico.com/contact-us/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Claims Center",
+      "url": "https://www.geico.com/claims/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "What To Do After Fire Damage",
+      "url": "https://www.geico.com/claims/after-fire-damage/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "24/7 Roadside Assistance",
+      "url": "https://www.geico.com/auto-insurance/emergency-road-service/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "How to Cancel Your GEICO Car Insurance Policy",
+      "url": "https://www.geico.com/information/faq/cancel-insurance/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Get Help Fast with Our GEICO AI Virtual Assistant",
+      "url": "https://www.geico.com/ai-assistant/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "GEICO Live Chat",
+      "url": "https://www.geico.com/chat/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Find a GEICO Insurance Agent",
+      "url": "https://www.geico.com/insurance-agents/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Web Accessibility Policy",
+      "url": "https://www.geico.com/web-and-mobile/accessibility/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Frequently Asked Questions For Auto Policies",
+      "url": "https://www.geico.com/information/faq/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "How GEICO Handles Your Car Insurance Claim",
+      "url": "https://www.geico.com/claims/claimsprocess/handling-your-claim/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "ACSI Property and Casualty Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/property-and-casualty-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

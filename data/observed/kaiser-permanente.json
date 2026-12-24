@@ -1,0 +1,356 @@
+{
+  "slug": "kaiser-permanente",
+  "runAt": "2026-12-24T22:48:27.804Z",
+  "pages": [
+    {
+      "url": "https://healthy.kaiserpermanente.org/support/change-plan-information",
+      "finalUrl": "https://healthy.kaiserpermanente.org/support/change-plan-information",
+      "fetchedAt": "2026-12-24T22:48:23.213Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to Change Your Plan Information | Kaiser Permanente",
+      "contentHash": "81d6c45a7f72f1fd",
+      "phones": [
+        {
+          "number": "+18002181059",
+          "display": "800-218-1059",
+          "via": "tel-link",
+          "context": "Call for advice (1-800-218-1059)"
+        },
+        {
+          "number": "+18002958660",
+          "display": "800-295-8660",
+          "via": "tel-link",
+          "context": "Kaiser Permanente offers coverage in California, Colorado, Georgia, Hawaii, Maryland, Nevada, Oregon, Virginia, Washington and Washington D.C.; however, where you live will affect the type of health care coverage you rec"
+        },
+        {
+          "number": "+18007721213",
+          "display": "800-772-1213",
+          "via": "tel-link",
+          "context": "Call the Social Security Administration at 1-800-772-1213 or 711 (TTY)."
+        },
+        {
+          "number": "+18003001506",
+          "display": "800-300-1506",
+          "via": "text",
+          "context": "ate-based exchange from the list below. California Covered California 1-800-300-1506 Colorado Connect for Health Colorado 1-855-752-6749 Nevada Nevada Hea"
+        },
+        {
+          "number": "+18557526749",
+          "display": "855-752-6749",
+          "via": "text",
+          "context": "overed California 1-800-300-1506 Colorado Connect for Health Colorado 1-855-752-6749 Nevada Nevada Health Link 1-800-547-2927 District of Columbia DC Heal"
+        },
+        {
+          "number": "+18005472927",
+          "display": "800-547-2927",
+          "via": "text",
+          "context": "Connect for Health Colorado 1-855-752-6749 Nevada Nevada Health Link 1-800-547-2927 District of Columbia DC Health Link 1-855-532-5465 Georgia Georgia Ac"
+        },
+        {
+          "number": "+18555325465",
+          "display": "855-532-5465",
+          "via": "text",
+          "context": "Nevada Health Link 1-800-547-2927 District of Columbia DC Health Link 1-855-532-5465 Georgia Georgia Access 1-888-687-1503 Hawaii Health Insurance Marketp"
+        },
+        {
+          "number": "+18886871503",
+          "display": "888-687-1503",
+          "via": "text",
+          "context": "rict of Columbia DC Health Link 1-855-532-5465 Georgia Georgia Access 1-888-687-1503 Hawaii Health Insurance Marketplace 1-800-318-2596 Maryland Maryland"
+        },
+        {
+          "number": "+18003182596",
+          "display": "800-318-2596",
+          "via": "text",
+          "context": "gia Georgia Access 1-888-687-1503 Hawaii Health Insurance Marketplace 1-800-318-2596 Maryland Maryland Health Connection 1-855-642-8572 Oregon Oregon Heal"
+        },
+        {
+          "number": "+18556428572",
+          "display": "855-642-8572",
+          "via": "text",
+          "context": "urance Marketplace 1-800-318-2596 Maryland Maryland Health Connection 1-855-642-8572 Oregon Oregon Health Insurance Marketplace 1-855-268-3767 Virginia Vi"
+        },
+        {
+          "number": "+18552683767",
+          "display": "855-268-3767",
+          "via": "text",
+          "context": "Connection 1-855-642-8572 Oregon Oregon Health Insurance Marketplace 1-855-268-3767 Virginia Virginia’s Insurance Marketplace 1-888-687-1501 Washington W"
+        },
+        {
+          "number": "+18886871501",
+          "display": "888-687-1501",
+          "via": "text",
+          "context": "Marketplace 1-855-268-3767 Virginia Virginia’s Insurance Marketplace 1-888-687-1501 Washington Washington Health Benefit Exchange 1-855-923-4633 Medicare"
+        },
+        {
+          "number": "+18559234633",
+          "display": "855-923-4633",
+          "via": "text",
+          "context": "ketplace 1-888-687-1501 Washington Washington Health Benefit Exchange 1-855-923-4633 Medicare group plans Information such as your name, address, date of"
+        },
+        {
+          "number": "+18004644000",
+          "display": "800-464-4000",
+          "via": "text",
+          "context": "our new area listed below. New Location Phone Number Hours California 1-800-464-4000 24/7 Colorado 1-800-632-9700 Monday through Friday, 8 a.m. to 6 p.m."
+        },
+        {
+          "number": "+18006329700",
+          "display": "800-632-9700",
+          "via": "text",
+          "context": "w Location Phone Number Hours California 1-800-464-4000 24/7 Colorado 1-800-632-9700 Monday through Friday, 8 a.m. to 6 p.m. Georgia 1-888-865-5813 Monday"
+        },
+        {
+          "number": "+18888655813",
+          "display": "888-865-5813",
+          "via": "text",
+          "context": "lorado 1-800-632-9700 Monday through Friday, 8 a.m. to 6 p.m. Georgia 1-888-865-5813 Monday through Friday, 7 a.m. to 7 p.m. Hawaii 1-800-966-5955 Monday"
+        },
+        {
+          "number": "+18009665955",
+          "display": "800-966-5955",
+          "via": "text",
+          "context": "Georgia 1-888-865-5813 Monday through Friday, 7 a.m. to 7 p.m. Hawaii 1-800-966-5955 Monday through Friday, 8 a.m. to 5 p.m. Saturday, 8 a.m. to 12 p.m. M"
+        },
+        {
+          "number": "+18007777902",
+          "display": "800-777-7902",
+          "via": "text",
+          "context": "8 a.m. to 12 p.m. Mid-Atlantic (Virginia, Maryland, Washington D.C.) 1-800-777-7902 Monday through Friday, 7:30 a.m. to 9 p.m. Nevada 1-855-WE-R-KPNV (1-"
+        },
+        {
+          "number": "+18559375768",
+          "display": "855-937-5768",
+          "via": "text",
+          "context": "02 Monday through Friday, 7:30 a.m. to 9 p.m. Nevada 1-855-WE-R-KPNV (1-855-937-5768) Monday through Friday, 7 a.m. to 8 p.m. Northwest (Oregon/Southwest"
+        },
+        {
+          "number": "+18008132000",
+          "display": "800-813-2000",
+          "via": "text",
+          "context": "ough Friday, 7 a.m. to 8 p.m. Northwest (Oregon/Southwest Washington) 1-800-813-2000 outside Portland 1-503-813-2000 in Portland Monday through Friday, 8"
+        },
+        {
+          "number": "+15038132000",
+          "display": "503-813-2000",
+          "via": "text",
+          "context": "rthwest (Oregon/Southwest Washington) 1-800-813-2000 outside Portland 1-503-813-2000 in Portland Monday through Friday, 8 a.m. to 6 p.m. Washington 1-888-"
+        },
+        {
+          "number": "+18889014636",
+          "display": "888-901-4636",
+          "via": "text",
+          "context": "3-2000 in Portland Monday through Friday, 8 a.m. to 6 p.m. Washington 1-888-901-4636 Monday through Friday, 8 a.m. to 5 p.m. One moment Switching to {{aoc"
+        }
+      ],
+      "hoursMentions": [
+        "Find the care you need, from 24/7 advice to on-demand or scheduled visits."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/kpthrive",
+        "instagram.com/kaiserpermanente",
+        "x.com/aboutKP"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Submit a claim for reimbursement",
+          "url": "https://fsso-ebiz.kaiserpermanente.org/idp/startSSO.ping?PartnerSpId=HarringtonHealth&TARGET=https://kpclaimservices.com/spoe?tpaTarget=submitFIclaim&sp=HarringtonHealth"
+        },
+        {
+          "task": "claim",
+          "label": "Submit a claim for reimbursement",
+          "url": "https://fsso-ebiz.kaiserpermanente.org/idp/startSSO.ping?PartnerSpId=HarringtonHealth&TARGET=https://kpclaimservices.com/spoe?tpaTarget=submitclaim&sp=HarringtonHealth"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=HMO&Entity=KAISER_N",
+      "finalUrl": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=HMO&Entity=KAISER_N",
+      "fetchedAt": "2026-12-24T22:48:24.632Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Kaiser Permanente - Northern California - HMO 2025-26 Edition",
+      "contentHash": "f36d98ab24577bff",
+      "phones": [
+        {
+          "number": "+18004644000",
+          "display": "800-464-4000",
+          "via": "text",
+          "context": "ions, and more go to http://www.kp.org Customer service phone number: 800-464-4000, 800-788-0616 (Spanish), 800-757-7585 (Chinese) Customer service TTY/"
+        },
+        {
+          "number": "+18007880616",
+          "display": "800-788-0616",
+          "via": "text",
+          "context": "go to http://www.kp.org Customer service phone number: 800-464-4000, 800-788-0616 (Spanish), 800-757-7585 (Chinese) Customer service TTY/TDD number: TT"
+        },
+        {
+          "number": "+18007577585",
+          "display": "800-757-7585",
+          "via": "text",
+          "context": "Customer service phone number: 800-464-4000, 800-788-0616 (Spanish), 800-757-7585 (Chinese) Customer service TTY/TDD number: TTY 711 Customer service n"
+        }
+      ],
+      "hoursMentions": [
+        "Open 7 days a week, 24 hours a day; Closed holidays; Closed at 10 p.m."
+      ],
+      "emails": [
+        "cdii@chhs.ca.gov"
+      ],
+      "socials": [
+        "facebook.com/OfficeOfThePatientAdvocate"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://myhealth.kaiserpermanente.org/discover/contact/",
+      "finalUrl": "https://myhealth.kaiserpermanente.org/discover/contact/",
+      "fetchedAt": "2026-12-24T22:48:26.187Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us – Discover – Kaiser Permanente® Mid-Atlantic States",
+      "contentHash": "c5a9a4eb8640ea7b",
+      "phones": [
+        {
+          "number": "+18007777902",
+          "display": "800-777-7902",
+          "via": "text",
+          "context": "ontact us Let us know what you need Kaiser Permanente Member Services 800-777-7902 (toll free) or TTY 711 Monday through Friday from 7:30 a.m. to 9 p.m."
+        },
+        {
+          "number": "+18887775536",
+          "display": "888-777-5536",
+          "via": "text",
+          "context": "o 9 p.m. (except holidays) Kaiser Permanente Medicare Member Services 888-777-5536 (toll free) or TTY 711 Open 7 days a week from 8 a.m. to 8 p.m. Advic"
+        },
+        {
+          "number": "+18007777904",
+          "display": "800-777-7904",
+          "via": "text",
+          "context": "day or night for advice, appointment scheduling, and more at no cost. 800-777-7904 (TTY 711), 24 hours a day, 7 days a week. If you need help choosing t"
+        },
+        {
+          "number": "+18003249208",
+          "display": "800-324-9208",
+          "via": "text",
+          "context": "is to switch. Connect with a Kaiser Permanente advisor to learn more: 800-324-9208 (TTY 711), Monday through Friday, 10 a.m. to 9 p.m. See how we can he"
+        }
+      ],
+      "hoursMentions": [
+        "Monday through Friday from 7:30 a.m.",
+        "Open 7 days a week from 8 a.m.",
+        "800-777-7904 (TTY 711), 24 hours a day, 7 days a week.",
+        "If you need help choosing the care that’s right for you, contact us 24/7 at 800-777-7904 (TTY 711).",
+        "To cancel an appointment, log onto kp.org or call us 24/7 at 800-777-7904 (TTY 711).",
+        "Monday through Friday, 10 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/kpthrive",
+        "instagram.com/kaiserpermanente",
+        "x.com/kpthrive"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://healthy.kaiserpermanente.org/get-care/traveling/costs-claims",
+      "finalUrl": "https://healthy.kaiserpermanente.org/get-care/traveling/costs-claims",
+      "fetchedAt": "2026-12-24T22:48:27.651Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Health Care Costs and Claims While Traveling | Kaiser Permanente",
+      "contentHash": "2b5c82f7abb81a3e",
+      "phones": [
+        {
+          "number": "+18002181059",
+          "display": "800-218-1059",
+          "via": "tel-link",
+          "context": "Call for advice (1-800-218-1059)"
+        },
+        {
+          "number": "+19512683900",
+          "display": "951-268-3900",
+          "via": "tel-link",
+          "context": "If you need help coordinating your care or payment while traveling, call 951-268-39004 (TTY 711)."
+        }
+      ],
+      "hoursMentions": [
+        "Find the care you need, from 24/7 advice to on-demand or scheduled visits.",
+        "Get virtual care 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/kpthrive",
+        "instagram.com/kaiserpermanente",
+        "x.com/aboutKP"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Submit a claim for reimbursement",
+          "url": "https://fsso-ebiz.kaiserpermanente.org/idp/startSSO.ping?PartnerSpId=HarringtonHealth&TARGET=https://kpclaimservices.com/spoe?tpaTarget=submitFIclaim&sp=HarringtonHealth"
+        },
+        {
+          "task": "claim",
+          "label": "Submit a claim for reimbursement",
+          "url": "https://fsso-ebiz.kaiserpermanente.org/idp/startSSO.ping?PartnerSpId=HarringtonHealth&TARGET=https://kpclaimservices.com/spoe?tpaTarget=submitclaim&sp=HarringtonHealth"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "slug": "aetna",
+  "name": "Aetna",
+  "shortName": "Aetna",
+  "industry": "insurance",
+  "domain": "aetna.com",
+  "hq": "Hartford, CT",
+  "seeds": [
+    "https://www.aetna.com/individuals-families/member-rights-resources/member-services.html",
+    "https://www.aetna.com/medicare/contact-member-services.html",
+    "https://www.aetna.com/medicare/contact-us/complaint-grievance.html",
+    "https://www.aetna.com/accessibility/accessibility-services.html",
+    "https://www.aetna.com/medicare/contact-us/print-forms.html"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Aetna, part of CVS Health, tells members to call the Member Services number on their ID card or to sign in and choose Help for phone, email and chat options. Its general line, 800-872-3862, has no account information but can point members to the right contact. Medicare plans have separate lines by plan type.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General contact center",
+      "number": "+18008723862",
+      "display": "800-872-3862",
+      "vanity": "1-800-US-AETNA",
+      "primary": true,
+      "handles": [
+        "General questions",
+        "Member Services contact details"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Aetna says this line has no member account information but can share contact options for Member Services.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "medicare-advantage",
+      "label": "Medicare Advantage plans",
+      "number": "+18449793435",
+      "display": "844-979-3435",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Medicare Advantage",
+        "Benefits and costs",
+        "Finding a doctor"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "local",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "medicare-drug",
+      "label": "Medicare prescription drug plans",
+      "number": "+18662355660",
+      "display": "866-235-5660",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Medicare Part D plans",
+        "Former SilverScript plans",
+        "Grievances"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s6"
+      ]
+    },
+    {
+      "id": "medicare-supplement",
+      "label": "Medicare Supplement plans",
+      "number": "+18886246290",
+      "display": "888-624-6290",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Medigap policies"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "medicare-group",
+      "label": "Employer or group Medicare Advantage plans",
+      "number": "+18882672637",
+      "display": "888-267-2637",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Employer-sponsored Medicare plans"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://health.aetna.com/login",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Members sign in to the member website and choose Help to see phone, email and chat options. The pages reviewed do not say who answers the chat or when it is staffed.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2",
+      "s9"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Public contact form (no member account needed)",
+      "value": null,
+      "url": "https://member.aetna.com/MemberPublic/featureRouter/forms?page=contactPublicForm",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s2",
+        "s9"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (headquarters)",
+      "value": "Aetna Inc., 151 Farmington Avenue, Hartford, CT 06156",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Medicare members write to PO Box 14088, Lexington, KY 40512.",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://www.facebook.com/aetna",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Accessibility help and relay calls",
+      "value": "855-401-5713 (TTY 711)",
+      "url": "https://www.aetna.com/accessibility/accessibility-services.html",
+      "staffedByPeople": null,
+      "note": "Open Monday through Friday, 9 AM to 5 PM Eastern.",
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File a claim",
+      "path": "online",
+      "url": "https://www.aetna.com/faqs-health-insurance/member-rights-member-services-faqs.html",
+      "note": "Members can sign in, answer a few questions about the claim and upload the bill. A paper claim form can be mailed to the address on the back of the member ID card. Medicare members can file for reimbursement online or with the Medicare reimbursement claim form.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Sign in then file a claim and upload the bill"
+        },
+        {
+          "label": "Mail",
+          "value": "Claim form to the address on the member ID card"
+        },
+        {
+          "label": "Medicare plans",
+          "value": "Medicare reimbursement claim form (web or mail)"
+        },
+        {
+          "label": "Phone",
+          "value": "Number on the member ID card"
+        },
+        {
+          "label": "Track",
+          "value": "Claims page after signing in"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Appeal a denied claim",
+      "path": "contact",
+      "url": "https://www.aetna.com/individuals-families/member-rights-resources/claim-denials.html",
+      "note": "Aetna gives members 180 days from notice of a denied claim to appeal by phone or mail, unless the plan gives more time. For plans with one appeal it decides within 30 days when approval is needed before care and within 60 days for other claims. Medicare Advantage members have 65 days from the date on the denial notice.",
+      "specs": [
+        {
+          "label": "Deadline for non-Medicare plans",
+          "value": "180 days from the denial notice"
+        },
+        {
+          "label": "Deadline for Medicare Advantage",
+          "value": "65 days from the date on the denial notice"
+        },
+        {
+          "label": "Phone",
+          "value": "Number on the member ID card"
+        },
+        {
+          "label": "Mail",
+          "value": "Member appeal form to the address on the EOB"
+        },
+        {
+          "label": "Web for Medicare plans",
+          "value": "Online appeal form"
+        },
+        {
+          "label": "Response time before care (one-appeal plans)",
+          "value": "30 days"
+        },
+        {
+          "label": "Response time after care (one-appeal plans)",
+          "value": "60 days"
+        },
+        {
+          "label": "Response time for urgent care (one-appeal plans)",
+          "value": "72 hours"
+        },
+        {
+          "label": "Escalation",
+          "value": "External review after internal appeals"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s8",
+        "s11"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint or grievance",
+      "path": "mixed",
+      "url": "https://www.aetna.com/individuals-families/member-rights-resources/complaints-grievances-appeals.html",
+      "note": "Members of non-Medicare plans can file a complaint online or mail or fax a printed form. Medicare members can file a grievance online, by mail, by fax to 1-724-741-4956 or by phone, with a number for each plan type. State insurance offices can also help.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Online complaint form (non-Medicare plans)"
+        },
+        {
+          "label": "Mail or fax",
+          "value": "Printed complaint form"
+        },
+        {
+          "label": "Phone for Medicare Advantage",
+          "value": "833-570-6670 (Mon-Fri 8 AM-8 PM)"
+        },
+        {
+          "label": "Phone for Medicare drug plans",
+          "value": "866-235-5660 (24/7)"
+        },
+        {
+          "label": "Escalation",
+          "value": "State insurance office"
+        },
+        {
+          "label": "Escalation for Medicare plans",
+          "value": "Medicare at 800-633-4227"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Leave a Medicare Advantage plan",
+      "path": "contact",
+      "url": "https://www.aetna.com/medicare/contact-us/print-forms.html",
+      "note": "Aetna says Medicare members can only disenroll at certain times. They can call the number on their ID card or send the disenrollment form, by mail when more than 10 days remain in the month or by fax to 1-866-756-5514 when 10 days or fewer remain. Medicare lists October 15 to December 7 and January 1 to March 31 as the yearly windows.",
+      "specs": [
+        {
+          "label": "Window",
+          "value": "Oct 15-Dec 7 or Jan 1-Mar 31"
+        },
+        {
+          "label": "Start point",
+          "value": "Number on the member ID card"
+        },
+        {
+          "label": "Mail (more than 10 days left in month)",
+          "value": "Disenrollment form to PO Box 14088 Lexington KY 40512"
+        },
+        {
+          "label": "Fax (10 days or fewer left in month)",
+          "value": "866-756-5514"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s12"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Aetna is adding a generative AI assistant to its member website and app that answers plain-language questions about benefits and care. The pages reviewed do not describe what answers first on its phone lines or in chat.",
+    "statements": [
+      {
+        "date": "2025-11-18",
+        "text": "Aetna announced a generative AI assistant built into its website and mobile app. It launched to a beta group in October 2025, with access expanding through the first half of 2026.",
+        "sources": [
+          "s13"
+        ]
+      },
+      {
+        "date": "2025-11-18",
+        "text": "Aetna said members will be able to talk with the assistant by voice starting in 2026, and that it will complement members' contact with its advocates and support teams.",
+        "sources": [
+          "s13"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Health Insurance 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 75,
+      "year": 2026,
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Aetna member benefits and services FAQs",
+      "url": "https://www.aetna.com/faqs-health-insurance/member-rights-member-services-faqs.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Aetna Member Services",
+      "url": "https://www.aetna.com/individuals-families/member-rights-resources/member-services.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Contact Aetna Medicare Member Services",
+      "url": "https://www.aetna.com/medicare/contact-member-services.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Appeal a claim denial",
+      "url": "https://www.aetna.com/individuals-families/member-rights-resources/claim-denials.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Help filing a complaint, grievance or appeal",
+      "url": "https://www.aetna.com/individuals-families/member-rights-resources/complaints-grievances-appeals.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "File an Aetna Medicare grievance",
+      "url": "https://www.aetna.com/medicare/contact-us/complaint-grievance.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Find forms for your Aetna Medicare plan",
+      "url": "https://www.aetna.com/medicare/contact-us/print-forms.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "File an Aetna Medicare appeal",
+      "url": "https://www.aetna.com/medicare/contact-us/appeal.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Contact Aetna",
+      "url": "https://www.aetna.com/about-us/contact-aetna.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Accessibility services",
+      "url": "https://www.aetna.com/accessibility/accessibility-services.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Appeals in Medicare health plans",
+      "url": "https://www.medicare.gov/providers-services/claims-appeals-complaints/appeals/medicare-health-plans",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Joining a plan",
+      "url": "https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Aetna launches leading edge conversational AI navigation (November 18, 2025)",
+      "url": "https://www.aetna.com/insights/news/aetna-launches-leading-edge-conversational-ai-navigation.html",
+      "publisher": "Aetna",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "ACSI Health Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/health-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

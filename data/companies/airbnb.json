@@ -1,0 +1,479 @@
+{
+  "slug": "airbnb",
+  "name": "Airbnb",
+  "shortName": "Airbnb",
+  "industry": "travel",
+  "domain": "airbnb.com",
+  "hq": "San Francisco, CA",
+  "seeds": [
+    "https://www.airbnb.com/help/article/1542",
+    "https://www.airbnb.com/help/article/971",
+    "https://www.airbnb.com/help/article/4237"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Airbnb offers support by phone and by chat at any hour, and an AI assistant can answer first on both. Its Help Center prints two US numbers: one on the contact page and a toll-free one on its page about fake calls. Chat opens after signing in, and cancellations and date changes are made under Trips.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "support",
+      "label": "Airbnb Support",
+      "number": "+14158005959",
+      "display": "1-415-800-5959",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Reservations",
+        "Refunds",
+        "Account help"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "Airbnb says an AI assistant may answer calls to customer support, and that callers can connect with a support team member at any time.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3",
+        "s5"
+      ]
+    },
+    {
+      "id": "toll-free",
+      "label": "Airbnb Support (toll-free)",
+      "number": "+18442342500",
+      "display": "1-844-234-2500",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Checking a suspicious call",
+        "Payments questions"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "Airbnb says an AI assistant may answer calls to customer support, and that callers can connect with a support team member at any time.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s6",
+        "s3",
+        "s5"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Airbnb Support AI Assistant",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.airbnb.com/help/contact-us",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Airbnb says a customer can move from the AI Assistant to a member of the support team at any time by asking, and then continue in the same chat or talk on the phone.",
+    "shortcut": "Ask for a person",
+    "sources": [
+      "s4",
+      "s7",
+      "s5",
+      "s3",
+      "s17"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "24-hour safety line",
+      "value": "In the Airbnb app",
+      "url": null,
+      "staffedByPeople": true,
+      "note": "For anyone who feels unsafe. Airbnb says the app gives one-tap access to specially trained agents, and prints no separate number.",
+      "sources": [
+        "s5",
+        "s8"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Resolution Center",
+      "value": null,
+      "url": "https://www.airbnb.com/resolutions",
+      "staffedByPeople": null,
+      "note": "Guests and hosts request or send money here for refunds and damage. Airbnb can be asked to step in if they do not agree.",
+      "sources": [
+        "s12",
+        "s11"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Neighborhood Support",
+      "value": null,
+      "url": "https://www.airbnb.com/help/article/3290",
+      "staffedByPeople": true,
+      "note": "For neighbors reporting a party, noise or another concern about a listing. Urgent situations have a call request form and other concerns a message form.",
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a stay",
+      "path": "online",
+      "url": "https://www.airbnb.com/help/article/169",
+      "note": "Guests cancel from the reservation under Trips. The refund depends on the host's cancellation policy, and deadlines follow the listing's local check-in time, or 3:00 PM if none is set. The refund amount is shown before the cancellation is confirmed.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Host's cancellation policy sets the refund"
+        },
+        {
+          "label": "Deadline basis",
+          "value": "Listing's local check-in time or 3 PM if none is set"
+        },
+        {
+          "label": "Web and app",
+          "value": "Trips > reservation > Cancel reservation"
+        },
+        {
+          "label": "Refund amount",
+          "value": "Shown before you confirm"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get a refund for a problem with a stay",
+      "path": "mixed",
+      "url": "https://www.airbnb.com/help/article/248",
+      "note": "Problems must be reported to the host or Airbnb within 72 hours of discovery, with photos or video if possible. If the host does not fix it, Airbnb can help find a similar place or give a full or partial refund. Refunds to major credit cards can take up to 15 business days.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "72 hours from discovery"
+        },
+        {
+          "label": "Evidence",
+          "value": "Photos or video of the problem"
+        },
+        {
+          "label": "Start point",
+          "value": "Message to the host"
+        },
+        {
+          "label": "If the host does not fix it",
+          "value": "Get Help on the reservation page"
+        },
+        {
+          "label": "Refund time: major credit cards",
+          "value": "Up to 15 business days"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s13",
+        "s15"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change the dates of a stay",
+      "path": "online",
+      "url": "https://www.airbnb.com/help/article/913",
+      "note": "The guest who booked sends a trip change request, and the host approves or declines it. The new total is shown before sending. If the host declines or does not respond, the reservation stays the same. No changes are possible after checkout.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Host must approve"
+        },
+        {
+          "label": "Eligible",
+          "value": "Only the guest who booked"
+        },
+        {
+          "label": "Deadline",
+          "value": "Before checkout"
+        },
+        {
+          "label": "Web and app",
+          "value": "Trips > reservation > Change reservation"
+        },
+        {
+          "label": "Cost",
+          "value": "New total shown before the request is sent"
+        }
+      ],
+      "sources": [
+        "s16"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Handle a damage claim",
+      "path": "online",
+      "url": "https://www.airbnb.com/help/article/1415",
+      "note": "Hosts must file a reimbursement request within 14 days of the guest's checkout, and the guest has 24 hours to respond. If the guest pays part, declines or does not respond, the host may involve Airbnb. A guest who is charged has 60 days to appeal.",
+      "specs": [
+        {
+          "label": "Deadline for hosts",
+          "value": "14 days from the guest's checkout"
+        },
+        {
+          "label": "Response window for guests",
+          "value": "24 hours"
+        },
+        {
+          "label": "Web",
+          "value": "Resolution Center"
+        },
+        {
+          "label": "If the guest does not pay",
+          "value": "Host can involve Airbnb Support"
+        },
+        {
+          "label": "Appeal window for guests",
+          "value": "60 days from the charge"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s18"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Submit a complaint",
+      "path": "online",
+      "url": "https://www.airbnb.com/help/article/3996",
+      "note": "Complaints about Airbnb go through its feedback form, and issues with a booking go to Airbnb Support. A review of the host can be written within 14 days of the end of a home stay.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Feedback form"
+        },
+        {
+          "label": "Issue with a booking",
+          "value": "Airbnb Support by chat or phone"
+        },
+        {
+          "label": "Review window: home stay",
+          "value": "14 days from the end of the stay"
+        }
+      ],
+      "sources": [
+        "s19",
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An AI assistant can answer first in Airbnb's support chat and on its phone line, and Help Center searches can return AI-written answers. Airbnb says customers can connect with a support team member at any time.",
+    "statements": [
+      {
+        "date": "2025-11",
+        "text": "Airbnb said its AI assistant had reduced the need to contact a human agent by around 15% in the U.S., and could cancel a reservation or change its dates directly from the chat.",
+        "sources": [
+          "s21"
+        ]
+      },
+      {
+        "date": "2026-11",
+        "text": "Airbnb said about 40% of all customer support issues in the third quarter of 2026 were resolved without a human agent, up from a third in the second quarter, and that it was expanding the assistant to voice support in the U.S.",
+        "sources": [
+          "s20"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Lodging 2026",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s22"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Airbnb customer service for help",
+      "url": "https://www.airbnb.com/help/article/1542",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How to check if an Airbnb email, text, call, or website is authentic",
+      "url": "https://www.airbnb.com/help/article/971",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Airbnb's AI assistant phone support",
+      "url": "https://www.airbnb.com/help/article/4237",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "About the Airbnb Support AI Assistant",
+      "url": "https://www.airbnb.com/help/article/3594",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "How Airbnb protects hosts (Oct 20, 2026)",
+      "url": "https://www.airbnb.com/resources/hosting-homes/a/how-airbnb-protects-hosts-5",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Payments Terms of Service",
+      "url": "https://www.airbnb.com/help/article/2909",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Contact us",
+      "url": "https://www.airbnb.com/help/contact-us",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How to ask for help with a problem or issue during your reservation",
+      "url": "https://www.airbnb.com/help/article/248",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Cancel your home reservation as a guest",
+      "url": "https://www.airbnb.com/help/article/169",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Find your refund amount before or after canceling",
+      "url": "https://www.airbnb.com/help/article/311",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Getting charged for damage",
+      "url": "https://www.airbnb.com/help/article/1415",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "When to use the Resolution Center",
+      "url": "https://www.airbnb.com/help/article/767",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Rebooking and refund policy for homes",
+      "url": "https://www.airbnb.com/help/article/2868",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Neighborhood Support",
+      "url": "https://www.airbnb.com/help/article/3290",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "When you'll get your refund",
+      "url": "https://www.airbnb.com/help/article/1967",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Change the dates of your home reservation",
+      "url": "https://www.airbnb.com/help/article/913",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Terms of Service",
+      "url": "https://www.airbnb.com/help/article/2908",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "Host damage protection",
+      "url": "https://www.airbnb.com/help/article/279",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s19": {
+      "title": "Submit a complaint",
+      "url": "https://www.airbnb.com/help/article/3996",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s20": {
+      "title": "Airbnb Q3 2026 financial results",
+      "url": "https://news.airbnb.com/airbnb-q3-2026-financial-results",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s21": {
+      "title": "Airbnb Q3 2025 financial results",
+      "url": "https://news.airbnb.com/airbnb-q3-2025-financial-results/",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s22": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

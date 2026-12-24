@@ -1,0 +1,213 @@
+{
+  "slug": "expedia",
+  "name": "Expedia",
+  "shortName": "Expedia",
+  "industry": "travel",
+  "domain": "expedia.com",
+  "hq": "Seattle, WA",
+  "seeds": [
+    "https://www.expediagroup.com/en-us/travel-with-us",
+    "https://ir.expediagroup.com/news-and-events/news/news-details/2026/Fall-2026-Product-Release-Expedia-Group-launches-AI-powered-tools-and-services-to-simplify-the-entire-trip-from-planning-and-booking-to-payment-and-support-/default.aspx"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Expedia says it offers 24/7 support. It has a Virtual Agent, and points customers to expedia.com/service to chat with a person. We could not confirm a phone number on a page of its own. Fake Expedia numbers are common in search results, so look for one only on expedia.com or in the app.",
+  "coverageNote": "Expedia.com could not be read by our tools, so this page rests on Expedia's app listing, its parent company's statements and federal air travel pages. Phone numbers, hours and routes marked not confirmed may be published at expedia.com/service.",
+  "checkedAt": "2026-12-24",
+  "phones": [],
+  "chat": {
+    "available": true,
+    "name": "Virtual Agent",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.expedia.com/service/",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "In a 2023 reply on its Google Play listing, Expedia told a user of the Virtual Agent to visit Expedia.com/service and select \"Chat now\" to chat with an agent. In May 2026 its parent company said AI passes conversations to agents with a summary.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "email",
+      "label": "App support email",
+      "value": "support@expedia.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed by Expedia as the support address for its Android app.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a hotel booking",
+      "path": "unknown",
+      "url": "https://www.expedia.com/service/",
+      "note": "Expedia's app listing says most hotels can be cancelled for free, and that some require cancelling more than 24 hours before check-in.",
+      "specs": [
+        {
+          "label": "Eligible for free cancellation",
+          "value": "Most hotels"
+        },
+        {
+          "label": "Deadline",
+          "value": "More than 24 hours before check-in at some hotels"
+        },
+        {
+          "label": "Web",
+          "value": "expedia.com/service"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Refund a flight the airline cancelled",
+      "path": "unknown",
+      "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds",
+      "note": "Federal rules require an online travel agency to refund the fare when an airline cancels or significantly changes a flight, if the agency is the merchant shown on the card statement. DOT advises asking the agency before the airline. The airlines' 24-hour cancellation rule does not cover tickets booked through online travel agencies.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Flight cancelled or significantly changed by the airline"
+        },
+        {
+          "label": "Condition",
+          "value": "Expedia is the merchant on your card statement"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Federal 24-hour cancellation rule (airline bookings only)"
+        },
+        {
+          "label": "Start point",
+          "value": "Expedia before the airline"
+        },
+        {
+          "label": "Baggage and other extra fees",
+          "value": "Refund request to the airline"
+        }
+      ],
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Complain about a flight booking",
+      "path": "mixed",
+      "url": "https://www.transportation.gov/airconsumer/complaint-process",
+      "note": "DOT advises contacting the ticket agent's customer service first. If that does not resolve the issue, travelers can file a complaint with DOT through its online form.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Expedia customer service"
+        },
+        {
+          "label": "Escalation",
+          "value": "DOT online complaint form"
+        },
+        {
+          "label": "Eligible for DOT",
+          "value": "Air travel only"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Expedia uses a Virtual Agent in support chat. Its parent company says more than half of service contacts are resolved through self-service, and that agents receive an AI-written summary when a person is needed.",
+    "statements": [
+      {
+        "date": "2026-05-07",
+        "text": "Expedia Group CEO Ariane Gorin said the company handles more than 250 million service interactions a year, over half through self-service, and that more than 30% of those are powered by AI.",
+        "sources": [
+          "s2"
+        ]
+      },
+      {
+        "date": "2026-10-28",
+        "text": "Expedia Group announced an AI voice agent for customer support at its Vrbo brand that handles common requests and connects to a human agent when needed.",
+        "sources": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Travel Agencies 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Expedia: Hotels, Flights, Cars (Google Play listing, updated Dec 10, 2026)",
+      "url": "https://play.google.com/store/apps/details?id=com.expedia.bookings&hl=en_US",
+      "publisher": "Expedia on Google Play",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Q1 2026 Expedia Group Inc Earnings Call transcript (May 7, 2026)",
+      "url": "https://s202.q4cdn.com/757635260/files/doc_financials/2026/q1/EXPE-USQ_Transcript_2026-05-07.pdf",
+      "publisher": "Expedia Group",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Refunds",
+      "url": "https://www.transportation.gov/individuals/aviation-consumer-protection/refunds",
+      "publisher": "US Department of Transportation",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Air Travel Complaints",
+      "url": "https://www.transportation.gov/airconsumer/complaint-process",
+      "publisher": "US Department of Transportation",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Fall 2026 Product Release: Expedia Group launches AI-powered tools and services to simplify the entire trip",
+      "url": "https://ir.expediagroup.com/news-and-events/news/news-details/2026/Fall-2026-Product-Release-Expedia-Group-launches-AI-powered-tools-and-services-to-simplify-the-entire-trip-from-planning-and-booking-to-payment-and-support-/default.aspx",
+      "publisher": "Expedia Group",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

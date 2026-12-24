@@ -1,0 +1,531 @@
+{
+  "slug": "dominion-energy",
+  "name": "Dominion Energy",
+  "shortName": "Dominion Energy",
+  "industry": "utilities",
+  "domain": "dominionenergy.com",
+  "hq": "Richmond, VA",
+  "seeds": [
+    "https://www.dominionenergy.com/virginia/customer-support",
+    "https://www.dominionenergy.com/virginia/report-outage-or-emergency",
+    "https://www.dominionenergy.com/south-carolina/customer-support",
+    "https://www.dominionenergy.com/south-carolina/report-outage-or-emergency",
+    "https://www.dominionenergy.com/north-carolina/customer-support"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Dominion Energy supplies electricity in Virginia, North Carolina and South Carolina, and natural gas in South Carolina. Numbers differ by state: Virginia and North Carolina share one, South Carolina has its own. Its former gas customers in North Carolina, Ohio and Utah are now served by Enbridge Gas.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service-va-nc",
+      "label": "Customer service (Virginia and North Carolina)",
+      "number": "+18663664357",
+      "display": "1-866-366-4357",
+      "vanity": "1-866-DOM-HELP",
+      "primary": true,
+      "area": "Virginia and North Carolina",
+      "handles": [
+        "Billing",
+        "Payment plans",
+        "Damage claims",
+        "Virginia",
+        "North Carolina"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "outage-va-nc",
+      "label": "Outage and downed power line (Virginia and North Carolina)",
+      "number": "+18663664357",
+      "display": "1-866-366-4357",
+      "vanity": "1-866-DOM-HELP",
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed power line",
+        "Virginia",
+        "North Carolina"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "An automated response system takes outage and electrical emergency reports 24 hours a day. For a downed line, Dominion says to stay on the call and speak with a representative, and to call 911 first if there is immediate danger.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "id": "customer-service-sc",
+      "label": "Customer service (South Carolina)",
+      "number": "+18002517234",
+      "display": "1-800-251-7234",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "Damage claims",
+        "South Carolina"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "id": "outage-sc",
+      "label": "Outage and downed power line (South Carolina)",
+      "number": "+18883334465",
+      "display": "1-888-333-4465",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed or sparking power line",
+        "South Carolina"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Dominion says to also call 911 in all dangerous situations.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "id": "gas-leak-sc",
+      "label": "Gas leak, along with 911 (South Carolina)",
+      "number": "+18008150083",
+      "display": "1-800-815-0083",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Gas leak",
+        "Natural gas emergency",
+        "South Carolina"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Dominion says to call from a secure place and to also call 911.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "imessage"
+    ],
+    "url": "https://www.dominionenergy.com/south-carolina/customer-support",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "South Carolina customers can chat from an Apple device, Monday to Friday, 8 a.m. to 5 p.m. Eastern. The page does not say who answers. No chat was found on the Virginia and North Carolina pages. Dominion asks customers not to report emergencies by chat.",
+    "shortcut": null,
+    "sources": [
+      "s8"
+    ]
+  },
+  "channels": [
+    {
+      "type": "social",
+      "label": "Facebook messages (Mon to Fri 8 a.m. to 5 p.m. ET)",
+      "value": null,
+      "url": "https://www.facebook.com/dominionenergy",
+      "staffedByPeople": null,
+      "note": "Dominion invites customers to message it on social media for quick answers, not for emergencies.",
+      "sources": [
+        "s1",
+        "s8"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Email form (South Carolina)",
+      "value": null,
+      "url": "https://account.dominionenergysc.com/contact",
+      "staffedByPeople": null,
+      "note": "For questions that are not urgent.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Customer Relations form (Virginia and North Carolina)",
+      "value": null,
+      "url": "https://dominionenergycrm.my.site.com/cris/s/",
+      "staffedByPeople": null,
+      "note": "For complaints a supervisor has not resolved.",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Vice President Customer Experience (Virginia and North Carolina)",
+      "value": "Dominion Energy Virginia/North Carolina, P.O. Box 26666, Richmond, VA 23261",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://www.dominionenergy.com/virginia/start-stop-service",
+      "note": "Home customers in Virginia can start, stop, move or reconnect service online. Moving service there carries a $5.70 connection charge on the first bill, and an adult must be home if the meter is not accessible. South Carolina has its own page and number, 800-251-7234.",
+      "specs": [
+        {
+          "label": "Fee: move in Virginia",
+          "value": "$5.70 connection charge"
+        },
+        {
+          "label": "Condition",
+          "value": "Clear access to the meter or an adult at home"
+        },
+        {
+          "label": "Web",
+          "value": "Start or stop or move page for the state"
+        },
+        {
+          "label": "Phone: South Carolina",
+          "value": "1-800-251-7234"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s4",
+        "s12"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Get more time to pay a bill (Virginia)",
+      "path": "mixed",
+      "url": "https://www.dominionenergy.com/virginia/paying-my-bill/energy-assistance",
+      "note": "Dominion Energy Virginia offers a due date extension and a payment plan that splits a past-due balance over up to 6 months. The plan needs a down payment, and 1.5% is charged on the remaining past-due balance each month. Customers sign in or call 866-366-4357 to see if they qualify.",
+      "specs": [
+        {
+          "label": "Plan window",
+          "value": "Up to 6 equal monthly payments"
+        },
+        {
+          "label": "Condition",
+          "value": "Down payment to start the plan"
+        },
+        {
+          "label": "Late payment fee",
+          "value": "1.5% of the remaining past-due balance on each bill"
+        },
+        {
+          "label": "Web",
+          "value": "Sign in to extend the due date or set up a plan"
+        },
+        {
+          "label": "Phone",
+          "value": "1-866-366-4357"
+        }
+      ],
+      "sources": [
+        "s13"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for damage (Virginia and North Carolina)",
+      "path": "contact",
+      "url": "https://www.dominionenergy.com/virginia/customer-support/manage-account-support",
+      "note": "Claims go by phone to 866-366-4357 or by mail to the Claims Department. Dominion does not honor claims for acts of nature, its own equipment failures, vehicle accidents involving its equipment or damage by outside parties.",
+      "specs": [
+        {
+          "label": "Exclusion",
+          "value": "Acts of nature and equipment failures and outside parties"
+        },
+        {
+          "label": "Phone",
+          "value": "1-866-366-4357"
+        },
+        {
+          "label": "Mail",
+          "value": "Claims Department at P.O. Box 26666 Richmond VA 23261"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for damage (South Carolina)",
+      "path": "online",
+      "url": "https://www.dominionenergy.com/south-carolina/customer-support/file-a-claim",
+      "note": "Claims can be submitted online after sign-in, by phone at 800-251-7234 or by mail. Food loss and damage from weather events and damage by third parties are not covered.",
+      "specs": [
+        {
+          "label": "Exclusion",
+          "value": "Weather-related food loss and damage and third-party damage"
+        },
+        {
+          "label": "Web",
+          "value": "Online claim after sign-in"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-251-7234"
+        },
+        {
+          "label": "Mail",
+          "value": "Claims Department at 220 Operation Way Cayce SC 29033"
+        }
+      ],
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://www.dominionenergy.com/virginia/customer-support/manage-account-support",
+      "note": "In Virginia and North Carolina, Dominion asks customers to call 866-366-4357, then ask for a supervisor, then use its Customer Relations form. In South Carolina, a bill or service dispute the company cannot resolve can go to the Office of Regulatory Staff at 800-922-1531.",
+      "specs": [
+        {
+          "label": "Phone: Virginia and North Carolina",
+          "value": "1-866-366-4357"
+        },
+        {
+          "label": "Escalation: Virginia and North Carolina",
+          "value": "Supervisor and then the Customer Relations form"
+        },
+        {
+          "label": "Escalation: South Carolina",
+          "value": "Office of Regulatory Staff at 800-922-1531"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s15"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An automated system takes outage and electrical emergency reports by phone in Virginia and North Carolina. Dominion says it uses AI in its contact center to understand customer needs.",
+    "statements": [
+      {
+        "date": "2026-05-01",
+        "text": "On its Q1 2026 earnings call, Dominion said AI tools in its contact center show customer needs at scale and customer sentiment in real time, so it can respond with more precision and efficiency.",
+        "sources": [
+          "s16"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities 2026",
+      "value": 74,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s17"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Customer Support, Virginia",
+      "url": "https://www.dominionenergy.com/virginia/customer-support",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Customer Support, North Carolina",
+      "url": "https://www.dominionenergy.com/north-carolina/customer-support",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Transfer Service, Virginia",
+      "url": "https://www.dominionenergy.com/virginia/start-stop-service/transfer-service",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Downed Power Lines, Virginia",
+      "url": "https://www.dominionenergy.com/virginia/report-outage-or-emergency/downed-power-lines",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Report Outage or Emergency, North Carolina",
+      "url": "https://www.dominionenergy.com/north-carolina/report-outage-or-emergency",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Manage Account Support, Virginia",
+      "url": "https://www.dominionenergy.com/virginia/customer-support/manage-account-support",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Customer Support, South Carolina",
+      "url": "https://www.dominionenergy.com/south-carolina/customer-support",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Report Outage or Emergency, South Carolina",
+      "url": "https://www.dominionenergy.com/south-carolina/report-outage-or-emergency",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Outage Restoration and FAQs, South Carolina",
+      "url": "https://www.dominionenergy.com/south-carolina/report-outage-or-emergency/outage-restoration-and-faqs",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Start, Stop or Move Service, Virginia",
+      "url": "https://www.dominionenergy.com/virginia/start-stop-service",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Start, Stop or Move Service, South Carolina",
+      "url": "https://www.dominionenergy.com/south-carolina/start-stop-service",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Energy Assistance, Virginia",
+      "url": "https://www.dominionenergy.com/virginia/paying-my-bill/energy-assistance",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "File a Claim, South Carolina",
+      "url": "https://www.dominionenergy.com/south-carolina/customer-support/file-a-claim",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Manage Account Support, South Carolina",
+      "url": "https://www.dominionenergy.com/south-carolina/customer-support/manage-account-support",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Dominion (D) Q1 2026 Earnings Call Transcript",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/05/01/dominion-d-q1-2026-earnings-call-transcript/",
+      "publisher": "The Motley Fool",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}
