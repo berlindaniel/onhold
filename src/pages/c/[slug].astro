@@ -158,6 +158,7 @@ const peers: Bar[] = cfpb
               <div><dt>Name</dt><dd>{f.chat.available
                 ? <>{f.chat.name ?? `${f.shortName} chat`}<span class="detail">{f.chat.surfaces.map((surface) => SURFACE[surface]).join(' + ') || 'Location not confirmed'}</span></>
                 : 'None found'}</dd></div>
+              {f.chat.url && <div><dt>Link</dt><dd><a href={f.chat.url} rel="noopener">{host(f.chat.url)}</a></dd></div>}
               <div><dt>Human hours</dt><dd>{f.chat.available ? <OpenHours hours={f.chat.humanHours as Hours} /> : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={c.door.chat} label={DOOR[c.door.chat]} text small /></dd></div>
               <div><dt>Transfer to human</dt><dd><Glyph kind={tri(f.chat.humanHandoff).kind} label={tri(f.chat.humanHandoff).label} text small /></dd></div>

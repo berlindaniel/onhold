@@ -55,9 +55,9 @@ Many large companies refuse automated readers. That is expected. Their pages sho
 "could read 0 of N" and their facts rest on sources read by a researcher.
 
 `pnpm collect --browser` renders pages in a real browser, which helps with JavaScript-built contact
-pages and sees which chat hosts a page calls. It needs `pnpm add -D playwright` and
-`pnpm exec playwright install chromium`. It keeps the same rules and adds the collector token to
-the browser's user agent.
+pages and sees which chat hosts a page calls. `--render-empty` does so only for pages that come back without
+text; the weekly job uses it. Both need `pnpm exec playwright install chromium`, keep the same rules and add the
+collector token to the browser's user agent.
 
 ## Adding a company
 

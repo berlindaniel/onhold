@@ -9,6 +9,7 @@
  *   node pipeline/collect.ts --shard 1/4     one quarter of the companies, so that runs can go side by side
  *   node pipeline/collect.ts --browser       render pages in a real browser (needs `pnpm exec playwright install chromium`,
  *                                            or COLLECTOR_BROWSER_CHANNEL=chrome to use an installed Chrome)
+ *   node pipeline/collect.ts --render-empty  use the browser only for pages that come back without text
  *   node pipeline/collect.ts --report out.md also write the drift report as Markdown
  *
  * Rules the collector keeps:
@@ -27,13 +28,15 @@ import {
   detectChatVendors, detectSignals, extractEmails, extractHoursMentions, extractOptions, extractPhones, extractSocials, extractTaskLinks,
   extractTextCodes, looksLikeBotWall, pageText,
 } from './lib/extract.ts';
-import { BLOCKED_STATUS, TIMEOUT_MS, USER_AGENT, politeFetch, politeWait, robotsAllow } from './lib/fetch.ts';
+import { closeBrowser, renderPage } from './lib/browser.ts';
+import { BLOCKED_STATUS, USER_AGENT, politeFetch, robotsAllow } from './lib/fetch.ts';
 import { connect, dueSources, finishRun, record, startRun } from './lib/crawl-db.ts';
 import { driftReport } from './lib/drift.ts';
 
 const { flags, slugs: requested } = parseArgs();
 const dryRun = flags.has('dry-run');
 const useBrowser = flags.has('browser');
+const renderEmpty = flags.has('render-empty');
 const reportIndex = process.argv.indexOf('--report');
 const reportPath = reportIndex > -1 ? process.argv[reportIndex + 1] : null;
 const shardIndex = process.argv.indexOf('--shard');
@@ -102,40 +105,26 @@ async function collectHttp(url: string): Promise<ObservedPage> {
   }
 }
 
-/* Browser mode renders JavaScript-built pages and sees which chat hosts the page calls. */
-// Held in an object so the launch inside fetchWithBrowser is visible to the cleanup at the end.
-const browserState: { promise: Promise<any> | null } = { promise: null };
 async function collectBrowser(url: string): Promise<ObservedPage> {
   const page = emptyPage(url, 'browser');
   try {
-    browserState.promise ??= (async () => {
-      // @ts-ignore optional dependency, installed only when browser mode is wanted
-      const { chromium } = await import('playwright');
-      // COLLECTOR_BROWSER_CHANNEL=chrome uses an installed Chrome instead of Playwright's own Chromium.
-      return chromium.launch({ headless: true, channel: process.env.COLLECTOR_BROWSER_CHANNEL || undefined });
-    })();
-    const browser = await browserState.promise;
-    const context = await browser.newContext({ locale: 'en-US' });
-    // Keep the real browser UA (pages render by it) and add our token, so the visit is still identifiable.
-    const tab = await context.newPage();
-    const baseUa: string = await tab.evaluate('navigator.userAgent');
-    await context.setExtraHTTPHeaders({ 'user-agent': `${baseUa} ${USER_AGENT}` });
-    const hosts = new Set<string>();
-    tab.on('request', (req: any) => {
-      try { hosts.add(new URL(req.url()).host); } catch { /* data: URLs */ }
-    });
-    await politeWait(url);
-    const res = await tab.goto(url, { waitUntil: 'domcontentloaded', timeout: TIMEOUT_MS * 2 });
-    await tab.waitForTimeout(4000);
-    page.status = res?.status() ?? null;
-    page.finalUrl = tab.url();
-    const html: string = await tab.content();
-    await context.close();
-    if (page.status && BLOCKED_STATUS.includes(page.status)) return { ...page, outcome: 'blocked', note: `HTTP ${page.status}` };
-    return observe(page, html, [...hosts].join('\n'));
+    const { status, finalUrl, html, hosts } = await renderPage(url);
+    page.status = status;
+    page.finalUrl = finalUrl;
+    if (status && BLOCKED_STATUS.includes(status)) return { ...page, outcome: 'blocked', note: `HTTP ${status}` };
+    return observe(page, html, hosts.join('\n'));
   } catch (err) {
     return { ...page, outcome: 'error', note: err instanceof Error ? err.message.split('\n')[0] : String(err) };
   }
+}
+
+/** Reads over HTTP. With --render-empty, a page that came back without text is read again in a browser. */
+async function collectPage(url: string): Promise<ObservedPage> {
+  if (useBrowser) return collectBrowser(url);
+  const page = await collectHttp(url);
+  if (!renderEmpty || page.outcome !== 'ok' || !page.note) return page;
+  const rendered = await collectBrowser(url);
+  return rendered.outcome === 'ok' ? rendered : page;
 }
 
 async function collectCompany(slug: string, seeds: string[]): Promise<ObservedFile> {
@@ -145,7 +134,7 @@ async function collectCompany(slug: string, seeds: string[]): Promise<ObservedFi
       pages.push({ ...emptyPage(url, useBrowser ? 'browser' : 'http'), outcome: 'disallowed', note: 'robots.txt disallows this path' });
       continue;
     }
-    pages.push(useBrowser ? await collectBrowser(url) : await collectHttp(url));
+    pages.push(await collectPage(url));
   }
   return { slug, runAt: new Date().toISOString(), pages };
 }
@@ -192,7 +181,7 @@ for (const slug of run) {
     writeJson(paths.observed(slug), ObservedFile.parse({ ...observed, pages: merged }));
   }
 }
-if (browserState.promise) await (await browserState.promise).close();
+await closeBrowser();
 if (sql) {
   await finishRun(sql, runId);
   await sql.end();

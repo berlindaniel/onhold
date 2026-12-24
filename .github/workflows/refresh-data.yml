@@ -24,13 +24,16 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
 
+      # Some contact pages are empty until JavaScript runs. Those alone are read in a browser.
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+
       - name: Collect contact pages
         # Set the COLLECTOR_USER_AGENT repository variable to identify this crawler to site owners.
         env:
           COLLECTOR_USER_AGENT: ${{ vars.COLLECTOR_USER_AGENT }}
         run: |
           if [ -z "$COLLECTOR_USER_AGENT" ]; then unset COLLECTOR_USER_AGENT; fi
-          node pipeline/collect.ts --report drift.md
+          node pipeline/collect.ts --render-empty --report drift.md
 
       - name: Pull official datasets
         # A dataset that times out keeps its previous file, so a failure here should not stop the refresh.

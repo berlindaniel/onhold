@@ -52,6 +52,7 @@
     "available": true,
     "name": "Example Assistant",
     "surfaces": ["web", "app"],
+    "url": "https://www.example.com/help/chat",
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": { "kind": "always" },
