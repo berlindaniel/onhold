@@ -13,6 +13,19 @@
       "agentShare": null,
       "agentRate": null,
       "resolvedRate": null
+    },
+    {
+      "day": "2026-12-24",
+      "scoringVersion": 2,
+      "availability": 94,
+      "automationFirst": 75,
+      "staffedHours": 99,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
     }
   ]
 }
