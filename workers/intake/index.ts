@@ -6,7 +6,7 @@
  *   3. the report must match shared/report.ts
  *   4. Cloudflare Turnstile must confirm the bot test
  *   5. the comment is redacted, and the network address is sealed for the way through the queue
- *   6. the report goes on the queue, and the answer is 202 with the day it was received
+ *   6. the report goes on the queue, and the answer is 202
  *
  * This Worker cannot reach the database.
  * Secrets (.dev.vars locally, `wrangler secret put` hosted): TURNSTILE_SECRET_KEY, QUEUE_KEY.
@@ -14,7 +14,7 @@
  */
 import { Submission } from '../../shared/report.ts';
 import { clean, fingerprint, redact } from '../../shared/comment.ts';
-import { seal, sha256, type Message } from '../../shared/message.ts';
+import { seal, type Message } from '../../shared/message.ts';
 
 interface Env {
   REPORTS: Queue<Message>;
@@ -59,9 +59,8 @@ export default {
       headers['access-control-allow-headers'] = 'content-type';
       headers['access-control-allow-methods'] = 'POST';
     }
-    const answer = (status: number, message: string, more = {}) => new Response(JSON.stringify({ message, ...more }), { status, headers });
-    const now = new Date().toISOString();
-    const received = () => answer(202, 'Report received', { received_on: now.slice(0, 10) });
+    const answer = (status: number, message: string) => new Response(JSON.stringify({ message }), { status, headers });
+    const received = () => answer(202, 'Report received');
 
     if (new URL(request.url).pathname !== '/v1/reports') return answer(404, 'Not found');
     if (request.method === 'OPTIONS') return new Response(null, { status: site ? 204 : 403, headers });
@@ -83,7 +82,7 @@ export default {
       if ((body as { website?: unknown } | null)?.website) return received();
       const parsed = Submission.safeParse(body);
       if (!parsed.success) return answer(400, 'Report not accepted');
-      const { id, report, token, delete_code, consent } = parsed.data;
+      const { id, report, token, consent } = parsed.data;
 
       const local = ['localhost', '127.0.0.1'].includes(new URL(site).hostname);
       if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
@@ -94,7 +93,7 @@ export default {
 
       await env.REPORTS.send({
         id,
-        created_at: now,
+        created_at: new Date().toISOString(),
         report: {
           ...report,
           comment: written || null,
@@ -104,7 +103,6 @@ export default {
           comment_bands: prints?.bands ?? null,
         },
         sealed: await seal(from, env.QUEUE_KEY, id),
-        delete_hash: await sha256(delete_code),
         consent: { version: consent.version, model: consent.model, commercial: consent.commercial },
       });
       return received();

@@ -25,7 +25,7 @@ const post = (origin: string) => fetch(`${intake}/v1/reports`, {
   method: 'POST',
   headers: { origin, 'content-type': 'application/json' },
   body: JSON.stringify({
-    id: crypto.randomUUID(), token: 'check', delete_code: '0'.repeat(64), consent: { version: CONSENT_VERSION, publish: true, model: false, commercial: false },
+    id: crypto.randomUUID(), token: 'check', consent: { version: CONSENT_VERSION, publish: true, model: false, commercial: false },
     report: {
       company: 'none', contacted_on: new Date().toISOString().slice(0, 10), contacted_hour: null, request: 'other', channel: 'phone', ai_share: 0,
       reached_human: false, minutes_to_human: null, reached_by: null, outcome: 'unresolved', contacts: 1, total_minutes: null, cost_usd: null,

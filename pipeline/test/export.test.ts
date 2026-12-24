@@ -100,7 +100,7 @@ test('a deleted report is absent from the next release, and its earlier releases
 test('archived reports are in a release, and a release without the archive is refused', async () => {
   const folder = join(out, 'archive');
   mkdirSync(join(folder, 'reports/2000-01-01'), { recursive: true });
-  const line = (id: string, consent_model: boolean) => JSON.stringify({ id: 'private-id', delete_hash: 'private-hash', release: { id, company: COMPANY, week: '1999-12-27', comment: null, consent_model, consent_commercial: true, split: 'train' } });
+  const line = (id: string, consent_model: boolean) => JSON.stringify({ id: 'private-id', release: { id, company: COMPANY, week: '1999-12-27', comment: null, consent_model, consent_commercial: true, split: 'train' } });
   writeFileSync(join(folder, 'reports/2000-01-01/ab.jsonl.gz'), gzipSync(`${line('old-1', true)}\n${line('old-2', false)}\n${JSON.stringify({ id: 'private-id', release: null })}\n`));
   await sql`insert into export.archived values ('2000-01-01', 3, 0)`;
   try {

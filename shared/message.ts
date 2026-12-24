@@ -8,13 +8,10 @@ export interface Message {
   report: Record<string, unknown>;
   /** the sender's network address, sealed with QUEUE_KEY */
   sealed: string;
-  delete_hash: string;
   consent: { version: number; model: boolean; commercial: boolean };
 }
 
 const encoder = new TextEncoder();
-export const sha256 = async (text: string) =>
-  [...new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 const toBase64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));

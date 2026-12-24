@@ -112,7 +112,7 @@ node pipeline/ingest-report.ts --dry-run --file path/to/issue-body.md
 
 ## Report backend
 
-In production since 2026-12-24. A site built without `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` sends reports
+In production since 2026-12-24. A site built without `PUBLIC_INTAKE_URL` and `PUBLIC_TURNSTILE_SITE_KEY` sends reports
 through GitHub issues instead. The design is in
 [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -200,7 +200,7 @@ Done on 2026-12-24, with the `workers` login only. For a new project:
 10. **By hand:** send one report on mobile data and one from a computer;
     `select count(distinct network) from intake.senders` must give 2. Watch the dead-letter queue.
 
-Delete the test reports afterwards with their codes.
+Remove the test reports afterwards: `select intake.erase('<report id>');` in the SQL editor.
 
 Before the form asks for model training or sale: have the privacy notice, terms and wording reviewed, then set
 `ASKS_DATA_USE` in `src/lib/backend.ts`. Before a large promotion: load test.
