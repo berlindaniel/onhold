@@ -8,22 +8,30 @@
     "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
     "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
     "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
-    "check": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc --noEmit -p tsconfig.json",
+    "check": "ASTRO_TELEMETRY_DISABLED=1 astro sync && tsc --noEmit -p tsconfig.json && tsc --noEmit -p workers/tsconfig.json",
     "validate": "node pipeline/validate.ts",
     "collect": "node pipeline/collect.ts",
+    "load-facts": "node pipeline/load-facts.ts",
+    "propose-facts": "node pipeline/propose-facts.ts",
     "public-record": "node pipeline/public-record.ts",
     "sample-reports": "node pipeline/make-sample-reports.ts",
     "ingest-report": "node pipeline/ingest-report.ts",
     "refresh": "pnpm collect && pnpm public-record && pnpm validate",
     "read-page": "node pipeline/read-page.ts",
-    "db:start": "node pipeline/db-env.ts --functions && supabase start -x realtime,storage-api,imgproxy,studio,logflare,vector,supavisor,postgres-meta && supabase migration up && node pipeline/db-env.ts",
+    "db:start": "node pipeline/db-env.ts --workers && supabase start -x edge-runtime,realtime,storage-api,imgproxy,studio,logflare,vector,supavisor,postgres-meta && supabase migration up && node pipeline/db-env.ts",
     "db:stop": "supabase stop",
+    "workers:dev": "wrangler dev -c workers/intake/wrangler.jsonc -c workers/consumer/wrangler.jsonc --port 8787",
+    "workers:jobs": "wrangler dev -c workers/jobs/wrangler.jsonc --port 8788 --inspector-port 9231 --test-scheduled",
     "snapshot": "node pipeline/snapshot.ts",
+    "export": "node pipeline/export.ts",
     "review-reports": "node pipeline/review-reports.ts",
     "pull-reports": "node pipeline/pull-reports.ts",
     "check-backend": "node pipeline/check-backend.ts",
-    "test": "node --test pipeline/test/issue-flags.test.ts",
-    "test:backend": "node --test pipeline/test/backend.test.ts"
+    "docs:update": "node pipeline/docs.ts",
+    "docs:check": "node pipeline/docs.ts --check",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "test": "node --test pipeline/test/issue-flags.test.ts pipeline/test/comment.test.ts pipeline/test/collect.test.ts",
+    "test:backend": "node --test --test-concurrency=1 pipeline/test/backend.test.ts pipeline/test/export.test.ts"
   },
   "engines": {
     "node": ">=24"
@@ -31,13 +39,18 @@
   "dependencies": {
     "astro": "^7.5.3",
     "cheerio": "^1.2.0",
+    "postgres": "^4.3.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@duckdb/node-api": "2.0.1-r.2",
     "@types/node": "^26.6.12",
     "playwright": "^1.66.1",
     "supabase": "^3.7.0",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@12.5.1"
 }

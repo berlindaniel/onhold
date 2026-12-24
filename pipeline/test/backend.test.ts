@@ -1,309 +1,359 @@
 /**
- * Tests the running local database through its public API: pnpm db:start, pnpm snapshot, pnpm test:backend.
- * Emails go to the local test mailbox. The bot test runs with Cloudflare's always-pass key, so it needs internet access.
- * Writes test reports for one company and removes them again. Refuses any database that is not local.
+ * Tests the running local backend: pnpm db:start, then pnpm workers:dev in another terminal, then pnpm test:backend.
+ * The archive test also needs pnpm workers:jobs. The bot test runs with Cloudflare's always-pass key, so it needs internet access.
+ *
+ * Works with its own companies (test-co-*) and removes them and their reports again. Refuses any database that is
+ * not local. It scores every waiting report in the database, as the jobs Worker would.
  */
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash, randomUUID } from 'node:crypto';
+import postgres from 'postgres';
 import { DB_URL, db, isLocal } from '../lib/db.ts';
 import type { Report } from '../schema.ts';
 import { windowStats } from '../../src/lib/trend.ts';
+import { sleep } from '../lib/io.ts';
 
 if (!isLocal) throw new Error('These tests write data and only run against a local database');
 
-const COMPANY = 'united';
-const MARK = 'onhold-backend-test';
+const INTAKE = process.env.INTAKE_URL ?? 'http://localhost:8787';
+const JOBS = process.env.JOBS_URL ?? 'http://localhost:8788';
+const SITE = 'http://localhost:4321';
+const sql = postgres('postgresql://postgres:postgres@127.0.0.1:54322/postgres', { onnotice: () => {} });
+const [A, B, C] = ['test-co-a', 'test-co-b', 'test-co-c'];
+const COMPANIES = [A, B, C];
+
 const today = new Date().toISOString().slice(0, 10);
 const daysAgo = (n: number) => new Date(Date.parse(today) - n * 86_400_000).toISOString().slice(0, 10);
 const RUN = `${process.pid}-${Date.now()}`;
-const SITE = 'http://localhost:4321';
-const MAILBOX = 'http://127.0.0.1:54324/api/v1';
-let count = 0;
-const person = () => `person-${RUN}-${count++}@example.org`;
+const address = () => `198.51.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+const secret = () => randomUUID().replaceAll('-', '') + randomUUID().replaceAll('-', '');
 
-interface Sender { email?: string; address?: string; token?: string; website?: string; origin?: string }
-/** Through the public function, like the form. Every call is a new person at a new address unless given. */
-const submit = (report: unknown, { email = person(), address = `test-${RUN}-${count++}`, token = 'test', website = '', origin = SITE }: Sender = {}) =>
-  fetch(`${DB_URL}/functions/v1/submit-report`, {
-    method: 'POST',
-    headers: { origin, 'content-type': 'application/json', 'cf-connecting-ip': address },
-    body: JSON.stringify({ report, email, token, website }),
-  }).then(async (r) => { await r.text(); return r.status; });
-/** Links mailed to an address, newest first. */
-async function links(email: string): Promise<string[]> {
-  const { messages } = await (await fetch(`${MAILBOX}/search?query=${encodeURIComponent(`to:"${email}"`)}`)).json();
-  return Promise.all(messages.map(async ({ ID }: { ID: string }) => /#([0-9a-f]{64})/.exec((await (await fetch(`${MAILBOX}/message/${ID}`)).json()).Text)![1]));
-}
-const confirm = (token: string) => db<{ status: string; company: string }>('rpc/confirm_report', { method: 'POST', body: { token } });
-async function send(report: unknown, sender: Sender = {}) {
-  const email = sender.email ?? person();
-  assert.equal(await submit(report, { ...sender, email }), 202);
-  return confirm((await links(email))[0]);
-}
-/** Straight into the table, for tests about figures and not about intake. */
-const insert = (rows: Record<string, unknown>[]) => db('reports', { method: 'POST', body: rows, secret: true });
-const queue = () => db<{ id: string; comment: string; flags: string[] }[]>('rpc/review_queue', { method: 'POST', body: {}, secret: true });
-const flagsOf = async (comment: string) => (await queue()).find((r) => r.comment === comment)!.flags;
-const statuses = async (comment: string) =>
-  (await db<{ status: string }[]>(`reports?comment=eq.${encodeURIComponent(comment)}&select=status&order=status`, { secret: true })).map((r) => r.status);
 const report = (over: Record<string, unknown> = {}) => ({
-  company: COMPANY, contacted_on: today, contacted_hour: 14, request: 'refund', channel: 'phone', ai_share: 30,
+  company: A, contacted_on: today, contacted_hour: 14, request: 'refund', channel: 'phone', ai_share: 30,
   reached_human: true, minutes_to_human: 12, reached_by: 'asked', outcome: 'resolved', contacts: 1, total_minutes: 25, cost_usd: 0,
-  rating_overall: 4, rating_access: 4, rating_speed: 3, rating_resolution: 5, rating_people: 5, rating_automation: 2, comment: MARK, ...over,
+  rating_overall: 4, rating_access: 4, rating_speed: 3, rating_resolution: 5, rating_people: 5, rating_automation: 2, comment: null, ...over,
 });
-const status = (code: number) => (error: { status?: number; message: string }) => {
-  assert.equal(error.status, code, error.message);
+
+interface Sender { id?: string; address?: string; token?: string; website?: string; origin?: string; deleteCode?: string; consent?: unknown }
+/** Through the intake Worker, like the form. Every call is a new address unless given. */
+const submit = (body: unknown, s: Sender = {}) =>
+  fetch(`${INTAKE}/v1/reports`, {
+    method: 'POST',
+    headers: { origin: s.origin ?? SITE, 'content-type': 'application/json', 'cf-connecting-ip': s.address ?? address() },
+    body: JSON.stringify({
+      id: s.id ?? randomUUID(), report: body, token: s.token ?? 'test', website: s.website ?? '',
+      delete_code: s.deleteCode ?? secret(), consent: s.consent ?? { version: 1, publish: true, model: true, commercial: false },
+    }),
+  }).then(async (r) => { await r.text(); return r.status; });
+
+type Row = Record<string, any>;
+const rowOf = async (id: string) => (await sql<Row[]>`select * from public.reports where id = ${id}`)[0];
+/** The queue is between the answer and the row. */
+async function until<T>(get: () => Promise<T | undefined | false>, what: string): Promise<T> {
+  for (let i = 0; i < 100; i++) {
+    const value = await get();
+    if (value) return value;
+    await sleep(150);
+  }
+  throw new Error(`Timed out: ${what}`);
+}
+/** Send and wait until it is in the database. */
+async function send(over: Record<string, unknown> = {}, sender: Sender = {}) {
+  const id = sender.id ?? randomUUID();
+  assert.equal(await submit(report(over), { ...sender, id }), 202);
+  return until(() => rowOf(id), 'report stored');
+}
+const rpc = <T = unknown>(name: string, body: unknown, withSecret = false) => db<T>(`rpc/${name}`, { method: 'POST', body, secret: withSecret });
+const score = () => sql`select public.score_reports(100000)`;
+const refresh = () => sql`select public.refresh_stats(100000)`;
+const status = (expected: number) => (error: { status?: number; message: string }) => {
+  assert.equal(error.status, expected, error.message);
   return true;
 };
-const mine = `reports?comment=like.${MARK}*`;
-const clean = async () => {
-  await db(mine, { method: 'DELETE', secret: true });
-  if ((await db<unknown[]>('company_snapshots?select=day&day=eq.' + today, { secret: true })).length) await retake();
-};
-/** Take the snapshot again with the same facts, for the test company only. */
-async function retake() {
-  const [row] = await db<Record<string, unknown>[]>(`company_snapshots?company=eq.${COMPANY}&day=eq.${today}&select=company,scoring_version,availability,automation_first,staffed_hours`, { secret: true });
-  await db('rpc/take_snapshot', { method: 'POST', body: { facts: [{ ...row, name: 'United', industry: 'airline' }] }, secret: true });
+
+/** A queue message as the consumer would hand it to the database. */
+const item = (over: Record<string, unknown> = {}, more: Record<string, unknown> = {}) => ({
+  id: randomUUID(), created_at: new Date().toISOString(), report: report(over), address: address(), delete_hash: secret(), consent: { version: 1, model: true, commercial: false }, ...more,
+});
+const ingest = (items: unknown[]) => sql`select public.ingest_batch(${sql.json(items as never)})`;
+/** Straight into the table, for tests about figures and not about intake. */
+async function insert(rows: Row[]) {
+  const full = rows.map((r) => ({
+    id: randomUUID(), status: 'published', received_on: r.contacted_on ?? today,
+    ...report({ rating_people: r.reached_human === false ? null : 5, ...r }), comment: undefined,
+  }));
+  for (const { comment: _, ...row } of full) await sql`insert into public.reports ${sql(row as never)}`;
 }
-before(clean);
-after(clean);
 
-test('a report waits for its email link, then for review, and stays private', async () => {
-  const email = person();
-  assert.equal(await submit(report(), { email }), 202);
-  assert.deepEqual(await statuses(MARK), ['unconfirmed']);
-  assert.equal((await queue()).length, 0);
-  const [token] = await links(email);
-  assert.deepEqual(await confirm(token), { status: 'received', company: COMPANY });
-  assert.deepEqual(await confirm(token), { status: 'received', company: COMPANY }, 'second click');
-  assert.deepEqual(await statuses(MARK), ['pending']);
-  assert.equal((await db<unknown[]>(`${mine}&select=id`)).length, 0);
-  await assert.rejects(confirm('0'.repeat(64)), status(404));
+async function clean() {
+  const ids = sql`select id from public.reports where company in ${sql(COMPANIES)}`;
+  await sql`delete from intake.senders where report_id in (${ids})`;
+  await sql`delete from intake.receipts where report_id in (${ids})`;
+  await sql`delete from intake.comments where report_id in (${ids})`;
+  await sql`delete from intake.bands where report_id in (${ids})`;
+  await sql`delete from public.reports where company in ${sql(COMPANIES)}`;
+  await sql`delete from public.company_snapshots where company in ${sql(COMPANIES)}`;
+  for (const table of ['day_stats', 'day_weights', 'day_counts', 'dirty', 'worked']) {
+    await sql`delete from ${sql(`intake.${table}`)} where company in ${sql(COMPANIES)}`;
+  }
+}
+
+before(async () => {
+  await fetch(INTAKE).catch(() => { throw new Error(`No intake Worker at ${INTAKE}. Run pnpm workers:dev`); });
+  for (const slug of COMPANIES) {
+    await sql`insert into public.companies (slug, name, industry) values (${slug}, ${slug}, 'airline')
+      on conflict (slug) do nothing`;
+  }
+  await clean();
+});
+after(async () => {
+  await clean();
+  await sql`delete from public.companies where slug in ${sql(COMPANIES)}`;
+  await sql.end();
 });
 
-test('one person counts once per company in 30 days, however the address is spelled', async () => {
-  const name = `one${RUN.replace('-', '')}`;
-  const comment = `${MARK} repeat`;
-  assert.equal((await send(report({ comment }), { email: `${name}@gmail.com` })).status, 'received');
-  const alias = `${name.slice(0, 4)}.${name.slice(4)}+x@googlemail.com`;
-  assert.equal((await send(report({ comment }), { email: alias })).status, 'repeat');
-  assert.deepEqual(await statuses(comment), ['pending', 'rejected']);
-  assert.equal((await send(report({ company: 'delta', comment: `${MARK} other company` }), { email: alias })).status, 'received');
-  // The fourth in a day looks accepted, but no email goes out.
-  assert.equal(await submit(report(), { email: `${name}@gmail.com` }), 202);
-  assert.equal((await links(`${name}@gmail.com`)).length, 1);
+test('a clean report publishes itself after scoring, and keeps private things private', async () => {
+  const comment = 'Waited a while, then call 415 555 0134 worked';
+  const row = await send({ comment });
+  assert.deepEqual([row.status, row.comment_public], ['pending', 'Waited a while, then call [number] worked']);
+  assert.equal((await db<unknown[]>(`reports?id=eq.${row.id}&select=id`)).length, 0);
+  await score();
+  const [shown] = await db<Row[]>(`reports?id=eq.${row.id}&select=id,comment_public`);
+  assert.equal(shown.comment_public, 'Waited a while, then call [number] worked');
+  const [{ comment: written }] = await sql`select comment from intake.comments where report_id = ${row.id}`;
+  assert.equal(written, comment);
+  assert.equal((await rowOf(row.id)).consent_model, true);
 });
 
-test('no bot test, wrong site or bad email: nothing gets in', async () => {
-  const comment = `${MARK} refused`;
-  assert.equal(await submit(report({ comment }), { token: '' }), 403);
-  assert.equal(await submit(report({ comment }), { origin: 'https://example.com' }), 403);
-  for (const email of ['', 'no-at', 'a@b', 'a@b.com,c@d.com', 'a b@c.com', 'a@b.com\nBcc: c@d.com']) assert.equal(await submit(report({ comment }), { email }), 400, email);
-  assert.deepEqual(await statuses(comment), []);
+test('a comment that may name someone is held while the rest of the report publishes', async () => {
+  const row = await send({ comment: 'My name is Jordan and nobody helped' });
+  await score();
+  const after = await rowOf(row.id);
+  assert.deepEqual([after.status, after.comment_state, after.comment_public], ['published', 'held', null]);
+  await rpc('moderate', { ids: [row.id], action: null, comments: 'drop' }, true);
+  assert.equal((await rowOf(row.id)).comment_state, 'removed');
 });
 
-test('the public cannot write tables, moderate, take snapshots or read the review trail', async () => {
-  const denied = (error: { status?: number }) => { assert.ok([401, 403, 404].includes(error.status!), String(error.status)); return true; };
-  const direct = { report: report(), sender: { person: 'x', address: 'x', token_hash: 'x' } };
-  await assert.rejects(db('rpc/receive_report', { method: 'POST', body: direct }), denied);
-  await assert.rejects(db('rpc/submit_report', { method: 'POST', body: { report: report() } }), denied);
-  await assert.rejects(db('rpc/review_queue', { method: 'POST', body: {} }), denied);
-  await assert.rejects(db('reports', { method: 'POST', body: report() }), denied);
-  await assert.rejects(db(mine, { method: 'PATCH', body: { status: 'published' } }), denied);
-  await assert.rejects(db(mine, { method: 'DELETE' }), denied);
-  await assert.rejects(db('rpc/take_snapshot', { method: 'POST', body: { facts: [] } }), denied);
-  await assert.rejects(db('report_features?select=id'), denied);
-  await assert.rejects(db('reports?select=status,created_at'), denied);
-  await assert.rejects(db('companies', { method: 'POST', body: { slug: 'x', name: 'x', industry: 'airline' } }), denied);
+test('sending twice stores once, whether the form or the queue repeats', async () => {
+  const id = randomUUID();
+  const deleteCode = secret();
+  await send({}, { id, deleteCode });
+  assert.equal(await submit(report(), { id, deleteCode }), 202);
+  const redelivered = item();
+  await ingest([redelivered]);
+  await ingest([redelivered, redelivered]);
+  await sleep(2000);
+  const [{ n }] = await sql`select count(*)::integer as n from public.reports where id in ${sql([id, redelivered.id])}`;
+  assert.equal(n, 2);
 });
 
-test('bad input is refused', async () => {
+test('one bad row does not sink its batch', async () => {
+  const items = [item(), item({ company: 'nope' }), item({ rating_overall: 9 }), item({ contacted_on: daysAgo(400) }), item()];
+  await ingest(items);
+  const stored = await sql`select id from public.reports where id in ${sql(items.map((i) => i.id))}`;
+  assert.deepEqual(stored.map((r) => r.id).sort(), [items[0].id, items[4].id].sort());
+  const [{ n }] = await sql`select count(*)::integer as n from intake.rejects where id in ${sql(items.map((i) => i.id))}`;
+  assert.equal(n, 3);
+});
+
+test('no bot test, wrong site or bad input: nothing gets in', async () => {
+  assert.equal(await submit(report(), { token: '' }), 403);
+  assert.equal(await submit(report(), { origin: 'https://example.com' }), 403);
+  assert.equal(await submit(report(), { consent: { version: 1, publish: false, model: false, commercial: false } }), 400);
   for (const over of [
-    { company: 'nope' }, { rating_overall: 6 }, { rating_overall: null }, { channel: 'fax' }, { contacts: 0 },
-    { contacted_on: daysAgo(400) }, { contacted_on: daysAgo(-5) }, { contacted_hour: 24 }, { cost_usd: -1 },
-    { reached_human: null }, { ai_share: 'lots' }, { comment: 'x'.repeat(601) }, { comment: 'x'.repeat(7000) },
-  ]) assert.equal(await submit(report(over)), 400, JSON.stringify(over).slice(0, 60));
+    { company: 'No Such!' }, { rating_overall: 6 }, { rating_overall: null }, { channel: 'fax' }, { contacts: 0 },
+    { contacted_on: '2026-02-30' }, { contacted_hour: 24 }, { cost_usd: -1 }, { reached_human: null }, { ai_share: 'lots' }, { comment: 'x'.repeat(601) },
+  ]) assert.equal(await submit(report(over), { address: address() }), 400, JSON.stringify(over).slice(0, 60));
   assert.equal(await submit(null), 400);
 });
 
-test('fields that do not apply are cleared', async () => {
-  await submit(report({ reached_human: false, ai_share: 0, comment: `${MARK} cleared` }));
-  const [row] = await db<Record<string, unknown>[]>(`reports?comment=eq.${encodeURIComponent(`${MARK} cleared`)}`, { secret: true });
-  for (const field of ['minutes_to_human', 'reached_by', 'rating_people', 'rating_automation']) assert.equal(row[field], null, field);
-});
-
 test('a filled hidden field looks accepted but stores nothing', async () => {
-  assert.equal(await submit(report({ comment: `${MARK} bot` }), { website: 'http://spam.example' }), 202);
-  assert.deepEqual(await statuses(`${MARK} bot`), []);
+  const id = randomUUID();
+  assert.equal(await submit(report(), { id, website: 'http://spam.example' }), 202);
+  await sleep(2000);
+  assert.equal(await rowOf(id), undefined);
 });
 
-test('one address can send five reports an hour, even all at once', async () => {
-  const results = await Promise.all(Array.from({ length: 8 }, () => submit(report(), { address: `flood-${RUN}` })));
-  assert.deepEqual(results.sort(), [202, 202, 202, 202, 202, 429, 429, 429]);
+test('one network is limited at the edge each minute and in the database each hour', async () => {
+  const net = `2001:db8:${(process.pid % 65536).toString(16)}:${(Date.now() % 65536).toString(16)}`;
+  const results = await Promise.all(Array.from({ length: 14 }, (_, i) => submit(report({ company: B }), { address: `${net}::${i + 1}` })));
+  assert.equal(results.filter((s) => s === 202).length, 10, results.join(' '));
+  assert.equal(results.filter((s) => s === 429).length, 4);
+
+  const from = address();
+  const many = Array.from({ length: 35 }, () => item({ company: B }, { address: from }));
+  await ingest(many);
+  const [{ n }] = await sql`select count(*)::integer as n from public.reports where id in ${sql(many.map((i) => i.id))}`;
+  assert.equal(n, 30);
 });
 
-const pending = (over: Record<string, unknown>) => report({ status: 'pending', received_on: today, ...over });
+test('the reporter can delete with the receipt code', async () => {
+  const deleteCode = secret();
+  const row = await send({ comment: 'please remove me later on' }, { deleteCode });
+  await score();
+  const code = `${today.replaceAll('-', '')}-${deleteCode}`;
+  await assert.rejects(rpc('delete_report', { code: `20000101-${deleteCode}` }), status(404));
+  assert.equal(await rpc('delete_report', { code }), 'deleted');
+  assert.equal(await rowOf(row.id), undefined);
+  for (const table of ['comments', 'bands', 'senders', 'receipts']) {
+    assert.equal((await sql`select 1 from ${sql(`intake.${table}`)} where report_id = ${row.id}`).length, 0, table);
+  }
+  assert.equal((await sql`select 1 from intake.deletions where report_id = ${row.id}`).length, 1);
+  for (const wrong of [code, deleteCode, `20261399-${deleteCode}`]) await assert.rejects(rpc('delete_report', { code: wrong }), status(404), wrong);
+});
+
+test('the public cannot write, moderate, run jobs or read private columns', async () => {
+  const denied = (error: { status?: number }) => { assert.ok([401, 403, 404].includes(error.status!), String(error.status)); return true; };
+  for (const [name, body] of [
+    ['ingest_batch', { items: [] }], ['archive_lot', {}], ['late_deletions', {}], ['late_deletions_done', { day: today, hashes: [], gone: [] }], ['score_reports', {}], ['refresh_stats', {}], ['maintain', {}],
+    ['live_figures', {}], ['review_queue', {}], ['review_summary', {}], ['moderate', { ids: [], action: 'publish' }], ['take_snapshot', { facts: [] }],
+  ] as const) await assert.rejects(rpc(name, body), denied, name);
+  await assert.rejects(db('reports', { method: 'POST', body: { company: A } }), denied);
+  await assert.rejects(db(`reports?company=eq.${A}`, { method: 'PATCH', body: { status: 'published' } }), denied);
+  await assert.rejects(db(`reports?company=eq.${A}`, { method: 'DELETE' }), denied);
+  await assert.rejects(db('report_features?select=id'), denied);
+  for (const column of ['status', 'created_at', 'flags', 'comment_hash', 'consent_model']) await assert.rejects(db(`reports?select=${column}`), denied, column);
+});
+
+const flagsOf = async (id: string) => (await rowOf(id)).flags as string[];
 const best = { rating_overall: 5, rating_access: 5, rating_speed: 5, rating_resolution: 5, rating_people: 5, rating_automation: 5 };
 
-test('review flags: burst, copied comment, shared network, extreme scores, disposable email', async () => {
+test('flags: shared network, extreme scores, mismatch, wait', async () => {
   await clean();
-  await insert([pending({ comment: `${MARK} quiet` })]);
-  assert.deepEqual(await flagsOf(`${MARK} quiet`), []);
-  await insert([1, 2, 3].map((i) => pending({ ...best, comment: `${MARK} best ${i}` })));
-  assert.deepEqual(await flagsOf(`${MARK} best 1`), ['identical extreme scores']);
-  await insert([pending({ comment: `${MARK} 5` }), pending({ comment: `${MARK} 6` })]);
-  assert.ok((await flagsOf(`${MARK} quiet`)).includes('burst'), 'six in a day flags all six');
+  const quiet = await send();
+  const odd = await send({ rating_access: 1, rating_speed: 1, rating_resolution: 2 });
+  const slow = await send({ minutes_to_human: 1440 });
+  await score();
+  assert.deepEqual([(await rowOf(quiet.id)).status, await flagsOf(quiet.id)], ['published', []]);
+  assert.deepEqual(await flagsOf(odd.id), ['scores do not match']);
+  assert.deepEqual([(await rowOf(slow.id)).status, await flagsOf(slow.id)], ['published', ['unusual wait']]);
 
   await clean();
-  const praise = `${MARK} the agent was wonderful and fixed everything`;
-  await send(report({ comment: `${praise} fast` }));
-  await send(report({ company: 'chase', comment: `${praise} quickly` }));
-  assert.deepEqual(await flagsOf(`${praise} fast`), ['copied comment'], 'the first one too');
-  // Rejecting one does not clear the next.
-  await db(`${mine}&status=eq.pending`, { method: 'PATCH', body: { status: 'rejected' }, secret: true });
-  await send(report({ company: 'delta', comment: `${praise} today` }));
-  assert.deepEqual(await flagsOf(`${praise} today`), ['copied comment']);
-  await clean();
-
-  for (const i of [1, 2, 3]) await send(report({ comment: `${MARK} net ${i}` }), { address: `office-${RUN}`, email: i === 3 ? `x${RUN}@mail.0-mail.com` : undefined });
-  assert.deepEqual(await flagsOf(`${MARK} net 1`), ['shared network']);
-  assert.deepEqual(await flagsOf(`${MARK} net 3`), ['shared network', 'disposable email']);
+  const office = address();
+  const shared = [await send({}, { address: office }), await send({}, { address: office }), await send({}, { address: office })];
+  const extreme = [await send(best), await send(best), await send(best)];
+  await score();
+  assert.deepEqual(await flagsOf(shared[0].id), ['shared network']);
+  assert.deepEqual(await flagsOf(extreme[0].id), ['identical extreme scores']);
 });
 
-test('review flags: staff email, one private domain, earlier rejected report', async () => {
+test('flags: copied comments, and a burst far above the usual day', async () => {
   await clean();
-  await send(report({ comment: `${MARK} staff` }), { email: `s${RUN}@mail.delta.com` });
-  assert.deepEqual(await flagsOf(`${MARK} staff`), ['listed company email']);
-  for (const i of [1, 2, 3]) await send(report({ comment: `${MARK} own ${i}` }), { email: `p${i}@d${RUN}.net` });
-  assert.deepEqual(await flagsOf(`${MARK} own 1`), ['shared email domain']);
-  for (const i of [1, 2, 3]) await send(report({ comment: `${MARK} big ${i}` }), { email: `p${i}-${RUN}@outlook.com` });
-  assert.deepEqual((await flagsOf(`${MARK} big 1`)).filter((f) => f !== 'burst'), []);
+  const praise = 'the agent was wonderful and fixed everything for me very';
+  const first = await send({ comment: `${praise} fast` });
+  await score();
+  const copy = await send({ company: C, comment: `${praise} quickly` });
+  await score();
+  assert.equal((await rowOf(first.id)).status, 'published', 'an earlier report is not unpublished by a later copy');
+  assert.deepEqual(await flagsOf(copy.id), ['copied comment']);
 
-  const email = person();
-  await send(report({ company: 'delta', comment: `${MARK} fake` }), { email });
-  await db(`reports?comment=eq.${encodeURIComponent(`${MARK} fake`)}`, { method: 'PATCH', body: { status: 'rejected' }, secret: true });
-  await send(report({ company: 'chase', comment: `${MARK} again` }), { email });
-  assert.deepEqual(await flagsOf(`${MARK} again`), ['earlier report rejected']);
-});
-
-test('one IPv6 network counts as one address', async () => {
-  const net = `2001:db8:${(process.pid % 65536).toString(16)}:${(Date.now() % 65536).toString(16)}`;
-  const from = (address: string) => submit(report(), { address });
-  assert.deepEqual(await Promise.all([1, 2, 3, 4, 5].map((i) => from(`${net}:${i}:2:3:4`))), [202, 202, 202, 202, 202]);
-  assert.equal(await from(`${net}::9`), 429);
-  assert.equal(await from(`2001:db8:ffff:${(Date.now() % 65536).toString(16)}::9`), 202);
-});
-
-test('hidden characters are removed from comments', async () => {
-  await submit(report({ comment: `${MARK} a\u001b[2K\u200b\u202eb\u0007c` }));
-  assert.deepEqual(await statuses(`${MARK} a [2K b c`), ['unconfirmed']);
-});
-
-test('review flags: slow campaign, unmatched scores, unusual wait; rejecting some keeps the rest flagged', async () => {
   await clean();
-  await insert(Array.from({ length: 20 }, (_, i) => pending({ received_on: daysAgo(i % 5), comment: `${MARK} slow ${i}` })));
-  assert.deepEqual(await flagsOf(`${MARK} slow 0`), ['rising volume']);
-  await db(`reports?comment=like.${MARK}%20slow%201*`, { method: 'PATCH', body: { status: 'rejected' }, secret: true });
-  assert.deepEqual(await flagsOf(`${MARK} slow 0`), ['rising volume']);
+  const wave = Array.from({ length: 60 }, (_, i) => item({ rating_overall: 2 + (i % 3) }));
+  await ingest(wave);
+  await score();
+  const [{ n }] = await sql`select count(*)::integer as n from public.reports where company = ${A} and status = 'held' and 'burst' = any(flags)`;
+  assert.equal(n, 60);
+  const summary = await rpc<{ clusters: Row[] }>('review_summary', {}, true);
+  assert.equal(summary.clusters.find((c) => c.company === A && c.flag === 'burst')!.held, 60);
+});
+
+/** Both sides of the same sum: the database rollups and the site's own code. */
+async function compare(rows: Row[]) {
   await clean();
-  await insert([
-    pending({ comment: `${MARK} odd`, rating_access: 1, rating_speed: 1, rating_resolution: 2 }),
-    pending({ comment: `${MARK} wait`, minutes_to_human: 1440 }),
-  ]);
-  assert.deepEqual(await flagsOf(`${MARK} odd`), ['scores do not match']);
-  assert.deepEqual(await flagsOf(`${MARK} wait`), ['unusual wait']);
-});
-
-test('a stranger can delete a report sent in their name and gets no more mail', async () => {
-  const email = person();
-  const comment = `${MARK} stranger`;
-  assert.equal(await submit(report({ comment }), { email }), 202);
-  const [token] = await links(email);
-  await db('rpc/decline_report', { method: 'POST', body: { token } });
-  assert.deepEqual(await statuses(comment), []);
-  await assert.rejects(confirm(token), status(404));
-  assert.equal(await submit(report({ comment }), { email }), 202);
-  assert.equal((await links(email)).length, 1);
-  assert.deepEqual(await statuses(comment), []);
-});
-
-test('Proton and Fastmail variations are one person, alias services are flagged', async () => {
-  const name = `v${RUN.replace('-', '')}`;
-  assert.equal((await send(report(), { email: `${name}@proton.me` })).status, 'received');
-  assert.equal((await send(report(), { email: `${name.slice(0, 3)}-${name.slice(3)}@pm.me` })).status, 'repeat');
-  assert.equal((await send(report(), { email: `${name}@fastmail.com` })).status, 'received');
-  assert.equal((await send(report(), { email: `any@${name}.fastmail.com` })).status, 'repeat');
-  await send(report({ company: 'delta', comment: `${MARK} alias` }), { email: `${name}@duck.com` });
-  assert.deepEqual(await flagsOf(`${MARK} alias`), ['alias email']);
-});
-
-test('the review list stays quick with 600 long comments', async () => {
-  await clean();
-  const words = 'agent refund flight card bill phone hold transfer supervisor account screen system ticket credit store repair signal bag seat line'.split(' ');
-  const long = () => `${MARK} ${Array.from({ length: 85 }, () => words[Math.floor(Math.random() * words.length)]).join(' ')}`.slice(0, 600);
-  await insert(Array.from({ length: 600 }, (_, i) => pending({ comment: long(), received_on: daysAgo(i % 60) })));
-  let start = Date.now();
-  assert.equal((await queue()).length, 100);
-  assert.ok(Date.now() - start < 2000, `list took ${Date.now() - start} ms`);
-  start = Date.now();
-  await send(report({ company: 'delta', comment: long() }));
-  assert.ok(Date.now() - start < 3000, `confirming took ${Date.now() - start} ms`);
-  await clean();
-});
-
-test('rejecting a published report corrects the days it had changed', async () => {
-  await compare(mixed(12));
-  const facts = { company: COMPANY, scoring_version: 1, availability: 50, automation_first: null, staffed_hours: null };
-  await db('company_snapshots', { method: 'POST', body: { ...facts, day: daysAgo(1), reports: 11, quality: 5 }, secret: true });
-  try {
-    await db(`${mine}&rating_overall=eq.1`, { method: 'PATCH', body: { status: 'rejected' }, secret: true });
-    const [past] = await db<Record<string, number | null>[]>(`company_snapshots?company=eq.${COMPANY}&day=eq.${daysAgo(1)}`);
-    assert.equal(past.quality, null);
-    assert.ok(past.reports! < 11);
-    assert.equal(past.availability, 50);
-  } finally {
-    await db(`company_snapshots?company=eq.${COMPANY}&day=eq.${daysAgo(1)}`, { method: 'DELETE', secret: true });
-  }
-});
-
-/** Both sides of the same sum: the database snapshot and the site's own code. */
-async function compare(rows: Record<string, unknown>[]) {
-  await clean();
-  await insert(rows.map((r, i) => ({ status: 'published', received_on: r.contacted_on, ...r, comment: `${MARK} ${i}` })));
-  await retake();
-  const [s] = await db<Record<string, number>[]>(`company_snapshots?company=eq.${COMPANY}&day=eq.${today}`);
+  await insert(rows);
+  await refresh();
+  const [s] = await sql<Row[]>`
+    select reports, wait_minutes::float8 as "waitMinutes", round(quality, 2)::float8 as quality, round(agent_share, 1)::float8 as "agentShare",
+      round(agent_rate, 1)::float8 as "agentRate", round(resolved_rate, 1)::float8 as "resolvedRate"
+    from intake.window_stats(${A}, ${today})`;
   const site = windowStats(rows.map((r) => ({
-    date: r.contacted_on, receivedOn: r.received_on ?? r.contacted_on, aiShare: r.ai_share, reachedHuman: r.reached_human, outcome: r.outcome,
-    minutesToHuman: r.reached_human ? r.minutes_to_human : null, ratings: { overall: r.rating_overall },
+    date: r.contacted_on, receivedOn: r.received_on ?? r.contacted_on, aiShare: r.ai_share, reachedHuman: r.reached_human,
+    outcome: r.outcome, minutesToHuman: r.reached_human ? r.minutes_to_human : null, ratings: { overall: r.rating_overall },
   }) as unknown as Report), today);
-  assert.deepEqual({ reports: s.reports, waitMinutes: s.wait_minutes, quality: s.quality, agentShare: s.agent_share, agentRate: s.agent_rate, resolvedRate: s.resolved_rate }, site);
+  assert.deepEqual({ ...s }, site);
   return site;
 }
-const mixed = (n: number, over: (i: number) => Record<string, unknown> = () => ({})) => Array.from({ length: n }, (_, i) =>
+const mixed = (n: number, over: (i: number) => Row = () => ({})) => Array.from({ length: n }, (_, i): Row =>
   report({
     contacted_on: daysAgo(i % 7), minutes_to_human: (i * 7) % 31, ai_share: 5 + ((i * 35) % 95), rating_overall: 1 + (i % 5),
     outcome: ['resolved', 'partial', 'unresolved'][i % 3], ...(i % 6 === 5 ? { reached_human: false, minutes_to_human: null, reached_by: null, rating_people: null } : {}), ...over(i),
   }));
 
-test('no figures below ten counted reports', async () => {
-  const nine = await compare([...mixed(9), report({ contacted_on: daysAgo(30), rating_overall: 1 })]);
+test('no figures below ten reports on seven days', async () => {
+  const nine = await compare([...mixed(9), ...mixed(1, () => ({ contacted_on: daysAgo(30) }))]);
   assert.equal(nine.reports, 9);
   assert.equal(nine.quality, null);
   assert.notEqual((await compare(mixed(10))).quality, null);
   assert.equal((await compare(mixed(12, (i) => ({ contacted_on: daysAgo(i % 6) })))).quality, null, 'six different days');
-  // Forty on one day weigh as five, so they cannot make a score alone.
-  assert.equal((await compare(mixed(40, () => ({ contacted_on: today })))).quality, null);
+  assert.equal((await compare(mixed(40, () => ({ contacted_on: today })))).quality, null, 'one day');
 });
 
 test('one busy day cannot decide a score, and the database and the site agree', async () => {
   const honest = mixed(12, () => ({ rating_overall: 2 }));
-  const flood = mixed(50, () => ({ rating_overall: 5, contacted_on: daysAgo(3), received_on: daysAgo(10), minutes_to_human: 0, reached_human: true, reached_by: 'asked' }));
+  const flood = mixed(50, () => ({ rating_overall: 5, contacted_on: daysAgo(3), received_on: daysAgo(10), minutes_to_human: 0, reached_human: true, reached_by: 'asked', rating_people: 5 }));
   const { quality } = await compare([...honest, ...flood]);
-  assert.ok(quality! < 3, `12 reports of 2 and a flood of 50 fives gave ${quality}`); // unweighted: 4.4
-  await compare(mixed(37, (i) => ({ contacted_on: daysAgo((i % 5) + (i % 8)), received_on: daysAgo(i % 8) })));
+  assert.ok(quality! < 3, `12 reports of 2 and a flood of 50 fives gave ${quality}`);
+  // A company that is usually busy can have a heavier day.
+  await compare([
+    ...mixed(280, (i) => ({ contacted_on: daysAgo(i % 28), rating_overall: 1 + (i % 4) })),
+    ...mixed(90, () => ({ contacted_on: today, rating_overall: 5 })),
+  ]);
+});
 
-  // The modeling view must not use a snapshot from the day of the contact or later.
-  const features = await db<Record<string, unknown>[]>(`report_features?company=eq.${COMPANY}`, { secret: true });
-  assert.equal(features.length, 37);
+test('rejecting a published report corrects the days it had changed', async () => {
+  await compare(mixed(12));
+  await sql`insert into public.company_snapshots (company, day, scoring_version, availability, reports, quality) values (${A}, ${daysAgo(1)}, 2, 50, 11, 5)`;
+  const [{ id }] = await sql`select id from public.reports where company = ${A} and received_on = ${daysAgo(1)} limit 1`;
+  await rpc('moderate', { ids: [id], action: 'reject' }, true);
+  await refresh();
+  const [past] = await sql<Row[]>`select quality, reports, availability from public.company_snapshots where company = ${A} and day = ${daysAgo(1)}`;
+  assert.equal(past.quality, null);
+  assert.ok(past.reports < 11);
+  assert.equal(past.availability, 50);
+});
+
+test('the modeling view never uses a snapshot from the day of the contact or later', async () => {
+  const features = await db<Row[]>(`report_features?company=eq.${A}`, { secret: true });
+  assert.ok(features.length > 0);
   assert.ok(features.every((f) => f.prior_day === null || String(f.prior_day) < String(f.contacted_on)));
+  assert.ok(DB_URL);
+});
+
+test('reports older than 90 days move to the archive, figures stay, and the delete code still works', async () => {
+  const cron = () => fetch(`${JOBS}/__scheduled?cron=*+*+*+*+*`).catch(() => { throw new Error(`No jobs Worker at ${JOBS}. Run pnpm workers:jobs`); });
+  await clean();
+  const day = daysAgo(100);
+  const codes = [secret(), secret()];
+  const old = await Promise.all(codes.map(async (c, i) => item(
+    { company: B, contacted_on: day, ...(i ? { comment: 'My name is Jordan and nobody helped', comment_state: 'held' } : {}) },
+    { created_at: `${day}T12:00:00.000Z`, delete_hash: createHash('sha256').update(c).digest('hex') },
+  )));
+  await ingest(old);
+  // As it stood when the reports were new: summed then, and not again.
+  await sql`update public.reports set status = 'published', scored_at = now() where id in ${sql(old.map((i) => i.id))}`;
+  await sql`delete from intake.dirty where company = ${B}`;
+  await sql`insert into intake.day_stats values (${B}, ${day}, ${day}, 2, 2, 8, 60, 2, 2, 2, '{"12": 2}')`;
+  try {
+    await cron();
+    await until(async () => !(await rowOf(old[0].id)), 'report archived');
+    assert.ok(await rowOf(old[1].id), 'a comment waiting for a decision keeps its report');
+    for (const table of ['senders', 'receipts']) assert.equal((await sql`select 1 from ${sql(`intake.${table}`)} where report_id = ${old[0].id}`).length, 0, table);
+    await refresh();
+    assert.equal((await sql`select n from intake.day_stats where company = ${B}`)[0].n, 2);
+    assert.equal((await sql`select reports from export.archived where day = ${day}`)[0].reports, 1);
+
+    const late = `${day.replaceAll('-', '')}-${codes[0]}`;
+    assert.equal(await rpc('delete_report', { code: late }), 'scheduled');
+    await cron();
+    await until(async () => (await sql`select 1 from intake.deletions where report_id = ${old[0].id}`).length, 'archived report found and removed');
+    const [release] = await sql`select first_release, last_release from export.rows where report_id = ${old[0].id}`;
+    assert.ok(release, 'the releases that may hold it are known');
+    assert.equal((await sql`select 1 from intake.late_deletions`).length, 0);
+    assert.equal(await rpc('delete_report', { code: `${day.replaceAll('-', '')}-${codes[1]}` }), 'deleted');
+  } finally {
+    await sql`delete from export.archived where day = ${day}`;
+    await sql`delete from export.rows where report_id = ${old[0].id}`;
+    await sql`delete from intake.deletions where report_id in ${sql(old.map((i) => i.id))}`;
+  }
 });

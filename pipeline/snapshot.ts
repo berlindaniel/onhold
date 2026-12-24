@@ -8,7 +8,6 @@
 import { CompanyFile } from './schema.ts';
 import { companySlugs, parseArgs, paths, readJson } from './lib/io.ts';
 import { DB_URL, db } from './lib/db.ts';
-import { STAFF_DOMAINS } from './lib/staff-domains.ts';
 import { SCORING_VERSION, frontDoor, reach } from '../src/lib/scoring.ts';
 import { staffedHoursPerWeek } from '../src/lib/hours.ts';
 
@@ -20,7 +19,6 @@ const facts = companySlugs().map((slug) => {
     company: slug,
     name: company.shortName,
     industry: company.industry,
-    staff_domains: STAFF_DOMAINS[slug] ?? [],
     scoring_version: SCORING_VERSION,
     availability: reach(company).score,
     automation_first: frontDoor(company).index,

@@ -1,0 +1,48 @@
+name: Crawl history
+
+# Reads the pages whose turn it is (contact pages daily, the rest weekly), keeps what was found in the database and
+# records each version of the company files. Changes nothing in the repository: refresh-data.yml still opens the
+# pull request. Does nothing until the CRAWL_ENABLED repository variable is set to true.
+on:
+  schedule:
+    - cron: '11 7 * * *'
+  push:
+    branches: [main]
+    paths: ['data/companies/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: crawl
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    if: vars.CRAWL_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      # One database row per page, so the parts can run side by side. Raise both numbers as companies are added.
+      matrix:
+        shard: [1, 2]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Load the company files
+        if: matrix.shard == 1
+        env:
+          DATABASE_URL: ${{ secrets.CRAWL_DATABASE_URL }}
+        run: node pipeline/load-facts.ts
+      - name: Read the pages that are due
+        env:
+          DATABASE_URL: ${{ secrets.CRAWL_DATABASE_URL }}
+          COLLECTOR_USER_AGENT: ${{ vars.COLLECTOR_USER_AGENT }}
+        run: |
+          if [ -z "$COLLECTOR_USER_AGENT" ]; then unset COLLECTOR_USER_AGENT; fi
+          node pipeline/collect.ts --db --due --shard ${{ matrix.shard }}/2

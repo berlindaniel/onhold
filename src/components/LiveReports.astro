@@ -1,0 +1,103 @@
+---
+/**
+ * Figures and reports newer than the last build, read from the jobs Worker in the browser. Stays hidden without a
+ * backend, when the file cannot be read, or when there is nothing yet: the built page is complete without it.
+ */
+import { CHANNEL, OUTCOME, REQUEST } from '../lib/labels.ts';
+import { LIVE_URL } from '../lib/backend.ts';
+import { MIN_SCORE_N } from '../lib/scoring.ts';
+import { REACHED_BY } from '../../pipeline/schema.ts';
+interface Props { slug: string }
+const { slug } = Astro.props;
+---
+{LIVE_URL && (
+  <div class="live panel" data-live={`${LIVE_URL}/v1/companies/${slug}.json`} data-labels={JSON.stringify({ request: REQUEST, channel: CHANNEL, outcome: OUTCOME, reached: Object.fromEntries(REACHED_BY.map((r) => [r.id, r.label])) })} data-minimum={MIN_SCORE_N} hidden>
+    <h3>Last 30 days</h3>
+    <dl class="spec">
+      <div><dt>Published reports</dt><dd class="num" data-figure="reports"></dd></div>
+      <div><dt>Median wait for human</dt><dd class="num" data-figure="wait_minutes" data-unit=" min"></dd></div>
+      <div><dt>Quality</dt><dd class="num" data-figure="quality" data-unit=" / 5" data-digits="1"></dd></div>
+      <div><dt>Resolved</dt><dd class="num" data-figure="resolved_rate" data-unit="%"></dd></div>
+    </dl>
+    <div data-worked hidden>
+      <h3>What reporters say worked</h3>
+      <p class="live__note">From reports in the last 90 days. Not checked against company sources.</p>
+      <ul class="live__list" data-worked-list></ul>
+    </div>
+    <h3>Latest reports</h3>
+    <ul class="live__list" data-recent></ul>
+  </div>
+)}
+
+<script>
+  interface Live {
+    worked: { request: string; channel: string; reached_by: string | null; reports: number; resolved_rate: number; wait_minutes: number | null }[];
+    window: Record<string, number | null>;
+    recent: { contacted_on: string; request: string; channel: string; outcome: string; rating_overall: number; comment: string | null }[];
+  }
+  for (const root of document.querySelectorAll<HTMLElement>('[data-live]')) {
+    const labels = JSON.parse(root.dataset.labels!) as Record<'request' | 'channel' | 'outcome' | 'reached', Record<string, string>>;
+    void fetch(root.dataset.live!, { signal: AbortSignal.timeout(8000) })
+      .then((response) => (response.ok ? (response.json() as Promise<Live>) : null))
+      .then((live) => {
+        if (!live?.recent.length) return;
+        for (const el of root.querySelectorAll<HTMLElement>('[data-figure]')) {
+          const value = live.window[el.dataset.figure!];
+          el.textContent = value === null || value === undefined
+            ? `Below ${root.dataset.minimum} reports`
+            : `${value.toFixed(Number(el.dataset.digits ?? 0))}${el.dataset.unit ?? ''}`;
+        }
+        // Report text is written by strangers: set as text, never as markup.
+        root.querySelector('[data-recent]')!.replaceChildren(...live.recent.slice(0, 10).map((r) => {
+          const item = document.createElement('li');
+          const head = document.createElement('span');
+          head.textContent = [r.contacted_on, labels.request[r.request], labels.channel[r.channel], labels.outcome[r.outcome], `${r.rating_overall} / 5`].join(' · ');
+          item.append(head);
+          if (r.comment) {
+            const text = document.createElement('p');
+            text.textContent = r.comment;
+            item.append(text);
+          }
+          return item;
+        }));
+        const worked = live.worked.filter((w) => w.reached_by).slice(0, 6);
+        root.querySelector('[data-worked-list]')!.replaceChildren(...worked.map((w) => {
+          const item = document.createElement('li');
+          item.textContent = [labels.request[w.request], labels.channel[w.channel], labels.reached[w.reached_by!], `${w.resolved_rate}% resolved`, `${w.reports} reports`,
+            w.wait_minutes === null ? null : `${w.wait_minutes} min median wait`].filter(Boolean).join(' · ');
+          return item;
+        }));
+        root.querySelector<HTMLElement>('[data-worked]')!.hidden = !worked.length;
+        root.hidden = false;
+      })
+      .catch(() => {});
+  }
+</script>
+
+<style>
+  .live {
+    display: grid;
+    gap: var(--s-4);
+    margin-top: var(--s-5);
+    padding: var(--s-5) var(--s-6);
+  }
+  .live[hidden] {
+    display: none;
+  }
+  .live__note {
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+  .live__list {
+    display: grid;
+    gap: var(--s-3);
+    padding: 0;
+    list-style: none;
+    font-size: var(--t-small);
+    overflow-wrap: anywhere;
+  }
+  .live__list :global(li + li) {
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line);
+  }
+</style>

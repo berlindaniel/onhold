@@ -14,7 +14,7 @@ import { RATING_DIMENSIONS, REACHED_BY, type CompanyFile, type FrontDoor, type R
 import { staffedHoursPerWeek } from './hours.ts';
 
 /** Raise this when a scoring rule changes. Daily snapshots store it, so a jump can be told from a real change. */
-export const SCORING_VERSION = 1;
+export const SCORING_VERSION = 2;
 
 export type CheckStatus = 'met' | 'partial' | 'unmet' | 'unconfirmed';
 
@@ -200,20 +200,30 @@ function quantile(sorted: number[], q: number): number {
 export const MIN_SCORE_N = 10;
 /** ...and they must have come in on this many different days, so that a short campaign cannot make a score. */
 export const MIN_SCORE_DAYS = 7;
-/** This many reports about one company count in full per day. More than that share the same total weight. */
+/** One company's day can always weigh this much... */
 export const DAY_CAP = 5;
-
+/** ...and more when the company is usually busier: this many times its median day over the 28 days before. */
+export const DAY_CAP_FACTOR = 3;
 export const receivedOn = (r: Report) => r.receivedOn ?? r.date;
+/** Days on which a report came in. */
 export const reportDays = (reports: Report[]) => new Set(reports.map(receivedOn)).size;
 
-/** Weight of each report, so that one busy day cannot decide a score. Keep in step with intake.window_stats(). */
+/**
+ * Weight of each report, so that one busy day cannot decide a score. `reports` must be every published report of the
+ * company, not a window of them. Keep in step with intake.recompute() in supabase/migrations.
+ */
 export function dayWeights(reports: Report[]): Map<Report, number> {
-  const perDay = new Map<string, number>();
-  for (const r of reports) perDay.set(receivedOn(r), (perDay.get(receivedOn(r)) ?? 0) + 1);
-  return new Map(reports.map((r) => [r, Math.min(1, DAY_CAP / perDay.get(receivedOn(r))!)]));
+  const days = new Map<string, number>();
+  for (const r of reports) days.set(receivedOn(r), (days.get(receivedOn(r)) ?? 0) + 1);
+  const capOf = (day: string) => {
+    const before = Array.from({ length: 28 }, (_, i) => days.get(new Date(Date.parse(day) - (i + 1) * 86_400_000).toISOString().slice(0, 10)) ?? 0).sort((a, b) => a - b);
+    return Math.max(DAY_CAP, (DAY_CAP_FACTOR * (before[13] + before[14])) / 2);
+  };
+  const scale = new Map([...days].map(([day, n]) => [day, Math.min(1, capOf(day) / n)]));
+  return new Map(reports.map((r) => [r, scale.get(receivedOn(r))!]));
 }
 const total = (weights: Iterable<number>) => [...weights].reduce((a, b) => a + b, 0);
-/** Reports that count towards MIN_SCORE_N after the daily cap. */
+/** Weight that counts towards MIN_SCORE_N, after the daily cap. */
 export const countedReports = (reports: Report[]) => Math.floor(total(dayWeights(reports).values()) + 1e-9);
 
 export function weightedMean(items: { value: number; weight: number }[]): number {
@@ -277,9 +287,9 @@ function groupStats<K extends string>(reports: Report[], weights: Map<Report, nu
 }
 
 export function reportStats(reports: Report[]): ReportStats | null {
+  const weights = dayWeights(reports);
   if (!reports.length) return null;
   const n = reports.length;
-  const weights = dayWeights(reports);
   const average = (of: (r: Report) => number) => weightedMean(weigh(reports, weights, of));
   const timed = weigh(reports, weights, (r) => r.minutesToHuman);
   const count = (pred: (r: Report) => boolean) => reports.filter(pred).length;

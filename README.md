@@ -3,7 +3,7 @@
 Customer service index: the availability, speed and quality of customer service at large US companies,
 with a guide for each one to reaching an agent and completing common requests.
 
-**Site:** https://berlindaniel.github.io/onhold/
+**Site:** https://onhold.fyi/
 
 Onhold is a stats-first record of customer support. For each company it shows:
 
@@ -27,7 +27,7 @@ Needs Node 24 or newer and pnpm.
 
 ```sh
 pnpm install
-pnpm dev          # http://localhost:4321/onhold/
+pnpm dev          # http://localhost:4321/
 pnpm build        # static site in dist/
 pnpm check        # type-check the pipeline and site code
 ```
@@ -44,20 +44,18 @@ pnpm sample-reports              # regenerate synthetic sample reports
 pnpm refresh                     # collect + public-record + validate
 ```
 
-## Report backend (local only for now)
+## Backend
 
-Needs Docker. Details in [docs/DATA-PROCESS.md](docs/DATA-PROCESS.md#report-backend).
+Reports go from an intake Worker through a queue into Postgres, and published figures come back as files. The collector
+keeps history in the same database, and an export job builds the data releases. Needs Docker.
 
 ```sh
-pnpm db:start                    # local Supabase: database, API, report function, test mailbox. Writes the local settings files
-pnpm snapshot                    # add companies and record today's figures (add --dry-run to send nothing)
-pnpm dev                         # the report form now submits to the local database
-open http://127.0.0.1:54324      # test mailbox: the confirmation links land here, no real email is sent
-pnpm review-reports              # list confirmed reports; then: publish <id> or reject <id>
-pnpm pull-reports                # copy published reports and snapshots into data/
-pnpm test:backend                # test the running local database
-pnpm db:stop                     # stop it; data is kept
+pnpm db:start && pnpm workers:dev   # then, in other terminals: pnpm workers:jobs, pnpm dev
+pnpm test:backend
+pnpm db:stop
 ```
+
+Design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Operation: [docs/DATA-PROCESS.md](docs/DATA-PROCESS.md#report-backend).
 
 Scripts are TypeScript run directly by Node. No build step.
 
@@ -65,23 +63,26 @@ Scripts are TypeScript run directly by Node. No build step.
 
 ```
 data/           the dataset: one JSON file per company per layer
-pipeline/       collector, extractors, official-dataset adapter, validator, report ingester
+pipeline/       collector, extractors, validator, report review, data releases
   schema.ts     single source of truth for every data file
+shared/         code used by both the site's form and the Workers
 src/            the site (Astro, static output, almost no client JavaScript)
   lib/scoring.ts  every computed number
-supabase/       database schema and local settings
-docs/           the data process and the research checklist
-.github/        deploy, weekly data refresh, report intake
+workers/        report intake, queue consumer, scoring and publishing
+supabase/       database migrations and local settings
+docs/           architecture, data process, research checklist
+.github/        deploy, data refresh, crawl history, report intake
 ```
 
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the parts, how data moves and who can read it.
 - [docs/DATA-PROCESS.md](docs/DATA-PROCESS.md): the repeatable process for collecting and refreshing facts, and adding a company.
 - [docs/RESEARCH-BRIEF.md](docs/RESEARCH-BRIEF.md): the checklist a person or an agent follows to write a company file.
 - [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md): what the product is and how it looks.
 
 ## Hosting
 
-GitHub Pages, deployed by `.github/workflows/deploy.yml` on every push to `main`.
-The site lives under `/onhold/`. For a custom domain, set `SITE_URL` and `BASE_PATH` (see `astro.config.mjs`).
+Cloudflare, published by `.github/workflows/deploy.yml` on every push to `main`. The address is set in
+`astro.config.mjs`, `wrangler.jsonc` and `workers/{intake,jobs}/wrangler.jsonc`.
 
 ## Corrections
 

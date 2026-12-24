@@ -1,8 +1,8 @@
 ---
-/** What a report leaves behind. Keep in step with supabase/migrations and supabase/functions/submit-report. */
+/** What a report leaves behind. Keep in step with supabase/migrations, workers/ and CONSENT_VERSION in shared/report.ts. */
 import Base from '../layouts/Base.astro';
-import { BACKEND } from '../lib/backend.ts';
-import { REPO_URL } from '../lib/data.ts';
+import { ASKS_DATA_USE, BACKEND } from '../lib/backend.ts';
+import { REPO_URL, href } from '../lib/data.ts';
 ---
 <Base title="Privacy | Onhold" description="Data stored by Onhold. Purpose. Retention. Third parties.">
   <div class="wrap page">
@@ -17,7 +17,7 @@ import { REPO_URL } from '../lib/data.ts';
           <div><dt>Account</dt><dd>None</dd></div>
           <div><dt>Advertising</dt><dd>None</dd></div>
           <div><dt>Analytics</dt><dd>None</dd></div>
-          <div><dt>Host</dt><dd>GitHub Pages (network address in host logs)</dd></div>
+          <div><dt>Host</dt><dd>Cloudflare (network address in host logs)</dd></div>
         </dl>
       </section>
 
@@ -26,20 +26,30 @@ import { REPO_URL } from '../lib/data.ts';
           <section aria-labelledby="public-title">
             <h2 id="public-title">Public report data</h2>
             <dl class="spec panel">
-              <div><dt>Content</dt><dd>All report form fields except email</dd></div>
-              <div><dt>Publication</dt><dd>After email confirmation and review</dd></div>
-              <div><dt>Retention</dt><dd>No limit</dd></div>
-              <div><dt>Unconfirmed report</dt><dd>Deleted after 48 hours</dd></div>
+              <div><dt>Content</dt><dd>Report form fields. Contact details and codes blanked in comments.</dd></div>
+              <div><dt>Publication</dt><dd>After automatic checks. Held reports after review.</dd></div>
+              <div><dt>Retention</dt><dd>Until deleted by the reporter. Private archive after 90 days.</dd></div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="use-title">
+            <h2 id="use-title">Data use</h2>
+            <dl class="spec panel">
+              <div><dt>Publication</dt><dd>Required to send a report</dd></div>
+              <div><dt>AI and ML model training</dt><dd>{ASKS_DATA_USE ? 'Only reports with this box ticked' : 'None'}</dd></div>
+              <div><dt>Sale of de-identified reports</dt><dd>{ASKS_DATA_USE ? 'Only reports with this box ticked' : 'None'}</dd></div>
+              <div><dt>Sale of group totals</dt><dd>All published reports. Groups under 20 left out.</dd></div>
+              <div><dt>Company payment</dt><dd>No effect on scores or review</dd></div>
             </dl>
           </section>
 
           <section aria-labelledby="private-title">
             <h2 id="private-title">Private report data</h2>
             <dl class="spec panel">
-              <div><dt>Email address</dt><dd>Confirmation link only. Stored as keyed hash for 90 days.</dd></div>
-              <div><dt>Email domain</dt><dd>Fake report check. Stored as keyed hash for 90 days.</dd></div>
-              <div><dt>Not my report</dt><dd>Email block. Stored as keyed hash for 1 year.</dd></div>
-              <div><dt>Network address</dt><dd>Rate limit and fake report check. Stored as salted hash for 90 days. Salt deleted after 3 days.</dd></div>
+              <div><dt>Name, email, account</dt><dd>Not collected</dd></div>
+              <div><dt>Network address</dt><dd>Rate limit and fake report check. Encrypted in transit queue. Stored as salted hash for 90 days. Salt deleted after 3 days.</dd></div>
+              <div><dt>Comment as written</dt><dd>Review only. Deleted after 90 days.</dd></div>
+              <div><dt>Delete code</dt><dd>Stored as hash</dd></div>
             </dl>
           </section>
 
@@ -47,8 +57,8 @@ import { REPO_URL } from '../lib/data.ts';
             <h2 id="services-title">Services</h2>
             <dl class="spec panel">
               <div><dt>Database</dt><dd>Supabase</dd></div>
+              <div><dt>Report intake and files</dt><dd>Cloudflare</dd></div>
               <div><dt>Bot test</dt><dd>Cloudflare Turnstile (report form only)</dd></div>
-              <div><dt>Email delivery</dt><dd>Resend (address and message in service logs)</dd></div>
             </dl>
           </section>
         </>
@@ -66,7 +76,8 @@ import { REPO_URL } from '../lib/data.ts';
       <section aria-labelledby="request-title">
         <h2 id="request-title">Deletion request</h2>
         <dl class="spec panel">
-          <div><dt>Method</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Public GitHub issue</a></dd></div>
+          {BACKEND && <div><dt>With delete code</dt><dd><a href={href('/delete/')}>Report deletion</a></dd></div>}
+          <div><dt>{BACKEND ? 'Without code' : 'Method'}</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Public GitHub issue</a></dd></div>
           <div><dt>Required</dt><dd>Company + contact date. No private data.</dd></div>
         </dl>
       </section>

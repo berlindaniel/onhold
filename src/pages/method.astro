@@ -14,7 +14,7 @@ import { CATEGORY, METHOD, WAY } from '../lib/labels.ts';
 import { MEASURES, WAIT_SCALE } from '../lib/measures.ts';
 import { RANGES, SERIES, WINDOW } from '../lib/trend.ts';
 import { WAIT_POOR, good, tone } from '../lib/scale.ts';
-import { DAY_CAP, MIN_REQUEST_N, MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
+import { DAY_CAP, DAY_CAP_FACTOR, MIN_REQUEST_N, MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 
 const all = companies();
@@ -271,9 +271,8 @@ const COLORS = {
               { label: 'Report form', detail: BACKEND ? 'Onhold database. One contact per report.' : 'Public GitHub issue. One contact per report.' },
               ...(BACKEND ? [
                 { label: 'Bot test', detail: 'Cloudflare Turnstile' },
-                { label: 'Email confirmation', detail: 'Required within 48 hours' },
               ] : []),
-              { label: 'Review', detail: 'Privacy and spam check by maintainer' },
+              { label: 'Review', detail: BACKEND ? 'Automatic checks. Maintainer reads held reports.' : 'Privacy and spam check by maintainer' },
               { label: 'Score', detail: `After ${MIN_SCORE_N} counted reports on ${MIN_SCORE_DAYS} days` },
             ]} />
             <p class="fine">Self-selected reporters. Not a survey.</p>
@@ -293,16 +292,15 @@ const COLORS = {
             </Fold>
             <Fold title="Report limits" id="report-limits">
               <dl class="spec">
-                {BACKEND && <div><dt>Per person</dt><dd>1 per company per 30 days</dd></div>}
-                <div><dt>Per company per day</dt><dd>{DAY_CAP} full-weight reports. Shared weight above limit.</dd></div>
+                <div><dt>Per company per day</dt><dd>Full weight up to {DAY_CAP} reports or {DAY_CAP_FACTOR}x the usual day. Shared weight above limit.</dd></div>
                 <div><dt>Channel value minimum</dt><dd>{MIN_REQUEST_N} reports</dd></div>
               </dl>
             </Fold>
             {BACKEND && (
               <Fold title="Fake report checks" id="report-checks">
-                <Fragment slot="meta">Manual check triggers</Fragment>
+                <Fragment slot="meta">Held for manual check</Fragment>
                 <ul class="triggers">
-                  {['Report burst', 'Rising volume', 'Copied comment', 'Shared network', 'Identical extreme scores', 'Unmatched scores', 'Unusual wait', 'Disposable or alias email', 'Shared email domain', 'Listed company email', 'Earlier rejected report'].map((t) => <li>{t}</li>)}
+                  {['Report burst', 'Rising volume', 'Copied comment', 'Shared network', 'Identical extreme scores'].map((t) => <li>{t}</li>)}
                 </ul>
               </Fold>
             )}
@@ -310,7 +308,7 @@ const COLORS = {
               <Fold title="Identity data" id="report-identity">
                 <Fragment slot="meta">None in reports</Fragment>
                 <dl class="spec">
-                  <div><dt>Email and network address</dt><dd>Keyed hashes</dd></div>
+                  <div><dt>Network address</dt><dd>Salted hash</dd></div>
                   <div><dt>Deletion</dt><dd>After 90 days</dd></div>
                 </dl>
               </Fold>

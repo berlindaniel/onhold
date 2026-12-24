@@ -5,7 +5,8 @@ import Icon from '../components/Icon.astro';
 import Order from '../components/Order.astro';
 import ReportStage from '../components/ReportStage.astro';
 import Select from '../components/Select.astro';
-import { BACKEND } from '../lib/backend.ts';
+import { ASKS_DATA_USE, BACKEND } from '../lib/backend.ts';
+import { CONSENT_VERSION } from '../../shared/report.ts';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { CATEGORY, WAY } from '../lib/labels.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
@@ -39,8 +40,7 @@ const STAGES = [
 /** What happens to a report after the last step. */
 const AFTER = BACKEND
   ? [
-    { label: 'Email', detail: 'Confirmation link. Open within 48 hours.' },
-    { label: 'Review', detail: 'Privacy and spam check' },
+    { label: 'Checks', detail: 'Automatic privacy and spam checks' },
     { label: 'Publication', detail: 'Company page' },
   ]
   : [
@@ -60,13 +60,13 @@ const AFTER = BACKEND
     </header>
 
     <div class="layout">
-      <form class="form" data-report-form data-repo={REPO_URL} data-endpoint={BACKEND?.submit} data-key={BACKEND?.key} data-sitekey={BACKEND?.siteKey} data-home={href('/')} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label, CATEGORY[id].label]))} data-ways={JSON.stringify(Object.fromEntries(REACHED_BY.map((way) => [way.label, way.id])))} novalidate>
+      <form class="form" data-report-form data-repo={REPO_URL} data-endpoint={BACKEND?.submit} data-consent={CONSENT_VERSION} data-sitekey={BACKEND?.siteKey} data-home={href('/')} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label, CATEGORY[id].label]))} data-ways={JSON.stringify(Object.fromEntries(REACHED_BY.map((way) => [way.label, way.id])))} novalidate>
         <div class="stages">
           <ReportStage {...STAGES[0]} n={1}>
             <div class="row" data-ask="company">
               <label class="row__label" for="company" id="company-label">Company</label>
               <Select id="company" name="company" labelledby="company-label" placeholder="Company name" search="Company not listed" options={list} required />
-              <p class="row__hint">{BACKEND ? '1 report per company per 30 days. No account required.' : 'GitHub login required to send. Copy option without login.'}</p>
+              <p class="row__hint">{BACKEND ? 'One contact per report. No account required.' : 'GitHub login required to send. Copy option without login.'}</p>
             </div>
           </ReportStage>
 
@@ -188,11 +188,16 @@ const AFTER = BACKEND
               <p class="row__hint" id="text-hint"><span data-count>0</span> / 600. Public. No names. No account numbers. No private data.</p>
             </div>
             {BACKEND && (
-              <label class="row" for="email" data-ask="email">
-                <span class="row__label">Email</span>
-                <input class="field field--email" id="email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="email-hint" />
-                <span class="row__hint" id="email-hint">Confirmation link only. Not published. Stored as keyed hash for 90 days.</span>
-              </label>
+              <div class="row">
+                <span class="row__label">Data use</span>
+                <p class="row__hint">Required to send: publication on this site. <a href={href('/privacy/')}>Privacy</a></p>
+                {ASKS_DATA_USE && (
+                  <>
+                    <label class="consent"><input type="checkbox" name="useModel" /> <span>Training of AI and ML models <span class="dim">(optional)</span></span></label>
+                    <label class="consent"><input type="checkbox" name="useCommercial" /> <span>Sale to companies as de-identified data <span class="dim">(optional)</span></span></label>
+                  </>
+                )}
+              </div>
             )}
             {BACKEND && (
               <div class="row" data-ask="bot">
@@ -215,13 +220,12 @@ const AFTER = BACKEND
       </form>
 
       <section class="panel receipt" data-receipt tabindex="-1" aria-labelledby="receipt-title" hidden>
-        <h2 id="receipt-title">Confirmation email sent</h2>
+        <h2 id="receipt-title">Report received</h2>
         <dl class="spec">
-          <div><dt>Status</dt><dd>Unconfirmed</dd></div>
+          <div><dt>Status</dt><dd>Automatic checks</dd></div>
           <div><dt>Company</dt><dd data-receipt-company></dd></div>
-          <div><dt>Email</dt><dd data-receipt-email></dd></div>
-          <div><dt>Next step</dt><dd>Link in email</dd></div>
-          <div><dt>Link expiry</dt><dd>48 hours</dd></div>
+          <div><dt>Delete code</dt><dd><code data-receipt-code></code></dd></div>
+          <div><dt>Code use</dt><dd><a href={href('/delete/')}>Report deletion</a>. Shown once.</dd></div>
         </dl>
         <div class="form__actions">
           <a class="btn btn--call" data-receipt-link href={href('/')}>Company page</a>
@@ -282,7 +286,7 @@ const AFTER = BACKEND
 
     const LABELS: Record<string, string> = {
       company: 'Company', request: 'Request', channel: 'Channel', date: 'Date', reached: 'Human reached', minutes: 'Wait for human',
-      aiShare: 'Automation share', outcome: 'Status', email: 'Email',
+      aiShare: 'Automation share', outcome: 'Status',
       ...Object.fromEntries(DIMENSIONS.map(([id, , shown]) => [`rate-${id}`, `${shown} rating`])),
     };
     /** Left out for this contact, whatever was entered before. */
@@ -374,7 +378,7 @@ const AFTER = BACKEND
       if (wrong) {
         wrong.closest('details')?.setAttribute('open', '');
         const label = form.querySelector(`label[for="${wrong.id}"] .row__label`)?.firstChild?.textContent?.trim() ?? wrong.name;
-        fail(`${wrong.type === 'email' ? 'Not valid' : 'Out of range'}: ${label}${wrong.min && wrong.max && wrong.type === 'number' ? ` (${wrong.min}–${wrong.max})` : ''}`);
+        fail(`Out of range: ${label}${wrong.min && wrong.max && wrong.type === 'number' ? ` (${wrong.min}–${wrong.max})` : ''}`);
         wrong.focus();
       } else {
         fail(`Required: ${gaps.map((ask) => LABELS[ask]).join(' · ')}`);
@@ -495,6 +499,11 @@ const AFTER = BACKEND
       429: 'Report limit reached. Retry after 1 hour.',
     };
 
+    const randomHex = () => [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
+    // One id and delete code per filled-in report, so that a retry after a lost answer stores it once.
+    let sending: { id: string; code: string } | null = null;
+    const checked = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.checked ?? false;
+
     async function send() {
       if (!botToken) {
         fail('Required: Bot test');
@@ -505,8 +514,15 @@ const AFTER = BACKEND
       try {
         const response = await fetch(form.dataset.endpoint!, {
           method: 'POST',
-          headers: { apikey: form.dataset.key!, 'content-type': 'application/json' },
-          body: JSON.stringify({ report: row(), email: value('email'), token: botToken, website: value('website') }),
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            id: (sending ??= { id: crypto.randomUUID(), code: randomHex() }).id,
+            report: row(),
+            token: botToken,
+            website: value('website'),
+            delete_code: sending.code,
+            consent: { version: Number(form.dataset.consent), publish: true, model: checked('useModel'), commercial: checked('useCommercial') },
+          }),
           signal: AbortSignal.timeout(30_000),
         });
         if (!response.ok) {
@@ -515,7 +531,8 @@ const AFTER = BACKEND
         }
         const receipt = document.querySelector<HTMLElement>('[data-receipt]')!;
         receipt.querySelector('[data-receipt-company]')!.textContent = value('company');
-        receipt.querySelector('[data-receipt-email]')!.textContent = value('email');
+        const { received_on } = (await response.json()) as { received_on: string };
+        receipt.querySelector('[data-receipt-code]')!.textContent = `${received_on.replaceAll('-', '')}-${sending!.code}`;
         receipt.querySelector<HTMLAnchorElement>('[data-receipt-link]')!.href = `${form.dataset.home}c/${slug()}/`;
         form.hidden = true;
         receipt.hidden = false;
@@ -604,15 +621,24 @@ const AFTER = BACKEND
   .field--short {
     max-width: 220px;
   }
-  .field--email {
-    max-width: 460px;
-  }
   .bottest {
     min-height: 65px;
     font-size: var(--t-small);
   }
-  [data-receipt-email] {
+  [data-receipt-code] {
     overflow-wrap: anywhere;
+  }
+  .consent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: var(--t-small);
+  }
+  .consent input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
   }
   input[type="date"].field {
     color-scheme: light;

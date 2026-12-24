@@ -1,0 +1,10 @@
+// The public site: the files `pnpm build` writes to dist/. No code runs for a page view.
+{
+  "name": "onhold-site",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
+  "routes": [
+    { "pattern": "onhold.fyi", "custom_domain": true },
+    { "pattern": "www.onhold.fyi", "custom_domain": true }
+  ]
+}

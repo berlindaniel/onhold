@@ -112,68 +112,56 @@ node pipeline/ingest-report.ts --dry-run --file path/to/issue-body.md
 
 ## Report backend
 
-Built and tested locally. Nothing is deployed: the live site still sends reports through GitHub issues, and
-does so whenever `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` are unset at build time. GitHub reports skip steps 1 and 2
-and have their own checks, listed under "Reports through GitHub".
+In production since 2026-12-24. A site built without `PUBLIC_SUPABASE_URL` and `PUBLIC_SUPABASE_KEY` sends reports
+through GitHub issues instead. The design is in
+[ARCHITECTURE.md](ARCHITECTURE.md).
 
-1. The form sends the report to the `submit-report` function (`supabase/functions/`). It checks Cloudflare Turnstile
-   and the email address, then calls `receive_report()`, which the public cannot call. The database checks every field
-   again, applies the limits in `intake.limits`, and stores the report as `unconfirmed`.
-2. The sender gets an email that lists what was reported, with a link. Confirm makes the report `pending`. "Not my
-   report" deletes it and stops further mail to that address for a year. Without that it is deleted after 48 hours.
-   A second report by the same person about the same company within 30 days is stored as `rejected`.
-   `pnpm review-reports` lists pending reports with every value that moves a score, reasons for a closer look (below),
-   and each company's waiting reports against its published ones. It also flags emails, long numbers and links in
-   comments. A maintainer runs it again with `publish <id>` or `reject <id>`; flagged reports also need
-   `--flagged`.
-3. `pnpm snapshot`, meant to run once a day, writes one row per company to `company_snapshots`: Availability Score from the
-   cited facts, and wait, quality, agent share and resolved rate from the published reports of the last 30 days.
-   Earlier days are only changed when a published report is
-   rejected later: its effect is taken out of them. Raise `SCORING_VERSION` when a scoring rule changes.
-4. `pnpm pull-reports` copies published reports and snapshots into `data/`, and the next build shows them.
+### Running it locally
 
-**What is stored.** One row per contact, in typed columns: company, date, hour, request, channel, automation share,
-wait, access method, result, contacts, total time, fees, six ratings, comment. No name, email or address. A
-separate private table holds keyed hashes of the email address and of its domain (not for big mail providers), and a
-hash of the network address with a salt that changes daily. The salt is deleted after about three days and the rows after 90. The email address itself is only passed to the
-mail service, which may keep its own log.
+Needs Docker.
 
-**Who can do what.** The public key can confirm a report with its link and read published reports, companies and snapshots. The
-secret key can moderate and take snapshots. `pnpm test:backend` checks this.
+```sh
+pnpm db:start            # database and API; writes the local settings files
+pnpm snapshot            # add companies and record today's figures
+pnpm workers:dev         # intake and consumer Workers on :8787
+pnpm workers:jobs        # jobs Worker on :8788; run its cron with: curl "localhost:8788/__scheduled?cron=*+*+*+*+*"
+pnpm dev                 # the report form now submits to the local backend
+pnpm test:backend        # needs db:start, workers:dev and workers:jobs
+```
 
-**For modeling.** `report_features` has one row per published report with the company's figures as they stood
-*before* the contact (`prior_*`), so a model cannot learn from the future. Targets: `resolved`, `minutes_to_human`,
-`total_minutes`, `cost_usd`.
+### Moderating
+
+Most reports publish on their own. `pnpm review-reports` lists the held ones, their flags and the flagged waves.
+`publish` or `reject` take report ids, or `--company` with `--flag` for a whole wave. `--keep-comment` and
+`--drop-comment` decide comments the redactor was unsure of. Add `--dry-run` to see what would change.
+
+Redaction is by rules. It removes emails, links, numbers and codes, and holds text that looks like a name. It can miss
+a name, so read a sample of published comments.
+
+### Figures over time
+
+`pnpm snapshot`, once a day, writes one row per company to `company_snapshots`: Availability Score from the cited facts, and
+report figures for the last 30 days. It also runs housekeeping. `backend.yml` commits only these snapshots;
+reports never enter the repository. Raise `SCORING_VERSION` when a scoring rule changes.
 
 ### Fake reports
 
-| Measure | Rule | Defined in |
-| --- | --- | --- |
-| Network address | 5 reports an hour; an IPv6 /64 counts as one address | `submit-report`, `receive_report()` |
-| Bot test | Turnstile, checked on the server | `submit-report` |
-| One person, one report | per company per 30 days; +tags and Gmail, Proton and Fastmail variations ignored | `confirm_report()` |
-| Email flooding | 3 confirmation emails per person per day; "Not my report" blocks the address | `receive_report()`, `decline_report()` |
-| Site-wide limit | 300 emails an hour and 1000 a day | `intake.limits` |
-| Flag: burst | 6 or more reports on a company in a day, and 3 times its daily average of published reports | `review_queue()` |
-| Flag: rising volume | 20 or more in 28 days, and 3 times the published reports of the 28 days before | `review_queue()` |
-| Flag: copied comment | over 60% similar to another comment from the last 90 days, rejected ones included | `confirm_report()` |
-| Flag: scores do not match | overall rating 2 or more away from the mean of access, speed and resolution | `review_queue()` |
-| Flag: unusual wait | 240 minutes or more, or 0 by phone | `review_queue()` |
-| Flag: alias email | forwarding services such as duck.com | `submit-report` |
-| Flag: shared network | 3 or more people, same company, same address, same day | `review_queue()` |
-| Flag: identical extreme scores | 3 or more all-1 or all-5 reports in 7 days | `review_queue()` |
-| Flag: listed company email | sent from a company's own staff domain (`pipeline/lib/staff-domains.ts`) | `receive_report()` |
-| Flag: shared email domain | 3 or more people, same company, same private email domain | `review_queue()` |
-| Flag: earlier report rejected | same person, any company, last 90 days | `review_queue()` |
-| Flag: disposable email | public list of about 12,700 domains (CC0) | `submit-report` |
-| Score minimum | 10 counted reports, received on 7 different days; sample data is shown until then | `MIN_SCORE_N`, `MIN_SCORE_DAYS`, `window_stats()` |
-| Daily limit | 5 full-weight reports per company per day; more share that weight | `DAY_CAP`, `window_stats()` |
+| Measure | Rule |
+| --- | --- |
+| Rate limit | 10 requests a minute per network at intake; 30 reports an hour per address in the database (IPv6 /64 as one) |
+| Bot test | Turnstile, checked on the server |
+| Weight | every report 1; a day is capped against the company's usual volume |
+| Held | burst, rising volume, copied or near-copied comment, shared network, identical extreme scores |
+| Recorded only | scores that do not match, unusual wait: honest reports raise these often |
+| Score minimum | 10 reports received on 7 different days |
 
-A flag is a reason to look, not proof. A patient group with many real people and mailboxes can still get reports through.
+The volume thresholds are ratios to the company's own usual traffic, in `intake.thresholds`. The committed values are
+starting points: tune the hosted copy with SQL so that the live values are not public. A flag is a reason to look, not
+proof.
 
 ### Reports through GitHub
 
-Used until the backend is online. `.github/workflows/reports.yml` runs `pipeline/check-issue.ts` when a report comes in
+Only used when the backend settings are not set. `.github/workflows/reports.yml` runs `pipeline/check-issue.ts` when a report comes in
 and again when a maintainer adds `report:approved`. Results are in the workflow run summary.
 
 - Never published: a second report by the same account about the same company within 30 days, and a report edited in
@@ -184,23 +172,64 @@ and again when a maintainer adds `report:approved`. Results are in the workflow 
 
 ### Going online
 
-1. **Supabase:** create a project. Then `pnpm exec supabase link` and `pnpm exec supabase db push`.
-2. **Turnstile:** create a widget for the site's hostname in the Cloudflare dashboard. It gives a site key and a secret key.
-3. **Resend:** verify a domain to send from and create an API key with sending access only. Set `all_day` in
-   `intake.limits` below the plan's daily quota (`update intake.limits set all_day = 90;` in the SQL editor for a quota of 100).
-4. **Function settings:** put `SITE_URLS`, `TURNSTILE_SECRET_KEY`, `EMAIL_HASH_KEY`, `MAIL_FROM` and `RESEND_API_KEY` in a
-   git-ignored file such as `supabase/functions/.env.production`, then
-   `pnpm exec supabase secrets set --env-file supabase/functions/.env.production` and
-   `pnpm exec supabase functions deploy submit-report`. Make the hash key with `openssl rand -hex 32`.
-5. **First snapshot:** `pnpm snapshot` with the hosted address and secret key in the environment.
-6. **Check:** `pnpm check-backend https://berlindaniel.github.io/onhold/` with the hosted address and public key.
-7. **GitHub:** add the repository variables `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY` and `PUBLIC_TURNSTILE_SITE_KEY`, and the
-   secret `SUPABASE_SECRET_KEY`. Run the deploy workflow. `backend.yml` then takes a snapshot every day.
-8. **By hand:** send one report from a phone on mobile data and one from a computer. In the Supabase SQL editor,
-   `select count(distinct network) from intake.senders` must give 2. If it gives 1, the rate limit sees a proxy and not the visitor.
+Done on 2026-12-24, with the `workers` login only. For a new project:
 
-From then on GitHub reports are no longer read. Remove `.github/ISSUE_TEMPLATE/report.yml` as well. To go back, delete the
-three variables and deploy.
+1. **Domain:** `onhold.fyi` active in the same Cloudflare account.
+2. **Supabase:** create a project, then `pnpm exec supabase link` and `pnpm exec supabase db push`. In the SQL editor,
+   make one login per job: `create role workers login password '...' in role onhold_worker;` and the same for
+   `onhold_crawler` and `onhold_export`.
+3. **Cloudflare** (paid Workers plan, R2 turned on):
+   `wrangler queues create onhold-reports`, `wrangler queues create onhold-reports-dead`,
+   `wrangler r2 bucket create` for `onhold-public`, `onhold-archive` and `onhold-exports` (keep the last two private), and
+   `wrangler hyperdrive create onhold-db --caching-disabled` with the `workers` login and the database's direct address
+   (`db.<project>.supabase.co`, port 5432). Put its id in `workers/consumer/wrangler.jsonc` and
+   `workers/jobs/wrangler.jsonc`.
+4. **Turnstile:** create a widget for `onhold.fyi`. It covers `www` as well.
+5. **Secrets**, with `wrangler secret put -c workers/<name>/wrangler.jsonc`: intake `TURNSTILE_SECRET_KEY` and
+   `QUEUE_KEY`; consumer `QUEUE_KEY` (the same value). Make the key with `openssl rand -hex 32`.
+6. **Deploy:** `wrangler deploy -c workers/<name>/wrangler.jsonc` for intake, consumer and jobs.
+7. **First snapshot:** `pnpm snapshot` with the hosted address and secret key, then
+   `pnpm check-backend https://onhold.fyi/`.
+8. **GitHub:** variables `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`,
+   `PUBLIC_INTAKE_URL` (`https://api.onhold.fyi`), `PUBLIC_LIVE_URL` (`https://live.onhold.fyi`) and
+   `CLOUDFLARE_ACCOUNT_ID`; secrets `SUPABASE_SECRET_KEY` and `CLOUDFLARE_API_TOKEN` (template "Edit Cloudflare
+   Workers", limited to this account and domain). For crawl history: variable `CRAWL_ENABLED=true` and secret
+   `CRAWL_DATABASE_URL` (the crawler login). Run the deploy workflow: it publishes the site.
+9. **Old address:** redirect `berlindaniel.github.io/onhold/` to the new one, and check that a company page lands on the
+   same company.
+10. **By hand:** send one report on mobile data and one from a computer;
+    `select count(distinct network) from intake.senders` must give 2. Watch the dead-letter queue.
+
+Delete the test reports afterwards with their codes.
+
+Before the form asks for model training or sale: have the privacy notice, terms and wording reviewed, then set
+`ASKS_DATA_USE` in `src/lib/backend.ts`. Before a large promotion: load test.
+
+With the variables set, reports sent as GitHub issues are not read. To go back, delete the variables and deploy.
+
+## Collection history and candidate facts
+
+```sh
+pnpm collect --db                  # also record observations and changes
+pnpm collect --db --due            # only pages whose turn it is: contact pages daily, the rest weekly
+pnpm load-facts                    # record new versions of the company files (--dry-run to preview)
+pnpm propose-facts delta           # ask Claude for candidate facts (costs money; --dry-run sends nothing)
+```
+
+`propose-facts` needs `ant auth login` or `ANTHROPIC_API_KEY`. It writes `data/candidates/<slug>.md`. Open each page,
+check the quote, and edit the company file in a pull request. Nothing is applied automatically.
+
+## Data releases
+
+```sh
+pnpm export --dry-run              # row counts; writes and records nothing
+pnpm export                        # exports/<release>/
+pnpm export --upload               # also to the private R2 bucket, then removes the local copy
+pnpm export --archive r2://onhold-archive   # needed once reports are older than 90 days; see the script for its keys
+```
+
+Run it on a private machine with `DATABASE_URL` set to the export login, never in this repository's Actions. After a
+deletion request, `export.rows` shows which releases held the report: ask holders of those to replace them.
 
 ## Sample reports
 
