@@ -106,7 +106,8 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
 
   for (const line of primaryFirst) if (line.humanRoute) addPhone(line, 'shortcut');
 
-  if (f.chat.available && f.chat.humanHandoff === true) {
+  // a chat that no source places anywhere cannot be opened, so it is not a route
+  if (f.chat.available && f.chat.humanHandoff === true && (f.chat.surfaces.length || f.chat.url)) {
     const tier: RouteTier = f.chat.frontDoor === 'person' ? 'person' : 'handoff';
     routes.push({
       tier, rank: TIER_RANK[tier], tierLabel: TIER_LABEL[tier], icon: TIER_ICON[tier], dial: false,
