@@ -57,6 +57,12 @@ The main customer service number first (`primary: true`), then up to four more l
 plausibly need: fraud or lost card, baggage, refunds, accessibility (TTY or relay), Spanish, technical support.
 For each: the number in E.164 (`+1...`) and as displayed, hours with timezone, and what it handles.
 
+Numbers that differ by state or region: add every one as a line of its own, past the limit of four if needed, with the area in
+its `label`. On the `primary` line also set `area` (`California`). The page then opens the list of lines instead of offering a
+direct call that would reach the wrong region. The page never prints `frontDoorNote`, so nothing a caller must know belongs only
+there. If the company's own pages could not be read and only lines for single plans or regions are known, leave every line
+`primary: false` and say so in `coverageNote`.
+
 - `hours`: `always` only if the page says 24/7 or 24 hours a day, every day. If hours are given
   "local time", use `tz: "local"`. If the page gives no hours, `unknown`.
 - `frontDoor`: `menu` if a source describes an automated phone system or menu, `ai` if a source describes a

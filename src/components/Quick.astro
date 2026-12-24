@@ -22,17 +22,18 @@ interface Props {
 }
 const { facts: f, guides } = Astro.props;
 const lines = [...f.phones].sort((a, b) => Number(b.primary) - Number(a.primary));
-const primary = lines.find((p) => p.primary) ?? null;
+// dialled straight from the button only when it is right for every caller; otherwise the button opens the list
+const direct = lines.find((p) => p.primary && !p.area) ?? null;
 const chats = chatOptions(f);
 const ready = prompts(f);
 ---
 <nav class="quick" aria-label="Contact, guides and report" data-quick>
-  {primary && (
+  {lines.length > 0 && (
     <div class="quick__item quick__item--call">
-      <a class="btn btn--call" href={`tel:${primary.number}`}><Icon name="phone" /> <span class="visually-hidden">Call </span>{primary.display}</a>
-      {lines.length > 1 && (
+      {direct && <a class="btn btn--call" href={`tel:${direct.number}`}><Icon name="phone" /> <span class="visually-hidden">Call </span>{direct.display}</a>}
+      {(lines.length > 1 || !direct) && (
         <details class="menu" name="quick">
-          <summary class="btn btn--call" aria-label="All phone numbers"><span class="menu__sign"><Icon name="down" /></span></summary>
+          <summary class="btn btn--call" aria-label="All phone numbers">{!direct && <><Icon name="phone" /> Phone</>} <span class="menu__sign"><Icon name="down" /></span></summary>
           <div class="menu-panel menu__panel">
             <p class="menu__title">Phone</p>
             <ul class="menu-rows">
@@ -172,6 +173,11 @@ const ready = prompts(f);
   .quick__item--call .menu > .btn {
     padding: 0 18px 0 14px;
     border-radius: 6px var(--r-pill) var(--r-pill) 6px;
+  }
+  /* no number to dial directly: the menu is the whole button */
+  .quick__item--call .menu:only-child > .btn {
+    padding: 0 26px;
+    border-radius: var(--r-control);
   }
   .menu > summary {
     list-style: none;

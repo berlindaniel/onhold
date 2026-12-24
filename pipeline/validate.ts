@@ -44,7 +44,7 @@ for (const slug of slugs) {
   for (const id of known) if (!used.has(id)) warn(slug, `source ${id} is never cited`);
 
   const primaries = company.phones.filter((p) => p.primary).length;
-  if (company.phones.length > 0 && primaries !== 1) fail(slug, `expected exactly one primary phone line, found ${primaries}`);
+  if (primaries > 1 || (company.phones.length > 0 && primaries === 0 && !company.coverageNote)) fail(slug, `expected exactly one primary phone line, found ${primaries}`);
   const ids = company.phones.map((p) => p.id);
   if (new Set(ids).size !== ids.length) fail(slug, 'phone ids must be unique');
 
