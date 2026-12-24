@@ -184,9 +184,13 @@ export function looksLikeBotWall(html: string, bodyText: string): boolean {
   return BOT_WALL.some((re) => re.test(html));
 }
 
+/** Elements a reader sees as separate pieces. Rendered pages often have no whitespace between them in the HTML. */
+const BLOCKS = 'address, article, br, button, dd, div, dt, footer, h1, h2, h3, h4, h5, h6, header, label, li, option, p, section, td, th, tr';
+
 export function pageText($: cheerio.CheerioAPI): string {
   const clone = cheerio.load($.html());
   clone('script, style, noscript, svg, template, iframe').remove();
+  clone(BLOCKS).before('\n').after('\n');
   return clone('body').text().replace(/[ \t\f\v]+/g, ' ').replace(/\s*\n\s*/g, '\n').trim();
 }
 

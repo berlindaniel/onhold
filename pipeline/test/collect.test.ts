@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { test } from 'node:test';
 import * as cheerio from 'cheerio';
-import { extractEmails, extractOptions, extractSocials, extractTaskLinks, extractTextCodes, pageText } from '../lib/extract.ts';
+import { extractEmails, extractOptions, extractPhones, extractSocials, extractTaskLinks, extractTextCodes, pageText } from '../lib/extract.ts';
 import { changes } from '../lib/changes.ts';
 import { Disallowed, politeFetch } from '../lib/fetch.ts';
 import { checkQuotes } from '../lib/quotes.ts';
@@ -24,6 +24,11 @@ test('reads the other ways to get help off a page', () => {
   assert.deepEqual(extractTextCodes(text), ['12345']);
   assert.deepEqual(extractTaskLinks($, 'https://example.com/contact'), [{ task: 'refund', label: 'Request a refund', url: 'https://example.com/refunds' }]);
   assert.deepEqual(extractOptions(text), ['Press 0 to reach a person.', 'In chat, type "agent" at any time.']);
+});
+
+test('keeps a phone number apart from the text around it when the page has no whitespace', () => {
+  const page = cheerio.load('<body><div>Citi Cards</div><div>1-800-555-0100</div><div>Español</div><p>Call 1-800-<b>555</b>-0101 today</p></body>');
+  assert.deepEqual(extractPhones(page, pageText(page)).map((p) => p.number), ['+18005550100', '+18005550101']);
 });
 
 test('reports what was added and removed between two readings', () => {

@@ -94,7 +94,7 @@ function observe(page: ObservedPage, html: string, extraHaystack = ''): Observed
 const unread = (page: ObservedPage, err: unknown): ObservedPage => ({
   ...page,
   outcome: err instanceof Disallowed ? 'disallowed' : 'error',
-  note: err instanceof Error ? err.message.split('\n')[0] : String(err),
+  note: err instanceof Error ? [err.message.split('\n')[0], (err.cause as { code?: string } | undefined)?.code].filter(Boolean).join(': ') : String(err),
 });
 
 async function collectHttp(url: string): Promise<ObservedPage> {
