@@ -414,13 +414,15 @@ const peers: Bar[] = cfpb
   }
   .company {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--s-4);
     padding-top: var(--s-4);
   }
+  /* never narrower than its longest word: what does not fit beside it moves to the next line */
   .company h1 {
     flex: 1 1 0;
-    min-width: 0;
+    min-width: min-content;
   }
 
   /* the same parts carry the same names on a row of the index: see Travel.astro */
