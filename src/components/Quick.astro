@@ -1,7 +1,8 @@
 ---
 /**
- * Call, Chat and Guides at the top of a company page. Each opens a menu of what the company offers.
- * The main number stays one tap away: its menu has a button of its own.
+ * Call, Chat, Guides and File report at the top of a company page. The first three open a menu of what the company
+ * offers. The main number stays one tap away: its menu has a button of its own. File report opens the form with the
+ * company selected.
  */
 import type { CompanyFile } from '../../pipeline/schema.ts';
 import Glyph from './Glyph.astro';
@@ -9,6 +10,7 @@ import Icon from './Icon.astro';
 import LineStatus from './LineStatus.astro';
 import MenuRow from './MenuRow.astro';
 import Select from './Select.astro';
+import { href } from '../lib/data.ts';
 import { chatOptions, type Journey } from '../lib/guide.ts';
 import type { Hours } from '../lib/hours.ts';
 import { DOOR, METHOD } from '../lib/labels.ts';
@@ -24,7 +26,7 @@ const primary = lines.find((p) => p.primary) ?? null;
 const chats = chatOptions(f);
 const ready = prompts(f);
 ---
-<nav class="quick" aria-label="Contact and guides" data-quick>
+<nav class="quick" aria-label="Contact, guides and report" data-quick>
   {primary && (
     <div class="quick__item quick__item--call">
       <a class="btn btn--call" href={`tel:${primary.number}`}><Icon name="phone" /> <span class="visually-hidden">Call </span>{primary.display}</a>
@@ -88,6 +90,10 @@ const ready = prompts(f);
         </ul>
       </div>
     </details>
+  </div>
+
+  <div class="quick__item">
+    <a class="btn btn--quiet" href={`${href('/report/')}?company=${f.slug}`}>File report</a>
   </div>
 </nav>
 
@@ -259,14 +265,14 @@ const ready = prompts(f);
     .menu__panel--wide {
       grid-template-columns: minmax(0, 1fr);
     }
-  }
-  @media (max-width: 640px) {
     .quick {
       flex-wrap: wrap;
     }
     .quick__item--call {
       flex-basis: 100%;
     }
+  }
+  @media (max-width: 640px) {
     /* iOS zooms the page into smaller fields */
     .ask :global(.field) {
       font-size: 1rem;
