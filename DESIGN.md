@@ -285,7 +285,7 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 - One centred wrap, 1320px, 44px sides (20px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
 - **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
-- **Company page, in order:** name with quick actions (number, Chat, Guides), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (pills), Customer reports (three equal charts), Reference (folds).
+- **Company page, in order:** name with quick actions (number, Chat, Guides, File report), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (pills), Customer reports (three equal charts), Reference (folds).
 - **Our Methods:** a rail of five steps, one on screen at a time: Collect, Score, Route, Reports, Correct. Each opens with a short explainer, then one list, table or worked example. The rest is folded under it. **Report form:** six steps in one outlined list, one open at a time, plus a 420px list of what follows (owner's request, 2026-12-23).
 - Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
@@ -338,7 +338,8 @@ Every dropdown is one construct (owner's request, 2026-12-23): company search, p
 - The index has its search field in the Company heading, which filters the table with every letter (owner's request, 2026-12-23). As cards, that heading stays above the list.
 
 ### Quick menus (`Quick.astro`)
-Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row.
+Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row. At 720px and under the number has a row of its own.
+File report is the one button without a menu (owner's request, 2026-12-24). It opens the report form with the company selected.
 Rows are name, detail and one status: line status, first response or method. Chat has two halves: the company's documented chat and message options, and a prompt for an AI agent. The prompt is built from cited facts, shown in full and editable, then opened in ChatGPT, Claude, Grok or Perplexity. Gemini takes no prompt from a link, so the prompt is copied and the button says Paste.
 
 ### Guides (`Guides.astro`)
