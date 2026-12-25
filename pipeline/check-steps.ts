@@ -17,18 +17,17 @@ import { CompanyFile } from './schema.ts';
 
 const { slugs } = parseArgs();
 
-/** The text of a page, rendered when the plain page does not hold the names. Null: it cannot be read. */
+/** A phone number is found by its last seven digits: companies write "800-USBANKS (872-2657)". */
+const has = (page: string, name: string) => page.includes(/^[\d-]{12,}$/.test(name) ? name.slice(-8) : plain(name));
+
+/** The text of a page, with the rendered page added when the plain one does not hold the names. Null: it cannot be read. */
 async function read(url: string, names: string[]): Promise<string | null> {
   const text = (html: string) => { const words = pageText(cheerio.load(html)); return looksLikeBotWall(html, words) ? '' : plain(words); };
   if (!(await robotsAllow(url))) return null;
-  try {
-    const res = await politeFetch(url);
-    const words = res.ok ? text(await res.text()) : '';
-    if (words && names.every((name) => words.includes(plain(name)))) return words;
-    return text((await renderPage(url)).html) || words || null;
-  } catch {
-    return null;
-  }
+  const plainPage = await politeFetch(url).then(async (res) => (res.ok ? text(await res.text()) : '')).catch(() => '');
+  if (plainPage && names.every((name) => has(plainPage, name))) return plainPage;
+  const rendered = await renderPage(url).then((page) => text(page.html)).catch(() => '');
+  return `${plainPage} ${rendered}`.trim() || null;
 }
 
 let missing = 0;
@@ -42,7 +41,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
       if (!names.length) continue;
       const pages = await Promise.all(path.sources.map((id) => read(f.sources[id].url, names)));
       if (pages.every((page) => page === null)) { unread++; console.log(`unread   ${slug}: ${task.label}`); continue; }
-      const gone = names.filter((name) => !pages.some((page) => page?.includes(plain(name))));
+      const gone = names.filter((name) => !pages.some((page) => page && has(page, name)));
       missing += gone.length;
       for (const name of gone) console.log(`missing  ${slug}: ${task.label}: "${name}"`);
     }
