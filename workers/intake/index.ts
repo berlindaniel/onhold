@@ -1,5 +1,6 @@
 /**
- * The only way a report gets in, POST /v1/reports, and the way its sender takes it out, POST /v1/deletions.
+ * The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, and the help
+ * with filling it in, POST /v1/drafts.
  *
  *   1. the request must come from the site
  *   2. the rate limit (approximate here, exact in the database)
@@ -10,21 +11,45 @@
  *
  * A deletion passes 1, 2 and 4 as well. The answer does not say whether the code matched.
  *
+ * A draft passes 1 and 4 and a tighter limit. A story goes in, proposed answers come out (draft.ts), and nothing is
+ * kept: the visitor checks the answers and sends them as a report like any other. Without ANTHROPIC_API_KEY it is off
+ * and the rest works as before. The hard stop on cost is the monthly limit of the key's own workspace, in the Claude Console.
+ *
  * This Worker cannot reach the database.
- * Secrets (.dev.vars locally, `wrangler secret put` hosted): TURNSTILE_SECRET_KEY, QUEUE_KEY.
+ * Secrets (.dev.vars locally, `wrangler secret put` hosted): TURNSTILE_SECRET_KEY, QUEUE_KEY, ANTHROPIC_API_KEY (optional).
  * Variable: SITE_URLS, full site addresses, comma-separated.
  */
+import Anthropic from '@anthropic-ai/sdk';
 import { codeDay, codeSecret } from '../../shared/delete-code.ts';
+import { DraftRequest, STORY_MIN_WORDS, wordCount } from '../../shared/draft.ts';
 import { Deletion, Submission } from '../../shared/report.ts';
 import { clean, fingerprint, redact } from '../../shared/comment.ts';
 import { seal, sha256, type DeleteMessage, type Message } from '../../shared/message.ts';
+import { draft, type Listed } from './draft.ts';
+import { SKILLS } from './skills.ts';
 
 interface Env {
   REPORTS: Queue<Message | DeleteMessage>;
   LIMITER: RateLimit;
+  DRAFT_LIMITER: RateLimit;
   SITE_URLS: string;
   TURNSTILE_SECRET_KEY: string;
   QUEUE_KEY: string;
+  ANTHROPIC_API_KEY?: string;
+}
+
+const PATHS = ['/v1/reports', '/v1/deletions', '/v1/drafts'];
+const DAY = 86_400_000;
+
+/** The site publishes its list of companies. Kept for ten minutes in a running Worker. */
+let listed: { at: number; companies: Listed[] } | undefined;
+async function companyList(site: string): Promise<Listed[]> {
+  if (!listed || Date.now() - listed.at > 600_000) {
+    const response = await fetch(new URL('names.json', site), { signal: AbortSignal.timeout(5000) });
+    if (!response.ok) throw new Error(`Company list: ${response.status}`);
+    listed = { at: Date.now(), companies: await response.json<Listed[]>() };
+  }
+  return listed.companies;
 }
 
 /** One home or office usually holds a whole IPv6 /64, so its addresses count as one. */
@@ -67,7 +92,7 @@ export default {
     const received = () => answer(202, 'Report received', { received_on: now.slice(0, 10) });
 
     const path = new URL(request.url).pathname;
-    if (path !== '/v1/reports' && path !== '/v1/deletions') return answer(404, 'Not found');
+    if (!PATHS.includes(path)) return answer(404, 'Not found');
     if (request.method === 'OPTIONS') return new Response(null, { status: site ? 204 : 403, headers });
     if (request.method !== 'POST') return answer(405, 'Method not allowed');
     if (!site) return answer(403, 'Origin not allowed');
@@ -77,7 +102,8 @@ export default {
       const address = request.headers.get('cf-connecting-ip');
       if (!address) throw new Error('Visitor address missing');
       const from = network(address);
-      if (!(await env.LIMITER.limit({ key: from })).success) return answer(429, 'Report limit reached');
+      const limiter = path === '/v1/drafts' ? env.DRAFT_LIMITER : env.LIMITER;
+      if (!(await limiter.limit({ key: from })).success) return answer(429, 'Report limit reached');
 
       const raw = await request.text();
       if (raw.length > 12_000) return answer(400, 'Report not readable');
@@ -94,11 +120,26 @@ export default {
         return answer(202, 'Deletion received');
       }
 
+      if (path === '/v1/drafts') {
+        if (!env.ANTHROPIC_API_KEY) return answer(503, 'Drafts are off');
+        const asked = DraftRequest.safeParse(body);
+        if (!asked.success || wordCount(asked.data.story) < STORY_MIN_WORDS) return answer(400, 'Story not readable');
+        const { story, today, token } = asked.data;
+        // the visitor's date is at most a day away from ours, wherever they are
+        if (Math.abs(Date.parse(today) - Date.parse(now.slice(0, 10))) > DAY) return answer(400, 'Story not readable');
+        if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
+        const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY, maxRetries: 0, timeout: 20_000 });
+        return answer(200, 'Draft ready', { draft: await draft(client, SKILLS, await companyList(site), story, today) });
+      }
+
       // Look accepted, do nothing.
       if ((body as { website?: unknown } | null)?.website) return received();
       const parsed = Submission.safeParse(body);
       if (!parsed.success) return answer(400, 'Report not accepted');
       const { id, report, token, delete_code, consent } = parsed.data;
+      // The database refuses these too, but by then the visitor has been thanked.
+      const age = Date.parse(now.slice(0, 10)) - Date.parse(report.contacted_on);
+      if (age < -DAY || age > 365 * DAY) return answer(400, 'Report not accepted');
       if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
 
       const written = clean(report.comment ?? '');
@@ -122,9 +163,11 @@ export default {
       });
       return received();
     } catch (error) {
-      // Never the request itself: it may hold private text.
-      console.error(error instanceof Error ? error.message : 'Unknown error');
-      return answer(502, 'Report not sent');
+      // Never the request itself: it may hold private text. A failed draft can quote the story in its message.
+      console.error(path === '/v1/drafts'
+        ? `Draft: ${error instanceof Error ? error.constructor.name : 'unknown'} ${error instanceof Anthropic.APIError ? error.status ?? '' : ''}`
+        : error instanceof Error ? error.message : 'Unknown error');
+      return answer(502, path === '/v1/drafts' ? 'Draft not made' : 'Report not sent');
     }
   },
 } satisfies ExportedHandler<Env>;

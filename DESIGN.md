@@ -229,7 +229,8 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 The guides, How to use Onhold and the Help center are for someone who has never done this before (owner's request, 2026-12-24: "so easy that a 5 year old or a grandparent without technology experience could read them"). They have their own set of constructs, drawings first: numbered pictures, questions with answers, big choices.
 
 **Key Characteristics:**
-- Two voices. Data speaks in descriptors. Guides, How to use Onhold, the Help center and the score box speak in short plain sentences.
+- Two kinds of screen (owner's rule, 2026-12-24). Visual ones (charts, graphs, the form) carry little text. Descriptive ones (guides, help, methods) explain. `docs/VOICE.md` says which is which.
+- Two voices. Labels and values are descriptors. Everything that is a sentence sounds like a person said it (`docs/VOICE.md`).
 - Three measures on every company, always in this order: Availability Score, Speed, Quality.
 - Two chart forms: a horizontal bar with its label and value above it, and one small trend graph per measure.
 - Equal columns and mirrored panels. The same rows in the same order on every company page.
@@ -238,12 +239,14 @@ The guides, How to use Onhold and the Help center are for someone who has never 
 
 ## Copy
 
-### Data: tables, measures, charts, forms, Our Methods
+### Labels: table cells, chart labels, field names, tags, status words
+
+These rules hold for labels only. Sentences, wherever they stand, follow `docs/VOICE.md` (owner's request, 2026-12-24).
 
 - Descriptors and values, not sentences. "Median wait for agent", not "How long people usually wait".
 - No commas. Join with "+" or "or", or use separate rows. Numerals keep their thousands separator. Official titles in cited data keep their wording.
 - No slogans, catchphrases, jokes or address to the reader ("you", "your").
-- Steps are named with a verb and its object: "Select company", "Rank routes to human" (owner's request for prescriptive pages, 2026-12-23).
+- Steps of Our Methods are named with a verb and its object: "Rank routes to human" (owner's request for prescriptive pages, 2026-12-23). Steps of the report form are the question they ask: "Which company did you contact?" (2026-12-24).
 - A person is a Human. "Agent" is used only in "AI agent" and in quoted words such as First words: "agent" (2026-12-23).
 - Say it once: a status that states the hours is not followed by the hours, and a figure explained under Method is not explained again on the page.
 - Same thing, same word: Human, Menu, AI, Not confirmed, Not published, None.
@@ -252,7 +255,7 @@ The guides, How to use Onhold and the Help center are for someone who has never 
 - Source page titles are quoted as published.
 - Exceptions: the slogan on the index is the owner's, "Get help. Help others." (2026-12-24), with a line under it that says what a visitor does here and why a report matters. Each step of Our Methods opens with a short explainer in the owner's own words (2026-12-23), kept word for word.
 
-### Plain words: guides, How to use Onhold, Help center, score box
+### Plainest words: guides, How to use Onhold, Help center
 
 - Short sentences and common words. Speak to the reader. Say "person", not "human", "representative" or "agent".
 - A caption is a verb and little else: Call, Open, Look for, Say, Wait for a person. It is the same for every company. What differs stands beneath it: exact names on a tag, words to say in a speech bubble.
@@ -263,7 +266,7 @@ The guides, How to use Onhold and the Help center are for someone who has never 
 
 - **Signage Yellow** (`person`, #ffd447): a human, and the one thing to do next. Human discs, route discs, File a report, the action of a guide step, one part of every drawing, the wordmark tile. Never text or a thin line on white. Hover is `person-hover`.
 - **Line Open Green** (`open`) and **Line Closed Red** (`closed`): live open and closed status, as text and dot.
-- **Scale** (`scale-0` #c8321c, `scale-1` #e8711a, `scale-2` #eaa400, `scale-3` #6fa814, `scale-4` #15803d; 0 poor, 4 good): every bar that runs from poor to good, and the picked 1 to 5 cells on the report form. Mixed without steps in `src/lib/scale.ts`. Marks only, never text.
+- **Scale** (`scale-0` #c8321c, `scale-1` #e8711a, `scale-2` #eaa400, `scale-3` #6fa814, `scale-4` #15803d; 0 poor, 4 good): every bar that runs from poor to good, and the picked stars on the report form (the person's are yellow, the bot's are ink). Mixed without steps in `src/lib/scale.ts`. Marks only, never text.
 - **Paper 0** page, every card, fields, quiet buttons. **Paper 1** tracks of range and tab controls, chips, hover. **Paper 2** stronger hover, chosen option, tags. **Paper 3** bar tracks and source keys.
 - **Line** (#e6e3da): the rule between rows of a table or list. **Edge** (#8f8b80): field outlines and the dashed sample frame.
 - **Ink** main text, bars of plain amounts, anything selected. **Ink 2** secondary text. **Ink 3** labels, column heads, sample figures. Ink 3 is not for text on Paper 3.
@@ -271,7 +274,7 @@ The guides, How to use Onhold and the Help center are for someone who has never 
 
 ### Named Rules
 
-**The One Job Rule.** Yellow is a person or the one thing to do next. At most one yellow button is in sight at a time: File a report at the top of a company page (owner's request, 2026-12-24), the action of the step in a guide. Everything automated is black and white.
+**The One Job Rule.** Yellow is a person or the one thing to do next. At most one yellow button is in sight at a time: File a report at the top of a company page (owner's request, 2026-12-24), the action of the step in a guide, and on the report form Start talking, then Fill in my report, then Send my report. Everything automated is black and white.
 
 **The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, closure types, relief rates) stay ink. Trend lines take the same colours by height (owner's request, 2026-12-23).
 
@@ -296,8 +299,8 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 
 - One centred wrap, 1320px, 44px sides (20px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
-- **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
-- **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (three equal charts), Reference (folds).
+- **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company, then six columns: Availability Score, Who answers, Speed, Quality, Phone status, Route to human. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
+- **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (three equal cells), Who you'll get (one path each for phone and chat), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (three equal charts), Reference (folds).
 - **Top bar:** three tabs, How to use Onhold, File a report, Help center (owner's request, 2026-12-24). The index has none selected; the wordmark leads there. Our Methods, Privacy, corrections and requests are in the footer and the Help center.
 - **How to use Onhold:** three numbered pictures, why a report matters, what the numbers mean. **Help center:** four big choices, then questions in folds.
 - **Our Methods:** a rail of five steps, one on screen at a time: Collect, Score, Route, Reports, Correct. Each opens with a short explainer, then one list, table or worked example. The rest is folded under it. **Report form:** six steps in one outlined list, one open at a time, plus a 420px list of what follows (owner's request, 2026-12-23).
@@ -326,7 +329,7 @@ Motion shows that two things are the same thing. Figures may move and grow but n
 ## Shapes
 
 - Pill (999px) for buttons, tabs, fields, tags, keys and bars. Well (20px) for text areas. Row (24px) for folds and phone cards. Panel (32px) for panels.
-- **Solid:** a source confirms it. **Hatched bar:** a check no source could settle. **Dashed disc:** not confirmed. **Dashed frame** (1.5px Edge): synthetic data.
+- **Solid:** a source confirms it. **Hatched bar:** a check no source could settle. **Hatched star, chip or slider:** our guess, waiting for a tap. **Dashed disc:** not confirmed. **Dashed frame** (1.5px Edge): synthetic data.
 - Icons are one authored set on a 24px grid. Focus is a 2px ink outline.
 
 ## Components
@@ -369,14 +372,32 @@ Names on tags and answers come from cited facts. Tips on what to say and keep ar
 One set, 120 by 96, one ink line, white fill. Exactly one part is yellow: the thing to touch, or the person or thing that helps. The same drawing always means the same thing. A drawing never stands without its words.
 
 ### Score box (`ScoreBox.astro`)
-Every score on the index opens a box that says how it was made (owner's request, 2026-12-24): what it measures, what went into it, where it comes from, sample size, dates, and how many real reports there are. The reports counted are exactly those behind the number (`src/lib/score-box.ts`). It opens on hover, keyboard focus, click and tap, never covers its own score, and closes with Escape. On a phone it is a sheet at the bottom.
+Every score on the index opens a box behind it (owner's request, 2026-12-24). It shows the figure and what went into it: the seven factors and the date they were last checked, or the bars behind Speed and Quality with the number of reports, the range, and the best and weakest part. No title, no explanation, no source count (the owner's edits, 2026-12-24). One script fills the box for every cell, so a change holds for all companies.
 
 ### Steps (`Rail.astro`, `Order.astro`, `ReportStage.astro`)
 One disc for every step (`.stepdisc`): ringed ahead, filled when current, ticked when passed. The way forward is the ink button (`.btn--go`).
 - **Rail:** equal columns joined by a line that fills. Used by Our Methods. Names hide on phones, where the step heading carries them.
 - **Order:** a numbered list of name and one descriptor, for things that happen in a fixed sequence. `stack` for a narrow column.
-- **Report form:** a question appears when the one before it is answered. A finished step closes to its answers on one line with Edit. Continue names what is missing. After an edit it returns to the first open step, or to Send report.
+- **Report form:** five steps. A question appears when the one before it is answered. A finished step closes to its answers on one line with Change. Next names what is missing. A card beside the form fills in as they answer and becomes the receipt; on phones it shows only there.
+
+### Told report (`StoryBox.astro`, `Heard.astro`)
+A box above the form takes the story, spoken or typed (owner's request, 2026-12-24). After it is read, all five steps stand open and a bar at the bottom counts what is left, jumps to the next one, and turns into Send my report at zero.
+- What they said is filled in, with their words underneath and the few words around them.
+- What we worked out is hatched and not chosen. One tap keeps it, a tap elsewhere changes it. There is no button that accepts everything.
+- The wait always takes a tap, since speech mishears "fifteen" as "fifty". The comment goes out only after Post this.
+
+### Stars (`Stars.astro`)
+The person and the bot stand side by side with the same five words, so the two compare directly: yellow stars for the person, ink for the bot. The other four run red to green. The word for the picked star stands beside it. Overall is last and largest.
 - **Our Methods:** every part keeps its address (`/method/#availability`), which opens its step. Steps out of sight are still found by the browser's search in the page. Availability Score shows one company's points per check.
+
+### Industry trends (`IndustryTrends.astro`)
+On `/ai-vs-human/` (owner's request, 2026-12-24): the share handled by AI and menus against people, with average quality laid over it on the same days. Ink rises from the bottom, yellow fills the rest, and quality is a white line with an ink edge. Both scales start at 0 and end at their most, 100% and 5, so neither is stretched to make a point. Three figures on top are the key: the average of the range, or the day under the pointer. One control picks the industry, the other the range (6m to start). Every company counts the same. Sample and real figures never mix: the dashed frame and the Sample tag stay until 3 companies of an industry have real figures.
+
+### Answer map (`AnswerMap.astro`)
+Who answers first at every company (owner's request, 2026-12-24). One territory per industry, one tile per company, coloured by the answer: Person yellow, Menu grey, AI ink, Not confirmed dashed, None found hatched. A small mark on each tile says the same without colour. Chat and Phone turn the tiles over. The key picks out one answer and dims the rest. A tile opens a card with both answers, the shortcut, the number and links to the guide, the sources and the report form. One Tab stop per territory, arrow keys inside it. Without scripts the map shows chat and each tile leads to the company's page.
+
+### Paths (`WhoAnswers.astro`)
+What happens after you call or open the chat, left to right: you, who answers, the handover, a person. A solid line is confirmed, a dotted one is not. A "?" stop links to the report form.
 
 ### Trend graphs (`Trend.astro`)
 One small graph per measure: Availability Score, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
@@ -422,8 +443,8 @@ The one thing to do next is yellow (`.btn--call`), the way on in a set of steps 
 - **Do** set every card on white inside a 1.5px outline: solid Edge, or dashed Edge for sample data (owner's request, 2026-12-23).
 
 ### Don't:
-- **Don't** write sentences where data stands. Plain sentences belong to the guides, How to use Onhold, the Help center and the score box. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.
-- **Don't** put information in hover labels. Two exceptions: the preview on each index column heading (owner's request, 2026-12-23), which also opens on keyboard focus and repeats the Definitions table, and the score box, which also opens on focus, click and tap.
+- **Don't** write sentences where data stands. Plain sentences belong to the guides, How to use Onhold and the Help center. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.
+- **Don't** put information in hover labels. Two exceptions: the short preview on the first index column headings (owner's request, 2026-12-23), which also opens on keyboard focus, and the score box, which also opens on focus, click and tap.
 - **Don't** add a third chart form, a second typeface or another accent colour.
 - **Don't** give a card a grey ground, nest cards, or use side stripes, gradients, blur or shadows.
 - **Don't** recolour or box a company's logo.

@@ -5,36 +5,34 @@ import Facts from '../components/Facts.astro';
 import Frames from '../components/Frames.astro';
 import Icon from '../components/Icon.astro';
 import { BACKEND } from '../lib/backend.ts';
-import { companies, href } from '../lib/data.ts';
+import { href } from '../lib/data.ts';
 import type { Frame } from '../lib/guide.ts';
 import type { Fact } from '../lib/plain.ts';
-import { WAIT_POOR } from '../lib/scale.ts';
-import { MIN_SCORE_DAYS, MIN_SCORE_N } from '../lib/scoring.ts';
 
 const STEPS: Frame[] = [
   { scene: 'search', text: 'Find your company' },
-  { scene: 'list', text: 'Follow its guide, one small step at a time' },
+  { scene: 'list', text: 'Follow its guide, one step at a time' },
   { scene: 'rate', text: 'File a report to say how it went' },
 ];
 const REPORT: Frame[] = [
-  { scene: 'check', text: BACKEND ? 'We check it for spam and private details' : 'We read it and check it for private details' },
-  { scene: 'megaphone', text: 'It goes on the company’s page for everyone to see' },
-  { scene: 'person', text: 'The next person knows what to expect' },
+  { scene: 'check', text: BACKEND ? 'Software checks it for spam and private details' : 'We read it and check it for private details' },
+  { scene: 'megaphone', text: 'It goes on the company’s page, latest at the top' },
+  { scene: 'person', text: 'Other customers can read it before they call' },
 ];
 const fact = (scene: Fact['scene'], question: string, text: string): Fact => ({ scene, question, answers: [{ about: null, text }] });
 const NUMBERS: Fact[] = [
-  fact('person', 'Availability Score', 'How easy it is to reach a person. 100 is the best.'),
-  fact('clock', 'Speed', `How many minutes people waited for a person. Less is better. ${WAIT_POOR} or more is poor.`),
-  fact('rate', 'Quality', 'How people rated the help they got. 5 is the best.'),
-  fact('call', 'Phone status', 'Whether the phone line is open right now.'),
-  fact('open', 'Route to human', 'The most direct way we know to reach a person.'),
-  fact('info', 'Sample', `Made-up numbers that hold the place until ${MIN_SCORE_N} real reports arrive on ${MIN_SCORE_DAYS} different days.`),
+  fact('person', 'Availability Score', 'How easy it is to reach a human, on a 0-100 scale. Uses an objective formula.'),
+  fact('clock', 'Speed', 'Average number of minutes customers waited to reach a person.'),
+  fact('rate', 'Quality', 'Average customer rating, on a 1-5 scale.'),
+  fact('ring', 'Who answers', 'A person, chatbot, etc.'),
+  fact('call', 'Phone status', 'Open or closed, based on published hours.'),
+  fact('open', 'Route to human', 'The most direct way to reach a person.'),
+  fact('info', 'Sample', 'Made-up numbers. They go away once we have enough real reports.'),
 ];
-const count = companies().length;
 ---
 <Base
   title="How to use Onhold | Onhold"
-  description="Find your company, follow its guide, then file a report. Each report helps the next person and holds the company accountable."
+  description={`Look up a company, follow its guide to a person, then report how it went.${BACKEND ? ' No account needed.' : ''}`}
   current="how"
 >
   <div class="wrap how">
@@ -45,23 +43,24 @@ const count = companies().length;
       <section aria-label="Three steps">
         <Frames frames={STEPS} />
         <div class="how__go">
-          <a class="btn btn--go btn--big" href={href('/#chart')}><Icon name="search" /> Choose from {count} companies</a>
+          <a class="btn btn--go btn--big" href={href('/#chart')}><Icon name="search" /> Choose a company</a>
         </div>
       </section>
 
       <section aria-labelledby="report-title">
         <h2 id="report-title">Why your report matters</h2>
-        <p class="how__lead">Companies say how good their help is. You know how it really went. Reports are the only thing behind Speed and Quality, so every one makes them more accurate, and shows which companies treat people well and which do not.</p>
+        <p class="how__lead">Any company can say that its customer service is great. But, to date, there is no real-time, crowd-sourced index that holds them to it.</p>
         <Frames frames={REPORT} />
+        {BACKEND?.draft && <p class="how__note">If you don’t want to fill in the form yourself, you can describe what happened out loud. Our AI tooling will populate the form on your behalf, and you can put the finishing touches on it before submitting.</p>}
         <div class="how__go">
           <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
         </div>
       </section>
 
       <section aria-labelledby="numbers-title">
-        <h2 id="numbers-title">What the numbers mean</h2>
+        <h2 id="numbers-title">What each score and label means</h2>
         <Facts facts={NUMBERS} />
-        <p class="how__note">Hold the pointer over a score, or tap it, to see how it was made. <a href={href('/method/')}>Read all our methods</a></p>
+        <p class="how__note"><a href={href('/method/')}>Our Methods</a></p>
       </section>
     </div>
   </div>

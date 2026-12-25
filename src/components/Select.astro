@@ -48,7 +48,7 @@ const { id, options, labelledby, placeholder, prefix = '', search, ...rest } = A
   </button>
   )}
   <div class="menu-panel select__panel" data-select-panel hidden>
-    <ul class="menu-rows" id={`${id}-list`} role="listbox" aria-labelledby={labelledby}>
+    <ul class="menu-rows" id={`${id}-list`} tabindex="-1" role="listbox" aria-labelledby={labelledby}>
       {options.map((o, i) => (
         <li role="option" id={`${id}-${i}`} aria-selected={String(!placeholder && i === 0)} data-index={placeholder ? i + 1 : i} data-name={search && `${o.label} ${o.search ?? ''}`.toLowerCase()}>
           <MenuRow name={o.label} detail={o.detail} logo={o.logo}>{!search && <span class="menu-row__tick"><Icon name="yes" /></span>}</MenuRow>

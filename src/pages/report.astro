@@ -1,558 +1,219 @@
 ---
 import Base from '../layouts/Base.astro';
-import Glyph from '../components/Glyph.astro';
+import Ask from '../components/Ask.astro';
 import Icon from '../components/Icon.astro';
-import Order from '../components/Order.astro';
+import ReportCard from '../components/ReportCard.astro';
 import ReportStage from '../components/ReportStage.astro';
 import Select from '../components/Select.astro';
-import { ASKS_DATA_USE, BACKEND } from '../lib/backend.ts';
-import { CODE_DAYS } from '../../shared/delete-code.ts';
-import { CONSENT_VERSION } from '../../shared/report.ts';
+import Stars from '../components/Stars.astro';
+import StoryBox from '../components/StoryBox.astro';
+import { ASK, BAR, CHANNELS, DAYS, DAY_OR_MORE, HEARD, OUTCOMES, REQUESTS, SEND, STEPS, WAYS } from '../lib/ask.ts';
+import { ASKS_DATA_USE, BACKEND, LIVE_URL } from '../lib/backend.ts';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
-import { CATEGORY, WAY } from '../lib/labels.ts';
+import { MIN_SCORE_N } from '../lib/scoring.ts';
+import { CODE_DAYS } from '../../shared/delete-code.ts';
+import { COMMENT_MAX, CONSENT_VERSION } from '../../shared/report.ts';
 import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
-import { good, tone } from '../lib/scale.ts';
 
 const list = companies()
-  .map(({ facts }) => ({ value: facts.shortName, label: facts.shortName, detail: INDUSTRIES[facts.industry].label, logo: facts.slug, search: facts.name }))
+  .map(({ facts }) => ({ value: facts.slug, label: facts.shortName, detail: INDUSTRIES[facts.industry].label, logo: facts.slug, search: facts.name }))
   .sort((a, b) => a.label.localeCompare(b.label));
-
-const REQUESTS = [
-  ['refund', 'Refund'], ['change', 'Change'], ['cancel', 'Cancellation'], ['billing', 'Billing'],
-  ['dispute', 'Dispute'], ['technical', 'Technical'], ['other', 'Other'],
-];
-const CHANNELS = [
-  ['phone', 'Phone'], ['chat', 'Chat'], ['app', 'App'], ['sms', 'Text'], ['social', 'Social'], ['email', 'Email'], ['in_person', 'In person'],
-];
-const OUTCOMES = [
-  ['resolved', 'Resolved', 'yes'],
-  ['partial', 'Partial', 'partial'],
-  ['unresolved', 'Unresolved', 'no'],
-] as const;
-
-const STAGES = [
-  { id: 'company', title: 'Select company' },
-  { id: 'contact', title: 'Describe contact' },
-  { id: 'access', title: 'Record wait' },
-  { id: 'result', title: 'Record result' },
-  { id: 'ratings', title: 'Rate service' },
-  { id: 'send', title: 'Send report' },
-];
-/** What happens to a report after the last step. */
-const AFTER = BACKEND
-  ? [
-    { label: 'Checks', detail: 'Automatic privacy and spam checks' },
-    { label: 'Publication', detail: 'Company page' },
-  ]
-  : [
-    { label: 'GitHub', detail: 'Public issue. Login required.' },
-    { label: 'Review', detail: 'Privacy and spam check' },
-    { label: 'Publication', detail: 'Company page' },
-  ];
+const OUTCOME_ICON = { resolved: 'yes', partial: 'partial', unresolved: 'no' } as const;
+const ADD_COMPANY = `${REPO_URL}/issues/new?template=add-company.yml`;
+const entries = <K extends string>(words: Record<K, string>) => Object.entries(words) as [K, string][];
 ---
 <Base
   title="File a report | Onhold"
-  description="Customer service report form. One contact per report. Request. Channel. Wait. Result. Rating."
+  description="Tell other customers how long you waited, whether you reached a person and whether your problem got fixed."
   current="report"
 >
-  <div class="wrap page">
+  <div class="wrap page" data-report-page data-loading data-home={href('/')} data-live={LIVE_URL} data-minimum={MIN_SCORE_N} data-thanks="Thank you. We’ve received your report." data-delete-url={new URL(href('/delete/'), Astro.site).href}>
     <header class="pagehead">
-      <h1>File a report</h1>
+      <h1>Tell us how it went</h1>
     </header>
 
-    <div class="layout">
-      <form class="form" data-report-form data-repo={REPO_URL} data-endpoint={BACKEND?.submit} data-consent={CONSENT_VERSION} data-sitekey={BACKEND?.siteKey} data-home={href('/')} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label, CATEGORY[id].label]))} data-ways={JSON.stringify(Object.fromEntries(REACHED_BY.map((way) => [way.label, way.id])))} novalidate>
-        <div class="stages">
-          <ReportStage {...STAGES[0]} n={1}>
-            <div class="row" data-ask="company">
-              <label class="row__label" for="company" id="company-label">Company</label>
-              <Select id="company" name="company" labelledby="company-label" placeholder="Company name" search="Company not listed" options={list} required />
-              <p class="row__hint">{BACKEND ? 'One contact per report. No account required.' : 'GitHub login required to send. Copy option without login.'}</p>
-            </div>
-          </ReportStage>
+    <div class="layout" data-working>
+      <div class="main">
+        {BACKEND?.draft && <StoryBox endpoint={BACKEND.draft} />}
 
-          <ReportStage {...STAGES[1]} n={2}>
-            <div class="row" role="radiogroup" aria-labelledby="request-label" data-ask="request">
-              <span class="row__label" id="request-label">Request</span>
-              <div class="chips">
-                {REQUESTS.map(([value, label]) => (
-                  <label class="chip"><input type="radio" name="request" value={value} required /><span>{label}</span></label>
-                ))}
-              </div>
-            </div>
-            <div class="row" role="radiogroup" aria-labelledby="channel-label" data-ask="channel">
-              <span class="row__label" id="channel-label">Channel</span>
-              <div class="chips">
-                {CHANNELS.map(([value, label]) => (
-                  <label class="chip"><input type="radio" name="channel" value={value} required /><span>{label}</span></label>
-                ))}
-              </div>
-            </div>
-            <label class="row" for="date" data-ask="date">
-              <span class="row__label">Date</span>
-              <input class="field field--short" id="date" name="date" type="date" required />
-            </label>
-          </ReportStage>
+        <form class="form" data-report-form data-repo={REPO_URL} data-endpoint={BACKEND?.submit} data-consent={CONSENT_VERSION} data-sitekey={BACKEND?.siteKey} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label]))} data-ways={JSON.stringify(Object.fromEntries(REACHED_BY.map((way) => [way.id, way.label])))} autocomplete="off" novalidate>
+          <div class="stages">
+            <ReportStage {...STEPS[0]} n={1}>
+              <Ask field="company" for="company" label={ASK.company.label} hint={BACKEND ? undefined : 'You need a GitHub account to send it.'}>
+                <Select id="company" name="company" labelledby="ask-company" placeholder="Start typing a name" search="We don’t cover that company yet." options={list} />
+                <p class="notlisted" data-not-listed hidden><span data-not-listed-text></span> <a href={ADD_COMPANY}>Request it</a></p>
+                <p class="missing"><a href={ADD_COMPANY}>Request a company</a></p>
+              </Ask>
+            </ReportStage>
 
-          <ReportStage {...STAGES[2]} n={3}>
-            <div class="row" role="radiogroup" aria-labelledby="reached-label" data-ask="reached">
-              <span class="row__label" id="reached-label">Human reached</span>
-              <div class="chips">
-                <label class="chip"><input type="radio" name="reached" value="yes" required /><span><Icon name="yes" /> Yes</span></label>
-                <label class="chip"><input type="radio" name="reached" value="no" required /><span><Icon name="no" /> No</span></label>
-              </div>
-            </div>
-            <label class="row" for="minutes" data-ask="minutes">
-              <span class="row__label">Wait for human (minutes)</span>
-              <input class="field field--short" id="minutes" name="minutes" type="number" inputmode="numeric" min="0" max="1440" placeholder="12" required />
-            </label>
-            <div class="row" role="radiogroup" aria-labelledby="way-label" data-ask="reachedBy">
-              <span class="row__label" id="way-label">Access method <span class="dim">(optional)</span></span>
-              <div class="chips">
-                {REACHED_BY.map((way) => (
-                  <label class="chip"><input type="radio" name="reachedBy" value={way.label} /><span>{WAY[way.id]}</span></label>
-                ))}
-              </div>
-            </div>
-            <div class="row" data-ask="aiShare">
-              <label class="row__label" for="aiShare">Automation share</label>
-              <div class="slide">
-                <output class="slide__value num" for="aiShare" data-out="aiShare">Not set</output>
-                <input class="slide__input slide__input--ai" id="aiShare" name="aiShare" type="range" min="0" max="100" step="5" value="50" data-unset aria-describedby="aiShare-hint" />
-                <div class="slide__ends">
-                  <Glyph kind="person" label="0%" text small />
-                  <Glyph kind="ai" label="100%" text small />
+            <ReportStage {...STEPS[1]} n={2}>
+              <Ask field="request" {...ASK.request} radio>
+                <div class="chips">
+                  {entries(REQUESTS).map(([value, label]) => <label class="chip"><input type="radio" name="request" value={value} /><span>{label}</span></label>)}
                 </div>
-              </div>
-              <p class="row__hint" id="aiShare-hint">Automation = menus + bots + AI assistants</p>
-            </div>
-          </ReportStage>
-
-          <ReportStage {...STAGES[3]} n={4}>
-            <div class="row" role="radiogroup" aria-labelledby="outcome-label" data-ask="outcome">
-              <span class="row__label" id="outcome-label">Status</span>
-              <div class="chips">
-                {OUTCOMES.map(([value, label, icon]) => (
-                  <label class="chip"><input type="radio" name="outcome" value={value} required /><span><Icon name={icon} /> {label}</span></label>
-                ))}
-              </div>
-            </div>
-            <details class="more" data-ask="more">
-              <summary>More details <span class="dim">(optional)</span> <Icon name="down" /></summary>
-              <div class="more__fields">
-                <label class="row" for="time">
-                  <span class="row__label">Start time</span>
-                  <input class="field" id="time" name="time" type="time" />
-                </label>
-                <label class="row" for="contacts">
-                  <span class="row__label">Total contacts</span>
-                  <input class="field" id="contacts" name="contacts" type="number" inputmode="numeric" min="1" max="50" value="1" required />
-                </label>
-                <label class="row" for="totalMinutes">
-                  <span class="row__label">Total time (minutes)</span>
-                  <input class="field" id="totalMinutes" name="totalMinutes" type="number" inputmode="numeric" min="0" max="10080" />
-                </label>
-                <label class="row" for="cost">
-                  <span class="row__label">Fees paid (USD)</span>
-                  <input class="field" id="cost" name="cost" type="number" inputmode="decimal" min="0" max="100000" step="0.01" />
-                </label>
-              </div>
-            </details>
-          </ReportStage>
-
-          <ReportStage {...STAGES[4]} n={5}>
-            <p class="row__hint">1 = poor / 5 = excellent</p>
-            <div class="rates">
-              {RATING_DIMENSIONS.map((d) => (
-                <div class="raterow" role="radiogroup" aria-labelledby={`rate-${d.id}-label`} data-ask={`rate-${d.id}`}>
-                  <span class="raterow__text">
-                    <span class="row__label" id={`rate-${d.id}-label`}>{CATEGORY[d.id].label}</span>
-                    <span class="raterow__ask">{CATEGORY[d.id].measures}</span>
-                  </span>
-                  <span class="rate" style={[1, 2, 3, 4, 5].map((n) => `--r${n}:${tone(good.rating(n))}`).join(';')}>
-                    {[1, 2, 3, 4, 5].map((n) => (
-                      <label class="rate__cell">
-                        <input type="radio" name={`rate-${d.id}`} value={n} aria-label={`${n} of 5`} />
-                        <span class="num">{n}</span>
-                      </label>
-                    ))}
-                  </span>
+              </Ask>
+              <Ask field="channel" {...ASK.channel} radio>
+                <div class="chips">
+                  {entries(CHANNELS).map(([value, label]) => <label class="chip"><input type="radio" name="channel" value={value} /><span>{label}</span></label>)}
                 </div>
-              ))}
-            </div>
-          </ReportStage>
+              </Ask>
+              <Ask field="contacted_on" {...ASK.contacted_on} radio>
+                <div class="chips">
+                  {entries(DAYS).map(([value, label]) => <label class="chip"><input type="radio" name="contacted_on" value={value} /><span>{label}</span></label>)}
+                  <span data-only="other-day" hidden><input class="field field--short" type="date" name="contacted_day" aria-label="Which day" /></span>
+                </div>
+              </Ask>
+            </ReportStage>
 
-          <ReportStage {...STAGES[5]} n={6} last>
-            <div class="row" data-ask="text">
-              <label class="row__label" for="text">Comment <span class="dim">(optional)</span></label>
-              <textarea class="field" id="text" name="text" maxlength="600" aria-describedby="text-hint"></textarea>
-              <p class="row__hint" id="text-hint"><span data-count>0</span> / 600. Public. No names. No account numbers. No private data.</p>
-            </div>
-            {BACKEND && (
-              <div class="row">
-                <span class="row__label">Data use</span>
-                <p class="row__hint">Required to send: publication on this site. <a href={href('/privacy/')}>Privacy</a></p>
-                {ASKS_DATA_USE && (
-                  <>
-                    <label class="consent"><input type="checkbox" name="useModel" /> <span>Training of AI and ML models <span class="dim">(optional)</span></span></label>
-                    <label class="consent"><input type="checkbox" name="useCommercial" /> <span>Sale to companies as de-identified data <span class="dim">(optional)</span></span></label>
-                  </>
-                )}
+            <ReportStage {...STEPS[2]} n={3}>
+              <Ask field="reached_human" {...ASK.reached_human} radio>
+                <div class="chips">
+                  <label class="chip"><input type="radio" name="reached_human" value="yes" /><span><Icon name="yes" /> Yes</span></label>
+                  <label class="chip"><input type="radio" name="reached_human" value="no" /><span><Icon name="no" /> No</span></label>
+                </div>
+              </Ask>
+              <Ask field="minutes_to_human" {...ASK.minutes_to_human}>
+                <div class="wait">
+                  <label class="wait__part"><input class="field" type="number" name="wait_hours" inputmode="numeric" min="0" max="24" /> hours</label>
+                  <label class="wait__part"><input class="field" type="number" name="wait_minutes" inputmode="numeric" min="0" max="1440" /> minutes</label>
+                  <label class="chip"><input type="checkbox" name="wait_day" /><span>{DAY_OR_MORE}</span></label>
+                </div>
+              </Ask>
+              <Ask field="ai_share" for="ai_share" {...ASK.ai_share}>
+                <div class="slide">
+                  <output class="slide__value" for="ai_share" data-out="ai_share">Slide to answer</output>
+                  <input class="slide__input" id="ai_share" name="ai_share" type="range" min="0" max="100" step="5" value="50" data-unset aria-describedby="ask-ai_share-hint" />
+                  <div class="slide__ends" aria-hidden="true"><span>None of it</span><span>All of it</span></div>
+                </div>
+              </Ask>
+              <Ask field="reached_by" {...ASK.reached_by} optional radio>
+                <div class="chips">
+                  {entries(WAYS).map(([value, label]) => <label class="chip"><input type="radio" name="reached_by" value={value} /><span>{label}</span></label>)}
+                </div>
+              </Ask>
+            </ReportStage>
+
+            <ReportStage {...STEPS[3]} n={4}>
+              <Ask field="outcome" {...ASK.outcome} radio>
+                <div class="chips">
+                  {entries(OUTCOMES).map(([value, label]) => <label class="chip"><input type="radio" name="outcome" value={value} /><span><Icon name={OUTCOME_ICON[value]} /> {label}</span></label>)}
+                </div>
+              </Ask>
+              <Ask field="contacts" {...ASK.contacts} radio>
+                <div class="chips">
+                  {['1', '2', '3', '4'].map((n) => <label class="chip chip--n"><input type="radio" name="contacts" value={n} /><span>{n}</span></label>)}
+                  <label class="chip"><input type="radio" name="contacts" value="more" /><span>More</span></label>
+                  <span data-only="more-contacts" hidden><input class="field field--tiny" type="number" name="contacts_more" inputmode="numeric" min="1" max="50" aria-label="How many times" /></span>
+                </div>
+              </Ask>
+              <div class="ratings" data-with>
+                <div class="duel" data-duel>
+                  <Stars field="rating_people" />
+                  <Stars field="rating_automation" />
+                  <p class="duel__line" role="status" data-duel-line hidden></p>
+                </div>
+                <div class="three">
+                  <Stars field="rating_access" />
+                  <Stars field="rating_speed" />
+                  <Stars field="rating_resolution" />
+                </div>
+                <Stars field="rating_overall" size="large" />
               </div>
-            )}
-            {BACKEND && (
-              <div class="row" data-ask="bot">
-                <span class="row__label">Bot test</span>
-                <div class="bottest" data-bot-test></div>
+            </ReportStage>
+
+            <ReportStage {...STEPS[4]} n={5} last>
+              <Ask field="comment" for="comment" {...ASK.comment} optional>
+                <textarea class="field" id="comment" name="comment" maxlength={COMMENT_MAX} aria-describedby="comment-hint"></textarea>
+                <p class="small" id="comment-hint">Please leave out names and account numbers. <span class="num"><span data-count>0</span> / {COMMENT_MAX}</span></p>
+                <div class="names" data-names hidden>
+                  <p data-names-text></p>
+                  <div class="names__list" data-names-list></div>
+                </div>
+                <div class="post" role="radiogroup" aria-label="What happens to this comment" data-post hidden>
+                  <p class="small">{HEARD.comment}</p>
+                  <div class="chips">
+                    {entries(HEARD.post).map(([value, label]) => <label class="chip"><input type="radio" name="comment_post" value={value} /><span>{label}</span></label>)}
+                  </div>
+                </div>
+              </Ask>
+              <details class="more" data-extras>
+                <summary>More details <span class="dim">(optional)</span> <Icon name="down" /></summary>
+                <div class="more__fields">
+                  <Ask field="contacted_hour" for="contacted_hour" {...ASK.contacted_hour}><input class="field" id="contacted_hour" name="contacted_hour" type="time" /></Ask>
+                  <Ask field="total_minutes" for="total_minutes" {...ASK.total_minutes}><input class="field" id="total_minutes" name="total_minutes" type="number" inputmode="numeric" min="0" max="10080" /></Ask>
+                  <Ask field="cost_usd" for="cost_usd" {...ASK.cost_usd}><input class="field" id="cost_usd" name="cost_usd" type="number" inputmode="decimal" min="0" max="100000" step="0.01" /></Ask>
+                </div>
+              </details>
+              {BACKEND && (
+                <div class="consents">
+                  <p class="small">We’ll publish this report for anyone to read. <a href={href('/privacy/')}>Privacy</a></p>
+                  {ASKS_DATA_USE && (
+                    <>
+                      <label class="consent"><input type="checkbox" name="useModel" /> <span>Training of AI and ML models <span class="dim">(optional)</span></span></label>
+                      <label class="consent"><input type="checkbox" name="useCommercial" /> <span>Sale to companies as de-identified data <span class="dim">(optional)</span></span></label>
+                    </>
+                  )}
+                </div>
+              )}
+              <div class="send" slot="actions">
+                <button class="btn btn--call" type="submit"><span>{BACKEND ? SEND.button : 'Continue on GitHub'}</span></button>
               </div>
-            )}
-            <div class="form__actions" slot="actions">
-              <button class="btn btn--call" type="submit">{BACKEND ? 'Submit report' : <>Continue on GitHub <Icon name="out" /></>}</button>
-              <button class="btn btn--quiet" type="button" data-copy-report><Icon name="copy" /> <span data-copy-report-label>Copy report</span></button>
-            </div>
-          </ReportStage>
-        </div>
-        <noscript><style is:inline>
-          .stage .stage__body { display: grid !important; }
-          .stage [data-continue] { display: none !important; }
-        </style></noscript>
+            </ReportStage>
+          </div>
 
-        <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
-      </form>
+          <div class="bar" role="region" aria-label="What’s left" data-bar hidden>
+            <p role="status" data-bar-text></p>
+            <button class="btn btn--go" type="button" data-bar-next>{BAR.next}</button>
+            <button class="btn btn--call" type="submit" data-bar-send hidden><span>{SEND.button}</span></button>
+          </div>
 
-      <section class="panel receipt" data-receipt tabindex="-1" aria-labelledby="receipt-title" hidden>
-        <h2 id="receipt-title">Report received</h2>
-        <dl class="spec">
-          <div><dt>Status</dt><dd>Automatic checks</dd></div>
-          <div><dt>Company</dt><dd data-receipt-company></dd></div>
-          <div><dt>Delete code</dt><dd><code data-receipt-code></code></dd></div>
-          <div><dt>Code use</dt><dd><a href={href('/delete/')}>Report deletion</a>. Shown once. Valid {CODE_DAYS} days.</dd></div>
-        </dl>
-        <div class="form__actions">
-          <a class="btn btn--call" data-receipt-link href={href('/')}>Company page</a>
-          <a class="btn btn--quiet" href={href('/report/')}>New report</a>
-        </div>
-      </section>
+          <div class="trap" aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
+        </form>
+        <noscript>
+          <style is:inline>[data-report-form], [data-story], [data-story-or], .side { display: none !important; }</style>
+          <p class="stake">This form needs JavaScript, which is turned off in your browser. You can still <a href={href('/#chart')}>look up a company</a> without it.</p>
+        </noscript>
+      </div>
 
-      <aside class="side">
-        <section class="panel side__card" aria-labelledby="next-title">
-          <h2 id="next-title">After submission</h2>
-          <Order rows={AFTER} stack />
-          <p class="side__links">{!BACKEND && <a href={`${REPO_URL}/issues`}>Open reports</a>} <a href={href('/method/#reports')}>Reports method</a></p>
-        </section>
-      </aside>
+      <aside class="side"><ReportCard /></aside>
     </div>
+
+    <div class="receipt" data-receipt hidden>
+      <div data-receipt-card></div>
+      <div class="receipt__rest">
+        <section class="receipt__part" aria-label="What happens now">
+          <p class="receipt__lead">Most reports appear on <span data-company-name></span>’s page within a few minutes.</p>
+          <div class="receipt__standing" data-receipt-standing hidden>
+            <p><span>Reports toward a real score</span> <span class="num" data-receipt-standing-count></span></p>
+            <span class="rail" aria-hidden="true"></span>
+          </div>
+        </section>
+        <section class="receipt__part panel receipt__code" aria-labelledby="code-title">
+          <h2 id="code-title">Save your delete code</h2>
+          <p>It lets you <a href={href('/delete/')}>delete your report</a> for {CODE_DAYS} days. We can’t look it up later.</p>
+          <code data-receipt-code></code>
+          <div class="receipt__actions">
+            <button class="btn btn--quiet btn--small" type="button" data-receipt-copy><Icon name="copy" /> <span>Copy code</span></button>
+            <button class="btn btn--quiet btn--small" type="button" data-receipt-save>Save as a file</button>
+          </div>
+        </section>
+        <div class="receipt__actions">
+          <a class="btn btn--call" data-receipt-link href={href('/')}><span>Go to <span data-company-name></span>’s page</span></a>
+          <a class="btn btn--quiet" href={href('/report/')}>File another report</a>
+        </div>
+      </div>
+    </div>
+
+    {BACKEND && (
+      <div class="botcheck" role="region" aria-label="Person check" tabindex="-1" data-bot-test>
+        <p role="status">We’re checking that you’re a person</p>
+        <div data-bot-widget></div>
+      </div>
+    )}
   </div>
 
   <script>
-    import { botTest } from '../lib/bot-test.ts';
-
-    const form = document.querySelector<HTMLFormElement>('[data-report-form]')!;
-    const company = form.elements.namedItem('company') as HTMLSelectElement;
-    const date = form.elements.namedItem('date') as HTMLInputElement;
-    const text = form.elements.namedItem('text') as HTMLTextAreaElement;
-
-    // Local date, not UTC, so "today" is the visitor's today.
-    const today = new Date();
-    date.value = new Date(today.getTime() - today.getTimezoneOffset() * 60_000).toISOString().slice(0, 10);
-    date.max = date.value;
-
-    const wanted = new URLSearchParams(location.search).get('company');
-    if (wanted) {
-      const option = [...company.options].find((o) => o.dataset.slug === wanted);
-      if (option) company.value = option.value;
-      company.dispatchEvent(new Event('onhold:sync'));
-    }
-
-    const value = (name: string) => new FormData(form).get(name)?.toString().trim() ?? '';
-
-    // Human help is only asked when a person was reached; Automation only when some automation was involved.
-    const DIMENSIONS = JSON.parse(form.dataset.dimensions!) as [string, string, string][];
-    const applies = (id: string) =>
-      id === 'people' ? value('reached') === 'yes' : id === 'automation' ? !(isSet('aiShare') && value('aiShare') === '0') : true;
-
-    // Sliders start unset, so an untouched one never records a midpoint the reporter did not choose.
-    const sliders = [...form.querySelectorAll<HTMLInputElement>('input[type="range"]')];
-    const isSet = (name: string) => !(form.elements.namedItem(name) as HTMLInputElement).hasAttribute('data-unset');
-    for (const slider of sliders) {
-      for (const type of ['input', 'pointerdown', 'keydown'] as const) {
-        slider.addEventListener(type, (event) => {
-          if (type === 'keydown' && (event as KeyboardEvent).key === 'Tab') return;
-          slider.removeAttribute('data-unset');
-          slider.style.setProperty('--value', slider.value);
-          refresh();
-        });
-      }
-    }
-
-    /* ---- questions: each one appears once the one before it is answered ---- */
-
-    const LABELS: Record<string, string> = {
-      company: 'Company', request: 'Request', channel: 'Channel', date: 'Date', reached: 'Human reached', minutes: 'Wait for human',
-      aiShare: 'Automation share', outcome: 'Status',
-      ...Object.fromEntries(DIMENSIONS.map(([id, , shown]) => [`rate-${id}`, `${shown} rating`])),
-    };
-    /** Left out for this contact, whatever was entered before. */
-    const skipped = (ask: string) =>
-      ask === 'minutes' || ask === 'reachedBy' ? value('reached') !== 'yes' : ask.startsWith('rate-') ? !applies(ask.slice(5)) : false;
-    const answered = (ask: string) => !(ask in LABELS) || (ask === 'aiShare' ? isSet('aiShare') : value(ask) !== '');
-    const bad = (el: Element): el is HTMLInputElement =>
-      el instanceof HTMLInputElement && el.type !== 'radio' && !el.checkValidity() && !skipped(el.closest<HTMLElement>('[data-ask]')?.dataset.ask ?? '');
-
-    interface Stage { el: HTMLElement; head: HTMLButtonElement; body: HTMLElement; error: HTMLElement; asks: HTMLElement[] }
-    const stages = [...form.querySelectorAll<HTMLElement>('[data-stage]')].map((el): Stage => ({
-      el,
-      head: el.querySelector('[data-head]')!,
-      body: el.querySelector('[data-body]')!,
-      error: el.querySelector('[data-error]')!,
-      asks: [...el.querySelectorAll<HTMLElement>('[data-ask]')],
-    }));
-    const last = stages.length - 1;
-    const missing = (stage: Stage) => stage.asks.map((el) => el.dataset.ask!).filter((ask) => !skipped(ask) && !answered(ask));
-    const complete = (stage: Stage) => !missing(stage).length && ![...stage.body.querySelectorAll('input')].some(bad);
-    let at = 0;
-    let reached = 0;
-
-    const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.parentElement?.textContent?.trim() ?? '';
-    /** The answers of a closed step, on one line. */
-    const ANSWERS: (() => string[])[] = [
-      () => [value('company')],
-      () => [picked('request'), picked('channel'), value('date')],
-      () => [
-        value('reached') === 'yes' ? 'Human' : 'No human',
-        value('reached') === 'yes' && value('minutes') ? `${value('minutes')} min` : '',
-        `${value('aiShare')}% automated`,
-      ],
-      () => [picked('outcome')],
-      () => [`Overall ${value('rate-overall')} / 5`],
-      () => [],
-    ];
-
-    function refresh() {
-      form.querySelector<HTMLElement>('[data-out="aiShare"]')!.textContent = isSet('aiShare') ? `${value('aiShare')}%` : 'Not set';
-      form.querySelector<HTMLElement>('[data-count]')!.textContent = String(text.value.length);
-      stages.forEach((stage, i) => {
-        let open = true;
-        for (const el of stage.asks) {
-          const ask = el.dataset.ask!;
-          if (skipped(ask)) { el.hidden = true; continue; }
-          el.hidden = !open;
-          open &&= answered(ask);
-        }
-        const done = i < last && complete(stage);
-        stage.el.toggleAttribute('data-done', done);
-        stage.head.toggleAttribute('data-passed', done && i !== at);
-        stage.head.disabled = i > reached;
-        stage.el.querySelector('[data-answer]')!.textContent = done && i !== at ? ANSWERS[i]().filter(Boolean).join('\u00a0· ') : '';
-        stage.el.querySelector('[data-continue]')?.setAttribute('aria-disabled', String(!done));
-        if (complete(stage)) stage.error.hidden = true;
-      });
-    }
-
-    /** Opens one step and closes the rest. */
-    function show(n: number, move = true) {
-      at = n;
-      reached = Math.max(reached, n);
-      stages.forEach((stage, i) => {
-        stage.body.hidden = i !== n;
-        stage.head.setAttribute('aria-expanded', String(i === n));
-        if (i === n) stage.head.setAttribute('aria-current', 'step');
-        else stage.head.removeAttribute('aria-current');
-      });
-      refresh();
-      if (!move) return;
-      stages[n].head.focus({ preventScroll: true });
-      const { top, bottom } = stages[n].el.getBoundingClientRect();
-      if (top < 0 || bottom > innerHeight) stages[n].el.scrollIntoView({ block: 'start', behavior: calm.matches ? 'auto' : 'smooth' });
-    }
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
-
-    const fail = (message: string) => { stages[at].error.textContent = message; stages[at].error.hidden = false; };
-    const focusOn = (name: string) => {
-      const field = form.elements.namedItem(name);
-      (field instanceof RadioNodeList ? (field[0] as HTMLElement) : (field as HTMLElement)).focus();
-    };
-    /** Names what is missing or out of range in a step and goes there. True when nothing is. */
-    function check(n: number, except: string[] = []): boolean {
-      const gaps = missing(stages[n]).filter((ask) => !except.includes(ask));
-      const wrong = gaps.length ? undefined : [...stages[n].body.querySelectorAll('input')].find((el) => bad(el) && !except.includes(el.name));
-      if (!gaps.length && !wrong) return true;
-      if (at !== n) show(n);
-      if (wrong) {
-        wrong.closest('details')?.setAttribute('open', '');
-        const label = form.querySelector(`label[for="${wrong.id}"] .row__label`)?.firstChild?.textContent?.trim() ?? wrong.name;
-        fail(`Out of range: ${label}${wrong.min && wrong.max && wrong.type === 'number' ? ` (${wrong.min}–${wrong.max})` : ''}`);
-        wrong.focus();
-      } else {
-        fail(`Required: ${gaps.map((ask) => LABELS[ask]).join(' · ')}`);
-        focusOn(gaps[0]);
-      }
-      return false;
-    }
-    /** On to the first step still open, or to the last when all are answered. */
-    function advance() {
-      if (!check(at)) return;
-      const open = stages.findIndex((stage, i) => i < last && !complete(stage));
-      show(open < 0 ? last : open);
-    }
-
-    stages.forEach((stage, i) => {
-      stage.head.addEventListener('click', () => { if (i !== at) show(i); });
-      stage.el.querySelector('[data-continue]')?.addEventListener('click', advance);
-    });
-    form.addEventListener('input', () => {
-      const before = stages[at].asks.filter((el) => !el.hidden);
-      refresh();
-      const fresh = stages[at].asks.find((el) => !el.hidden && !before.includes(el));
-      if (fresh && at !== last) fresh.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
-    });
-    // the first step holds one question, so its answer is also the way on
-    company.addEventListener('change', () => { if (at === 0 && value('company')) advance(); });
-    // Enter in a field moves on; only the last step sends
-    form.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || event.key !== 'Enter' || at === last || !(event.target instanceof HTMLInputElement)) return;
-      event.preventDefault();
-      advance();
-    });
-    // A company in the address, or answers the browser brought back, count as given.
-    const begin = () => show(Math.max(0, stages.findIndex((stage, i) => i === last || !complete(stage))), false);
-    begin();
-    addEventListener('pageshow', (event) => { if (!event.persisted) begin(); });
-
-    function compose(forSending = true): { title: string; body: string } | null {
-      const except = forSending ? [] : ['email'];
-      if (!stages.every((_, i) => check(i, except))) return null;
-      const section = (heading: string, content: string) => `### ${heading}\n\n${content || '_No response_'}\n`;
-      const body = [
-        section('Company', value('company')),
-        section('Request', value('request')),
-        section('Channel', value('channel').replace('_', ' ')),
-        section('Automation share', value('aiShare')),
-        section('Reached a person', value('reached')),
-        section('Minutes to a person', value('reached') === 'yes' ? value('minutes') : ''),
-        section('How you reached a person', value('reached') === 'yes' ? value('reachedBy') : ''),
-        section('Outcome', value('outcome')),
-        section('Contacts', value('contacts')),
-        ...DIMENSIONS.map(([id, label]) => section(`Rating: ${label}`, applies(id) ? value(`rate-${id}`) : '')),
-        section('Date of contact', value('date')),
-        section('Time of contact', value('time')),
-        section('Total minutes', value('totalMinutes')),
-        section('Fees paid', value('cost')),
-        section('What happened', value('text')),
-      ].join('\n');
-      return { title: `Report: ${value('company')}, ${value('request')} by ${value('channel').replace('_', ' ')}`, body };
-    }
-
-    const number = (name: string) => (value(name) === '' ? null : Number(value(name)));
-    const REACHED_BY = JSON.parse(form.dataset.ways!) as Record<string, string>;
-    const rating = (id: string) => (applies(id) ? number(`rate-${id}`) : null);
-    const slug = () => company.selectedOptions[0].dataset.slug!;
-
-    /** Field names match receive_report() in supabase/migrations. */
-    const row = () => ({
-      company: slug(),
-      contacted_on: value('date'),
-      contacted_hour: value('time') ? Number(value('time').slice(0, 2)) : null,
-      request: value('request'),
-      channel: value('channel'),
-      ai_share: number('aiShare'),
-      reached_human: value('reached') === 'yes',
-      minutes_to_human: value('reached') === 'yes' ? number('minutes') : null,
-      reached_by: value('reached') === 'yes' ? REACHED_BY[value('reachedBy')] ?? null : null,
-      outcome: value('outcome'),
-      contacts: number('contacts'),
-      total_minutes: number('totalMinutes'),
-      cost_usd: number('cost'),
-      rating_overall: rating('overall'),
-      rating_access: rating('access'),
-      rating_speed: rating('speed'),
-      rating_resolution: rating('resolution'),
-      rating_people: rating('people'),
-      rating_automation: rating('automation'),
-      comment: value('text') || null,
-    });
-
-    const botEl = form.querySelector<HTMLElement>('[data-bot-test]');
-    const bot = botEl && botTest(botEl, form.dataset.sitekey!);
-
-    const REFUSED: Record<number, string> = {
-      400: 'Report not accepted. Check values.',
-      403: 'Bot test failed. Retry.',
-      429: 'Report limit reached. Retry after 1 hour.',
-    };
-
-    // One id and delete code per filled-in report, so that a retry after a lost answer stores it once.
-    const id = crypto.randomUUID();
-    const deleteCode = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
-    const checked = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.checked ?? false;
-
-    async function send() {
-      if (!bot?.token) {
-        fail('Required: Bot test');
-        return;
-      }
-      const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-      button.disabled = true;
-      try {
-        const response = await fetch(form.dataset.endpoint!, {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({
-            id,
-            report: row(),
-            token: bot.token,
-            delete_code: deleteCode,
-            website: value('website'),
-            consent: { version: Number(form.dataset.consent), publish: true, model: checked('useModel'), commercial: checked('useCommercial') },
-          }),
-          signal: AbortSignal.timeout(30_000),
-        });
-        if (!response.ok) {
-          fail(REFUSED[response.status] ?? 'Server error. Report not sent. Retry later.');
-          return;
-        }
-        const receipt = document.querySelector<HTMLElement>('[data-receipt]')!;
-        receipt.querySelector('[data-receipt-company]')!.textContent = value('company');
-        const { received_on } = (await response.json()) as { received_on: string };
-        receipt.querySelector('[data-receipt-code]')!.textContent = `${received_on.replaceAll('-', '')}-${deleteCode}`;
-        receipt.querySelector<HTMLAnchorElement>('[data-receipt-link]')!.href = `${form.dataset.home}c/${slug()}/`;
-        form.hidden = true;
-        receipt.hidden = false;
-        receipt.focus();
-        receipt.scrollIntoView({ block: 'center' });
-      } catch {
-        fail('Connection failed. Report not sent. Retry.');
-      } finally {
-        button.disabled = false;
-        bot.reset();
-      }
-    }
-
-    form.addEventListener('submit', (event) => {
-      event.preventDefault();
-      const report = compose();
-      if (!report) return;
-      if (form.dataset.endpoint) {
-        void send();
-        return;
-      }
-      const url = `${form.dataset.repo}/issues/new?${new URLSearchParams({ title: report.title, body: report.body })}`;
-      window.open(url, '_blank', 'noopener');
-    });
-
-    const copy = form.querySelector<HTMLButtonElement>('[data-copy-report]')!;
-    copy.addEventListener('click', async () => {
-      const report = compose(false);
-      if (!report) return;
-      const label = copy.querySelector<HTMLElement>('[data-copy-report-label]')!;
-      try {
-        await navigator.clipboard.writeText(`${report.title}\n\n${report.body}`);
-        label.textContent = 'Copied';
-      } catch {
-        label.textContent = 'Copy failed';
-      }
-      setTimeout(() => (label.textContent = 'Copy report'), 2200);
-    });
+    import '../scripts/report-form.ts';
   </script>
 </Base>
 
@@ -562,74 +223,63 @@ const AFTER = BACKEND
   }
   .layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 420px;
+    grid-template-columns: minmax(0, 1fr) 400px;
     gap: var(--s-7);
     align-items: start;
   }
+  .layout[hidden],
+  .receipt[hidden] {
+    display: none;
+  }
+  .main,
   .form {
     min-width: 0;
+  }
+  .page :global(.pagehead) {
+    padding-bottom: var(--s-3);
+  }
+  .stake {
+    margin-bottom: var(--s-5);
+    font-size: var(--t-lead);
   }
   .stages {
     border: 1.5px solid var(--edge);
     border-radius: var(--r-panel);
   }
-  .row {
-    display: grid;
-    gap: 12px;
-  }
-  [data-ask] {
-    scroll-margin-bottom: 120px;
-  }
-  [data-ask][hidden] {
-    display: none;
-  }
-  /* a question arrives when the one before it is answered */
-  .row[data-ask],
-  .raterow,
-  .more {
-    animation: ask-in 320ms var(--ease-out);
-  }
-  @keyframes ask-in {
-    from { opacity: 0; translate: 0 -10px; }
-  }
-  .row__label {
+  .small,
+  .missing,
+  .notlisted {
+    color: var(--ink-2);
     font-size: var(--t-small);
+  }
+  .notlisted {
+    color: var(--ink);
     font-weight: 700;
   }
-  .row__hint {
-    color: var(--ink-3);
-    font-size: var(--t-micro);
+  .notlisted[hidden],
+  .notlisted:not([hidden]) + .missing {
+    display: none;
   }
   .field--short {
-    max-width: 220px;
+    width: 200px;
   }
-  [data-receipt-code] {
-    overflow-wrap: anywhere;
+  .field--tiny {
+    width: 96px;
   }
-  .bottest {
-    min-height: 65px;
-    font-size: var(--t-small);
-  }
-  .consent {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    font-size: var(--t-small);
-  }
-  .consent input {
-    width: 20px;
-    height: 20px;
-    accent-color: var(--ink);
-  }
-  input[type="date"].field {
+  input[type="date"].field,
+  input[type="time"].field {
     color-scheme: light;
   }
 
-  .chips {
+  .chips,
+  .wait {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
+  }
+  .chips [hidden] {
+    display: none;
   }
   .chip {
     position: relative;
@@ -644,21 +294,26 @@ const AFTER = BACKEND
     align-items: center;
     gap: 8px;
     min-height: 44px;
-    padding: 0 18px;
+    padding: 6px 18px;
     border-radius: var(--r-pill);
-    background: var(--paper-1);
+    background-color: var(--paper-1);
     color: var(--ink-2);
     font-size: var(--t-small);
     font-weight: 700;
+    line-height: 1.25;
     cursor: pointer;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 160ms var(--ease-out);
+  }
+  .chip--n span {
+    min-width: 52px;
+    justify-content: center;
   }
   .chip :global(svg) {
     width: 18px;
     height: 18px;
   }
   .chip span:hover {
-    background: var(--paper-2);
+    background-color: var(--paper-2);
     color: var(--ink);
   }
   .chip span:active {
@@ -672,99 +327,31 @@ const AFTER = BACKEND
     outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
-
-  .more summary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    font-size: var(--t-small);
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-  }
-  .more summary::-webkit-details-marker {
-    display: none;
-  }
-  .more summary :global(svg) {
-    width: 20px;
-    height: 20px;
-    transition: rotate 280ms var(--ease-out);
-  }
-  .more[open] summary :global(svg) {
-    rotate: 180deg;
-  }
-  .more__fields {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4);
-    padding-top: var(--s-3);
-  }
-  .rates {
-    display: grid;
-  }
-  .raterow {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: var(--s-3) var(--s-4);
-    padding-block: 14px;
-  }
-  .raterow + .raterow {
-    border-top: 1px solid var(--line);
-  }
-  .raterow__ask {
-    display: block;
-    color: var(--ink-2);
-    font-size: var(--t-micro);
-  }
-  /* Five cells that fill up to the one you pick, like the meters on a company page. */
-  .rate {
-    display: flex;
-    gap: 8px;
-  }
-  .rate__cell {
-    position: relative;
-    cursor: pointer;
-  }
-  .rate__cell input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-  .rate__cell span {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: var(--paper-3);
-    color: var(--ink-2);
-    font-size: var(--t-small);
-    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
-  }
-  .rate__cell:hover span {
-    background: color-mix(in oklab, var(--ink-3) 45%, var(--paper-3));
+  /* our guess from a told story: striped at the edges, and not chosen */
+  .chip input[data-ours] + span {
+    background: linear-gradient(var(--paper-0), var(--paper-0)) center / calc(100% - 20px) 100% no-repeat, var(--hatch);
+    box-shadow: inset 0 0 0 1.5px var(--ink);
     color: var(--ink);
   }
-  /* red for 1 to green for 5, the same scale as the bars. White figures on the two dark ends. */
-  .rate:has([value="1"]:checked) { --picked: var(--r1); --on: var(--paper-0); }
-  .rate:has([value="2"]:checked) { --picked: var(--r2); }
-  .rate:has([value="3"]:checked) { --picked: var(--r3); }
-  .rate:has([value="4"]:checked) { --picked: var(--r4); }
-  .rate:has([value="5"]:checked) { --picked: var(--r5); --on: var(--paper-0); }
-  .rate__cell:has(~ .rate__cell input:checked) span,
-  .rate__cell:has(input:checked) span {
-    background: var(--picked);
-    color: var(--on, var(--ink));
+
+  .wait__part {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
   }
-  .rate__cell:has(input:checked) span {
-    box-shadow: 0 0 0 2px var(--paper-0), 0 0 0 4px var(--ink);
+  .wait__part .field {
+    width: 96px;
   }
-  .rate__cell:has(input:focus-visible) span {
-    outline: 2px solid var(--focus);
-    outline-offset: 3px;
+  :global([data-pending]) .field {
+    background-image: linear-gradient(var(--paper-0), var(--paper-0)), var(--hatch);
+    background-position: center;
+    background-size: calc(100% - 20px) 100%, auto;
+    background-repeat: no-repeat, repeat;
+    border-color: var(--ink);
+  }
+  :global([data-pending]) textarea.field {
+    background-image: none;
   }
 
   .slide {
@@ -773,42 +360,48 @@ const AFTER = BACKEND
     max-width: 460px;
   }
   .slide__value {
-    font-size: var(--t-h2);
+    font-size: var(--t-h3);
+    font-weight: 800;
   }
-  /* a capsule track that fills to the thumb. Until it is moved there is no thumb and the track is hatched: not set. */
+  .slide:has([data-unset]:not([data-ours])) .slide__value {
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  /* The bot's part is black. The rest is yellow once a person was there. Hatched, without a thumb, until it is answered. */
   .slide__input {
     --value: 50;
-    --fill: var(--ink);
+    --rest: var(--paper-3);
     -webkit-appearance: none;
     appearance: none;
     width: 100%;
-    height: 32px;
+    height: 44px;
     margin: 0;
     background: none;
     cursor: pointer;
+    touch-action: pan-y;
   }
-  .slide__input--ai {
-    --fill: var(--ink-2);
+  [data-person] .slide__input {
+    --rest: var(--person);
   }
   .slide__input::-webkit-slider-runnable-track {
-    height: 12px;
+    height: 16px;
     border-radius: var(--r-pill);
-    background: linear-gradient(90deg, var(--fill) calc(var(--value) * 1%), var(--paper-3) calc(var(--value) * 1%));
+    background: linear-gradient(90deg, var(--ink) calc(var(--value) * 1%), var(--rest) calc(var(--value) * 1%));
   }
   .slide__input::-moz-range-track {
-    height: 12px;
+    height: 16px;
     border-radius: var(--r-pill);
-    background: var(--paper-3);
+    background: var(--rest);
   }
   .slide__input::-moz-range-progress {
-    height: 12px;
+    height: 16px;
     border-radius: var(--r-pill);
-    background: var(--fill);
+    background: var(--ink);
   }
   .slide__input::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     margin-top: -8px;
     border: 0;
     border-radius: 50%;
@@ -816,8 +409,8 @@ const AFTER = BACKEND
     box-shadow: 0 0 0 4px var(--paper-0);
   }
   .slide__input::-moz-range-thumb {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border: 0;
     border-radius: 50%;
     background: var(--ink);
@@ -839,84 +432,303 @@ const AFTER = BACKEND
   .slide__input[data-unset]::-moz-range-thumb {
     opacity: 0;
   }
-  .slide:has([data-unset]) .slide__value {
-    color: var(--ink-3);
+  /* our guess: an open ring where it would stand */
+  .slide__input[data-ours]::-webkit-slider-thumb {
+    opacity: 1;
+    border: 2.5px solid var(--ink);
+    background: var(--paper-0);
+  }
+  .slide__input[data-ours]::-moz-range-thumb {
+    opacity: 1;
+    border: 2.5px solid var(--ink);
+    background: var(--paper-0);
   }
   .slide__ends {
     display: flex;
     justify-content: space-between;
     color: var(--ink-2);
-    font-size: var(--t-micro);
+    font-size: var(--t-small);
   }
 
-  .form__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--s-3);
-  }
-
-  .side {
-    position: sticky;
-    top: var(--s-5);
+  .ratings {
     display: grid;
-    gap: var(--s-4);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
   }
-  .side__card {
-    padding: var(--s-6);
-  }
-  .side__card h2 {
-    margin-bottom: var(--s-3);
-    font-size: var(--t-h3);
-  }
-  .form[hidden],
-  .receipt[hidden] {
+  .ratings[hidden] {
     display: none;
   }
-  .receipt {
+  .duel {
     display: grid;
-    align-content: start;
-    gap: var(--s-4);
-    padding: var(--s-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3) var(--s-5);
+    padding-block: var(--s-4);
+    border-block: 1px solid var(--line);
   }
-  .receipt:focus {
-    outline: none;
+  .duel[data-single] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .duel__line {
+    grid-column: 1 / -1;
+    font-weight: 700;
+  }
+  .three {
+    display: grid;
+    gap: var(--s-4);
+  }
+
+  .names,
+  .post,
+  .consents {
+    display: grid;
+    gap: 10px;
+  }
+  .names[hidden],
+  .post[hidden] {
+    display: none;
+  }
+  .names {
+    padding: 14px 20px;
+    border: 1.5px solid var(--ink-2);
+    border-radius: var(--r-well);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .names__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .more summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+  .more summary::-webkit-details-marker {
+    display: none;
+  }
+  .more summary :global(svg) {
+    width: 20px;
+    height: 20px;
+    transition: rotate 280ms var(--ease-out);
+  }
+  .more[open] summary :global(svg) {
+    rotate: 180deg;
+  }
+  .more__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--s-4);
+    padding-top: var(--s-3);
+  }
+  .consent {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+    font-size: var(--t-small);
+  }
+  .consent input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+  }
+
+  /* what is left after a told story, and the way to send it */
+  /* keeps the bar from covering whatever the Tab key lands on */
+  :global(html:has([data-bar]:not([hidden]))) {
+    scroll-padding-bottom: 180px;
+  }
+  .bar {
+    position: sticky;
+    bottom: var(--s-3);
+    z-index: 4;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px var(--s-3);
+    margin-top: var(--s-4);
+    padding: 12px 12px 12px 24px;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-panel);
+    background: var(--paper-0);
+  }
+  .bar[hidden],
+  .bar [hidden] {
+    display: none;
+  }
+  .bar p {
+    flex: 1 1 220px;
+    min-width: 0;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  [data-together] .send {
+    display: none;
+  }
+  /* a question the keyboard lands on must not hide under the bar */
+  [data-together] :global([data-ask]) {
+    scroll-margin-bottom: 140px;
   }
   /* only form-filling bots see this field */
   .trap {
     position: absolute;
     left: -9999px;
   }
-  .side__links {
-    display: flex;
-    gap: var(--s-4);
-    margin-top: var(--s-3);
+
+  .side {
+    position: sticky;
+    top: var(--s-5);
+  }
+
+  /* nothing shows here unless Cloudflare wants the visitor to do something */
+  .botcheck {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    z-index: 8;
+    width: 300px;
+    visibility: hidden;
+  }
+  .botcheck p {
+    display: none;
+  }
+  .botcheck[data-asking] {
+    right: 50%;
+    bottom: 160px;
+    display: grid;
+    gap: 10px;
+    box-sizing: content-box;
+    padding: 16px min(16px, (100vw - 308px) / 2);
+    visibility: visible;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-row);
+    background: var(--paper-0);
+    translate: 50% 0;
+  }
+  .botcheck[data-asking] p {
+    display: block;
     font-size: var(--t-small);
     font-weight: 700;
   }
 
-  @media (max-width: 960px) {
+  .receipt {
+    display: grid;
+    grid-template-columns: 400px minmax(0, 1fr);
+    gap: var(--s-7);
+    align-items: start;
+    margin-top: var(--s-4);
+  }
+  .receipt__rest,
+  .receipt__part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .receipt__rest {
+    gap: var(--s-6);
+    max-width: 62ch;
+  }
+  .receipt__standing {
+    display: grid;
+    gap: var(--s-2);
+    max-width: 420px;
+  }
+  .receipt__standing[hidden] {
+    display: none;
+  }
+  .receipt__standing p {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+  }
+  .receipt__lead {
+    font-size: var(--t-lead);
+  }
+  .receipt__code {
+    padding: var(--s-5);
+  }
+  .receipt__code h2 {
+    font-size: var(--t-h3);
+  }
+  .receipt code {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: var(--t-small);
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .receipt__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  h1:focus {
+    outline: none;
+  }
+
+  @media (max-width: 1080px) {
     .layout {
-      grid-template-columns: minmax(0, 1fr);
       gap: var(--s-6);
+      grid-template-columns: minmax(0, 1fr) 330px;
     }
-    .side {
-      position: static;
+    .receipt {
+      gap: var(--s-6);
+      grid-template-columns: 330px minmax(0, 1fr);
     }
   }
-  @media (max-width: 560px) {
-    .raterow,
+  /* no room beside the form: the card waits for the receipt */
+  @media (max-width: 960px) {
+    .layout,
+    .receipt {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .side {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .duel {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-4);
+    }
     .more__fields {
       grid-template-columns: minmax(0, 1fr);
     }
-    .rate__cell {
-      flex: 1;
+    .stages {
+      border-radius: var(--r-row);
     }
-    .rate__cell span {
-      width: auto;
-      border-radius: var(--r-pill);
+    .send .btn,
+    .receipt__part > .receipt__actions .btn--call {
+      width: 100%;
     }
-    .form__actions .btn {
+    .bar {
+      padding: 14px;
+      border-radius: var(--r-row);
+    }
+    .bar p,
+    .bar .btn {
       flex: 1 1 100%;
+    }
+    .wait {
+      gap: 10px;
+    }
+    .wait__part {
+      gap: 8px;
+    }
+    .wait__part .field {
+      width: 76px;
+      padding-inline: 16px;
+    }
+    .chip--n span {
+      min-width: 46px;
+      padding-inline: 12px;
     }
   }
 </style>

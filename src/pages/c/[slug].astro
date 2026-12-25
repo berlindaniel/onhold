@@ -13,13 +13,14 @@ import OpenHours from '../../components/OpenHours.astro';
 import Quick from '../../components/Quick.astro';
 import SourceKeys from '../../components/SourceKeys.astro';
 import Trend from '../../components/Trend.astro';
+import WhoAnswers from '../../components/WhoAnswers.astro';
 import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../lib/data.ts';
 import { journeys } from '../../lib/guide.ts';
 import type { Hours } from '../../lib/hours.ts';
 import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
 import { MEASURES, WAIT_SCALE, measures } from '../../lib/measures.ts';
 import { good } from '../../lib/scale.ts';
-import { MIN_SCORE_N, REACH_SHORT } from '../../lib/scoring.ts';
+import { REACH_SHORT } from '../../lib/scoring.ts';
 import { SERIES, TABLE_DAYS, change, format, trend } from '../../lib/trend.ts';
 
 export function getStaticPaths() {
@@ -31,8 +32,6 @@ const f = c.facts;
 const m = measures(c);
 const history = trend(c);
 const primary = f.phones.find((p) => p.primary) ?? null;
-// no number on file means "not confirmed", not "no phone", when the company's own pages could not be read
-const phoneDoor = !primary && f.coverageNote ? 'unknown' : c.door.phone;
 const sourceIds = Object.keys(f.sources).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const tri = (value: boolean | null): { kind: GlyphKind; label: string } =>
@@ -92,7 +91,7 @@ const peers: Bar[] = cfpb
 ---
 <Base
   title={`${f.shortName} customer service | Onhold`}
-  description={`${f.name} customer service. ${primary ? `Phone ${primary.display}${primary.area ? ` (${primary.area})` : ''}. ` : ''}Hours. Routes to human. Refund and cancellation methods. Availability Score ${c.reach.score} / 100.`}
+  description={`How to reach a person at ${f.shortName}. ${primary ? `Main number: ${primary.display}. ` : ''}Step-by-step guides, published hours and where every fact came from.`}
   landing="measures"
 >
   <div class="wrap">
@@ -116,21 +115,24 @@ const peers: Bar[] = cfpb
               <h2 class="trio__label">{x.label} {m[x.id].sample && <span class="sample">Sample</span>}</h2>
               <Measure value={m[x.id]} part={x.id} />
               {history && <Change value={change(history.days, SERIES.find((s) => s.id === x.id)!)} />}
-              <p class="trio__note">{x.definition}</p>
             </li>
           ))}
         </ul>
         {f.coverageNote && (
-          <p class="coverage"><Glyph kind="unknown" label="Limited data" text small /> <span>Company support pages not readable</span></p>
+          <p class="coverage"><Glyph kind="unknown" label="Limited data" text small /> <span>We couldn’t read this company’s support pages.</span></p>
         )}
+      </section>
+
+      <section id="who" aria-labelledby="who-title">
+        <h2 id="who-title">Who answers first</h2>
+        <WhoAnswers company={c} />
       </section>
 
       {history && (
         <section id="trend" aria-labelledby="trend-title">
           <Trend trend={history}>
             <p class="samplenote">
-              <span>Dotted line = no data</span>
-              {history.sample && <span>Sample = synthetic data</span>}
+              <span>Dotted line: no data</span>
               <a href="#daily">Daily values</a>
               <a href={href('/method/#trend')}>Trends method</a>
             </p>
@@ -151,7 +153,7 @@ const peers: Bar[] = cfpb
                   : <>{f.coverageNote ? 'Not confirmed' : 'None published'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
               {primary?.area && <div><dt>Serves</dt><dd>{primary.area} <a href="#lines">Other numbers</a></dd></div>}
               <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
-              <div><dt>Answered by</dt><dd><Glyph kind={phoneDoor} label={DOOR[phoneDoor]} text small /></dd></div>
+              <div><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
               <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
               <div><dt>Source</dt><dd>{primary ? <SourceKeys refs={primary.sources} /> : 'None'}</dd></div>
             </dl>
@@ -192,12 +194,13 @@ const peers: Bar[] = cfpb
             </div>
             {sample && (
               <p class="samplenote">
-                <span>Real reports {c.real.counted} / {MIN_SCORE_N} minimum</span>
-                <a href={href('/method/#sample')}>Sample data method</a>
+                <a href={href('/method/#sample')}>How we made them</a>
               </p>
             )}
           </div>
-        ) : <p class="dim">No reports</p>}
+        ) : (
+          <p>{c.real.counted ? `Customers sent us ${c.real.counted} ${c.real.counted === 1 ? 'report' : 'reports'} about ${f.shortName} in the past 30 days.` : `Nobody has sent us a report about ${f.shortName} in the past 30 days.`}</p>
+        )}
         <LiveReports slug={f.slug} />
       </section>
 
@@ -473,10 +476,6 @@ const peers: Bar[] = cfpb
     font-size: var(--t-lead);
     letter-spacing: 0;
   }
-  .trio__note {
-    color: var(--ink-2);
-    font-size: var(--t-small);
-  }
   .trio--bars {
     gap: var(--s-7);
   }
@@ -623,9 +622,6 @@ const peers: Bar[] = cfpb
     }
     .trio__cell :global(.change) {
       margin-top: 14px;
-    }
-    .trio__note {
-      display: none;
     }
   }
   /* the longest label, Availability Score, wraps beside its figure */

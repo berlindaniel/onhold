@@ -15,7 +15,7 @@ const REQUEST = `${REPO_URL}/issues/new?template=add-company.yml`;
 const PICKS: { href: string; name: string; scene: SceneName }[] = [
   { href: href('/#chart'), name: 'Get help from a company', scene: 'person' },
   { href: href('/report/'), name: 'Tell others how it went', scene: 'rate' },
-  { href: CORRECTION, name: 'Fix something that is wrong', scene: 'write' },
+  { href: CORRECTION, name: 'Fix something that’s wrong', scene: 'write' },
   { href: REQUEST, name: 'Ask us to add a company', scene: 'store' },
 ];
 
@@ -26,33 +26,39 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
     title: 'Using Onhold',
     id: 'using',
     questions: [
-      { id: 'what', q: 'What is Onhold?', a: 'Onhold shows you how to reach a real person at a company. Visitors then report how it went, so everyone can see which companies help their customers.', links: [[href('/how/'), 'How to use Onhold']] },
-      { id: 'part', q: 'Do you work for these companies?', a: 'No. Onhold is not part of any company on this site. We cannot see your account, change your booking or send you money. The guides show who can.' },
-      { id: 'cost', q: 'Do I need an account?', a: 'No. There is no account, and there are no ads.', links: [[href('/privacy/'), 'Privacy']] },
-      { id: 'numbers', q: 'Where do the phone numbers come from?', a: 'From the companies’ own pages and other public pages. The small numbered dots on a company page open the page each fact came from.', links: [[href('/method/#collect'), 'How we collect facts']] },
-      { id: 'unknown', q: 'What does “Not confirmed” mean?', a: 'No page we could read says either way. We leave it open instead of guessing.' },
+      { id: 'what', q: 'What is Onhold?', a: 'Onhold shows you the most direct way to reach a real person at a company, and what other customers experienced when they tried.', links: [[href('/how/'), 'How to use Onhold']] },
+      { id: 'part', q: 'Do you work for these companies?', a: 'No. We can’t see your account, change your booking or send you money.' },
+      { id: 'cost', q: 'Do I need an account?', a: BACKEND ? 'No. You only need a free GitHub account to correct a fact or request a company.' : 'Not to read. To send a report, correct a fact or request a company, you’ll need a free GitHub account.', links: [[href('/privacy/'), 'Privacy']] },
+      { id: 'numbers', q: 'Where do the phone numbers come from?', a: 'The companies’ own pages and other public pages. Tap any source number on a company page to see exactly where a fact came from.', links: [[href('/method/#collect'), 'How we collect facts']] },
+      { id: 'unknown', q: 'What does “Not confirmed” mean?', a: 'We couldn’t find a source that says either way.' },
     ],
   },
   {
     title: 'Scores',
     id: 'scores',
     questions: [
-      { id: 'score', q: 'How is a score made?', a: 'Hold the pointer over a score on the list of companies, or tap it. A box shows what went into it, how many reports it rests on and how old they are.', links: [[href('/method/#score'), 'All scoring rules']] },
-      { id: 'sample', q: 'What does “Sample” mean?', a: `Those numbers are made up. They show what the page will look like. They go away when a company has ${MIN_SCORE_N} real reports from ${MIN_SCORE_DAYS} different days.`, links: [[href('/method/#sample'), 'How the sample is made']] },
-      { id: 'pay', q: 'Can a company pay for a better score?', a: 'No. Payment has no effect on scores or on the review of reports.' },
+      { id: 'score', q: 'How is a score made?', a: 'Tap any score on the list of companies to see what went into it.', links: [[href('/method/#score'), 'All scoring rules']] },
+      { id: 'sample', q: 'What does “Sample” mean?', a: `Those numbers are made up. We replace them once a company has ${MIN_SCORE_N} real reports from ${MIN_SCORE_DAYS} different days within a month.`, links: [[href('/method/#sample'), 'How the sample is made']] },
+      { id: 'pay', q: 'Can a company pay for a better score?', ...(BACKEND
+        ? { a: 'No. Nobody can pay to change a score or remove a report. We may sell totals based on published reports, but buyers have no say in the scores.', links: [[href('/privacy/#use-title'), 'What we may sell']] as [string, string][] }
+        : { a: 'No. Nobody can pay to change a score or remove a report.' }) },
     ],
   },
   {
     title: 'Reports',
     id: 'reports',
     questions: [
-      { id: 'file', q: 'How do I file a report?', a: 'Choose the company and answer a few short questions: what you needed, how long you waited and whether it got fixed.', links: [[href('/report/'), 'File a report']] },
+      { id: 'file', q: 'How do I file a report?', a: 'Choose the company and answer a few short questions.', links: [[href('/report/'), 'File a report']] },
+      ...(BACKEND?.draft
+        ? [{ id: 'aloud', q: 'Can I describe what happened out loud?', a: 'Yes. Our AI tooling will populate the form on your behalf, and you can change anything before submitting.', links: [[href('/report/'), 'File a report'], [href('/privacy/#aloud-title'), 'What happens to what you say']] } as Question]
+        : []),
+      { id: 'bots', q: 'Why do you ask about bots?', a: 'To show how much of customer service is automated, and whether it actually helps. Using AI doesn’t lower a company’s score.' },
       BACKEND
-        ? { id: 'name', q: 'Will people see my name?', a: 'No. We do not ask for your name or email. Please leave names, account numbers and phone numbers out of your comment.' }
+        ? { id: 'name', q: 'Will people see my name?', a: 'No. We don’t ask for your name or email. Anyone can read your comment, so leave private details out of it.' }
         : { id: 'name', q: 'Will people see my name?', a: 'People see the name of the GitHub account you send it with. Please leave names, account numbers and phone numbers out of your comment.' },
-      { id: 'after', q: 'What happens after I send it?', a: BACKEND ? 'It goes through automatic checks for spam and private details. A person reads the ones that get held. Then it appears on the company’s page.' : 'A person checks it for spam and private details. Then it appears on the company’s page.', links: [[href('/method/#reports'), 'How reports are checked']] },
+      { id: 'after', q: 'What happens after I send it?', a: BACKEND ? 'Software checks it for spam and private details, and a person reviews anything that looks off. Most reports appear within a few minutes and stay up for 90 days.' : 'A person checks it for spam and private details. Then it appears on the company’s page.', links: [[href('/method/#reports'), 'How reports are checked']] },
       BACKEND
-        ? { id: 'remove', q: 'Can I have my report removed?', a: `Yes. You get a delete code after you send a report. Keep it: it works for ${CODE_DAYS} days. Later, or without the code, ask us.`, links: [[href('/delete/'), 'Delete a report'], [href('/privacy/#request-title'), 'How to ask us']] }
+        ? { id: 'remove', q: 'Can I have my report removed?', a: `Yes. Use the delete code we gave you, which works for ${CODE_DAYS} days. Without it, you can ask us.`, links: [[href('/delete/'), 'Delete a report'], [href('/privacy/#request-title'), 'How to ask us']] }
         : { id: 'remove', q: 'Can I have my report removed?', a: 'Yes. Ask us, and say which company it was and on which date.', links: [[href('/privacy/#request-title'), 'How to ask us']] },
     ],
   },

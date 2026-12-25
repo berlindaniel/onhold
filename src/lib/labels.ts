@@ -11,7 +11,7 @@ export const REQUEST: Record<Report['request'], string> = {
   billing: 'Billing', technical: 'Technical', other: 'Other',
 };
 export const CHANNEL: Record<Report['channel'], string> = {
-  phone: 'Phone', chat: 'Chat', app: 'App', sms: 'Text', social: 'Social', email: 'Email', in_person: 'In person',
+  phone: 'Phone', chat: 'Chat', app: 'Website or app', sms: 'Text', social: 'Social', email: 'Email', in_person: 'In person',
 };
 export const OUTCOME: Record<Report['outcome'], string> = {
   resolved: 'Resolved',
@@ -21,7 +21,7 @@ export const OUTCOME: Record<Report['outcome'], string> = {
 export const OUTCOME_ORDER: Report['outcome'][] = ['resolved', 'partial', 'unresolved'];
 
 /** Who or what answers a channel first. */
-export const DOOR = { person: 'Human', menu: 'Menu', ai: 'AI', unknown: 'Not confirmed', none: 'No channel' } as const;
+export const DOOR = { person: 'Human', menu: 'Menu', ai: 'AI', unknown: 'Not confirmed', none: 'None found' } as const;
 
 /** How a request gets done. */
 export const METHOD = {
@@ -38,12 +38,12 @@ export const CHANNEL_TYPE: Record<CompanyFile['channels'][number]['type'], strin
 
 /** Shown names for the rating categories. The schema labels stay as they are: the issue ingester matches on them. */
 export const CATEGORY: Record<RatingDimension, { label: string; measures: string }> = {
-  overall: { label: 'Overall', measures: 'Total experience' },
-  access: { label: 'Access', measures: 'Contact with right person or tool' },
-  speed: { label: 'Speed', measures: 'Time from first contact to answer' },
-  resolution: { label: 'Result', measures: 'Result against request' },
-  people: { label: 'Human help', measures: 'Human performance' },
-  automation: { label: 'Automation', measures: 'Menu or bot performance' },
+  overall: { label: 'Overall', measures: 'How the whole experience went' },
+  access: { label: 'Access', measures: 'How easy it was to reach the right place' },
+  speed: { label: 'Speed', measures: 'How customers felt about the wait' },
+  resolution: { label: 'Result', measures: 'How much of what they asked for they got' },
+  people: { label: 'Human help', measures: 'How much the person helped' },
+  automation: { label: 'Automation', measures: 'How much the bot or menu helped' },
 };
 export const WAY: Record<ReachedBy, string> = {
   answered: 'Direct answer', asked: 'Spoken or typed request', key: 'Key press', callback: 'Callback', handed: 'Transfer', other: 'Other',

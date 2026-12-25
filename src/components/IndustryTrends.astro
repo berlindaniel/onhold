@@ -1,0 +1,373 @@
+---
+/**
+ * AI and menus against people over time, with the average rating laid over them on the same days.
+ * Both scales start at zero and end at their most, 100% and 5 stars, so neither is stretched to make a point.
+ * The three figures on top are the key. They show the average of the range, or the day the visitor points at.
+ */
+import { INDUSTRY_RANGE, INDUSTRY_RANGES, QUALITY_MAX, industryTrends, mean } from '../lib/industry.ts';
+import { full, line, under } from '../lib/bands.ts';
+import { SPAN } from '../lib/trend.ts';
+import type { Company } from '../lib/data.ts';
+
+interface Props {
+  companies: Company[];
+}
+const data = industryTrends(Astro.props.companies);
+const first = data?.lines[0];
+const stars = (values: (number | null)[]) => values.map((v) => (v === null ? null : (v / QUALITY_MAX) * 100));
+const percent = (v: number | null) => (v === null ? 'No data' : `${Math.round(v)}%`);
+const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(first.quality, INDUSTRY_RANGE.span) };
+---
+{data && first && top && (
+  <div class:list={['fence', 'pulse', !first.sample && 'fence--cited']} data-pulse data-values={JSON.stringify(data)} style={`--zoom:${SPAN / INDUSTRY_RANGE.span}`}>
+    <div class="pulse__pick">
+      <div class="seg" role="group" aria-label="Industry">
+        {data.lines.map((l, i) => <button type="button" class="seg__btn" data-line={l.id} aria-pressed={String(i === 0)}>{l.label}</button>)}
+      </div>
+      <div class="seg" role="group" aria-label="Time range">
+        {INDUSTRY_RANGES.map((r) => <button type="button" class="seg__btn" data-span={r.span} aria-label={r.name} aria-pressed={String(r === INDUSTRY_RANGE)}>{r.id}</button>)}
+      </div>
+    </div>
+
+    <div class="pulse__key">
+      <p><span class="swatch swatch--ai" aria-hidden="true"></span><span class="pulse__name">AI + menus</span> <span class="num" data-ai>{percent(top.ai)}</span></p>
+      <p><span class="swatch swatch--human" aria-hidden="true"></span><span class="pulse__name">Human</span> <span class="num" data-human>{percent(top.ai === null ? null : 100 - Math.round(top.ai))}</span></p>
+      <p><span class="swatch swatch--line" aria-hidden="true"></span><span class="pulse__name">Quality</span> <span class="num" data-quality>{top.quality === null ? 'No data' : `${top.quality.toFixed(1)} / 5`}</span></p>
+      <p class="pulse__when"><span class="sample" data-sample hidden={!first.sample}>Sample</span> <span data-when>{INDUSTRY_RANGE.id} average</span></p>
+    </div>
+
+    <div class="pulse__chart">
+      <ul class="pulse__scale" aria-hidden="true"><li>100%</li><li>50%</li><li>0%</li></ul>
+      <div class="pulse__plot" data-plot tabindex="0" role="group" aria-label="Industry trend graph. Left and right arrow keys select a day.">
+        <svg viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none" aria-hidden="true">
+          <g class="pulse__zoom">
+            <path class="band band--human" data-path="full" d={full(first.ai)} />
+            <path class="band band--ai" data-path="ai" d={under(first.ai)} />
+            <path class="mark mark--edge" data-path="line" d={line(stars(first.quality))} />
+            <path class="mark" data-path="line" d={line(stars(first.quality))} />
+          </g>
+        </svg>
+        <span class="pulse__half" aria-hidden="true"></span>
+        <span class="pulse__cross" data-cross hidden></span>
+        <span class="pulse__dot" data-dot hidden></span>
+        <p class="pulse__none" data-none hidden>No data in this range</p>
+      </div>
+      <ul class="pulse__scale pulse__scale--stars" aria-hidden="true"><li>5</li><li>2.5</li><li>0</li></ul>
+      <p class="pulse__days" aria-hidden="true">{[0, 1, 2, 3].map((k) => <span data-day-tick>{data.days[SPAN - Math.round((INDUSTRY_RANGE.span * (3 - k)) / 3)]}</span>)}</p>
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-say></p>
+    <div class="visually-hidden"><table>
+      <caption>Average by industry over the past month{first.sample ? ', sample data' : ''}</caption>
+      <thead><tr><th scope="col">Industry</th><th scope="col">AI and menus</th><th scope="col">Human</th><th scope="col">Quality out of 5</th></tr></thead>
+      <tbody>{data.lines.map((l) => { const ai = mean(l.ai, 30); return <tr><th scope="row">{l.label}</th><td>{percent(ai)}</td><td>{percent(ai === null ? null : 100 - Math.round(ai))}</td><td>{mean(l.quality, 30)?.toFixed(1) ?? 'No data'}</td></tr>; })}</tbody>
+    </table></div>
+  </div>
+)}
+
+<script>
+  import { full, line, under } from '../lib/bands.ts';
+  import type { IndustryLine } from '../lib/industry.ts';
+
+  type Values = (number | null)[];
+  const root = document.querySelector<HTMLElement>('[data-pulse]');
+  if (root) {
+    const { days, lines } = JSON.parse(root.dataset.values!) as { days: string[]; lines: IndustryLine[] };
+    const part = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+    const paths = (name: string) => root.querySelectorAll<SVGPathElement>(`[data-path="${name}"]`);
+    const buttons = (name: string) => [...root.querySelectorAll<HTMLButtonElement>(`button[data-${name}]`)];
+    const plot = part('plot');
+    const ticks = [...root.querySelectorAll<HTMLElement>('[data-day-tick]')];
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const end = days.length - 1;
+    const height = (stars: number | null) => (stars === null ? null : stars * 20);
+    let shown = lines[0];
+    let span = Number(buttons('span').find((b) => b.getAttribute('aria-pressed') === 'true')!.dataset.span);
+    let picked: number | null = null;
+    /** What is on screen now, which may be halfway between two industries. */
+    let now = { ai: shown.ai, quality: shown.quality.map(height) };
+    let frame = 0;
+
+    const average = (values: Values) => {
+      const known = values.slice(end - span).filter((v) => v !== null);
+      return known.length ? known.reduce((a, b) => a + b, 0) / known.length : null;
+    };
+    function figures() {
+      const ai = picked === null ? average(shown.ai) : shown.ai[picked];
+      const quality = picked === null ? average(shown.quality) : shown.quality[picked];
+      part('ai').textContent = ai === null ? 'No data' : `${Math.round(ai)}%`;
+      part('human').textContent = ai === null ? 'No data' : `${100 - Math.round(ai)}%`;
+      part('quality').textContent = quality === null ? 'No data' : `${quality.toFixed(1)} / 5`;
+      part('when').textContent = picked === null ? `${buttons('span').find((b) => Number(b.dataset.span) === span)!.textContent} average` : days[picked];
+      const level = picked === null ? null : height(shown.quality[picked]);
+      part('cross').hidden = picked === null;
+      part('dot').hidden = level === null;
+      if (picked === null) return;
+      const x = `${100 - ((end - picked) / span) * 100}%`;
+      part('cross').style.left = part('dot').style.left = x;
+      if (level !== null) part('dot').style.top = `${100 - level}%`;
+    }
+    function paint() {
+      for (const p of paths('full')) p.setAttribute('d', full(now.ai));
+      for (const p of paths('ai')) p.setAttribute('d', under(now.ai));
+      for (const p of paths('line')) p.setAttribute('d', line(now.quality));
+    }
+    /** The bands and the line flow from one industry to the next. */
+    function flow() {
+      cancelAnimationFrame(frame);
+      const from = now;
+      const to = { ai: shown.ai, quality: shown.quality.map(height) };
+      const start = performance.now();
+      const between = (a: Values, b: Values, t: number) => b.map((v, i) => (v === null || a[i] === null ? v : a[i]! + (v - a[i]!) * t));
+      const step = (at: number) => {
+        const t = calm.matches ? 1 : Math.min(1, (at - start) / 520);
+        const eased = 1 - (1 - t) ** 3;
+        now = t === 1 ? to : { ai: between(from.ai, to.ai, eased), quality: between(from.quality, to.quality, eased) };
+        paint();
+        if (t < 1) frame = requestAnimationFrame(step);
+      };
+      frame = requestAnimationFrame(step);
+    }
+    function settle() {
+      root!.style.setProperty('--zoom', String(end / span));
+      ticks.forEach((tick, k) => (tick.textContent = days[end - Math.round((span * (ticks.length - 1 - k)) / (ticks.length - 1))]));
+      part('none').hidden = shown.ai.slice(end - span).some((v) => v !== null);
+      part('sample').hidden = !shown.sample;
+      root!.classList.toggle('fence--cited', !shown.sample);
+      picked = null;
+      figures();
+    }
+    const say = () => { part('say').textContent = `${shown.label}, ${part('when').textContent}: AI and menus ${part('ai').textContent}, human ${part('human').textContent}, quality ${part('quality').textContent}`; };
+    const press = (list: HTMLButtonElement[], on: HTMLButtonElement) => { for (const b of list) b.setAttribute('aria-pressed', String(b === on)); };
+
+    for (const b of buttons('line')) b.addEventListener('click', () => { press(buttons('line'), b); shown = lines.find((l) => l.id === b.dataset.line)!; settle(); flow(); say(); });
+    for (const b of buttons('span')) b.addEventListener('click', () => { press(buttons('span'), b); span = Number(b.dataset.span); settle(); say(); });
+
+    const pick = (i: number | null) => { picked = i === null ? null : Math.min(end, Math.max(end - span, i)); figures(); };
+    const follow = (event: PointerEvent) => { const box = plot.getBoundingClientRect(); pick(end - Math.round((1 - (event.clientX - box.left) / box.width) * span)); };
+    plot.addEventListener('pointermove', follow);
+    plot.addEventListener('pointerdown', follow);
+    plot.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') pick(null); });
+    plot.addEventListener('blur', () => pick(null));
+    plot.addEventListener('keydown', (event) => {
+      const at = picked ?? end;
+      const next = { ArrowLeft: at - 1, ArrowRight: at + 1, Home: end - span, End: end }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      pick(next);
+      say();
+    });
+    settle();
+
+    if (!calm.matches && plot.getBoundingClientRect().top > innerHeight * 0.9) {
+      root.classList.add('is-waiting');
+      new IntersectionObserver(([entry], seen) => { if (!entry.isIntersecting) return; root.classList.remove('is-waiting'); seen.disconnect(); }, { rootMargin: '0px 0px -20% 0px' }).observe(plot);
+    }
+  }
+</script>
+
+<style>
+  .pulse {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+  .pulse__pick {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .pulse__pick .seg {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pulse__pick .seg__btn {
+    padding-inline: 16px;
+  }
+  .pulse__key {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-6);
+  }
+  .pulse__key p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pulse__name {
+    font-weight: 700;
+  }
+  .pulse__key .num {
+    min-width: 3.4ch;
+    font-size: var(--t-h2);
+    line-height: 1;
+  }
+  .pulse__key .pulse__when {
+    margin-left: auto;
+    color: var(--ink-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .pulse__when .sample[hidden] {
+    display: none;
+  }
+  .swatch {
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+  }
+  .swatch--ai {
+    background: var(--ink);
+  }
+  .swatch--human {
+    background: var(--person);
+  }
+  .swatch--line {
+    height: 9px;
+    border: 2.5px solid var(--ink);
+    border-radius: 9px;
+    background: var(--paper-0);
+  }
+
+  .pulse__chart {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 12px 12px;
+  }
+  .pulse__scale {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-block: -0.7em;
+    padding: 0;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+    line-height: 1.4;
+    text-align: right;
+    list-style: none;
+  }
+  .pulse__scale--stars {
+    text-align: left;
+  }
+  .pulse__plot {
+    position: relative;
+    height: clamp(240px, 32vw, 400px);
+    overflow: hidden;
+    border-radius: var(--r-well);
+    background: var(--paper-1);
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .pulse__plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transition: clip-path 1100ms cubic-bezier(0.5, 0, 0.2, 1);
+    clip-path: inset(0);
+  }
+  @media screen {
+    .is-waiting .pulse__plot svg {
+      clip-path: inset(0 100% 0 0);
+      transition: none;
+    }
+  }
+  /* one drawing of the whole year; a range is a zoom on its last day */
+  .pulse__zoom {
+    transform-box: view-box;
+    transform-origin: 100% 0;
+    transform: scaleX(var(--zoom));
+    transition: transform 520ms var(--ease-out);
+  }
+  .band--human {
+    fill: var(--person);
+  }
+  .band--ai {
+    fill: var(--ink);
+  }
+  /* white with a dark edge, so it stands out on both bands */
+  .mark {
+    fill: none;
+    stroke: var(--paper-0);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .mark--edge {
+    stroke: var(--ink);
+    stroke-width: 9;
+  }
+  .pulse__half {
+    position: absolute;
+    inset: 50% 0 auto;
+    border-top: 1.5px dashed color-mix(in oklab, var(--rate-3) 75%, transparent);
+    pointer-events: none;
+  }
+  .pulse__cross {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    margin-left: -1px;
+    background: var(--paper-0);
+    box-shadow: 0 0 0 1px var(--ink);
+    pointer-events: none;
+  }
+  .pulse__dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    margin: -10px;
+    border: 4px solid var(--ink);
+    border-radius: 50%;
+    background: var(--paper-0);
+    pointer-events: none;
+  }
+  .pulse__none {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ink-2);
+    font-weight: 700;
+  }
+  :is(.pulse__cross, .pulse__dot, .pulse__none)[hidden] {
+    display: none;
+  }
+  .pulse__days {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+  }
+  @media (max-width: 640px) {
+    .pulse__key {
+      gap: var(--s-3) var(--s-4);
+    }
+    .pulse__key .num {
+      font-size: var(--t-h3);
+    }
+    .pulse__key .pulse__when {
+      width: 100%;
+      margin-left: 0;
+    }
+    .pulse__chart {
+      gap: 12px 6px;
+    }
+    .pulse__days span:nth-child(2),
+    .pulse__days span:nth-child(3) {
+      display: none;
+    }
+    .pulse__pick .seg:last-child {
+      width: 100%;
+    }
+    .pulse__pick .seg:last-child .seg__btn {
+      flex: 1;
+    }
+  }
+</style>

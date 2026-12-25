@@ -1,7 +1,7 @@
 ---
 /**
- * One step of the report form: its number and title, its answers on one line once it is closed, its questions
- * while it is open. The form's script opens one step at a time.
+ * One step of the report form: its number and question, its answers on one line once it is closed, its questions
+ * while it is open. One step is open at a time (src/scripts/report-steps.ts), or all of them after a told story.
  */
 import Icon from './Icon.astro';
 interface Props {
@@ -18,14 +18,14 @@ const { id, title, n, last = false } = Astro.props;
       <span class="stepdisc"><span>{n}</span><Icon name="yes" /></span>
       <span class="stage__title">{title}</span>
       <span class="stage__answer" data-answer></span>
-      <span class="stage__edit">Edit</span>
+      <span class="stage__edit">Change</span>
     </button>
   </h2>
   <div class="stage__body" id={`stage-${id}-body`} role="group" aria-labelledby={`stage-${id}`} hidden={n > 1} data-body>
     <slot />
     <p class="stage__error" data-error role="alert" hidden></p>
     <slot name="actions" />
-    {!last && <button class="btn btn--go stage__next" type="button" aria-disabled="true" data-continue>Continue</button>}
+    {!last && <button class="btn btn--go stage__next" type="button" aria-disabled="true" data-next>Next</button>}
   </div>
 </section>
 
@@ -35,7 +35,7 @@ const { id, title, n, last = false } = Astro.props;
   }
   .stage__head {
     display: grid;
-    grid-template-columns: 40px auto minmax(0, 1fr) auto;
+    grid-template-columns: 40px minmax(0, max-content) minmax(0, 1fr) auto;
     gap: 2px var(--s-3);
     align-items: center;
     width: 100%;
@@ -86,6 +86,11 @@ const { id, title, n, last = false } = Astro.props;
   }
   .stage__head:not(:disabled, [aria-current]):hover {
     background: var(--paper-1);
+  }
+  /* all steps on one page: the bar below is the way on */
+  :global([data-together]) .stage__edit,
+  :global([data-together]) .stage__next {
+    display: none;
   }
   /* questions line up under the title */
   .stage__body {

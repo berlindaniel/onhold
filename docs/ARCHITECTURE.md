@@ -9,6 +9,7 @@ switched on.
 
 ```
 site (Astro, static files on Cloudflare)
+  │ POST /v1/drafts   a told story ──► intake Worker ──► Claude ──► a filled-in form, back to the visitor
   │ POST /v1/reports
   ▼
 intake Worker ──► queue onhold-reports ──► consumer Worker ──► Postgres (Supabase, via Hyperdrive)
@@ -31,6 +32,7 @@ export job (private host)  ──► export views  ──► JSONL + Parquet + m
 | Hyperdrive's query cache is off | It answers a repeated query from memory for a minute. The jobs Worker repeats its queries every minute and needs each one to run |
 | No sign-in, email or confirmation | A form anyone can send. The bot test, held flags and daily cap guard the figures. Mail would also have been most of the cost |
 | Reports leave the database after 90 days | Its size follows traffic, not age |
+| A told story is stored nowhere | It holds more private detail than a report. The visitor sends the form it fills in, not the story |
 | Curated facts stay in git | Every change to a cited fact is reviewed |
 | Reports stay out of git | A deleted report cannot be removed from public history |
 
@@ -44,7 +46,8 @@ export job (private host)  ──► export views  ──► JSONL + Parquet + m
 
 Cloudflare creates the DNS records and certificates when each one is deployed. Intake accepts reports only from the two
 site addresses (`SITE_URLS`). GitHub keeps the code, the scheduled jobs and correction issues, and publishes the site on
-every push to `main`. The Workers are deployed by hand.
+every push to `main`. The Workers are deployed by hand. When a change adds to what the form sends (`shared/report.ts`), deploy
+intake before merging: the site goes out by itself, and an older intake refuses what it does not know.
 
 ## A report, start to finish
 
@@ -70,6 +73,24 @@ every push to `main`. The Workers are deployed by hand.
    `reports/<day>/`, in the file named after the first digits of its id, or `all`. Nothing proves who sent a report
    except its code, so a company asking for a removal is not a reason to do it.
 
+### Telling the story instead
+
+The visitor speaks or types a story, and `POST /v1/drafts` on the intake Worker returns a filled-in form for them to check.
+Nothing is queued or stored. The same site check and bot test apply, with a rate limit of its own (4 a minute per network).
+
+- **Speech** becomes text in the visitor's browser. Onhold never gets sound. Without speech support the box takes typing.
+- **Before the model**, `tidy()` in `shared/draft.ts` masks phone, card, account and social security numbers and email addresses.
+- **The model** (`workers/intake/draft.ts`) gets seven short skills (`workers/intake/skills/`), one for each part of the form, and
+  the company list, which it reads from `names.json` on the site so that a new company needs no Worker deploy.
+- **After the model**, `settle()` trusts nothing. An answer must quote words that are in the story, the numbers and days in
+  the quote must match the answer (`shared/spoken.ts`), and the value must pass the report schema. The rest is dropped.
+- **The comment** is put together from the visitor's own sentences. The model picks them and cannot write one.
+- **The visitor** sees every answer beside the words it came from. Anything worked out and not said, such as stars, waits for a tap.
+
+Off until `PUBLIC_DICTATION` is `on` for the site build and the Worker has an `ANTHROPIC_API_KEY`: deploy the Worker first.
+A draft costs about $0.001. The hard stop is a monthly limit on the key's own workspace in the Claude Console; when it
+is reached, drafts fail and the form still works by hand.
+
 ### Weights
 
 - Every published report weighs 1.
@@ -78,6 +99,9 @@ every push to `main`. The Workers are deployed by hand.
 
 These are defined twice, in `intake.recompute()` and in `dayWeights()` in `src/lib/scoring.ts`. A test compares them.
 Change both together and raise `SCORING_VERSION`.
+
+The built pages show sample figures for a company until one of its daily snapshots has a real one (`src/lib/data.ts`).
+The industry trends on `/ai-vs-human/` average the same daily snapshots (`src/lib/industry.ts`). An industry shows its sample until 3 of its companies have real figures.
 
 ## Collection
 
@@ -185,7 +209,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | Worker | What it is |
 | --- | --- |
 | `workers/consumer` | Takes reports off the queue in batches and stores them, and deletes reports by their delete code. (reads `onhold-reports`, database) |
-| `workers/intake` | The only way a report gets in, POST /v1/reports, and the way its sender takes it out, POST /v1/deletions. (`api.onhold.fyi`, writes `onhold-reports`) |
+| `workers/intake` | The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, and the help with filling it in, POST /v1/drafts. (`api.onhold.fyi`, writes `onhold-reports`) |
 | `workers/jobs` | Every minute: score new reports, rebuild the figures that changed, write the files the site reads, and move reports older than 90 days to the archive. (`live.onhold.fyi`, cron `* * * * *`, cron `23 3 * * *`, R2 `onhold-public`, R2 `onhold-archive`, database) |
 
 ### Shared code
@@ -194,8 +218,10 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | --- | --- |
 | `shared/comment.ts` | What happens to a comment before it is stored: invisible characters go, contact details are blanked, and anything that may still name a person is held for a reviewer. |
 | `shared/delete-code.ts` | The day the report was received, and the secret its sender made: 20261224-<64 hex digits>. |
+| `shared/draft.ts` | A told story turned into report answers: what the form sends, what the model may answer, and the check between them. |
 | `shared/message.ts` | The queue messages, and the sealing of its private part. |
 | `shared/report.ts` | What the report form sends. |
+| `shared/spoken.ts` | Reads the numbers in spoken words, to check a proposed answer against the quote it rests on: "an hour and a half" can be 90 minutes and cannot be 900. |
 
 ### Database migrations
 

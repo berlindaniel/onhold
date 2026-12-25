@@ -42,6 +42,7 @@ writeFileSync(join(ROOT, '.env.development.local'), [
   'PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA',
   'PUBLIC_INTAKE_URL=http://localhost:8787',
   'PUBLIC_LIVE_URL=http://localhost:8788',
+  'PUBLIC_DICTATION=on',
   '',
 ].join('\n'), { mode: 0o600 });
 console.log(`Wrote .env.development.local for ${url}`);

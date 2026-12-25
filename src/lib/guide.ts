@@ -13,12 +13,12 @@ type Channel = CompanyFile['channels'][number];
 
 /** Why a route to a person ranks where it does, most direct first. The method page prints this list. */
 export const ROUTE_TIERS = [
-  { id: 'person', icon: 'person', label: 'Direct answer', rule: 'Human first. No menu. No assistant.' },
-  { id: 'callback', icon: 'callback', label: 'Callback', rule: 'Outbound call from company' },
-  { id: 'shortcut', icon: 'phone', label: 'Phone shortcut', rule: 'Documented key or phrase for human' },
-  { id: 'handoff', icon: 'chat', label: 'Chat transfer', rule: 'Confirmed transfer from chat to human' },
-  { id: 'staffed', icon: 'people', label: 'Staffed channel', rule: 'Human-staffed text or message or social or email or in-person channel' },
-  { id: 'line', icon: 'phone', label: 'Main line', rule: 'Main phone number without documented shortcut' },
+  { id: 'person', icon: 'person', label: 'Direct answer', rule: 'A person answers first, without a menu or an AI assistant.' },
+  { id: 'callback', icon: 'callback', label: 'Callback', rule: 'The company calls you back.' },
+  { id: 'shortcut', icon: 'phone', label: 'Phone shortcut', rule: 'You press a key or say a phrase to reach a person.' },
+  { id: 'handoff', icon: 'chat', label: 'Chat transfer', rule: 'The chat can transfer you to a person.' },
+  { id: 'staffed', icon: 'people', label: 'Staffed channel', rule: 'People answer texts, messages, social media or email, or help you in person.' },
+  { id: 'line', icon: 'phone', label: 'Main line', rule: 'You call the main number, and we haven’t found a shortcut.' },
 ] as const;
 export type RouteTier = (typeof ROUTE_TIERS)[number]['id'];
 const TIER_RANK = Object.fromEntries(ROUTE_TIERS.map((tier, i) => [tier.id, i])) as Record<RouteTier, number>;
@@ -141,10 +141,11 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
 type Task = CompanyFile['tasks'][number];
 
 /** Where a complaint goes when the company does not settle it. */
-export const REGULATOR: Record<CompanyFile['industry'], { name: string; url: string; scope: string }> = {
-  airline: { name: 'US Department of Transportation', url: 'https://airconsumer.dot.gov/consumer/s/oacp-form', scope: 'Air travel' },
-  banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', scope: 'Financial products' },
-  telecom: { name: 'Federal Communications Commission', url: 'https://consumercomplaints.fcc.gov/', scope: 'Phone + internet + TV' },
+/** `reply` is how soon the company answers a complaint, from the office's own pages (read 2026-12-24). */
+export const REGULATOR: Record<CompanyFile['industry'], { name: string; url: string; scope: string; reply?: string }> = {
+  airline: { name: 'US Department of Transportation', url: 'https://airconsumer.dot.gov/consumer/s/oacp-form', scope: 'Air travel', reply: 'Within 60 days' },
+  banking: { name: 'Consumer Financial Protection Bureau', url: 'https://www.consumerfinance.gov/complaint/', scope: 'Financial products', reply: 'Usually 15 days' },
+  telecom: { name: 'Federal Communications Commission', url: 'https://consumercomplaints.fcc.gov/', scope: 'Phone + internet + TV', reply: 'Within 30 days' },
   'retail-tech': { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', scope: 'Business practices' },
   insurance: { name: 'State insurance department', url: 'https://content.naic.org/state-insurance-departments', scope: 'Insurance policies and claims' },
   utilities: { name: 'State utility commission', url: 'https://www.naruc.org/about-naruc/our-mission/regulatory-commissions/', scope: 'Electricity and gas service' },
@@ -191,11 +192,11 @@ export interface Journey {
 
 /** The steps of a request. A documented fact goes to the first step whose words match its label; the rest say how to do it. */
 export const STAGES = [
-  { id: 'ready', label: 'Get your things', rule: 'Same list for every company + documented extras' },
-  { id: 'rules', label: 'Know the rules', rule: 'Documented deadlines + fees + conditions' },
-  { id: 'do', label: 'Do it', rule: 'Documented page or number. One way at a time.' },
-  { id: 'wait', label: 'Wait for the answer', rule: 'Documented times' },
-  { id: 'more', label: 'Get more help', rule: 'First route to human + government office' },
+  { id: 'ready', label: 'Get your things', rule: 'The list is the same for every company, plus anything extra the company asks for.' },
+  { id: 'rules', label: 'Know the rules', rule: 'These are the deadlines, fees and conditions we found.' },
+  { id: 'do', label: 'Do it', rule: 'This gives you the page or number to use, one option at a time.' },
+  { id: 'wait', label: 'Wait for the answer', rule: 'This tells you how long the company says it takes.' },
+  { id: 'more', label: 'Get more help', rule: 'This shows the best way to reach a person and the government office that takes complaints.' },
 ] as const;
 type StageId = (typeof STAGES)[number]['id'];
 const TITLE = Object.fromEntries(STAGES.map((stage) => [stage.id, stage.label])) as Record<StageId, string>;

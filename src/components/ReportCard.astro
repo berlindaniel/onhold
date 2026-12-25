@@ -1,0 +1,176 @@
+---
+/** The report as a card. It fills in beside the form with every answer and moves into the receipt once sent (src/scripts/report-card.ts). */
+import Glyph from './Glyph.astro';
+import { STARS } from '../lib/ask.ts';
+const ROWS = ['rating_people', 'rating_automation', 'rating_overall'] as const;
+---
+<section class="card panel" aria-labelledby="card-title" data-card>
+  <h2 id="card-title" data-card-title>Your report so far</h2>
+  <div class="card__who">
+    <span class="card__logo" data-card-logo></span>
+    <div>
+      <p class="card__company" data-card-company data-blank>–</p>
+      <p class="card__about" data-card-about>This fills in as you answer.</p>
+    </div>
+  </div>
+
+  <div>
+    <p class="card__label">Wait</p>
+    <p class="card__wait"><span class="num" data-card-wait data-blank>–</span> <span class="card__unit" data-card-wait-unit></span></p>
+  </div>
+
+  <div>
+    <p class="card__label">Bot or person</p>
+    <div class="split" data-card-split data-blank><span></span></div>
+    <div class="split__ends">
+      <span class="split__end"><Glyph kind="ai" label="" small /> Bot or menu <span class="num" data-card-share-bot data-blank>–</span></span>
+      <span class="split__end" data-card-share-person-side><Glyph kind="person" label="" small /> Person <span class="num" data-card-share-person data-blank>–</span></span>
+    </div>
+  </div>
+
+  <dl class="card__list">
+    {ROWS.map((field) => (
+      <div data-card-stars={field}>
+        <dt>{STARS[field].label}</dt>
+        <dd><span class:list={['card__stars', `card__stars--${field}`]} aria-hidden="true"></span> <span class="num" data-value>–</span></dd>
+      </div>
+    ))}
+    <div><dt>Result</dt><dd data-card-outcome data-blank>–</dd></div>
+  </dl>
+</section>
+
+<style>
+  .card {
+    view-transition-name: report-card;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+    padding: var(--s-5);
+  }
+  h2 {
+    font-size: var(--t-h3);
+  }
+  .card__who {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 48px;
+  }
+  .card__logo:empty {
+    display: none;
+  }
+  .card__company {
+    font-size: var(--t-lead);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .card__company[data-blank] {
+    display: none;
+  }
+  .card__about {
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+  .card__label {
+    margin-bottom: 6px;
+    color: var(--ink-3);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .card__wait {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    min-height: 3.5rem;
+    font-weight: 700;
+  }
+  .card__wait .num {
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+  .card__wait [data-words],
+  .card__wait [data-blank] {
+    font-size: var(--t-h2);
+  }
+  [data-blank] {
+    color: var(--ink-3);
+  }
+  /* the bot's part is black, the rest is the person's. Hatched until it is answered. */
+  .split {
+    height: 26px;
+    overflow: hidden;
+    border-radius: var(--r-pill);
+    background: var(--paper-3);
+  }
+  .split[data-person] {
+    background: var(--person);
+  }
+  .split[data-blank] {
+    background: var(--hatch);
+    box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--ink-3) 45%, transparent);
+  }
+  .split span {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+    transform: translateX(calc((var(--bot, 0) - 100) * 1%));
+    transition: transform 420ms var(--ease-out);
+  }
+  .split[data-blank] span {
+    transform: translateX(-100%);
+  }
+  .split__ends {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px var(--s-3);
+    margin-top: 10px;
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .split__end {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .split__end[hidden] {
+    display: none;
+  }
+  .card__list > div {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px var(--s-3);
+    min-height: 48px;
+    border-top: 1px solid var(--line);
+    font-size: var(--t-small);
+  }
+  .card__list > [hidden] {
+    display: none;
+  }
+  .card__list dt {
+    font-weight: 700;
+  }
+  .card__list dd {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+  .card__stars {
+    --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.700l2.850 5.900 6.450.9-4.700 4.520 1.140 6.420L12 17.350l-5.740 3.090 1.140-6.420L2.700 9.500l6.450-.9Z'/%3E%3C/svg%3E");
+    --fill: var(--ink);
+    width: 100px;
+    height: 20px;
+    background: linear-gradient(90deg, var(--fill) calc(var(--on, 0) * 20%), var(--paper-3) 0);
+    mask: var(--star) 0 0 / 20px 20px repeat-x;
+  }
+  .card__stars--rating_people {
+    --fill: var(--person);
+  }
+  .card__list .num {
+    min-width: 3.2em;
+    text-align: right;
+  }
+</style>

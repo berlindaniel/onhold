@@ -1,20 +1,18 @@
 ---
 /**
- * The box behind a score: what it measures, what went into it, how many reports or sources it rests on and how old
- * they are. One box serves the whole table. It opens on hover and keyboard focus, stays after a click or a tap, and
+ * The box behind a score: the figure and what went into it, with no explanations (the owner's edits, 2026-12-24). One box serves the whole table. It opens on hover and keyboard focus, stays after a click or a tap, and
  * closes with Escape. It sits right after its score in the page, so its link is the next stop of the Tab key.
  */
 import Icon from './Icon.astro';
 import { href, type Company } from '../lib/data.ts';
 import { scoreData } from '../lib/score-box.ts';
-import { MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
+import { REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 
 interface Props {
   companies: Company[];
 }
 const data = {
   base: href('/c/'),
-  minimum: { reports: MIN_SCORE_N, days: MIN_SCORE_DAYS },
   checks: REACH_RUBRIC.map((x) => [REACH_SHORT[x.id], x.max] as const),
   companies: Object.fromEntries(Astro.props.companies.map((c) => [c.facts.slug, { name: c.facts.shortName, ...scoreData(c) }])),
 };
@@ -22,12 +20,12 @@ export type ScoreBoxData = typeof data;
 ---
 <div class="scorebox" id="scorebox" popover="manual" role="group" aria-labelledby="scorebox-title" data-scorebox>
   <div class="scorebox__head">
-    <p class="scorebox__title" id="scorebox-title"><span data-title></span> <span class="sample" data-sample>Sample</span></p>
+    <p class="visually-hidden" id="scorebox-title" data-title></p>
     <p class="scorebox__value num" data-value></p>
+    <span class="sample" data-sample>Sample</span>
     <button class="scorebox__close" type="button" aria-label="Close" data-close><Icon name="no" /></button>
   </div>
-  <p data-lead></p>
-  <p class="scorebox__sub" data-sub></p>
+  <p class="scorebox__sub" data-sub>Factors</p>
   <ul class="bars" data-rows></ul>
   <dl data-facts></dl>
   <a data-link></a>
@@ -54,47 +52,29 @@ export type ScoreBoxData = typeof data;
   }
 
   type Measure = 'availability' | 'speed' | 'quality';
-  const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
 
   function fill(button: HTMLButtonElement) {
     const slug = button.closest<HTMLElement>('[data-company]')!.dataset.company!;
     const id = button.dataset.score as Measure;
     const c = data.companies[slug];
-    let lead: string;
-    let sub: string;
     let rows: HTMLElement[];
     let facts: [string, string][];
     let link: [string, string];
 
     if (id === 'availability') {
-      lead = 'How easy it is to reach a person. We check seven things and add up the points.';
-      sub = 'What gives points';
       rows = data.checks.map(([label, max], i) => {
         const points = c.checks[i];
         return points < 0 ? bar(label, 'Not confirmed', 0, null) : bar(label, `${points} / ${max}`, (points / max) * 100, good.score(points, max));
       });
-      facts = [
-        ['Comes from', count(c.sources, 'cited page')],
-        ['Last checked', c.checked],
-        ['Customer reports', 'Not used'],
-        ...(c.limited ? [['Limits', 'Company support pages could not be read'] as [string, string]] : []),
-      ];
+      facts = [['Last checked', c.checked]];
       link = ['#availability', 'See the sources'];
     } else {
       const basis = c[id];
       const most = Math.max(1, ...(basis?.rows ?? []).map(([, n, minutes]) => (id === 'speed' ? minutes : n)));
-      lead = id === 'speed'
-        ? 'How long people waited for a person. The middle wait, averaged over the past month.'
-        : 'How people rated the help they got, from 1 to 5. The average over the past month.';
-      sub = id === 'speed' ? 'Middle wait by way of contact' : 'Ratings people gave';
       rows = (basis?.rows ?? []).map(([label, n, value]) => (id === 'speed'
-        ? bar(`${label} (${count(n, 'report')})`, `${value} min`, (value / most) * 100, good.wait(value))
-        : bar(label, count(n, 'report'), (n / most) * 100, good.rating(value))));
-      facts = [
-        ['Comes from', c.sample ? 'Made-up sample reports' : 'Customer reports'],
-        ...(basis ? [['Sample size', count(basis.n, c.sample ? 'sample report' : 'report')], ['Dates', `${basis.from} to ${basis.to}`], ...basis.also] as [string, string][] : []),
-        ...(c.sample ? [['Real reports', `${c.real} so far. ${data.minimum.reports} on ${data.minimum.days} different days replace the sample.`] as [string, string]] : []),
-      ];
+        ? bar(label, `${value} min`, (value / most) * 100, good.wait(value))
+        : bar(label, String(n), (n / most) * 100, good.rating(value))));
+      facts = [['Reports', String(basis?.n ?? c.real)], ...(basis?.also ?? [])];
       link = ['#ratings', 'See the reports'];
     }
 
@@ -102,9 +82,7 @@ export type ScoreBoxData = typeof data;
     part('title').textContent = `${c.name}: ${label}`;
     part('sample').hidden = id === 'availability' || !c.sample;
     part('value').textContent = button.querySelector('.measure__figure')!.textContent!.replace(/\s+/g, ' ').trim();
-    part('lead').textContent = lead;
-    part('sub').textContent = sub;
-    part('sub').hidden = !rows.length;
+    part('sub').hidden = id !== 'availability';
     part('rows').replaceChildren(...rows);
     part('facts').replaceChildren(...facts.map(([name, value]) => {
       const row = document.createElement('div');
@@ -237,7 +215,7 @@ export type ScoreBoxData = typeof data;
   .scorebox {
     position: fixed;
     inset: 0 auto auto 0;
-    width: 400px;
+    width: 320px;
     max-width: calc(100vw - 24px);
     max-height: calc(100dvh - 24px);
     margin: 0;
@@ -267,14 +245,8 @@ export type ScoreBoxData = typeof data;
   }
   .scorebox__head {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
+    align-items: center;
     gap: 12px;
-  }
-  .scorebox__title {
-    font-size: var(--t-lead);
-    font-weight: 800;
-    line-height: 1.3;
   }
   .scorebox__value {
     flex: none;
@@ -283,11 +255,10 @@ export type ScoreBoxData = typeof data;
   .scorebox__close {
     display: none;
     place-items: center;
-    align-self: center;
     flex: none;
     width: 44px;
     height: 44px;
-    margin: -10px -12px -10px 0;
+    margin: -10px -12px -10px auto;
     border: 0;
     border-radius: 50%;
     background: var(--paper-2);
@@ -318,7 +289,7 @@ export type ScoreBoxData = typeof data;
   }
   .scorebox dl > div {
     display: grid;
-    grid-template-columns: 132px minmax(0, 1fr);
+    grid-template-columns: 96px minmax(0, 1fr);
     gap: 12px;
   }
   .scorebox dt {

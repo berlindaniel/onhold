@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { href } from '../lib/data.ts';
 ---
-<Base title="Page not found | Onhold" description="Page not found.">
+<Base title="Page not found | Onhold" description="This page isn’t on Onhold.">
   <div class="wrap lost">
-    <h1>Page not found</h1>
-    <a class="btn btn--call" href={href('/')}>Companies <Icon name="arrow" /></a>
+    <h1>We couldn’t find that page</h1>
+    <a class="btn btn--call" href={href('/#chart')}>See the companies <Icon name="arrow" /></a>
   </div>
 </Base>
 

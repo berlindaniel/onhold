@@ -78,13 +78,13 @@ const QUESTIONS: { test: RegExp; scene: SceneName; question: string; keep?: bool
   { test: /^replacement delivery$/, scene: 'calendar', question: 'When does the new one come?' },
   { test: /^stopping auto pay$/, scene: 'cancel', question: 'How do I stop Auto Pay?' },
   { test: /^mid-cycle wireless billing$|^full refund condition$|^total loss basis$/, scene: 'check', question: 'What is the rule?', keep: true },
-  { test: /^no refund received$/, scene: 'money', question: 'What if my refund does not come?' },
+  { test: /^no refund received$/, scene: 'money', question: 'What if my refund doesn’t come?' },
   { test: /^without an account$/, scene: 'person', question: 'What if I have no account?' },
-  { test: /^if not cancelable$/, scene: 'stop', question: 'What if it cannot be cancelled?' },
+  { test: /^if not cancelable$/, scene: 'stop', question: 'What if it can’t be cancelled?' },
   { test: /^billed by other company$/, scene: 'receipt', question: 'What if another company bills me?' },
   { test: /^card details stolen$/, scene: 'receipt', question: 'What if my card was stolen?' },
   { test: /^extra damage found$/, scene: 'info', question: 'What if they find more damage?' },
-  { test: /^charged$/, scene: 'receipt', question: 'What if I am charged after I cancel?' },
+  { test: /^charged$/, scene: 'receipt', question: 'What if I’m charged after I cancel?' },
 ];
 /** These two say what is covered when they name what is in, not what is out. */
 const COVERED = /^(scope|aircraft scope)$/;
@@ -111,7 +111,7 @@ function whatAbout(label: string): string {
 const NOTHING = /^(not published|none listed|appeal process not published)$/i;
 export const unsaid = (value: string) => NOTHING.test(value);
 export function answer(value: string, question = ''): string {
-  if (unsaid(value)) return 'The company does not say';
+  if (unsaid(value)) return 'The company doesn’t say';
   if (question === 'Does it cost money?' && /^None(?=$| \()/.test(value)) return value.replace(/^None/, 'No');
   return value.replace(/\bEOB\b/g, 'Explanation of Benefits');
 }

@@ -1,0 +1,156 @@
+---
+/**
+ * A box to type or talk into, above the steps of the report form. Its script
+ * (src/scripts/story.ts) sends the story away once, for a draft of the answers. The microphone shows only where the browser has one to offer.
+ */
+import { STORY } from '../lib/ask.ts';
+import { STORY_MAX, STORY_MIN_WORDS } from '../../shared/draft.ts';
+interface Props { endpoint: string }
+const { endpoint } = Astro.props;
+---
+<section class="story panel" aria-labelledby="story-title" data-story data-endpoint={endpoint} data-max={STORY_MAX} data-least={STORY_MIN_WORDS}>
+  <div class="story__part" data-story-ask>
+    <div>
+      <h2 id="story-title">{STORY.title}</h2>
+      <p class="story__hint" id="story-hint">{STORY.hint}</p>
+    </div>
+    <textarea class="field story__text" rows="3" aria-labelledby="story-title" aria-describedby="story-hint" data-story-text></textarea>
+    <div class="story__actions">
+      <button class="btn btn--quiet" type="button" data-story-mic hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect class="story__capsule" x="9" y="3" width="6" height="11" rx="3" /><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3" /></svg>
+        <span>{STORY.start}</span>
+      </button>
+      <button class="btn btn--call" type="button" aria-disabled="true" data-story-fill>{STORY.fill}</button>
+      <p class="story__status" role="status" data-story-status></p>
+    </div>
+    <p class="story__trouble" role="alert" data-story-trouble hidden></p>
+    <details class="story__more">
+      <summary>How we handle your voice and your words</summary>
+      <p>{STORY.voice}</p>
+    </details>
+  </div>
+  <div class="story__part" data-story-done hidden>
+    <h2 tabindex="-1" data-story-done-title>{STORY.done}</h2>
+    <p class="story__hint">{STORY.doneHint}</p>
+    <div class="story__actions"><button class="btn btn--quiet btn--small" type="button" data-story-again>{STORY.again}</button></div>
+  </div>
+</section>
+<p class="story__or" data-story-or><a href="#stage-company">{STORY.skip}</a></p>
+
+<style>
+  .story {
+    padding: var(--s-5);
+    scroll-margin-top: var(--s-3);
+  }
+  .story[data-done] {
+    margin-bottom: var(--s-4);
+  }
+  .story__part {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+  .story__part[hidden] {
+    display: none;
+  }
+  h2 {
+    font-size: var(--t-h3);
+  }
+  h2:focus {
+    outline: none;
+  }
+  .story__hint {
+    margin-top: 6px;
+    color: var(--ink-2);
+  }
+  [data-story-done] .story__hint {
+    margin-top: 0;
+  }
+  .story__text {
+    min-height: 112px;
+    font-size: var(--t-lead);
+  }
+  .story__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px var(--s-3);
+  }
+  .story__status {
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .story__status:empty,
+  .story__actions .btn[hidden] {
+    display: none;
+  }
+  .story__trouble {
+    padding: 14px 20px;
+    border: 1.5px solid var(--ink-2);
+    border-radius: var(--r-well);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .story__trouble[hidden] {
+    display: none;
+  }
+  .story__more {
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+  .story__more summary {
+    width: fit-content;
+    min-height: 24px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--ink-3);
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    list-style: none;
+  }
+  .story__more summary::-webkit-details-marker {
+    display: none;
+  }
+  .story__more p {
+    margin-top: 8px;
+  }
+  .story__or {
+    padding-block: var(--s-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+    text-align: center;
+  }
+  .story__or a {
+    display: inline-block;
+    padding: 12px;
+  }
+  /* recording: the capsule fills, and breathes unless the visitor asked for less motion */
+  [data-story-mic][data-on] {
+    background: var(--ink);
+    color: var(--paper-0);
+  }
+  [data-on] .story__capsule {
+    fill: var(--person);
+    stroke: var(--person);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-on] .story__capsule {
+      animation: story-listening 1.4s ease-in-out infinite;
+    }
+  }
+  @keyframes story-listening {
+    50% { opacity: 0.35; }
+  }
+  @media (max-width: 640px) {
+    .story {
+      padding: var(--s-4) var(--s-3);
+      border-radius: var(--r-row);
+    }
+    .story__actions .btn {
+      flex: 1 1 100%;
+    }
+    .story__actions .btn--small {
+      flex: none;
+    }
+  }
+</style>
