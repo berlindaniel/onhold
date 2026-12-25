@@ -39,9 +39,9 @@ const HELP = {
   quality: 'Average customer rating.',
 };
 
-/** The slogan is the owner's (2026-12-24). The line under it says what a visitor does here, and why a report matters. */
+/** The slogan (2026-12-24) and the line under it (2026-12-25) are the owner's own words. Keep them word for word. */
 const HEADLINE = ['Get help.', 'Help others.'];
-const INTRO = ['Find the most direct way to a real person at the companies you deal with. Then ', 'report how it went', '. Every report improves the experience for the next person and goes on a public record the company can’t edit.'];
+const INTRO = 'Onhold helps you find the most direct way to a real person at large companies. Every report improves the experience for the next person and holds companies accountable to objective ratings.';
 
 const ORDER = LANES.map((lane) => lane.id);
 
@@ -60,7 +60,7 @@ const rows = all.map((c) => {
 ---
 <Base
   title={`${HEADLINE.join(' ')} | Onhold`}
-  description={INTRO.join('')}
+  description={INTRO}
   search={false}
   landing="chart"
 >
@@ -72,7 +72,7 @@ const rows = all.map((c) => {
         <h1>{HEADLINE.map((line) => <span>{line} </span>)}</h1>
         <span class="hold__bar hold__bar--end" aria-hidden="true"></span>
       </div>
-      <p>{INTRO[0]}<a href={href('/report/')}>{INTRO[1]}</a>{INTRO[2]}</p>
+      <p>{INTRO}</p>
     </header>
 
     <div class="board" data-board>
