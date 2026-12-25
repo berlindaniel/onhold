@@ -238,6 +238,36 @@
           "value": "1-800-334-7661"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Home account",
+          "url": "https://www.comed.com/my-account/my-service",
+          "steps": [
+            {"do": "tap", "label": "Start, Stop, Move"}
+          ],
+          "complete": false,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Business account stopping service",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "My Account", "where": "Main menu"},
+            {"do": "tap", "label": "Start Stop Move", "where": "Under My Service"},
+            {"do": "tap", "label": "Stop Service"},
+            {"do": "enter", "what": "The details each window asks for"},
+            {"do": "tap", "label": "Continue"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": [
         "s8"
       ]
@@ -278,6 +308,33 @@
           "value": "Up to 21 days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Payment arrangement",
+          "url": "https://www.comed.com/my-account/my-dashboard/payment-options/payment-arrangements",
+          "steps": [
+            {"do": "tap", "label": "Sign in to Check Eligibility"}
+          ],
+          "complete": false,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Due date extension",
+          "url": "https://www.comed.com/MyAccount/MyBillUsage/Pages/DueDateExtension.aspx",
+          "steps": [
+            {"do": "tap", "label": "Check Eligibility"},
+            {"do": "choose", "what": "To accept the terms of the extension"}
+          ],
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        }
+      ],
       "sources": [
         "s9",
         "s3",
@@ -310,6 +367,22 @@
         {
           "label": "Acknowledgement",
           "value": "Contact from a case manager"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.comed.com/my-account/customer-support/contact-us/damage-claim",
+          "steps": [
+            {"do": "tap", "label": "Damage Claim Form (pdf)"},
+            {"do": "enter", "what": "The claim form"},
+            {"do": "enter", "what": "The completed form in an email to ComedClaims@ComEd.com"}
+          ],
+          "ends": "A call or email or letter from a case manager",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
         }
       ],
       "sources": [
@@ -346,6 +419,19 @@
         {
           "label": "Deadline: refund complaint",
           "value": "2 years"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://keepwarm.illinois.gov/utility-complaints.html",
+          "steps": [
+            {"do": "tap", "label": "Illinois Commerce Commission Public Utility Complaint Form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
         }
       ],
       "sources": [
@@ -484,6 +570,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "My Service | ComEd - An Exelon Company",
+      "url": "https://www.comed.com/my-account/my-service",
+      "publisher": "ComEd (Commonwealth Edison)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "New Construction & Service Updates | ComEd - An Exelon Company",
+      "url": "https://www.comed.com/doing-business-with-us/large-customer-services/service-updates",
+      "publisher": "ComEd (Commonwealth Edison)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Due Date Extension | ComEd - An Exelon Company",
+      "url": "https://www.comed.com/MyAccount/MyBillUsage/Pages/DueDateExtension.aspx",
+      "publisher": "ComEd (Commonwealth Edison)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -81,6 +81,19 @@
           "value": "Ask eBay to step in"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210",
+          "steps": [
+            {"do": "tap", "label": "Report an item that hasn't arrived"}
+          ],
+          "complete": false,
+          "sources": [
+            "s4"
+          ]
+        }
+      ],
       "sources": [
         "s4"
       ]
@@ -115,6 +128,19 @@
         {
           "label": "Escalation",
           "value": "Ask eBay to step in"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210",
+          "steps": [
+            {"do": "tap", "label": "Start a return request"}
+          ],
+          "complete": false,
+          "sources": [
+            "s4"
+          ]
         }
       ],
       "sources": [

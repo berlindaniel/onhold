@@ -273,6 +273,61 @@
           "value": "1-800-251-7234"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Starting service in Virginia",
+          "url": "https://www.dominionenergy.com/virginia/start-stop-service/start-service",
+          "steps": [
+            {"do": "tap", "label": "Start Service Request"},
+            {"do": "enter", "what": "Your new street address"},
+            {"do": "enter", "what": "Your full legal name"},
+            {"do": "enter", "what": "Your Social Security number"},
+            {"do": "enter", "what": "Your email address"}
+          ],
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service in Virginia",
+          "url": "https://www.dominionenergy.com/virginia/start-stop-service/stop-service",
+          "steps": [
+            {"do": "tap", "label": "Stop Service as Guest"}
+          ],
+          "complete": false,
+          "sources": [
+            "s19"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving within Virginia",
+          "url": "https://www.dominionenergy.com/virginia/start-stop-service",
+          "steps": [
+            {"do": "sign_in"}
+          ],
+          "complete": false,
+          "sources": [
+            "s18"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "South Carolina",
+          "url": "https://www.dominionenergy.com/south-carolina/start-stop-service",
+          "steps": [
+            {"do": "tap", "label": "Start, Stop or Move"},
+            {"do": "choose", "what": "Whether to start or stop or move service"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s11",
         "s4",
@@ -305,6 +360,34 @@
         {
           "label": "Phone",
           "value": "1-866-366-4357"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Due date extension",
+          "url": "https://www.dominionenergy.com/virginia/paying-my-bill/energy-assistance",
+          "steps": [
+            {"do": "tap", "label": "Extend Your Due Date"},
+            {"do": "sign_in"}
+          ],
+          "complete": false,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Payment plan",
+          "url": "https://www.dominionenergy.com/virginia/paying-my-bill/energy-assistance",
+          "steps": [
+            {"do": "tap", "label": "Set Up a Long-Term Payment Plan"},
+            {"do": "sign_in"}
+          ],
+          "complete": false,
+          "sources": [
+            "s13"
+          ]
         }
       ],
       "sources": [
@@ -359,6 +442,19 @@
           "value": "Claims Department at 220 Operation Way Cayce SC 29033"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.dominionenergy.com/south-carolina/customer-support/file-a-claim",
+          "steps": [
+            {"do": "tap", "label": "Login to your account to submit a claim online"}
+          ],
+          "complete": false,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s14"
       ]
@@ -381,6 +477,33 @@
         {
           "label": "Escalation: South Carolina",
           "value": "Office of Regulatory Staff at 800-922-1531"
+        }
+      ],
+      "paths": [
+        {
+          "on": "phone",
+          "about": "Virginia and North Carolina",
+          "steps": [
+            {"do": "call", "label": "866-366-4357"},
+            {"do": "say", "label": "speak with a supervisor"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Virginia and North Carolina",
+          "url": "https://dominionenergycrm.my.site.com/cris/s/",
+          "steps": [
+            {"do": "choose", "what": "Virginia or North Carolina"},
+            {"do": "tap", "label": "Yes, and my issue is still unresolved."}
+          ],
+          "complete": false,
+          "sources": [
+            "s20"
+          ]
         }
       ],
       "sources": [
@@ -526,6 +649,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "Start Service | Virginia | Dominion Energy",
+      "url": "https://www.dominionenergy.com/virginia/start-stop-service/start-service",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s19": {
+      "title": "Stop Service | Virginia | Dominion Energy",
+      "url": "https://www.dominionenergy.com/virginia/start-stop-service/stop-service",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s20": {
+      "title": "Home",
+      "url": "https://dominionenergycrm.my.site.com/cris/s/",
+      "publisher": "Dominion Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

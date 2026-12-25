@@ -299,6 +299,34 @@
           "value": "800-390-0533"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Credit card",
+          "url": "https://connect.secure.wellsfargo.com/auth/login/present?origin=cob&LOB=CONS",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Account Services"},
+            {"do": "tap", "label": "Track Claims"}
+          ],
+          "complete": false,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Debit card",
+          "url": "https://www.wellsfargo.com/debit-card/claims/",
+          "steps": [
+            {"do": "tap", "label": "Open a claim"}
+          ],
+          "complete": false,
+          "sources": [
+            "s7"
+          ]
+        }
+      ],
       "sources": [
         "s3",
         "s4",
@@ -403,6 +431,25 @@
         {
           "label": "CFPB response time",
           "value": "15 days (most companies)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
         }
       ],
       "sources": [

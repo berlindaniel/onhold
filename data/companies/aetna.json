@@ -295,6 +295,34 @@
           "value": "Claims page after signing in"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Plans other than Medicare",
+          "url": "https://health.aetna.com/digital-claims?icid=int-aetnacom",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "enter", "what": "Your answers to a few questions about the claim"},
+            {"do": "enter", "what": "Your bill as an upload"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Medicare plans",
+          "url": "https://www.aetna.com/medicare/contact-us/print-forms.html",
+          "steps": [
+            {"do": "tap", "label": "Log in to file a reimbursement claim online"}
+          ],
+          "complete": false,
+          "sources": [
+            "s7"
+          ]
+        }
+      ],
       "sources": [
         "s1",
         "s7"
@@ -344,6 +372,36 @@
           "value": "External review after internal appeals"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Medicare medical or dental claims",
+          "url": "https://www.aetna.com/medicare/contact-us/appeal.html",
+          "steps": [
+            {"do": "tap", "label": "Medical or dental"},
+            {"do": "choose", "what": "Your plan coverage as shown on your member ID card"},
+            {"do": "tap", "label": "File a medical or dental claim denial appeal online"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Medicare prescription drug claims",
+          "url": "https://www.aetna.com/medicare/contact-us/appeal.html",
+          "steps": [
+            {"do": "tap", "label": "Prescription drug"},
+            {"do": "choose", "what": "Your plan coverage as shown on your member ID card"},
+            {"do": "tap", "label": "File a redetermination (appeal) online"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s4",
         "s8",
@@ -382,6 +440,32 @@
           "value": "Medicare at 800-633-4227"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Plans other than Medicare",
+          "url": "https://www.aetna.com/individuals-families/member-rights-resources/complaints-grievances-appeals.html",
+          "steps": [
+            {"do": "tap", "label": "File online"}
+          ],
+          "complete": false,
+          "sources": [
+            "s5"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Medicare plans",
+          "url": "https://www.aetna.com/medicare/contact-us/complaint-grievance.html",
+          "steps": [
+            {"do": "tap", "label": "File a grievance"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s5",
         "s6"
@@ -409,6 +493,22 @@
         {
           "label": "Fax (10 days or fewer left in month)",
           "value": "866-756-5514"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Printed form",
+          "url": "https://www.aetna.com/medicare/contact-us/print-forms.html",
+          "steps": [
+            {"do": "tap", "label": "Disenroll from a plan"},
+            {"do": "tap", "label": "Medicare Advantage Plan Disenrollment Form"},
+            {"do": "enter", "what": "The details the form asks for"}
+          ],
+          "complete": false,
+          "sources": [
+            "s7"
+          ]
         }
       ],
       "sources": [

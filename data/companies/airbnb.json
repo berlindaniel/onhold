@@ -158,6 +158,28 @@
           "value": "Shown before you confirm"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.airbnb.com/trips/v1",
+          "steps": [
+            {"do": "tap", "label": "Menu"},
+            {"do": "tap", "label": "Trips"},
+            {"do": "choose", "what": "The reservation you want to cancel"},
+            {"do": "tap", "label": "Your stay"},
+            {"do": "tap", "label": "Cancel reservation", "where": "Under Reservation details"},
+            {"do": "choose", "what": "Your reason for cancelling"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "enter", "what": "A message about why you are cancelling"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "tap", "label": "Cancel reservation"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": [
         "s9",
         "s10"
@@ -189,6 +211,39 @@
         {
           "label": "Refund time: major credit cards",
           "value": "Up to 15 business days"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Asking your host for the money",
+          "url": "https://www.airbnb.com/resolutions",
+          "steps": [
+            {"do": "open", "label": "Resolution Center"},
+            {"do": "tap", "label": "Request money"},
+            {"do": "choose", "what": "Your reservation"},
+            {"do": "tap", "label": "Next"},
+            {"do": "choose", "what": "The reason that fits your refund best", "where": "Under Select a reason"},
+            {"do": "enter", "what": "Photos or other attachments if you have them"},
+            {"do": "enter", "what": "The refund amount and a note"},
+            {"do": "tap", "label": "Confirm"},
+            {"do": "tap", "label": "Request"}
+          ],
+          "complete": true,
+          "sources": [
+            "s23"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Your host does not fix it",
+          "steps": [
+            {"do": "tap", "label": "Get Help", "where": "Reservation page"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [
@@ -225,6 +280,26 @@
           "value": "New total shown before the request is sent"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.airbnb.com/trips",
+          "steps": [
+            {"do": "tap", "label": "Trips"},
+            {"do": "choose", "what": "The trip you want to change"},
+            {"do": "tap", "label": "Your stay"},
+            {"do": "tap", "label": "Change reservation", "where": "Under Reservation details"},
+            {"do": "choose", "what": "The new dates of your stay"},
+            {"do": "tap", "label": "Save"},
+            {"do": "tap", "label": "Send request"}
+          ],
+          "ends": "A reply from your host who approves or declines",
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": [
         "s16"
       ]
@@ -257,6 +332,41 @@
           "value": "60 days from the charge"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Guests answering a request",
+          "url": "https://www.airbnb.com/resolutions",
+          "steps": [
+            {"do": "tap", "label": "Resolution Center"},
+            {"do": "choose", "what": "The request from your host"}
+          ],
+          "complete": false,
+          "sources": [
+            "s24"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Hosts asking for payment",
+          "url": "https://www.airbnb.com/resolutions",
+          "steps": [
+            {"do": "open", "label": "Resolution Center"},
+            {"do": "tap", "label": "Request money"},
+            {"do": "choose", "what": "The reservation with the damage"},
+            {"do": "tap", "label": "Choose"},
+            {"do": "choose", "what": "The reason you are asking for money", "where": "Under What is this request for?"},
+            {"do": "enter", "what": "The amount you are asking for"},
+            {"do": "enter", "what": "Photos or receipts and a note"},
+            {"do": "tap", "label": "Next"},
+            {"do": "tap", "label": "Request"}
+          ],
+          "complete": true,
+          "sources": [
+            "s25"
+          ]
+        }
+      ],
       "sources": [
         "s11",
         "s18"
@@ -280,6 +390,33 @@
         {
           "label": "Review window: home stay",
           "value": "14 days from the end of the stay"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Feedback about Airbnb",
+          "url": "https://www.airbnb.com/help/feedback",
+          "steps": [
+            {"do": "open", "label": "feedback form"},
+            {"do": "enter", "what": "What Airbnb can do better"}
+          ],
+          "complete": true,
+          "sources": [
+            "s19"
+          ]
+        },
+        {
+          "on": "chat",
+          "about": "A problem with a booking",
+          "url": "https://www.airbnb.com/help/contact_us",
+          "steps": [
+            {"do": "tap", "label": "Report a new issue"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -474,6 +611,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s23": {
+      "title": "Airbnb: Vacation Rentals, Cabins, Beach Houses, Unique Homes & Experiences",
+      "url": "https://www.airbnb.com/help/article/1370",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s24": {
+      "title": "Airbnb: Vacation Rentals, Cabins, Beach Houses, Unique Homes & Experiences",
+      "url": "https://www.airbnb.com/help/article/3590",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s25": {
+      "title": "Airbnb: Vacation Rentals, Cabins, Beach Houses, Unique Homes & Experiences",
+      "url": "https://www.airbnb.com/help/article/3591",
+      "publisher": "Airbnb",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

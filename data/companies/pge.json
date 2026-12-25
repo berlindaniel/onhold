@@ -294,6 +294,75 @@
           "value": "1-877-743-4112"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "New customer",
+          "url": "https://www.pge.com/",
+          "steps": [
+            {"do": "open", "label": "pge.com"},
+            {"do": "tap", "label": "Register"},
+            {"do": "choose", "what": "New PG&E customer"},
+            {"do": "choose", "what": "A residential account"},
+            {"do": "enter", "what": "Your new service address"},
+            {"do": "enter", "what": "How to reach your meter safely"},
+            {"do": "choose", "what": "A start date in the next 60 days"},
+            {"do": "enter", "what": "Your identification"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Adding a second address",
+          "url": "https://www.pge.com/en/account/service-requests/start-stop-transfer-service.html",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "My Account dashboard"},
+            {"do": "tap", "label": "Start, Stop or Transfer Service"},
+            {"do": "tap", "label": "Add Another Address"},
+            {"do": "enter", "what": "Your new service address"},
+            {"do": "enter", "what": "How to reach your meter safely"},
+            {"do": "choose", "what": "A start date in the next 60 days"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service",
+          "url": "https://www.pge.com/en/account/service-requests/start-stop-transfer-service.html",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "My Account dashboard"},
+            {"do": "tap", "label": "Start, Stop or Transfer Service"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving within the PG&E area",
+          "url": "https://www.pge.com/en/account/service-requests/start-stop-transfer-service.html",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "My Account dashboard"},
+            {"do": "tap", "label": "Start, Stop or Transfer Service"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6"
       ]
@@ -328,6 +397,38 @@
         {
           "label": "Exclusion: online payment plan",
           "value": "Active plan or AMP or Budget Billing"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Payment plan",
+          "url": "https://www.pge.com/en/account/billing-and-assistance/pay-my-bill/payment-plan-and-due-date-extension.html",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Payment Arrangements", "where": "Under All payments tasks"},
+            {"do": "tap", "label": "Pay in Installments"},
+            {"do": "enter", "what": "Your first installment payment"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Due date extension",
+          "url": "https://www.pge.com/en/account/billing-and-assistance/pay-my-bill/payment-plan-and-due-date-extension.html",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Payment Arrangements", "where": "Under All payments tasks"},
+            {"do": "tap", "label": "Extend my Due Date"},
+            {"do": "choose", "what": "Your new due date"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
         }
       ],
       "sources": [
@@ -372,6 +473,38 @@
           "value": "Small claims court up to $12500"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Online",
+          "url": "https://www.pge.com/en/account/customer-service/claims.html",
+          "steps": [
+            {"do": "tap", "label": "Submit a claim"},
+            {"do": "enter", "what": "The online claim form"},
+            {"do": "enter", "what": "Your supporting papers in an email to ClaimDocs@pge.com"},
+            {"do": "enter", "what": "Your claim number in the subject line"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "By email",
+          "url": "https://www.pge.com/en/account/customer-service/claims.html",
+          "steps": [
+            {"do": "tap", "label": "Claim form (PDF)"},
+            {"do": "enter", "what": "The claim form"},
+            {"do": "enter", "what": "Your supporting papers as attachments"},
+            {"do": "enter", "what": "The form and papers in an email to lawclaims@pge.com"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s5"
       ]
@@ -398,6 +531,27 @@
         {
           "label": "Escalation",
           "value": "Formal complaint to the CPUC"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://cims.cpuc.ca.gov/complaints/Home/FileComplaint",
+          "steps": [
+            {"do": "enter", "what": "Your name and address and phone number"},
+            {"do": "choose", "what": "Utility as the type of complaint"},
+            {"do": "enter", "what": "PG&E as the utility name"},
+            {"do": "enter", "what": "Your account number"},
+            {"do": "enter", "what": "What happened"},
+            {"do": "enter", "what": "What PG&E told you"},
+            {"do": "enter", "what": "What you want the commission to do"},
+            {"do": "enter", "what": "Any files that support your complaint"},
+            {"do": "tap", "label": "Submit Complaint"}
+          ],
+          "complete": true,
+          "sources": [
+            "s19"
+          ]
         }
       ],
       "sources": [
@@ -571,6 +725,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s19": {
+      "title": "New Complaint - CIMSCoreApplication",
+      "url": "https://cims.cpuc.ca.gov/complaints/Home/FileComplaint",
+      "publisher": "California Public Utilities Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

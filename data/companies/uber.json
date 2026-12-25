@@ -103,6 +103,36 @@
           "value": "Review my cancellation fee form"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "3-dot button"},
+            {"do": "tap", "label": "Cancel ride"},
+            {"do": "choose", "what": "Your reason for cancelling if you want to give one"},
+            {"do": "tap", "label": "Yes, cancel"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Scheduled ride",
+          "steps": [
+            {"do": "tap", "label": "profile icon", "where": "Top right corner"},
+            {"do": "tap", "label": "Trips"},
+            {"do": "tap", "label": "Upcoming", "where": "Dropdown menu behind the top right button"},
+            {"do": "choose", "what": "The trip you want to cancel"},
+            {"do": "tap", "label": "Cancel Ride"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        }
+      ],
       "sources": [
         "s7",
         "s8",
@@ -137,6 +167,50 @@
           "value": "24 hours (target)"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Cancellation fee",
+          "steps": [
+            {"do": "tap", "label": "account icon", "where": "Top right corner"},
+            {"do": "tap", "label": "Help"},
+            {"do": "tap", "label": "Trip Issues and Refunds"},
+            {"do": "choose", "what": "The past trip with the fee"},
+            {"do": "choose", "what": "Your reason for the refund"},
+            {"do": "tap", "label": "submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Price higher than you were shown",
+          "url": "https://help.uber.com/riders/article/review-change-in-upfront-trip-price?nodeId=f5a6c432-2a21-431e-966d-623087cb24e2",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "enter", "what": "The date of the trip"}
+          ],
+          "complete": false,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Any other charge",
+          "url": "https://help.uber.com/riders/article/i-had-a-different-issue-with-my-charge?nodeId=3ddb38fe-f029-41ea-b173-0c7831a27203",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The option that fits your charge"}
+          ],
+          "complete": false,
+          "sources": [
+            "s20"
+          ]
+        }
+      ],
       "sources": [
         "s10",
         "s11",
@@ -159,6 +233,22 @@
         {
           "label": "Fee: cancelling after driver match",
           "value": "May apply"
+        }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "profile icon", "where": "Top right corner"},
+            {"do": "tap", "label": "Trips"},
+            {"do": "tap", "label": "Upcoming", "where": "Dropdown menu behind the top right button"},
+            {"do": "choose", "what": "The trip you want to change"},
+            {"do": "tap", "label": "Edit time"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
         }
       ],
       "sources": [
@@ -197,6 +287,77 @@
           "value": "Report to Uber if no contact after 24 hours"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Calling your driver",
+          "steps": [
+            {"do": "tap", "label": "Activity", "where": "Bottom of the app"},
+            {"do": "choose", "what": "The trip where you lost the item"},
+            {"do": "tap", "label": "Find Lost Item"},
+            {"do": "tap", "label": "I need to contact my driver about a lost item"},
+            {"do": "enter", "what": "A phone number that can reach you"},
+            {"do": "tap", "label": "Call"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Your driver did not answer",
+          "steps": [
+            {"do": "tap", "label": "Help"},
+            {"do": "choose", "what": "The trip where you lost the item"},
+            {"do": "tap", "label": "No", "where": "When asked if you could contact the driver"},
+            {"do": "choose", "what": "The item you lost"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "An update from Uber within about 24 hours",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "You lost your phone",
+          "url": "https://help.uber.com/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Riders"},
+            {"do": "tap", "label": "Help with a trip"},
+            {"do": "choose", "what": "The trip where you lost your phone"},
+            {"do": "tap", "label": "I lost an item"},
+            {"do": "tap", "label": "Contact driver about a lost item"},
+            {"do": "enter", "what": "A phone number you can use now"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "A call that connects you to your driver",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "You lost your phone and cannot sign in",
+          "url": "https://help.uber.com/",
+          "steps": [
+            {"do": "tap", "label": "Riders"},
+            {"do": "tap", "label": "Account"},
+            {"do": "tap", "label": "I lost my phone in Uber"},
+            {"do": "enter", "what": "The name and phone number on your Uber account"},
+            {"do": "enter", "what": "Another number where Uber can reach you"}
+          ],
+          "ends": "An update from Uber within about 24 hours",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s14",
         "s15"
@@ -220,6 +381,34 @@
         {
           "label": "Response time",
           "value": "24 hours (target)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://help.uber.com/riders/article/share-driver-or-vehicle-feedback?nodeId=88b47516-35f0-4084-9455-96b7e1374463",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The form that fits your complaint"},
+            {"do": "enter", "what": "What happened if nothing on the list fits"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Your Trips", "where": "Menu bar"},
+            {"do": "choose", "what": "The trip with the problem"},
+            {"do": "tap", "label": "Help"},
+            {"do": "choose", "what": "The category that fits the problem"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
         }
       ],
       "sources": [
@@ -389,6 +578,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s20": {
+      "title": "I had a different issue with my charge | Riders | Uber Help",
+      "url": "https://help.uber.com/riders/article/i-had-a-different-issue-with-my-charge?nodeId=3ddb38fe-f029-41ea-b173-0c7831a27203",
+      "publisher": "Uber",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

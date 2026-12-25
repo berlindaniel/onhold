@@ -148,6 +148,73 @@
           "value": "20 calendar days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Within 24 hours of booking",
+          "url": "https://www.flyfrontier.com/travel/my-trips/manage-trip/",
+          "steps": [
+            {"do": "tap", "label": "My Trips"},
+            {"do": "tap", "label": "Manage Trip"},
+            {"do": "enter", "what": "Your last name"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Cancel Booking"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Within 24 hours of booking",
+          "steps": [
+            {"do": "open", "what": "The Frontier app"},
+            {"do": "tap", "label": "My Trips"},
+            {"do": "tap", "label": "Manage My Booking"},
+            {"do": "tap", "label": "Cancel Flight", "where": "Bottom of the screen"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Flights Frontier cancelled or delayed",
+          "url": "https://travel.flyfrontier.com/login",
+          "steps": [
+            {"do": "enter", "what": "Your last name"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Login"},
+            {"do": "choose", "what": "The option to cancel your trip"}
+          ],
+          "complete": false,
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "When self-service does not work",
+          "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-refund/",
+          "steps": [
+            {"do": "choose", "what": "Your reason for the refund"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "enter", "what": "Your email address"},
+            {"do": "enter", "what": "Your first and last name"},
+            {"do": "enter", "what": "Your phone number and address"},
+            {"do": "enter", "what": "Your flight number and date"},
+            {"do": "enter", "what": "Anything Frontier should know about the request"}
+          ],
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        }
+      ],
       "sources": [
         "s4",
         "s5"
@@ -181,6 +248,55 @@
           "value": "Frontier mobile app"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.flyfrontier.com/travel/my-trips/manage-trip/",
+          "steps": [
+            {"do": "tap", "label": "My Trips/Check-In"},
+            {"do": "enter", "what": "Your last name"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Search"},
+            {"do": "tap", "label": "Change Flights"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "open", "what": "The Frontier app"},
+            {"do": "tap", "label": "menu icon (three bars)", "where": "Top left"},
+            {"do": "enter", "what": "Your last name"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Retrieve"},
+            {"do": "tap", "label": "Change Flight"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Flights Frontier cancelled or delayed",
+          "url": "https://travel.flyfrontier.com/login",
+          "steps": [
+            {"do": "enter", "what": "Your last name"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Login"},
+            {"do": "choose", "what": "Another Frontier flight"}
+          ],
+          "complete": false,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s7"
@@ -191,7 +307,7 @@
       "label": "Cancel a flight",
       "path": "online",
       "url": "https://faq.flyfrontier.com/help/can-i-cancel-my-reservation",
-      "note": "Cancel online or in the app before departure to keep the ticket's value. Bookings made on or after September 25, 2026 carry a $149 cancellation fee per passenger, per direction; earlier bookings pay $99 or $129. The rest becomes travel credit. Bundles have no cancellation fee.",
+      "note": "Cancel online or in the app before departure to keep the ticket's value. Bookings made on or after September 25, 2026 carry a $149 cancellation fee per passenger, per direction; earlier bookings pay $99 or $129. The rest becomes travel credit. Bundles and Economy Fare tickets have no cancellation fee, and it is waived for eligible Elite members.",
       "specs": [
         {
           "label": "Deadline",
@@ -207,11 +323,43 @@
         },
         {
           "label": "Exclusion: no fee",
-          "value": "Bundles"
+          "value": "Bundles and Economy Fare"
         },
         {
           "label": "Refund form",
           "value": "Travel credit less any fee"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.flyfrontier.com/travel/my-trips/manage-trip/",
+          "steps": [
+            {"do": "tap", "label": "My Trips"},
+            {"do": "tap", "label": "Manage Trip"},
+            {"do": "enter", "what": "Your last name"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Cancel Booking"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "open", "what": "The Frontier app"},
+            {"do": "tap", "label": "My Trips"},
+            {"do": "tap", "label": "Manage My Booking"},
+            {"do": "tap", "label": "Cancel Flight", "where": "Bottom of the screen"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [
@@ -238,6 +386,32 @@
           "value": "Delayed or Damaged Baggage Form"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Delayed bag not reported at the airport",
+          "url": "https://app.nettracer.aero/pax/frontier/bso/login",
+          "steps": [
+            {"do": "tap", "label": "Did not arrive"}
+          ],
+          "complete": false,
+          "sources": [
+            "s19"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Damaged bag not reported at the airport",
+          "url": "https://app.nettracer.aero/pax/frontier/bso/login",
+          "steps": [
+            {"do": "tap", "label": "Arrived damaged"}
+          ],
+          "complete": false,
+          "sources": [
+            "s19"
+          ]
+        }
+      ],
       "sources": [
         "s11",
         "s13",
@@ -262,6 +436,26 @@
         {
           "label": "Response time",
           "value": "60 days"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-complaint-form/",
+          "steps": [
+            {"do": "enter", "what": "Your email address"},
+            {"do": "enter", "what": "Your first and last name"},
+            {"do": "enter", "what": "Your phone number and address"},
+            {"do": "choose", "label": "Complaint"},
+            {"do": "enter", "what": "Your flight number and date"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "choose", "what": "What your complaint is about"},
+            {"do": "enter", "what": "What happened in up to 3000 characters"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
         }
       ],
       "sources": [
@@ -408,6 +602,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Frontier Airlines",
+      "url": "https://travel.flyfrontier.com/login",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Refund Request Form",
+      "url": "https://frontiercswprod.powerappsportals.com/contact-us/request-refund/",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s19": {
+      "title": "Frontier Airlines | BSO Home",
+      "url": "https://app.nettracer.aero/pax/frontier/bso/login",
+      "publisher": "Frontier Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -123,6 +123,23 @@
           "value": "Confirmation by email"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.netflix.com/cancelplan",
+          "steps": [
+            {"do": "open", "what": "The Manage your membership page"},
+            {"do": "sign_in", "what": "Your Netflix account"},
+            {"do": "tap", "label": "Cancel"},
+            {"do": "tap", "label": "Finish Cancellation", "where": "Under Cancel"}
+          ],
+          "ends": "A confirmation email",
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s5"
       ]
@@ -149,6 +166,37 @@
         {
           "label": "Card details stolen",
           "value": "Contact your card issuer"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Charged after cancelling",
+          "url": "https://www.netflix.com/cancelplan",
+          "steps": [
+            {"do": "sign_in", "what": "Your Netflix account"},
+            {"do": "open", "what": "netflix.com/cancelplan"},
+            {"do": "tap", "label": "Finish Cancellation"},
+            {"do": "open", "what": "netflix.com/password"},
+            {"do": "enter", "what": "A new password"},
+            {"do": "tap", "label": "Sign out of all devices"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "You never signed up",
+          "url": "https://help.netflix.com/en/node/1019",
+          "steps": [
+            {"do": "tap", "label": "contact us"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
         }
       ],
       "sources": [
@@ -204,6 +252,22 @@
         {
           "label": "Escalation",
           "value": "Small claims court or arbitration"
+        }
+      ],
+      "paths": [
+        {
+          "on": "email",
+          "url": "mailto:InformalResolution@netflix.com",
+          "steps": [
+            {"do": "enter", "what": "Your name and address and other contact details"},
+            {"do": "enter", "what": "The contact details on your Netflix account"},
+            {"do": "enter", "what": "A full description of the dispute"},
+            {"do": "enter", "what": "The result you want"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [

@@ -100,6 +100,20 @@
           "value": "Manage your booking"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://secure.booking.com/mytrips.en-us.html",
+          "steps": [
+            {"do": "tap", "label": "Manage your booking"},
+            {"do": "choose", "label": "Cancel booking"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
       "sources": [
         "s1",
         "s2"
@@ -129,6 +143,20 @@
           "value": "Help Center (24 hours a day)"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://secure.booking.com/mytrips.en-us.html",
+          "steps": [
+            {"do": "tap", "label": "Manage your booking"},
+            {"do": "choose", "what": "What you want to change such as the dates or room type"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
       "sources": [
         "s1",
         "s2"
@@ -156,6 +184,20 @@
         {
           "label": "Rewards refund",
           "value": "Booking.com customer service"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "You paid Booking.com",
+          "url": "https://secure.booking.com/help.html",
+          "steps": [
+            {"do": "open", "label": "booking.com/help"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -213,6 +255,38 @@
         {
           "label": "Review period before arbitration",
           "value": "60 days"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://secure.booking.com/help.html",
+          "steps": [
+            {"do": "open", "label": "Help Center"},
+            {"do": "enter", "what": "Your confirmation number and PIN and the email you booked with"},
+            {"do": "enter", "what": "What went wrong and how you want it solved"},
+            {"do": "enter", "what": "Pictures or receipts or other documents"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Written notice for a dispute",
+          "url": "https://secure.booking.com/dispute_resolution.en-us.html",
+          "steps": [
+            {"do": "open", "label": "Dispute Resolution page"},
+            {"do": "enter", "label": "Request Under Arbitration Agreement.", "where": "Start of your message"},
+            {"do": "enter", "what": "Your name and address and email"},
+            {"do": "enter", "what": "Your reservation number and date and the name of the property"},
+            {"do": "enter", "what": "What your complaint is and the solution you want"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
         }
       ],
       "sources": [

@@ -1,24 +1,31 @@
 ---
 /**
- * Numbered pictures, up to three in a row: the drawing, a few plain words, and beneath them what is different here
- * (words to say in a speech bubble, or the exact name to look for on a tag). Used by every guide and by the how-to page.
+ * Numbered pictures, one thing to do in each: the drawing, a few plain words, and beneath them what is different here
+ * (words to say in a speech bubble, a name on a tag, or where to look). Three in a row, or four when there are more.
+ * Where the known steps stop, the last picture is a dashed question mark. Used by every guide and by the how-to page.
  */
+import Action from './Action.astro';
 import Icon from './Icon.astro';
 import Scene from './Scene.astro';
-import type { Frame } from '../lib/guide.ts';
+import Tap from './Tap.astro';
+import type { Frame, Way } from '../lib/guide.ts';
 interface Props {
   frames: Frame[];
+  /** the button of the picture that opens the way, in place of its tag */
+  action?: Way['action'];
 }
-const { frames } = Astro.props;
+const { frames, action = null } = Astro.props;
+const at = Math.max(0, frames.findIndex((frame) => frame.opens));
 ---
-<ol class="frames">
+<ol class:list={['frames', frames.length > 3 && 'frames--many']}>
   {frames.map((frame, i) => (
-    <li class="frame" data-say>
-      <span class="frame__scene"><Scene name={frame.scene} char={frame.tags?.[0]} /></span>
-      <div class="frame__words">
+    <li class="frame">
+      <span class="frame__scene">{frame.gap ? <span class="gap" aria-hidden="true">?</span> : frame.button ? <Tap label={frame.button} /> : <Scene name={frame.scene} char={frame.tags?.[0]} />}</span>
+      <div class="frame__words" data-say>
         <p class="frame__text"><span class="frame__n" aria-hidden="true">{i + 1}</span> <span>{frame.text}</span></p>
+        {frame.where && <p class="frame__where">{frame.where}</p>}
         {frame.words && <p class="bubble">“{frame.words}”</p>}
-        {frame.tags && <p class="spots">{frame.tags.map((tag, t) => <>{t > 0 && <Icon name="arrow" />}<span class="spot">{tag}</span></>)}</p>}
+        {i === at && action ? <Action action={action} short /> : frame.tags && <p class="spots">{frame.tags.map((tag, t) => <>{t > 0 && <Icon name="arrow" />}<span class="spot">{tag}</span></>)}</p>}
       </div>
     </li>
   ))}
@@ -37,6 +44,31 @@ const { frames } = Astro.props;
   }
   .frame__scene {
     max-width: 230px;
+  }
+  .frames--many {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: var(--s-6);
+  }
+  .frames--many .frame__scene {
+    max-width: 180px;
+  }
+  .frames--many .frame__text {
+    font-size: var(--t-lead);
+  }
+  .gap {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 120 / 88;
+    margin: 3% 9%;
+    border: 2.5px dashed var(--edge);
+    border-radius: 18px;
+    color: var(--ink-3);
+    font-size: 2.25rem;
+    font-weight: 800;
+  }
+  .frame__where {
+    color: var(--ink-2);
+    font-weight: 700;
   }
   .frame__words {
     display: grid;
@@ -97,24 +129,30 @@ const { frames } = Astro.props;
     overflow-wrap: anywhere;
   }
 
+  @media (max-width: 1080px) {
+    .frames--many {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   /* a phone: each picture beside its words, one under the other */
   @media (max-width: 820px) {
-    .frames {
+    .frames,
+    .frames--many {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s-4);
     }
-    .frame {
+    .frames .frame {
       grid-template-columns: 132px minmax(0, 1fr);
       align-items: center;
       gap: var(--s-4);
     }
   }
   @media (max-width: 640px) {
-    .frame {
-      grid-template-columns: 92px minmax(0, 1fr);
+    .frames .frame {
+      grid-template-columns: 112px minmax(0, 1fr);
       gap: var(--s-3);
     }
-    .frame__text {
+    .frames .frame__text {
       gap: 8px;
       font-size: 1.25rem;
     }
@@ -125,8 +163,8 @@ const { frames } = Astro.props;
     }
   }
   @media (max-width: 360px) {
-    .frame {
-      grid-template-columns: 72px minmax(0, 1fr);
+    .frames .frame {
+      grid-template-columns: 88px minmax(0, 1fr);
     }
   }
 </style>

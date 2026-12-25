@@ -205,11 +205,56 @@
         },
         {
           "label": "Web and app",
-          "value": "Your stay > Cancel reservation"
+          "value": "Find Stay > View/Edit Stay > Cancel this reservation"
         },
         {
           "label": "Without an account",
           "value": "Modify link in the confirmation email"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "With a Hilton Honors account",
+          "url": "https://www.hilton.com/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Find Stay", "where": "Top right corner"},
+            {"do": "choose", "what": "The stay you want to cancel", "where": "Under Activity"},
+            {"do": "tap", "label": "View/Edit Stay"},
+            {"do": "tap", "label": "Cancel this reservation", "where": "Cancellation policy section"},
+            {"do": "tap", "label": "Cancel Reservation", "where": "Pop-up screen"}
+          ],
+          "ends": "A cancellation email",
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Stays", "where": "Bottom menu"},
+            {"do": "choose", "what": "The stay you want to cancel"},
+            {"do": "tap", "label": "Stay details"},
+            {"do": "tap", "label": "Cancel Reservation", "where": "Bottom of the screen"},
+            {"do": "choose", "what": "To confirm when the app asks"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "From your confirmation email",
+          "steps": [
+            {"do": "tap", "label": "Modify your reservation", "where": "Your room information section of the email"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
         }
       ],
       "sources": [
@@ -234,7 +279,7 @@
         },
         {
           "label": "Web and app",
-          "value": "Your stay > Change reservation"
+          "value": "Find Stay > View/edit"
         },
         {
           "label": "Cost",
@@ -243,6 +288,36 @@
         {
           "label": "If stuck",
           "value": "Chat Now or Request a Call"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.hilton.com/",
+          "steps": [
+            {"do": "tap", "label": "Find Stay", "where": "Top right corner"},
+            {"do": "choose", "what": "The stay you want to change"},
+            {"do": "tap", "label": "View/edit"},
+            {"do": "choose", "what": "The changes you want to make", "where": "View & Edit Your Stay page"}
+          ],
+          "complete": true,
+          "sources": [
+            "s4"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Stays"},
+            {"do": "choose", "what": "The stay you want to change"},
+            {"do": "tap", "label": "Stay details"},
+            {"do": "tap", "label": "Change Reservation", "where": "Bottom of the screen"},
+            {"do": "choose", "what": "The changes you want to make"}
+          ],
+          "complete": true,
+          "sources": [
+            "s4"
+          ]
         }
       ],
       "sources": [
@@ -274,6 +349,20 @@
           "value": "Chat Now or Request a Call"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Billing error the hotel did not fix",
+          "url": "https://www.hilton.com/en/help-center/reservations/report-a-billing-issue/",
+          "steps": [
+            {"do": "tap", "label": "Billing Issue form", "where": "Under Submit a Billing Issue Form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s7"
+          ]
+        }
+      ],
       "sources": [
         "s7",
         "s5"
@@ -289,6 +378,19 @@
         {
           "label": "Web",
           "value": "Stay Feedback form"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.hilton.com/en/help-center/reservations/stay-feedback/",
+          "steps": [
+            {"do": "tap", "label": "Stay Feedback form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [

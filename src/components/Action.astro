@@ -1,0 +1,14 @@
+---
+/** The yellow button of a guide: call the number, or open the page. */
+import Icon from './Icon.astro';
+import type { Way } from '../lib/guide.ts';
+interface Props {
+  action: NonNullable<Way['action']>;
+  big?: boolean;
+  /** the words beside it already say Open or Call: only the site or the number stands on the button */
+  short?: boolean;
+}
+const { action, big = false, short = false } = Astro.props;
+const text = short ? action.label.replace(/^(Open|Call|Email) /, '') : action.label;
+---
+<a class:list={['btn', 'btn--call', big && 'btn--big']} href={action.href} rel={action.kind === 'open' ? 'noopener' : undefined} aria-label={short ? action.label : undefined}><Icon name={action.kind === 'call' ? 'phone' : 'out'} /> <span>{text.split(/(?<=\.)/).map((part) => <>{part}<wbr /></>)}</span></a>

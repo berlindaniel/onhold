@@ -289,6 +289,48 @@
           "value": "Up to 2 weeks (requested date is kept)"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Starting service",
+          "url": "https://my.xcelenergy.com/s/moving/start-service",
+          "steps": [
+            {"do": "choose", "what": "Residential or business"},
+            {"do": "tap", "label": "Next"},
+            {"do": "enter", "what": "Your billing details"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service",
+          "url": "https://my.xcelenergy.com/s/moving/stop-service",
+          "steps": [
+            {"do": "choose", "what": "Residential or business"},
+            {"do": "tap", "label": "Next"},
+            {"do": "enter", "what": "Your forwarding address"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving",
+          "url": "https://my.xcelenergy.com/s/moving",
+          "steps": [
+            {"do": "tap", "label": "Transfer Service"}
+          ],
+          "complete": false,
+          "sources": [
+            "s18"
+          ]
+        }
+      ],
       "sources": [
         "s8",
         "s9"
@@ -320,6 +362,42 @@
         {
           "label": "Escalation: Minnesota",
           "value": "Consumer Affairs Office at 800-657-3782"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Payment arrangement",
+          "url": "https://my.xcelenergy.com/s/billing-payment/energy-assistance/pay-arrangements",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Pay Bill"},
+            {"do": "tap", "label": "payment arrangement", "where": "Above the payment options menu"},
+            {"do": "enter", "what": "Your down payment amount"},
+            {"do": "choose", "what": "The installment plan you want"},
+            {"do": "tap", "label": "Next"},
+            {"do": "choose", "what": "The bank account you will pay from"},
+            {"do": "tap", "label": "I Agree – Submit"}
+          ],
+          "ends": "A confirmation number and an email",
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        },
+        {
+          "on": "chat",
+          "about": "Bill question",
+          "url": "https://my.xcelenergy.com/customersupport/s/contactsupport",
+          "steps": [
+            {"do": "open", "label": "Digital Assistant", "where": "Lower right corner"},
+            {"do": "enter", "what": "Your question about the bill"},
+            {"do": "tap", "label": "Transfer to Agent"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -364,6 +442,29 @@
           "value": "Request an appeal if denied"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://cloud.marketing.xcelenergy.com/Claims",
+          "steps": [
+            {"do": "enter", "what": "Your account number"},
+            {"do": "enter", "what": "Your name and phone and email"},
+            {"do": "enter", "what": "The address where the damage happened"},
+            {"do": "choose", "what": "The day of the damage"},
+            {"do": "enter", "what": "How the damage happened"},
+            {"do": "enter", "what": "The total amount you claim"},
+            {"do": "enter", "what": "Each damaged item with its age and cost"},
+            {"do": "choose", "what": "The box that says your claim is true"},
+            {"do": "enter", "what": "Your signature and the date"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "A confirmation page and an email to answer with your proof",
+          "complete": true,
+          "sources": [
+            "s19"
+          ]
+        }
+      ],
       "sources": [
         "s12",
         "s13",
@@ -392,6 +493,22 @@
         {
           "label": "Escalation: Minnesota",
           "value": "Consumer Affairs Office at 800-657-3782"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "To the state in Minnesota",
+          "url": "https://mn.gov/puc/consumers/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Online fillable form"},
+            {"do": "enter", "what": "The online complaint form"},
+            {"do": "tap", "label": "submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s20"
+          ]
         }
       ],
       "sources": [
@@ -523,6 +640,41 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Start Service | Xcel Energy",
+      "url": "https://co.my.xcelenergy.com/s/moving/start-service",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "Stop Service | Xcel Energy",
+      "url": "https://co.my.xcelenergy.com/s/moving/stop-service",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Start, Stop, Transfer Service | Xcel Energy",
+      "url": "https://co.my.xcelenergy.com/s/moving",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s19": {
+      "title": "Claims Services Form",
+      "url": "https://cloud.marketing.xcelenergy.com/Claims",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s20": {
+      "title": "Utility Complaints / Public Utilities Commission",
+      "url": "https://mn.gov/puc/consumers/complaint/",
+      "publisher": "Minnesota Public Utilities Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

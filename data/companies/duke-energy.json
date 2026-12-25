@@ -511,6 +511,44 @@
           "value": "Home customer service number for the state"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Starting service",
+          "url": "https://www.duke-energy.com/start-stop-move/landing/start",
+          "steps": [
+            {"do": "choose", "what": "Whether it is for your home or a business"}
+          ],
+          "complete": false,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service",
+          "url": "https://www.duke-energy.com/start-stop-move/landing/stop",
+          "steps": [
+            {"do": "choose", "what": "Whether it is for your home or a business"}
+          ],
+          "complete": false,
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving",
+          "url": "https://www.duke-energy.com/start-stop-move/landing/move",
+          "steps": [
+            {"do": "choose", "what": "Whether it is for your home or a business"}
+          ],
+          "complete": false,
+          "sources": [
+            "s18"
+          ]
+        }
+      ],
       "sources": [
         "s7",
         "s2"
@@ -548,6 +586,36 @@
           "value": "State utility commission"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Due date extension",
+          "url": "https://www.duke-energy.com/my-account/sign-in",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Billing & Payments", "where": "Top of the page"},
+            {"do": "tap", "label": "Payment Assistance Options"},
+            {"do": "tap", "label": "Due Date Extension"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Installment plan",
+          "url": "https://www.duke-energy.com/my-account/sign-in",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Payment Assistance"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": [
         "s8",
         "s9"
@@ -581,6 +649,21 @@
           "value": "Appeal through the Sedgwick claims representative"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.duke-energy.com/customer-service/report-claim",
+          "steps": [
+            {"do": "tap", "label": "FILE A CLAIM"},
+            {"do": "enter", "what": "The online claim form"},
+            {"do": "enter", "what": "Photos and repair estimates or receipts"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s10"
       ]
@@ -611,6 +694,66 @@
         {
           "label": "Escalation: North Carolina",
           "value": "NC Public Staff Consumer Services"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "To Duke Energy",
+          "url": "https://www.duke-energy.com/customer-service/email-us/form",
+          "steps": [
+            {"do": "choose", "what": "The reason for your concern"},
+            {"do": "enter", "what": "What went wrong"},
+            {"do": "enter", "what": "Your name and address"},
+            {"do": "enter", "what": "Your phone number"},
+            {"do": "enter", "what": "Your account number"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s19"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "To the state in North Carolina",
+          "url": "https://publicstaff.nc.gov/submit-complaint",
+          "steps": [
+            {"do": "choose", "what": "Whether you have contacted Duke Energy"},
+            {"do": "tap", "label": "Utility (Electric, Gas, Water and Sewer or Telephone)"},
+            {"do": "choose", "what": "Electric as the industry"},
+            {"do": "choose", "what": "Your Duke Energy company"},
+            {"do": "choose", "what": "The type of complaint"},
+            {"do": "enter", "what": "Your name"},
+            {"do": "enter", "what": "Your service address"},
+            {"do": "enter", "what": "Your phone number"},
+            {"do": "enter", "what": "Your email address"},
+            {"do": "enter", "what": "What happened and what Duke Energy told you"}
+          ],
+          "ends": "An email to the address on the form",
+          "complete": true,
+          "sources": [
+            "s20"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "To the state in Florida",
+          "url": "https://www.floridapsc.com/consumer-complaint-form",
+          "steps": [
+            {"do": "choose", "what": "Electric as the industry"},
+            {"do": "choose", "what": "The type of complaint"},
+            {"do": "choose", "what": "Your county"},
+            {"do": "choose", "what": "Duke Energy Florida as the company"},
+            {"do": "enter", "what": "Your name and address and phone and email"},
+            {"do": "enter", "what": "The name and address on your electric account"},
+            {"do": "enter", "what": "What happened"},
+            {"do": "tap", "label": "SUBMIT MY COMPLAINT"}
+          ],
+          "complete": true,
+          "sources": [
+            "s21"
+          ]
         }
       ],
       "sources": [
@@ -757,6 +900,48 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Start Service - Duke Energy",
+      "url": "https://www.duke-energy.com/start-stop-move/landing/start",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "Stop Service - Duke Energy",
+      "url": "https://www.duke-energy.com/start-stop-move/landing/stop",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Move Service - Duke Energy",
+      "url": "https://www.duke-energy.com/start-stop-move/landing/move",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s19": {
+      "title": "Email Us - Duke Energy",
+      "url": "https://www.duke-energy.com/customer-service/email-us/form",
+      "publisher": "Duke Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s20": {
+      "title": "Submit a Complaint | NC Public Staff",
+      "url": "https://publicstaff.nc.gov/submit-complaint",
+      "publisher": "NC Public Staff",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
+    },
+    "s21": {
+      "title": "Florida PSC",
+      "url": "https://www.floridapsc.com/consumer-complaint-form",
+      "publisher": "Florida Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

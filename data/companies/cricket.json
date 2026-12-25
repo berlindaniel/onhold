@@ -198,6 +198,27 @@
           "value": "10 business days from receipt"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Online orders",
+          "url": "https://www.cricketwireless.com/returns-submission.html",
+          "steps": [
+            {"do": "tap", "label": "Start Return Request"},
+            {"do": "enter", "what": "Your 16-digit order number"},
+            {"do": "enter", "what": "Your 10-digit Cricket phone number"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "choose", "what": "The devices and accessories you are returning"},
+            {"do": "tap", "label": "Done"},
+            {"do": "tap", "label": "Submit Return"}
+          ],
+          "ends": "A message that your return request has been submitted",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        }
+      ],
       "sources": [
         "s5"
       ]
@@ -224,6 +245,24 @@
         {
           "label": "Effective date",
           "value": "First day of the next monthly cycle"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.cricketwireless.com/changeplan",
+          "steps": [
+            {"do": "choose", "what": "The phone number whose plan you want to change"},
+            {"do": "tap", "label": "Next"},
+            {"do": "choose", "what": "Your new plan"},
+            {"do": "tap", "label": "Select plan"},
+            {"do": "tap", "label": "Add and checkout"}
+          ],
+          "ends": "A message that you have switched your plan",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
         }
       ],
       "sources": [
@@ -258,6 +297,23 @@
           "value": "Arbitration or small claims court"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Notice of Dispute by mail",
+          "url": "https://www.cricketwireless.com/legal-info/notice-of-dispute.html",
+          "steps": [
+            {"do": "tap", "label": "this form"},
+            {"do": "enter", "what": "Every part of the form in clear print"},
+            {"do": "enter", "what": "The address of Cricket's legal department on the envelope"}
+          ],
+          "ends": "A reply from a Cricket representative within 60 days",
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        }
+      ],
       "sources": [
         "s7",
         "s9"
@@ -289,6 +345,20 @@
         {
           "label": "Replacement delivery",
           "value": "Next business day in most cases"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://phoneclaim.com/cricket",
+          "steps": [
+            {"do": "open", "label": "asurion.com/cricket"},
+            {"do": "tap", "label": "Start a Claim"}
+          ],
+          "complete": false,
+          "sources": [
+            "s10"
+          ]
         }
       ],
       "sources": [
@@ -405,6 +475,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Return request",
+      "url": "https://www.cricketwireless.com/returns-submission.html",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s14": {
+      "title": "Change Plan | Cricket Wireless",
+      "url": "https://www.cricketwireless.com/changeplan",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s15": {
+      "title": "Notice of Dispute",
+      "url": "https://www.cricketwireless.com/legal-info/notice-of-dispute.html",
+      "publisher": "Cricket Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

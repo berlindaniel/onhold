@@ -211,6 +211,36 @@
         {"label": "Web", "value": "T-Mobile.com > Your plan > Change plan"},
         {"label": "Sign-in", "value": "Required"}
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Account"},
+            {"do": "tap", "label": "Change Plan", "where": "Top of the Account tab"},
+            {"do": "choose", "what": "Your new plan"},
+            {"do": "enter", "what": "Your answers to the prompts that finish the change"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "url": "https://account.t-mobile.com/signin/v2/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Change plan", "where": "Under Your plan"},
+            {"do": "choose", "what": "Your new plan"},
+            {"do": "enter", "what": "Your answers to the prompts that finish the change"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s8"
       ]
@@ -228,6 +258,20 @@
         {"label": "In person", "value": "Any T-Mobile store"},
         {"label": "Phone", "value": "800-937-8997"},
         {"label": "Refund time", "value": "Up to 30 days"}
+      ],
+      "paths": [
+        {
+          "on": "chat",
+          "about": "By mail on accounts over 30 days old",
+          "url": "https://www.t-mobile.com/support/devices/return-a-new-device",
+          "steps": [
+            {"do": "open", "what": "The chat bubble on the page"}
+          ],
+          "complete": false,
+          "sources": [
+            "s9"
+          ]
+        }
       ],
       "sources": [
         "s9",

@@ -207,6 +207,46 @@
           "value": "Possibly within 48 hours of adjuster assignment"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Filing a claim",
+          "url": "https://www.allstate.com/claims/file-track",
+          "steps": [
+            {"do": "sign_in", "label": "My Account"},
+            {"do": "enter", "what": "Any details you have now"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tracking a claim",
+          "url": "https://www.allstate.com/claims/file-track",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "MyClaim"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tracking a claim as a guest",
+          "url": "https://www.allstate.com/help-support/claims",
+          "steps": [
+            {"do": "tap", "label": "create a guest account"}
+          ],
+          "complete": false,
+          "sources": [
+            "s3"
+          ]
+        }
+      ],
       "sources": [
         "s3",
         "s4",
@@ -231,6 +271,19 @@
         {
           "label": "In person",
           "value": "Your Allstate agent"
+        }
+      ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://www.allstate.com/help-support/my-policy",
+          "steps": [
+            {"do": "tap", "label": "chat now"}
+          ],
+          "complete": false,
+          "sources": [
+            "s11"
+          ]
         }
       ],
       "sources": [
@@ -263,6 +316,21 @@
           "value": "Appeal process not published"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.allstate.com/claims/file-track",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "MyClaim"},
+            {"do": "enter", "what": "A message to your claims contact about the estimate"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s5"
       ]
@@ -281,6 +349,21 @@
         {
           "label": "Phone",
           "value": "800-255-7828"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.allstate.com/help-support/contact/agent-feedback",
+          "steps": [
+            {"do": "tap", "label": "Agent locator"},
+            {"do": "choose", "what": "Your agent's own page"},
+            {"do": "enter", "what": "Your email to the agent and submit it"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
         }
       ],
       "sources": [
@@ -411,6 +494,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Car & Motorcycle Insurance Claims | Allstate Insurance",
+      "url": "https://www.allstate.com/claims/auto-motorcycle",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

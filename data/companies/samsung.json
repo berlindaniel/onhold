@@ -228,6 +228,23 @@
           "value": "Started within 10 days of processing then 5–7 business days"
         }
       ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://shop.samsung.com/us/mypage/orders",
+          "steps": [
+            {"do": "open", "what": "The My Orders page"},
+            {"do": "enter", "what": "Your order ID"},
+            {"do": "open", "what": "The Contact Us page to speak with Order Support"},
+            {"do": "enter", "what": "Your request to return the product"}
+          ],
+          "ends": "A return label by email once Samsung approves it",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": [
         "s9",
         "s10",
@@ -262,6 +279,41 @@
           "value": "Confirmation by email"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Orders with a Samsung account",
+          "url": "https://shop.samsung.com/us/mypage/orders",
+          "steps": [
+            {"do": "sign_in", "what": "Your Samsung account"},
+            {"do": "open", "what": "The My Orders page"},
+            {"do": "choose", "what": "The order you want to cancel"},
+            {"do": "tap", "label": "Cancel"},
+            {"do": "choose", "what": "Your reason for cancelling"}
+          ],
+          "ends": "A confirmation email",
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Guest orders",
+          "url": "https://shop.samsung.com/us/mypage/orders",
+          "steps": [
+            {"do": "open", "what": "The Search Orders page"},
+            {"do": "choose", "what": "The order you want to cancel"},
+            {"do": "tap", "label": "Cancel"},
+            {"do": "choose", "what": "Your reason for cancelling"}
+          ],
+          "ends": "A confirmation email",
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s12"
       ]
@@ -284,6 +336,37 @@
         {
           "label": "Phone",
           "value": "866-371-9501"
+        }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Galaxy devices with One UI 9.0 or later",
+          "steps": [
+            {"do": "open", "what": "The Settings menu"},
+            {"do": "tap", "label": "Warranty and care"},
+            {"do": "tap", "label": "Samsung Care+", "where": "Under your device card"},
+            {"do": "tap", "label": "Manage subscription"},
+            {"do": "tap", "label": "Cancel plan"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Plans under My Subscriptions",
+          "steps": [
+            {"do": "sign_in", "what": "The account you bought the plan with"},
+            {"do": "choose", "what": "The subscription you want to cancel"},
+            {"do": "tap", "label": "Cancel Subscription"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
         }
       ],
       "sources": [
@@ -314,6 +397,48 @@
           "value": "Call within 2 business days"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Galaxy devices with One UI 9.0 or later",
+          "steps": [
+            {"do": "open", "what": "The Settings menu"},
+            {"do": "tap", "label": "Warranty and care"},
+            {"do": "tap", "label": "Request a repair"}
+          ],
+          "complete": false,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Products registered to your account",
+          "steps": [
+            {"do": "sign_in", "what": "Your Samsung account on the Samsung website"},
+            {"do": "tap", "label": "My page"},
+            {"do": "tap", "label": "My Products"},
+            {"do": "tap", "label": "Request service", "where": "Next to the device that needs a repair"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Any product",
+          "url": "https://www.samsung.com/us/support/service/",
+          "steps": [
+            {"do": "tap", "label": "Let’s start", "where": "Under Request a Repair"}
+          ],
+          "complete": false,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": [
         "s1",
         "s8"
@@ -341,6 +466,23 @@
         {
           "label": "Escalation",
           "value": "Small claims court or arbitration"
+        }
+      ],
+      "paths": [
+        {
+          "on": "email",
+          "url": "mailto:disputeresolution@sea.samsung.com",
+          "steps": [
+            {"do": "enter", "what": "Your name and email and mailing address and phone number"},
+            {"do": "enter", "what": "A description of the dispute"},
+            {"do": "enter", "what": "The product or account it is about"},
+            {"do": "enter", "what": "What you want and how you worked out the amount"},
+            {"do": "enter", "what": "Your own signature"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
         }
       ],
       "sources": [
@@ -471,6 +613,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "View your warranty and coverage details on your Galaxy device",
+      "url": "https://www.samsung.com/us/support/answer/ANS10013176/",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s15": {
+      "title": "‎How do I update my subscription payment method? | Samsung",
+      "url": "https://order-help.us.samsung.com/articles/payments/how-do-i-update-my-subscription-payment-method/669e3174cd7d5a05a5318428",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "How to register a Samsung product with your Samsung account",
+      "url": "https://www.samsung.com/us/support/answer/ANS10001483/",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

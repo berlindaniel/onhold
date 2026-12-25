@@ -244,6 +244,21 @@
           "value": "Renting location"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Before pickup",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html",
+          "steps": [
+            {"do": "tap", "label": "View/Modify/Cancel"},
+            {"do": "enter", "what": "Your confirmation number and first and last name"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6"
       ]
@@ -274,6 +289,21 @@
         {
           "label": "Phone: extend a branch rental",
           "value": "Renting location (number on rental contract)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Before pickup",
+          "url": "https://www.enterprise.com/en/reserve/view-modify-cancel.html",
+          "steps": [
+            {"do": "tap", "label": "View/Modify/Cancel"},
+            {"do": "enter", "what": "Your confirmation number and first and last name"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
         }
       ],
       "sources": [
@@ -341,6 +371,35 @@
           "value": "Enterprise lost and found website"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Lost item",
+          "url": "https://www.enterpriselostandfound.com/brandlist/9a1e0c8dd500522a205594c78ec9d310e0813eaa",
+          "steps": [
+            {"do": "choose", "what": "The location where you returned the car"}
+          ],
+          "complete": false,
+          "sources": [
+            "s10"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Lost item at a location not listed",
+          "url": "https://www.enterpriselostandfound.com/brandlist/9a1e0c8dd500522a205594c78ec9d310e0813eaa",
+          "steps": [
+            {"do": "tap", "label": "Click Here"},
+            {"do": "choose", "what": "Your return location"},
+            {"do": "tap", "label": "use this location"},
+            {"do": "choose", "label": "Lost Item"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s2",
         "s5"
@@ -364,6 +423,19 @@
         {
           "label": "Chat hours",
           "value": "Mon–Fri 8 AM–5 PM Central"
+        }
+      ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://www.enterprise.com/en/help/contact.html",
+          "steps": [
+            {"do": "tap", "label": "Chat with Us"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -451,6 +523,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Enterprise Rent A Car",
+      "url": "https://www.enterpriselostandfound.com/brandlist/9a1e0c8dd500522a205594c78ec9d310e0813eaa",
+      "publisher": "Enterprise Rent-A-Car",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

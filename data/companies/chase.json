@@ -199,6 +199,41 @@
         {"label": "Deadline", "value": "60 days from first statement"},
         {"label": "Resolution time", "value": "Up to 90 days"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://secure.chase.com/web/auth/dashboard",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The card or checking account with the transaction"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "tap", "label": "Report a problem"},
+            {"do": "choose", "what": "The reason for your dispute"},
+            {"do": "enter", "what": "More details about the transaction"},
+            {"do": "tap", "label": "Submit dispute"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The card or checking account with the transaction"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "tap", "label": "Report a problem", "where": "Scroll down in the transaction"},
+            {"do": "choose", "what": "The reason for your dispute"},
+            {"do": "enter", "what": "More details about the transaction"},
+            {"do": "tap", "label": "Submit dispute"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": ["s5"]
     },
     {
@@ -240,6 +275,25 @@
         {"label": "Methods", "value": "Phone or social media or banker meeting"},
         {"label": "CFPB complaint", "value": "Online or 855-411-2372"},
         {"label": "CFPB response time", "value": "15 days (most companies)"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
       ],
       "sources": ["s1", "s11"]
     }
@@ -289,6 +343,20 @@
     "s11": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-23" },
     "s12": { "title": "2025 Investor Day: Consumer & Community Banking transcript (May 19, 2025)", "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/events/2025/jpmc-2025-investor-day/ccb.pdf", "publisher": "JPMorgan Chase", "kind": "company", "checkedAt": "2026-12-23" },
     "s13": { "title": "2026 Company Update transcript (February 23, 2026)", "url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/2026-company-updates/company-update-full-event-transcript.pdf", "publisher": "JPMorgan Chase", "kind": "company", "checkedAt": "2026-12-23" },
-    "s14": { "title": "Customer Satisfaction Holds Steady Across Financial Services as Digital and AI Investments Drive Diverging Performance, ACSI Data Show (ACSI Finance Study 2026 press release, syndicated copy)", "url": "https://www.01net.it/customer-satisfaction-holds-steady-across-financial-services-as-digital-and-ai-investments-drive-diverging-performance-acsi-data-show/", "publisher": "American Customer Satisfaction Index, via Business Wire (republished by 01net)", "kind": "research", "checkedAt": "2026-12-23" }
+    "s14": { "title": "Customer Satisfaction Holds Steady Across Financial Services as Digital and AI Investments Drive Diverging Performance, ACSI Data Show (ACSI Finance Study 2026 press release, syndicated copy)", "url": "https://www.01net.it/customer-satisfaction-holds-steady-across-financial-services-as-digital-and-ai-investments-drive-diverging-performance-acsi-data-show/", "publisher": "American Customer Satisfaction Index, via Business Wire (republished by 01net)", "kind": "research", "checkedAt": "2026-12-23" },
+    "s15": {
+      "title": "Report a Problem with a Transaction | Helpful Tips | Chase.com",
+      "url": "https://www.chase.com/digital/customer-service/helpful-tips/credit-cards/desktop/report-transaction",
+      "publisher": "JPMorgan Chase",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "Report a Problem with a Transaction | Helpful Tips | Chase.com",
+      "url": "https://www.chase.com/digital/customer-service/helpful-tips/credit-cards/mobile/report-transaction",
+      "publisher": "JPMorgan Chase",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    }
   }
 }

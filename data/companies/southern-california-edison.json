@@ -252,6 +252,53 @@
           "value": "1 to 2 business days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Starting service",
+          "url": "https://www.sce.com/customer-service/movecenter",
+          "steps": [
+            {"do": "open", "label": "Move Service"},
+            {"do": "tap", "label": "Residential"},
+            {"do": "tap", "label": "Start Service"},
+            {"do": "enter", "what": "The details each screen asks for"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving within the SCE area",
+          "url": "https://www.sce.com/customer-service/movecenter",
+          "steps": [
+            {"do": "open", "label": "Move Service"},
+            {"do": "tap", "label": "Residential"},
+            {"do": "tap", "label": "Transfer Service"},
+            {"do": "enter", "what": "The details each screen asks for"}
+          ],
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service",
+          "url": "https://www.sce.com/customer-service/movecenter",
+          "steps": [
+            {"do": "open", "label": "Move Center"},
+            {"do": "tap", "label": "Residential"},
+            {"do": "tap", "label": "Stop Service"},
+            {"do": "enter", "what": "The details each screen asks for"}
+          ],
+          "complete": true,
+          "sources": [
+            "s19"
+          ]
+        }
+      ],
       "sources": [
         "s8",
         "s9",
@@ -288,6 +335,35 @@
         {
           "label": "Fee",
           "value": "Late charge still applies"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Payment arrangement for one account",
+          "url": "https://www.sce.com/customer-service-center/help-center/billing-payments/paying-your-bill/request-payment-arrangement",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Request Payment Arrangement", "where": "Account balance section"}
+          ],
+          "complete": true,
+          "sources": [
+            "s20"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Payment arrangement for many accounts",
+          "url": "https://www.sce.com/customer-service-center/help-center/billing-payments/paying-your-bill/request-payment-arrangement",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The account you need more time for"},
+            {"do": "tap", "label": "request payment arrangement"}
+          ],
+          "complete": true,
+          "sources": [
+            "s20"
+          ]
         }
       ],
       "sources": [
@@ -332,6 +408,37 @@
           "value": "$30 (exceptions apply)"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Online",
+          "url": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
+          "steps": [
+            {"do": "tap", "label": "Submit Your Claim Online"},
+            {"do": "enter", "what": "Your claim in four steps"},
+            {"do": "enter", "what": "Photos and files that support your claim"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "By email",
+          "url": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
+          "steps": [
+            {"do": "tap", "label": "residential"},
+            {"do": "enter", "what": "The claim form"},
+            {"do": "enter", "what": "Your supporting images or files as attachments"},
+            {"do": "enter", "what": "The form and files in an email to claims@sce.com"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s5",
         "s13"
@@ -359,6 +466,27 @@
         {
           "label": "Escalation",
           "value": "Formal complaint to the CPUC"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://cims.cpuc.ca.gov/complaints/Home/FileComplaint",
+          "steps": [
+            {"do": "enter", "what": "Your name and address and phone number"},
+            {"do": "choose", "what": "Utility as the type of complaint"},
+            {"do": "enter", "what": "SCE as the utility name"},
+            {"do": "enter", "what": "Your account number"},
+            {"do": "enter", "what": "What happened"},
+            {"do": "enter", "what": "What SCE told you"},
+            {"do": "enter", "what": "What you want the commission to do"},
+            {"do": "enter", "what": "Any files that support your complaint"},
+            {"do": "tap", "label": "Submit Complaint"}
+          ],
+          "complete": true,
+          "sources": [
+            "s21"
+          ]
         }
       ],
       "sources": [
@@ -504,6 +632,41 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Start Service at a New Address | Help Center | SCE",
+      "url": "https://www.sce.com/customer-service-center/help-center/stop-start-move-service/residential/start-service-new-address",
+      "publisher": "Southern California Edison (SCE)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Move Service to a New Address | Help Center | SCE",
+      "url": "https://www.sce.com/customer-service-center/help-center/stop-start-move-service/residential/move-service-to-new-address",
+      "publisher": "Southern California Edison (SCE)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s19": {
+      "title": "Stop Service Outside SCE Area | Help Center | SCE",
+      "url": "https://www.sce.com/customer-service-center/help-center/stop-start-move-service/residential/stop-service-if-moving-outside-sce-territory",
+      "publisher": "Southern California Edison (SCE)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s20": {
+      "title": "Request a Bill Payment Arrangement | Help Center | SCE",
+      "url": "https://www.sce.com/customer-service-center/help-center/billing-payments/paying-your-bill/request-payment-arrangement",
+      "publisher": "Southern California Edison (SCE)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s21": {
+      "title": "New Complaint - CIMSCoreApplication",
+      "url": "https://cims.cpuc.ca.gov/complaints/Home/FileComplaint",
+      "publisher": "California Public Utilities Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

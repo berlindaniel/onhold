@@ -362,7 +362,9 @@ Rows are name, detail and one status: line status, first response or method. Cha
 ### Guides (`Guides.astro`)
 For someone who has never done this before (owner's request, 2026-12-24). Every guide of every company has the same parts in the same places:
 1. **Choice** (`Picks.astro`): "What do you need help with?" and one big row per guide, with its drawing. The address holds the open guide, so the browser's Back button returns here.
-2. **Step:** a heading, then up to three numbered pictures (`Frames.astro`), one yellow button that does it, and the documented facts as questions with answers (`Facts.astro`). When there is more than one way to do it, "Choose one way" shows them one at a time, the best first.
+2. **Step:** a heading, then numbered pictures with one thing to do in each (`Frames.astro`), one yellow button that does it, and the documented facts as questions with answers (`Facts.astro`). When there is more than one way to do it, "Choose one way" shows them one at a time, the best first.
+   - **A tap** (`Tap.astro`) is a screen with the real name of the button on it, in yellow, and the same words beside it. Up to three pictures stand in a row, four when there are more, one under the other on a phone. With more than three, the yellow button stands in the first picture.
+   - **A gap** is a dashed question mark: "We don’t have the next step yet". Nothing comes after it but the way to a person. Never "Follow the steps".
 3. **Way on:** Next, or a question: "Did you reach a person?", "Did it work?". No leads to the next step. Yes ends the guide and asks for a report. So does the last No.
 Requests run Get your things, Know the rules, the request itself, Wait for the answer, Get more help. A step without documented facts is left out, except the first, the request and the last. Talk to a person has one step per route, most direct first.
 Read it to me reads the step on screen, and every step after it, until it is switched off. Without JavaScript all steps are listed.

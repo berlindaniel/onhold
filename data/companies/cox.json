@@ -248,6 +248,20 @@
           "value": "30 days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the FCC",
+          "url": "https://consumercomplaints.fcc.gov/hc/en-us",
+          "steps": [
+            {"do": "choose", "what": "The service your complaint is about"}
+          ],
+          "complete": false,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": [
         "s13",
         "s14"
@@ -402,6 +416,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "FCC Complaints",
+      "url": "https://consumercomplaints.fcc.gov/hc/en-us",
+      "publisher": "Federal Communications Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

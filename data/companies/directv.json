@@ -240,6 +240,47 @@
           "value": "Pause service at no charge"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Cancelling internet-delivered service",
+          "url": "https://www.directv.com/customer/cancel-help",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Cancel service"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Pausing internet-delivered service",
+          "url": "https://www.directv.com/accounts/stream/packages",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Pause my service"},
+            {"do": "enter", "what": "Your answers to the prompts that pause the service"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "chat",
+          "about": "Cancelling because of cost",
+          "url": "https://www.directv.com/customer/cancel-help",
+          "steps": [
+            {"do": "tap", "label": "Chat now"}
+          ],
+          "complete": false,
+          "sources": [
+            "s2"
+          ]
+        }
+      ],
       "sources": [
         "s2",
         "s7"
@@ -297,6 +338,23 @@
           "value": "May start a new 12 or 24 month commitment"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Service over the internet",
+          "url": "https://www.directv.com/accounts/stream/billing",
+          "steps": [
+            {"do": "open", "label": "Billing & Payments"},
+            {"do": "tap", "label": "Payment Methods"},
+            {"do": "enter", "what": "Your new billing address"},
+            {"do": "tap", "label": "Save"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        }
+      ],
       "sources": [
         "s3",
         "s7"
@@ -324,6 +382,19 @@
         {
           "label": "Response time",
           "value": "30 days"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://consumercomplaints.fcc.gov/hc/en-us",
+          "steps": [
+            {"do": "tap", "label": "TV Service Issues"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
         }
       ],
       "sources": [
@@ -429,6 +500,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Pause or suspend your DIRECTV account | DIRECTV Support",
+      "url": "https://www.directv.com/support/article/000096283",
+      "publisher": "DirecTV",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s12": {
+      "title": "FCC Complaints",
+      "url": "https://consumercomplaints.fcc.gov/hc/en-us",
+      "publisher": "Federal Communications Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

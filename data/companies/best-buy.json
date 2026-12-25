@@ -199,6 +199,43 @@
           "value": "Up to 10 more days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "By mail with an account",
+          "url": "https://www.bestbuy.com/profile/ss/orderlookup",
+          "steps": [
+            {"do": "open", "what": "The orders page"},
+            {"do": "sign_in", "what": "Your Best Buy account"},
+            {"do": "tap", "label": "Order Details", "where": "Next to the order you want to return"},
+            {"do": "tap", "label": "See Return Options"},
+            {"do": "choose", "what": "The item you want to return if the order has several"},
+            {"do": "tap", "label": "Print Prepaid Label"}
+          ],
+          "ends": "A prepaid label with instructions to finish the return",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "By mail for a guest order",
+          "url": "https://www.bestbuy.com/profile/ss/orderlookup",
+          "steps": [
+            {"do": "open", "what": "The orders page"},
+            {"do": "enter", "what": "Your order number and last name and phone number"},
+            {"do": "tap", "label": "See Return Options"},
+            {"do": "choose", "what": "The item you want to return if the order has several"},
+            {"do": "tap", "label": "Print Prepaid Label"}
+          ],
+          "ends": "A prepaid label with instructions to finish the return",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        }
+      ],
       "sources": [
         "s2"
       ]
@@ -239,6 +276,20 @@
           "value": "Within 30 minutes"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.bestbuy.com/profile/ss/orderlookup",
+          "steps": [
+            {"do": "choose", "what": "The order number"},
+            {"do": "tap", "label": "Cancel", "where": "Next to the item you want to cancel"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s8"
       ]
@@ -269,6 +320,24 @@
         {
           "label": "Web: Marketplace items",
           "value": "Best Buy account > notify the seller"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Marketplace items",
+          "url": "https://www.bestbuy.com/profile/ss/orderlookup",
+          "steps": [
+            {"do": "sign_in", "what": "Your Best Buy account"},
+            {"do": "choose", "what": "The order with the damaged or wrong item"},
+            {"do": "enter", "what": "A message to the Marketplace Seller about the problem"},
+            {"do": "choose", "what": "A prepaid shipping label to print"},
+            {"do": "choose", "what": "An authorized drop-off location for the package"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
         }
       ],
       "sources": [
@@ -334,6 +403,20 @@
         {
           "label": "Phone hours",
           "value": "24 hours daily"
+        }
+      ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://www.bestbuy.com/contact-us",
+          "steps": [
+            {"do": "choose", "what": "The topic of your complaint"},
+            {"do": "tap", "label": "Chat now"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -476,6 +559,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Printing a Best Buy Prepaid Return Label",
+      "url": "https://www.bestbuy.com/site/return-exchange-policy/pre-paid-label/pcmcat748302046763.c?id=pcmcat748302046763",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

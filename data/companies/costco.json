@@ -339,6 +339,19 @@
           "value": "Chat or any membership counter"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "steps": [
+            {"do": "sign_in", "what": "Your Costco account"},
+            {"do": "tap", "label": "Renew Membership"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
       "sources": [
         "s1"
       ]

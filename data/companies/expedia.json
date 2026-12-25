@@ -129,6 +129,23 @@
           "value": "Air travel only"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the DOT",
+          "url": "https://airconsumer.dot.gov/consumer/s/oacp-form",
+          "steps": [
+            {"do": "tap", "label": "Begin", "where": "Under Submit Your Complaint"},
+            {"do": "enter", "what": "Your booking details from the ticket or invoice"},
+            {"do": "enter", "what": "Your flight dates and flight numbers and cities"},
+            {"do": "enter", "what": "A copy of the complaint you sent to Expedia"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        }
+      ],
       "sources": [
         "s4"
       ]
@@ -208,6 +225,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "OACP Form",
+      "url": "https://airconsumer.dot.gov/consumer/s/oacp-form",
+      "publisher": "U.S. Department of Transportation",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

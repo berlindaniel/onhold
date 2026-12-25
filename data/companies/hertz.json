@@ -219,6 +219,35 @@
           "value": "5–7 business days (banks up to 10)"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "With your confirmation number",
+          "url": "https://www.hertz.com/us/en/reservation/lookup",
+          "steps": [
+            {"do": "open", "label": "Hertz Reservation Lookup page"},
+            {"do": "enter", "what": "Your confirmation or rental record number and last name"},
+            {"do": "tap", "label": "cancel"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Loyalty members",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Manage Rental", "where": "Top header of the page"},
+            {"do": "tap", "label": "cancel"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": [
         "s10",
         "s5",
@@ -251,6 +280,50 @@
         {
           "label": "Phone: booking does not show online",
           "value": "877-599-8916"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "With your confirmation number",
+          "url": "https://www.hertz.com/us/en/reservation/lookup",
+          "steps": [
+            {"do": "open", "label": "Hertz Reservation Lookup page"},
+            {"do": "enter", "what": "Your confirmation or rental record number and last name"},
+            {"do": "tap", "label": "modify"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Loyalty members",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Manage Rental", "where": "Top header of the page"},
+            {"do": "tap", "label": "modify"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Adding insurance coverage",
+          "url": "https://www.hertz.com/us/en/reservation/lookup",
+          "steps": [
+            {"do": "enter", "what": "Your reservation details"},
+            {"do": "tap", "label": "edit", "where": "Next to your itinerary"},
+            {"do": "choose", "what": "The insurance coverage you want"},
+            {"do": "tap", "label": "Save"}
+          ],
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
         }
       ],
       "sources": [
@@ -288,6 +361,35 @@
           "value": "Hertz Lost and Found"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Accident when the car can be driven",
+          "url": "https://dvir.hertz.com/",
+          "steps": [
+            {"do": "enter", "what": "Your rental agreement number"},
+            {"do": "enter", "what": "The license plate number of the car"},
+            {"do": "tap", "label": "Start"}
+          ],
+          "complete": false,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Lost item",
+          "url": "https://app.reunitus.com/lf-pax/hertz/location-selection",
+          "steps": [
+            {"do": "choose", "what": "The location where you returned or exchanged the car"},
+            {"do": "tap", "label": "Continue"}
+          ],
+          "complete": false,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": [
         "s4",
         "s6"
@@ -313,6 +415,19 @@
           "value": "Customer Care (no live agents in that chat)"
         }
       ],
+      "paths": [
+        {
+          "on": "chat",
+          "steps": [
+            {"do": "tap", "label": "Chat with support now", "where": "In your post-rental inspection report"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": [
         "s9"
       ]
@@ -335,6 +450,26 @@
         {
           "label": "Response time",
           "value": "3–5 business days"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.hertz.com/rentacar/misc/index.jsp?targetPage=CustomerSupportForm.jsp",
+          "steps": [
+            {"do": "enter", "what": "Your first and last name"},
+            {"do": "enter", "what": "Your email address"},
+            {"do": "choose", "label": "Past Rental", "where": "Under Type of Question"},
+            {"do": "choose", "what": "The country where you rented"},
+            {"do": "enter", "what": "Your rental record number"},
+            {"do": "enter", "what": "What went wrong", "where": "Questions / Comments field"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "A reply within 3 to 5 business days",
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
         }
       ],
       "sources": [
@@ -479,6 +614,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Hertz vehicle incident report",
+      "url": "https://dvir.hertz.com/?",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "Hertz lost and found report",
+      "url": "https://app.reunitus.com/lf-pax/hertz/location-selection",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

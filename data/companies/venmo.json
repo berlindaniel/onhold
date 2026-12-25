@@ -178,6 +178,25 @@
           "value": "Typically 14 days"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Not for card or online purchases",
+          "steps": [
+            {"do": "tap", "label": "Me"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "tap", "label": "Need Help?"},
+            {"do": "choose", "what": "The statement that best describes your situation"},
+            {"do": "tap", "label": "Next"},
+            {"do": "enter", "what": "Any additional information"},
+            {"do": "tap", "label": "Submit Issue"}
+          ],
+          "complete": true,
+          "sources": [
+            "s4"
+          ]
+        }
+      ],
       "sources": [
         "s4",
         "s6",
@@ -209,6 +228,22 @@
           "value": "Repayment request to the friend"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Pending because it was never claimed",
+          "steps": [
+            {"do": "tap", "label": "Me"},
+            {"do": "choose", "what": "The pending payment", "where": "Top of your Transactions feed"},
+            {"do": "tap", "label": "Take Back", "where": "Under the payment"}
+          ],
+          "ends": "The money back at your original funding source",
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s8"
       ]
@@ -237,6 +272,23 @@
           "value": "Venmo support"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "If the merchant does not settle it",
+          "steps": [
+            {"do": "tap", "label": "Me"},
+            {"do": "tap", "label": "Settings"},
+            {"do": "tap", "label": "Get Help"},
+            {"do": "tap", "label": "Chat With Us"},
+            {"do": "say", "label": "agent"}
+          ],
+          "complete": false,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": [
         "s9"
       ]
@@ -263,6 +315,35 @@
         {
           "label": "App",
           "value": "Settings then Account then Close Venmo Account"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://venmo.com/account/settings/cancel",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "account settings"},
+            {"do": "tap", "label": "Close my Venmo account", "where": "Bottom of the page"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Me"},
+            {"do": "tap", "label": "Settings"},
+            {"do": "tap", "label": "Account", "where": "Under Preferences"},
+            {"do": "tap", "label": "Close Venmo Account"}
+          ],
+          "ends": "A final transaction history message by email",
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
         }
       ],
       "sources": [
@@ -296,6 +377,36 @@
         {
           "label": "CFPB response time",
           "value": "15 days (most companies)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Get Help"},
+            {"do": "tap", "label": "Chat With Us"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
         }
       ],
       "sources": [
@@ -387,6 +498,13 @@
       "publisher": "Consumer Financial Protection Bureau",
       "kind": "regulator",
       "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "My personal Venmo payment is \"Pending\" | Venmo",
+      "url": "https://help.venmo.com/cs/articles/my-outgoing-payment-is-pending-vhel276",
+      "publisher": "Venmo",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

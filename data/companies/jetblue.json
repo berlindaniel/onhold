@@ -214,6 +214,22 @@
           "value": "Immediate"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.jetblue.com/manage-trips",
+          "steps": [
+            {"do": "tap", "label": "Manage Trips"},
+            {"do": "choose", "what": "The trip you want to cancel"},
+            {"do": "tap", "label": "cancel"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s8"
       ]
@@ -244,6 +260,21 @@
         {
           "label": "Web",
           "value": "Confirmation code and last name"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.jetblue.com/help/changes-cancellations-and-standby",
+          "steps": [
+            {"do": "tap", "label": "Change/cancel your flight"},
+            {"do": "enter", "what": "Your confirmation code or ticket number"},
+            {"do": "enter", "what": "Your last name"}
+          ],
+          "complete": false,
+          "sources": [
+            "s9"
+          ]
         }
       ],
       "sources": [
@@ -278,6 +309,22 @@
           "value": "Manage Trips"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.jetblue.com/manage-trips",
+          "steps": [
+            {"do": "tap", "label": "Manage Trips"},
+            {"do": "choose", "what": "The trip you want to cancel"},
+            {"do": "tap", "label": "cancel"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s8",
         "s9"
@@ -307,6 +354,32 @@
           "value": "866-538-5438"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Delayed bag",
+          "url": "https://app.nettracer.aero/pax/jetblue/bso/login",
+          "steps": [
+            {"do": "tap", "label": "Did not arrive"}
+          ],
+          "complete": false,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Damaged bag",
+          "url": "https://app.nettracer.aero/pax/jetblue/bso/login",
+          "steps": [
+            {"do": "tap", "label": "Arrived damaged"}
+          ],
+          "complete": false,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s4"
       ]
@@ -329,6 +402,24 @@
         {
           "label": "Phone: accessibility concerns",
           "value": "855-232-5463"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.jetblue.com/contact-us",
+          "steps": [
+            {"do": "enter", "what": "Your full name"},
+            {"do": "enter", "what": "Your email address"},
+            {"do": "choose", "what": "The topic of your complaint"},
+            {"do": "enter", "what": "What happened in up to 1500 characters"},
+            {"do": "enter", "what": "Your confirmation code if you have one"},
+            {"do": "tap", "label": "Send email"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -460,6 +551,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "JetBlue | BSO Home",
+      "url": "https://app.nettracer.aero/pax/jetblue/bso/login",
+      "publisher": "JetBlue Airways",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

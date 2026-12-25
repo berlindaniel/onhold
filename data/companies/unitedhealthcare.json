@@ -313,6 +313,34 @@
           "value": "External review after the internal appeal"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Group Medicare Advantage medical care",
+          "url": "https://retiree.uhc.com/main/additional-resources/medical-appeals-grievances",
+          "steps": [
+            {"do": "tap", "label": "Medicare Plan Appeals & Grievances Online Form"},
+            {"do": "enter", "what": "Your name and address and member ID number"},
+            {"do": "enter", "what": "Your reasons for appealing and any evidence"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Group Medicare drug coverage",
+          "url": "https://retiree.uhc.com/main/additional-resources/prescription-appeals-grievances",
+          "steps": [
+            {"do": "tap", "label": "Medicare Plan Appeals & Grievances Online Form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s18"
+          ]
+        }
+      ],
       "sources": [
         "s9",
         "s8",
@@ -349,6 +377,34 @@
         {
           "label": "Escalation",
           "value": "Medicare at 800-633-4227"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Group Medicare Advantage medical care",
+          "url": "https://retiree.uhc.com/main/additional-resources/medical-appeals-grievances",
+          "steps": [
+            {"do": "tap", "label": "Medicare Plan Appeals & Grievances Online Form"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Group Medicare drug coverage",
+          "url": "https://www.medicare.uhc.com/retiree",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Medicare Plan Appeals & Grievances Online Form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s18"
+          ]
         }
       ],
       "sources": [
@@ -542,6 +598,13 @@
       "publisher": "UnitedHealthcare",
       "kind": "company",
       "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "Prescription appeals and grievances | UnitedHealthcare Retiree",
+      "url": "https://retiree.uhc.com/main/additional-resources/prescription-appeals-grievances",
+      "publisher": "UnitedHealthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

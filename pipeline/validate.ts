@@ -38,7 +38,10 @@ for (const slug of slugs) {
   company.phones.forEach((p) => cite(`phone ${p.id}`, p.sources));
   cite('chat', company.chat.sources);
   company.channels.forEach((c, i) => cite(`channel ${i} (${c.label})`, c.sources));
-  company.tasks.forEach((t) => cite(`task ${t.task}`, t.sources));
+  company.tasks.forEach((t) => {
+    cite(`task ${t.task}`, t.sources);
+    t.paths.forEach((path, i) => cite(`"${t.label}" path ${i + 1}`, path.sources));
+  });
   company.automation.statements.forEach((s, i) => cite(`automation statement ${i}`, s.sources));
   company.benchmarks.forEach((b) => cite(`benchmark ${b.label}`, b.sources));
   for (const id of known) if (!used.has(id)) warn(slug, `source ${id} is never cited`);

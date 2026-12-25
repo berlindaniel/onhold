@@ -1,0 +1,56 @@
+---
+/** The picture of a tap: a screen with the real name of the button on it. The words beside it say the same, so it is hidden from screen readers. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+<span class="tap" aria-hidden="true">
+  <svg class="scene" viewBox="0 0 120 96"><rect x="12" y="4" width="96" height="88" rx="10"/><path class="n" d="M12 21h96M23 12.500h.1M33 12.500h.1M26 32h34M26 82h22"/></svg>
+  <span class="tap__button"><span>{label}</span></span>
+  <svg class="scene tap__hand" viewBox="0 0 24 28"><path d="M3 2l5 23 5.500-7 8.500-1.500Z"/></svg>
+</span>
+
+<style>
+  .tap {
+    position: relative;
+    display: block;
+    container-type: inline-size;
+  }
+  .tap > .scene {
+    display: block;
+  }
+  .tap__button {
+    position: absolute;
+    top: 59%;
+    left: 50%;
+    width: max-content;
+    max-width: 74%;
+    padding: 0.3em 0.7em;
+    border: max(2px, 1.5cqi) solid var(--ink);
+    border-radius: 0.9em;
+    background: var(--person);
+    color: var(--person-ink);
+    font-size: clamp(0.5625rem, 7.4cqi, 1.0625rem);
+    font-weight: 800;
+    line-height: 1.15;
+    text-align: center;
+    overflow-wrap: anywhere;
+    translate: -50% -50%;
+  }
+  /* the clamp sits inside the padding, or a slice of the next line shows in it */
+  .tap__button > span {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  .tap > .tap__hand {
+    position: absolute;
+    right: 9%;
+    bottom: 6%;
+    width: 17%;
+    stroke-width: 3.2;
+  }
+</style>

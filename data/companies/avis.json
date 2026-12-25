@@ -252,6 +252,35 @@
           "value": "Confirmation by email"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.avis.com/en/reservation/view-modify-cancel",
+          "steps": [
+            {"do": "tap", "label": "View/Modify/Cancel"},
+            {"do": "enter", "what": "Your last name and confirmation number"},
+            {"do": "tap", "label": "Find Reservation"},
+            {"do": "tap", "label": "Cancel", "where": "Next to your reservation"}
+          ],
+          "ends": "A confirmation email",
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "View/Modify/Cancel"},
+            {"do": "choose", "what": "Your upcoming trip"},
+            {"do": "tap", "label": "Details"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s11"
@@ -287,6 +316,23 @@
         {
           "label": "Escalation",
           "value": "Customer service on 800-352-7900"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.avis.com/en/reservation/view-modify-cancel",
+          "steps": [
+            {"do": "tap", "label": "View/Modify/Cancel"},
+            {"do": "enter", "what": "Your last name and confirmation number"},
+            {"do": "tap", "label": "Find Reservation"},
+            {"do": "tap", "label": "Cancel", "where": "Next to your reservation"}
+          ],
+          "ends": "A credit to the card you prepaid with",
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
         }
       ],
       "sources": [
@@ -330,6 +376,51 @@
           "value": "800-230-4898"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Before pickup",
+          "url": "https://www.avis.com/en/reservation/view-modify-cancel",
+          "steps": [
+            {"do": "tap", "label": "View/Modify/Cancel"},
+            {"do": "enter", "what": "Your last name and confirmation number"},
+            {"do": "tap", "label": "Find Reservation"},
+            {"do": "tap", "label": "Modify", "where": "Next to your reservation"}
+          ],
+          "ends": "A confirmation email",
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Before pickup",
+          "steps": [
+            {"do": "tap", "label": "View/Modify/Cancel"},
+            {"do": "choose", "what": "Your upcoming trip"},
+            {"do": "tap", "label": "Details"},
+            {"do": "tap", "label": "Edit", "where": "Next to the item you want to change"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Extend your rental",
+          "steps": [
+            {"do": "tap", "label": "Trips"},
+            {"do": "choose", "what": "Your rental"},
+            {"do": "tap", "label": "Extend Rental"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s8",
@@ -364,6 +455,37 @@
           "value": "30–60 days from the incident"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Accident",
+          "url": "https://avis.liberate.claims/fnol",
+          "steps": [
+            {"do": "call", "label": "911"},
+            {"do": "tap", "label": "complete an Avis Accident/Incident Report"},
+            {"do": "enter", "what": "Every part of the accident report"},
+            {"do": "call", "label": "800-354-2847"},
+            {"do": "call", "what": "Your own car insurance company"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Lost item",
+          "url": "https://partners.lostreturns.com/brandlist/79a5bae17b21485c9ec96f19394b4841a4478b8c",
+          "steps": [
+            {"do": "choose", "what": "The state where you returned the car"},
+            {"do": "choose", "what": "The city where you returned the car"}
+          ],
+          "complete": false,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s5",
         "s12",
@@ -392,6 +514,23 @@
         {
           "label": "Email",
           "value": "custserv@avis.com"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://avis.us.abgcustomerservice.com/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Create a Ticket"},
+            {"do": "enter", "what": "Your information"},
+            {"do": "enter", "what": "Any document you want to attach"},
+            {"do": "tap", "label": "Send"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [
@@ -509,6 +648,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Avis Car Rental",
+      "url": "https://partners.lostreturns.com/brandlist/79a5bae17b21485c9ec96f19394b4841a4478b8c",
+      "publisher": "Avis",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

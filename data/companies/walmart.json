@@ -244,6 +244,21 @@
           "value": "800-925-6278"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.walmart.com/help",
+          "steps": [
+            {"do": "open", "what": "The Walmart Help Center"},
+            {"do": "enter", "what": "The words store experience in the help topics search field"},
+            {"do": "choose", "what": "The help topic that fits your complaint"}
+          ],
+          "complete": false,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s1",
         "s5"

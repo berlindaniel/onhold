@@ -6,7 +6,7 @@
 import type { CompanyFile } from '../../pipeline/schema.ts';
 import type { Hours } from './hours.ts';
 import { SURFACE } from './labels.ts';
-import { answer, facts, request, split, unsaid, upper, type Fact, type Row, type SceneName } from './plain.ts';
+import { answer, facts, lower, request, split, unsaid, upper, type Fact, type Row, type SceneName } from './plain.ts';
 
 type Phone = CompanyFile['phones'][number];
 type Channel = CompanyFile['channels'][number];
@@ -85,7 +85,7 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
 
   for (const line of primaryFirst) if (line.frontDoor === 'person') addPhone(line, 'person');
 
-  const callbackChannel = f.channels.find((c) => c.type === 'callback');
+  const callbackChannel = f.channels.find((c) => c.type === 'callback' && !c.about);
   const callbackLine = primaryFirst.find((p) => p.callback === true);
   if (callbackChannel) {
     routes.push({
@@ -118,7 +118,7 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
   }
 
   const staffed = f.channels
-    .filter((c) => c.staffedByPeople === true && STAFFED_ORDER.includes(c.type))
+    .filter((c) => c.staffedByPeople === true && !c.about && STAFFED_ORDER.includes(c.type))
     .sort((a, b) => STAFFED_ORDER.indexOf(a.type) - STAFFED_ORDER.indexOf(b.type));
   for (const channel of staffed) {
     routes.push({
@@ -139,6 +139,7 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
 /* ---------- guides: one job, step by step, in plain words ---------- */
 
 type Task = CompanyFile['tasks'][number];
+type Path = Task['paths'][number];
 
 /** Where a complaint goes when the company does not settle it. */
 /** `reply` is how soon the company answers a complaint, from the office's own pages (read 2026-12-24). */
@@ -152,16 +153,24 @@ export const REGULATOR: Record<CompanyFile['industry'], { name: string; url: str
   travel: { name: 'Federal Trade Commission', url: 'https://reportfraud.ftc.gov/', scope: 'Business practices' },
 };
 
-/** One picture of a step. The words under it are the same for every company; what differs stands on a tag below them. */
+/** One picture of a step: one thing to do. */
 export interface Frame {
   scene: SceneName;
   text: string;
+  /** the name of the button to tap, drawn on the screen in the picture */
+  button?: string;
+  /** where on the screen it is */
+  where?: string;
+  /** the known steps stop here */
+  gap?: true;
+  /** the button of the way belongs to this picture, when it is not the first */
+  opens?: true;
   /** what to call, open, tap or look for, as the company writes it; several are tapped in order */
   tags?: string[];
   /** words to say or type */
   words?: string;
 }
-/** One way to do a step: up to three pictures and one button. */
+/** One way to do a step: a row of pictures and one button. */
 export interface Way {
   name: string;
   /** who or what this way is for, when it is not for everyone */
@@ -170,6 +179,8 @@ export interface Way {
   action: { href: string; label: string; kind: 'call' | 'open' } | null;
   hours: Hours | null;
 }
+/** The steps we know end before the request is done. */
+export const stops = (way: Way) => way.frames.some((frame) => frame.gap);
 export interface Step {
   stage: StageId;
   title: string;
@@ -194,7 +205,7 @@ export interface Journey {
 export const STAGES = [
   { id: 'ready', label: 'Get your things', rule: 'The list is the same for every company, plus anything extra the company asks for.' },
   { id: 'rules', label: 'Know the rules', rule: 'These are the deadlines, fees and conditions we found.' },
-  { id: 'do', label: 'Do it', rule: 'This gives you the page or number to use, one option at a time.' },
+  { id: 'do', label: 'Do it', rule: 'One tap at a time, with each button named as the company names it. The guide says so when we don’t have the next step.' },
   { id: 'wait', label: 'Wait for the answer', rule: 'This tells you how long the company says it takes.' },
   { id: 'more', label: 'Get more help', rule: 'This shows the best way to reach a person and the government office that takes complaints.' },
 ] as const;
@@ -301,6 +312,81 @@ function kindOf(row: Row): Kind | null {
 const NOTE: Frame = { scene: 'write', text: 'Write down the name and the time' };
 const KEEP: Frame = { scene: 'save', text: 'Save the message you get at the end' };
 const COPY: Frame = { scene: 'save', text: 'Keep a copy' };
+const GAP: Frame = { scene: 'search', text: 'We don’t have the next step yet', gap: true };
+const FILL: Frame = { scene: 'type', text: 'Fill in the form and send it' };
+/** "profile icon" describes what to tap. Any other label is the name on it. */
+const DESCRIBED = /^[a-z\d].* (icon|button|menu|arrow)\b/;
+const tap = (label: string, where?: string | null): Frame => ({
+  scene: 'tap', ...(DESCRIBED.test(label) ? { text: `Tap the ${label}` } : { text: `Tap “${label}”`, button: label }), ...(where && { where }),
+});
+
+/** People write a complaint, add a receipt and fill in a form. Everything else is entered. */
+const verb = (what: string) => (
+  /\bin an email to\b/i.test(what) ? 'Send'
+    : /^(what|why|anything|the problem)\b|\b(message|email to|description|comments|question|reasons|experience|request|envelope|packing slip)\b/i.test(what) ? 'Write'
+    : /\bform\b|\bevery part of\b|\bin \w+ steps$/i.test(what) ? 'Fill in'
+    : /\b(files|papers|attachments|proof for|photos?|pictures|receipts?|document|copy|upload|itemized statement)\b/i.test(what) ? 'Add'
+    : 'Enter');
+
+/** One documented action as a picture. On a screen, words are typed. */
+function tapFrame({ do: act, label, what, where }: Path['steps'][number], on: Path['on']): Frame {
+  const place = where ? { where } : {};
+  switch (act) {
+    case 'open': return { scene: 'open', text: what ? `Open ${lower(what)}` : 'Open', ...(label && { tags: [label] }), ...place };
+    case 'sign_in': return { scene: 'lock', text: label ? `Sign in to ${label}` : what ? `Sign in with ${lower(what)}` : 'Sign in', ...place };
+    case 'tap': return tap(label!, where);
+    case 'choose': return label
+      ? { scene: 'tap', text: what ? `Choose ${lower(what)}` : `Choose “${label}”`, button: label, ...place }
+      : { scene: 'list', text: `Choose ${lower(what!)}`, ...place };
+    case 'enter': {
+      const asked = /^your answers to (.+)$/i.exec(what ?? '');
+      if (asked) return { scene: 'type', text: `Answer ${asked[1]}`, ...place };
+      if (on === 'email') return { scene: 'write', text: `Write ${lower(what!)}` };
+      return { scene: 'type', text: what ? `${verb(what)} ${lower(what)}` : `Write “${label}”`, ...place };
+    }
+    case 'press': return { scene: 'key', text: 'Press', tags: [label ?? what!], ...place };
+    case 'say': return on === 'phone' ? { scene: 'say', text: 'Say', words: label ?? what! } : { scene: 'type', text: 'Type', words: label ?? what! };
+    case 'call': return label ? { scene: 'call', text: 'Call', tags: [label] } : { scene: 'call', text: `Call ${lower(what!)}` };
+  }
+}
+const PATH_KIND: Record<Path['on'], Kind> = { web: 'web', app: 'app', phone: 'phone', chat: 'chat', email: 'email' };
+
+/** The company's published steps, from opening the site or the app to the end, or to where the steps stop. */
+function pathWay(path: Path, task: Task, f: CompanyFile): Way {
+  const page = path.url ?? `https://${f.domain}`;
+  const line = f.phones.find((p) => p.primary);
+  const first: Record<Path['on'], Frame> = {
+    web: { scene: 'open', text: 'Open', tags: [hostOf(page)] },
+    app: { scene: 'app', text: 'Open the app', tags: [f.shortName] },
+    chat: { scene: 'open', text: 'Open the chat', tags: [f.chat.name ?? f.shortName] },
+    phone: { scene: 'call', text: 'Call', tags: [line?.display ?? f.shortName] },
+    email: { scene: 'mail', text: 'Write an email', tags: [page.replace('mailto:', '')] },
+  };
+  const taps = path.steps.map((step) => tapFrame(step, path.on));
+  const begun = path.steps[0].do === (path.on === 'phone' ? 'call' : 'open');
+  // calling 911 comes before opening the report
+  const calls = begun ? 0 : Math.max(0, path.steps.findIndex((step) => step.do !== 'call'));
+  const start = begun ? [] : [{ ...first[path.on], ...(calls && { opens: true as const }) }];
+  const last = path.steps.at(-1)!;
+  const end = (): Frame[] => {
+    if (path.complete) return [path.ends ? { scene: 'done', text: 'Check for this', tags: [path.ends] } : path.on === 'email' ? COPY : KEEP];
+    if (/\bform\b/i.test(last.label ?? '')) return [FILL, KEEP];
+    // once the line or the chat is open, the next thing is to say what you need
+    if (path.on === 'phone') return [...(last.do === 'say' ? [] : [{ scene: 'say', text: 'Say', words: request(task.label) } as const]), NOTE];
+    return path.on === 'chat' || last.do === 'say' || /\b(chat|ticket|contact .*support)\b/i.test(last.label ?? '') ? [WRITE] : [GAP];
+  };
+  const number = path.on === 'phone' ? NUMBER.exec(path.steps.find((s) => s.do === 'call')?.label ?? line?.display ?? '')?.[0] : null;
+  return {
+    name: WAY_NAME[PATH_KIND[path.on]], about: path.about && upper(path.about),
+    frames: [...taps.slice(0, calls), ...start, ...taps.slice(calls), ...end()],
+    action: number ? { href: dial(number), label: `Call ${number}`, kind: 'call' }
+      : path.on === 'email' ? { href: page, label: `Email ${page.replace('mailto:', '')}`, kind: 'open' }
+      // "Open the QR code on the sign" is no page of ours to open
+      : begun && !path.url ? null
+      : path.on === 'web' || (path.on === 'chat' && path.url) ? open(page) : null,
+    hours: null,
+  };
+}
 
 function requestWay(kind: Kind, row: Row | null, task: Task, f: CompanyFile): Way {
   const value = row ? answer(row.value) : '';
@@ -312,16 +398,18 @@ function requestWay(kind: Kind, row: Row | null, task: Task, f: CompanyFile): Wa
   const say: Frame = { scene: 'say', text: 'Say', words };
   /** Menu names in the order they are tapped, or the one thing to look for. */
   const taps = value.split(/ > | then /).map(upper);
-  const find = (fallback: string): Frame => (
-    !value || value === 'Online' || page === `https://${site}` ? { scene: 'tap', text: fallback }
-      : taps.length > 1 ? { scene: 'tap', text: 'Tap', tags: taps }
-      : { scene: 'tap', text: 'Look for', tags: [value] });
+  const onward = (): Frame[] => {
+    if (!value || value === 'Online' || page === `https://${site}`) return [GAP];
+    if (taps.length > 1) return [...taps.map((label) => tap(label)), KEEP];
+    const look: Frame = { scene: 'tap', text: `Look for “${value}”`, button: value };
+    return /\bform\b/i.test(value) ? [look, FILL, KEEP] : [look, GAP];
+  };
 
   switch (kind) {
-    case 'web': return way([{ scene: 'open', text: 'Open', tags: [page ? hostOf(page) : `${f.shortName} website`] }, find('Follow the steps on the page'), KEEP], page ? open(page) : null);
+    case 'web': return way([{ scene: 'open', text: 'Open', tags: [page ? hostOf(page) : `${f.shortName} website`] }, ...onward()], page ? open(page) : null);
     case 'app': {
       const named = /\bapp$/i.test(value) && taps.length === 1;
-      return way([{ scene: 'app', text: 'Open the app', tags: [named ? value.replace(/( mobile)? app$/i, '') : f.shortName] }, named ? { scene: 'tap', text: 'Follow the steps in the app' } : find('Follow the steps in the app'), KEEP]);
+      return way([{ scene: 'app', text: 'Open the app', tags: [named ? value.replace(/( mobile)? app$/i, '') : f.shortName] }, ...(named ? [GAP] : onward())]);
     }
     case 'phone': {
       const number = NUMBER.exec(value)?.[0];
@@ -346,19 +434,39 @@ function requestWay(kind: Kind, row: Row | null, task: Task, f: CompanyFile): Wa
 /** Every documented way to make a request, the best first, and the rows that are facts about it. */
 function requestWays(rows: Row[], task: Task, f: CompanyFile, best: PersonRoute | null): { ways: Way[]; rest: Row[] } {
   const rest: Row[] = [];
-  const found: { kind: Kind; way: Way }[] = [];
+  const site = task.url && hostOf(task.url);
+  /** "Complain to the state" is about the office itself, so its form is the way, not an extra. */
+  const official = Object.values(f.sources).some((s) => s.kind === 'regulator' && hostOf(s.url) === site);
+  /** A complaint to a government office: it comes after the company's own ways and replaces none of them. */
+  const isOffice = (path: Path) => !official && path.sources.every((id) => f.sources[id].kind === 'regulator');
+  const found: { kind: Kind; way: Way; office?: boolean }[] = task.paths.map((path) => ({
+    kind: PATH_KIND[path.on], office: isOffice(path), way: { ...pathWay(path, task, f), ...(isOffice(path) && { name: 'Government office' }) },
+  }));
+  /** Published steps say all that a start point says, unless they are for one special case only. */
+  const covered = (kind: Kind, about: string | null) => {
+    const paths = task.paths.filter((path) => PATH_KIND[path.on] === kind && !isOffice(path));
+    const words = (text: string) => (text.toLowerCase().match(/[a-z\d]{3,}/g) ?? []).map((w) => w.replace(/s$/, ''));
+    const same = (a: string[], b: string[]) => a.every((w) => b.includes(w)) || b.every((w) => a.includes(w));
+    return paths.some((path) => !path.about || (about && same(words(about), words(path.about)))) || (!about && paths.length > 1);
+  };
   for (const row of rows) {
     const kind = kindOf(row);
     if (!kind) { rest.push(row); continue; }
+    if (covered(kind, split(row.label).about)) continue;
     const way = requestWay(kind, row, task, f);
     // a second row for the same way says more about it
-    if (found.some((x) => x.kind === kind && x.way.about === way.about)) rest.push(row);
+    if (found.some((x) => !x.office && x.kind === kind && x.way.about === way.about)) rest.push(row);
     else found.push({ kind, way });
   }
   if (task.url && !found.some((x) => x.way.action?.kind === 'open')) found.push({ kind: 'web', way: requestWay('web', null, task, f) });
   const order = task.path === 'contact' ? HUMAN_FIRST : ONLINE_FIRST;
-  found.sort((a, b) => Number(Boolean(a.way.about)) - Number(Boolean(b.way.about)) || order.indexOf(a.kind) - order.indexOf(b.kind));
-  const ways = found.map((x) => x.way);
+  // a way that leads to the end comes before one that stops half way, and published steps keep their own order
+  const rank = (x: (typeof found)[number]) => (task.path !== 'contact' && x.office !== undefined ? -1 : order.indexOf(x.kind));
+  found.sort((a, b) => Number(a.office ?? false) - Number(b.office ?? false) || Number(stops(a.way)) - Number(stops(b.way)) || Number(Boolean(a.way.about)) - Number(Boolean(b.way.about)) || rank(a) - rank(b));
+  // "Open the site" and nothing more helps nobody who has another way
+  const bare = (way: Way) => stops(way) && way.frames.length < 3;
+  const useful = found.filter((x) => !bare(x.way));
+  const ways = (useful.length ? useful : found).map((x) => x.way);
   if (!ways.length && best) ways.push(routeWay(best));
   // "Not published" helps nobody who has a way in front of them
   return { ways, rest: ways.length ? rest.filter((row) => !unsaid(row.value)) : rest };
@@ -411,10 +519,14 @@ export function journeys(f: CompanyFile): Journey[] {
     const rows = (id: StageId) => task.specs.filter((row) => stageOf(row) === id);
     const make = requestWays(rows('do'), task, f, best);
     const step = (stage: StageId, part: Partial<Step>): Step => ({ stage, title: TITLE[stage], items: [], ways: [], facts: [], ask: 'next', ...part });
-    const wait = rows('wait').filter((row) => !unsaid(row.value));
+    // Nobody waits for an answer to a request they could not finish: how long it takes is then a rule, and No leads to a person.
+    const stuck = make.ways.length > 0 && make.ways.every(stops);
+    const times = rows('wait').filter((row) => !unsaid(row.value));
+    const wait = stuck ? [] : times;
+    const rules = [...rows('rules'), ...(stuck ? times : [])];
     const steps: Step[] = [
       step('ready', { items: ['Your account or order number', 'The dates', 'A pen and paper', ...rows('ready').map((row) => answer(row.value))] }),
-      ...(rows('rules').length ? [step('rules', { facts: facts(rows('rules')) })] : []),
+      ...(rules.length ? [step('rules', { facts: facts(rules) })] : []),
       step('do', { title: task.label, ways: make.ways, facts: facts(make.rest), ask: wait.length ? 'next' : 'worked' }),
       ...(wait.length ? [step('wait', {
         ways: [{ name: 'Wait', about: null, action: null, hours: null, frames: [{ scene: 'save', text: 'Keep your proof in a safe place' }, { scene: 'calendar', text: 'Mark the last day on your calendar' }] }],
@@ -422,7 +534,7 @@ export function journeys(f: CompanyFile): Journey[] {
       })] : []),
       step('more', { ways: [...(best ? [{ ...routeWay(best), name: 'Talk to a person' }] : []), office], facts: facts(rows('more')), ask: 'worked' }),
     ];
-    return { id: `guide-${slugify(task.label)}`, title: task.label, scene: SCENE[task.task], method: task.path, sources: task.sources, steps };
+    return { id: `guide-${slugify(task.label)}`, title: task.label, scene: SCENE[task.task], method: task.path, sources: [...new Set([...task.sources, ...task.paths.flatMap((path) => path.sources)])], steps };
   });
   return contact.steps.length ? [contact, ...requests] : requests;
 }

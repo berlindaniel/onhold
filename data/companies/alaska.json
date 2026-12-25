@@ -254,6 +254,25 @@
           "value": "20 business days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.alaskaair.com/feedback/general-comments",
+          "steps": [
+            {"do": "choose", "what": "Whether you want a response"},
+            {"do": "enter", "what": "Your first and last name"},
+            {"do": "enter", "what": "Your phone number and email address"},
+            {"do": "enter", "what": "Your confirmation code and flight number"},
+            {"do": "choose", "label": "Refund"},
+            {"do": "enter", "what": "Why you are asking for a refund"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s3"
       ]
@@ -280,6 +299,21 @@
         {
           "label": "App: same-day switch",
           "value": "Earlier or later flight"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.alaskaair.com/booking/reservation-lookup",
+          "steps": [
+            {"do": "enter", "what": "The last name of the passenger"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Continue"}
+          ],
+          "complete": false,
+          "sources": [
+            "s9"
+          ]
         }
       ],
       "sources": [
@@ -309,6 +343,21 @@
         {
           "label": "Window: use of nonrefundable value",
           "value": "1 year from original ticket issue date"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.alaskaair.com/booking/reservation-lookup",
+          "steps": [
+            {"do": "enter", "what": "The last name of the passenger"},
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Continue"}
+          ],
+          "complete": false,
+          "sources": [
+            "s9"
+          ]
         }
       ],
       "sources": [
@@ -341,6 +390,27 @@
           "value": "21 days from return of the bag"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.alaskaair.com/feedback/baggage",
+          "steps": [
+            {"do": "choose", "what": "What happened to your bag"},
+            {"do": "enter", "what": "Your first and last name"},
+            {"do": "enter", "what": "Your phone number and email address"},
+            {"do": "enter", "what": "Your mailing address"},
+            {"do": "enter", "what": "Your confirmation code and flight number"},
+            {"do": "choose", "what": "Whether you filed a claim at the airport"},
+            {"do": "enter", "what": "Your bag tag number"},
+            {"do": "enter", "what": "What happened to your bag in your own words"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s3"
       ]
@@ -363,6 +433,25 @@
         {
           "label": "Mail",
           "value": "P.O. Box 68900 Seattle WA 98168"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.alaskaair.com/feedback/general-comments",
+          "steps": [
+            {"do": "choose", "what": "Whether you want a response"},
+            {"do": "enter", "what": "Your first and last name"},
+            {"do": "enter", "what": "Your phone number and email address"},
+            {"do": "enter", "what": "Your confirmation code and flight number"},
+            {"do": "choose", "label": "Complaint"},
+            {"do": "enter", "what": "What went wrong"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [
@@ -447,6 +536,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Alaska Airlines | Contact Us",
+      "url": "https://www.alaskaair.com/feedback/general-comments",
+      "publisher": "Alaska Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s9": {
+      "title": "View, Change, Cancel Reservation - Alaska Airlines",
+      "url": "https://www.alaskaair.com/booking/reservation-lookup",
+      "publisher": "Alaska Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s10": {
+      "title": "Alaska Airlines | Contact Us",
+      "url": "https://www.alaskaair.com/feedback/baggage",
+      "publisher": "Alaska Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }
