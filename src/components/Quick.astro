@@ -1,8 +1,8 @@
 ---
 /**
- * Call, Chat, Guides and File report at the top of a company page. The first three open a menu of what the company
- * offers. The main number stays one tap away: its menu has a button of its own. File report opens the form with the
- * company selected.
+ * File a report, Call, Chat and Guides at the top of a company page. The report comes first and is the one yellow
+ * button; it opens the form with the company selected. The other three open a menu of what the company offers.
+ * The main number stays one tap away: its menu has a button of its own.
  */
 import type { CompanyFile } from '../../pipeline/schema.ts';
 import Glyph from './Glyph.astro';
@@ -27,13 +27,17 @@ const direct = lines.find((p) => p.primary && !p.area) ?? null;
 const chats = chatOptions(f);
 const ready = prompts(f);
 ---
-<nav class="quick" aria-label="Contact, guides and report" data-quick>
+<nav class="quick" aria-label="Report, contact and guides" data-quick>
+  <div class="quick__item quick__item--report">
+    <a class="btn btn--call" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>
+  </div>
+
   {lines.length > 0 && (
     <div class="quick__item quick__item--call">
-      {direct && <a class="btn btn--call" href={`tel:${direct.number}`}><Icon name="phone" /> <span class="visually-hidden">Call </span>{direct.display}</a>}
+      {direct && <a class="btn btn--quiet" href={`tel:${direct.number}`}><Icon name="phone" /> <span class="visually-hidden">Call </span>{direct.display}</a>}
       {(lines.length > 1 || !direct) && (
         <details class="menu" name="quick">
-          <summary class="btn btn--call" aria-label="All phone numbers">{!direct && <><Icon name="phone" /> Phone</>} <span class="menu__sign"><Icon name="down" /></span></summary>
+          <summary class="btn btn--quiet" aria-label="All phone numbers">{!direct && <><Icon name="phone" /> Phone</>} <span class="menu__sign"><Icon name="down" /></span></summary>
           <div class="menu-panel menu__panel">
             <p class="menu__title">Phone</p>
             <ul class="menu-rows">
@@ -91,10 +95,6 @@ const ready = prompts(f);
         </ul>
       </div>
     </details>
-  </div>
-
-  <div class="quick__item">
-    <a class="btn btn--quiet" href={`${href('/report/')}?company=${f.slug}`}>File report</a>
   </div>
 </nav>
 
@@ -164,18 +164,22 @@ const ready = prompts(f);
   .quick__item {
     position: relative;
     display: flex;
-    gap: 2px;
+  }
+  .quick .btn:not(.btn--small) {
+    white-space: nowrap;
   }
   .quick__item--call > .btn:not(:last-child) {
     padding-right: 20px;
     border-radius: var(--r-pill) 6px 6px var(--r-pill);
   }
   .quick__item--call .menu > .btn {
+    margin-left: -1.5px;  /* one line between the two halves */
     padding: 0 18px 0 14px;
     border-radius: 6px var(--r-pill) var(--r-pill) 6px;
   }
   /* no number to dial directly: the menu is the whole button */
   .quick__item--call .menu:only-child > .btn {
+    margin-left: 0;
     padding: 0 26px;
     border-radius: var(--r-control);
   }
@@ -188,9 +192,6 @@ const ready = prompts(f);
   .menu[open] > .btn--quiet {
     background: var(--ink);
     color: var(--paper-0);
-  }
-  .menu[open] > .btn--call {
-    background: var(--person-hover);
   }
   .menu__sign {
     display: inline-flex;
@@ -253,7 +254,7 @@ const ready = prompts(f);
     }
     .quick__item {
       position: static;
-      flex: 1 1 0;
+      flex: 1 1 auto;
     }
     .quick__item > .btn,
     .quick__item > .menu:only-child,
@@ -267,15 +268,27 @@ const ready = prompts(f);
       width: auto;
     }
   }
-  @media (max-width: 720px) {
-    .menu__panel--wide {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  /* two rows of two */
+  @media (max-width: 900px) {
     .quick {
       flex-wrap: wrap;
     }
+    .quick__item {
+      flex-basis: calc(50% - 6px);
+    }
+  }
+  @media (max-width: 760px) {
+    .menu__panel--wide {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .quick__item--report,
     .quick__item--call {
       flex-basis: 100%;
+    }
+  }
+  @media (max-width: 360px) {
+    .quick__item > .menu:only-child > .btn {
+      padding-inline: 14px;
     }
   }
   @media (max-width: 640px) {

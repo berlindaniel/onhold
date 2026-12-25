@@ -1,0 +1,74 @@
+---
+/**
+ * The drawings of the guides: 120 by 96, one ink line, white fill. Exactly one part is yellow: the thing to touch,
+ * or the person or thing that helps. The words beside a drawing say the same, so it is hidden from screen readers.
+ */
+import type { SceneName } from '../lib/plain.ts';
+interface Props {
+  name: SceneName;
+  /** the character on the yellow key of the keypad */
+  char?: string;
+}
+const { name, char = '0' } = Astro.props;
+
+const HANDSET = 'M6.600 3.500h2.700l1.500 4.200-2 1.500a12 12 0 0 0 6 6l1.500-2 4.200 1.500v2.700a2 2 0 0 1-2.200 2A17 17 0 0 1 4.600 5.700a2 2 0 0 1 2-2.200Z';
+const CURSOR = (x: number, y: number) => `<path d="M${x} ${y}l5 25 6.500-8 10-1.500Z"/>`;
+const PERSON = (x: number, y: number, fill = '') => `<path class="${fill}" d="M${x - 21} ${y + 42}c0-14 9-22 21-22s21 8 21 22Z"/><circle class="${fill}" cx="${x}" cy="${y}" r="13"/>`;
+const PHONE = '<rect x="37" y="5" width="46" height="86" rx="10"/>';
+const WINDOW = '<rect x="12" y="13" width="96" height="70" rx="10"/><path class="n" d="M12 32h96"/><path class="n" d="M23 22.500h.1M33 22.500h.1"/>';
+const PAGE = (x: number) => `<rect x="${x}" y="9" width="52" height="74" rx="8"/><path class="n" d="M${x + 13} 27h26M${x + 13} 41h26M${x + 13} 55h14"/>`;
+const TICK = (x: number, y: number) => `<path class="n" d="m${x - 7} ${y}l5 5.500 9-10.500"/>`;
+
+const SCENES: Record<SceneName, string> = {
+  call: `${PHONE}<path class="n" d="M49 24h22M54 35h12"/><circle class="y" cx="60" cy="64" r="16"/><path class="thin" transform="translate(48.600 52.300) scale(.94)" d="${HANDSET}"/>`,
+  key: `<rect x="30" y="4" width="60" height="88" rx="11"/><path class="dots" d="M45 19h.1M60 19h.1M75 19h.1M45 35h.1M60 35h.1M75 35h.1M45 51h.1M60 51h.1M75 51h.1"/><circle class="y" cx="60" cy="72" r="14"/><text x="60" y="79.500" text-anchor="middle">${char}</text>`,
+  say: `${PERSON(33, 42)}<path class="y" d="M66 10h32a10 10 0 0 1 10 10v18a10 10 0 0 1-10 10H74L60 58l2-13a10 10 0 0 1-6-9V20a10 10 0 0 1 10-10Z"/><path class="n" d="M69 23h26M69 35h16"/>`,
+  type: `<rect x="12" y="8" width="96" height="80" rx="12"/><path class="n" d="M26 24h26M26 34h16"/><path class="y" d="M60 40h28a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H60a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8Z"/><path class="n" d="M62 52h22M26 76h.1M34 72v8"/>`,
+  open: `<rect x="12" y="13" width="96" height="70" rx="10"/><path class="n" d="M12 39h96"/><rect class="y" x="24" y="20" width="72" height="13" rx="6.500"/><path class="n" d="M26 53h42M26 67h28"/>`,
+  tap: `${WINDOW}<path class="n" d="M26 44h38M26 73h24"/><rect class="y" x="24" y="50" width="62" height="15" rx="7.500"/>${CURSOR(74, 57)}`,
+  app: `${PHONE}<rect x="46" y="18" width="11" height="11" rx="3"/><rect x="63" y="18" width="11" height="11" rx="3"/><rect class="y" x="46" y="38" width="28" height="28" rx="8"/><path class="n" d="M54 80h12"/>`,
+  person: `<path class="y" d="M26 90c0-19 14-29 34-29s34 10 34 29Z"/><circle class="y" cx="60" cy="36" r="19"/><path class="n" d="M37 37v-3a23 23 0 0 1 46 0v3M83 47c0 8-7 12-16 12"/><rect x="31" y="33" width="11" height="17" rx="5.500"/><rect x="78" y="33" width="11" height="17" rx="5.500"/><path class="n" d="M53 41c3 5 11 5 14 0"/>`,
+  ring: `<rect x="41" y="10" width="38" height="76" rx="10"/><circle class="y" cx="60" cy="46" r="12"/><path class="n" d="M54 76h12M28 34c-5 8-5 17 0 25M15 26c-9 13-9 28 0 41M92 34c5 8 5 17 0 25M105 26c9 13 9 28 0 41"/>`,
+  list: `<rect x="28" y="14" width="64" height="76" rx="10"/><rect class="y" x="45" y="6" width="30" height="17" rx="7"/>${TICK(46, 42)}${TICK(46, 60)}<path class="n" d="M62 41h18M62 59h18M41 77h.1M62 77h18"/>`,
+  write: `<rect x="16" y="9" width="62" height="78" rx="9"/><path class="n" d="M30 28h34M30 42h34M30 56h18"/><path class="y" d="m54 76 5-17 34-34a8 8 0 0 1 12 12L71 71Z"/><path class="n" d="m86 32 12 12"/>`,
+  save: `<path d="M35 46V14a7 7 0 0 1 7-7h36a7 7 0 0 1 7 7v32"/><path class="n" d="M48 21h24M48 33h24"/><path class="y" d="M16 46a7 7 0 0 1 7-7h22l9 10h43a7 7 0 0 1 7 7v26a7 7 0 0 1-7 7H23a7 7 0 0 1-7-7Z"/>`,
+  calendar: `<rect x="16" y="16" width="88" height="72" rx="11"/><path class="n" d="M16 37h88M38 9v14M82 9v14"/><path class="dots" d="M35 52h.1M52 52h.1M69 52h.1M86 52h.1M35 71h.1M52 71h.1"/><circle class="y" cx="78" cy="69" r="12"/>`,
+  clock: `<circle cx="60" cy="48" r="40"/><path class="y" d="M60 48V21a27 27 0 0 1 23.400 40.500Z"/><path class="n" d="M60 12v3M60 81v3M24 48h3M93 48h3"/>`,
+  mail: `<rect x="12" y="20" width="96" height="62" rx="10"/><path class="y" d="M15 25c2-3 4-5 9-5h72c5 0 7 2 9 5L66 55c-4 3-8 3-12 0Z"/>`,
+  store: `<path d="M23 44v38a6 6 0 0 0 6 6h62a6 6 0 0 0 6-6V44"/><rect x="66" y="57" width="17" height="31" rx="3"/><rect x="36" y="57" width="20" height="16" rx="3"/><path class="y" d="M25 11h70l12 27a11 11 0 0 1-22 3 12 12 0 0 1-25 0 12 12 0 0 1-25 0 11 11 0 0 1-22-3Z"/>`,
+  office: `<path d="M27 43v30M49 43v30M71 43v30M93 43v30"/><rect x="13" y="74" width="94" height="14" rx="5"/><path class="y" d="M56 9a9 9 0 0 1 8 0l41 21c5 3 3 12-3 12H18c-6 0-8-9-3-12Z"/>`,
+  money: `<rect x="10" y="22" width="100" height="54" rx="10"/><path class="dots" d="M25 49h.1M95 49h.1"/><circle class="y" cx="60" cy="49" r="18"/><path class="n" d="M67 42c-3-4-14-4-14 2 0 7 14 4 14 11 0 6-11 6-14 2M60 36v26"/>`,
+  cancel: `${PAGE(28)}<circle class="y" cx="82" cy="69" r="19"/><path class="n" d="m75 62 14 14M89 62 75 76"/>`,
+  change: `<rect x="10" y="37" width="40" height="50" rx="9"/><rect class="y" x="70" y="37" width="40" height="50" rx="9"/><path class="n" d="M22 53h16M22 67h16M82 53h16M82 67h16M30 25C40 6 76 6 88 24M90 11v14H76"/>`,
+  receipt: `<path d="M24 16a8 8 0 0 1 8-8h38a8 8 0 0 1 8 8v70l-9-6-9 6-9-6-9 6-9-6-9 6Z"/><path class="n" d="M37 26h28M37 40h16"/><circle class="y" cx="86" cy="55" r="20"/><path class="n" d="M80 51c0-8 12-8 12 0 0 5-6 5-6 10M86 67v.1"/>`,
+  megaphone: `<path d="M31 60v18a8 8 0 0 0 16 0V63"/><path class="y" d="M23 33h20L79 13v66L43 60H23a9 9 0 0 1-9-9v-9a9 9 0 0 1 9-9Z"/><path class="n" d="M92 34c6 7 6 18 0 25M103 24c12 14 12 32 0 46"/>`,
+  lock: `<path class="n" d="M40 44V30a20 20 0 0 1 40 0v14"/><rect class="y" x="26" y="43" width="68" height="46" rx="11"/><path class="n" d="M60 61v10"/>`,
+  done: `<circle class="y" cx="60" cy="50" r="30"/><path class="n" d="m47 51 9 10 18-21M60 4v7M23 17l5 5M97 17l-5 5M9 50h7M104 50h7"/>`,
+  check: `${PAGE(28)}<circle class="y" cx="82" cy="69" r="19"/>${TICK(81, 69)}`,
+  stop: `<path class="y" d="M44 9h32l27 27v24L76 87H44L17 60V36Z"/><path class="n" d="M40 48h40"/>`,
+  info: `<path d="M26 9h68a14 14 0 0 1 14 14v34a14 14 0 0 1-14 14H58L39 88V71H26a14 14 0 0 1-14-14V23A14 14 0 0 1 26 9Z"/><circle class="y" cx="60" cy="40" r="19"/><path class="n" d="M60 39v10M60 30v.1"/>`,
+  search: `<path class="n" d="M12 22h28M12 44h20M12 66h28M12 84h52"/><circle class="y" cx="69" cy="40" r="25"/><path class="n" d="m88 59 19 21"/>`,
+  rate: `${PHONE}<path class="n" d="M50 20h20M50 79h20"/><path class="y" d="m60 30 6 12.500 13.500 1.900-9.800 9.500 2.400 13.600L60 61l-12.100 6.500 2.400-13.600-9.800-9.500L54 42.500Z"/>`,
+};
+---
+<svg class="scene" viewBox="0 0 120 96" aria-hidden="true" set:html={SCENES[name]} />
+
+<style is:global>
+  .scene {
+    width: 100%;
+    fill: var(--paper-0);
+    stroke: var(--ink);
+    stroke-width: 3.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .scene .y { fill: var(--person); }
+  .scene .n { fill: none; }
+  .scene .dots { fill: none; stroke-width: 7; }
+  .scene .thin { fill: none; stroke-width: 2.8; }
+  .scene text {
+    fill: var(--ink);
+    stroke: none;
+    font: 800 21px var(--sans);
+  }
+</style>

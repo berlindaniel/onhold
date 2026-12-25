@@ -181,7 +181,7 @@ const peers: Bar[] = cfpb
       <section id="ratings" aria-labelledby="ratings-title">
         <div class="sectionhead">
           <h2 id="ratings-title">Customer reports {sample && <span class="sample">Sample</span>}</h2>
-          <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="plus" /> Report form</a>
+          <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>
         </div>
         {stats ? (
           <div class:list={['reports', 'fence', !sample && 'fence--cited']}>
@@ -577,6 +577,12 @@ const peers: Bar[] = cfpb
       flex-wrap: wrap;
     }
   }
+  /* the longest single word, UnitedHealthcare, on the narrowest phone */
+  @media (max-width: 360px) {
+    .company h1 {
+      font-size: 1.75rem;
+    }
+  }
   @media (max-width: 960px) {
     .trio--bars {
       grid-template-columns: minmax(0, 1fr);
@@ -620,6 +626,12 @@ const peers: Bar[] = cfpb
     }
     .trio__note {
       display: none;
+    }
+  }
+  /* the longest label, Availability Score, wraps beside its figure */
+  @media (max-width: 360px) {
+    .trio:not(.trio--bars) .trio__cell:first-child .trio__label {
+      max-width: 6.5em;
     }
   }
   /* six short values stay a table: two lines of three */

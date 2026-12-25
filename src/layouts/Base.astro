@@ -8,11 +8,14 @@ import { INDUSTRIES, REPO_URL, companies, formatDate, href } from '../lib/data.t
 interface Props {
   title: string;
   description: string;
-  current?: 'companies' | 'method' | 'report';
+  /** the tab this page belongs to; the list of companies has none, the wordmark leads there */
+  current?: 'how' | 'report' | 'help';
+  /** the list of companies has a search field of its own */
+  search?: boolean;
   /** id of the element that must be parsed before the first paint, so motion between pages has something to land on */
   landing?: string;
 }
-const { title, description, current, landing } = Astro.props;
+const { title, description, current, search = true, landing } = Astro.props;
 const all = companies();
 const latestCheck = all.map((c) => c.facts.checkedAt).sort().at(-1);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -45,11 +48,11 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
           Onhold
         </a>
         <nav class="nav" aria-label="Main">
-          <a href={href('/')} aria-current={current === 'companies' ? 'page' : undefined}>Companies</a>
-          <a href={href('/method/')} aria-current={current === 'method' ? 'page' : undefined}>Our Methods</a>
-          <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>Report form</a>
+          <a href={href('/how/')} aria-current={current === 'how' ? 'page' : undefined}>How to use<span class="nav__more"> Onhold</span></a>
+          <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>File a report</a>
+          <a href={href('/help/')} aria-current={current === 'help' ? 'page' : undefined}>Help center</a>
         </nav>
-        {current !== 'companies' && (
+        {search && (
           <form class="jump topbar__action" role="search" data-jump>
             <label class="visually-hidden" for="jump-input">Company name</label>
             <span class="jump__icon"><Icon name="search" /></span>
@@ -81,9 +84,11 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
           {latestCheck && <div><dt>Data checked</dt><dd>{formatDate(latestCheck)}</dd></div>}
         </dl>
         <ul class="footer__links">
+          <li><a href={href('/')}>Companies</a></li>
           <li><a href={href('/method/')}>Our Methods</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
           <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Data correction</a></li>
+          <li><a href={`${REPO_URL}/issues/new?template=add-company.yml`}>Company request</a></li>
           <li><a href={REPO_URL}>Source data</a></li>
         </ul>
       </div>
