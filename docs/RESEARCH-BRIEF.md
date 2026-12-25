@@ -58,7 +58,8 @@ plausibly need: fraud or lost card, baggage, refunds, accessibility (TTY or rela
 For each: the number in E.164 (`+1...`) and as displayed, hours with timezone, and what it handles.
 
 Numbers that differ by state or region: add every one as a line of its own, past the limit of four if needed, with the area in
-its `label`. On the `primary` line also set `area` (`California`). The page then opens the list of lines instead of offering a
+its `label`. On the `primary` line also set `area` (`California`), which the page prints as "Serves". Do the same when
+the main line is only for some plans (`Plans through work`). The page then opens the list of lines instead of offering a
 direct call that would reach the wrong region. The page never prints `frontDoorNote`, so nothing a caller must know belongs only
 there. If the company's own pages could not be read and only lines for single plans or regions are known, leave every line
 `primary: false` and say so in `coverageNote`.

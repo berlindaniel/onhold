@@ -14,10 +14,34 @@
     "cfpbCompany": null,
     "dotCarrier": null
   },
-  "summary": "Netflix offers calls and chat from the Help section of its mobile app, for members and non-members. The Help Center pages read print no phone number; the contact page asks what the problem is first. Cancelling is done online, and Netflix's terms say payments are nonrefundable.",
-  "coverageNote": "Netflix's main site does not allow automated readers, so this page rests on its Help Center. A phone number may be published on pages we could not read.",
+  "summary": "Netflix offers calls and chat from the Help section of its mobile app, for members and non-members. Its sign-in help page also lists a toll-free number, without hours. The contact page asks what the problem is first. Cancelling is done online, and Netflix's terms say payments are nonrefundable.",
+  "coverageNote": null,
   "checkedAt": "2026-12-24",
-  "phones": [],
+  "phones": [
+    {
+      "id": "main",
+      "label": "Customer service",
+      "number": "+18445697700",
+      "display": "1-844-569-7700",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Account help",
+        "Billing"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
   "chat": {
     "available": true,
     "name": null,
@@ -266,6 +290,13 @@
       "url": "https://theacsi.com/industries/ai-and-digital-entertainment/video-streaming-service/",
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "What is the phone number for Netflix? (quotes the \"Questions? Call\" line on Netflix's sign-in help page)",
+      "url": "https://techdows.com/what-is-the-phone-number-for-netflix-current-us-number-and-safe-contact-options.html",
+      "publisher": "Techdows",
+      "kind": "press",
       "checkedAt": "2026-12-24"
     }
   }
