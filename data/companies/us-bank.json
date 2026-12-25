@@ -318,6 +318,53 @@
           "value": "Phone only"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://onlinebanking.usbank.com/auth/login/",
+          "steps": [
+            {"do": "choose", "what": "The account the charge was made to"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "tap", "label": "Dispute this transaction"},
+            {"do": "enter", "what": "Your answers about the reason for the dispute"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "phone",
+          "about": "Debit card",
+          "steps": [
+            {"do": "call", "label": "800-872-2657"},
+            {"do": "choose", "what": "The account with the transaction"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "say", "label": "start a dispute case"}
+          ],
+          "ends": "A link by email or text message to finish your claim",
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "phone",
+          "about": "Credit card",
+          "steps": [
+            {"do": "call", "label": "800-285-8585"},
+            {"do": "choose", "what": "The account with the transaction"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "say", "label": "start a dispute case"}
+          ],
+          "ends": "A link by email or text message to finish your claim",
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        }
+      ],
       "sources": [
         "s3",
         "s9",
@@ -396,6 +443,21 @@
           "value": "888-287-7817"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The notification about Overdraft Fee Forgiven"},
+            {"do": "enter", "what": "A deposit of the amount shown before the deadline"}
+          ],
+          "ends": "An email that the fee was waived",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": [
         "s11",
         "s12",
@@ -405,13 +467,21 @@
     {
       "task": "complaint",
       "label": "File a complaint",
-      "path": "unknown",
-      "url": "https://www.consumerfinance.gov/complaint/",
-      "note": "U.S. Bank's customer service pages reviewed list phone, chat and branch contacts but do not describe a separate complaint process. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "path": "contact",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0249784.html",
+      "note": "U.S. Bank takes concerns about a product or service at any branch or by phone. The number is 800-872-2657 for checking, savings, loan and lease accounts, 800-365-7772 for mortgages and the number on the back of the card for credit cards. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
       "specs": [
         {
-          "label": "Bank process",
-          "value": "Not published"
+          "label": "Phone",
+          "value": "800-872-2657"
+        },
+        {
+          "label": "Phone for mortgages",
+          "value": "800-365-7772"
+        },
+        {
+          "label": "In person",
+          "value": "Any U.S. Bank branch"
         },
         {
           "label": "CFPB complaint",
@@ -422,7 +492,27 @@
           "value": "15 days (most companies)"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": [
+        "s20",
         "s1",
         "s17"
       ]
@@ -586,6 +676,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s20": {
+      "title": "How do I report a concern with a U.S. Bank product or service?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0249784.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

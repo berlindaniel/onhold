@@ -191,6 +191,71 @@
           "value": "Contact support after 10 business days"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Missing or wrong item",
+          "steps": [
+            {"do": "tap", "label": "Orders"},
+            {"do": "choose", "what": "The order with the problem"},
+            {"do": "tap", "label": "Help"},
+            {"do": "tap", "label": "Missing or incorrect items", "where": "Under Order Issues"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Missing or wrong item",
+          "url": "https://www.doordash.com/",
+          "steps": [
+            {"do": "choose", "what": "The button with three lines", "where": "Top left corner"},
+            {"do": "tap", "label": "Orders"},
+            {"do": "choose", "what": "The order with the problem"},
+            {"do": "tap", "label": "Help", "where": "Right side"},
+            {"do": "choose", "what": "“Missing items” or “Items made incorrectly”", "where": "Under Order Issues"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Order never arrived",
+          "steps": [
+            {"do": "tap", "label": "Orders"},
+            {"do": "choose", "what": "The order that did not arrive"},
+            {"do": "tap", "label": "Help"},
+            {"do": "tap", "label": "Order never arrived", "where": "Under Delivery Issues"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Order never arrived",
+          "url": "https://www.doordash.com/",
+          "steps": [
+            {"do": "tap", "label": "Orders"},
+            {"do": "choose", "what": "The order that did not arrive"},
+            {"do": "tap", "label": "Help"},
+            {"do": "tap", "label": "Order never arrived", "where": "Under Delivery issues"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        }
+      ],
       "sources": [
         "s7",
         "s9",
@@ -225,6 +290,38 @@
           "value": "Live agent if self-help does not cover the problem"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Orders"},
+            {"do": "choose", "what": "The order you want to cancel"},
+            {"do": "tap", "label": "Help", "where": "Top right corner"},
+            {"do": "tap", "label": "Cancel Order", "where": "Under the Help Menu"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "web",
+          "url": "https://www.doordash.com/",
+          "steps": [
+            {"do": "tap", "label": "Order", "where": "Bottom left corner"},
+            {"do": "tap", "label": "Orders"},
+            {"do": "choose", "what": "The live order you want to cancel"},
+            {"do": "tap", "label": "Help", "where": "Right side"},
+            {"do": "tap", "label": "Cancel Order"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6"
       ]
@@ -253,6 +350,26 @@
           "value": "Confirmation by email"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.doordash.com/",
+          "steps": [
+            {"do": "open", "what": "The DoorDash app or doordash.com"},
+            {"do": "choose", "what": "Your account icon"},
+            {"do": "tap", "label": "Manage DashPass"},
+            {"do": "tap", "label": "Cancel Membership"},
+            {"do": "choose", "what": "Your reason for cancelling"},
+            {"do": "tap", "label": "Select reason"},
+            {"do": "tap", "label": "Cancel DashPass"}
+          ],
+          "ends": "A message that your membership has been cancelled",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": [
         "s11"
       ]
@@ -275,6 +392,19 @@
         {
           "label": "Card charge",
           "value": "Report to your bank"
+        }
+      ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://help.doordash.com/en-us/consumers/article/how-does-doordash-keep-my-account-protected",
+          "steps": [
+            {"do": "tap", "label": "Chat with Us in the DoorDash App"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
         }
       ],
       "sources": [
@@ -301,6 +431,35 @@
         {
           "label": "Escalation",
           "value": "Informal.Resolution@doordash.com"
+        }
+      ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://help.doordash.com/en-us/consumers",
+          "steps": [
+            {"do": "tap", "label": "Chat with Us in the DoorDash App"}
+          ],
+          "complete": false,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "email",
+          "about": "Legal claim by email",
+          "url": "mailto:Informal.Resolution@doordash.com",
+          "steps": [
+            {"do": "enter", "what": "Your name"},
+            {"do": "enter", "what": "The phone number on your DoorDash account"},
+            {"do": "enter", "what": "The email address on your DoorDash account"},
+            {"do": "enter", "what": "A description of your claim"}
+          ],
+          "ends": "A conference within 60 days of your notice",
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [
@@ -420,6 +579,13 @@
       "publisher": "Yahoo Finance",
       "kind": "press",
       "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Customer Support | DoorDash Help Center",
+      "url": "https://help.doordash.com/en-us/consumers",
+      "publisher": "DoorDash",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

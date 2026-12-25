@@ -170,6 +170,21 @@
         { "label": "Web: after the move", "value": "Capital One website or app" },
         { "label": "Phone: questions", "value": "800-347-2683" }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "If you already have a Capital One login",
+          "url": "https://www.capitalone.com/",
+          "steps": [
+            {"do": "sign_in", "what": "Your Capital One username and password"},
+            {"do": "choose", "what": "The message to link your Discover account"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": ["s1", "s6"]
     },
     {
@@ -184,6 +199,23 @@
         { "label": "Phone", "value": "800-347-2683" },
         { "label": "Web: moved accounts", "value": "Capital One transaction list then Report a problem" },
         { "label": "Response time: moved accounts", "value": "Up to 90 days" }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Account already moved to Capital One",
+          "url": "https://verified.capitalone.com/auth/signin?Product=Card&Action=Transactions",
+          "steps": [
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "choose", "what": "The option to report a problem"},
+            {"do": "enter", "what": "Your answers about the charge"}
+          ],
+          "ends": "A confirmation by email or by mail",
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
       ],
       "sources": ["s7", "s1", "s8"]
     },
@@ -211,6 +243,25 @@
         { "label": "Phone: moved card accounts", "value": "844-348-8660" },
         { "label": "Escalation: CFPB complaint", "value": "Online or 855-411-2372" },
         { "label": "CFPB response time", "value": "15 days (most companies)" }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
       ],
       "sources": ["s2", "s10"]
     }

@@ -301,6 +301,51 @@
           "value": "Next business day"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Starting service",
+          "url": "https://www.fpl.com/landing/service-order.html",
+          "steps": [
+            {"do": "tap", "label": "Start Service Under a Personal Name"},
+            {"do": "enter", "what": "Your service address"},
+            {"do": "enter", "what": "Your Social Security or driver license number"},
+            {"do": "choose", "what": "The day you want service to start"}
+          ],
+          "ends": "The time your service will start",
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service",
+          "url": "https://www.fpl.com/landing/service-order.html",
+          "steps": [
+            {"do": "tap", "label": "Stop Service Now"},
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The day you want service to stop"},
+            {"do": "enter", "what": "The address for your last bill"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving",
+          "url": "https://www.fpl.com/account/moving/existing-customer.html",
+          "steps": [
+            {"do": "tap", "label": "Relocate or Stop"}
+          ],
+          "complete": false,
+          "sources": [
+            "s15"
+          ]
+        }
+      ],
       "sources": [
         "s7"
       ]
@@ -358,6 +403,20 @@
           "value": "Immediate online confirmation"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.fpl.com/account/bill/payment-extension.html",
+          "steps": [
+            {"do": "tap", "label": "REQUEST EXTENSION"}
+          ],
+          "ends": "An online confirmation right away",
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s10"
       ]
@@ -394,6 +453,28 @@
           "value": "Appeal to a claims agent or small claims court"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://assureclaimsprd-florida-power.dxc-ins.com/Shell/Webform/Pagebuilder.aspx",
+          "steps": [
+            {"do": "choose", "what": "Whether the weather caused the loss"},
+            {"do": "choose", "what": "Residential or business"},
+            {"do": "enter", "what": "Your name and phone and account number"},
+            {"do": "enter", "what": "When and where it happened"},
+            {"do": "choose", "what": "Property loss or food loss or both"},
+            {"do": "enter", "what": "What happened"},
+            {"do": "enter", "what": "What you lost"},
+            {"do": "enter", "what": "Receipts or photos or estimates"},
+            {"do": "enter", "what": "Your signature"},
+            {"do": "tap", "label": "OK"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": [
         "s5"
       ]
@@ -416,6 +497,26 @@
         {
           "label": "Phone",
           "value": "800-342-3552 (Mon to Fri 8 a.m. to 5 p.m. ET)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.floridapsc.com/consumer-complaint-form",
+          "steps": [
+            {"do": "choose", "what": "Electric as the industry"},
+            {"do": "choose", "what": "The type of complaint"},
+            {"do": "choose", "what": "Your county"},
+            {"do": "choose", "what": "Florida Power & Light as the company"},
+            {"do": "enter", "what": "Your name and address and phone and email"},
+            {"do": "enter", "what": "The name and address on your electric account"},
+            {"do": "enter", "what": "What happened"},
+            {"do": "tap", "label": "SUBMIT MY COMPLAINT"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
         }
       ],
       "sources": [
@@ -532,6 +633,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "FPL Region | Moving | Existing Customer",
+      "url": "https://www.fpl.com/account/moving/existing-customer.html",
+      "publisher": "Florida Power & Light (FPL)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "Claim Form",
+      "url": "https://assureclaimsprd-florida-power.dxc-ins.com/Shell/Webform/Pagebuilder.aspx",
+      "publisher": "Florida Power & Light (FPL)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

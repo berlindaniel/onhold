@@ -232,6 +232,53 @@
           "value": "Points returned if cancelled in time"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Marriott Bonvoy members",
+          "url": "https://www.marriott.com/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "My Trips", "where": "Top of the page"},
+            {"do": "choose", "what": "The reservation you want to cancel"},
+            {"do": "tap", "label": "View/Modify"},
+            {"do": "tap", "label": "Cancel Reservation"},
+            {"do": "tap", "label": "Submit Changes"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Without an account",
+          "url": "https://www.marriott.com/",
+          "steps": [
+            {"do": "tap", "label": "Trips", "where": "Top right of the screen"},
+            {"do": "enter", "what": "Your confirmation number and name and check-in date"},
+            {"do": "tap", "label": "Find Reservation"},
+            {"do": "tap", "label": "Cancel"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Trips", "where": "Bottom of the screen"},
+            {"do": "choose", "what": "The reservation you want to cancel"},
+            {"do": "tap", "label": "Cancel Reservation"},
+            {"do": "choose", "what": "To confirm when the app asks"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s12",
         "s9"
@@ -255,6 +302,55 @@
         {
           "label": "Cost",
           "value": "Daily rate may change"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Marriott Bonvoy members",
+          "url": "https://www.marriott.com/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "My Trips", "where": "Top of the page"},
+            {"do": "choose", "what": "The reservation you want to change"},
+            {"do": "tap", "label": "View/Modify"},
+            {"do": "tap", "label": "Modify Reservation"},
+            {"do": "choose", "what": "Your new stay details"},
+            {"do": "tap", "label": "Submit Changes"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Without an account",
+          "url": "https://www.marriott.com/",
+          "steps": [
+            {"do": "tap", "label": "Trips", "where": "Top right of the screen"},
+            {"do": "enter", "what": "Your confirmation number and name and check-in date"},
+            {"do": "tap", "label": "Find Reservation"},
+            {"do": "tap", "label": "Modify"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Trips", "where": "Bottom of the screen"},
+            {"do": "choose", "what": "The reservation you want to change"},
+            {"do": "tap", "label": "Modify"},
+            {"do": "choose", "what": "Your new dates or guests or room type"},
+            {"do": "choose", "what": "To confirm when the app asks"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
         }
       ],
       "sources": [
@@ -290,6 +386,27 @@
           "value": "7 to 14 days to appear on a statement"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "After checkout",
+          "url": "https://www.marriott.com/marriott/contact.mi",
+          "steps": [
+            {"do": "choose", "what": "Whether to sign in or continue as a guest"},
+            {"do": "choose", "label": "Compliments/Concerns About A Stay", "where": "Under Topic"},
+            {"do": "choose", "label": "Concern"},
+            {"do": "choose", "label": "Billing Accuracy", "where": "Question/Issue Sub-Topic menu"},
+            {"do": "enter", "what": "The name of the hotel"},
+            {"do": "enter", "what": "Your stay dates and confirmation number and the wrong charge", "where": "Comments field"},
+            {"do": "tap", "label": "SUBMIT"}
+          ],
+          "ends": "A reply within 5 business days",
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s10"
       ]
@@ -316,6 +433,24 @@
         {
           "label": "Phone",
           "value": "1-800-535-4028 (24/7)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.marriott.com/marriott/contact.mi",
+          "steps": [
+            {"do": "open", "label": "contact us page"},
+            {"do": "choose", "what": "The topic that fits your complaint", "where": "Drop-down menu"},
+            {"do": "enter", "what": "Part of the name of the hotel"},
+            {"do": "choose", "what": "Your hotel in the list"},
+            {"do": "enter", "what": "The remaining fields"},
+            {"do": "tap", "label": "submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
         }
       ],
       "sources": [

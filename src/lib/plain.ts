@@ -96,7 +96,9 @@ export function split(label: string): { base: string; about: string | null } {
   return { base: at[1], about: at[3].replace(/^for /, '').replace(/^\((.+)\)$/, '$1') };
 }
 export const upper = (text: string) => text.replace(/^./, (c) => c.toUpperCase());
-const lower = (text: string) => (/^[A-Z][A-Z]/.test(text) ? text : text.replace(/^./, (c) => c.toLowerCase()));
+/** Names that stand first in a documented step. */
+const PROPER = /^([A-Z][A-Z]|Con Edison|Duke|Florida|Georgia|Virginia)/;
+export const lower = (text: string) => (PROPER.test(text) ? text : text.replace(/^./, (c) => c.toLowerCase()));
 
 /** Labels that begin with a name keep their capital in "What about …?". */
 const NAMED = /^(CD|Fios|Internet and U-verse|Mac|Medicare|Samsung|Subscribe|Walmart)\b/;

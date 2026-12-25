@@ -87,6 +87,23 @@
         { "label": "Response time: full investigation", "value": "Up to 45 days" },
         { "label": "Escalation: appeal", "value": "60 days from denial" }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "profile icon"},
+            {"do": "tap", "label": "Support"},
+            {"do": "tap", "label": "Cash App Card"},
+            {"do": "tap", "label": "Dispute a purchase"},
+            {"do": "tap", "label": "Start a dispute"}
+          ],
+          "ends": "An email from the Cash App team about your claim",
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": ["s6"]
     },
     {
@@ -99,6 +116,33 @@
         { "label": "Eligible", "value": "Payments that show a cancel option" },
         { "label": "App", "value": "Payment in the Activity feed" },
         { "label": "If not cancelable", "value": "Refund from the recipient" }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "choose", "what": "The payment in your Activity feed"},
+            {"do": "choose", "what": "The option to cancel if it is there"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Steps for the person you paid",
+          "steps": [
+            {"do": "tap", "label": "Activity"},
+            {"do": "choose", "what": "The payment to refund"},
+            {"do": "tap", "label": "Refund"},
+            {"do": "tap", "label": "Confirm"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        }
       ],
       "sources": ["s7"]
     },
@@ -114,6 +158,22 @@
         { "label": "Refund destination", "value": "Cash App balance" },
         { "label": "Escalation", "value": "Cash App Support after 10 days" }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Refund missing after 10 business days",
+          "steps": [
+            {"do": "tap", "label": "profile icon", "where": "Cash App home screen"},
+            {"do": "tap", "label": "Support"},
+            {"do": "tap", "label": "Start a Chat"},
+            {"do": "enter", "what": "A message about the missing refund"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
+        }
+      ],
       "sources": ["s8"]
     },
     {
@@ -126,6 +186,21 @@
         { "label": "Condition", "value": "All funds cashed out" },
         { "label": "App", "value": "Support then Account & Settings then Close Your Cash App Account" },
         { "label": "Linked accounts", "value": "Closed at the same time" }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "profile icon", "where": "Cash App home screen"},
+            {"do": "tap", "label": "Support"},
+            {"do": "tap", "label": "Account & Settings"},
+            {"do": "tap", "label": "Close Your Cash App Account"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
       ],
       "sources": ["s9"]
     },
@@ -140,6 +215,38 @@
         { "label": "Phone", "value": "800-969-1940" },
         { "label": "Escalation: CFPB complaint", "value": "Online or 855-411-2372" },
         { "label": "CFPB response time", "value": "15 days (most companies)" }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "profile icon", "where": "Cash App home screen"},
+            {"do": "tap", "label": "Support"},
+            {"do": "tap", "label": "Start a Chat"},
+            {"do": "enter", "what": "A message about your complaint"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
       ],
       "sources": ["s10", "s2", "s11"]
     }

@@ -234,6 +234,27 @@
           "value": "Same-day payment may be required"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The line you want to change", "where": "Lines and Devices section"},
+            {"do": "tap", "label": "Change", "where": "Plan section"},
+            {"do": "choose", "label": "Choose Plan", "what": "Your new plan"},
+            {"do": "choose", "what": "The date your new plan starts"},
+            {"do": "tap", "label": "Confirm Start Date"},
+            {"do": "tap", "label": "Yes, I'm Sure"},
+            {"do": "tap", "label": "Confirm"},
+            {"do": "tap", "label": "Return to Dashboard"},
+            {"do": "tap", "label": "Continue"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s8"
       ]

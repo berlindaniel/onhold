@@ -123,6 +123,31 @@
           "value": "Dispute the fee in Ride history"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Edit the ride"},
+            {"do": "tap", "label": "Cancel ride"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Scheduled ride",
+          "steps": [
+            {"do": "tap", "label": "Trip", "where": "Bottom of the home screen"},
+            {"do": "tap", "label": "Details", "where": "Under the scheduled ride"}
+          ],
+          "complete": false,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": [
         "s10",
         "s11"
@@ -148,6 +173,32 @@
           "value": "Profile > Ride history > Ride > Dispute ride charge"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "profile"},
+            {"do": "tap", "label": "Ride history", "where": "Under Account"},
+            {"do": "choose", "what": "The ride with the charge"},
+            {"do": "tap", "label": "Dispute ride charge", "where": "Bottom of the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "url": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
+          "steps": [
+            {"do": "tap", "label": "Dispute ride fare or charges", "where": "Under Get help for a ride"}
+          ],
+          "complete": false,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s12",
         "s13"
@@ -167,6 +218,19 @@
         {
           "label": "App",
           "value": "Trip > Details"
+        }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "Trip", "where": "Bottom of the home screen"},
+            {"do": "tap", "label": "Details", "where": "Under the scheduled ride"}
+          ],
+          "complete": false,
+          "sources": [
+            "s11"
+          ]
         }
       ],
       "sources": [
@@ -201,6 +265,46 @@
           "value": "Lost item form in Lyft Help"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Contacting your driver",
+          "steps": [
+            {"do": "tap", "label": "Ride History"}
+          ],
+          "complete": false,
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Lost phone",
+          "url": "https://help.lyft.com/hc/en-us/all/articles/115012922987-Lost-found-for-passengers",
+          "steps": [
+            {"do": "tap", "label": "Get started"},
+            {"do": "enter", "what": "Where you want the phone dropped off"},
+            {"do": "enter", "what": "When you will be there"}
+          ],
+          "ends": "A text and an email about the return",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "You cannot reach your driver",
+          "url": "https://help.lyft.com/hc/en-us/all/requests/new?ticket_form_id=724707&selectedOptions=%5B0%2C1%2C0%2C2%5D&isSubmittingTicket=false",
+          "steps": [
+            {"do": "tap", "label": "fill out this form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s14"
       ]
@@ -227,6 +331,60 @@
         {
           "label": "Response",
           "value": "Support Inbox on the app's Help page"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "You felt unsafe",
+          "url": "https://help.lyft.com/hc/en-us/all/articles/115013077888",
+          "steps": [
+            {"do": "tap", "label": "Riders can report a safety concern here"}
+          ],
+          "complete": false,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Feedback on a driver",
+          "url": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
+          "steps": [
+            {"do": "tap", "label": "Submit feedback on driver", "where": "Under Get help for a ride"}
+          ],
+          "complete": false,
+          "sources": [
+            "s10"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Driver on drugs or alcohol",
+          "url": "https://help.lyft.com/hc/en-us/all/articles/115012926187-Zero-tolerance-drug-and-alcohol-policy",
+          "steps": [
+            {"do": "call", "label": "911"},
+            {"do": "tap", "label": "Call Me"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Service animal refused",
+          "steps": [
+            {"do": "tap", "label": "menu"},
+            {"do": "tap", "label": "Help"},
+            {"do": "tap", "label": "Lyft ride and payment issues", "where": "All Help section"},
+            {"do": "tap", "label": "Service animal denied", "where": "Under Ride issues"},
+            {"do": "tap", "label": "Chat with Support"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -382,6 +540,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Left Your Phone in a Lyft? How to Get It Back Fast",
+      "url": "https://www.lyft.com/blog/posts/what-to-do-if-you-leave-your-phone-in-a-lyft",
+      "publisher": "Lyft",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

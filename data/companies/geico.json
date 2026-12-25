@@ -241,6 +241,56 @@
           "value": "As little as 48 hours for a car claim"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Reporting a claim",
+          "url": "https://claims.geico.com/ReportClaim",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The type of claim you need to report"},
+            {"do": "enter", "what": "The state where the incident occurred"},
+            {"do": "enter", "what": "The date and time it happened"},
+            {"do": "enter", "what": "A general description of what happened"},
+            {"do": "enter", "what": "Any other details the report asks for"}
+          ],
+          "ends": "A confirmation email",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "If you are not a GEICO customer",
+          "url": "https://claims.geico.com/ReportClaim",
+          "steps": [
+            {"do": "tap", "label": "I had an incident with a GEICO customer"},
+            {"do": "tap", "label": "START CLAIM"},
+            {"do": "enter", "what": "The details the report asks for"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "Your claim number",
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tracking a claim",
+          "url": "https://claims.geico.com/ClaimsExpress/Locate",
+          "steps": [
+            {"do": "enter", "what": "Your claim number"},
+            {"do": "enter", "what": "Your first and last name"},
+            {"do": "tap", "label": "CONTINUE"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": [
         "s3",
         "s4",
@@ -276,6 +326,22 @@
           "value": "Policy number"
         }
       ],
+      "paths": [
+        {
+          "on": "phone",
+          "url": "https://www.geico.com/information/faq/cancel-insurance/",
+          "steps": [
+            {"do": "call", "label": "(800) 841-1587"},
+            {"do": "say", "label": "cancel insurance policy"},
+            {"do": "say", "label": "auto"},
+            {"do": "enter", "what": "Your policy number by voice if asked"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s2"
@@ -299,6 +365,57 @@
         {
           "label": "Phone",
           "value": "800-207-7847"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Adding or replacing a vehicle",
+          "url": "https://ecams.geico.com/express?traceback=static_exp_home",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "Add or Replace Vehicle"},
+            {"do": "choose", "what": "One vehicle or several"},
+            {"do": "choose", "what": "The vehicle type"},
+            {"do": "enter", "what": "The VIN"},
+            {"do": "choose", "what": "Owned or financed or leased"},
+            {"do": "choose", "what": "Whether it replaces a vehicle on your policy"},
+            {"do": "enter", "what": "Its main use and driver and yearly mileage"},
+            {"do": "choose", "what": "To apply your changes or save the quote for later"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Removing a vehicle",
+          "url": "https://ecams.geico.com/express?traceback=static_exp_home",
+          "steps": [
+            {"do": "open", "label": "Remove Vehicle"},
+            {"do": "choose", "what": "The vehicle to remove"}
+          ],
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Adding a driver",
+          "url": "https://ecams.geico.com/express?traceback=static_exp_home",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "enter", "what": "The driver's full name as shown on their license"},
+            {"do": "enter", "what": "The driver's date of birth"},
+            {"do": "enter", "what": "The date they were first licensed"},
+            {"do": "enter", "what": "The driver's license number"}
+          ],
+          "complete": true,
+          "sources": [
+            "s19"
+          ]
         }
       ],
       "sources": [
@@ -442,6 +559,48 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "How to Report a Car Accident Insurance Claim Online | GEICO",
+      "url": "https://www.geico.com/claims/claimsprocess/online-claim-reporting/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s15": {
+      "title": "Report a Claim",
+      "url": "https://claims.geico.com/ReportClaim",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "Access Your Claim",
+      "url": "https://claims.geico.com/ClaimsExpress/Locate",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "How to Add or Replace a Vehicle on Your Policy | GEICO",
+      "url": "https://www.geico.com/living/how-to-manage-your-auto-policy/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Transferring or Returning License Plates on Policy | GEICO",
+      "url": "https://www.geico.com/living/transferring-or-returning-plates/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s19": {
+      "title": "When to Add a Driver | GEICO",
+      "url": "https://www.geico.com/living/when-to-add-a-driver/",
+      "publisher": "GEICO",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

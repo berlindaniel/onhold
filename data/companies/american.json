@@ -191,6 +191,21 @@
         {"label": "Refund time: credit card", "value": "7 business days"},
         {"label": "Refund time: other payment", "value": "20 days from complete request"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Tickets bought from American",
+          "url": "https://www.aa.com/refunds/",
+          "steps": [
+            {"do": "enter", "what": "Your ticket number"},
+            {"do": "tap", "label": "Continue"}
+          ],
+          "complete": false,
+          "sources": [
+            "s23"
+          ]
+        }
+      ],
       "sources": [
         "s16",
         "s17",
@@ -208,6 +223,37 @@
         {"label": "App", "value": "Manage trip"},
         {"label": "Exclusion", "value": "Basic Economy after 24 hours"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.aa.com/reservation/view/find-your-reservation",
+          "steps": [
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Change trip", "where": "In the menu"},
+            {"do": "choose", "what": "A new flight that works for you"},
+            {"do": "choose", "what": "Your confirmation of the changes after a review"}
+          ],
+          "ends": "An email that confirms your new flight",
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Flights American cancelled or delayed",
+          "steps": [
+            {"do": "open", "what": "The American app"},
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The banner on the home screen"},
+            {"do": "choose", "what": "A new flight if you need one"}
+          ],
+          "complete": true,
+          "sources": [
+            "s24"
+          ]
+        }
+      ],
       "sources": [
         "s18",
         "s8"
@@ -224,6 +270,22 @@
         {"label": "App", "value": "Manage trip"},
         {"label": "Full refund window", "value": "24 hours from purchase"},
         {"label": "Condition", "value": "Booked 7+ days before departure"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.aa.com/reservation/view/find-your-reservation",
+          "steps": [
+            {"do": "enter", "what": "Your confirmation code"},
+            {"do": "tap", "label": "Cancel trip", "where": "In the menu"},
+            {"do": "tap", "label": "Cancel trip"}
+          ],
+          "ends": "An email with your cancellation information",
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        }
       ],
       "sources": [
         "s18",
@@ -245,6 +307,34 @@
         {"label": "Liability cap: domestic", "value": "Not below $4700 per passenger (federal rule)"},
         {"label": "Aircraft scope", "value": "Large aircraft"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "A first report at the airport",
+          "steps": [
+            {"do": "open", "what": "The QR code on the sign at Baggage Claim"},
+            {"do": "enter", "what": "Your last name"},
+            {"do": "enter", "what": "Your confirmation code or bag tag number"}
+          ],
+          "complete": false,
+          "sources": [
+            "s19"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Bags missing 5 or more days",
+          "url": "https://www.aa.com/web/i18n/travel-info/baggage/delayed-or-damaged-baggage.html",
+          "steps": [
+            {"do": "tap", "label": "Submit a claim"},
+            {"do": "enter", "what": "The 13-character file ID from your bag report"}
+          ],
+          "complete": false,
+          "sources": [
+            "s19"
+          ]
+        }
+      ],
       "sources": [
         "s19",
         "s12"
@@ -260,6 +350,24 @@
         {"label": "Web", "value": "Contact form > Compliments and complaints"},
         {"label": "Acknowledgement", "value": "30 days (federal rule)"},
         {"label": "Written response", "value": "60 days (federal rule)"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://feedback.aa.com/Contact-American/",
+          "steps": [
+            {"do": "choose", "what": "Whether you were one of the travelers"},
+            {"do": "enter", "what": "Your name and contact details"},
+            {"do": "enter", "what": "Your travel date and flight number"},
+            {"do": "enter", "what": "Your confirmation code or ticket number"},
+            {"do": "enter", "what": "What went wrong"},
+            {"do": "choose", "what": "The statement that your answers are true"}
+          ],
+          "complete": true,
+          "sources": [
+            "s25"
+          ]
+        }
       ],
       "sources": [
         "s22",
@@ -467,6 +575,27 @@
       "publisher": "American Airlines",
       "kind": "company",
       "checkedAt": "2026-12-24"
+    },
+    "s23": {
+      "title": "Refund Request",
+      "url": "https://www.aa.com/refunds/",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s24": {
+      "title": "Delayed or canceled flight support | American Airlines",
+      "url": "https://www.aa.com/web/i18n/customer-service/contact-american/delayed-or-canceled-flights.html",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s25": {
+      "title": "Contact American",
+      "url": "https://feedback.aa.com/Contact-American/",
+      "publisher": "American Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -116,6 +116,7 @@
     {
       "type": "callback",
       "label": "Get a call about a Pixel device",
+      "about": "Pixel devices",
       "value": null,
       "url": "https://support.google.com/pixelphone/gethelp",
       "staffedByPeople": true,
@@ -203,6 +204,22 @@
           "value": "Up to 14 days after Google receives the device"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://store.google.com/orderhistory",
+          "steps": [
+            {"do": "choose", "what": "The items you want to return"},
+            {"do": "tap", "label": "View or edit order", "where": "Under the order"},
+            {"do": "choose", "what": "Your order on the order details page"},
+            {"do": "tap", "label": "Return"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": [
         "s10",
         "s11"
@@ -232,6 +249,27 @@
           "value": "App developer"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://play.google.com/",
+          "steps": [
+            {"do": "open", "what": "play.google.com"},
+            {"do": "choose", "what": "Your profile picture", "where": "Top right"},
+            {"do": "tap", "label": "Payments & subscriptions"},
+            {"do": "tap", "label": "Budget & order history"},
+            {"do": "tap", "label": "Report a problem", "where": "Next to the order you want refunded"},
+            {"do": "choose", "what": "The option that describes your situation"},
+            {"do": "enter", "what": "The form with a note that you want a refund"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "A decision within one to four days",
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s12"
       ]
@@ -258,6 +296,23 @@
         {
           "label": "Access ends",
           "value": "End of the paid period"
+        }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Android",
+          "url": "https://play.google.com/store/account/subscriptions",
+          "steps": [
+            {"do": "open", "what": "Your subscriptions in Google Play"},
+            {"do": "choose", "what": "The subscription you want to cancel"},
+            {"do": "tap", "label": "Cancel subscription"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
         }
       ],
       "sources": [
@@ -292,6 +347,37 @@
           "value": "Fraud department of the card company or carrier"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Card or PayPal",
+          "url": "https://payments.google.com/payments/u/0/unauthorizedtransactions",
+          "steps": [
+            {"do": "enter", "what": "The unauthorized purchases form"},
+            {"do": "enter", "what": "The form again for each other payment method"}
+          ],
+          "ends": "An email update within about 7 business days",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Mobile carrier billing",
+          "url": "https://payments.google.com/payments/u/0/unauthorizedtransactions",
+          "steps": [
+            {"do": "call", "what": "Your mobile carrier to get a correlation ID"},
+            {"do": "enter", "what": "The unauthorized purchases form"},
+            {"do": "enter", "what": "The form again for each other payment method"}
+          ],
+          "ends": "An email update within about 7 business days",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s14"
       ]
@@ -322,6 +408,37 @@
         {
           "label": "Response time: recovery detail change",
           "value": "Up to 7 days to take effect"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Forgotten password",
+          "url": "https://accounts.google.com/signin/recovery",
+          "steps": [
+            {"do": "open", "what": "The account recovery page"},
+            {"do": "enter", "what": "Your answers to the questions that confirm the account is yours"},
+            {"do": "enter", "what": "A new strong password"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Forgotten email address",
+          "url": "https://accounts.google.com/signin/usernamerecovery",
+          "steps": [
+            {"do": "enter", "what": "Your phone number or recovery email address"},
+            {"do": "enter", "what": "The full name on your account"},
+            {"do": "enter", "what": "What it asks for to confirm the account is yours"}
+          ],
+          "ends": "A list of usernames that match your account",
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
         }
       ],
       "sources": [

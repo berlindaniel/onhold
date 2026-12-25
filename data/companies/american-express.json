@@ -160,6 +160,22 @@
         { "label": "Response time", "value": "Under two weeks (most cases)" },
         { "label": "Response time: complex cases", "value": "Up to 90 days" }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://global.americanexpress.com/activity/recent",
+          "steps": [
+            {"do": "open", "what": "Your recent transactions"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "tap", "label": "Dispute this Charge"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": ["s8", "s9", "s10"]
     },
     {
@@ -186,6 +202,22 @@
         { "label": "Start point", "value": "Online account" },
         { "label": "Web", "value": "Open a Payment Dispute then credit balance option" }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://online.americanexpress.com/myca/accountprofile/us/view.do?BPIndex=0&Face=en_US&request_type=authreg_disputes",
+          "steps": [
+            {"do": "choose", "what": "The account you made the payment to"},
+            {"do": "tap", "label": "Open a Payment Dispute"},
+            {"do": "tap", "label": "I have a credit balance on my account"},
+            {"do": "tap", "label": "Continue"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": ["s11"]
     },
     {
@@ -199,6 +231,25 @@
         { "label": "Mail", "value": "P.O. Box 981535 El Paso TX 79998-1535" },
         { "label": "Escalation: CFPB complaint", "value": "Online or 855-411-2372" },
         { "label": "CFPB response time", "value": "15 days (most companies)" }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
       ],
       "sources": ["s1", "s12"]
     }

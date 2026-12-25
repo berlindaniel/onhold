@@ -118,9 +118,37 @@ export const Channel = z.object({
   /** Handle, short code, address or similar, e.g. "@DeltaAssist", "Text 266278" */
   value: z.string().nullable().default(null),
   url: z.string().url().nullable().default(null),
+  /** Set when the channel is for one product or case only, e.g. "Auto finance". It is then listed, but never offered as the way to a person. */
+  about: descriptor(40).nullable().default(null),
   /** Is this channel answered by people? null = no source says */
   staffedByPeople: z.boolean().nullable().default(null),
   note: z.string().nullable().default(null),
+  sources: sourceRefs,
+});
+
+/** One action on one screen. Only what the source states; nothing obvious is added. */
+export const Tap = z.object({
+  do: z.enum(['open', 'sign_in', 'tap', 'choose', 'enter', 'press', 'say', 'call']),
+  /** the words on the button, the key or the words to say, exactly as the company writes them */
+  label: z.string().min(1).max(60).nullable().default(null),
+  /** what to choose or enter, in our words, when it differs per customer: "The flight you want to change" */
+  what: descriptor(70).nullable().default(null),
+  /** where to look, only when the source says so: "Top right corner" */
+  where: descriptor(50).nullable().default(null),
+}).refine((t) => t.label || t.what || ['open', 'sign_in'].includes(t.do), 'name what to tap, choose, enter, press or say');
+
+/** One way through a request, tap by tap, from the company's own instructions. */
+export const TapPath = z.object({
+  on: z.enum(['web', 'app', 'phone', 'chat', 'email']),
+  /** who or what it is for, when not for everyone: "Fios", "iPhone" */
+  about: descriptor(40).nullable().default(null),
+  /** where the customer starts, for an email the address: "mailto:help@example.com" */
+  url: z.string().url().nullable().default(null),
+  steps: z.array(Tap).min(1).max(10),
+  /** what shows that it worked, when the source says: "A confirmation email" */
+  ends: descriptor(70).nullable().default(null),
+  /** false: the published steps stop before the request is done, and the guide says so */
+  complete: z.boolean(),
   sources: sourceRefs,
 });
 
@@ -141,6 +169,8 @@ export const Task = z.object({
   note: z.string().nullable().default(null),
   /** The same facts as label and value, in the order a customer needs them. This is what the site shows. */
   specs: z.array(z.object({ label: descriptor(48), value: descriptor(90) })).default([]),
+  /** The request tap by tap. Empty: the company publishes no steps, or we haven't found them. */
+  paths: z.array(TapPath).default([]),
   sources: sourceRefs,
 });
 

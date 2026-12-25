@@ -257,6 +257,21 @@
           "value": "14 to 21 business days"
         }
       ],
+      "paths": [
+        {
+          "on": "phone",
+          "about": "Online orders",
+          "steps": [
+            {"do": "call", "label": "833-502-6678"},
+            {"do": "enter", "what": "Your Return Authorization Number on the packing slip and the box"},
+            {"do": "choose", "what": "A prepaid shipping service with tracking to send the device"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s12",
         "s13"
@@ -316,6 +331,32 @@
         {
           "label": "App",
           "value": "View Details then Change Plan"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://boostmobile.com/shop/customer/account/",
+          "steps": [
+            {"do": "tap", "label": "My Lines"},
+            {"do": "choose", "what": "The device whose plan you want to change"},
+            {"do": "tap", "label": "Change Plan"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "tap", "label": "View Details"},
+            {"do": "tap", "label": "Change Plan"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
         }
       ],
       "sources": [

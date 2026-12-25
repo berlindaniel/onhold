@@ -194,6 +194,31 @@
           "value": "Any time"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Lines on Auto Pay",
+          "url": "https://www.straighttalk.com/my-account/dashboard",
+          "steps": [
+            {"do": "tap", "label": "Manage Auto Pay", "where": "My Account"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "open", "label": "My Straight Talk app"},
+            {"do": "sign_in"}
+          ],
+          "complete": false,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s2"
@@ -217,6 +242,20 @@
         {
           "label": "Escalation",
           "value": "Arbitration"
+        }
+      ],
+      "paths": [
+        {
+          "on": "email",
+          "url": "mailto:VZValueNOD@verizon.com",
+          "steps": [
+            {"do": "enter", "what": "The account holder name and the mobile number"},
+            {"do": "enter", "what": "Your claim with its facts and the damages and relief you want"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
         }
       ],
       "sources": [
@@ -290,6 +329,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Sign Up for Auto Pay - Straight Talk",
+      "url": "https://www.straighttalk.com/content/straighttalk/us/en/refill/refill/auto-refill.html.html",
+      "publisher": "Straight Talk Wireless",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

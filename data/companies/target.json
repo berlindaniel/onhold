@@ -274,6 +274,55 @@
           "value": "7–10 more business days for approval"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Bought online",
+          "url": "https://www.target.com/returns",
+          "steps": [
+            {"do": "choose", "what": "Your account name"},
+            {"do": "tap", "label": "Purchase history"},
+            {"do": "tap", "label": "Online", "where": "Toggle at the top of the page"},
+            {"do": "tap", "label": "Return"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Bought online",
+          "steps": [
+            {"do": "tap", "label": "My Target"},
+            {"do": "tap", "label": "Purchase history"},
+            {"do": "tap", "label": "Online", "where": "Toggle at the top of the page"},
+            {"do": "tap", "label": "Return"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Bought in a store",
+          "steps": [
+            {"do": "tap", "label": "My Target"},
+            {"do": "tap", "label": "Purchase history"},
+            {"do": "tap", "label": "In-Store", "where": "Toggle at the top of the page"},
+            {"do": "choose", "what": "The item you want to return", "where": "Under Purchases"},
+            {"do": "tap", "label": "Start a Return"}
+          ],
+          "ends": "A return barcode to show at Guest Services",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": [
         "s10",
         "s11",
@@ -312,6 +361,40 @@
           "value": "Refuse the delivery or return the order"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "choose", "what": "The order from your purchases"},
+            {"do": "tap", "label": "Cancel items"},
+            {"do": "choose", "what": "The items you want to cancel"},
+            {"do": "choose", "what": "Your reason for cancelling"},
+            {"do": "tap", "label": "Cancel items"}
+          ],
+          "ends": "An email with the cancellation status",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "url": "https://www.target.com/",
+          "steps": [
+            {"do": "sign_in", "what": "Your Target account"},
+            {"do": "choose", "what": "The order you want to change"},
+            {"do": "choose", "what": "The item you want to cancel"},
+            {"do": "tap", "label": "Request cancellation"},
+            {"do": "choose", "what": "Your reason for cancelling"},
+            {"do": "tap", "label": "Cancel item"}
+          ],
+          "ends": "An email with the cancellation status",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        }
+      ],
       "sources": [
         "s13"
       ]
@@ -344,6 +427,38 @@
           "value": "800-591-3869"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.target.com/",
+          "steps": [
+            {"do": "choose", "what": "Your name icon"},
+            {"do": "tap", "label": "Purchase history"},
+            {"do": "tap", "label": "View Purchases", "where": "On the order with the problem"},
+            {"do": "tap", "label": "Fix an issue"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "open", "what": "The Target app"},
+            {"do": "tap", "label": "My Target"},
+            {"do": "tap", "label": "Purchase history"},
+            {"do": "choose", "what": "The online order with the problem"},
+            {"do": "tap", "label": "Fix an issue"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s14",
         "s2"
@@ -371,6 +486,19 @@
         {
           "label": "Phone",
           "value": "800-591-3869"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.target.com/account/memberships",
+          "steps": [
+            {"do": "open", "what": "The Membership section of your Target account page"}
+          ],
+          "complete": false,
+          "sources": [
+            "s15"
+          ]
         }
       ],
       "sources": [

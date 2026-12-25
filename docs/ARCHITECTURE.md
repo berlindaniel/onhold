@@ -246,6 +246,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `pipeline/bench-db.ts` | How fast the local database takes in, scores and sums reports. |
 | `pipeline/check-backend.ts` | Check a hosted backend before and after going live. |
 | `pipeline/check-issue.ts` | Look for signs of fake reporting in a report sent as a GitHub issue. |
+| `pipeline/check-steps.ts` | Reads the pages behind the tap-by-tap guides again and lists every button name that is no longer on its page. |
 | `pipeline/collect.ts` | Collector: fetch each company's seed pages and record what is on them. |
 | `pipeline/db-env.ts` | Settings for the local backend. |
 | `pipeline/docs.ts` | Keeps docs/ARCHITECTURE.md in step with the code. |

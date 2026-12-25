@@ -171,6 +171,66 @@
         {"label": "Mid-cycle wireless billing", "value": "Full period"},
         {"label": "Installment balance", "value": "Due at cancellation"}
       ],
+      "paths": [
+        {
+          "on": "chat",
+          "about": "Wireless line",
+          "url": "https://www.att.com/support/article/wireless/KM1008472/",
+          "steps": [
+            {"do": "tap", "label": "Chat"}
+          ],
+          "complete": false,
+          "sources": [
+            "s2"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tablet or wearable or hotspot",
+          "url": "https://www.att.com/support/article/wireless/KM1395721/",
+          "steps": [
+            {"do": "tap", "label": "Start cancel request"},
+            {"do": "sign_in"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "OneConnect wireless line",
+          "url": "https://www.att.com/acctmgmt/wireless/cancel-device?tab=deviceoptions",
+          "steps": [
+            {"do": "open", "label": "Remove this line"},
+            {"do": "sign_in"},
+            {"do": "choose", "label": "Switch", "what": "The line you want to cancel if you have more than one"},
+            {"do": "choose", "what": "“Line” if you have several lines or “Account” if you have one"},
+            {"do": "enter", "what": "Your answers to the prompts that cancel the line"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "OneConnect home internet",
+          "url": "https://www.att.com/acctmgmt/myinternet",
+          "steps": [
+            {"do": "open", "label": "internet account"},
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Cancel my service"},
+            {"do": "tap", "label": "My home internet"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "enter", "what": "Your answers to the prompts that remove the service"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": ["s2", "s3"]
     },
     {
@@ -196,6 +256,42 @@
         {"label": "Sign-in", "value": "Required"},
         {"label": "App", "value": "AT&T app"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.att.com/acctmgmt/signin?intent=MANAGE-PLAN",
+          "steps": [
+            {"do": "open", "label": "Change my plan"},
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Compare plans"},
+            {"do": "choose", "label": "Select", "what": "The plan you want"},
+            {"do": "enter", "what": "Your answers to the prompts that switch the plan"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Android",
+          "steps": [
+            {"do": "tap", "label": "Services"},
+            {"do": "choose", "what": "The device whose plan you want to change"},
+            {"do": "tap", "label": "Plan overview"},
+            {"do": "tap", "label": "Change plan"},
+            {"do": "choose", "what": "Your new plan"},
+            {"do": "tap", "label": "Select plan"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "choose", "what": "Your payment method"},
+            {"do": "choose", "what": "The option that confirms the plan change"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": ["s7"]
     },
     {
@@ -208,6 +304,19 @@
         {"label": "Precondition", "value": "Unresolved by customer care"},
         {"label": "Method", "value": "Online form"},
         {"label": "Follow-up", "value": "Contact by representative"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.att.com/support/how-to/notice-of-dispute/",
+          "steps": [
+            {"do": "tap", "label": "Submit Notice of Dispute"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        }
       ],
       "sources": ["s1"]
     }
@@ -274,6 +383,27 @@
     "s10": { "title": "Building Trust Through Transparency in Customer Care", "url": "https://www.att.com/es-us/sdabout/blogs/2026/trust-through-transparency-customer-care.html", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-23" },
     "s11": { "title": "AT&T creates digital coworkers with Azure to scale AI that works", "url": "https://www.microsoft.com/customers/story/25679-at-and-t-azure", "publisher": "Microsoft", "kind": "press", "checkedAt": "2026-12-23" },
     "s12": { "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" },
-    "s14": { "title": "AT&T Customer Service - Phone Numbers & Live Chat", "url": "https://www.att.com/support/contact-us/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-24" }
+    "s14": { "title": "AT&T Customer Service - Phone Numbers & Live Chat", "url": "https://www.att.com/support/contact-us/", "publisher": "AT&T", "kind": "company", "checkedAt": "2026-12-24" },
+    "s15": {
+      "title": "Cancel Service for Tablets or Wearables - AT&T Bill & account Customer Support",
+      "url": "https://www.att.com/support/article/wireless/KM1395721/",
+      "publisher": "AT&T",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "Cancel AT&T OneConnect - AT&T Bill & account Customer Support",
+      "url": "https://www.att.com/support/article/my-account/000122816/",
+      "publisher": "AT&T",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "AT&T AT&T App - Android - Changing your plan - AT&T",
+      "url": "https://www.att.com/device-support/article/152046/at&t/app-myatt-android-smartphone/",
+      "publisher": "AT&T",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    }
   }
 }

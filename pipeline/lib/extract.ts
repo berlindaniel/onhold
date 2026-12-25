@@ -171,7 +171,7 @@ const BOT_WALL = [
   /just a moment\.\.\./i,
   /attention required/i,
   /are you a (?:human|robot)/i,
-  /verify you are (?:a )?human/i,
+  /(?:verify|confirm) you are (?:a )?human/i,
   /request unsuccessful\. incapsula/i,
   /enable javascript and cookies to continue/i,
   /px-captcha/i,

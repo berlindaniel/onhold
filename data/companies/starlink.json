@@ -152,6 +152,22 @@
           "value": "No refund for the time already paid"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://starlink.com/auth/login",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Your Subscription", "where": "Home page"},
+            {"do": "tap", "label": "Manage", "where": "Next to your Service Plan"},
+            {"do": "tap", "label": "Cancel Service"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s5"
@@ -185,6 +201,26 @@
           "value": "Kits bought from a retailer"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://starlink.com/auth/login",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Subscriptions"},
+            {"do": "choose", "what": "The service line you want to return"},
+            {"do": "tap", "label": "Manage", "where": "Service Plan box"},
+            {"do": "choose", "what": "To cancel your subscription as part of the return"},
+            {"do": "tap", "label": "I would like to return my hardware"},
+            {"do": "choose", "what": "The option that confirms your selection"}
+          ],
+          "ends": "An email with a prepaid return label",
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        }
+      ],
       "sources": [
         "s7",
         "s5"
@@ -214,6 +250,36 @@
           "value": "Prorated change fee"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://starlink.com/auth/login",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Manage", "where": "Service Plan box under Subscription"},
+            {"do": "tap", "label": "Change Plan"},
+            {"do": "choose", "what": "The service plan you want"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Subscription", "where": "Home screen"},
+            {"do": "tap", "label": "Manage Subscription"},
+            {"do": "tap", "label": "Change Service Plan"},
+            {"do": "choose", "what": "The service plan you want"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s8"
       ]
@@ -232,6 +298,36 @@
         {
           "label": "Condition",
           "value": "Undisputed amounts stay due"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Support ticket",
+          "url": "https://starlink.com/auth/login",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "My Account"},
+            {"do": "tap", "label": "Messages"},
+            {"do": "tap", "label": "New Ticket"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Support ticket",
+          "steps": [
+            {"do": "tap", "label": "Support"},
+            {"do": "tap", "label": "Messages"},
+            {"do": "tap", "label": "Contact Starlink Support"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -260,6 +356,19 @@
         {
           "label": "Escalation",
           "value": "American Arbitration Association"
+        }
+      ],
+      "paths": [
+        {
+          "on": "email",
+          "url": "mailto:starlinkresolutions@spacex.com",
+          "steps": [
+            {"do": "enter", "what": "Your issue and the resolution you want"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
         }
       ],
       "sources": [

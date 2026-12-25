@@ -295,6 +295,20 @@
           "value": "888-692-8635"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.spectrum.com/address/localization",
+          "steps": [
+            {"do": "enter", "what": "Your new ZIP code and street address"},
+            {"do": "call", "label": "888-692-8635"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": [
         "s1"
       ]
@@ -321,6 +335,20 @@
         {
           "label": "Response time: FCC complaint",
           "value": "30 days"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the FCC",
+          "url": "https://consumercomplaints.fcc.gov/hc/en-us",
+          "steps": [
+            {"do": "choose", "what": "The service your complaint is about"}
+          ],
+          "complete": false,
+          "sources": [
+            "s17"
+          ]
         }
       ],
       "sources": [
@@ -470,6 +498,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Moving Spectrum Services - Account Transfer | Spectrum",
+      "url": "https://www.spectrum.com/moving",
+      "publisher": "Spectrum (Charter)",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "FCC Complaints",
+      "url": "https://consumercomplaints.fcc.gov/hc/en-us",
+      "publisher": "Federal Communications Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

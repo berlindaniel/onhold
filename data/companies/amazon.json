@@ -138,6 +138,21 @@
         {"label": "Refund time: credit card", "value": "3–5 business days"},
         {"label": "Refund time: debit card", "value": "Up to 10 business days"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.amazon.com/gp/css/order-history",
+          "steps": [
+            {"do": "tap", "label": "Your Orders"},
+            {"do": "choose", "what": "The item you want to return"},
+            {"do": "choose", "what": "A drop-off location or another return method"}
+          ],
+          "complete": false,
+          "sources": [
+            "s4"
+          ]
+        }
+      ],
       "sources": [
         "s4"
       ]
@@ -153,6 +168,54 @@
         {"label": "Prime: app", "value": "Manage Prime Membership"},
         {"label": "Subscribe & Save", "value": "Manage Your Subscriptions"},
         {"label": "Subscribe & Save fee", "value": "None"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Prime",
+          "url": "https://www.amazon.com/gp/primecentral",
+          "steps": [
+            {"do": "open", "what": "Amazon.com in your web browser"},
+            {"do": "tap", "label": "Accounts & Lists", "where": "Top right of the window"},
+            {"do": "tap", "label": "Prime Membership"},
+            {"do": "tap", "label": "Manage Membership", "where": "Top right of the screen"},
+            {"do": "tap", "label": "End Membership"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Prime",
+          "steps": [
+            {"do": "open", "what": "The Amazon Shopping app"},
+            {"do": "tap", "label": "Profile", "where": "Bottom of the screen"},
+            {"do": "tap", "label": "Manage Prime Membership"},
+            {"do": "tap", "label": "Manage Membership"},
+            {"do": "tap", "label": "Manage Membership", "where": "In the menu that opens"},
+            {"do": "tap", "label": "End Membership"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Subscribe & Save",
+          "url": "https://www.amazon.com/gp/subscribe-and-save/manager/",
+          "steps": [
+            {"do": "tap", "label": "Manage Your Subscriptions"}
+          ],
+          "complete": false,
+          "sources": [
+            "s7"
+          ]
+        }
       ],
       "sources": [
         "s6",
@@ -188,6 +251,26 @@
         {"label": "Review time (2022 source)", "value": "Up to 1 week"},
         {"label": "Injury or property damage", "value": "Customer Service"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.amazon.com/gp/css/order-history",
+          "steps": [
+            {"do": "tap", "label": "Your Orders"},
+            {"do": "choose", "what": "The order with the problem"},
+            {"do": "tap", "label": "Problem with order"},
+            {"do": "choose", "what": "Your problem from the list"},
+            {"do": "tap", "label": "Request refund"},
+            {"do": "enter", "what": "Your comments about the problem"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "An email with the decision within about a week",
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": [
         "s8",
         "s9"
@@ -204,6 +287,21 @@
         {"label": "Method", "value": "Chat or phone"},
         {"label": "Hours", "value": "24 hours daily"},
         {"label": "Complaint form", "value": "None listed"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.amazon.com/",
+          "steps": [
+            {"do": "sign_in", "what": "Your Amazon account"},
+            {"do": "enter", "what": "The words customer service in the search bar"},
+            {"do": "choose", "what": "An online chat or a phone call"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
+        }
       ],
       "sources": [
         "s1"

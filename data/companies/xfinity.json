@@ -177,6 +177,39 @@
         {"label": "In person", "value": "Xfinity Store"},
         {"label": "Early termination fee", "value": "Possible (minimum term agreement)"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Any service",
+          "url": "https://www.xfinity.com/cancel",
+          "steps": [
+            {"do": "tap", "label": "schedule a call"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "NOW prepaid services",
+          "url": "https://customer.xfinity.com/now",
+          "steps": [
+            {"do": "open", "label": "NOW Portal"},
+            {"do": "tap", "label": "Pause or cancel service", "where": "Bottom of the Plan page"},
+            {"do": "tap", "label": "Cancel"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "choose", "what": "Your reason for cancelling"},
+            {"do": "tap", "label": "Cancel service"},
+            {"do": "tap", "label": "Continue to cancel"}
+          ],
+          "ends": "A message that your service has been cancelled",
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        }
+      ],
       "sources": ["s1", "s8"]
     },
     {
@@ -191,6 +224,40 @@
         {"label": "Start point", "value": "Contact page or Xfinity Assistant"},
         {"label": "Response time", "value": "30 days (most reviews)"}
       ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://www.xfinity.com/xfinityassistant/?utterance=dispute%20charge",
+          "steps": [
+            {"do": "open", "label": "Xfinity Assistant"}
+          ],
+          "complete": false,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Payment or refund problem",
+          "url": "https://www.xfinity.com/support/issue-reporting/payment-refund",
+          "steps": [
+            {"do": "open", "label": "Report an Issue"},
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The issue you need help with"},
+            {"do": "choose", "what": "The option that describes your situation"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "enter", "what": "The details of the problem"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "enter", "what": "The dates and the amount and how you paid"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "A confirmation page and a confirmation email",
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        }
+      ],
       "sources": ["s13", "s8"]
     },
     {
@@ -202,6 +269,44 @@
       "specs": [
         {"label": "Method", "value": "Xfinity app or website"},
         {"label": "Switch time", "value": "Under 1 hour (typical)"}
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "open", "label": "Xfinity app"},
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Services"},
+            {"do": "tap", "label": "Mobile lines and data usage", "where": "Under Mobile"},
+            {"do": "tap", "label": "Explore new Xfinity Mobile plans"},
+            {"do": "choose", "what": "The plan for each of your lines"},
+            {"do": "tap", "label": "Review plan summary"},
+            {"do": "tap", "label": "Review your order"},
+            {"do": "tap", "label": "Confirm changes"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "web",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "See what’s new", "where": "Your Plan Mobile tab"},
+            {"do": "tap", "label": "Customize & Explore"},
+            {"do": "tap", "label": "Manage", "where": "Mobile section"},
+            {"do": "tap", "label": "See what’s new", "where": "Top of the page"},
+            {"do": "choose", "what": "The plan for each of your lines"},
+            {"do": "tap", "label": "Review plan summary"},
+            {"do": "tap", "label": "Review your order"},
+            {"do": "tap", "label": "Confirm changes"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
       ],
       "sources": ["s9"]
     },
@@ -217,6 +322,22 @@
         {"label": "Submission", "value": "Online or mail or email"},
         {"label": "Deadline", "value": "Before arbitration"},
         {"label": "Response time", "value": "60 days from submission (target)"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.xfinity.com/nod/form",
+          "steps": [
+            {"do": "enter", "what": "Your account holder information"},
+            {"do": "enter", "what": "The details of your dispute"},
+            {"do": "enter", "what": "The dates of the problem"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        }
       ],
       "sources": ["s14", "s8"]
     }
@@ -270,6 +391,27 @@
     "s11": { "title": "Comcast touts customer service contact rates down 20% this year", "url": "https://www.customerexperiencedive.com/news/comcast-touts-customer-service-contact-rates-down-20-this-year/833786/", "publisher": "CX Dive", "kind": "press", "checkedAt": "2026-12-23" },
     "s12": { "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" },
     "s13": { "title": "Dispute a charge on your Xfinity bill", "url": "https://www.xfinity.com/support/articles/dispute-bill", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" },
-    "s14": { "title": "Notice of Dispute", "url": "https://www.xfinity.com/nod", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" }
+    "s14": { "title": "Notice of Dispute", "url": "https://www.xfinity.com/nod", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" },
+    "s15": {
+      "title": "Manage Your NOW Subscriptions",
+      "url": "https://www.xfinity.com/support/articles/manage-now-subscriptions",
+      "publisher": "Comcast Xfinity",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "Report an Xfinity refund, payment, or safety issue online",
+      "url": "https://www.xfinity.com/support/articles/report-an-issue",
+      "publisher": "Comcast Xfinity",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "Notice of Dispute Form",
+      "url": "https://www.xfinity.com/nod/form",
+      "publisher": "Comcast Xfinity",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    }
   }
 }

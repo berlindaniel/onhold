@@ -309,6 +309,20 @@
           "value": "Second review at 866-472-9786"
         }
       ],
+      "paths": [
+        {
+          "on": "phone",
+          "steps": [
+            {"do": "call", "label": "844-487-8478"},
+            {"do": "press", "label": "1"},
+            {"do": "press", "label": "4"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
       "sources": [
         "s2",
         "s6"
@@ -397,6 +411,25 @@
         {
           "label": "CFPB response time",
           "value": "15 days (most companies)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
         }
       ],
       "sources": [

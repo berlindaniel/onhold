@@ -241,6 +241,65 @@
           "value": "7 to 14 days for many property damage claims"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Filing a claim with an account",
+          "url": "https://www.progressive.com/claims/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The type of claim"},
+            {"do": "enter", "what": "The date of the incident"},
+            {"do": "enter", "what": "The location of the incident"},
+            {"do": "enter", "what": "The vehicles involved"},
+            {"do": "enter", "what": "The people involved"}
+          ],
+          "ends": "A confirmation with your claim number",
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Filing a claim as a guest",
+          "url": "https://www.progressive.com/claims/",
+          "steps": [
+            {"do": "tap", "label": "Report or view a claim"},
+            {"do": "tap", "label": "Report a claim", "where": "Under Continue as a guest"}
+          ],
+          "complete": false,
+          "sources": [
+            "s4"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tracking a claim",
+          "url": "https://www.progressive.com/claims/",
+          "steps": [
+            {"do": "tap", "label": "Report or view a claim"},
+            {"do": "sign_in"}
+          ],
+          "complete": true,
+          "sources": [
+            "s4"
+          ]
+        },
+        {
+          "on": "phone",
+          "about": "Filing a claim",
+          "url": "https://www.progressive.com/contact-us/",
+          "steps": [
+            {"do": "call", "label": "1-888-671-4405"},
+            {"do": "say", "label": "File a claim"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
       "sources": [
         "s2",
         "s4",
@@ -272,6 +331,20 @@
           "value": "Premium paid in advance"
         }
       ],
+      "paths": [
+        {
+          "on": "chat",
+          "url": "https://www.progressive.com/contact-us/",
+          "steps": [
+            {"do": "tap", "label": "Chat now"},
+            {"do": "tap", "label": "How do I cancel my policy?"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
       "sources": [
         "s3",
         "s1",
@@ -297,6 +370,46 @@
         {
           "label": "Processing time",
           "value": "At once or a few days for coverage changes"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Adding a vehicle",
+          "url": "https://www.progressive.com/manage-policy/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "enter", "what": "The VIN and license plate number and make and model"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Drivers and addresses",
+          "url": "https://www.progressive.com/manage-policy/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The change you want to make"}
+          ],
+          "complete": false,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "phone",
+          "url": "https://www.progressive.com/contact-us/",
+          "steps": [
+            {"do": "call", "label": "1-888-671-4405"},
+            {"do": "say", "label": "Make a change to my policy"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -345,6 +458,22 @@
         {
           "label": "Response time",
           "value": "5 business days on average for claim topics"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.progressive.com/contact-us/",
+          "steps": [
+            {"do": "tap", "label": "Send email"},
+            {"do": "choose", "what": "The topic of your question"},
+            {"do": "enter", "what": "Your name and email and address"},
+            {"do": "enter", "what": "Your question"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [

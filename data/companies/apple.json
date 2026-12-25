@@ -223,6 +223,26 @@
         {"label": "Refund time: Apple Account", "value": "Up to 48 hours"},
         {"label": "Refund time: card", "value": "Up to 30 days"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://reportaproblem.apple.com/",
+          "steps": [
+            {"do": "sign_in", "what": "Your Apple Account at reportaproblem.apple.com"},
+            {"do": "tap", "label": "I'd like to"},
+            {"do": "tap", "label": "Request a refund"},
+            {"do": "choose", "what": "The reason you want a refund"},
+            {"do": "tap", "label": "Next"},
+            {"do": "choose", "what": "The app or subscription or other item"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "An update from Apple within 24 to 48 hours",
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s12",
         "s13"
@@ -256,6 +276,70 @@
         {"label": "Free trial deadline", "value": "24 hours before end"},
         {"label": "Billed by other company", "value": "Cancel with billing company"}
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "iPhone or iPad",
+          "steps": [
+            {"do": "open", "what": "The Settings app"},
+            {"do": "choose", "what": "Your name"},
+            {"do": "tap", "label": "Subscriptions"},
+            {"do": "choose", "what": "The subscription you want to cancel"},
+            {"do": "tap", "label": "Cancel Subscription"}
+          ],
+          "ends": "An expiration message in red text",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Mac",
+          "steps": [
+            {"do": "open", "what": "The App Store"},
+            {"do": "choose", "what": "Your name", "where": "Bottom of the sidebar"},
+            {"do": "choose", "what": "Your name again on the page that opens"},
+            {"do": "tap", "label": "Subscriptions"},
+            {"do": "choose", "what": "The subscription you want to cancel"},
+            {"do": "tap", "label": "Cancel Subscription"}
+          ],
+          "ends": "An expiration message in red text",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Windows PC",
+          "steps": [
+            {"do": "open", "what": "The Apple Music app or the Apple TV app"},
+            {"do": "choose", "what": "Your name", "where": "Bottom of the sidebar"},
+            {"do": "tap", "label": "View My Account"},
+            {"do": "tap", "label": "Manage", "where": "Next to Subscriptions in the Settings section"},
+            {"do": "tap", "label": "Edit", "where": "Next to the subscription you want to cancel"},
+            {"do": "tap", "label": "Cancel Subscription"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Android or any browser",
+          "url": "https://account.apple.com/account/manage/section/subscriptions",
+          "steps": [
+            {"do": "open", "what": "account.apple.com"},
+            {"do": "sign_in", "what": "Your Apple Account"}
+          ],
+          "complete": false,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s14"
       ]
@@ -270,6 +354,34 @@
         {"label": "Start point", "value": "Online"},
         {"label": "Repair location", "value": "Apple Store or Authorized Service Provider"},
         {"label": "Warranty", "value": "1 year from retail purchase"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "iPhone",
+          "url": "https://support.apple.com/iphone/repair",
+          "steps": [
+            {"do": "tap", "label": "Get started"},
+            {"do": "enter", "what": "What is wrong with your iPhone"}
+          ],
+          "ends": "Solutions to try or help to arrange a repair",
+          "complete": true,
+          "sources": [
+            "s24"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Other devices",
+          "url": "https://support.apple.com/repair",
+          "steps": [
+            {"do": "choose", "what": "The product that needs a repair"}
+          ],
+          "complete": false,
+          "sources": [
+            "s16"
+          ]
+        }
       ],
       "sources": [
         "s16",
@@ -286,6 +398,39 @@
         {"label": "Method", "value": "Product and website feedback forms"},
         {"label": "Reply", "value": "Not guaranteed"},
         {"label": "Escalation process", "value": "None listed"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "iPhone",
+          "url": "https://www.apple.com/feedback/iphone/",
+          "steps": [
+            {"do": "enter", "what": "Your name"},
+            {"do": "enter", "what": "Your email address"},
+            {"do": "enter", "what": "A subject"},
+            {"do": "choose", "what": "Your country or region"},
+            {"do": "choose", "what": "The type of feedback"},
+            {"do": "enter", "what": "Your comments"},
+            {"do": "choose", "what": "The box that says you read the submission policy"},
+            {"do": "tap", "label": "Submit Feedback"}
+          ],
+          "complete": true,
+          "sources": [
+            "s25"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Other products",
+          "url": "https://www.apple.com/feedback/",
+          "steps": [
+            {"do": "choose", "what": "The product your feedback is about"}
+          ],
+          "complete": false,
+          "sources": [
+            "s26"
+          ]
+        }
       ],
       "sources": [
         "s3"
@@ -503,6 +648,27 @@
       "publisher": "Apple",
       "kind": "company",
       "checkedAt": "2026-12-24"
+    },
+    "s24": {
+      "title": "Apple Service and Repair for iPhone - Apple Support",
+      "url": "https://support.apple.com/iphone/repair",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s25": {
+      "title": "Feedback - iPhone - Apple",
+      "url": "https://www.apple.com/feedback/iphone/",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s26": {
+      "title": "Product Feedback - Apple",
+      "url": "https://www.apple.com/feedback/",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

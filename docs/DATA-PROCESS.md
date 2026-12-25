@@ -304,7 +304,17 @@ the fixed order of `ROUTE_TIERS` (direct answer, callback, phone shortcut, chat 
 main line). Each request is one entry of `tasks`. `journeys()` sorts its `specs` rows into the steps Get your things, Know the rules, the request itself,
 Wait for the answer and Get more help by the words in their labels, so a new label should say what it is (deadline, fee, time).
 Rows that say where to do it (`Web`, `App`, `Phone`, `Chat`, `Mail`, `In person`, `Start point`) become the pictures and the button of a
-step; menu names go in order with ` > ` between them. Every other row becomes a question: `src/lib/plain.ts` holds one question per kind of
+step; menu names go in order with ` > ` between them.
+
+A task's `paths` hold the request tap by tap, from the company's own instructions. They replace the start point of the same kind.
+One action per step (`open`, `sign_in`, `tap`, `choose`, `enter`, `press`, `say`, `call`). `label` is the exact name on the screen, `what` is plain
+words for something that differs per customer, `where` is filled only when the source says where to look. `complete` is true only when the
+published steps reach the end. Otherwise the guide shows a gap and offers a person. Never add a step the source doesn't state, even an obvious one.
+A path is `about` a case only when it is not for everyone, such as "Prepaid" or "iPhone". `on: email` takes a `mailto:` address, and its steps are what to write.
+A complaint to a government office (all its sources are regulators) comes last and replaces nothing. A channel with `about` is for one product only and
+is never offered as the way to a person. Companies rename buttons: `pnpm check-steps [slug]` reads the pages again and lists the names that are gone.
+
+Every other row becomes a question: `src/lib/plain.ts` holds one question per kind of
 label (`Deadline` is "How long do I have?"). Prefer a label that is already there. A new one reads "What about …?" until it gets a
 question of its own. To improve a guide, improve
 the facts: add a `humanRoute` and `shortcut` to a phone line (from a source), set `callback`, `frontDoor`

@@ -283,6 +283,66 @@
           "value": "1-877-779-6943"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Starting service",
+          "url": "https://www.coned.com/en/services-and-outages/start-service?serviceManagement=true",
+          "steps": [
+            {"do": "enter", "what": "The address where you need service"},
+            {"do": "tap", "label": "Find Address"},
+            {"do": "choose", "what": "The day you want service to start"},
+            {"do": "choose", "what": "Whether you rent or own"},
+            {"do": "enter", "what": "Your name and birth date and identification"},
+            {"do": "enter", "what": "Your email and phone and mailing address"},
+            {"do": "choose", "what": "Whether anyone at home uses life support equipment"},
+            {"do": "choose", "what": "Whether anyone at home is 62 or older or blind or disabled"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "tap", "label": "Confirm"}
+          ],
+          "ends": "A message that your request was received",
+          "complete": true,
+          "sources": [
+            "s19"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service",
+          "url": "https://www.coned.com/en/services-and-outages/stop-service",
+          "steps": [
+            {"do": "enter", "what": "Your account number"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "choose", "what": "How you want to get a security code"},
+            {"do": "tap", "label": "Send Code"},
+            {"do": "enter", "what": "The security code"},
+            {"do": "tap", "label": "Confirm Account"},
+            {"do": "choose", "what": "The day you want service to stop"},
+            {"do": "enter", "what": "Where to send your final bill"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "A message that you are all set",
+          "complete": true,
+          "sources": [
+            "s20"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving",
+          "url": "https://www.coned.com/en/services-and-outages/service-management-page",
+          "steps": [
+            {"do": "tap", "label": "Move Service to a New Address"},
+            {"do": "enter", "what": "The ZIP code of your new address"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "tap", "label": "Move Service"}
+          ],
+          "complete": false,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s5"
       ]
@@ -311,6 +371,27 @@
           "value": "Supervisor and then the state at 1-800-342-3377"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "In writing",
+          "url": "https://www.coned.com/en/contact-us",
+          "steps": [
+            {"do": "tap", "label": "Email"},
+            {"do": "enter", "what": "Your email address and name"},
+            {"do": "choose", "what": "Whether to get the answer by email or phone"},
+            {"do": "tap", "label": "Billing Question"},
+            {"do": "enter", "what": "Your account number and service address"},
+            {"do": "enter", "what": "What is wrong with the bill"},
+            {"do": "tap", "label": "SUBMIT"}
+          ],
+          "ends": "A message that your note was received",
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
+        }
+      ],
       "sources": [
         "s2"
       ]
@@ -337,6 +418,52 @@
         {
           "label": "Web",
           "value": "Payment Plans and Assistance page"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Payment extension",
+          "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance",
+          "steps": [
+            {"do": "tap", "label": "Request an Extension"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Payment agreement",
+          "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/about-payment-agreements",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The payoff plan that fits your budget"}
+          ],
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Special terms after a change in income",
+          "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/financial-statement-form",
+          "steps": [
+            {"do": "tap", "label": "Residential Customer"},
+            {"do": "tap", "label": "FILL OUT THE FORM"},
+            {"do": "enter", "what": "Your name and phone and account number"},
+            {"do": "enter", "what": "Your monthly income and benefits"},
+            {"do": "enter", "what": "Your monthly expenses"},
+            {"do": "enter", "what": "Your signature and the date"},
+            {"do": "tap", "label": "SUBMIT"}
+          ],
+          "ends": "A thank you for submitting your form",
+          "complete": true,
+          "sources": [
+            "s21"
+          ]
         }
       ],
       "sources": [
@@ -376,6 +503,25 @@
           "value": "About 30 days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.coned.com/en/services-and-outages/claim-form/residential-spoilage-claim-form",
+          "steps": [
+            {"do": "enter", "what": "Your name and address and account number"},
+            {"do": "choose", "what": "When the outage started and ended"},
+            {"do": "enter", "what": "Each item you lost and what it cost"},
+            {"do": "enter", "what": "Proof for medicine or for food losses of $280 or more"},
+            {"do": "enter", "what": "Your signature and the date"},
+            {"do": "tap", "label": "SUBMIT"}
+          ],
+          "ends": "A thank you for submitting your claim",
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        }
+      ],
       "sources": [
         "s14",
         "s15",
@@ -412,6 +558,28 @@
         {
           "label": "Escalation",
           "value": "Department investigation and then an informal hearing"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www3.dps.ny.gov/ocs/itxgate.nsf/wdps_complaint.xsp",
+          "steps": [
+            {"do": "enter", "what": "Your name and address and phone and email"},
+            {"do": "choose", "what": "Electric or gas or steam as the service"},
+            {"do": "choose", "what": "Con Edison as the utility"},
+            {"do": "enter", "what": "The account number from your bill"},
+            {"do": "enter", "what": "The problem you have"},
+            {"do": "enter", "what": "What you want done about it"},
+            {"do": "enter", "what": "What Con Edison offered you"},
+            {"do": "tap", "label": "Next..."},
+            {"do": "enter", "what": "Any papers that support your complaint"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "complete": true,
+          "sources": [
+            "s22"
+          ]
         }
       ],
       "sources": [
@@ -584,6 +752,34 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s19": {
+      "title": "Start Service | Con Edison",
+      "url": "https://www.coned.com/en/services-and-outages/start-service?serviceManagement=true",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s20": {
+      "title": "Stop, Start, or Transfer Service | Con Edison",
+      "url": "https://www.coned.com/en/services-and-outages/stop-service",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s21": {
+      "title": "Financial Statement Form | Con Edison",
+      "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/financial-statement-form",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s22": {
+      "title": "File a New Complaint Online | New York State Department of Public Service",
+      "url": "https://www3.dps.ny.gov/ocs/itxgate.nsf/wdps_complaint.xsp",
+      "publisher": "New York Department of Public Service",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -211,6 +211,51 @@
           "value": "1 to 7 business days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Filing an auto claim",
+          "url": "https://www.usaa.com/support/insurance/claims/auto/",
+          "steps": [
+            {"do": "tap", "label": "Report an auto claim"},
+            {"do": "enter", "what": "The date and location of the accident"},
+            {"do": "enter", "what": "How many vehicles were involved"},
+            {"do": "enter", "what": "What happened and the damage to your vehicle"}
+          ],
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Filing a homeowners claim",
+          "url": "https://www.usaa.com/support/insurance/claims/homeowners",
+          "steps": [
+            {"do": "tap", "label": "Report a homeowners claim"},
+            {"do": "enter", "what": "Photos of the damage"},
+            {"do": "enter", "what": "Receipts for any temporary repairs"},
+            {"do": "enter", "what": "A list of damaged items with brands and models"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tracking a claim",
+          "url": "https://www.usaa.com/support/insurance/claims/",
+          "steps": [
+            {"do": "tap", "label": "Check claim status"}
+          ],
+          "ends": "Your claim in My Claims Center",
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s3",
@@ -273,6 +318,23 @@
           "value": "2 billing cycles"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Paid in full with a credit",
+          "url": "https://www.usaa.com/my/usaa-billing/bill/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "insurance bill"},
+            {"do": "enter", "what": "Your refund request"},
+            {"do": "choose", "what": "How you want to get the refund"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": [
         "s9"
       ]
@@ -303,6 +365,21 @@
         {
           "label": "Escalation",
           "value": "Further appeal not published"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.usaa.com/my/auto-property-claims",
+          "steps": [
+            {"do": "open", "label": "claims center"},
+            {"do": "enter", "what": "A message to your adjuster about the denial"},
+            {"do": "enter", "what": "Any new information about the claim"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
         }
       ],
       "sources": [
@@ -420,6 +497,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Auto Insurance Claims | USAA",
+      "url": "https://www.usaa.com/support/insurance/claims/auto/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s14": {
+      "title": "Homeowners Insurance Claims | USAA",
+      "url": "https://www.usaa.com/support/insurance/claims/homeowners",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

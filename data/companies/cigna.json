@@ -278,6 +278,36 @@
           "value": "800-244-6224"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Medical and dental by paper form",
+          "url": "https://www.cigna.com/individuals-families/member-guide/customer-forms",
+          "steps": [
+            {"do": "choose", "what": "The claim form for your type of care to download and print"},
+            {"do": "enter", "what": "The details the form asks for"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Supplemental plans without myCigna",
+          "url": "https://www.cigna.com/individuals-families/member-guide/supplemental-health-claim-form",
+          "steps": [
+            {"do": "tap", "label": "acknowledgement box"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "enter", "what": "Every field unless it is marked optional"}
+          ],
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        }
+      ],
       "sources": [
         "s3",
         "s7"
@@ -317,6 +347,34 @@
         {
           "label": "Escalation",
           "value": "Independent external review"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "With a myCigna account",
+          "url": "https://my.cigna.com/web/secure/consumer/forms",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "Forms Center"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Medical claims by printed form",
+          "url": "https://www.cigna.com/individuals-families/member-guide/customer-forms",
+          "steps": [
+            {"do": "tap", "label": "Medical Appeal Request"},
+            {"do": "enter", "what": "The form and mail it"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
         }
       ],
       "sources": [
@@ -381,6 +439,33 @@
         {
           "label": "Escalation",
           "value": "State insurance department (insured and HMO plans)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "With a myCigna account",
+          "url": "https://my.cigna.com/web/secure/consumer/forms",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "Forms Center"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Without a myCigna account",
+          "url": "https://www.cigna.com/individuals-families/member-guide/appeals-grievances",
+          "steps": [
+            {"do": "tap", "label": "Customer Forms"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [
@@ -504,6 +589,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Supplemental Health Plan Claims | Cigna Healthcare",
+      "url": "https://www.cigna.com/individuals-families/member-guide/supplemental-health-claim-form",
+      "publisher": "Cigna Healthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

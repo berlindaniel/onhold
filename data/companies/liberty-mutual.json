@@ -208,6 +208,50 @@
           "value": "7 to 10 days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Filing a claim",
+          "url": "https://www.libertymutual.com/claims-center",
+          "steps": [
+            {"do": "tap", "label": "File a claim"},
+            {"do": "sign_in"},
+            {"do": "enter", "what": "The approximate date of the incident"},
+            {"do": "enter", "what": "The basic details of what happened"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tracking a claim",
+          "url": "https://www.libertymutual.com/claims-center",
+          "steps": [
+            {"do": "tap", "label": "Track a claim"},
+            {"do": "sign_in"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Claim against a Liberty Mutual customer",
+          "url": "https://www.libertymutual.com/claims-center/third-party-claims",
+          "steps": [
+            {"do": "tap", "label": "File as an individual"},
+            {"do": "enter", "what": "Your answers about the accident and the damage to your vehicle"}
+          ],
+          "ends": "Your claim number",
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": [
         "s9",
         "s4",
@@ -267,6 +311,36 @@
           "value": "State insurance department"
         }
       ],
+      "paths": [
+        {
+          "on": "email",
+          "about": "New Jersey",
+          "url": "mailto:PresidentialSvcTeam@LibertyMutual.com",
+          "steps": [
+            {"do": "enter", "what": "Your appeal"},
+            {"do": "enter", "what": "Your claim number"}
+          ],
+          "ends": "A written notice of the decision",
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Contacting your claims representative",
+          "url": "https://www.libertymutual.com/claims-center/track-claim",
+          "steps": [
+            {"do": "tap", "label": "Manage your claim"},
+            {"do": "sign_in"},
+            {"do": "enter", "what": "What you disagree with to your claims representative"}
+          ],
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        }
+      ],
       "sources": [
         "s11",
         "s4",
@@ -283,6 +357,19 @@
         {
           "label": "Email",
           "value": "PSTwebform2020@libertymutual.com"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.libertymutualgroup.com/about-lm/corporate-information/contact-us",
+          "steps": [
+            {"do": "tap", "label": "Complaints"}
+          ],
+          "complete": false,
+          "sources": [
+            "s5"
+          ]
         }
       ],
       "sources": [
@@ -434,6 +521,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Third Party Insurance Claims | Liberty Mutual",
+      "url": "https://www.libertymutual.com/claims-center/third-party-claims",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Track Your Insurance Claim | Liberty Mutual Claims | Liberty Mutual",
+      "url": "https://www.libertymutual.com/claims-center/track-claim",
+      "publisher": "Liberty Mutual",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

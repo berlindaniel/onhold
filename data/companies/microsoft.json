@@ -160,6 +160,23 @@
         {"label": "Phone", "value": "800-642-7676"},
         {"label": "Refund time", "value": "3–5 business days after Microsoft accepts the item"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://account.microsoft.com/billing/orders",
+          "steps": [
+            {"do": "tap", "label": "Open Order history"},
+            {"do": "choose", "what": "The item you want to return"},
+            {"do": "tap", "label": "Request a return"},
+            {"do": "choose", "what": "A prepaid shipping label for the return"}
+          ],
+          "ends": "A replacement or a refund once Microsoft has the item",
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
+        }
+      ],
       "sources": [
         "s2",
         "s7"
@@ -176,6 +193,40 @@
         {"label": "Exclusion", "value": "Bought through Apple or Google Play"},
         {"label": "Start point", "value": "account.microsoft.com/services"},
         {"label": "Refund decision", "value": "Shown during cancellation"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Microsoft 365",
+          "url": "https://account.microsoft.com/services/microsoft365",
+          "steps": [
+            {"do": "open", "what": "account.microsoft.com/services/microsoft365"},
+            {"do": "sign_in", "what": "The Microsoft account you bought it with"},
+            {"do": "tap", "label": "Cancel subscription"},
+            {"do": "tap", "label": "I don't want my subscription", "where": "Bottom of the page"}
+          ],
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Other subscriptions",
+          "url": "https://account.microsoft.com/services",
+          "steps": [
+            {"do": "open", "what": "The Subscriptions page"},
+            {"do": "sign_in", "what": "The Microsoft account you bought it with"},
+            {"do": "choose", "what": "The subscription you want to cancel"},
+            {"do": "tap", "label": "Manage"},
+            {"do": "tap", "label": "Cancel"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s8"
+          ]
+        }
       ],
       "sources": [
         "s8",
@@ -194,6 +245,20 @@
         {"label": "Card details stolen", "value": "Contact your bank"},
         {"label": "Escalation", "value": "Get Help > Contact Support"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://go.microsoft.com/fwlink/?linkid=2246882",
+          "steps": [
+            {"do": "open", "what": "The Manage your payments page of your Microsoft account"},
+            {"do": "tap", "label": "Investigate"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s10"
       ]
@@ -208,6 +273,21 @@
         {"label": "Condition", "value": "Customer service could not resolve it"},
         {"label": "Start point", "value": "Notice of Dispute form online or by mail"},
         {"label": "Escalation", "value": "Small claims court or arbitration"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://go.microsoft.com/fwlink/?LinkId=245499",
+          "steps": [
+            {"do": "choose", "what": "To submit the form electronically rather than by mail"},
+            {"do": "open", "what": "The Notice of Dispute form"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
       ],
       "sources": [
         "s11"
@@ -318,6 +398,13 @@
       "publisher": "TechCrunch",
       "kind": "press",
       "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Cancel a Microsoft 365 subscription | Microsoft Support",
+      "url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/cancel-a-microsoft-365-subscription",
+      "publisher": "Microsoft",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -251,6 +251,48 @@
           "value": "Massachusetts and Rhode Island"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Filing a claim",
+          "url": "https://reportloss.claims.statefarm.com/start-claim",
+          "steps": [
+            {"do": "choose", "what": "Your claim type"}
+          ],
+          "complete": false,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Claim against a State Farm customer",
+          "url": "https://reportloss.claims.statefarm.com/claimant",
+          "steps": [
+            {"do": "tap", "label": "Get Started"},
+            {"do": "enter", "what": "The date of the incident"},
+            {"do": "enter", "what": "The State Farm policy number or VIN or insurance card"},
+            {"do": "enter", "what": "The policyholder's last name or phone number or address"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Tracking a claim",
+          "url": "https://www.statefarm.com/claims/check-existing-claim",
+          "steps": [
+            {"do": "choose", "what": "Who you are"},
+            {"do": "sign_in"}
+          ],
+          "complete": true,
+          "sources": [
+            "s18"
+          ]
+        }
+      ],
       "sources": [
         "s10",
         "s4",
@@ -317,6 +359,34 @@
           "value": "Appeal process not published"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Home and property claims",
+          "url": "https://www.statefarm.com/claims/home-and-property",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "enter", "what": "A message to your claim handler about the settlement"}
+          ],
+          "complete": true,
+          "sources": [
+            "s4"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Auto claims",
+          "url": "https://www.statefarm.com/claims/auto",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "enter", "what": "Your question for your claims team"}
+          ],
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s11",
         "s12"
@@ -336,6 +406,19 @@
         {
           "label": "Phone",
           "value": "800-782-8332"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.statefarm.com/contact-us",
+          "steps": [
+            {"do": "tap", "label": "Leave a comment"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [
@@ -487,6 +570,27 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "File A Loss - Start Claim",
+      "url": "https://reportloss.claims.statefarm.com/start-claim",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "File A Loss - Claimant",
+      "url": "https://reportloss.claims.statefarm.com/claimant",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s18": {
+      "title": "Check Existing Claim - State Farm®",
+      "url": "https://www.statefarm.com/claims/check-existing-claim",
+      "publisher": "State Farm",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

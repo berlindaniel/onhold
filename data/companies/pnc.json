@@ -317,6 +317,23 @@
           "value": "45 days or 90 for card purchases"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Debit card",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Help"},
+            {"do": "tap", "label": "Manage Accounts"},
+            {"do": "tap", "label": "Dispute a Transaction", "where": "Checking and Savings section"},
+            {"do": "enter", "what": "Your information for the request"}
+          ],
+          "complete": true,
+          "sources": [
+            "s4"
+          ]
+        }
+      ],
       "sources": [
         "s4",
         "s6"
@@ -325,9 +342,9 @@
     {
       "task": "close_account",
       "label": "Close a checking or savings account",
-      "path": "unknown",
+      "path": "contact",
       "url": "https://www.pnc.com/content/dam/pnc-com/pdf/personal/Checking/Account-Agreement-Personal-Accounts.pdf",
-      "note": "The account agreement says a customer can close an account at any time and that PNC may ask for the request in writing. PNC is not required to close it until outstanding items are paid and disputes are resolved, and it mails a check for any positive balance. It does not say where to send the request.",
+      "note": "The account agreement says a customer can close an account at any time and that PNC may ask for the request in writing. PNC is not required to close it until outstanding items are paid and disputes are resolved, and it mails a check for any positive balance. PNC says accounts can be closed at a branch, by calling customer care or through the chat on its website.",
       "specs": [
         {
           "label": "Condition",
@@ -346,11 +363,24 @@
           "value": "Check by mail"
         },
         {
-          "label": "Request method",
-          "value": "Not published"
+          "label": "Phone",
+          "value": "888-762-2265"
+        },
+        {
+          "label": "In person",
+          "value": "Any PNC branch"
+        },
+        {
+          "label": "Start point",
+          "value": "Chat on pnc.com"
+        },
+        {
+          "label": "Have ready",
+          "value": "Social Security number and account number and mailing address"
         }
       ],
       "sources": [
+        "s16",
         "s6"
       ]
     },
@@ -386,6 +416,50 @@
           "value": "Process not published"
         }
       ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "Virtual Wallet before an overdraft",
+          "steps": [
+            {"do": "tap", "label": "Profile and Settings", "where": "Main navigation"},
+            {"do": "tap", "label": "Low Cash Mode"},
+            {"do": "enter", "what": "The balance that turns on Low Cash Mode"},
+            {"do": "choose", "what": "Your Extra Time alerts"},
+            {"do": "choose", "what": "Email or text or push notifications for alerts"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Virtual Wallet already overdrawn",
+          "steps": [
+            {"do": "tap", "label": "Low Cash Mode", "where": "Account Summary screen"},
+            {"do": "choose", "what": "A way to add money to your account"}
+          ],
+          "ends": "No overdraft fee if you reach $0 before Extra Time ends",
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Virtual Wallet returning a payment",
+          "steps": [
+            {"do": "tap", "label": "Low Cash Mode", "where": "Account Summary screen"},
+            {"do": "tap", "label": "Payment Control"},
+            {"do": "choose", "what": "The check or payment you want returned unpaid"},
+            {"do": "choose", "what": "Your decision after you review it"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        }
+      ],
       "sources": [
         "s7"
       ]
@@ -408,6 +482,25 @@
         {
           "label": "CFPB response time",
           "value": "15 days (most companies)"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
         }
       ],
       "sources": [
@@ -553,6 +646,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Low Cash Mode Service",
+      "url": "https://www.pnc.com/en/personal-banking/banking/services/low-cash-mode-service.html",
+      "publisher": "PNC Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "How to Close a Bank Account Online: Tips & Procedures",
+      "url": "https://www.pnc.com/insights/personal-finance/spend/close-bank-account-online.html",
+      "publisher": "PNC",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -421,6 +421,35 @@
           "value": "Billing and Claims page"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Filing a claim",
+          "url": "https://healthy.kaiserpermanente.org/secure/billing",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "kp.org/billing"},
+            {"do": "tap", "label": "Submit a claim", "where": "Under “Understand your costs”"}
+          ],
+          "complete": false,
+          "sources": [
+            "s10"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Checking a claim",
+          "url": "https://healthy.kaiserpermanente.org/secure/billing",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "Billing and Claims"}
+          ],
+          "complete": true,
+          "sources": [
+            "s10"
+          ]
+        }
+      ],
       "sources": [
         "s10"
       ]
@@ -493,6 +522,19 @@
           "value": "Department of Managed Health Care after 30 days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://healthy.kaiserpermanente.org/support",
+          "steps": [
+            {"do": "tap", "label": "File a grievance report"}
+          ],
+          "complete": false,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s15",
         "s5",
@@ -529,6 +571,36 @@
         {
           "label": "Phone",
           "value": "Member Services for the region"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Plan bought from Kaiser Permanente",
+          "url": "https://healthy.kaiserpermanente.org/support/change-plan-information",
+          "steps": [
+            {"do": "open", "label": "kp.org/managemycoverage"}
+          ],
+          "complete": false,
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving to a new region",
+          "url": "https://healthy.kaiserpermanente.org/support/change-plan-information",
+          "steps": [
+            {"do": "open", "label": "buy.kp.org"},
+            {"do": "open", "label": "kp.org"},
+            {"do": "enter", "what": "Your details for a new online account"},
+            {"do": "choose", "what": "Your new primary care doctor"},
+            {"do": "choose", "what": "The prescriptions and medical records to transfer"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
         }
       ],
       "sources": [

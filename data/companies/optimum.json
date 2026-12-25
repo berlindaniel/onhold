@@ -254,6 +254,21 @@
           "value": "Optimum store or by mail"
         }
       ],
+      "paths": [
+        {
+          "on": "phone",
+          "about": "Optimum Mobile",
+          "steps": [
+            {"do": "call", "label": "866-200-7186"},
+            {"do": "choose", "what": "“Cancel or Disconnect” at the main menu"},
+            {"do": "choose", "what": "The lines you want to cancel"}
+          ],
+          "complete": true,
+          "sources": [
+            "s12"
+          ]
+        }
+      ],
       "sources": [
         "s7",
         "s4"
@@ -305,6 +320,56 @@
         {
           "label": "Equipment return",
           "value": "Store with photo ID or by mail"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Moving to a new address",
+          "url": "https://www.optimum.com/moving",
+          "steps": [
+            {"do": "tap", "label": "Move your service"},
+            {"do": "enter", "what": "Your new address"},
+            {"do": "choose", "what": "The date you want service set up"},
+            {"do": "choose", "what": "Self-setup or professional installation"}
+          ],
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Changing an internet or TV plan",
+          "url": "https://www.optimum.net/login",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "what": "Your account settings"},
+            {"do": "choose", "what": "The plan you want"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Changing an Optimum Mobile data plan",
+          "url": "https://mymobile.optimum.com/login",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "My lines"},
+            {"do": "choose", "what": "The line you want to change"},
+            {"do": "tap", "label": "My plan"},
+            {"do": "choose", "what": "Your new monthly data option"},
+            {"do": "tap", "label": "Update data option"},
+            {"do": "tap", "label": "Confirm"}
+          ],
+          "ends": "A message with your new data option and its start date",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
         }
       ],
       "sources": [
@@ -466,6 +531,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Cancel your Optimum Mobile service – Optimum Mobile",
+      "url": "https://support.optimummobile.com/hc/en-us/articles/360038318873-How-do-I-cancel-my-service",
+      "publisher": "Optimum Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s13": {
+      "title": "How do I change my monthly data options? – Optimum Mobile",
+      "url": "https://support.optimummobile.com/hc/en-us/articles/360052857293-How-do-I-change-my-monthly-data-options",
+      "publisher": "Optimum Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

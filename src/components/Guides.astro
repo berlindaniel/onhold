@@ -1,11 +1,12 @@
 ---
 /**
  * Guides for someone who has never done this before. First one question, "What do you need help with?", with a picture
- * for each answer. Then one small step at a time, built from the same parts in every guide: up to three numbered
- * pictures, one yellow button, plain questions with their answers, and one question at the end that leads on.
+ * for each answer. Then one small step at a time, built from the same parts in every guide: numbered
+ * pictures with one thing to do in each, one yellow button, plain questions with their answers, and one question at the end that leads on.
  * The address holds the open guide (#guide-…), so the browser's Back button returns to the choice.
  * Without JavaScript every step of every guide is listed.
  */
+import Action from './Action.astro';
 import Facts from './Facts.astro';
 import Frames from './Frames.astro';
 import Icon from './Icon.astro';
@@ -13,7 +14,7 @@ import OpenHours from './OpenHours.astro';
 import Picks from './Picks.astro';
 import Scene from './Scene.astro';
 import SourceKeys from './SourceKeys.astro';
-import type { Journey, Step } from '../lib/guide.ts';
+import { stops, type Journey, type Step, type Way } from '../lib/guide.ts';
 
 interface Props {
   guides: Journey[];
@@ -21,6 +22,9 @@ interface Props {
   report: string;
 }
 const { guides, report } = Astro.props;
+/** With many pictures the button stands in the first one, where it is needed. */
+const long = (way: Way) => way.frames.length > 3;
+const person = guides.some((guide) => guide.id === 'guide-agent');
 const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did you reach a person?', worked: 'Did it work?' };
 ---
 <div class="guides" data-guides>
@@ -65,10 +69,11 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
           {step.ways.map((way, k) => (
             <div class:list={['way', k === 0 && 'is-on']} data-way>
               {step.ways.length > 1 && <p class="way__name">{[way.name, way.about].filter(Boolean).join(': ')}</p>}
-              <Frames frames={way.frames} />
-              {(way.action || way.hours) && (
+              <Frames frames={way.frames} action={long(way) ? way.action : null} />
+              {((way.action && !long(way)) || way.hours || stops(way)) && (
                 <div class="way__go">
-                  {way.action && <a class="btn btn--call btn--big" href={way.action.href} rel={way.action.kind === 'open' ? 'noopener' : undefined}><Icon name={way.action.kind === 'call' ? 'phone' : 'out'} /> <span>{way.action.label.split(/(?<=\.)/).map((part) => <>{part}<wbr /></>)}</span></a>}
+                  {way.action && !long(way) && <Action action={way.action} big />}
+                  {stops(way) && person && <a class="btn btn--quiet" href="#guide-agent"><Icon name="person" /> Talk to a person</a>}
                   {way.hours && <OpenHours hours={way.hours} />}
                 </div>
               )}
@@ -133,7 +138,7 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
       const guide = guides.find((g) => !g.hidden);
       if (!reading || !guide) return;
       const lines = [...guide.querySelectorAll<HTMLElement>('.is-on [data-say]')].filter((el) => el.offsetParent);
-      for (const el of lines) speech!.speak(new SpeechSynthesisUtterance(el.innerText.replace(/^\d\s+/, '').replace(/\s*\n\s*/g, ', ')));
+      for (const el of lines) speech!.speak(new SpeechSynthesisUtterance(el.innerText.replace(/^\d+\s+/, '').replace(/\s*\n\s*/g, ', ')));
     }
     function setReading(on: boolean) {
       reading = on;

@@ -13,6 +13,7 @@
     "collect": "node --max-http-header-size=65536 pipeline/collect.ts",
     "load-facts": "node pipeline/load-facts.ts",
     "propose-facts": "node pipeline/propose-facts.ts",
+    "check-steps": "node pipeline/check-steps.ts",
     "public-record": "node pipeline/public-record.ts",
     "sample-reports": "node pipeline/make-sample-reports.ts",
     "ingest-report": "node pipeline/ingest-report.ts",
@@ -30,7 +31,7 @@
     "docs:update": "node pipeline/docs.ts",
     "docs:check": "node pipeline/docs.ts --check",
     "prepare": "git config core.hooksPath .githooks || true",
-    "test": "node --test pipeline/test/issue-flags.test.ts pipeline/test/comment.test.ts pipeline/test/collect.test.ts pipeline/test/draft.test.ts pipeline/test/industry.test.ts",
+    "test": "node --test pipeline/test/issue-flags.test.ts pipeline/test/comment.test.ts pipeline/test/collect.test.ts pipeline/test/draft.test.ts pipeline/test/industry.test.ts pipeline/test/guide.test.ts",
     "test:backend": "node --test --test-concurrency=1 pipeline/test/backend.test.ts pipeline/test/export.test.ts"
   },
   "engines": {

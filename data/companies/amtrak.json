@@ -136,6 +136,38 @@
         { "label": "Phone", "value": "800-872-7245" },
         { "label": "Text", "value": "268725 (AMTRAK)" }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "With your reservation number",
+          "steps": [
+            {"do": "tap", "label": "My Trip", "where": "Top of any page"},
+            {"do": "enter", "what": "Your reservation number and your email or phone number"},
+            {"do": "tap", "label": "Find Trip"},
+            {"do": "tap", "label": "Cancel Trip"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Booked while signed in",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "My Account", "where": "Top of any page"},
+            {"do": "tap", "label": "View/Edit"},
+            {"do": "tap", "label": "Cancel Trip"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": ["s9", "s10", "s8"]
     },
     {
@@ -154,6 +186,38 @@
         { "label": "Web", "value": "Amtrak.com or the Amtrak app" },
         { "label": "Refund time: credit card", "value": "14 days" }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "With your reservation number",
+          "steps": [
+            {"do": "tap", "label": "My Trip", "where": "Top of any page"},
+            {"do": "enter", "what": "Your reservation number and your email or phone number"},
+            {"do": "tap", "label": "Find Trip"},
+            {"do": "tap", "label": "Cancel Trip"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Booked while signed in",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "My Account", "where": "Top of any page"},
+            {"do": "tap", "label": "View/Edit"},
+            {"do": "tap", "label": "Cancel Trip"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s9"
+          ]
+        }
+      ],
       "sources": ["s10", "s8"]
     },
     {
@@ -169,6 +233,57 @@
         { "label": "Web", "value": "Modify Trip on Amtrak.com" },
         { "label": "App", "value": "Trip Tools > Modify Reservation" },
         { "label": "Phone", "value": "800-872-7245" }
+      ],
+      "paths": [
+        {
+          "on": "app",
+          "about": "A trip on the Home screen",
+          "steps": [
+            {"do": "tap", "label": "Trip Tools", "where": "Home screen card with the barcode"},
+            {"do": "tap", "label": "Modify Reservation"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "A trip you have to look up",
+          "steps": [
+            {"do": "enter", "what": "Your reservation number and your email or phone number"},
+            {"do": "tap", "label": "Change Trip", "where": "Right below the barcode"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "With an Amtrak account",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The reservation you want to change"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "With your reservation number",
+          "steps": [
+            {"do": "tap", "label": "My Trip", "where": "Top of any page"},
+            {"do": "enter", "what": "Your reservation number and your email or phone number"},
+            {"do": "tap", "label": "Find Trip"}
+          ],
+          "complete": false,
+          "sources": [
+            "s9"
+          ]
+        }
       ],
       "sources": ["s11", "s10", "s12"]
     },
@@ -187,6 +302,36 @@
         { "label": "Phone: baggage claim", "value": "800-872-7245 and ask for Customer Relations" },
         { "label": "Response: lost item", "value": "Email updates for up to 30 days" }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Lost item",
+          "url": "https://www.chargerback.com/reportLostItemCBEmbed.asp?CustomerID=16387",
+          "steps": [
+            {"do": "tap", "label": "Submit a Report"},
+            {"do": "enter", "what": "Your travel dates and stations and train numbers"},
+            {"do": "enter", "what": "Your email address"},
+            {"do": "enter", "what": "A detailed description of the item"}
+          ],
+          "ends": "An email with your Lost Item ID",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "phone",
+          "about": "Checked bag claim",
+          "steps": [
+            {"do": "call", "label": "1-800-USA-RAIL"},
+            {"do": "say", "label": "Customer Relations"}
+          ],
+          "complete": false,
+          "sources": [
+            "s4"
+          ]
+        }
+      ],
       "sources": ["s13", "s4"]
     },
     {
@@ -200,6 +345,23 @@
         { "label": "Phone", "value": "800-872-7245" },
         { "label": "Text", "value": "268725 (AMTRAK)" },
         { "label": "Response time", "value": "7–10 days" }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.amtrak.com/contact-us/email",
+          "steps": [
+            {"do": "tap", "label": "Select a Subject"},
+            {"do": "choose", "label": "Travel Experience Feedback"},
+            {"do": "enter", "what": "Your message"},
+            {"do": "tap", "label": "Submit"}
+          ],
+          "ends": "A note that your message has been sent",
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        }
       ],
       "sources": ["s5", "s8"]
     }

@@ -269,6 +269,40 @@
         {"label": "Refund time: card", "value": "7 business days (typical)"},
         {"label": "Refund time: other payment", "value": "20 calendar days (typical)"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Extra or refundable tickets",
+          "url": "https://www.delta.com/my-trips/search",
+          "steps": [
+            {"do": "tap", "label": "My Trips"},
+            {"do": "choose", "what": "The flight you want to cancel"},
+            {"do": "tap", "label": "Need to Cancel?"},
+            {"do": "tap", "label": "Start Flight Cancellation"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Within 24 hours of booking",
+          "url": "https://www.delta.com/my-trips/search",
+          "steps": [
+            {"do": "tap", "label": "My Trips"},
+            {"do": "choose", "what": "The trip you want to cancel"},
+            {"do": "tap", "label": "Need to Cancel?"},
+            {"do": "tap", "label": "Start Flight Cancellation"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        }
+      ],
       "sources": [
         "s4",
         "s3"
@@ -287,6 +321,39 @@
         {"label": "Exclusion", "value": "Basic tickets"},
         {"label": "Price difference", "value": "Applies"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.delta.com/my-trips/search",
+          "steps": [
+            {"do": "tap", "label": "My Trips"},
+            {"do": "choose", "what": "The flight you want to change"},
+            {"do": "tap", "label": "Change or Add Flights"},
+            {"do": "choose", "what": "Your new flight"},
+            {"do": "enter", "what": "Your payment for any fee or difference in price"}
+          ],
+          "ends": "A confirmation of your change",
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Flights Delta cancelled or delayed",
+          "steps": [
+            {"do": "open", "what": "The Fly Delta app"},
+            {"do": "tap", "label": "Find Alternative Flights"},
+            {"do": "choose", "what": "A different flight"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "ends": "A confirmation of your rebooked flight",
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        }
+      ],
       "sources": [
         "s2"
       ]
@@ -302,6 +369,39 @@
         {"label": "Booking source", "value": "delta.com or Fly Delta app"},
         {"label": "After 24 hours", "value": "eCredit less any cancellation fee"},
         {"label": "eCredit validity", "value": "1 year from purchase"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Non-refundable tickets",
+          "url": "https://www.delta.com/my-trips/search",
+          "steps": [
+            {"do": "tap", "label": "My Trips"},
+            {"do": "tap", "label": "Need to Cancel?"},
+            {"do": "tap", "label": "Start Flight Cancellation"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Extra or refundable tickets",
+          "url": "https://www.delta.com/my-trips/search",
+          "steps": [
+            {"do": "tap", "label": "My Trips"},
+            {"do": "choose", "what": "The flight you want to cancel"},
+            {"do": "tap", "label": "Need to Cancel?"},
+            {"do": "tap", "label": "Start Flight Cancellation"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        }
       ],
       "sources": [
         "s3"
@@ -319,6 +419,39 @@
         {"label": "Damage deadline: domestic", "value": "6 hours from arrival (exceptions listed)"},
         {"label": "Damage deadline: international", "value": "7 days"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Damaged bag reported at the airport",
+          "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
+          "steps": [
+            {"do": "tap", "label": "Begin Claim"},
+            {"do": "tap", "label": "Damaged Bag Claim"},
+            {"do": "enter", "what": "The file number from the Baggage Service Office"},
+            {"do": "enter", "what": "Your receipts for reimbursement"}
+          ],
+          "ends": "A message from Delta about your claim",
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Bag missing 6 days or more",
+          "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
+          "steps": [
+            {"do": "tap", "label": "Begin Claim"},
+            {"do": "enter", "what": "The file number from your airport baggage report"},
+            {"do": "tap", "label": "Potential Property Loss Claim"},
+            {"do": "enter", "what": "Your receipts for reimbursement"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6"
       ]
@@ -334,6 +467,20 @@
         {"label": "Mail", "value": "Accepted"},
         {"label": "Acknowledgement", "value": "30 days"},
         {"label": "Response", "value": "60 days"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.delta.com/us/en/need-help/overview",
+          "steps": [
+            {"do": "tap", "label": "Submit Comment & Complaint"},
+            {"do": "enter", "what": "The details of your complaint in the form"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
+        }
       ],
       "sources": [
         "s1",
@@ -492,6 +639,13 @@
       "publisher": "Delta Air Lines",
       "kind": "company",
       "checkedAt": "2026-12-23"
+    },
+    "s15": {
+      "title": "Delayed or Canceled Flight | Delta Air Lines",
+      "url": "https://www.delta.com/us/en/change-cancel/delayed-or-canceled-flight",
+      "publisher": "Delta Air Lines",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -226,6 +226,57 @@
           "value": "Next weekday if requested before midnight"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Starting service",
+          "url": "https://www.georgiapower.com/residential.html",
+          "steps": [
+            {"do": "tap", "label": "apply for electric service online"},
+            {"do": "enter", "what": "Your name"},
+            {"do": "enter", "what": "The address where you need power"},
+            {"do": "enter", "what": "Your Social Security number"},
+            {"do": "choose", "what": "The weekday you want service to start"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Stopping service",
+          "url": "https://www.georgiapower.com/residential.html",
+          "steps": [
+            {"do": "tap", "label": "Submit a Stop Service request"},
+            {"do": "enter", "what": "Your account number from your bill"},
+            {"do": "enter", "what": "Your account access code from your bill"},
+            {"do": "choose", "what": "The day you want service to stop"},
+            {"do": "enter", "what": "The address for your final bill"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Moving",
+          "url": "https://www.georgiapower.com/residential.html",
+          "steps": [
+            {"do": "tap", "label": "Start/Stop/Transfer Service"},
+            {"do": "enter", "what": "Your account number from your bill"},
+            {"do": "enter", "what": "Your account access code from your bill"},
+            {"do": "choose", "what": "The day to turn off service at your old address"},
+            {"do": "enter", "what": "Your new address"},
+            {"do": "choose", "what": "The weekday to turn on service at your new address"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        }
+      ],
       "sources": [
         "s3"
       ]
@@ -318,6 +369,23 @@
         {
           "label": "Status update",
           "value": "Online complaint status page"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://crs.psc.state.ga.us/Consumer/Contact/utilityIndustry.aspx?type=Complaint",
+          "steps": [
+            {"do": "tap", "label": "Electric"},
+            {"do": "choose", "what": "Georgia Power as the utility company"},
+            {"do": "enter", "what": "What happened"},
+            {"do": "enter", "what": "Your account details"},
+            {"do": "enter", "what": "Your name and address"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
         }
       ],
       "sources": [
@@ -442,6 +510,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Georgia Public Service Commission",
+      "url": "https://crs.psc.state.ga.us/Consumer/Contact/utilityIndustry.aspx?type=Complaint",
+      "publisher": "Georgia Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-25"
     }
   }
 }

@@ -271,6 +271,36 @@
           "value": "Claims page in MyHumana"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Tracking a claim",
+          "url": "https://www.humana.com/help",
+          "steps": [
+            {"do": "sign_in", "label": "MyHumana"}
+          ],
+          "ends": "The Claims page in MyHumana",
+          "complete": true,
+          "sources": [
+            "s7"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Medical care in the United States",
+          "url": "https://www.humana.com/member/documents-and-forms",
+          "steps": [
+            {"do": "tap", "label": "Health Benefits Claim Form"},
+            {"do": "enter", "what": "Your name and the member ID from your Humana ID card"},
+            {"do": "enter", "what": "An itemized statement from the provider"},
+            {"do": "enter", "what": "Your receipt or other proof of payment"}
+          ],
+          "complete": true,
+          "sources": [
+            "s6"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s7"
@@ -320,6 +350,50 @@
           "value": "7 days"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://resolutions.humana.com/grievances-appeals-forms/member-info",
+          "steps": [
+            {"do": "enter", "what": "Your member information"},
+            {"do": "choose", "what": "To appeal an unfavorable coverage decision"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Virginia Medicaid plans",
+          "url": "https://resolutions.humana.com/grievances-appeals-forms/member-info",
+          "steps": [
+            {"do": "open", "label": "Humana.com/denial"},
+            {"do": "enter", "what": "Your Humana member ID"},
+            {"do": "choose", "what": "Your date of birth"},
+            {"do": "enter", "what": "Your ZIP code"},
+            {"do": "tap", "label": "An appeal"},
+            {"do": "choose", "what": "A medication or a medical service"}
+          ],
+          "ends": "A Thank you message",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Employer plans by printed form",
+          "url": "https://www.humana.com/member/exceptions-and-appeals/drug-exceptions-appeals",
+          "steps": [
+            {"do": "tap", "label": "Grievance/Appeal Request Form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
+        }
+      ],
       "sources": [
         "s5",
         "s8"
@@ -361,6 +435,22 @@
           "value": "End of the month the request arrives"
         }
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Online request",
+          "url": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
+          "steps": [
+            {"do": "choose", "what": "The online questionnaire in English or Spanish"},
+            {"do": "enter", "what": "The details the disenrollment form asks for"},
+            {"do": "enter", "what": "Your electronic signature"}
+          ],
+          "complete": true,
+          "sources": [
+            "s3"
+          ]
+        }
+      ],
       "sources": [
         "s3"
       ]
@@ -387,6 +477,50 @@
         {
           "label": "Escalation for Medicare plans",
           "value": "Medicare Complaint Form at medicare.gov"
+        }
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://resolutions.humana.com/grievances-appeals-forms/member-info",
+          "steps": [
+            {"do": "enter", "what": "Your member information"},
+            {"do": "choose", "what": "To submit a grievance"}
+          ],
+          "complete": false,
+          "sources": [
+            "s12"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Virginia Medicaid plans",
+          "url": "https://resolutions.humana.com/grievances-appeals-forms/member-info",
+          "steps": [
+            {"do": "open", "label": "Humana.com/denial"},
+            {"do": "enter", "what": "Your Humana member ID"},
+            {"do": "choose", "what": "Your date of birth"},
+            {"do": "enter", "what": "Your ZIP code"},
+            {"do": "tap", "label": "A grievance"},
+            {"do": "choose", "what": "Each statement that describes your issue"}
+          ],
+          "ends": "A Thank you message",
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        },
+        {
+          "on": "web",
+          "about": "Employer plans by printed form",
+          "url": "https://www.humana.com/member/exceptions-and-appeals/drug-exceptions-appeals",
+          "steps": [
+            {"do": "tap", "label": "Grievance/Appeal Request Form"}
+          ],
+          "complete": false,
+          "sources": [
+            "s8"
+          ]
         }
       ],
       "sources": [
@@ -504,6 +638,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Online Appeal Form | File a Complaint or Request an Appeal | Humana",
+      "url": "https://resolutions.humana.com/grievances-appeals-forms/member-info",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s13": {
+      "title": "Grievances and Appeals | Humana Healthy Horizons in Virginia",
+      "url": "https://www.humana.com/medicaid/virginia/support/grievances-and-appeals",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

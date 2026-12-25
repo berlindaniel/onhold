@@ -310,6 +310,55 @@
         {"label": "Fios equipment return", "value": "30 days"},
         {"label": "Early termination fee", "value": "Up to $350 (contract)"}
       ],
+      "paths": [
+        {
+          "on": "chat",
+          "about": "Mobile line",
+          "url": "https://www.verizon.com/my-verizon/",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Chat with us"},
+            {"do": "enter", "label": "Cancel", "what": "The word Cancel in the question box"},
+            {"do": "choose", "what": "The prompts to disconnect the line or a live agent"}
+          ],
+          "complete": true,
+          "sources": [
+            "s1"
+          ]
+        },
+        {
+          "on": "chat",
+          "about": "Fios home service",
+          "url": "https://secure.verizon.com/signin",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "open", "label": "Account Settings & profile"},
+            {"do": "tap", "label": "Disconnect", "where": "Right side of the page"},
+            {"do": "tap", "label": "Start chat"},
+            {"do": "enter", "label": "disconnect", "what": "The word disconnect in the chat box"},
+            {"do": "tap", "label": "Disconnect Fios home service"},
+            {"do": "tap", "label": "Chat with a representative"}
+          ],
+          "complete": true,
+          "sources": [
+            "s2"
+          ]
+        },
+        {
+          "on": "chat",
+          "about": "5G Home Internet",
+          "url": "https://secure.verizon.com/signin",
+          "steps": [
+            {"do": "tap", "label": "Chat with us"},
+            {"do": "enter", "label": "Cancel", "what": "The word Cancel in the question box"},
+            {"do": "choose", "what": "The prompts to disconnect or a live agent"}
+          ],
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        }
+      ],
       "sources": [
         "s1",
         "s2"
@@ -327,6 +376,22 @@
         {"label": "Payment during dispute", "value": "Required"},
         {"label": "Late fees", "value": "My Verizon (eligible fees)"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "A late fee",
+          "url": "https://secure.verizon.com/signin",
+          "steps": [
+            {"do": "open", "label": "Bill Details"},
+            {"do": "choose", "what": "The option to dispute the late fee"}
+          ],
+          "ends": "A decision in My Verizon right away",
+          "complete": true,
+          "sources": [
+            "s5"
+          ]
+        }
+      ],
       "sources": [
         "s6",
         "s5"
@@ -343,6 +408,67 @@
         {"label": "Fee", "value": "None"},
         {"label": "Not eligible", "value": "Pending order"}
       ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://secure.verizon.com/signin",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "tap", "label": "Account"},
+            {"do": "tap", "label": "My plan"},
+            {"do": "tap", "label": "Plan overview"},
+            {"do": "tap", "label": "Change plan", "where": "Plan section"},
+            {"do": "choose", "what": "Your new plan"},
+            {"do": "choose", "what": "Your perks"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "choose", "label": "Select effective date", "what": "The date the change starts if you are asked"},
+            {"do": "tap", "label": "Confirm"}
+          ],
+          "complete": true,
+          "sources": [
+            "s15"
+          ]
+        },
+        {
+          "on": "app",
+          "steps": [
+            {"do": "open", "label": "My Verizon app"},
+            {"do": "choose", "what": "The Mobile tab or the Home tab depending on your plan"},
+            {"do": "choose", "what": "Your current plan", "where": "Device section"},
+            {"do": "choose", "what": "The mobile number you want to change if you have several", "where": "Upper right corner"},
+            {"do": "tap", "label": "Change plan"},
+            {"do": "choose", "what": "Your new plan"},
+            {"do": "choose", "what": "Your perks"},
+            {"do": "tap", "label": "Continue"},
+            {"do": "choose", "label": "Select effective date", "what": "The date the change starts if you are asked"},
+            {"do": "tap", "label": "Confirm"}
+          ],
+          "complete": true,
+          "sources": [
+            "s16"
+          ]
+        },
+        {
+          "on": "app",
+          "about": "Prepaid",
+          "steps": [
+            {"do": "open", "label": "My Verizon app"},
+            {"do": "tap", "label": "Menu"},
+            {"do": "tap", "label": "Account"},
+            {"do": "tap", "label": "My Plan"},
+            {"do": "tap", "label": "Explore plans"},
+            {"do": "choose", "label": "Select", "what": "Your new plan"},
+            {"do": "choose", "what": "“Not Now” or “Set up Auto Pay”"},
+            {"do": "tap", "label": "I agree to the Terms and Conditions"},
+            {"do": "tap", "label": "Purchase"},
+            {"do": "tap", "label": "Confirm"}
+          ],
+          "complete": true,
+          "sources": [
+            "s17"
+          ]
+        }
+      ],
       "sources": [
         "s7"
       ]
@@ -356,6 +482,24 @@
       "specs": [
         {"label": "Method", "value": "Notice of Dispute form"},
         {"label": "Deadline", "value": "60 days before arbitration"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "url": "https://www.verizon.com/about/nod/notice-of-dispute-wireless-form",
+          "steps": [
+            {"do": "enter", "what": "Your name"},
+            {"do": "enter", "what": "Your account number"},
+            {"do": "choose", "what": "A consumer account or a business account"},
+            {"do": "enter", "what": "Your account billing address"},
+            {"do": "enter", "what": "The details of your dispute"},
+            {"do": "choose", "label": "Review form", "what": "The page to review the form"}
+          ],
+          "complete": true,
+          "sources": [
+            "s13"
+          ]
+        }
       ],
       "sources": [
         "s6",
@@ -508,6 +652,34 @@
       "publisher": "Verizon",
       "kind": "company",
       "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Using wireless 5G Home Internet FAQs | Verizon Support",
+      "url": "https://www.verizon.com/support/using-5g-home-faqs/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s15": {
+      "title": "My Verizon Website - Manage Plan",
+      "url": "https://www.verizon.com/support/knowledge-base-231253/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s16": {
+      "title": "My Verizon app - Manage Plan",
+      "url": "https://www.verizon.com/support/knowledge-base-205750/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
+    },
+    "s17": {
+      "title": "My Verizon app for Prepaid - Manage Plan",
+      "url": "https://www.verizon.com/support/knowledge-base-213053/",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-25"
     }
   }
 }

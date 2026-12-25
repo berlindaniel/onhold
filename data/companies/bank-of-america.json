@@ -213,6 +213,36 @@
         {"label": "Eligible transactions", "value": "Posted only"},
         {"label": "Deadline", "value": "60 days from statement date (most transactions)"}
       ],
+      "paths": [
+        {
+          "on": "app",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The account with the transaction"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "tap", "label": "DISPUTE TRANSACTION"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        },
+        {
+          "on": "web",
+          "steps": [
+            {"do": "sign_in"},
+            {"do": "choose", "what": "The account with the transaction"},
+            {"do": "choose", "what": "The transaction you want to dispute"},
+            {"do": "tap", "label": "Dispute this transaction"},
+            {"do": "enter", "what": "Your answers to the questions on the screen"}
+          ],
+          "complete": true,
+          "sources": [
+            "s11"
+          ]
+        }
+      ],
       "sources": ["s11", "s3"]
     },
     {
@@ -253,6 +283,25 @@
         {"label": "Bank process", "value": "Not published"},
         {"label": "CFPB complaint", "value": "Online or 855-411-2372"},
         {"label": "CFPB response time", "value": "15 days (most companies)"}
+      ],
+      "paths": [
+        {
+          "on": "web",
+          "about": "Complaint to the CFPB",
+          "url": "https://www.consumerfinance.gov/complaint/",
+          "steps": [
+            {"do": "tap", "label": "Start a new complaint"},
+            {"do": "enter", "what": "What happened in your own words"},
+            {"do": "choose", "what": "Documents that support the facts"},
+            {"do": "choose", "what": "The company you are complaining about"},
+            {"do": "enter", "what": "Your name and contact details"}
+          ],
+          "ends": "Email updates about your complaint",
+          "complete": true,
+          "sources": [
+            "s14"
+          ]
+        }
       ],
       "sources": ["s1", "s14"]
     }
