@@ -1,0 +1,352 @@
+---
+/**
+ * The box behind a score: what it measures, what went into it, how many reports or sources it rests on and how old
+ * they are. One box serves the whole table. It opens on hover and keyboard focus, stays after a click or a tap, and
+ * closes with Escape. It sits right after its score in the page, so its link is the next stop of the Tab key.
+ */
+import Icon from './Icon.astro';
+import { href, type Company } from '../lib/data.ts';
+import { scoreData } from '../lib/score-box.ts';
+import { MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
+
+interface Props {
+  companies: Company[];
+}
+const data = {
+  base: href('/c/'),
+  minimum: { reports: MIN_SCORE_N, days: MIN_SCORE_DAYS },
+  checks: REACH_RUBRIC.map((x) => [REACH_SHORT[x.id], x.max] as const),
+  companies: Object.fromEntries(Astro.props.companies.map((c) => [c.facts.slug, { name: c.facts.shortName, ...scoreData(c) }])),
+};
+export type ScoreBoxData = typeof data;
+---
+<div class="scorebox" id="scorebox" popover="manual" role="group" aria-labelledby="scorebox-title" data-scorebox>
+  <div class="scorebox__head">
+    <p class="scorebox__title" id="scorebox-title"><span data-title></span> <span class="sample" data-sample>Sample</span></p>
+    <p class="scorebox__value num" data-value></p>
+    <button class="scorebox__close" type="button" aria-label="Close" data-close><Icon name="no" /></button>
+  </div>
+  <p data-lead></p>
+  <p class="scorebox__sub" data-sub></p>
+  <ul class="bars" data-rows></ul>
+  <dl data-facts></dl>
+  <a data-link></a>
+</div>
+<script type="application/json" is:inline data-scorebox-data set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+
+<script>
+  import type { ScoreBoxData } from './ScoreBox.astro';
+  import { good, tone } from '../lib/scale.ts';
+
+  const box = document.querySelector<HTMLElement>('[data-scorebox]')!;
+  const data = JSON.parse(document.querySelector('[data-scorebox-data]')!.textContent!) as ScoreBoxData;
+  const part = (name: string) => box.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const node = (tag: string, className: string, text = '') => Object.assign(document.createElement(tag), { className, textContent: text });
+
+  function bar(label: string, value: string, fill: number, quality: number | null) {
+    const row = node('li', 'bar');
+    const rail = node('span', `rail${quality === null ? ' rail--open' : ''}`);
+    rail.setAttribute('aria-hidden', 'true');
+    rail.style.setProperty('--value', String(fill));
+    if (quality !== null) rail.style.setProperty('--fill', tone(quality));
+    row.append(node('span', 'bar__label', label), node('span', 'bar__value num', value), rail);
+    return row;
+  }
+
+  type Measure = 'availability' | 'speed' | 'quality';
+  const count = (n: number, one: string) => `${n} ${one}${n === 1 ? '' : 's'}`;
+
+  function fill(button: HTMLButtonElement) {
+    const slug = button.closest<HTMLElement>('[data-company]')!.dataset.company!;
+    const id = button.dataset.score as Measure;
+    const c = data.companies[slug];
+    let lead: string;
+    let sub: string;
+    let rows: HTMLElement[];
+    let facts: [string, string][];
+    let link: [string, string];
+
+    if (id === 'availability') {
+      lead = 'How easy it is to reach a person. We check seven things and add up the points.';
+      sub = 'What gives points';
+      rows = data.checks.map(([label, max], i) => {
+        const points = c.checks[i];
+        return points < 0 ? bar(label, 'Not confirmed', 0, null) : bar(label, `${points} / ${max}`, (points / max) * 100, good.score(points, max));
+      });
+      facts = [
+        ['Comes from', count(c.sources, 'cited page')],
+        ['Last checked', c.checked],
+        ['Customer reports', 'Not used'],
+        ...(c.limited ? [['Limits', 'Company support pages could not be read'] as [string, string]] : []),
+      ];
+      link = ['#availability', 'See the sources'];
+    } else {
+      const basis = c[id];
+      const most = Math.max(1, ...(basis?.rows ?? []).map(([, n, minutes]) => (id === 'speed' ? minutes : n)));
+      lead = id === 'speed'
+        ? 'How long people waited for a person. The middle wait, averaged over the past month.'
+        : 'How people rated the help they got, from 1 to 5. The average over the past month.';
+      sub = id === 'speed' ? 'Middle wait by way of contact' : 'Ratings people gave';
+      rows = (basis?.rows ?? []).map(([label, n, value]) => (id === 'speed'
+        ? bar(`${label} (${count(n, 'report')})`, `${value} min`, (value / most) * 100, good.wait(value))
+        : bar(label, count(n, 'report'), (n / most) * 100, good.rating(value))));
+      facts = [
+        ['Comes from', c.sample ? 'Made-up sample reports' : 'Customer reports'],
+        ...(basis ? [['Sample size', count(basis.n, c.sample ? 'sample report' : 'report')], ['Dates', `${basis.from} to ${basis.to}`], ...basis.also] as [string, string][] : []),
+        ...(c.sample ? [['Real reports', `${c.real} so far. ${data.minimum.reports} on ${data.minimum.days} different days replace the sample.`] as [string, string]] : []),
+      ];
+      link = ['#ratings', 'See the reports'];
+    }
+
+    const label = button.closest('td')!.dataset.label!;
+    part('title').textContent = `${c.name}: ${label}`;
+    part('sample').hidden = id === 'availability' || !c.sample;
+    part('value').textContent = button.querySelector('.measure__figure')!.textContent!.replace(/\s+/g, ' ').trim();
+    part('lead').textContent = lead;
+    part('sub').textContent = sub;
+    part('sub').hidden = !rows.length;
+    part('rows').replaceChildren(...rows);
+    part('facts').replaceChildren(...facts.map(([name, value]) => {
+      const row = document.createElement('div');
+      row.append(node('dt', '', name), node('dd', '', value));
+      return row;
+    }));
+    const a = part('link') as HTMLAnchorElement;
+    a.href = `${data.base}${slug}/${link[0]}`;
+    a.textContent = link[1];
+  }
+
+  let current: HTMLButtonElement | null = null;
+  let pinned = false;
+  let timer = 0;
+  const sheet = matchMedia('(max-width: 640px)');
+
+  /** Under the score, else above it, else beside it: never over it. On a phone the box is a sheet at the bottom (see the styles). */
+  function place() {
+    if (!current) return;
+    if (sheet.matches) { box.style.translate = ''; return; }
+    const at = current.getBoundingClientRect();
+    if (at.bottom < 0 || at.top > innerHeight) { close(); return; }
+    const { offsetWidth: w, offsetHeight: h } = box;
+    const fits = (top: number) => top >= 12 && top + h + 12 <= innerHeight;
+    const over = [at.bottom + 8, at.top - h - 8].find(fits);
+    const side = at.right + 8 + w + 12 <= innerWidth ? at.right + 8 : at.left - w - 8;
+    const x = Math.max(12, over === undefined ? side : Math.min(at.left, innerWidth - w - 12));
+    const y = over ?? Math.max(12, Math.min(at.top, innerHeight - h - 12));
+    box.style.translate = `${x}px ${y}px`;
+  }
+  function open(button: HTMLButtonElement, pin = false) {
+    clearTimeout(timer);
+    pinned = pin || (pinned && current === button);
+    if (current === button) return;
+    close();
+    pinned = pin;
+    current = button;
+    fill(button);
+    button.after(box);
+    button.setAttribute('aria-expanded', 'true');
+    box.showPopover();
+    box.scrollTop = 0;
+    place();
+  }
+  function close() {
+    clearTimeout(timer);
+    if (!current) return;
+    current.setAttribute('aria-expanded', 'false');
+    current = null;
+    pinned = false;
+    if (box.matches(':popover-open')) box.hidePopover();
+  }
+  const later = (run: () => void, ms: number) => { clearTimeout(timer); timer = window.setTimeout(run, ms); };
+  /** The pointer may cross the gap between the score and its box. */
+  const leave = () => { if (!pinned) later(close, 220); };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-score]')) {
+    button.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse' && !pinned) later(() => open(button), current ? 60 : 140); });
+    button.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') leave(); });
+    button.addEventListener('focus', () => { if (button.matches(':focus-visible')) open(button); });
+    button.addEventListener('click', () => (pinned && current === button ? close() : open(button, true)));
+  }
+  box.addEventListener('pointerenter', () => clearTimeout(timer));
+  box.addEventListener('pointerleave', leave);
+  document.addEventListener('focusin', (event) => {
+    if (current && !box.contains(event.target as Node) && event.target !== current) close();
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (current && !box.contains(event.target as Node) && !current.contains(event.target as Node)) close();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !current) return;
+    const button = current;
+    const inside = box.contains(document.activeElement);
+    close();
+    if (inside) button.focus({ focusVisible: false } as FocusOptions);
+  });
+  part('close').addEventListener('click', () => { const button = current; close(); button?.focus({ focusVisible: false } as FocusOptions); });
+  addEventListener('scroll', place, { passive: true });
+  addEventListener('resize', place);
+  // gone before the next page takes its picture for the motion between pages
+  addEventListener('pagehide', close);
+</script>
+
+<style is:global>
+  /* a score is a button; its box says how it was made */
+  .score {
+    position: relative;
+    display: block;
+    width: calc(100% + 28px);
+    max-width: 188px;
+    margin: -12px -14px;
+    padding: 12px 14px;
+    border: 0;
+    border-radius: 18px;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out);
+  }
+  /* in a card the three scores stand closer together */
+  @media (max-width: 1080px) {
+    .score {
+      width: calc(100% + 12px);
+      max-width: none;
+      margin: -8px -6px;
+      padding: 8px 6px;
+      border-radius: 14px;
+    }
+  }
+  .score:hover,
+  .score[aria-expanded="true"] {
+    background: var(--paper-2);
+  }
+  /* nothing hovers on a touch screen: a small mark says there is more */
+  @media (hover: none) {
+    .score::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      right: 4px;
+      width: 16px;
+      height: 16px;
+      background: var(--ink-3);
+      -webkit-mask: var(--more) center / contain no-repeat;
+      mask: var(--more) center / contain no-repeat;
+      --more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.200' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.500M12 7.500v.1'/%3E%3C/svg%3E");
+    }
+  }
+  .scorebox {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 400px;
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+    margin: 0;
+    padding: 20px 22px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-row);
+    background: var(--paper-0);
+    color: var(--ink);
+    font-size: var(--t-small);
+    font-weight: 500;
+    line-height: 1.45;
+    text-align: left;
+    cursor: auto;
+  }
+  .scorebox:popover-open {
+    display: grid;
+    gap: 14px;
+    animation: scorebox-in 160ms var(--ease-out);
+  }
+  @keyframes scorebox-in {
+    from { opacity: 0; }
+  }
+  .scorebox [hidden] {
+    display: none;
+  }
+  .scorebox__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .scorebox__title {
+    font-size: var(--t-lead);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .scorebox__value {
+    flex: none;
+    font-size: var(--t-lead);
+  }
+  .scorebox__close {
+    display: none;
+    place-items: center;
+    align-self: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -10px -12px -10px 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--paper-2);
+    cursor: pointer;
+  }
+  .scorebox__close svg {
+    width: 22px;
+    height: 22px;
+  }
+  .scorebox__sub {
+    margin-bottom: -4px;
+    font-weight: 800;
+  }
+  .scorebox .bars {
+    gap: 10px;
+  }
+  .scorebox .bar {
+    gap: 4px 12px;
+  }
+  .scorebox .rail {
+    height: 8px;
+  }
+  .scorebox dl {
+    display: grid;
+    gap: 6px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+  .scorebox dl > div {
+    display: grid;
+    grid-template-columns: 132px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .scorebox dt {
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  .scorebox dd {
+    font-weight: 700;
+  }
+  .scorebox > a {
+    justify-self: start;
+    padding-block: 4px;
+    font-weight: 800;
+  }
+  @media (max-width: 640px) {
+    .scorebox {
+      inset: auto 12px 12px;
+      width: auto;
+      max-height: 82dvh;
+    }
+    .scorebox:popover-open {
+      animation: scorebox-up 280ms var(--ease-out);
+    }
+    .scorebox__close {
+      display: grid;
+    }
+  }
+  @keyframes scorebox-up {
+    from { translate: 0 100%; }
+  }
+</style>

@@ -289,7 +289,8 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 | What answers first | curated facts only | `frontDoor()` |
 | Ratings and report figures | reports, or sample reports | `reportStats()` |
 | Guide: agent routes | curated facts only | `personRoutes()` in `src/lib/guide.ts` |
-| Guide: requests | curated facts only | `journeys()` in `src/lib/guide.ts`, from `tasks[].specs` |
+| Guide: requests | curated facts only | `journeys()` in `src/lib/guide.ts` and the questions in `src/lib/plain.ts`, from `tasks[].specs` |
+| Score box on the index | curated facts, or the reports behind the figure | `scoreData()` in `src/lib/score-box.ts` |
 | Chat menu | curated facts only | `chatOptions()` in `src/lib/guide.ts` |
 | AI agent prompts | curated facts only | `prompts()` in `src/lib/prompts.ts` |
 | Public record | CFPB / DOT as published | `pipeline/public-record.ts` |
@@ -300,8 +301,12 @@ Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`
 
 A guide is derived, never written. `personRoutes()` lists a company's documented routes to a person in
 the fixed order of `ROUTE_TIERS` (direct answer, callback, phone shortcut, chat transfer, staffed channel,
-main line). Each request is one entry of `tasks`. `journeys()` sorts its `specs` rows into the steps Check the terms, Send the request, Track the result
-and Escalate if stuck by the words in their labels, so a new label should say what it is (deadline, fee, time). To improve a guide, improve
+main line). Each request is one entry of `tasks`. `journeys()` sorts its `specs` rows into the steps Get your things, Know the rules, the request itself,
+Wait for the answer and Get more help by the words in their labels, so a new label should say what it is (deadline, fee, time).
+Rows that say where to do it (`Web`, `App`, `Phone`, `Chat`, `Mail`, `In person`, `Start point`) become the pictures and the button of a
+step; menu names go in order with ` > ` between them. Every other row becomes a question: `src/lib/plain.ts` holds one question per kind of
+label (`Deadline` is "How long do I have?"). Prefer a label that is already there. A new one reads "What about …?" until it gets a
+question of its own. To improve a guide, improve
 the facts: add a `humanRoute` and `shortcut` to a phone line (from a source), set `callback`, `frontDoor`
 or `chat.humanHandoff`, or fill in a task's `path`, `specs` and `url`. Reports never reorder the routes. When real
 reports keep naming a route the facts do not document, that is the cue to look for a source for it.

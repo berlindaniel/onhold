@@ -1,15 +1,19 @@
 ---
 /**
- * Guides as pills. One is open at a time: a journey of steps, with tips beside each step.
- * The visitor goes on until the request is resolved. Without JavaScript every step is listed.
+ * Guides for someone who has never done this before. First one question, "What do you need help with?", with a picture
+ * for each answer. Then one small step at a time, built from the same parts in every guide: up to three numbered
+ * pictures, one yellow button, plain questions with their answers, and one question at the end that leads on.
+ * The address holds the open guide (#guide-…), so the browser's Back button returns to the choice.
+ * Without JavaScript every step of every guide is listed.
  */
-import Glyph from './Glyph.astro';
+import Facts from './Facts.astro';
+import Frames from './Frames.astro';
 import Icon from './Icon.astro';
 import OpenHours from './OpenHours.astro';
-import Rail from './Rail.astro';
+import Picks from './Picks.astro';
+import Scene from './Scene.astro';
 import SourceKeys from './SourceKeys.astro';
-import type { Journey } from '../lib/guide.ts';
-import { DOOR, METHOD } from '../lib/labels.ts';
+import type { Journey, Step } from '../lib/guide.ts';
 
 interface Props {
   guides: Journey[];
@@ -17,142 +21,193 @@ interface Props {
   report: string;
 }
 const { guides, report } = Astro.props;
-const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
-/** Phone numbers inside a value become links. */
-const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((text, i) => ({ text, dial: i % 2 === 1 }));
+const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did you reach a person?', worked: 'Did it work?' };
 ---
 <div class="guides" data-guides>
-  <div class="guides__pills" role="group" aria-label="Guides">
-    {guides.map((guide, i) => (
-      <button class="btn btn--quiet pill" type="button" aria-expanded={String(i === 0)} aria-controls={guide.id} data-pill>{guide.title} <Icon name="down" /></button>
-    ))}
+  <div class="picker" data-picker>
+    <p class="picker__ask">What do you need help with?</p>
+    <Picks items={guides.map((guide) => ({ href: `#${guide.id}`, name: guide.title, scene: guide.scene }))} />
   </div>
 
-  {guides.map((guide, i) => (
-    <article class="journey" id={guide.id} aria-label={guide.title} hidden={i > 0} data-journey>
-      <Rail steps={guide.steps.map((step) => step.title)} />
-      <div class="journey__steps">
-        {guide.steps.map((step, n) => (
-          <section class:list={['step', n === 0 && 'is-on']} aria-label={`Step ${n + 1} ${step.title}`} data-step>
-            <div class="step__main">
-              <h3 tabindex="-1">{step.title}</h3>
-              <dl class="spec">
-                {step.rows.map((row) => (
-                  <div><dt>{row.label}</dt><dd>{parts(row.value).map((p) => (p.dial ? <a class="nowrap" href={`tel:+1${p.text.replace(/\D/g, '')}`}>{p.text}</a> : p.text))}</dd></div>
-                ))}
-                {step.route && (
-                  <Fragment>
-                    <div><dt>{guide.id === 'guide-agent' ? 'Contact' : `Route to human: ${step.route.tierLabel}`}</dt><dd>{step.route.title}{step.route.detail && <span class="step__detail">{step.route.detail}</span>}</dd></div>
-                    <div><dt>Answered by</dt><dd><Glyph kind={step.route.door} label={DOOR[step.route.door]} text small /></dd></div>
-                    <div><dt>Hours</dt><dd>{step.route.hours ? <OpenHours hours={step.route.hours} /> : 'Not published'}</dd></div>
-                  </Fragment>
-                )}
-              </dl>
-              <div class="step__links">
-                {step.route?.action && <a class:list={['btn', 'btn--small', step.route.action.kind === 'call' ? 'btn--call' : 'btn--quiet']} href={step.route.action.href} rel={step.route.action.kind === 'open' ? 'noopener' : undefined}>{step.route.action.kind === 'call' ? <Fragment><Icon name="phone" /> {step.route.title}</Fragment> : <Fragment>{step.route.title} <Icon name="out" /></Fragment>}</a>}
-                {step.route && !step.route.action && <a class="btn btn--quiet btn--small" href={step.route.icon === 'chat' ? '#chat' : '#channels'}>{step.route.icon === 'chat' ? 'Chat' : 'Channel'} details <Icon name="down" /></a>}
-                {step.links.map((url) => <a class="btn btn--quiet btn--small" href={url} rel="noopener">{host(url)} <Icon name="out" /></a>)}
-              </div>
-            </div>
-            <div class="step__tips">
-              <h4>Before you move on</h4>
-              <ul>
-                {step.tips.map((tip) => <li><span>{tip.text}</span> {tip.sources.length ? <SourceKeys refs={tip.sources} /> : <span class="tag">All companies</span>}</li>)}
+  {guides.map((guide) => (
+    <article class="guide" id={guide.id} aria-labelledby={`${guide.id}-title`} hidden data-guide>
+      <div class="guide__tools">
+        <a class="btn btn--quiet btn--small" href="#guide"><Icon name="back" /> All guides</a>
+        <button class="btn btn--quiet btn--small" type="button" aria-pressed="false" hidden data-read><Icon name="sound" /> <span data-read-label>Read it to me</span></button>
+      </div>
+      <header class="guide__head">
+        <h3 id={`${guide.id}-title`}>{guide.title}</h3>
+        <div class="progress" data-progress>
+          <p data-count>Step 1 of {guide.steps.length}</p>
+          <span class="progress__bar" aria-hidden="true">{guide.steps.map((_, n) => <i class:list={[n === 0 && 'is-on']}></i>)}</span>
+        </div>
+      </header>
+
+      {guide.steps.map((step, n) => (
+        <section class:list={['step', n === 0 && 'is-on']} aria-label={`Step ${n + 1}: ${step.title}`} data-step>
+          <h4 tabindex="-1" data-say>{step.title}</h4>
+
+          {step.items.length > 0 && (
+            <div class="ready">
+              <span class="ready__scene"><Scene name="list" /></span>
+              <ul class="ticks">
+                {step.items.map((item) => <li><label class="tick" data-say><input type="checkbox" /> <span>{item}</span></label></li>)}
               </ul>
             </div>
-          </section>
-        ))}
-        <section class="step step--done" aria-label="Resolved" data-done>
-          <div class="step__main">
-            <h3 tabindex="-1">Problem solved <span class="step__count" data-used></span></h3>
-            <div class="step__links">
-              <a class="btn btn--quiet btn--small" href={report}><Icon name="plus" /> Share how it went</a>
-              <button class="btn btn--quiet btn--small" type="button" data-restart>Start over</button>
+          )}
+
+          {step.ways.length > 1 && (
+            <div class="ways" role="group" aria-label="Choose one way">
+              <p>Choose one way</p>
+              {step.ways.map((way, k) => <button class="btn btn--quiet btn--small" type="button" aria-pressed={String(k === 0)} data-pick={k}>{[way.name, way.about].filter(Boolean).join(': ')}</button>)}
+            </div>
+          )}
+          {step.ways.map((way, k) => (
+            <div class:list={['way', k === 0 && 'is-on']} data-way>
+              {step.ways.length > 1 && <p class="way__name">{[way.name, way.about].filter(Boolean).join(': ')}</p>}
+              <Frames frames={way.frames} />
+              {(way.action || way.hours) && (
+                <div class="way__go">
+                  {way.action && <a class="btn btn--call btn--big" href={way.action.href} rel={way.action.kind === 'open' ? 'noopener' : undefined}><Icon name={way.action.kind === 'call' ? 'phone' : 'out'} /> <span>{way.action.label.split(/(?<=\.)/).map((part) => <>{part}<wbr /></>)}</span></a>}
+                  {way.hours && <OpenHours hours={way.hours} />}
+                </div>
+              )}
+            </div>
+          ))}
+
+          {step.facts.length > 0 && <div class:list={['known', step.ways.length > 0 && 'known--more']}><Facts facts={step.facts} /></div>}
+
+          <div class="step__go" data-go>
+            {n > 0 && <button class="btn btn--quiet" type="button" data-back><Icon name="back" /> Back</button>}
+            {step.ask === 'next'
+              ? <button class="btn btn--go btn--big" type="button" data-next>Next <Icon name="arrow" /></button>
+              : (
+                <div class="answer" role="group" aria-label={QUESTION[step.ask]!}>
+                  <p data-say>{QUESTION[step.ask]}</p>
+                  <button class="btn btn--go" type="button" data-yes><Icon name="yes" /> Yes</button>
+                  <button class="btn btn--quiet" type="button" data-next><Icon name="no" /> No</button>
+                </div>
+              )}
+          </div>
+        </section>
+      ))}
+
+      {([
+        { id: 'done', scene: 'done', title: 'You did it!', text: 'Tell us how it went. It helps the next person.' },
+        { id: 'stuck', scene: 'rate', title: 'Those are all the ways we know', text: 'Tell us what happened. Your report warns others and shows the company what to fix.' },
+      ] as const).map((end) => (
+        <section class="step end" aria-label={end.title} data-end={end.id}>
+          <span class="end__scene"><Scene name={end.scene} /></span>
+          <div class="end__words">
+            <h4 tabindex="-1" data-say>{end.title}</h4>
+            <p data-say>{end.text}</p>
+            <div class="end__go">
+              <a class="btn btn--call btn--big" href={report}><Icon name="flag" /> File a report</a>
+              <button class="btn btn--quiet" type="button" data-restart>Start again</button>
             </div>
           </div>
         </section>
-      </div>
-      <footer class="journey__foot">
-        <div class="journey__go" data-go>
-          <button class="btn btn--quiet btn--small" type="button" disabled data-back>Back</button>
-          <button class="btn btn--quiet btn--small next" type="button" disabled={guide.steps.length < 2} data-next>{guide.steps.length > 1 ? `Next: ${guide.steps[1].title}` : 'Next'}</button>
-          <button class="btn btn--quiet btn--small" type="button" data-resolved><Icon name="yes" /> This solved it</button>
-        </div>
-        <p class="journey__source">{guide.id !== 'guide-agent' && <Fragment><span>Method</span> <Glyph kind={METHOD[guide.method].kind} label={METHOD[guide.method].label} text small /></Fragment>} <span>Source</span> <SourceKeys refs={guide.sources} /></p>
-      </footer>
+      ))}
+      <p class="guide__source">Facts from <SourceKeys refs={guide.sources} /> <span>Tips on what to say and keep are from Onhold.</span></p>
     </article>
   ))}
   <noscript><style is:inline>
-    .journey[hidden] { display: grid !important; }
-    .journey .step { display: grid !important; }
-    .journey .step--done, .journey__go, .rail-steps, .guides__pills { display: none !important; }
+    .guide[hidden], .guide .step, .guide .way { display: grid !important; }
+    .guide .end, .guide__tools, .progress, .ways, .step__go { display: none !important; }
+    .way__name { display: block !important; }
   </style></noscript>
 </div>
 
 <script>
+  const speech = 'speechSynthesis' in window ? window.speechSynthesis : null;
+
   for (const root of document.querySelectorAll<HTMLElement>('[data-guides]')) {
-    const pills = [...root.querySelectorAll<HTMLButtonElement>('[data-pill]')];
-    const journeys = [...root.querySelectorAll<HTMLElement>('[data-journey]')];
+    const picker = root.querySelector<HTMLElement>('[data-picker]')!;
+    const guides = [...root.querySelectorAll<HTMLElement>('[data-guide]')];
+    /** reads the step on screen, and every step after it, until it is switched off */
+    let reading = false;
 
-    /** Opens one journey, or none. */
-    function open(id: string | null) {
-      journeys.forEach((journey, i) => {
-        journey.hidden = journey.id !== id;
-        pills[i].setAttribute('aria-expanded', String(journey.id === id));
-      });
+    /** Reads what is on screen, in order. */
+    function read() {
+      speech?.cancel();
+      const guide = guides.find((g) => !g.hidden);
+      if (!reading || !guide) return;
+      const lines = [...guide.querySelectorAll<HTMLElement>('.is-on [data-say]')].filter((el) => el.offsetParent);
+      for (const el of lines) speech!.speak(new SpeechSynthesisUtterance(el.innerText.replace(/^\d\s+/, '').replace(/\s*\n\s*/g, ', ')));
     }
-    pills.forEach((pill, i) => pill.addEventListener('click', () => open(pill.getAttribute('aria-expanded') === 'true' ? null : journeys[i].id)));
+    function setReading(on: boolean) {
+      reading = on;
+      for (const button of root.querySelectorAll<HTMLButtonElement>('[data-read]')) {
+        button.setAttribute('aria-pressed', String(on));
+        button.querySelector('[data-read-label]')!.textContent = on ? 'Stop reading' : 'Read it to me';
+      }
+      read();
+    }
+    addEventListener('pagehide', () => speech?.cancel());
 
-    // a link to a guide opens it first, then goes there
+    /** Shows one guide, or the choice of guides. */
+    function open(id: string | null) {
+      setReading(false);
+      picker.hidden = id !== null;
+      for (const guide of guides) guide.hidden = guide.id !== id;
+    }
     function follow(hash: string) {
-      const journey = journeys.find((j) => `#${j.id}` === hash);
-      if (!journey) return;
-      open(journey.id);
-      root.scrollIntoView({ block: 'start' });
+      const guide = guides.find((g) => `#${g.id}` === hash);
+      const from = guides.find((g) => !g.hidden);
+      // the browser's Back button, from the first guide opened, leads to an address without a hash
+      if (!guide && hash !== '#guide' && !(hash === '' && from)) return;
+      open(guide?.id ?? null);
+      // a guide that had come to its end starts over; one left half way goes on where it was
+      guide?.querySelector<HTMLElement>('[data-end].is-on [data-restart]')?.click();
+      (root.closest('section') ?? root).scrollIntoView({ block: 'start' });
+      if (guide) guide.querySelector<HTMLElement>('.step.is-on h4')!.focus({ preventScroll: true });
+      else if (from) picker.querySelector<HTMLElement>(`[href="#${from.id}"]`)?.focus({ preventScroll: true });
     }
     addEventListener('hashchange', () => follow(location.hash));
+    // the same link twice does not change the address
     document.addEventListener('click', (event) => {
-      const link = (event.target as Element).closest('a[href^="#guide-"]');
+      const link = (event.target as Element).closest('a[href^="#guide"]');
       if (link && link.getAttribute('href') === location.hash) follow(location.hash);
     });
-    follow(location.hash);
 
-    for (const journey of journeys) {
-      const steps = [...journey.querySelectorAll<HTMLElement>('[data-step]')];
-      const marks = [...journey.querySelectorAll<HTMLButtonElement>('[data-to]')];
-      const done = journey.querySelector<HTMLElement>('[data-done]')!;
-      const go = journey.querySelector<HTMLElement>('[data-go]')!;
-      const back = journey.querySelector<HTMLButtonElement>('[data-back]')!;
-      const next = journey.querySelector<HTMLButtonElement>('[data-next]')!;
-      const resolved = journey.querySelector<HTMLButtonElement>('[data-resolved]')!;
-      let at = 0;
+    for (const guide of guides) {
+      const steps = [...guide.querySelectorAll<HTMLElement>('[data-step]')];
+      const ends = [...guide.querySelectorAll<HTMLElement>('[data-end]')];
+      const bars = [...guide.querySelectorAll<HTMLElement>('.progress__bar i')];
+      const count = guide.querySelector<HTMLElement>('[data-count]')!;
 
-      function show(n: number, finished = false) {
-        at = n;
-        steps.forEach((step, i) => step.classList.toggle('is-on', !finished && i === n));
-        done.classList.toggle('is-on', finished);
-        marks.forEach((mark, i) => {
-          mark.toggleAttribute('data-passed', i < n || (finished && i === n));
-          if (!finished && i === n) mark.setAttribute('aria-current', 'step');
-          else mark.removeAttribute('aria-current');
-        });
-        back.disabled = n === 0;
-        next.disabled = n === steps.length - 1;
-        next.hidden = next.disabled;
-        if (!next.disabled) next.textContent = `Next: ${marks[n + 1].querySelector('.rail-steps__name')!.textContent}`;
-        go.hidden = finished;
-        if (finished) journey.querySelector('[data-used]')!.textContent = `Steps used ${n + 1} / ${steps.length}`;
-        const title = (finished ? done : steps[n]).querySelector<HTMLElement>('h3')!;
-        title.focus({ preventScroll: true });
+      function show(target: HTMLElement, forward = true) {
+        const n = steps.indexOf(target);
+        for (const step of [...steps, ...ends]) step.classList.toggle('is-on', step === target);
+        guide.toggleAttribute('data-backward', !forward);
+        bars.forEach((bar, i) => bar.classList.toggle('is-on', n < 0 || i <= n));
+        count.textContent = n < 0 ? 'The end' : `Step ${n + 1} of ${steps.length}`;
+        target.querySelector<HTMLElement>('h4')!.focus({ preventScroll: true });
         // steps differ in height: bring the top of the new one back when it is out of sight
-        if (title.getBoundingClientRect().top < 0) journey.scrollIntoView({ block: 'start' });
+        if (guide.getBoundingClientRect().top < 0) guide.scrollIntoView({ block: 'start' });
+        read();
       }
-      marks.forEach((mark, i) => mark.addEventListener('click', () => show(i)));
-      back.addEventListener('click', () => show(at - 1));
-      next.addEventListener('click', () => show(at + 1));
-      resolved.addEventListener('click', () => show(at, true));
-      journey.querySelector('[data-restart]')!.addEventListener('click', () => show(0));
+      const end = (id: string) => ends.find((x) => x.dataset.end === id)!;
+
+      steps.forEach((step, n) => {
+        step.querySelector('[data-back]')?.addEventListener('click', () => show(steps[n - 1], false));
+        step.querySelector('[data-next]')?.addEventListener('click', () => show(steps[n + 1] ?? end('stuck')));
+        step.querySelector('[data-yes]')?.addEventListener('click', () => show(end('done')));
+        const picks = [...step.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+        const ways = [...step.querySelectorAll<HTMLElement>('[data-way]')];
+        picks.forEach((pick, k) => pick.addEventListener('click', () => {
+          picks.forEach((p, i) => p.setAttribute('aria-pressed', String(i === k)));
+          ways.forEach((way, i) => way.classList.toggle('is-on', i === k));
+          read();
+        }));
+      });
+      for (const x of ends) x.querySelector('[data-restart]')!.addEventListener('click', () => show(steps[0], false));
+
+      const button = guide.querySelector<HTMLButtonElement>('[data-read]')!;
+      button.hidden = !speech;
+      button.addEventListener('click', () => setReading(!reading));
     }
+    if (location.hash.startsWith('#guide-')) follow(location.hash);
   }
 </script>
 
@@ -160,159 +215,286 @@ const parts = (value: string) => value.split(/(\b\d{3}-\d{3}-\d{4}\b)/).map((tex
   .guides {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-4);
-    scroll-margin-top: var(--s-7);
   }
-  .guides__pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+  .picker[hidden],
+  .guide[hidden] {
+    display: none;
   }
-  .pill {
-    line-height: 1.2;
-    text-align: left;
+
+  /* ---- the choice ---- */
+  .picker__ask {
+    margin-bottom: var(--s-4);
+    font-size: var(--t-h3);
+    font-weight: 800;
+    line-height: 1.25;
   }
-  .pill:not([aria-expanded="true"]):hover {
-    background: var(--paper-1);
-    color: var(--ink);
-  }
-  .pill :global(svg) {
-    transition: rotate 280ms var(--ease-out);
-  }
-  .pill[aria-expanded="true"] {
-    background: var(--ink);
-    color: var(--paper-0);
-  }
-  .pill[aria-expanded="true"] :global(svg) {
-    rotate: 180deg;
-  }
-  .journey {
+  /* ---- one guide ---- */
+  .guide {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-5);
     padding: var(--s-5);
-    border: 1.5px solid var(--edge);
+    border: 2px solid var(--ink);
     border-radius: var(--r-panel);
-    animation: journey-open 420ms var(--ease-out);
+    scroll-margin-top: var(--s-4);
+    animation: guide-open 420ms var(--ease-out);
   }
-  .journey[hidden] {
-    display: none;
-  }
-  @keyframes journey-open {
+  @keyframes guide-open {
     from { clip-path: inset(0 0 100% 0 round 32px); }
     to { clip-path: inset(0 0 0 0 round 32px); }
   }
-  .journey__foot,
-  .journey__go,
-  .journey__source,
-  .step__links {
+  .guide__tools {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    justify-content: space-between;
     gap: 10px;
   }
-  .journey__foot {
-    justify-content: space-between;
-    gap: var(--s-3);
-  }
-  .next[hidden] {
+  .guide__tools [hidden] {
     display: none;
   }
-  .journey__go[hidden] {
-    display: none;
-  }
-  .next:not(:disabled) {
+  .guide__tools [aria-pressed="true"],
+  .ways [aria-pressed="true"] {
     background: var(--ink);
     color: var(--paper-0);
   }
-  .next:not(:disabled):hover {
-    background: var(--ink-2);
+  .guide__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-5);
+    padding-bottom: var(--s-4);
+    border-bottom: 1px solid var(--line);
   }
-  .journey__source {
+  .guide__head h3 {
+    color: var(--ink-2);
+  }
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 800;
+  }
+  .progress__bar {
+    display: flex;
+    gap: 6px;
+  }
+  .progress__bar i {
+    width: 34px;
+    height: 12px;
+    border-radius: var(--r-pill);
+    background: var(--paper-3);
+    transition: background-color 300ms var(--ease-out);
+  }
+  .progress__bar .is-on {
+    background: var(--ink);
+  }
+  .guide__source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
     color: var(--ink-3);
     font-size: var(--t-small);
   }
 
+  /* ---- one step ---- */
   .step {
+    --from: 28px;
     display: none;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-    align-content: start;
-    gap: var(--s-5) var(--s-7);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
   }
   .step.is-on {
     display: grid;
-    animation: step-in 320ms var(--ease-out);
+    animation: step-in 340ms var(--ease-out);
+  }
+  .guide[data-backward] .step {
+    --from: -28px;
   }
   @keyframes step-in {
-    from { opacity: 0; translate: 24px 0; }
-  }
-  .step__main {
-    display: grid;
-    align-content: start;
-    gap: var(--s-3);
-  }
-  .step h3 {
-    margin: 0;
-    font-size: var(--t-h3);
-    font-weight: 800;
-    outline: none;
-  }
-  .step__count {
-    margin-left: 8px;
-    color: var(--ink-3);
-    font-size: var(--t-small);
-    font-weight: 700;
-  }
-  .step__detail {
-    display: block;
-    color: var(--ink-3);
-    font-weight: 500;
+    from { opacity: 0; translate: var(--from) 0; }
   }
   .step h4 {
     margin: 0;
-    line-height: 1.5;
-    font-size: var(--t-lead);
+    font-size: var(--t-h1);
     font-weight: 800;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    text-wrap: balance;
+    outline: none;
   }
-  .step__tips {
-    display: grid;
-    align-content: start;
-    gap: var(--s-3);
-  }
-  .step__tips li {
+
+  .ready {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    gap: var(--s-6);
+  }
+  .ready__scene {
+    flex: none;
+    width: 190px;
+  }
+  .ticks {
+    flex: 1;
+    display: grid;
+    gap: 6px;
+  }
+  .tick {
+    display: flex;
+    align-items: center;
+    gap: 18px;
     min-height: 60px;
-    padding: 14px 0;
-    border-top: 1px solid var(--line);
+    font-size: var(--t-h3);
+    font-weight: 700;
+    line-height: 1.3;
+    cursor: pointer;
+  }
+  .tick input {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--t-lead);
     font-weight: 700;
   }
-  @media (max-width: 820px) {
-    .step {
-      grid-template-columns: minmax(0, 1fr);
-    }
+  .ways p {
+    margin-right: 6px;
   }
+  .ways .btn {
+    line-height: 1.2;
+    text-align: left;
+  }
+  .way {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+  }
+  .way.is-on {
+    display: grid;
+  }
+  .way__name {
+    display: none;
+    font-weight: 800;
+  }
+  .way__go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3) var(--s-4);
+  }
+  .known--more {
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .step__go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+  }
+  .step__go > :last-child {
+    margin-left: auto;
+  }
+  .answer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+  .answer p {
+    margin-right: 8px;
+    font-size: var(--t-h3);
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .end {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+    gap: var(--s-6);
+  }
+  .end__words {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .end__words p {
+    max-width: 46ch;
+    font-size: var(--t-h3);
+    line-height: 1.4;
+  }
+  .end__go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: var(--s-2);
+  }
+
   @media (max-width: 640px) {
-    .guides__pills .btn {
-      min-height: 46px;
-      padding: 0 13px;
-      gap: 5px;
-      font-size: var(--t-micro);
-    }
-    .journey {
-      padding: var(--s-4);
+    .guide {
+      gap: var(--s-4);
+      padding: var(--s-3);
       border-radius: var(--r-row);
     }
-    .journey__go {
+    .step {
+      gap: var(--s-4);
+    }
+    .step h4 {
+      font-size: var(--t-h2);
+    }
+    .ready__scene {
+      display: none;
+    }
+    .tick {
+      font-size: 1.25rem;
+    }
+    .step__go,
+    .answer {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       width: 100%;
     }
-    .journey__go [data-resolved] {
+    .step__go > :last-child {
+      margin-left: 0;
+    }
+    .step__go > :only-child,
+    .answer,
+    .answer p {
       grid-column: 1 / -1;
+    }
+    .answer p {
+      margin: 0;
+    }
+    /* the way on comes first under the thumb, the way back below it */
+    .answer {
       grid-row: 1;
+    }
+    .step__go .btn {
+      min-height: 60px;
+      padding-inline: 14px;
+      line-height: 1.2;
+    }
+    .end {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-3);
+    }
+    .end__scene {
+      width: 150px;
+    }
+    .end__words p {
+      font-size: var(--t-lead);
     }
   }
 </style>

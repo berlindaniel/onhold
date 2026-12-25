@@ -1,0 +1,66 @@
+---
+/** Plain questions with their answers, each led by a small drawing. */
+import Scene from './Scene.astro';
+import type { Fact } from '../lib/plain.ts';
+interface Props {
+  facts: Fact[];
+}
+const { facts } = Astro.props;
+/** Phone numbers inside a value become links. */
+const parts = (value: string) => value.split(/(\b(?:1-)?\d{3}-\d{3}-\d{4}\b)/).map((text, i) => ({ text, dial: i % 2 === 1 }));
+---
+<dl class="facts">
+  {facts.map((fact) => (
+    <div class="fact" data-say>
+      <dt><span class="fact__scene"><Scene name={fact.scene} /></span> {fact.question}</dt>
+      {fact.answers.map((answer) => (
+        <dd>{answer.about && <span class="fact__about">{answer.about}</span>} {parts(answer.text).map((p) => (p.dial ? <a class="nowrap" href={`tel:+1${p.text.replace(/\D/g, '').slice(-10)}`}>{p.text}</a> : p.text))}</dd>
+      ))}
+    </div>
+  ))}
+</dl>
+
+<style>
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: var(--s-5) var(--s-6);
+  }
+  .fact {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+  }
+  .fact dt {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: var(--t-lead);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .fact__scene {
+    flex: none;
+    width: 74px;
+  }
+  .fact dd {
+    padding-left: 88px;
+    font-size: var(--t-lead);
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+  .fact__about {
+    display: block;
+    color: var(--ink-3);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  @media (max-width: 640px) {
+    .fact__scene {
+      width: 58px;
+    }
+    .fact dd {
+      padding-left: 72px;
+    }
+  }
+</style>

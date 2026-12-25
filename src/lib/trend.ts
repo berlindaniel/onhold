@@ -43,12 +43,21 @@ export interface WindowStats {
 const addDays = (day: string, n: number) => new Date(Date.parse(day) + n * DAY).toISOString().slice(0, 10);
 const round = (n: number, digits: number) => Number(`${Math.round(Number(`${n}e${digits}`))}e-${digits}`);
 
+/**
+ * Weights depend on every report, not only those in a window. A report's weight rests on its own day and the days
+ * before it, so later reports do not change it and one calculation serves every day of the year.
+ */
+const weighed = new WeakMap<Report[], ReturnType<typeof dayWeights>>();
+function weightsOf(reports: Report[]) {
+  if (!weighed.has(reports)) weighed.set(reports, dayWeights(reports));
+  return weighed.get(reports)!;
+}
+
 /** Report figures for the 30 days ending on `day`. Keep in step with intake.window_stats() in supabase/migrations. */
 export function windowStats(reports: Report[], day: string, min = { count: MIN_SCORE_N, days: MIN_SCORE_DAYS }): WindowStats {
   const from = addDays(day, 1 - WINDOW);
   const list = reports.filter((r) => r.date >= from && r.date <= day && receivedOn(r) <= day);
-  // Weights depend on every report received by then, not only those in the window.
-  const weights = dayWeights(reports.filter((r) => receivedOn(r) <= day));
+  const weights = weightsOf(reports);
   const enough = list.reduce((sum, r) => sum + weights.get(r)!, 0) >= min.count - 1e-9 && reportDays(list) >= min.days;
   const waits = list.filter((r) => r.minutesToHuman !== null).map((r) => ({ value: r.minutesToHuman!, weight: weights.get(r)! }));
   const average = (of: (r: Report) => number) => weightedMean(list.map((r) => ({ value: of(r), weight: weights.get(r)! })));
@@ -89,7 +98,13 @@ export interface Trend {
   sample: boolean;
 }
 
+/** Worked out once per company: the index and its score boxes both ask for it. */
+const known = new WeakMap<Company, Trend | null>();
 export function trend(c: Company): Trend | null {
+  if (!known.has(c)) known.set(c, build(c));
+  return known.get(c)!;
+}
+function build(c: Company): Trend | null {
   const last = [c.snapshots.at(-1)?.day, c.reports[0]?.date].filter((d): d is string => Boolean(d)).sort().at(-1);
   if (!last) return null;
   const sample = Boolean(c.stats?.sample);

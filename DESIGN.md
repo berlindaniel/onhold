@@ -21,7 +21,7 @@ colors:
 typography:
   display-index:
     fontFamily: "M PLUS Rounded 1c, ui-rounded, Hiragino Maru Gothic ProN, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "5.125rem"
+    fontSize: "5.75rem"
     fontWeight: 800
     lineHeight: 1.08
     letterSpacing: "-0.025em"
@@ -226,8 +226,10 @@ Onhold reads like a well-set product data sheet: a label, a value, a source. A v
 
 Few constructs, used everywhere: a measure, a bar chart, a label and value list, a table, a fold. Every page is built from those five, plus the trend graphs of a company, set in equal columns, with space between them.
 
+The guides, How to use Onhold and the Help center are for someone who has never done this before (owner's request, 2026-12-24: "so easy that a 5 year old or a grandparent without technology experience could read them"). They have their own set of constructs, drawings first: numbered pictures, questions with answers, big choices.
+
 **Key Characteristics:**
-- Descriptors only. No sentences, slogans or catchphrases on any page.
+- Two voices. Data speaks in descriptors. Guides, How to use Onhold, the Help center and the score box speak in short plain sentences.
 - Three measures on every company, always in this order: Availability Score, Speed, Quality.
 - Two chart forms: a horizontal bar with its label and value above it, and one small trend graph per measure.
 - Equal columns and mirrored panels. The same rows in the same order on every company page.
@@ -235,6 +237,8 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 - Light only. One typeface. Company logos stand free in their own colours.
 
 ## Copy
+
+### Data: tables, measures, charts, forms, Our Methods
 
 - Descriptors and values, not sentences. "Median wait for agent", not "How long people usually wait".
 - No commas. Join with "+" or "or", or use separate rows. Numerals keep their thousands separator. Official titles in cited data keep their wording.
@@ -246,11 +250,18 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 - "Not confirmed" means no source either way. "Not found" and "None" mean looked for and absent. Never swap them.
 - Dates are YYYY-MM-DD. Ranges use an en dash. Units follow the figure.
 - Source page titles are quoted as published.
-- Two exceptions: the headline and intro at the top of the index are the owner's own sentences, kept word for word. Each step of Our Methods opens with a short explainer to the reader, also in the owner's own words (2026-12-23) and kept word for word.
+- Exceptions: the slogan on the index is the owner's, "Get help. Help others." (2026-12-24), with a line under it that says what a visitor does here and why a report matters. Each step of Our Methods opens with a short explainer in the owner's own words (2026-12-23), kept word for word.
+
+### Plain words: guides, How to use Onhold, Help center, score box
+
+- Short sentences and common words. Speak to the reader. Say "person", not "human", "representative" or "agent".
+- A caption is a verb and little else: Call, Open, Look for, Say, Wait for a person. It is the same for every company. What differs stands beneath it: exact names on a tag, words to say in a speech bubble.
+- A fact is a question a visitor would ask, with the documented answer: "How long do I have?", "Does it cost money?", "When will I hear back?". `src/lib/plain.ts` holds the questions, one per kind of fact, for all companies. Answers keep the words of the data file.
+- One question at a time, answered with Yes or No. No jargon in the question.
 
 ## Colors
 
-- **Signage Yellow** (`person`, #ffd447): a human, and the Call action. Human discs, route discs, the Call button, a documented shortcut, the wordmark tile. Never text or a thin line on white. Hover is `person-hover`.
+- **Signage Yellow** (`person`, #ffd447): a human, and the one thing to do next. Human discs, route discs, File a report, the action of a guide step, one part of every drawing, the wordmark tile. Never text or a thin line on white. Hover is `person-hover`.
 - **Line Open Green** (`open`) and **Line Closed Red** (`closed`): live open and closed status, as text and dot.
 - **Scale** (`scale-0` #c8321c, `scale-1` #e8711a, `scale-2` #eaa400, `scale-3` #6fa814, `scale-4` #15803d; 0 poor, 4 good): every bar that runs from poor to good, and the picked 1 to 5 cells on the report form. Mixed without steps in `src/lib/scale.ts`. Marks only, never text.
 - **Paper 0** page, every card, fields, quiet buttons. **Paper 1** tracks of range and tab controls, chips, hover. **Paper 2** stronger hover, chosen option, tags. **Paper 3** bar tracks and source keys.
@@ -260,7 +271,7 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 
 ### Named Rules
 
-**The One Job Rule.** Yellow is an agent or a way to one. Everything automated is black and white.
+**The One Job Rule.** Yellow is a person or the one thing to do next. At most one yellow button is in sight at a time: File a report at the top of a company page (owner's request, 2026-12-24), the action of the step in a guide. Everything automated is black and white.
 
 **The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, closure types, relief rates) stay ink. Trend lines take the same colours by height (owner's request, 2026-12-23).
 
@@ -272,7 +283,8 @@ Few constructs, used everywhere: a measure, a bar chart, a label and value list,
 
 M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular numerals. Data figures use `.num`.
 
-- **Index headline** (800, 5.7vw from 2.5rem to 5.125rem; 9.1vw on phones): two lines from 761px up, between the two bars.
+- **Index headline** (800, 7.6vw from 4rem to 5.75rem; 12.5vw on phones): two lines at every width, between the two bars.
+- **Guides:** step heading H1 size (H2 on phones), captions and choices H3 size, answers Lead. Nothing a visitor must read is smaller than Lead.
 - **Display** (800, 3.5rem; 2.25rem on phones): the page heading everywhere else.
 - **H2** (800, 2rem): section headings. **H3** (1.375rem): panel headings.
 - **Lead** (1.125rem): fold titles, chart titles. Company names in the index are H3 size at 800.
@@ -285,7 +297,9 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 - One centred wrap, 1320px, 44px sides (20px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
 - **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company 24%, then five equal columns. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
-- **Company page, in order:** name with quick actions (number, Chat, Guides, File report), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (pills), Customer reports (three equal charts), Reference (folds).
+- **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (three equal cells), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (three equal charts), Reference (folds).
+- **Top bar:** three tabs, How to use Onhold, File a report, Help center (owner's request, 2026-12-24). The index has none selected; the wordmark leads there. Our Methods, Privacy, corrections and requests are in the footer and the Help center.
+- **How to use Onhold:** three numbered pictures, why a report matters, what the numbers mean. **Help center:** four big choices, then questions in folds.
 - **Our Methods:** a rail of five steps, one on screen at a time: Collect, Score, Route, Reports, Correct. Each opens with a short explainer, then one list, table or worked example. The rest is folded under it. **Report form:** six steps in one outlined list, one open at a time, plus a 420px list of what follows (owner's request, 2026-12-23).
 - Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
@@ -303,7 +317,7 @@ Motion shows that two things are the same thing. Figures may move and grow but n
 - **Opening:** the pause mark holds for 200ms, then its bars part and uncover the headline, and the first rows draw their bars. Only for a visitor who arrives from outside the site.
 - **Sort and filter:** rows travel to their new place (520ms, `src/scripts/flip.ts`). After a filter they close up from at most 160px away, so the list is never empty. A second change picks them up mid-way.
 - **Scroll:** a row further down draws its three bars in turn as it comes into view, then the agent disc lands.
-- **Menus and guides:** unrolled from the top (300 to 420ms). Steps slide in from the right, and the rail fills between them.
+- **Menus and guides:** unrolled from the top (300 to 420ms). Guide steps slide in from the right, or from the left on the way back.
 - **Trends:** lines are drawn day by day once. A change of range zooms every graph around the last day (520ms).
 - **Controls:** the black capsule slides between options (320ms, `src/scripts/seg.ts`), a fold unrolls (340ms open, 180ms closed), colours change in 160ms, a press is 0.97.
 - `--ease-out` for everything that arrives, `--ease-part` for the opening only. No loops.
@@ -338,16 +352,28 @@ Every dropdown is one construct (owner's request, 2026-12-23): company search, p
 - The index has its search field in the Company heading, which filters the table with every letter (owner's request, 2026-12-23). As cards, that heading stays above the list.
 
 ### Quick menus (`Quick.astro`)
-Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row. At 720px and under the number has a row of its own.
-File report is the one button without a menu (owner's request, 2026-12-24). It opens the report form with the company selected.
+Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row. At 760px and under File a report and the number each have a row of their own.
+File a report is first, yellow, and the one button without a menu (owner's request, 2026-12-24). It opens the report form with the company selected.
 Rows are name, detail and one status: line status, first response or method. Chat has two halves: the company's documented chat and message options, and a prompt for an AI agent. The prompt is built from cited facts, shown in full and editable, then opened in ChatGPT, Claude, Grok or Perplexity. Gemini takes no prompt from a link, so the prompt is copied and the button says Paste.
 
 ### Guides (`Guides.astro`)
-Pills, one open at a time (owner's request, 2026-12-23). A pill opens a journey: a rail of numbered steps, the documented facts and actions of the current step, and Pro tips beside them. Requests run Check the terms, Send the request, Track the result, Escalate if stuck, and a step without documented facts is left out. Agent contact has one step per route, named as an action. Steps and buttons read as things to do (owner's request, 2026-12-23). A tip carries a source key or the tag General, which is the same for every company. Next, which names the step it opens, is the filled button. This solved it ends the journey and offers the report form.
+For someone who has never done this before (owner's request, 2026-12-24). Every guide of every company has the same parts in the same places:
+1. **Choice** (`Picks.astro`): "What do you need help with?" and one big row per guide, with its drawing. The address holds the open guide, so the browser's Back button returns here.
+2. **Step:** a heading, then up to three numbered pictures (`Frames.astro`), one yellow button that does it, and the documented facts as questions with answers (`Facts.astro`). When there is more than one way to do it, "Choose one way" shows them one at a time, the best first.
+3. **Way on:** Next, or a question: "Did you reach a person?", "Did it work?". No leads to the next step. Yes ends the guide and asks for a report. So does the last No.
+Requests run Get your things, Know the rules, the request itself, Wait for the answer, Get more help. A step without documented facts is left out, except the first, the request and the last. Talk to a person has one step per route, most direct first.
+Read it to me reads the step on screen, and every step after it, until it is switched off. Without JavaScript all steps are listed.
+Names on tags and answers come from cited facts. Tips on what to say and keep are the same for every company, and each guide says so beside its sources.
+
+### Drawings (`Scene.astro`)
+One set, 120 by 96, one ink line, white fill. Exactly one part is yellow: the thing to touch, or the person or thing that helps. The same drawing always means the same thing. A drawing never stands without its words.
+
+### Score box (`ScoreBox.astro`)
+Every score on the index opens a box that says how it was made (owner's request, 2026-12-24): what it measures, what went into it, where it comes from, sample size, dates, and how many real reports there are. The reports counted are exactly those behind the number (`src/lib/score-box.ts`). It opens on hover, keyboard focus, click and tap, never covers its own score, and closes with Escape. On a phone it is a sheet at the bottom.
 
 ### Steps (`Rail.astro`, `Order.astro`, `ReportStage.astro`)
 One disc for every step (`.stepdisc`): ringed ahead, filled when current, ticked when passed. The way forward is the ink button (`.btn--go`).
-- **Rail:** equal columns joined by a line that fills. Used by the guides and Our Methods. Names hide on phones, where the step heading carries them.
+- **Rail:** equal columns joined by a line that fills. Used by Our Methods. Names hide on phones, where the step heading carries them.
 - **Order:** a numbered list of name and one descriptor, for things that happen in a fixed sequence. `stack` for a narrow column.
 - **Report form:** a question appears when the one before it is answered. A finished step closes to its answers on one line with Edit. Continue names what is missing. After an edit it returns to the first open step, or to Send report.
 - **Our Methods:** every part keeps its address (`/method/#availability`), which opens its step. Steps out of sight are still found by the browser's search in the page. Availability Score shows one company's points per check.
@@ -371,7 +397,7 @@ Rows of one outlined list, parted by hairlines. Each is a native `details`: titl
 Human (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashed). Yes, Partial and No for facts. Always beside a text label.
 
 ### Route to human
-Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Reach a human guide steps through all of them with first response, hours and one action. A documented shortcut is a Pro tip with its source ("Key 0").
+Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Talk to a person guide steps through all of them, one route per step, with hours and one action. A documented shortcut is the second picture of its step ("Press 0").
 
 ### Company logos (`Logo.astro`)
 Files in `src/assets/logos/`, named by company slug, with origins in `SOURCES.md` there. No tile, tint or border. Centred in a 64 by 42px box in the index; 76px tall on a company page (52px on phones).
@@ -383,7 +409,7 @@ Open, Closed or Hours unknown, with the next change under it. Worked out in the 
 Numbered 20px capsules, ascending. Each opens the Sources fold at its entry.
 
 ### Buttons and inputs
-Call is yellow, everything else is a white capsule with an ink outline. An untouched slider is hatched with no thumb. Form errors list the missing fields in ink, not red.
+The one thing to do next is yellow (`.btn--call`), the way on in a set of steps is ink (`.btn--go`), everything else is a white capsule with an ink outline. In guides the main button is 68px tall (`.btn--big`). An untouched slider is hatched with no thumb. Form errors list the missing fields in ink, not red.
 
 ## Do's and Don'ts
 
@@ -396,8 +422,8 @@ Call is yellow, everything else is a white capsule with an ink outline. An untou
 - **Do** set every card on white inside a 1.5px outline: solid Edge, or dashed Edge for sample data (owner's request, 2026-12-23).
 
 ### Don't:
-- **Don't** write sentences on a page. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.
-- **Don't** put information in hover labels. The one exception is the preview on each index column heading (owner's request, 2026-12-23), which also opens on keyboard focus and repeats the Definitions table.
+- **Don't** write sentences where data stands. Plain sentences belong to the guides, How to use Onhold, the Help center and the score box. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.
+- **Don't** put information in hover labels. Two exceptions: the preview on each index column heading (owner's request, 2026-12-23), which also opens on keyboard focus and repeats the Definitions table, and the score box, which also opens on focus, click and tap.
 - **Don't** add a third chart form, a second typeface or another accent colour.
 - **Don't** give a card a grey ground, nest cards, or use side stripes, gradients, blur or shadows.
 - **Don't** recolour or box a company's logo.

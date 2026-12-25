@@ -7,6 +7,7 @@ import Logo from '../components/Logo.astro';
 import Measure from '../components/Measure.astro';
 import Select from '../components/Select.astro';
 import ScaleKey from '../components/ScaleKey.astro';
+import ScoreBox from '../components/ScoreBox.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
 import { MEASURES, measures } from '../lib/measures.ts';
@@ -35,9 +36,9 @@ const HELP = {
   route: 'Shortest documented way to reach a human at the company.',
 };
 
-/** The owner's words. The one place on the site that speaks in sentences. */
-const HEADLINE = 'Customer service simplified';
-const INTRO = 'We help streamline your experience with major brands, from finding the right resource to sharing feedback to hold them accountable';
+/** The slogan is the owner's (2026-12-24). The line under it says what a visitor does here, and why a report matters. */
+const HEADLINE = ['Get help.', 'Help others.'];
+const INTRO = ['Find the best way to reach a real person at a major brand, then ', 'report how it went', '. Every report keeps the information accurate for the next person and holds brands accountable for how they treat customers.'];
 
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
@@ -53,9 +54,9 @@ const rows = all.map((c) => {
 });
 ---
 <Base
-  title={`${HEADLINE} | Onhold`}
-  description={INTRO}
-  current="companies"
+  title={`${HEADLINE.join(' ')} | Onhold`}
+  description={INTRO.join('')}
+  search={false}
   landing="chart"
 >
   <div class="wrap">
@@ -63,10 +64,10 @@ const rows = all.map((c) => {
       <div class="hold">
         <span class="hold__tile" aria-hidden="true"></span>
         <span class="hold__bar" aria-hidden="true"></span>
-        <h1>{HEADLINE}</h1>
+        <h1>{HEADLINE.map((line) => <span>{line} </span>)}</h1>
         <span class="hold__bar hold__bar--end" aria-hidden="true"></span>
       </div>
-      <p>{INTRO}</p>
+      <p>{INTRO[0]}<a href={href('/report/')}>{INTRO[1]}</a>{INTRO[2]}</p>
     </header>
 
     <div class="board" data-board>
@@ -128,13 +129,13 @@ const rows = all.map((c) => {
                   <a class="index__link" data-part="company-name" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName}</a>
                 </span>
               </th>
-              <td data-label="Availability Score" data-v={c.reach.score}><Measure value={m.availability} compact part="availability" /></td>
+              <td data-label="Availability Score" data-v={c.reach.score}><button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="availability"><Measure value={m.availability} compact part="availability" /><span class="visually-hidden">How this score was made</span></button></td>
               <td data-label="Speed" data-v={m.speed.value ?? ''}>
-                <Measure value={m.speed} compact part="speed" />
+                <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="speed"><Measure value={m.speed} compact part="speed" /><span class="visually-hidden">How this score was made</span></button>
                 {m.speed.sample && <span class="sample index__tag">Sample</span>}
               </td>
               <td data-label="Quality" data-v={m.quality.value ?? ''}>
-                <Measure value={m.quality} compact part="quality" />
+                <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="quality"><Measure value={m.quality} compact part="quality" /><span class="visually-hidden">How this score was made</span></button>
                 {m.quality.sample && <span class="sample index__tag">Sample</span>}
               </td>
               <td data-label="Phone status" data-live-sort data-v={lineRank}>
@@ -149,6 +150,7 @@ const rows = all.map((c) => {
           ))}
         </tbody>
       </table>
+      <ScoreBox companies={all} />
       <p class="empty" data-empty hidden>
         <span>0 results</span>
         <button type="button" class="btn btn--quiet btn--small" data-clear>Reset</button>
@@ -238,7 +240,7 @@ const rows = all.map((c) => {
     // The company name is the real link. A click anywhere else on its row follows it.
     body.addEventListener('click', (event) => {
       const target = event.target as HTMLElement;
-      if (target.closest('a, button') || window.getSelection()?.toString()) return;
+      if (target.closest('a, button, [data-scorebox]') || window.getSelection()?.toString()) return;
       target.closest('tr')?.querySelector<HTMLAnchorElement>('.index__link')?.click();
     });
 
@@ -331,10 +333,14 @@ const rows = all.map((c) => {
     padding: clamp(8px, 1.4vw, 20px) calc(var(--bar) + var(--gap));
   }
   .hold h1 {
-    font-size: clamp(1.75rem, 9.1vw, 2.75rem);
+    font-size: clamp(2.5rem, 12.5vw, 3.5rem);
     line-height: 1.08;
     letter-spacing: -0.025em;
     text-wrap: balance;
+  }
+  .hold h1 span {
+    display: block;
+    white-space: nowrap;
   }
   .hold__bar {
     position: absolute;
@@ -350,9 +356,11 @@ const rows = all.map((c) => {
     display: none;
   }
   @media (min-width: 761px) {
+    .hold {
+      width: min(100%, 820px);
+    }
     .hold h1 {
-      /* two lines at every width from here up */
-      font-size: clamp(2.5rem, 5.7vw, 5.125rem);
+      font-size: clamp(4rem, 7.6vw, 5.75rem);
     }
   }
 

@@ -29,7 +29,7 @@ const withDot = all.filter((c) => c.record?.dot).length;
 const STEPS = [
   { id: 'collect', name: 'Collect', title: 'Collect data', intro: "Customer support links and guides are scattered across help pages, complaint records, stale websites, and other inferior experiences. Onhold brings it together in one place. Tap any source number on a company page to see exactly where our facts came from." },
   { id: 'score', name: 'Score', title: 'Score companies', intro: "We score brands so that they can be held externally accountable for their customer support quality. The algorithm prioritizes whether you can reach a human, how long the engagement takes, and whether you got the result you needed." },
-  { id: 'route', name: 'Route', title: 'Rank routes to human', intro: "Sometimes you just need a person. We rank every documented way to reach one, from a direct answer down to the main phone line. Open Reach a human on any company page, start with the first route and only move down the list if you need to." },
+  { id: 'route', name: 'Route', title: 'Rank routes to human', intro: "Sometimes you just need a person. We rank every documented way to reach one, from a direct answer down to the main phone line. Open Talk to a person on any company page, start with the first route and only move down the list if you need to." },
   { id: 'reports', name: 'Reports', title: 'Check customer reports', intro: `Help improve Onhold by reporting your experience with us. Every report is human-verified and checked before it counts towards ratings, so fakes and pile-ons have a hard time moving a score.${anySample ? ' Until enough real reports arrive, you’ll see labeled sample data.' : ''}` },
   { id: 'limits', name: 'Correct', title: 'Correct errors', intro: "Phone numbers, links, and policies can change quickly, so sometimes we’ll get it wrong. Spot something off? Send us a correction with a source. The team reviews it and the fix joins a public history that anyone can check." },
 ];
@@ -66,7 +66,6 @@ const COLORS = {
 <Base
   title="Our Methods | Onhold"
   description="Onhold method specification. Data collection. Scores. Route to human order. Report checks. Limits and corrections."
-  current="method"
 >
   <div class="wrap">
     <header class="pagehead"><h1>Our Methods</h1></header>
@@ -235,8 +234,9 @@ const COLORS = {
               <dl class="spec">
                 <div><dt>Input</dt><dd>Cited facts only. Step without documented facts omitted.</dd></div>
                 <div><dt>Staffed channels per guide</dt><dd>{STAFFED_SHOWN}</dd></div>
-                <div><dt>Pro tip with source key</dt><dd>Documented by cited source</dd></div>
-                <div><dt>Pro tip: All companies</dt><dd>Same for all companies. No source.</dd></div>
+                <div><dt>Questions and answers</dt><dd>Fact labels turned into questions by fixed rules. Same question for all companies.</dd></div>
+                <div><dt>Names on tags</dt><dd>Documented by cited source</dd></div>
+                <div><dt>Tips on what to say and keep</dt><dd>Same for all companies. No source. A documented key or phrase comes first.</dd></div>
                 <div><dt>AI agent prompt</dt><dd>Cited facts + request. No customer reports. Editable before use.</dd></div>
               </dl>
             </Fold>
@@ -371,7 +371,7 @@ const COLORS = {
       <div class="go" data-go>
         <button class="btn btn--quiet" type="button" disabled data-back>Back</button>
         <button class="btn btn--go" type="button" data-next><span>Next: <span data-next-name>{STEPS[1].name}</span></span></button>
-        <a class="btn btn--quiet" href={href('/report/')} data-finish hidden><Icon name="plus" /> Report form</a>
+        <a class="btn btn--quiet" href={href('/report/')} data-finish hidden><Icon name="flag" /> File a report</a>
       </div>
     </div>
     <noscript><style is:inline>

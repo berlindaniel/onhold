@@ -34,7 +34,7 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 
 Every company carries the same three measures: **Availability Score** (cited facts), **Speed** and **Quality** (consumer reports).
 
-**Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. The owner's landing headline, set 2026-12-23: "Customer service simplified", with a one-sentence intro under it in their words. No other page carries slogans or mission lines.
+**Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. The owner's landing slogan, set 2026-12-24: "Get help. Help others." The line under it makes clear that filing reports is a core part of Onhold: it keeps the information accurate and holds brands accountable. No other page carries slogans.
 
 Success means a visitor can decide how to contact a company, or whether to pick that brand, within a minute, and trusts the numbers because each one shows where it came from.
 
@@ -61,7 +61,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 
 - Name: Onhold (confirmed by the owner).
 - Binding reference from the brief: "The UI should be inspired by Flighty."
-- Voice (the owner's words, 2026-12-23): "pure descriptors, avoid commas and catchphrases. talk like you're bound to industrial spec code language." No sentence-like text and no slogans on pages. Neutral toward companies.
+- Voice (the owner's words, 2026-12-23): "pure descriptors, avoid commas and catchphrases. talk like you're bound to industrial spec code language." That holds for data. Guides are the exception (the owner's words, 2026-12-24): "so easy that a 5 year old or a grandparent without technology experience could read them and understand what to do", with "consistent visual constructs from guide to guide". Neutral toward companies.
 - Layout (the owner's words): "simple graphs, charts, space in the layout, lists/tables, and symmetrical/easy to view constructs."
 
 ## Evidence on Hand

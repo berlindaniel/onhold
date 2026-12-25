@@ -1,0 +1,84 @@
+---
+/** How the site works, in three steps drawn like the guides, so a visitor who has read one can read the other. */
+import Base from '../layouts/Base.astro';
+import Facts from '../components/Facts.astro';
+import Frames from '../components/Frames.astro';
+import Icon from '../components/Icon.astro';
+import { BACKEND } from '../lib/backend.ts';
+import { companies, href } from '../lib/data.ts';
+import type { Frame } from '../lib/guide.ts';
+import type { Fact } from '../lib/plain.ts';
+import { WAIT_POOR } from '../lib/scale.ts';
+import { MIN_SCORE_DAYS, MIN_SCORE_N } from '../lib/scoring.ts';
+
+const STEPS: Frame[] = [
+  { scene: 'search', text: 'Find your company' },
+  { scene: 'list', text: 'Follow its guide, one small step at a time' },
+  { scene: 'rate', text: 'File a report to say how it went' },
+];
+const REPORT: Frame[] = [
+  { scene: 'check', text: BACKEND ? 'We check it for spam and private details' : 'We read it and check it for private details' },
+  { scene: 'megaphone', text: 'It goes on the company’s page for everyone to see' },
+  { scene: 'person', text: 'The next person knows what to expect' },
+];
+const fact = (scene: Fact['scene'], question: string, text: string): Fact => ({ scene, question, answers: [{ about: null, text }] });
+const NUMBERS: Fact[] = [
+  fact('person', 'Availability Score', 'How easy it is to reach a person. 100 is the best.'),
+  fact('clock', 'Speed', `How many minutes people waited for a person. Less is better. ${WAIT_POOR} or more is poor.`),
+  fact('rate', 'Quality', 'How people rated the help they got. 5 is the best.'),
+  fact('call', 'Phone status', 'Whether the phone line is open right now.'),
+  fact('open', 'Route to human', 'The most direct way we know to reach a person.'),
+  fact('info', 'Sample', `Made-up numbers that hold the place until ${MIN_SCORE_N} real reports arrive on ${MIN_SCORE_DAYS} different days.`),
+];
+const count = companies().length;
+---
+<Base
+  title="How to use Onhold | Onhold"
+  description="Find your company, follow its guide, then file a report. Each report helps the next person and holds the company accountable."
+  current="how"
+>
+  <div class="wrap how">
+    <header class="pagehead">
+      <h1>How to use Onhold</h1>
+    </header>
+    <div class="sections">
+      <section aria-label="Three steps">
+        <Frames frames={STEPS} />
+        <div class="how__go">
+          <a class="btn btn--go btn--big" href={href('/#chart')}><Icon name="search" /> Choose from {count} companies</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="report-title">
+        <h2 id="report-title">Why your report matters</h2>
+        <p class="how__lead">Companies say how good their help is. You know how it really went. Reports are the only thing behind Speed and Quality, so every one makes them more accurate, and shows which companies treat people well and which do not.</p>
+        <Frames frames={REPORT} />
+        <div class="how__go">
+          <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="numbers-title">
+        <h2 id="numbers-title">What the numbers mean</h2>
+        <Facts facts={NUMBERS} />
+        <p class="how__note">Hold the pointer over a score, or tap it, to see how it was made. <a href={href('/method/')}>Read all our methods</a></p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .how__go {
+    margin-top: var(--s-6);
+  }
+  .how__lead {
+    max-width: 62ch;
+    margin-bottom: var(--s-6);
+    font-size: var(--t-h3);
+    line-height: 1.45;
+  }
+  .how__note {
+    margin-top: var(--s-5);
+    font-size: var(--t-lead);
+  }
+</style>
