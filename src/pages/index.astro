@@ -138,7 +138,7 @@ const rows = all.map((c) => {
                 {m.quality.sample && <span class="sample index__tag">Sample</span>}
               </td>
               <td data-label="Phone status" data-live-sort data-v={lineRank}>
-                {primary ? <LineStatus hours={primary.hours as Hours} /> : <span class="dim">No number</span>}
+                {primary ? <LineStatus hours={primary.hours as Hours} /> : <span class="dim">{c.facts.coverageNote ? 'Not confirmed' : 'No number'}</span>}
               </td>
               <td data-label="Route to human" data-v={route ? route.rank : ROUTE_TIERS.length}>
                 {route

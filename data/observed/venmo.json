@@ -1,0 +1,176 @@
+{
+  "slug": "venmo",
+  "runAt": "2026-12-24T22:02:55.359Z",
+  "pages": [
+    {
+      "url": "https://help.venmo.com/cs/contact-us",
+      "finalUrl": "https://help.venmo.com/cs/contact-us",
+      "fetchedAt": "2026-12-24T22:02:48.618Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Venmo Help Center - Contact Us | Venmo",
+      "contentHash": "038f64dfcc84fb8e",
+      "phones": [
+        {
+          "number": "+18558124430",
+          "display": "855-812-4430",
+          "via": "text",
+          "context": "Call Us General Support Account access, payments, settings, and more. (855) 812-4430 Every day from 8 AM - 8 PM CT Card Support Venmo Mastercard® Debit Ca"
+        }
+      ],
+      "hoursMentions": [
+        "Get answers 24/7 with the Venmo virtual assistant.",
+        "Message Support in the Venmo app 8 AM - 7:45 PM CT.",
+        "Every day from 8 AM - 8 PM CT"
+      ],
+      "emails": [
+        "press@venmo.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Cancel Payment",
+          "url": "https://help.venmo.com/cs/articles/cancel-payment-vhel148"
+        },
+        {
+          "task": "dispute",
+          "label": "Opening a Dispute",
+          "url": "https://help.venmo.com/cs/articles/opening-a-dispute-vhel113"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.venmo.com/cs/articles/venmo-credit-card-security-vhel278",
+      "finalUrl": "https://help.venmo.com/cs/articles/venmo-credit-card-security-vhel278",
+      "fetchedAt": "2026-12-24T22:02:50.257Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Venmo Credit Card Security | Venmo",
+      "contentHash": "718b409e99ac8f97",
+      "phones": [
+        {
+          "number": "+18558786462",
+          "display": "855-878-6462",
+          "via": "text",
+          "context": "ns with your Venmo Credit Card, please reach out to Synchrony Bank at 855-878-6462. Synchrony agents are available by phone 24 hours a day, 7 days a wee"
+        },
+        {
+          "number": "+18558205806",
+          "display": "855-820-5806",
+          "via": "text",
+          "context": "-6462. If you know your PIN, you can change it at any time by calling 855-820-5806. You need to know your current PIN in order to change your PIN via th"
+        }
+      ],
+      "hoursMentions": [
+        "Synchrony agents are available by phone 24 hours a day, 7 days a week.",
+        "They are available by phone 24 hours a day, seven days a week."
+      ],
+      "emails": [
+        "press@venmo.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.venmo.com/legal/us-user-agreement",
+      "finalUrl": "https://venmo.com/legal/us-user-agreement",
+      "fetchedAt": "2026-12-24T22:02:52.256Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "User Agreement | Venmo",
+      "contentHash": "cc52268d5669307c",
+      "phones": [
+        {
+          "number": "+18558124430",
+          "display": "855-812-4430",
+          "via": "text",
+          "context": "application. You may contact us through the Help Center or call us at (855) 812-4430 at least 3 Business Days prior to any scheduled recurring transfer to"
+        },
+        {
+          "number": "+14025375774",
+          "display": "402-537-5774",
+          "via": "text",
+          "context": "ble Use Policy 2211 North First Street San Jose, CA 95131 Fax number: 1-402-537-5774 If you believe that content you or a Teen User posted on the site was"
+        },
+        {
+          "number": "+18662752677",
+          "display": "866-275-2677",
+          "via": "text",
+          "context": "on & Innovation offers assistance with its complaint form by phone at 866-275-2677. If you are a California resident, you have a right to receive commun"
+        },
+        {
+          "number": "+18003422762",
+          "display": "800-342-2762",
+          "via": "text",
+          "context": "0 East Gaines Street, Tallahassee, Florida, 32399, or by telephone at 1-800-342-2762. Third party providers The Venmo app works on an application linked t"
+        }
+      ],
+      "hoursMentions": [
+        "Disputes between you and PayPal regarding the Venmo services may be reported to customer service online through the Venmo Help Center at any time, or by calling 855-812-4430 from 8:00 AM to 8:00 PM CT seven days a week."
+      ],
+      "emails": [
+        "contactoptout@venmo.com",
+        "infringementreport@paypal.com",
+        "press@venmo.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Refunds, Reversals and Chargebacks",
+          "url": "https://venmo.com/legal/us-user-agreement"
+        },
+        {
+          "task": "dispute",
+          "label": "Notice of Dispute",
+          "url": "https://www.paypal.com/us/webapps/mpp/ua/pp-notice-dispute"
+        },
+        {
+          "task": "complaint",
+          "label": "https://dfpi.ca.gov/file-a-complaint/",
+          "url": "https://dfpi.ca.gov/file-a-complaint/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

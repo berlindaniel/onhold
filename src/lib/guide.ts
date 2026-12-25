@@ -106,14 +106,14 @@ export function personRoutes(f: CompanyFile): PersonRoute[] {
 
   for (const line of primaryFirst) if (line.humanRoute) addPhone(line, 'shortcut');
 
-  if (f.chat.available && f.chat.humanHandoff === true) {
+  // a chat that no source places anywhere cannot be opened, so it is not a route
+  if (f.chat.available && f.chat.humanHandoff === true && (f.chat.surfaces.length || f.chat.url)) {
     const tier: RouteTier = f.chat.frontDoor === 'person' ? 'person' : 'handoff';
     routes.push({
       tier, rank: TIER_RANK[tier], tierLabel: TIER_LABEL[tier], icon: TIER_ICON[tier], dial: false,
       title: f.chat.name ?? 'Chat', detail: f.chat.surfaces.map((s) => SURFACE[s]).join(' + ') || null, tip: f.chat.shortcut, door: f.chat.frontDoor,
       hours: f.chat.humanHours.kind === 'unknown' ? null : (f.chat.humanHours as Hours),
-      // no source gives a link that starts the chat
-      action: null,
+      action: f.chat.url ? { href: f.chat.url, label: 'Open', kind: 'open' } : null,
       sources: f.chat.sources,
     });
   }
@@ -286,7 +286,7 @@ export function chatOptions(f: CompanyFile): ChatOption[] {
       const href = channelLink(c);
       return { label: c.label, detail: c.value ?? (href ? hostOf(href) : 'Details'), href: href ?? '#channels', door: door(c) };
     });
-  const page = contactPage(f);
+  const page = f.chat.url ?? contactPage(f);
   const own: ChatOption[] = [];
   if (f.chat.available) {
     const web = f.chat.surfaces.includes('web');

@@ -15,7 +15,7 @@
     "dotCarrier": "Delta Air Lines"
   },
   "summary": "Delta lists a reservations line open 24 hours a day plus separate lines for baggage, refund status and accessible travel. It offers Message Us messaging with representatives and an AI assistant, Delta Concierge, in its app. Changes, cancellations and refund requests can be made online.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "reservations",
@@ -167,6 +167,7 @@
       "app",
       "web"
     ],
+    "url": "https://www.delta.com/us/en/need-help/overview#messageUs",
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": {
@@ -203,7 +204,7 @@
       "type": "messaging",
       "label": "Message Us",
       "value": null,
-      "url": "https://www.delta.com/us/en/need-help/overview",
+      "url": "https://www.delta.com/us/en/need-help/overview#messageUs",
       "staffedByPeople": true,
       "note": "Delta's help page lists Message Us with representatives available 6am to 11pm ET.",
       "sources": [
@@ -399,7 +400,7 @@
       "url": "https://www.delta.com/us/en/need-help/overview",
       "publisher": "Delta Air Lines",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s2": {
       "title": "Change Flight",

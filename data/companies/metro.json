@@ -1,0 +1,376 @@
+{
+  "slug": "metro",
+  "name": "Metro by T-Mobile",
+  "shortName": "Metro",
+  "industry": "telecom",
+  "domain": "metrobyt-mobile.com",
+  "hq": "Bellevue, WA",
+  "seeds": [
+    "https://www.metrobyt-mobile.com/contact-us",
+    "https://www.metrobyt-mobile.com/about/accessibility",
+    "https://www.metrobyt-mobile.com/support",
+    "https://www.metrobyt-mobile.com/support/security/how-to-avoid-account-takeover-fraud"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Metro by T-Mobile runs its own customer service line, 888-863-8768 (888-8-METRO-8), separate from T-Mobile's, and lists a second number for device protection. Its website menu has a Chat with us button, and stores handle payments, device questions and in-store returns.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18888638768",
+      "display": "888-863-8768",
+      "vanity": "888-8-METRO-8",
+      "primary": true,
+      "handles": [
+        "Account and billing",
+        "Suspending a lost or stolen line",
+        "Unauthorized account changes",
+        "Accessibility"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "device-protection",
+      "label": "Device protection",
+      "number": "+18003162075",
+      "display": "800-316-2075",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Premium handset protection",
+        "Protection claims"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.metrobyt-mobile.com/contact-us",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The Help menu at the top of Metro's website has a Chat with us button. The pages do not say who or what answers, or when chat is open.",
+    "sources": [
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Metro stores",
+      "value": null,
+      "url": "https://www.metrobyt-mobile.com/storelocator",
+      "staffedByPeople": true,
+      "note": "Metro says stores give information on devices and services and take payments, and tells customers to visit a store to speak with a Customer Care agent.",
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "myMetro app",
+      "value": null,
+      "url": "https://www.metrobyt-mobile.com/apps",
+      "staffedByPeople": null,
+      "note": "Metro says customers can pay bills, change plans and add-ons, and contact customer support in the app.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Order support form",
+      "value": null,
+      "url": "https://www.metrobyt-mobile.com/order-support",
+      "staffedByPeople": true,
+      "note": "For questions about an order. Metro says an Order Support Representative replies by email within 24 hours.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "T-Mobile Customer Relations",
+      "value": "P.O. Box 37380, Albuquerque, NM 87176-7380",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "The postal address on Metro's contact page and in its terms.",
+      "sources": [
+        "s1",
+        "s6"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay service",
+      "value": "Dial 711",
+      "url": "https://www.metrobyt-mobile.com/about/accessibility",
+      "staffedByPeople": null,
+      "note": "Metro's accessibility policy describes dialing 711 for telecommunications relay service, and gives the customer service number for accessible support with service and billing.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "unknown",
+      "url": "https://www.metrobyt-mobile.com/terms-and-conditions",
+      "note": "Metro's terms say service is month to month and that a cancellation takes effect at the end of the current month of service, or when the transfer completes if the number moves to another carrier. Charges already paid are not refunded.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Any time (month to month)"
+        },
+        {
+          "label": "Effective date",
+          "value": "End of current month of service"
+        },
+        {
+          "label": "Moving the number",
+          "value": "Service ends when the transfer completes"
+        },
+        {
+          "label": "Refund for unused service",
+          "value": "None"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return a device",
+      "path": "mixed",
+      "url": "https://www.metrobyt-mobile.com/support/orders/return-policy",
+      "note": "Devices can be returned within 14 days of an in-store purchase and activation, or of delivery for online orders. In-store purchases go back to the same store and online purchases go back by mail. Service fees, in-store upgrades and accessories bought online are not refundable, and shipping costs are deducted.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "14 days from in-store activation or from delivery"
+        },
+        {
+          "label": "Condition",
+          "value": "Like new with receipt and original box"
+        },
+        {
+          "label": "Not eligible",
+          "value": "Service fees and in-store upgrades and online accessories"
+        },
+        {
+          "label": "Store purchase",
+          "value": "Same store"
+        },
+        {
+          "label": "Online purchase",
+          "value": "By mail with the return slip in the box"
+        },
+        {
+          "label": "Deducted from refund",
+          "value": "Rebates and shipping costs"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change your plan",
+      "path": "online",
+      "url": "https://www.metrobyt-mobile.com/support/plans-add-ons/change-plan",
+      "note": "Plans are changed in the myMetro app, where the customer picks the line, the plan and the start date. Metro says a retired plan cannot be restored after a change, promotions can be affected and a same-day payment may be required.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Retired plans cannot be restored"
+        },
+        {
+          "label": "Start point",
+          "value": "Lines and Devices in the myMetro app"
+        },
+        {
+          "label": "Start date",
+          "value": "Chosen by the customer"
+        },
+        {
+          "label": "Payment",
+          "value": "Same-day payment may be required"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Report unauthorized charges",
+      "path": "contact",
+      "url": "https://www.metrobyt-mobile.com/terms-and-conditions",
+      "note": "Metro's terms tell customers to contact it immediately if a device is lost or stolen. Charges Metro finds were unauthorized are credited to the account. If it finds they were authorized, it says so within 30 days and the customer still owes them.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Immediately after loss or theft"
+        },
+        {
+          "label": "Phone",
+          "value": "888-863-8768 or 611 from a Metro phone"
+        },
+        {
+          "label": "Response time",
+          "value": "Within 30 days if charges are found authorized"
+        },
+        {
+          "label": "Outcome if unauthorized",
+          "value": "Account credit"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Escalate a dispute",
+      "path": "contact",
+      "url": "https://www.metrobyt-mobile.com/terms-and-conditions",
+      "note": "If a claim is not resolved within 60 days of good faith efforts, Metro's terms let either side start arbitration or small claims proceedings. Arbitration starts with a letter to Metro's registered agent and to the American Arbitration Association.",
+      "specs": [
+        {
+          "label": "Window to resolve first",
+          "value": "60 days"
+        },
+        {
+          "label": "Escalation",
+          "value": "Arbitration or small claims court"
+        },
+        {
+          "label": "Arbitration request",
+          "value": "Letter to the registered agent and the AAA"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Metro's own pages do not describe an AI or automated assistant in its phone or chat support. The website offers a Chat with us button without saying what answers it.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Wireless phone service (full-service MVNOs) 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s9"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us: Customer Service & Support",
+      "url": "https://www.metrobyt-mobile.com/contact-us",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Accessibility Policy",
+      "url": "https://www.metrobyt-mobile.com/about/accessibility",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "How Metro by T-Mobile Helps Customers Fight Account Takeover Fraud",
+      "url": "https://www.metrobyt-mobile.com/support/security/how-to-avoid-account-takeover-fraud",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Everything Metro, All in One Place",
+      "url": "https://www.metrobyt-mobile.com/apps",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Orders Support Form",
+      "url": "https://www.metrobyt-mobile.com/order-support",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Terms and Conditions of Service",
+      "url": "https://www.metrobyt-mobile.com/terms-and-conditions",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "What is Our Return Policy?",
+      "url": "https://www.metrobyt-mobile.com/support/orders/return-policy",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How to Change Your Plan",
+      "url": "https://www.metrobyt-mobile.com/support/plans-add-ons/change-plan",
+      "publisher": "Metro by T-Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

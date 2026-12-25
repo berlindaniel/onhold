@@ -10,6 +10,8 @@ export const TIMEOUT_MS = 20_000;
 export const BLOCKED_STATUS = [401, 403, 429, 451];
 const ROBOTS_TOKEN = 'support-facts-collector';
 const REQUEST_GAP_MS = 1500;
+const REDIRECT_STATUS = [301, 302, 303, 307, 308];
+const MAX_REDIRECTS = 10;
 
 const lastHit = new Map<string, number>();
 const robotsCache = new Map<string, ReturnType<typeof parseRobots> | null>();
@@ -22,20 +24,40 @@ export async function politeWait(url: string): Promise<void> {
   lastHit.set(host, Date.now());
 }
 
-export async function politeFetch(url: string, accept = 'text/html,application/xhtml+xml'): Promise<Response> {
+/** robots.txt disallows the page, or a page it redirected to. */
+export class Disallowed extends Error {
+  constructor(url: string) {
+    super(`robots.txt disallows ${url}`);
+  }
+}
+
+async function request(url: string, accept: string, redirect: 'follow' | 'manual'): Promise<Response> {
   await politeWait(url);
   return fetch(url, {
     headers: { 'user-agent': USER_AGENT, accept, 'accept-language': 'en-US,en;q=0.9' },
-    redirect: 'follow',
+    redirect,
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
+}
+
+/** Fetches a page. The caller checks robots.txt for the address it asks for; every address it redirects to is checked here. */
+export async function politeFetch(url: string, accept = 'text/html,application/xhtml+xml'): Promise<Response> {
+  let at = url;
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const res = await request(at, accept, 'manual');
+    const next = REDIRECT_STATUS.includes(res.status) ? res.headers.get('location') : null;
+    if (!next) return res;
+    at = new URL(next, at).href;
+    if (!(await robotsAllow(at))) throw new Disallowed(at);
+  }
+  throw new Error(`more than ${MAX_REDIRECTS} redirects`);
 }
 
 export async function robotsAllow(url: string): Promise<boolean> {
   const u = new URL(url);
   if (!robotsCache.has(u.origin)) {
     try {
-      const res = await politeFetch(`${u.origin}/robots.txt`, 'text/plain');
+      const res = await request(`${u.origin}/robots.txt`, 'text/plain', 'follow');
       // No readable robots.txt means no stated restriction (RFC 9309 §2.3.1)
       robotsCache.set(u.origin, res.ok ? parseRobots(await res.text(), ROBOTS_TOKEN) : null);
     } catch {

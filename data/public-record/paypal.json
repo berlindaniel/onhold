@@ -1,58 +1,58 @@
 {
   "slug": "paypal",
-  "fetchedAt": "2026-12-23T05:51:31.285Z",
+  "fetchedAt": "2026-12-24T21:56:52.621Z",
   "cfpb": {
     "company": "Paypal Holdings, Inc",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
     "complaints": 14522,
     "timelyRate": 0.9999311389615756,
-    "reliefRate": 0.42692792993394196,
-    "monetaryReliefRate": 0.20396348252059676,
+    "reliefRate": 0.4276368981991915,
+    "monetaryReliefRate": 0.20426313855200293,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 7721
+        "count": 7787
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 3004
+        "count": 3039
       },
       {
         "label": "Closed with monetary relief",
-        "count": 2748
+        "count": 2779
       },
       {
         "label": "In progress",
-        "count": 1049
+        "count": 917
       }
     ],
     "topProducts": [
       {
         "label": "Money transfer, virtual currency, or money service",
-        "count": 11126
+        "count": 11121
       },
       {
         "label": "Checking or savings account",
-        "count": 1910
+        "count": 1909
       },
       {
         "label": "Credit card",
-        "count": 684
+        "count": 685
       },
       {
         "label": "Prepaid card",
-        "count": 257
+        "count": 264
       }
     ],
     "topIssues": [
       {
         "label": "Unauthorized transactions or other transaction problem",
-        "count": 3094
+        "count": 3095
       },
       {
         "label": "Trouble accessing funds in your mobile or digital wallet",
-        "count": 2488
+        "count": 2486
       },
       {
         "label": "Fraud or scam",
@@ -60,11 +60,11 @@
       },
       {
         "label": "Managing, opening, or closing your mobile wallet account",
-        "count": 1409
+        "count": 1406
       },
       {
         "label": "Managing an account",
-        "count": 1257
+        "count": 1256
       }
     ],
     "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=Paypal+Holdings%2C+Inc&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"

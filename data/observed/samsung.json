@@ -1,0 +1,195 @@
+{
+  "slug": "samsung",
+  "runAt": "2026-12-24T22:04:22.150Z",
+  "pages": [
+    {
+      "url": "https://www.samsung.com/us/support/contact/",
+      "finalUrl": "https://www.samsung.com/us/support/contact/",
+      "fetchedAt": "2026-12-24T22:04:16.137Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Official Samsung Support US",
+      "contentHash": "307ad1f046854a75",
+      "phones": [
+        {
+          "number": "+18007267864",
+          "display": "800-726-7864",
+          "via": "tel-link",
+          "context": "Dial 1-800-SAMSUNG (726-7864)"
+        }
+      ],
+      "hoursMentions": [
+        "Talk to a Samsung Pro by calling from 8 AM - 9 PM EST Monday - Friday, 8 AM - 6 PM on Saturday and Sunday.",
+        "Start a chat message with Samsung Care Pros 24 hours a day, 7 days a week.",
+        "Get support via text message from Samsung Care Pros 24 hours a day, 7 days a week."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/SamsungUS",
+        "instagram.com/samsungmobileusa",
+        "wa.me/18007267864",
+        "x.com/SamsungUS"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Zendesk",
+          "evidence": "//*.zdassets.com/ wss://widget-mediator.zopim.com/ https://*.zopim.com/ http://*.zdas"
+        },
+        {
+          "vendor": "Sprinklr",
+          "evidence": ".doubleclick.net https://prod-live-chat.sprinklr.com https://live-chat-static.sprinklr.com w"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.samsung.com/us/support/samsung-care-plus/faqs/",
+      "finalUrl": "https://www.samsung.com/us/support/samsung-care-plus/faqs/",
+      "fetchedAt": "2026-12-24T22:04:17.620Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Samsung Care+: FAQ - Get Answers About Assistance | Samsung US",
+      "contentHash": "71957d9e7802f662",
+      "phones": [
+        {
+          "number": "+18663719501",
+          "display": "866-371-9501",
+          "via": "text",
+          "context": "ection product? Yes. You can cancel at any time by calling Samsung at 1-866-371-9501, 24 hours a day, 7 days a week. You can also login to your Samsung ac"
+        },
+        {
+          "number": "+18336900918",
+          "display": "833-690-0918",
+          "via": "text",
+          "context": "care How can I access 24/7 Expert Support for my Samsung device? Call 1-833-690-0918 or visit us at www. https://samsung-us.servify.tech/mycare. How do I"
+        }
+      ],
+      "hoursMentions": [
+        "You can cancel at any time by calling Samsung at 1-866-371-9501, 24 hours a day, 7 days a week.",
+        "How can I access 24/7 Expert Support for my Samsung device?",
+        "Samsung Care+: Support 24/7, Protection &; Warranty | Samsung Support US"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/SamsungUS",
+        "instagram.com/samsungmobileusa",
+        "x.com/SamsungUS"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Zendesk",
+          "evidence": "//*.zdassets.com/ wss://widget-mediator.zopim.com/ https://*.zopim.com/ http://*.zdas"
+        },
+        {
+          "vendor": "Sprinklr",
+          "evidence": ".doubleclick.net https://prod-live-chat.sprinklr.com https://live-chat-static.sprinklr.com w"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.samsung.com/us/support/chat/",
+      "finalUrl": "https://www.samsung.com/us/support/chat/",
+      "fetchedAt": "2026-12-24T22:04:19.194Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Samsung US | Chat Bot",
+      "contentHash": "68cfc283df196356",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/SamsungUS",
+        "instagram.com/samsungmobileusa",
+        "x.com/SamsungUS"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Zendesk",
+          "evidence": "//*.zdassets.com/ wss://widget-mediator.zopim.com/ https://*.zopim.com/ http://*.zdas"
+        },
+        {
+          "vendor": "Sprinklr",
+          "evidence": ".doubleclick.net https://prod-live-chat.sprinklr.com https://live-chat-static.sprinklr.com w"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://order-help.us.samsung.com/page/chat",
+      "finalUrl": "https://order-help.us.samsung.com/page/chat",
+      "fetchedAt": "2026-12-24T22:04:20.699Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "‎Live Chat - Samsung Order Support | Samsung",
+      "contentHash": "595bf1d1df9224f3",
+      "phones": [],
+      "hoursMentions": [
+        "We’re available 24/7 to support your orders."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "How do I change, modify or cancel my order?",
+          "url": "https://order-help.us.samsung.com/articles/order-modification-and-support/how-do-i-change-modify-or-cancel-my-order/669e317579828c791e799f24"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sprinklr",
+          "evidence": "n href=\"https://prod-care-community-cdn.sprinklr.com/community/vendor.312b71be0d3da6eef93d.j"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

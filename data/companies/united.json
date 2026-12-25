@@ -7,7 +7,7 @@
   "hq": "Chicago, IL",
   "seeds": [
     "https://www.united.com/en/us/contact",
-    "https://www.united.com/en/us/fly/text-messaging.html",
+    "https://cloud.enews.united.com/text-messaging-terms.html",
     "https://www.united.com/en/us/baggage/bag-help/"
   ],
   "datasets": {
@@ -15,15 +15,15 @@
     "dotCarrier": "United Airlines"
   },
   "summary": "United takes reservations by phone and runs a chat on united.com that was reported in 2024 to be answered by an AI agent. At airports it has offered Agent on Demand, which connects customers with live agents by phone, chat or video.",
-  "coverageNote": "United's own support pages could not be read by our tools, so this page rests on United press releases and news reports. Routes marked not confirmed may exist.",
-  "checkedAt": "2026-12-23",
+  "coverageNote": "United's own support pages could not be read by our tools, so this page rests on United press releases, its text messaging terms and news reports. Task links open United pages we could not read. Routes marked not confirmed may exist.",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "reservations",
       "label": "Reservations",
       "number": "+18008648331",
       "display": "800-864-8331",
-      "vanity": null,
+      "vanity": "1-800-UNITED-1",
       "primary": true,
       "handles": [
         "Bookings"
@@ -32,10 +32,11 @@
         "kind": "unknown"
       },
       "frontDoor": "unknown",
-      "frontDoorNote": "This number comes from a United press release and has not been re-confirmed on united.com.",
+      "frontDoorNote": null,
       "callback": null,
       "humanRoute": null,
       "sources": [
+        "s11",
         "s1"
       ]
     }
@@ -46,6 +47,7 @@
     "surfaces": [
       "web"
     ],
+    "url": null,
     "frontDoor": "ai",
     "humanHandoff": null,
     "humanHours": {
@@ -76,11 +78,17 @@
       "task": "refund",
       "label": "Refund a ticket",
       "path": "unknown",
-      "url": null,
+      "url": "https://www.united.com/en/us/fly/travel/refund-policy.html",
       "note": "When a refund is due, federal rules define a prompt refund as one made within 7 business days of the request for credit card purchases and within 20 calendar days for other forms of payment.",
       "specs": [
-        {"label": "Refund time: credit card", "value": "7 business days (federal rule)"},
-        {"label": "Refund time: other payment", "value": "20 calendar days (federal rule)"}
+        {
+          "label": "Refund time: credit card",
+          "value": "7 business days (federal rule)"
+        },
+        {
+          "label": "Refund time: other payment",
+          "value": "20 calendar days (federal rule)"
+        }
       ],
       "sources": [
         "s8"
@@ -90,25 +98,42 @@
       "task": "change",
       "label": "Change a flight",
       "path": "unknown",
-      "url": null,
-      "note": "In August 2020 United announced it had permanently ended change fees on standard Economy and Premium cabin tickets for travel within the U.S.",
+      "url": "https://www.united.com/en/us/fly/travel/trip-planning/flight-change.html",
+      "note": "In August 2020 United announced it had permanently ended change fees on standard Economy and Premium cabin tickets for travel within the U.S. In September 2026 it said its self-service tools let customers rebook automatically during disruptions without speaking to an agent.",
       "specs": [
-        {"label": "Change fee", "value": "None (standard Economy and Premium within US)"},
-        {"label": "Source date", "value": "Aug 2020"}
+        {
+          "label": "Change fee",
+          "value": "None (standard Economy and Premium within US)"
+        },
+        {
+          "label": "Source date",
+          "value": "Aug 2020"
+        },
+        {
+          "label": "App",
+          "value": "Self-service rebooking during disruptions"
+        }
       ],
       "sources": [
-        "s5"
+        "s5",
+        "s12"
       ]
     },
     {
       "task": "cancel",
       "label": "Cancel a flight",
       "path": "unknown",
-      "url": null,
+      "url": "https://www.united.com/en/us/fly/travel/refund-policy.html",
       "note": "Federal rules require airline customer service plans to let reservations be held at the quoted fare or cancelled without penalty for at least 24 hours when booked a week or more before departure.",
       "specs": [
-        {"label": "Hold or free cancellation", "value": "24 hours minimum (federal rule)"},
-        {"label": "Condition", "value": "Booked 7+ days before departure"}
+        {
+          "label": "Hold or free cancellation",
+          "value": "24 hours minimum (federal rule)"
+        },
+        {
+          "label": "Condition",
+          "value": "Booked 7+ days before departure"
+        }
       ],
       "sources": [
         "s6"
@@ -118,11 +143,17 @@
       "task": "claim",
       "label": "Baggage claim",
       "path": "unknown",
-      "url": null,
+      "url": "https://www.united.com/en/us/baggage/bag-help/",
       "note": "On domestic flights using large aircraft, federal rules bar airlines from limiting their liability for lost, damaged or delayed baggage to less than $4,700 per passenger.",
       "specs": [
-        {"label": "Liability cap: domestic", "value": "Not below $4700 per passenger (federal rule)"},
-        {"label": "Aircraft scope", "value": "Large aircraft"}
+        {
+          "label": "Liability cap: domestic",
+          "value": "Not below $4700 per passenger (federal rule)"
+        },
+        {
+          "label": "Aircraft scope",
+          "value": "Large aircraft"
+        }
       ],
       "sources": [
         "s9"
@@ -132,11 +163,17 @@
       "task": "complaint",
       "label": "File a complaint",
       "path": "unknown",
-      "url": null,
+      "url": "https://www.united.com/en/us/fly/help-center.html",
       "note": "Federal rules require airlines to acknowledge a written complaint within 30 days and send a substantive written response within 60 days.",
       "specs": [
-        {"label": "Acknowledgement", "value": "30 days (federal rule)"},
-        {"label": "Written response", "value": "60 days (federal rule)"}
+        {
+          "label": "Acknowledgement",
+          "value": "30 days (federal rule)"
+        },
+        {
+          "label": "Written response",
+          "value": "60 days (federal rule)"
+        }
       ],
       "sources": [
         "s7"
@@ -181,7 +218,7 @@
       "url": "https://united.mediaroom.com/2016-01-28-United-Airlines-to-Operate-Longest-Scheduled-Flight-Between-San-Francisco-and-Singapore",
       "publisher": "United Airlines",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s2": {
       "title": "How United Airlines uses AI to make flying the friendly skies a bit easier",
@@ -195,21 +232,21 @@
       "url": "https://united.mediaroom.com/2024-07-03-United-Now-Texts-Live-Radar-Maps-and-Uses-AI-to-Keep-Travelers-Informed-During-Weather-Delays",
       "publisher": "United Airlines",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s4": {
       "title": "United Launches Virtual, On Demand Customer Service at the Airport",
       "url": "https://united.mediaroom.com/2020-12-08-United-Launches-Virtual-On-Demand-Customer-Service-at-the-Airport",
       "publisher": "United Airlines",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s5": {
       "title": "United Airlines Permanently Eliminates Change Fees",
       "url": "https://united.mediaroom.com/2020-08-30-United-Airlines-Permanently-Eliminates-Change-Fees",
       "publisher": "United Airlines",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s6": {
       "title": "14 CFR 259.5 Customer Service Plan",
@@ -245,6 +282,20 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-23"
+    },
+    "s11": {
+      "title": "Text Messaging (terms and conditions)",
+      "url": "https://cloud.enews.united.com/text-messaging-terms.html",
+      "publisher": "United Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Another First for United: Mobile App Lets Customers Join Standby for Earlier Flights and Automatically Finds Open Seats During Disruptions (September 1, 2026)",
+      "url": "https://united.mediaroom.com/2026-09-01-Another-First-for-United-Mobile-App-Lets-Customers-Join-Standby-for-Earlier-Flights-and-Automatically-Finds-Open-Seats-During-Disruptions",
+      "publisher": "United Airlines",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
     }
   }
 }

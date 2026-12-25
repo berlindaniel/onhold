@@ -1,0 +1,496 @@
+{
+  "slug": "costco",
+  "name": "Costco Wholesale",
+  "shortName": "Costco",
+  "industry": "retail-tech",
+  "domain": "costco.com",
+  "hq": "Issaquah, WA",
+  "seeds": [
+    "https://www.costco.com/f/-/member-privileges-conditions",
+    "https://investor.costco.com/resources/investor-contacts/default.aspx",
+    "https://productsupport.costco.com/customer/article/calluscostco/",
+    "https://www.costco.com/Pharmacy/pharmacy-customer-service.html",
+    "https://www.costcotravel.com/info/contact-us"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Costco splits support by service: a Member Service Center for memberships, a separate customer service number, and dedicated lines for electronics and appliances, pharmacy and travel. Members can also use chat or the membership counter in any warehouse.",
+  "coverageNote": "Costco's customer service site asks automated tools not to read it, so this page rests on other Costco pages and news reports. Hours and routes marked not confirmed may be published there.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "member-service",
+      "label": "Member Service Center",
+      "number": "+18007742678",
+      "display": "800-774-2678",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Membership",
+        "Auto-renewal",
+        "Lost card"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "A CNBC Select writer who called to cancel a membership heard an automated phone line before speaking with a representative.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "customer-service",
+      "label": "Costco customer service",
+      "number": "+18009552292",
+      "display": "800-955-2292",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "General customer service"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "technical-services",
+      "label": "Technical and Warranty Services",
+      "number": "+18668610450",
+      "display": "866-861-0450",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Electronics",
+        "Appliances",
+        "Warranty"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "05:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "label": "Pharmacy Member Service",
+      "number": "+18006076861",
+      "display": "800-607-6861",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Mail order pharmacy",
+        "Prescriptions"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "05:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "09:30",
+            "close": "14:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "id": "travel",
+      "label": "Costco Travel",
+      "number": "+18669217925",
+      "display": "866-921-7925",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Travel bookings"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "05:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "06:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://customerservice.costco.com/",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Costco's membership conditions say the Member Service Center can be reached by phone or chat, and its site terms link chat to the customer service site. The pages read do not say what answers first or when chat is staffed.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Membership counter",
+      "value": null,
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Any warehouse. Handles membership questions, auto-renewal, lost cards and cancellation.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Pharmacy email",
+      "value": "webpharmacy@costco.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed by Costco Pharmacy Member Service.",
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return an item for a refund",
+      "path": "mixed",
+      "url": "https://customerservice.costco.com/app/answers/answer_view/a_id/1191",
+      "note": "Costco guarantees satisfaction on merchandise and refunds the purchase price, with limits set in its return policy. Money reports that many items can go back at any time, with a 90-day window for electronics and major appliances, no refunds on gold and silver, and returns at any warehouse returns counter; online orders can also be started on Costco.com.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "Any time (most items)"
+        },
+        {
+          "label": "Return window: electronics and major appliances",
+          "value": "90 days"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Gold and silver"
+        },
+        {
+          "label": "Start point: any purchase",
+          "value": "Returns counter at a warehouse"
+        },
+        {
+          "label": "Start point: online orders",
+          "value": "Costco.com > Orders & Returns"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a membership",
+      "path": "contact",
+      "url": "https://www.costco.com/f/-/member-privileges-conditions",
+      "note": "Costco's guarantee covers the membership itself. CNBC Select and The Motley Fool say a membership can be cancelled at any time at a warehouse membership counter or by calling 800-774-2678, and that the fee is refunded. CNBC Select adds that a new charge must post to the card first and that a Costco Anywhere Visa closes with the membership.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "None"
+        },
+        {
+          "label": "Condition",
+          "value": "Membership fee posted to your card"
+        },
+        {
+          "label": "Start point",
+          "value": "Membership counter at any warehouse"
+        },
+        {
+          "label": "Phone",
+          "value": "800-774-2678"
+        },
+        {
+          "label": "Refund",
+          "value": "Full membership fee"
+        },
+        {
+          "label": "Side effect",
+          "value": "Costco Anywhere Visa closes"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s2",
+        "s9"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Stop membership auto-renewal",
+      "path": "mixed",
+      "url": "https://www.costco.com/f/-/member-privileges-conditions",
+      "note": "Members can stop auto-renewal in their Costco account under Renew Membership, at any membership counter, or through the Member Service Center by phone or chat. It must be done at least 72 hours before the first day of the renewal month.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "72 hours before the first day of your renewal month"
+        },
+        {
+          "label": "Web",
+          "value": "Costco account > Renew Membership"
+        },
+        {
+          "label": "Phone",
+          "value": "800-774-2678"
+        },
+        {
+          "label": "Other routes",
+          "value": "Chat or any membership counter"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Get help with a faulty electronic item or appliance",
+      "path": "contact",
+      "url": "https://productsupport.costco.com/customer/article/calluscostco/",
+      "note": "Costco Technical and Warranty Services answers 866-861-0450 from 5am to 8pm PT every day. Costco asks callers to have their membership number, item number, model and serial numbers, and purchase date ready.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Membership number and item number ready"
+        },
+        {
+          "label": "Also needed",
+          "value": "Model number and serial number and purchase date"
+        },
+        {
+          "label": "Phone",
+          "value": "866-861-0450"
+        },
+        {
+          "label": "Phone hours",
+          "value": "5am – 8pm PT daily"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://www.costco.com/f/-/member-privileges-conditions",
+      "note": "Costco directs questions to staff at any membership counter or to its customer service site, and its investor site gives 800-955-2292 for customer service. The pages read list no separate complaints address.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Membership counter or customer service site"
+        },
+        {
+          "label": "Phone",
+          "value": "800-955-2292"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "A CNBC Select writer described an automated phone line ahead of a representative on the membership number. The Costco pages read do not describe an automated assistant in chat.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI General Merchandise Retailers 2026",
+      "value": 81,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Member Privileges and Conditions",
+      "url": "https://www.costco.com/f/-/member-privileges-conditions",
+      "publisher": "Costco",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How to Cancel Your Costco Membership",
+      "url": "https://www.cnbc.com/select/how-to-cancel-costco-membership/",
+      "publisher": "CNBC Select",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Investor Contacts",
+      "url": "https://investor.costco.com/resources/investor-contacts/default.aspx",
+      "publisher": "Costco",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Costco Technical and Warranty Services: Call Us",
+      "url": "https://productsupport.costco.com/customer/article/calluscostco/",
+      "publisher": "Costco",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Pharmacy Customer Service",
+      "url": "https://www.costco.com/Pharmacy/pharmacy-customer-service.html",
+      "publisher": "Costco",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Contact Costco Travel",
+      "url": "https://www.costcotravel.com/info/contact-us",
+      "publisher": "Costco Travel",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Terms and Conditions of Use",
+      "url": "https://www.costco.com/f/-/terms-and-conditions-of-use",
+      "publisher": "Costco",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "The One Costco Rule That Keeps It Leagues Above Other Stores",
+      "url": "https://money.com/costco-return-policy/",
+      "publisher": "Money",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Want Your Costco Membership Refunded? Here's What to Do",
+      "url": "https://www.aol.com/articles/want-costco-membership-refunded-heres-124509969.html",
+      "publisher": "The Motley Fool (via AOL)",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

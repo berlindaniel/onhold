@@ -1,0 +1,368 @@
+{
+  "slug": "walmart",
+  "name": "Walmart",
+  "shortName": "Walmart",
+  "industry": "retail-tech",
+  "domain": "walmart.com",
+  "hq": "Bentonville, AR",
+  "seeds": [
+    "https://corporate.walmart.com/about/contact",
+    "https://corporate.walmart.com/financial-help-center"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Walmart directs customers to the Help Center on Walmart.com, where an automated assistant answers questions in chat, and to one customer service number, 800-925-6278. Walmart cards, MoneyCards and gift cards have their own numbers.",
+  "coverageNote": "Walmart.com's Help Center could not be read by our tools, so this page rests on Walmart's corporate site, federal recall notices and news reports. Routes marked not confirmed may exist.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18009256278",
+      "display": "800-925-6278",
+      "vanity": "1-800-WALMART",
+      "primary": true,
+      "handles": [
+        "Orders",
+        "Stores",
+        "Product questions"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Walmart's contact page prints no hours; these are the hours an October 2026 federal recall notice gives for this number. Walmart said in July 2025 that its GenAI Customer Support Assistant can verify the account and pull recent orders before an associate picks up.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "onepay-cashrewards",
+      "label": "OnePay CashRewards Mastercard",
+      "number": "+18667961537",
+      "display": "866-796-1537",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Credit card"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "moneycard",
+      "label": "Walmart MoneyCard",
+      "number": "+18779374098",
+      "display": "877-937-4098",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Prepaid debit card"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "visa-gift-card",
+      "label": "Walmart Visa Gift Card",
+      "number": "+18666339096",
+      "display": "866-633-9096",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Visa gift cards"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.walmart.com/help",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Walmart says customers can visit its Help Center to chat with an automated assistant about online and delivery orders, member benefits and more. The pages read do not say how the chat hands over to a person.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "accessibility",
+      "label": "Customer support in American Sign Language",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Walmart's contact page says customer support is available in American Sign Language by video.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Walmart.com Help Center",
+      "value": "walmart.com/help",
+      "url": "https://www.walmart.com/help",
+      "staffedByPeople": null,
+      "note": "Help topics, online chat and a 'store experience' topic list.",
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return an item for a refund",
+      "path": "online",
+      "url": "https://www.walmart.com/returns",
+      "note": "Returns start at Walmart.com/returns. Most eligible items bought in a store or on Walmart.com from October 1 to December 31, 2026 can be returned through January 31, 2027, with some exceptions. Walmart requires Marketplace sellers to accept returns for at least 30 days, starting seven days after the item ships, except for certain items; Marketplace refunds are issued on receipt in a store, or when the carrier first scans a mailed return.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Walmart.com/returns"
+        },
+        {
+          "label": "Return deadline",
+          "value": "Jan 31 2027 (most items bought Oct 1 – Dec 31 2026)"
+        },
+        {
+          "label": "Return window: Marketplace sellers",
+          "value": "At least 30 days from 7 days after shipping"
+        },
+        {
+          "label": "Refund time: Marketplace item in store",
+          "value": "On receipt of the item"
+        },
+        {
+          "label": "Refund time: Marketplace item by mail",
+          "value": "At first carrier scan"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report an order that did not arrive",
+      "path": "contact",
+      "url": "https://www.walmart.com/help",
+      "note": "The Mary Sue reported in August 2026 that Walmart's delivery guidance tells customers to check the delivery confirmation and address first, to wait two business days on shipping orders marked delivered, and then to contact customer service through its chat.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Delivery confirmation and address checked"
+        },
+        {
+          "label": "Window: shipping orders",
+          "value": "2 business days after marked delivered"
+        },
+        {
+          "label": "Start point",
+          "value": "Help Center chat"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://corporate.walmart.com/about/contact",
+      "note": "For a store experience or product question, Walmart points to the Help Center, where entering 'store experience' lists the topics, and to 800-925-6278. The pages read list no separate complaints address.",
+      "specs": [
+        {
+          "label": "Start point: web",
+          "value": "Help Center topic \"store experience\""
+        },
+        {
+          "label": "Phone",
+          "value": "800-925-6278"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An automated assistant answers first in the Help Center chat. Walmart says its GenAI Customer Support Assistant routes inquiries, resolves common issues and prepares calls before an associate picks up.",
+    "statements": [
+      {
+        "date": "2025-07-24",
+        "text": "Walmart said its GenAI Customer Support Assistant verifies a caller's account, pulls recent orders and flags the likely issue before a support associate picks up, and suggests solutions to agents on calls and online inquiries.",
+        "sources": [
+          "s4"
+        ]
+      },
+      {
+        "date": "2026-10-30",
+        "text": "Walmart said Sparky, its AI shopping agent, takes typed, spoken or image questions in the app, online and in stores for US customers.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI General Merchandise Retailers 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s11"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s11"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Walmart",
+      "url": "https://corporate.walmart.com/about/contact",
+      "publisher": "Walmart",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Financial Help Center",
+      "url": "https://corporate.walmart.com/financial-help-center",
+      "publisher": "Walmart",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Walmart Recalls Over 4.4 Million Expert Grill Brushes Due to Ingestion Hazard (October 1, 2026)",
+      "url": "https://www.cpsc.gov/Recalls/2027/Walmart-Recalls-Over-4-4-Million-Expert-Grill-Brushes-Due-to-Ingestion-Hazard",
+      "publisher": "US Consumer Product Safety Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Retail, Rewired",
+      "url": "https://corporate.walmart.com/news/2025/07/24/retail-rewired",
+      "publisher": "Walmart",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Ask Walmart (FAQs)",
+      "url": "https://corporate.walmart.com/askwalmart",
+      "publisher": "Walmart",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "What is Walmart's holiday return policy?",
+      "url": "https://corporate.walmart.com/askwalmart/what-is-walmarts-holiday-return-policy",
+      "publisher": "Walmart",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Marketplace Learn: Returns policy",
+      "url": "https://marketplacelearn.walmart.com/guides/Order%20management/Returns%20&%20refunds/returns-policy",
+      "publisher": "Walmart Marketplace",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How Hard Is It To Get a Walmart Refund After a Failed Delivery?",
+      "url": "https://www.themarysue.com/walmart-customers-say-a-new-delivery-policy-is-leaving-them-fighting-for-refunds-when-groceries-go-missing/",
+      "publisher": "The Mary Sue",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Sparky Makes Holiday Magic Real",
+      "url": "https://corporate.walmart.com/news/2026/10/sparky-shopping-assistant-expansion",
+      "publisher": "Walmart",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

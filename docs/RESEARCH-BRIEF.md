@@ -29,10 +29,12 @@ robots.txt obeyed, refusals respected) and prints the text so you can quote it:
 ```sh
 pnpm read-page <url>                    # every text block on the page
 pnpm read-page <url> 'refund|cancel'    # only blocks matching a pattern
+pnpm read-page <url> --links 'chat'     # the page's links: label, then address
+pnpm read-page <url> --browser          # render it first, when the page prints nothing
 ```
 
 Several sites that refuse general-purpose fetch tools answer this reader. If it is refused too, or the page
-is built by JavaScript and prints nothing, record what you can from other sources and leave the rest unknown.
+prints nothing even with `--browser`, record what you can from other sources and leave the rest unknown.
 
 ## What to collect
 
@@ -67,7 +69,8 @@ For each: the number in E.164 (`+1...`) and as displayed, hours with timezone, a
 
 ### Chat and messaging (`chat`)
 Is there a chat or in-app messaging channel? Does it have a product name? Where does it live (web, app,
-SMS, iMessage, WhatsApp)? Does an automated assistant answer first (`frontDoor: "ai"`), and can it hand
+SMS, iMessage, WhatsApp)? `url` is the company's own page where a visitor opens the chat, `null` when it is only in the
+app or no page says it opens there. Does an automated assistant answer first (`frontDoor: "ai"`), and can it hand
 off to a human agent (`humanHandoff`)? When are human agents available (`humanHours`)? Is sign-in required?
 `vendor` only when a press release or vendor case study names the technology.
 

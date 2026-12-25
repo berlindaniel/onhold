@@ -1,0 +1,257 @@
+{
+  "slug": "jetblue",
+  "runAt": "2026-12-24T22:02:24.756Z",
+  "pages": [
+    {
+      "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/intellectual-developmental-cognitive-disabilities",
+      "finalUrl": "https://www.jetblue.com/at-the-airport/accessibility-assistance/intellectual-developmental-cognitive-disabilities",
+      "fetchedAt": "2026-12-24T22:02:11.332Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Intellectual, Developmental & Cognitive Disabilities | JetBlue",
+      "contentHash": "c63e4eb42fdd682c",
+      "phones": [
+        {
+          "number": "+18005382583",
+          "display": "800-538-2583",
+          "via": "tel-link",
+          "context": "Need help booking or adding a Special Service Request? Please call us at 1-800-JETBLUE (538-2583) (voice) or 711 (TTY). There’s never a fee to add an SSR to an existing booking. More resources"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/JetBlue",
+        "instagram.com/accounts",
+        "x.com/jetblue"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "vention\\\"],\\\"ASAPP_HOSTNAME\\\":\\\"jetblue.asapp.com\\\",\\\"SHERPA_AFFILIATE_ID\\\":\\\"jetblue\\\",\\"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.jetblue.com/help/bag-claims",
+      "finalUrl": "https://www.jetblue.com/help/bag-claims",
+      "fetchedAt": "2026-12-24T22:02:12.897Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Bag Claims | JetBlue",
+      "contentHash": "6712d4686629cbe6",
+      "phones": [
+        {
+          "number": "+18665385438",
+          "display": "866-538-5438",
+          "via": "tel-link",
+          "context": "Central Baggage Services may be contacted at 1-866-538-5438 if additional assistance is needed for bag claims."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "noreply@lostandfound.aero"
+      ],
+      "socials": [
+        "facebook.com/JetBlue",
+        "instagram.com/accounts",
+        "x.com/jetblue"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File an online bag claim",
+          "url": "https://app.nettracer.aero/pax/jetblue/bso/login"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "vention\\\"],\\\"ASAPP_HOSTNAME\\\":\\\"jetblue.asapp.com\\\",\\\"SHERPA_AFFILIATE_ID\\\":\\\"jetblue\\\",\\"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/accessibility-information",
+      "finalUrl": "https://www.jetblue.com/at-the-airport/accessibility-assistance/accessibility-information",
+      "fetchedAt": "2026-12-24T22:02:14.310Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessibility Information | JetBlue",
+      "contentHash": "d274374f464543e4",
+      "phones": [
+        {
+          "number": "+18552325463",
+          "display": "855-232-5463",
+          "via": "tel-link",
+          "context": "Should you need general assistance, please contact us. The TTY/TDD line for JetBlue is available by dialing 711. There is never an extra fee charged when adding a special service request. JetBlue also offers assistance s"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/JetBlue",
+        "instagram.com/accounts",
+        "x.com/jetblue"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "vention\\\"],\\\"ASAPP_HOSTNAME\\\":\\\"jetblue.asapp.com\\\",\\\"SHERPA_AFFILIATE_ID\\\":\\\"jetblue\\\",\\"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.jetblue.com/help/receipts-and-itineraries",
+      "finalUrl": "https://www.jetblue.com/help/receipts-and-itineraries",
+      "fetchedAt": "2026-12-24T22:02:15.812Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Receipts and Itineraries | JetBlue",
+      "contentHash": "6139a209138c63be",
+      "phones": [
+        {
+          "number": "+18445282229",
+          "display": "844-528-2229",
+          "via": "text",
+          "context": "eipts Please refer to your original JetBlue Vacations itinerary, call 1-844-JBVACAY (844-528-2229) to speak directly with our Vacations team, or request"
+        },
+        {
+          "number": "+18885382583",
+          "display": "888-538-2583",
+          "via": "text",
+          "context": "uring team hours: Monday - Friday 8am to 7:30pm ET (5am to 4:30pm PT) 1-888-JETBLUE (1-888-538-2583), option 2 Inflight purchase receipts While on board,"
+        }
+      ],
+      "hoursMentions": [
+        "8am to 7:30pm ET (5am to 4:30pm PT)"
+      ],
+      "emails": [
+        "reservaciones@jetblue.com"
+      ],
+      "socials": [
+        "facebook.com/JetBlue",
+        "instagram.com/accounts",
+        "x.com/jetblue"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "See refund info",
+          "url": "https://www.jetblue.com/help/refunds"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "vention\\\"],\\\"ASAPP_HOSTNAME\\\":\\\"jetblue.asapp.com\\\",\\\"SHERPA_AFFILIATE_ID\\\":\\\"jetblue\\\",\\"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.jetblue.com/contact-us",
+      "finalUrl": "https://www.jetblue.com/contact-us",
+      "fetchedAt": "2026-12-24T22:02:18.898Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Contact Us | Customer Support | JetBlue",
+      "contentHash": "f2804791ab41c29b",
+      "phones": [
+        {
+          "number": "+18552325463",
+          "display": "855-232-5463",
+          "via": "text",
+          "context": ". Have a post-travel accessibility-related concern? Please call us at 1-855-ADA-LINE (2332-5463) and ask to speak to a CRO. We are unable to address acces"
+        }
+      ],
+      "hoursMentions": [
+        "Talk to us, 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/JetBlue",
+        "instagram.com/jetblue",
+        "x.com/jetblue"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Refunds",
+          "url": "https://www.jetblue.com/help/refunds"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "ht: 0px;\"><head><link href=\"https://sdk.asapp.com/chat-sdk.css\" media=\"screen\" rel=\"style"
+        },
+        {
+          "vendor": "Gladly",
+          "evidence": "c3539b6f5bd9\",\"gladlyHelp\":\"https://cdn.gladly.com/chat-sdk/widget.js\",\"src\":\"https://cdn."
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

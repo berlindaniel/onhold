@@ -1,19 +1,49 @@
 {
   "slug": "verizon",
-  "runAt": "2026-12-23T05:50:40.387Z",
+  "runAt": "2026-12-24T22:02:59.897Z",
   "pages": [
     {
       "url": "https://www.verizon.com/support/contact-us/",
       "finalUrl": "https://www.verizon.com/digital/nsa/nos/ui/ngd/contactus",
-      "fetchedAt": "2026-12-23T05:50:34.385Z",
+      "fetchedAt": "2026-12-24T22:02:48.341Z",
       "status": 200,
       "outcome": "ok",
-      "via": "http",
+      "via": "browser",
       "title": "Contact us",
-      "contentHash": "c95a3d447dec9f31",
-      "phones": [],
-      "hoursMentions": [],
-      "chatVendors": [],
+      "contentHash": "1b876abe03c0903f",
+      "phones": [
+        {
+          "number": "+18338374966",
+          "display": "833-837-4966",
+          "via": "tel-link",
+          "context": "1-833-VERIZON"
+        },
+        {
+          "number": "+18008374966",
+          "display": "800-837-4966",
+          "via": "tel-link",
+          "context": "Call Us: 1-800-VERIZON Call now"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with Verizon Assistant 24/7 to get help with your bill, connectivity, order, and more."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/verizon",
+        "instagram.com/verizon",
+        "x.com/verizon",
+        "x.com/verizonsupport"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "LivePerson",
+          "evidence": "nc=\"\" id=\"lp-ui-framework\" src=\"https://lpcdn.lpsnmedia.net/le_unified_window/10.48.3-release_30857"
+        }
+      ],
       "signals": {
         "liveChat": false,
         "virtualAssistant": false,
@@ -22,17 +52,17 @@
         "tty": false,
         "community": false
       },
-      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+      "note": null
     },
     {
       "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
       "finalUrl": "https://www.verizon.com/support/disconnect-cancel-mobile/",
-      "fetchedAt": "2026-12-23T05:50:36.053Z",
+      "fetchedAt": "2026-12-24T22:02:55.250Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How to disconnect a mobile line or close your mobile phone account FAQs | Verizon Support",
-      "contentHash": "ff82ce77efd0ebad",
+      "contentHash": "5ea82cad07d2dfa5",
       "phones": [
         {
           "number": "+18338374966",
@@ -50,13 +80,25 @@
           "number": "+18009220204",
           "display": "800-922-0204",
           "via": "text",
-          "context": "k Speak to an agent Chat with us 24/7, or call our support team. Call:800-922-0204 Hours of operation: 8AM-7PM (Mon-Sat) 8AM-5PM (Sun) Schedule call bac"
+          "context": "Speak to an agent Chat with us 24/7, or call our support team. Call: 800-922-0204 Hours of operation: 8AM-7PM (Mon-Sat) 8AM-5PM (Sun) Schedule call bac"
         }
       ],
       "hoursMentions": [
         "Chat with us 24/7, or call our support team.",
         "8AM-7PM (Mon-Sat)",
         "8AM-5PM (Sun)"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/verizon",
+        "instagram.com/verizon",
+        "x.com/verizon",
+        "x.com/verizonsupport"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [
+        "Type \"Cancel\" into the Ask a question box."
       ],
       "chatVendors": [],
       "signals": {
@@ -72,12 +114,12 @@
     {
       "url": "https://www.verizon.com/support/residential/account/manage-service/cancel",
       "finalUrl": "https://www.verizon.com/support/residential/account/manage-service/cancel",
-      "fetchedAt": "2026-12-23T05:50:37.403Z",
+      "fetchedAt": "2026-12-24T22:02:55.583Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How to disconnect your Verizon Fios service FAQs",
-      "contentHash": "5422a7f8c3c16897",
+      "contentHash": "4e78972639cc24a5",
       "phones": [
         {
           "number": "+18338374966",
@@ -95,6 +137,24 @@
       "hoursMentions": [
         "Call us Monday – Friday, 8 AM-7 PM ET, or Saturday, 8 AM-5 PM ET."
       ],
+      "emails": [],
+      "socials": [
+        "facebook.com/verizon",
+        "instagram.com/verizon",
+        "x.com/verizon",
+        "x.com/verizonsupport"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "How to disconnect lines or cancel your Verizon mobile phone service",
+          "url": "https://www.verizon.com/support/disconnect-cancel-mobile/"
+        }
+      ],
+      "options": [
+        "Type “disconnect” in the Chat with Verizon box."
+      ],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -109,12 +169,12 @@
     {
       "url": "https://www.verizon.com/accessibility/",
       "finalUrl": "https://www.verizon.com/accessibility/",
-      "fetchedAt": "2026-12-23T05:50:38.860Z",
+      "fetchedAt": "2026-12-24T22:02:56.975Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Accessibility Resource Center | Verizon Accessibility",
-      "contentHash": "aa6981fab564e7e5",
+      "contentHash": "2789df2aab5a8683",
       "phones": [
         {
           "number": "+18338374966",
@@ -138,20 +198,30 @@
           "number": "+18009746006",
           "display": "800-974-6006",
           "via": "text",
-          "context": "Home Verizon Center for Customerswith Disabilities - Fios Reach us at 800-974-6006 (Voice / TTY) 508-251-5301 (ASL / Video) Monday – Friday 8:30 am to 5"
+          "context": "ome Verizon Center for Customers with Disabilities - Fios Reach us at 800-974-6006 (Voice / TTY) 508-251-5301 (ASL / Video) Monday – Friday 8:30 am to 5"
         },
         {
           "number": "+15082515301",
           "display": "508-251-5301",
           "via": "text",
-          "context": "tomerswith Disabilities - Fios Reach us at 800-974-6006 (Voice / TTY) 508-251-5301 (ASL / Video) Monday – Friday 8:30 am to 5:00 pm EST Need Help? Reach"
+          "context": "omers with Disabilities - Fios Reach us at 800-974-6006 (Voice / TTY) 508-251-5301 (ASL / Video) Monday – Friday 8:30 am to 5:00 pm EST Need Help? Reach"
         }
       ],
       "hoursMentions": [
-        "Monday – Saturday 8:00 am to 7:00 pm EST",
-        "Sunday 8:00 am to 5:00 pm EST",
-        "Monday – Friday 8:30 am to 5:00 pm EST"
+        "8:00 am to 7:00 pm EST",
+        "8:00 am to 5:00 pm EST",
+        "8:30 am to 5:00 pm EST"
       ],
+      "emails": [],
+      "socials": [
+        "facebook.com/verizon",
+        "instagram.com/verizon",
+        "x.com/verizon",
+        "x.com/verizonsupport"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -160,6 +230,58 @@
         "textSupport": false,
         "tty": true,
         "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.verizon.com/about/account-security/overview",
+      "finalUrl": "https://www.verizon.com/about/account-security/overview",
+      "fetchedAt": "2026-12-24T22:02:58.494Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Identify and Protect Against Hacks & Fraud | Verizon Account Security Hub",
+      "contentHash": "d804f0e24a026c12",
+      "phones": [
+        {
+          "number": "+18009220204",
+          "display": "800-922-0204",
+          "via": "text",
+          "context": "if your device has been deactivated. You can also call us by dialing 1-800-922-0204 from any phone. If you need to contact us after regular business hour"
+        },
+        {
+          "number": "+18888447095",
+          "display": "888-844-7095",
+          "via": "text",
+          "context": "if your device has been deactivated. You can also call us by dialing 888-844-7095 from any phone. If you need to contact us after regular business hour"
+        },
+        {
+          "number": "+18884837200",
+          "display": "888-483-7200",
+          "via": "text",
+          "context": "e unauthorized Verizon, Verizon Wireless or Fios services, call us at 888.483.7200. We will work with you to investigate any instances of fraudulent act"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "phishing@verizon.com"
+      ],
+      "socials": [
+        "facebook.com/verizon",
+        "instagram.com/verizon",
+        "x.com/verizon"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
       },
       "note": null
     }

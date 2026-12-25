@@ -1,0 +1,350 @@
+{
+  "slug": "pnc",
+  "runAt": "2026-12-24T22:02:37.314Z",
+  "pages": [
+    {
+      "url": "https://www.pnc.com/en/customer-service/contact-us.html",
+      "finalUrl": "https://www.pnc.com/en/customer-service/contact-us.html",
+      "fetchedAt": "2026-12-24T22:02:31.415Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact PNC: Get in Touch with PNC Bank",
+      "contentHash": "0dd9fd0fc0bb1ad5",
+      "phones": [
+        {
+          "number": "+18887622265",
+          "display": "888-762-2265",
+          "via": "tel-link",
+          "context": "Call 1-888-PNC-Bank"
+        },
+        {
+          "number": "+18005588472",
+          "display": "800-558-8472",
+          "via": "tel-link",
+          "context": "1-800-558-8472"
+        },
+        {
+          "number": "+18008225626",
+          "display": "800-822-5626",
+          "via": "tel-link",
+          "context": "1-800-822-5626"
+        },
+        {
+          "number": "+18006227086",
+          "display": "800-622-7086",
+          "via": "tel-link",
+          "context": "1-800-622-7086"
+        },
+        {
+          "number": "+18772872654",
+          "display": "877-287-2654",
+          "via": "tel-link",
+          "context": "1-877-BUS-BNKG (287-2654)"
+        },
+        {
+          "number": "+18004742101",
+          "display": "800-474-2101",
+          "via": "tel-link",
+          "context": "1-800-474-2101"
+        },
+        {
+          "number": "+14128037711",
+          "display": "412-803-7711",
+          "via": "tel-link",
+          "context": "Call International Collect: 412-803-7711[2]"
+        },
+        {
+          "number": "+14128037787",
+          "display": "412-803-7787",
+          "via": "tel-link",
+          "context": "Call International Collect: 412-803-7787[2]"
+        },
+        {
+          "number": "+14128030141",
+          "display": "412-803-0141",
+          "via": "tel-link",
+          "context": "Call International Collect: 412-803-0141[2]"
+        },
+        {
+          "number": "+18664652762",
+          "display": "866-465-2762",
+          "via": "tel-link",
+          "context": "1-866-HOLA-PNC (465-2762)"
+        },
+        {
+          "number": "+18447627272",
+          "display": "844-762-7272",
+          "via": "tel-link",
+          "context": "1-844-PNC-SCRA (762-7272)"
+        },
+        {
+          "number": "+18888225626",
+          "display": "888-822-5626",
+          "via": "json-ld",
+          "context": "ContactPoint: Mortgage Support"
+        }
+      ],
+      "hoursMentions": [
+        "available 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/pncbank",
+        "instagram.com/pncbank",
+        "x.com/PNCBank_Help",
+        "x.com/pncbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.pnc.com/en/security-privacy/reporting-fraud.html",
+      "finalUrl": "https://www.pnc.com/en/security-privacy/reporting-fraud.html",
+      "fetchedAt": "2026-12-24T22:02:32.809Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Reporting Fraud",
+      "contentHash": "409b49568d5f2dce",
+      "phones": [
+        {
+          "number": "+18887622265",
+          "display": "888-762-2265",
+          "via": "tel-link",
+          "context": "Call 1-888-PNC-Bank"
+        },
+        {
+          "number": "+18007622035",
+          "display": "800-762-2035",
+          "via": "tel-link",
+          "context": "1-800-762-2035"
+        },
+        {
+          "number": "+18007622265",
+          "display": "800-762-2265",
+          "via": "tel-link",
+          "context": "1-888-PNC BANK (1-800-762-2265)"
+        },
+        {
+          "number": "+18883821222",
+          "display": "888-382-1222",
+          "via": "tel-link",
+          "context": "Put your number on the National Do Not Call Registry. Go to www.donotcall.gov or call 1-888-382-1222."
+        },
+        {
+          "number": "+18888225626",
+          "display": "888-822-5626",
+          "via": "json-ld",
+          "context": "ContactPoint: Mortgage Support"
+        },
+        {
+          "number": "+18558666941",
+          "display": "855-866-6941",
+          "via": "text",
+          "context": "potentially compromised and must be replaced, the callback number is 855-866-6941. A PNC employee may also call you to verify activity on your accounts"
+        },
+        {
+          "number": "+18778419125",
+          "display": "877-841-9125",
+          "via": "text",
+          "context": "f these valid PNC phone numbers in a voicemail for you to contact us: 877-841-9125 855-866-6950 855-866-7001 What services can I use to help protect mys"
+        },
+        {
+          "number": "+18558666950",
+          "display": "855-866-6950",
+          "via": "text",
+          "context": "PNC phone numbers in a voicemail for you to contact us: 877-841-9125 855-866-6950 855-866-7001 What services can I use to help protect myself from iden"
+        },
+        {
+          "number": "+18558667001",
+          "display": "855-866-7001",
+          "via": "text",
+          "context": "mbers in a voicemail for you to contact us: 877-841-9125 855-866-6950 855-866-7001 What services can I use to help protect myself from identity theft an"
+        },
+        {
+          "number": "+18005256285",
+          "display": "800-525-6285",
+          "via": "text",
+          "context": "TransUnion Credit — for more information. Equifax: www.equifax.com or 1-800-525-6285 Experian: www.experian.com or 1-888-397-3742 Innovis: www.innovis.com"
+        },
+        {
+          "number": "+18883973742",
+          "display": "888-397-3742",
+          "via": "text",
+          "context": "ifax: www.equifax.com or 1-800-525-6285 Experian: www.experian.com or 1-888-397-3742 Innovis: www.innovis.com or 1-800-540-2505 TransUnion: www.transunion"
+        },
+        {
+          "number": "+18005402505",
+          "display": "800-540-2505",
+          "via": "text",
+          "context": "erian: www.experian.com or 1-888-397-3742 Innovis: www.innovis.com or 1-800-540-2505 TransUnion: www.transunion.com or 1-800-680-7289 Consumers can receiv"
+        },
+        {
+          "number": "+18006807289",
+          "display": "800-680-7289",
+          "via": "text",
+          "context": ": www.innovis.com or 1-800-540-2505 TransUnion: www.transunion.com or 1-800-680-7289 Consumers can receive a free credit file disclosure, commonly called"
+        }
+      ],
+      "hoursMentions": [
+        "Representatives are available Monday through Friday from 8 a.m."
+      ],
+      "emails": [
+        "abuse@pnc.com"
+      ],
+      "socials": [
+        "facebook.com/pncbank",
+        "instagram.com/pncbank",
+        "x.com/PNCBank_Help",
+        "x.com/pncbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.pnc.com/en/customer-service/card-management.html",
+      "finalUrl": "https://www.pnc.com/en/customer-service/card-management.html",
+      "fetchedAt": "2026-12-24T22:02:34.360Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "PNC Debit & Credit Card Help: Manage Your Cards",
+      "contentHash": "5967219e99d57fef",
+      "phones": [
+        {
+          "number": "+18887622265",
+          "display": "888-762-2265",
+          "via": "tel-link",
+          "context": "Call 1-888-PNC-Bank"
+        },
+        {
+          "number": "+18005588472",
+          "display": "800-558-8472",
+          "via": "tel-link",
+          "context": "If you think someone has used your card without your permission, call PNC immediately at 1-800-558-8472. Business Credit Card customers can call 1-800-474-2101."
+        },
+        {
+          "number": "+18004742101",
+          "display": "800-474-2101",
+          "via": "tel-link",
+          "context": "If you think someone has used your card without your permission, call PNC immediately at 1-800-558-8472. Business Credit Card customers can call 1-800-474-2101."
+        },
+        {
+          "number": "+18558930460",
+          "display": "855-893-0460",
+          "via": "tel-link",
+          "context": "Please call 1-855-893-0460 and have your credit card available."
+        },
+        {
+          "number": "+18888225626",
+          "display": "888-822-5626",
+          "via": "json-ld",
+          "context": "ContactPoint: Mortgage Support"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/pncbank",
+        "instagram.com/pncbank",
+        "x.com/PNCBank_Help",
+        "x.com/pncbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Dispute a Transaction",
+          "url": "https://www.pnc.com/en/customer-service/card-management.html"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.pnc.com/en/personal-banking/banking/services/telephone-banking-services.html",
+      "finalUrl": "https://www.pnc.com/en/personal-banking/banking/services/telephone-banking-services.html",
+      "fetchedAt": "2026-12-24T22:02:35.796Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "PNC Voice Banking",
+      "contentHash": "d37349e70adbf257",
+      "phones": [
+        {
+          "number": "+18887622265",
+          "display": "888-762-2265",
+          "via": "tel-link",
+          "context": "Call 1-888-PNC-Bank"
+        },
+        {
+          "number": "+18772872654",
+          "display": "877-287-2654",
+          "via": "tel-link",
+          "context": "For Business Accounts Call 1-877-BUS-BNKG (1-877-287-2654) M-F 8 a.m. - 9 p.m. ET Sat - Sun 8 a.m. - 5 p.m. ET"
+        },
+        {
+          "number": "+18888225626",
+          "display": "888-822-5626",
+          "via": "json-ld",
+          "context": "ContactPoint: Mortgage Support"
+        }
+      ],
+      "hoursMentions": [
+        "Sat - Sun 8 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/pncbank",
+        "instagram.com/pncbank",
+        "x.com/PNCBank_Help",
+        "x.com/pncbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

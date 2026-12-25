@@ -1,0 +1,228 @@
+{
+  "slug": "ebay",
+  "name": "eBay",
+  "shortName": "eBay",
+  "industry": "retail-tech",
+  "domain": "ebay.com",
+  "hq": "San Jose, CA",
+  "seeds": [
+    "https://www.ebay.com/help/home",
+    "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "eBay runs support through its online help center, where signing in brings up personalized help and recent orders. Trade press describes an automated chat first and phone contact by requested call back. Most buyer refunds go through the eBay Money Back Guarantee, starting with a report to the seller.",
+  "coverageNote": "eBay's contact pages asked for human verification, so this page rests on its help home page, one eBay policy page and trade press. Phone numbers, hours and routes marked not confirmed may be published there.",
+  "checkedAt": "2026-12-24",
+  "phones": [],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.ebay.com/help/home",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Value Added Resource, a trade site for eBay sellers, says live chat often passes through several automated AI replies before a person joins. The article is undated and eBay's own chat page could not be read.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "callback",
+      "label": "Request a call from eBay",
+      "value": "Have us call you",
+      "url": "https://www.ebay.com/help/home",
+      "staffedByPeople": null,
+      "note": "Value Added Resource says a call back is the only way to speak to eBay by phone in most situations, and that the option does not always appear. eBay's own page on this could not be read.",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Get a refund for an item that did not arrive",
+      "path": "unknown",
+      "url": "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210",
+      "note": "Report it within 30 calendar days of the latest estimated delivery date. The seller has 3 business days to send tracking, a delivery update or a refund. Under the eBay Money Back Guarantee the refund covers the item and original shipping.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "30 calendar days after the latest estimated delivery date"
+        },
+        {
+          "label": "Eligible",
+          "value": "Item not delivered to the checkout address"
+        },
+        {
+          "label": "Response time: seller",
+          "value": "3 business days"
+        },
+        {
+          "label": "Refund covers",
+          "value": "Item and original shipping"
+        },
+        {
+          "label": "Escalation",
+          "value": "Ask eBay to step in"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return an item that is wrong, damaged or not as described",
+      "path": "online",
+      "url": "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210",
+      "note": "Request the return within 30 calendar days of delivery. The policy also covers sellers who do not offer returns, but gives a limit of 3 calendar days after delivery for some of those items, so check the listing. The seller has 3 business days to respond and 2 business days to refund after the item comes back. The item must be returned in the condition it arrived in.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "30 calendar days after delivery"
+        },
+        {
+          "label": "Deadline: some items without seller returns",
+          "value": "3 calendar days after delivery"
+        },
+        {
+          "label": "Condition",
+          "value": "Same condition as received"
+        },
+        {
+          "label": "Response time: seller",
+          "value": "3 business days"
+        },
+        {
+          "label": "Refund time",
+          "value": "2 business days after the seller gets the item"
+        },
+        {
+          "label": "Escalation",
+          "value": "Ask eBay to step in"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Appeal an eBay decision on a case",
+      "path": "unknown",
+      "url": "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210",
+      "note": "When eBay decides the outcome of a problem with a purchase, the buyer or seller can appeal within 30 calendar days. eBay may ask for more documents.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "30 calendar days after eBay's decision"
+        },
+        {
+          "label": "Condition",
+          "value": "Documents may be requested"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Trade press describes automated AI replies at the start of eBay's support chat. eBay's chief executive has said the company uses AI agents in customer support, and in 2026 eBay closed its support on Facebook and X in the US.",
+    "statements": [
+      {
+        "date": "2025-07-31",
+        "text": "Digital Commerce 360 quoted CEO Jamie Iannone as saying in April 2025 that eBay continues to use agent technology across marketing and customer support to drive efficiencies in how it works.",
+        "sources": [
+          "s5"
+        ]
+      },
+      {
+        "date": "2026-03-11",
+        "text": "Value Added Resource reported that eBay ended customer support through Facebook and X in the US, with automated replies there sending people to its help pages. The status of Instagram support was not confirmed.",
+        "sources": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "eBay Customer Service",
+      "url": "https://www.ebay.com/help/home",
+      "publisher": "eBay",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "What Happened To eBay Customer Support?",
+      "url": "https://www.valueaddedresource.net/what-happened-to-ebay-customer-support/",
+      "publisher": "Value Added Resource",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "eBay Tests New \"Have Us Call You\" Support Option",
+      "url": "https://www.valueaddedresource.net/ebay-have-us-call-you-support-option/",
+      "publisher": "Value Added Resource",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "eBay Money Back Guarantee policy",
+      "url": "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210",
+      "publisher": "eBay",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Ecommerce Trends: How eBay is using AI",
+      "url": "https://www.digitalcommerce360.com/2025/07/31/how-ebay-uses-ai/",
+      "publisher": "Digital Commerce 360",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "eBay Drops Facebook & X Support For US Users Amidst Layoffs & AI Self-Service Shift",
+      "url": "https://www.valueaddedresource.net/ebay-drops-social-support-us/",
+      "publisher": "Value Added Resource",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

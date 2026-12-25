@@ -1,0 +1,546 @@
+{
+  "slug": "wells-fargo",
+  "name": "Wells Fargo",
+  "shortName": "Wells Fargo",
+  "industry": "banking",
+  "domain": "wellsfargo.com",
+  "hq": "San Francisco, CA",
+  "seeds": [
+    "https://www.wellsfargo.com/help/contact-us/",
+    "https://www.wellsfargo.com/privacy-security/fraud/report/",
+    "https://www.wellsfargo.com/help/feedback/",
+    "https://www.wellsfargo.com/help/credit-cards/credit-card-faqs/"
+  ],
+  "datasets": {
+    "cfpbCompany": "WELLS FARGO & COMPANY",
+    "dotCarrier": null
+  },
+  "summary": "Wells Fargo lists phone lines by product, led by general banking (800-869-3557) and credit cards (800-642-4720), both described as 24-hour lines. Its Fargo virtual assistant works only in the smartphone app and points customers to Customer Service when it cannot answer. Branch appointments, social care and a separate feedback line are also offered.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general-banking",
+      "label": "General banking",
+      "number": "+18008693557",
+      "display": "800-869-3557",
+      "vanity": "1-800-TO-WELLS",
+      "primary": true,
+      "handles": [
+        "Checking and savings",
+        "Debit cards",
+        "Account fraud",
+        "Identity theft",
+        "Account closure"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "credit-cards",
+      "label": "Credit card account management",
+      "number": "+18006424720",
+      "display": "800-642-4720",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Credit cards",
+        "Lost or stolen credit card",
+        "Credit card disputes"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "online-payment-fraud",
+      "label": "Online payment and transfer fraud",
+      "number": "+18668675568",
+      "display": "866-867-5568",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Zelle",
+        "Bill pay",
+        "Online transfers",
+        "Digital wires",
+        "Phishing"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "home-mortgage",
+      "label": "Home mortgage customer service",
+      "number": "+18662348271",
+      "display": "866-234-8271",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Mortgages"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "22:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "14:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "feedback",
+      "label": "Complaints and feedback",
+      "number": "+18449312273",
+      "display": "844-931-2273",
+      "vanity": "1-844-WF1-CARE",
+      "primary": false,
+      "handles": [
+        "Complaints",
+        "Compliments",
+        "Feedback"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ],
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Wells Fargo describes this as a line to speak with a banker about feedback, compliments or complaints.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Fargo",
+    "surfaces": [
+      "app"
+    ],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "A virtual assistant in the Wells Fargo Mobile app on smartphones, in English and Spanish, for customers with a consumer account. If it cannot answer, Wells Fargo says it directs the customer to Customer Service to speak with someone.",
+    "shortcut": null,
+    "sources": [
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "Fargo in the Wells Fargo Mobile app",
+      "value": null,
+      "url": "https://sites.wf.com/fargo/",
+      "staffedByPeople": false,
+      "note": "Opened from the purple Fargo icon in the app search bar after signing in.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Branches and appointments with a banker",
+      "value": null,
+      "url": "https://appointments.wellsfargo.com/maa/appointment/",
+      "staffedByPeople": true,
+      "note": "Appointments can be scheduled online for a one-to-one meeting with a banker.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": null,
+      "url": "https://www.wellsfargo.com/twittercare/",
+      "staffedByPeople": null,
+      "note": "Wells Fargo says its Social Care Support is available 7 days a week. The link opens a direct message on X.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://www.wellsfargo.com/facebookcare/",
+      "staffedByPeople": null,
+      "note": "Wells Fargo says its Social Care Support is available 7 days a week.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (checking and savings)",
+      "value": "Wells Fargo Bank, P.O. Box 6995, Portland, OR 97228-6995",
+      "url": "https://www.wellsfargo.com/help/addresses/",
+      "staffedByPeople": null,
+      "note": "Customers are asked to include their account number. Other products have separate addresses.",
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessibility help",
+      "value": "800-869-3557",
+      "url": "https://www.wellsfargo.com/about/inclusion/accessibility/",
+      "staffedByPeople": null,
+      "note": "Wells Fargo accepts all relay calls, including 711, and takes accessibility requests at wellsfargoadacoordinator@wellsfargo.com.",
+      "sources": [
+        "s10",
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.wellsfargo.com/debit-card/claims/",
+      "note": "Credit card disputes start by calling 800-642-4720 or by signing on to Wells Fargo Online and using Track Claims in Account Services. Debit card claims can be opened after signing on, or by calling the number on the card. Wells Fargo says a debit card claim is resolved, or a temporary credit issued, within 10 business days.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Wells Fargo Online under Track Claims"
+        },
+        {
+          "label": "Phone for credit cards",
+          "value": "800-642-4720"
+        },
+        {
+          "label": "Phone for debit cards",
+          "value": "Number on back of card"
+        },
+        {
+          "label": "Response time for debit card claims",
+          "value": "Decision or temporary credit in 10 business days"
+        },
+        {
+          "label": "Status of filed credit card disputes",
+          "value": "800-390-0533"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s4",
+        "s7"
+      ]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a checking or savings account",
+      "path": "contact",
+      "url": "https://www.wellsfargo.com/help/checking-savings/",
+      "note": "Accounts are closed by phone at 800-869-3557 or at a branch; customers outside the US mail a form. Most accounts can be closed immediately when the balance is zero or positive and all items have posted. Fees continue on zero-balance accounts until closure is requested.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Zero or positive balance"
+        },
+        {
+          "label": "Condition for pending items",
+          "value": "All posted"
+        },
+        {
+          "label": "Phone",
+          "value": "800-869-3557"
+        },
+        {
+          "label": "In person",
+          "value": "Branch"
+        },
+        {
+          "label": "Outside the US",
+          "value": "Mailed closure form"
+        },
+        {
+          "label": "Processing time",
+          "value": "Immediate for most accounts"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get an overdraft fee waived",
+      "path": "unknown",
+      "url": "https://www.wellsfargo.com/checking/overdraft-services/",
+      "note": "Wells Fargo charges $35 per overdraft item, up to three per business day on consumer accounts. With Extra Day Grace Period the fees are waived if the available balance is zero or positive by 11:59 PM Eastern on the next business day. The pages reviewed do not describe how to request a refund otherwise.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "11:59 PM ET next business day"
+        },
+        {
+          "label": "Condition",
+          "value": "Available balance of $0 or more"
+        },
+        {
+          "label": "Overdraft fee",
+          "value": "$35 per item"
+        },
+        {
+          "label": "Fee limit",
+          "value": "Three per business day"
+        },
+        {
+          "label": "Other fee refunds",
+          "value": "Process not published"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.wellsfargo.com/help/feedback/",
+      "note": "Wells Fargo takes complaints by phone at 844-931-2273 (Monday to Saturday, 7 AM to 9 PM Central), at any branch, or in writing. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "844-931-2273"
+        },
+        {
+          "label": "Phone hours",
+          "value": "Mon-Sat 7 AM-9 PM CT"
+        },
+        {
+          "label": "In person",
+          "value": "Any branch"
+        },
+        {
+          "label": "Mail",
+          "value": "Address by product"
+        },
+        {
+          "label": "CFPB complaint",
+          "value": "Online or 855-411-2372"
+        },
+        {
+          "label": "CFPB response time",
+          "value": "15 days (most companies)"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s13"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Fargo, a virtual assistant in the mobile app, answers typed or spoken questions and handles tasks such as transfers and turning off a card. Wells Fargo says it directs customers to Customer Service when it cannot answer. The pages reviewed do not describe what answers first on its phone lines.",
+    "statements": [
+      {
+        "date": "2025-08-05",
+        "text": "Google Cloud said Wells Fargo would give employees, including branch bankers and customer relations teams, AI agents, and that agents are set to automate routine tasks such as balance inquiries and debit card replacements across digital, branch and call center channels.",
+        "sources": [
+          "s12"
+        ]
+      },
+      {
+        "date": "2026-03-26",
+        "text": "Wells Fargo said Fargo had passed 1 billion customer interactions in under three years since launch, and that more than 3 million Spanish-speaking customers had used it over 160 million times.",
+        "sources": [
+          "s11"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI National Banks 2026",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us Numbers",
+      "url": "https://www.wellsfargo.com/help/contact-us/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Report Fraud or Suspicious Activity",
+      "url": "https://www.wellsfargo.com/privacy-security/fraud/report/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Credit Card Questions",
+      "url": "https://www.wellsfargo.com/help/credit-cards/credit-card-faqs/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Checking and Savings Help",
+      "url": "https://www.wellsfargo.com/help/checking-savings/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Fargo, your banking virtual assistant",
+      "url": "https://sites.wf.com/fargo/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Share Your Feedback",
+      "url": "https://www.wellsfargo.com/help/feedback/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Understanding the Claims Process",
+      "url": "https://www.wellsfargo.com/debit-card/claims/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Overdraft Services for Personal Accounts",
+      "url": "https://www.wellsfargo.com/checking/overdraft-services/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Mailing Addresses",
+      "url": "https://www.wellsfargo.com/help/addresses/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Accessibility",
+      "url": "https://www.wellsfargo.com/about/inclusion/accessibility/",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Wells Fargo Reaches Major Digital Milestones (March 26, 2026)",
+      "url": "https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo-Reaches-Major-Digital-Milestones/default.aspx",
+      "publisher": "Wells Fargo",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Wells Fargo brings the agentic era to financial services with Google Cloud AI (August 5, 2025)",
+      "url": "https://cloud.google.com/blog/topics/financial-services/wells-fargo-agentic-ai-agentspace-empowering-workers",
+      "publisher": "Google Cloud",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Submit a complaint",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "ACSI Banks 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/banks/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

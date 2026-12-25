@@ -1,0 +1,238 @@
+{
+  "slug": "american-express",
+  "name": "American Express",
+  "shortName": "Amex",
+  "industry": "banking",
+  "domain": "americanexpress.com",
+  "hq": "New York, NY",
+  "seeds": [
+    "https://www.americanexpress.com/en-us/support/contacts/",
+    "https://www.americanexpress.com/us/customer-service/faq.contact-american-express-overseas.html",
+    "https://www.americanexpress.com/us/customer-service/"
+  ],
+  "datasets": { "cfpbCompany": "AMERICAN EXPRESS COMPANY", "dotCarrier": null },
+  "summary": "American Express answers personal card calls 24/7 at 800-528-4800 and lists separate numbers for savings, travel and Membership Rewards. Card members can chat with a Customer Care Professional after signing in on the website or in the Amex app.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "personal-cards",
+      "label": "Personal card customer service",
+      "number": "+18005284800",
+      "display": "800-528-4800",
+      "vanity": null,
+      "primary": true,
+      "handles": ["Existing personal card accounts"],
+      "hours": { "kind": "always" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "travel",
+      "label": "Amex Travel",
+      "number": "+18002972977",
+      "display": "800-297-2977",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Flights, hotels and car rentals", "Cruises"],
+      "hours": { "kind": "always" },
+      "frontDoor": "menu",
+      "frontDoorNote": "American Express says the travel team is available 24/7 and that callers say \"Cruise\" to reach the cruise team, which works 8 a.m. to 11 p.m. Eastern every day.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "savings",
+      "label": "Savings accounts",
+      "number": "+18004466307",
+      "display": "800-446-6307",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Existing savings accounts"],
+      "hours": { "kind": "always" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1", "s2"]
+    },
+    {
+      "id": "membership-rewards",
+      "label": "Membership Rewards",
+      "number": "+18002973276",
+      "display": "800-297-3276",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Membership Rewards points"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "23:59" },
+          { "days": ["sat", "sun"], "open": "08:00", "close": "18:30" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "outside-us",
+      "label": "Outside the US (call collect)",
+      "number": "+13363931111",
+      "display": "336-393-1111",
+      "vanity": null,
+      "primary": false,
+      "handles": ["US card members traveling abroad"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s3", "s7"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": ["web", "app"],
+    "url": "https://www.americanexpress.com/us/customer-service/",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "American Express says card members can reach it anytime through the chat icon in their online account, and that they must be signed in to chat with a Customer Care Professional. In the app, chat is the icon at the top right, then Message Us.",
+    "shortcut": null,
+    "sources": ["s4", "s5", "s6"]
+  },
+  "channels": [
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@AskAmex",
+      "url": "https://www.americanexpress.com/us/customer-service/digital/chat/",
+      "staffedByPeople": null,
+      "note": "American Express lists hours of Monday to Friday, 9 a.m. to 10 p.m. Eastern.",
+      "sources": ["s6"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (personal cards)",
+      "value": "American Express, P.O. Box 981535, El Paso, TX 79998-1535",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed for general inquiries, and also for documents that support a dispute.",
+      "sources": ["s1", "s10"]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay service",
+      "value": "711, then 800-528-4800",
+      "url": "https://www.americanexpress.com/en-us/support/contacts/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s1"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "online",
+      "url": "https://www.americanexpress.com/us/customer-service/faq.dispute-a-charge.html",
+      "note": "American Express asks card members to contact the merchant first, then select the transaction in the online account and choose \"Dispute this Charge\". It says most cases are resolved in less than two weeks and complex cases may take up to 90 days.",
+      "specs": [
+        { "label": "Condition", "value": "Contact with merchant first" },
+        { "label": "Web", "value": "Transaction list then Dispute this Charge" },
+        { "label": "Supporting documents", "value": "Online upload or fax or mail" },
+        { "label": "Response time", "value": "Under two weeks (most cases)" },
+        { "label": "Response time: complex cases", "value": "Up to 90 days" }
+      ],
+      "sources": ["s8", "s9", "s10"]
+    },
+    {
+      "task": "close_account",
+      "label": "Cancel a card",
+      "path": "contact",
+      "url": "https://www.americanexpress.com/us/customer-service/faq.cancel-card-account.html",
+      "note": "American Express asks card members to call the number on the back of the card to cancel. From outside the US, the collect number is 336-393-1111; Corporate Cards may need the company's Program Administrator.",
+      "specs": [
+        { "label": "Phone", "value": "Number on back of card" },
+        { "label": "Phone: outside the US", "value": "336-393-1111 (collect)" },
+        { "label": "Exclusion: Corporate Card", "value": "Program Administrator may be required" }
+      ],
+      "sources": ["s7"]
+    },
+    {
+      "task": "refund",
+      "label": "Get a credit balance refunded",
+      "path": "online",
+      "url": "https://www.americanexpress.com/us/customer-service/faq.credit-balance-refund.html",
+      "note": "A refund for an overpayment is requested in the online account: choose the account, select \"Open a Payment Dispute\", then \"I have a credit balance on my account\".",
+      "specs": [
+        { "label": "Eligible", "value": "Overpayment or credit balance" },
+        { "label": "Start point", "value": "Online account" },
+        { "label": "Web", "value": "Open a Payment Dispute then credit balance option" }
+      ],
+      "sources": ["s11"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.americanexpress.com/en-us/support/contacts/",
+      "note": "No separate US complaint page was found; the contact page lists 800-528-4800 and a mailing address for general inquiries. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        { "label": "Phone", "value": "800-528-4800" },
+        { "label": "Mail", "value": "P.O. Box 981535 El Paso TX 79998-1535" },
+        { "label": "Escalation: CFPB complaint", "value": "Online or 855-411-2372" },
+        { "label": "CFPB response time", "value": "15 days (most companies)" }
+      ],
+      "sources": ["s1", "s12"]
+    }
+  ],
+  "automation": {
+    "summary": "American Express offers chat with Customer Care Professionals after sign-in; no page reviewed says whether an automated assistant answers first. The company has described generative AI tools that assist its service staff and travel counselors.",
+    "statements": [
+      {
+        "date": "2025-09-24",
+        "text": "American Express described Knowledge Assist, a generative AI chatbot that gives its frontline staff answers from approved content while they handle customer inquiries, and reported a 98% accuracy rate for its US answers as of May 2025.",
+        "sources": ["s13"]
+      },
+      {
+        "date": "2025-09-26",
+        "text": "CIO reported that American Express extended Travel Counselor Assist, a generative AI tool for staff who talk with customers, to all 5,000 of its travel counselors across 19 markets in October 2024.",
+        "sources": ["s14"]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": { "title": "Contact American Express: Phone Numbers and Addresses", "url": "https://www.americanexpress.com/en-us/support/contacts/", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "American Express Online Savings Account", "url": "https://www.americanexpress.com/en-us/banking/online-savings/account/", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "How can I contact American Express when traveling overseas/internationally?", "url": "https://www.americanexpress.com/us/customer-service/faq.contact-american-express-overseas.html", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s4": { "title": "American Express Customer Service and Help Center", "url": "https://www.americanexpress.com/us/customer-service/", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s5": { "title": "How do I contact American Express?", "url": "https://www.americanexpress.com/us/customer-service/faq.contact-american-express.html", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s6": { "title": "Manage Amex Account using the Mobile App", "url": "https://www.americanexpress.com/us/customer-service/digital/chat/", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s7": { "title": "How do I cancel my Card account?", "url": "https://www.americanexpress.com/us/customer-service/faq.cancel-card-account.html", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s8": { "title": "How can I dispute a charge?", "url": "https://www.americanexpress.com/us/customer-service/faq.dispute-a-charge.html", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s9": { "title": "How long does it take to resolve a dispute case?", "url": "https://www.americanexpress.com/us/customer-service/faq.resolve-dispute-case.html", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s10": { "title": "Where do I send additional documentation for an existing billing inquiry?", "url": "https://www.americanexpress.com/us/customer-service/faq.billing-inquiry-dispute-documentation.html", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s11": { "title": "How do I request a refund of a credit balance?", "url": "https://www.americanexpress.com/us/customer-service/faq.credit-balance-refund.html", "publisher": "American Express", "kind": "company", "checkedAt": "2026-12-24" },
+    "s12": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-24" },
+    "s13": { "title": "How Gen AI is Elevating Human Connection at American Express", "url": "https://americanexpress.io/how-gen-ai-is-elevating-the-human-connection-at-american-express/", "publisher": "American Express Technology", "kind": "company", "checkedAt": "2026-12-24" },
+    "s14": { "title": "American Express credits AI with improving customer experiences", "url": "https://www.cio.com/article/4062034/american-express-credits-ai-with-improving-customer-experiences.html", "publisher": "CIO", "kind": "press", "checkedAt": "2026-12-24" }
+  }
+}

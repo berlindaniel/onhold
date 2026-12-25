@@ -1,0 +1,322 @@
+{
+  "slug": "us-bank",
+  "runAt": "2026-12-24T22:02:45.036Z",
+  "pages": [
+    {
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069914.html",
+      "finalUrl": "https://www.usbank.com/customer-service/knowledge-base/KB0069914.html",
+      "fetchedAt": "2026-12-24T22:02:37.551Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How do I contact customer service for U.S. Bank?",
+      "contentHash": "c0d0f318c2d67520",
+      "phones": [
+        {
+          "number": "+18008722657",
+          "display": "800-872-2657",
+          "via": "tel-link",
+          "context": "Call 800-USBANKS"
+        },
+        {
+          "number": "+15034019991",
+          "display": "503-401-9991",
+          "via": "text",
+          "context": "al customer service: 800-USBANKS (872-2657) *. International collect: 503-401-9991*. Log into digital banking and follow the steps below. Credit Cards C"
+        },
+        {
+          "number": "+18002858585",
+          "display": "800-285-8585",
+          "via": "text",
+          "context": ". Or call the applicable general number below: Personal credit cards: 800-285-8585* Personal credit cards International: 701-461-1502* Business credit c"
+        },
+        {
+          "number": "+17014611502",
+          "display": "701-461-1502",
+          "via": "text",
+          "context": "onal credit cards: 800-285-8585* Personal credit cards International: 701-461-1502* Business credit cards: 866-485-4545* Online banking Select Need help"
+        },
+        {
+          "number": "+18664854545",
+          "display": "866-485-4545",
+          "via": "text",
+          "context": "onal credit cards International: 701-461-1502* Business credit cards: 866-485-4545* Online banking Select Need help? at the top of the page, then choose"
+        },
+        {
+          "number": "+18009349555",
+          "display": "800-934-9555",
+          "via": "text",
+          "context": "ary Service Center (Servicemember Civil Relief Act) Customer service: 800-934-9555* International collect: 513-277-5899* U.S. Bank Mobile App You can ty"
+        },
+        {
+          "number": "+15132775899",
+          "display": "513-277-5899",
+          "via": "text",
+          "context": "il Relief Act) Customer service: 800-934-9555* International collect: 513-277-5899* U.S. Bank Mobile App You can type or say \"Customer service\" into the"
+        },
+        {
+          "number": "+18003657772",
+          "display": "800-365-7772",
+          "via": "text",
+          "context": "to answer specific questions. We'll guide you from there. Mortgages: 800-365-7772* Online banking and bill pay technical support: 800-987-7237* Trust a"
+        },
+        {
+          "number": "+18009877237",
+          "display": "800-987-7237",
+          "via": "text",
+          "context": "rtgages: 800-365-7772* Online banking and bill pay technical support: 800-987-7237* Trust and Advisors services: 855-594-7236* U.S. Bancorp Advisors, In"
+        },
+        {
+          "number": "+18555947236",
+          "display": "855-594-7236",
+          "via": "text",
+          "context": "ill pay technical support: 800-987-7237* Trust and Advisors services: 855-594-7236* U.S. Bancorp Advisors, Inc.: Trading and new investment accounts: 80"
+        },
+        {
+          "number": "+18008884700",
+          "display": "800-888-4700",
+          "via": "text",
+          "context": "36* U.S. Bancorp Advisors, Inc.: Trading and new investment accounts: 800-888-4700* U.S. Bank Mobile App technical support: 866-578-8007* Wealth Managem"
+        },
+        {
+          "number": "+18665788007",
+          "display": "866-578-8007",
+          "via": "text",
+          "context": "tment accounts: 800-888-4700* U.S. Bank Mobile App technical support: 866-578-8007* Wealth Management services: 800-236-7700* More information If you’d"
+        },
+        {
+          "number": "+18002367700",
+          "display": "800-236-7700",
+          "via": "text",
+          "context": "bile App technical support: 866-578-8007* Wealth Management services: 800-236-7700* More information If you’d like to receive service in person, visit a"
+        }
+      ],
+      "hoursMentions": [
+        "24 Hour Banking (open 24 hours a day/7 days a week):"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/usbank",
+        "instagram.com/usbank",
+        "x.com/usbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [
+        "You can type or say \"Customer service\" into the Smart Assistant and select the option that best suits your needs."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0280106.html",
+      "finalUrl": "https://www.usbank.com/customer-service/knowledge-base/KB0280106.html",
+      "fetchedAt": "2026-12-24T22:02:39.029Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How do I report fraud on my credit card?",
+      "contentHash": "42bb4177ec57f59f",
+      "phones": [
+        {
+          "number": "+18008722657",
+          "display": "800-872-2657",
+          "via": "tel-link",
+          "context": "Call 800-USBANKS"
+        },
+        {
+          "number": "+18002858585",
+          "display": "800-285-8585",
+          "via": "text",
+          "context": "You can reach us at the number on the back of your card or by calling 800-285-8585. We’re available 24 hours a day, seven days a week. We accept relay c"
+        }
+      ],
+      "hoursMentions": [
+        "We’re available 24 hours a day, seven days a week."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/usbank",
+        "instagram.com/usbank",
+        "x.com/usbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "What can I expect when I file a credit or debit card dispute or fraud claim?",
+          "url": "https://www.usbank.com/customer-service/knowledge-base/KB0244731.html"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usbank.com/customer-service/online-security.html",
+      "finalUrl": "https://www.usbank.com/customer-service/online-security.html",
+      "fetchedAt": "2026-12-24T22:02:40.493Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Online security | U.S. Bank",
+      "contentHash": "390afc0bacad7347",
+      "phones": [
+        {
+          "number": "+18775956256",
+          "display": "877-595-6256",
+          "via": "tel-link",
+          "context": "Report fraud or dispute a transaction immediately by logging in to your digital account or by calling our fraud department at 877-595-6256. We accept relay calls."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/usbank",
+        "instagram.com/usbank",
+        "x.com/usbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Learn how to submit a fraud claim.",
+          "url": "https://digitalexplorer.usbank.com/content/214/submitting-a-fraud-claim"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usbank.com/financial-education/secure/check-fraud-prevention.html",
+      "finalUrl": "https://www.usbank.com/financial-education/secure/check-fraud-prevention.html",
+      "fetchedAt": "2026-12-24T22:02:41.945Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "How to prevent check fraud | U.S. Bank",
+      "contentHash": "8224e50187d113f4",
+      "phones": [
+        {
+          "number": "+18775956256",
+          "display": "877-595-6256",
+          "via": "text",
+          "context": "check fraud on a U.S. Bank account, call the Fraud Liaison Center at 877-595-6256 from 8 a.m. to 9 p.m. CT, Sunday through Saturday. In an era of fast-"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/usbank",
+        "instagram.com/usbank",
+        "x.com/usbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.usbank.com/customer-service/personal-banking/home-loans.html",
+      "finalUrl": "https://www.usbank.com/customer-service/personal-banking/home-loans.html",
+      "fetchedAt": "2026-12-24T22:02:43.466Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Home Loans Customer Service | Mortgage & Home Equity | U.S. Bank",
+      "contentHash": "c85be357fe88977f",
+      "phones": [
+        {
+          "number": "+18008722657",
+          "display": "800-872-2657",
+          "via": "tel-link",
+          "context": "Call 800-USBANKS"
+        },
+        {
+          "number": "+18003657772",
+          "display": "800-365-7772",
+          "via": "text",
+          "context": "restrictions. If your payoff can't be generated, please contact us at 800-365-7772. We're available Monday through Friday from 7 a.m. to 8 p.m. CT and S"
+        },
+        {
+          "number": "+18776255249",
+          "display": "877-625-5249",
+          "via": "text",
+          "context": "ess Your Application Status and Get Next Steps\" message. Call us Call 877-625-5249 to speak with a representative. Visit a branch Contact or visit your"
+        },
+        {
+          "number": "+18009349555",
+          "display": "800-934-9555",
+          "via": "text",
+          "context": "estions related to SCRA benefits. Contact us at: Phone (in the U.S.): 800-934-9555 Phone (international collect): 513-277-5899 Email: 24hrmilitaryservic"
+        },
+        {
+          "number": "+15132775899",
+          "display": "513-277-5899",
+          "via": "text",
+          "context": "at: Phone (in the U.S.): 800-934-9555 Phone (international collect): 513-277-5899 Email: 24hrmilitaryservicecenter.shared@usbank.com Hours of Operation"
+        }
+      ],
+      "hoursMentions": [
+        "We're available Monday through Friday from 7 a.m.",
+        "We're open Monday through Friday from 7 a.m.",
+        "Hours of Operation: Monday through Friday from 7 a.m."
+      ],
+      "emails": [
+        "24hrmilitaryservicecenter.shared@usbank.com"
+      ],
+      "socials": [
+        "facebook.com/usbank",
+        "instagram.com/usbank",
+        "x.com/usbank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

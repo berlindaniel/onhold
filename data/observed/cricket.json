@@ -1,0 +1,221 @@
+{
+  "slug": "cricket",
+  "runAt": "2026-12-24T22:02:35.897Z",
+  "pages": [
+    {
+      "url": "https://www.cricketwireless.com/contactus",
+      "finalUrl": "https://www.cricketwireless.com/contactus",
+      "fetchedAt": "2026-12-24T22:02:29.989Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact us",
+      "contentHash": "2436f01e45eec485",
+      "phones": [
+        {
+          "number": "+18002742538",
+          "display": "800-274-2538",
+          "via": "tel-link",
+          "context": "1-800-CRICKET (274-2538) or 611 from your Cricket phone."
+        }
+      ],
+      "hoursMentions": [
+        "Chat with the Cricket Digital Assistant 24/7",
+        "Mon – Sat 9am – 11pm; Sun 10am – 11pm ET.",
+        "Mon – Sat 9am – 9pm ET.",
+        "Call center hours will change to 12pm–9pm on Saturdays starting January 3, 2026."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/cricketwireless",
+        "instagram.com/cricketwireless",
+        "x.com/CricketNation"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Returns & Refund Policy",
+          "url": "https://www.cricketwireless.com/support/orders-and-activations/returns-and-exchanges"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.cricketwireless.com/support",
+      "finalUrl": "https://www.cricketwireless.com/support",
+      "fetchedAt": "2026-12-24T22:02:31.440Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Support Home - Cricket Wireless Online Support",
+      "contentHash": "bade88cb9124458f",
+      "phones": [],
+      "hoursMentions": [
+        "Chat with the Cricket Digital Assistant 24/7",
+        "Chat with our virtual assistant 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/cricketwireless",
+        "instagram.com/cricketwireless",
+        "x.com/CricketNation"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Returns & Refund Policy",
+          "url": "https://www.cricketwireless.com/support/orders-and-activations/returns-and-exchanges"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.cricketwireless.com/support/accessibility/hearing-aid-compatibility-and-tty",
+      "finalUrl": "https://www.cricketwireless.com/support/accessibility/hearing-aid-compatibility-and-tty",
+      "fetchedAt": "2026-12-24T22:02:32.938Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Hearing Aid Compatibility and TTY",
+      "contentHash": "bb2cb14e750f395e",
+      "phones": [
+        {
+          "number": "+18002742538",
+          "display": "800-274-2538",
+          "via": "text",
+          "context": ", contact us in one of the following ways: Phone Toll free by calling 1-800-CRICKET (274-2538) or 611 from your Cricket phone. Text Text \"hearing aid\" to"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with the Cricket Digital Assistant 24/7",
+        "Chat with our virtual assistant 24/7"
+      ],
+      "emails": [
+        "privacypolicy@cricketwireless.com"
+      ],
+      "socials": [
+        "facebook.com/cricketwireless",
+        "instagram.com/cricketwireless",
+        "x.com/CricketNation"
+      ],
+      "textCodes": [
+        "97843"
+      ],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Returns & Refund Policy",
+          "url": "https://www.cricketwireless.com/support/orders-and-activations/returns-and-exchanges"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Verint",
+          "evidence": "> <button type=\"button\" id=\"verintYesButton\" class=\"verint-button orc-butt"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.cricketwireless.com/support/fraud-protection/fraud",
+      "finalUrl": "https://www.cricketwireless.com/support/fraud-protection/fraud",
+      "fetchedAt": "2026-12-24T22:02:34.423Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Fraud",
+      "contentHash": "d0a785eaec8184a1",
+      "phones": [
+        {
+          "number": "+18002742538",
+          "display": "800-274-2538",
+          "via": "text",
+          "context": "If you are subject to Refill Card fraud, contact Customer Support at 1-800-CRICKET (1-800-274-2538). General Fraud FAQs FAQs What should I do if my wire"
+        },
+        {
+          "number": "+18005256285",
+          "display": "800-525-6285",
+          "via": "text",
+          "context": "ng new accounts or making changes to your existing accounts. Equifax: 800.525.6285, www.equifax.com Experian: 888.397.3742, www.experian.com TransUnion:"
+        },
+        {
+          "number": "+18883973742",
+          "display": "888-397-3742",
+          "via": "text",
+          "context": "r existing accounts. Equifax: 800.525.6285, www.equifax.com Experian: 888.397.3742, www.experian.com TransUnion: 800.680.7289, www.transunion.com As soo"
+        },
+        {
+          "number": "+18006807289",
+          "display": "800-680-7289",
+          "via": "text",
+          "context": "www.equifax.com Experian: 888.397.3742, www.experian.com TransUnion: 800.680.7289, www.transunion.com As soon as one credit bureau confirms your fraud"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with the Cricket Digital Assistant 24/7",
+        "Chat with our virtual assistant 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/cricketwireless",
+        "instagram.com/cricketwireless",
+        "x.com/CricketNation"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Returns & Refund Policy",
+          "url": "https://www.cricketwireless.com/support/orders-and-activations/returns-and-exchanges"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Verint",
+          "evidence": "> <button type=\"button\" id=\"verintYesButton\" class=\"verint-button orc-butt"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

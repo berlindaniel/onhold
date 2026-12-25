@@ -16,7 +16,7 @@
     "dotCarrier": null
   },
   "summary": "Apple publishes one main US support number and steers most contacts through its support website and the Apple Support app, which offer chat, scheduled calls and repair bookings after a few routing questions. In-person help is available by Genius Bar reservation at Apple Stores and from authorized service providers.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "apple-support",
@@ -120,6 +120,7 @@
       "web",
       "app"
     ],
+    "url": "https://getsupport.apple.com/",
     "frontDoor": "menu",
     "humanHandoff": true,
     "humanHours": {
@@ -127,8 +128,9 @@
     },
     "loginRequired": null,
     "vendor": null,
-    "note": "Apple's support site asks a few questions before offering chat with a representative or a scheduled call. Support Assistant, a generative-AI chat in the Apple Support app, was reported in 2026 to be available to a limited number of users; Apple's terms say an advisor receives the transcript if the customer chooses to consult one.",
+    "note": "Apple's support site, getsupport.apple.com, asks a few questions before offering chat with a representative or a scheduled call. Support Assistant, a generative-AI chat in the Apple Support app, was reported in 2026 to be available to a limited number of users; Apple's terms say an advisor receives the transcript if the customer chooses to consult one.",
     "sources": [
+      "s23",
       "s4",
       "s5",
       "s6",
@@ -353,7 +355,7 @@
       "url": "https://support.apple.com/en-us/106932",
       "publisher": "Apple",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s2": {
       "title": "Apple-related support resources (Personal Safety User Guide)",
@@ -367,21 +369,21 @@
       "url": "https://www.apple.com/contact/",
       "publisher": "Apple",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s4": {
       "title": "How to contact Apple for help with accessibility features",
       "url": "https://support.apple.com/en-us/111749",
       "publisher": "Apple",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s5": {
       "title": "Contact - Official Apple Support",
       "url": "https://support.apple.com/contact",
       "publisher": "Apple",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s6": {
       "title": "Apple Support app (App Store listing)",
@@ -494,6 +496,13 @@
       "publisher": "Apple",
       "kind": "company",
       "checkedAt": "2026-12-23"
+    },
+    "s23": {
+      "title": "Apple Support: Get the help you need",
+      "url": "https://getsupport.apple.com/",
+      "publisher": "Apple",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
     }
   }
 }

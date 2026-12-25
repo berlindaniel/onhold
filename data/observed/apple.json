@@ -1,16 +1,16 @@
 {
   "slug": "apple",
-  "runAt": "2026-12-23T05:49:40.026Z",
+  "runAt": "2026-12-24T22:02:26.859Z",
   "pages": [
     {
       "url": "https://support.apple.com/en-us/106932",
       "finalUrl": "https://support.apple.com/en-us/106932",
-      "fetchedAt": "2026-12-23T05:49:35.450Z",
+      "fetchedAt": "2026-12-24T22:02:22.259Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact Apple Support - Apple Support",
-      "contentHash": "40528d9a5a593508",
+      "contentHash": "4e71e9473ed03a7c",
       "phones": [
         {
           "number": "+18002633394",
@@ -68,6 +68,22 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Start a refund request",
+          "url": "http://reportaproblem.apple.com/"
+        },
+        {
+          "task": "refund",
+          "label": "Sales and Refunds",
+          "url": "https://www.apple.com/shop/goto/help/sales_refunds"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -82,12 +98,12 @@
     {
       "url": "https://support.apple.com/contact",
       "finalUrl": "https://support.apple.com/contact",
-      "fetchedAt": "2026-12-23T05:49:36.910Z",
+      "fetchedAt": "2026-12-24T22:02:23.595Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact - Official Apple Support",
-      "contentHash": "3a2924533eaab5c1",
+      "contentHash": "1ca24cf70b0333be",
       "phones": [
         {
           "number": "+18002752273",
@@ -97,6 +113,17 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Sales and Refunds",
+          "url": "https://www.apple.com/shop/goto/help/sales_refunds"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -111,12 +138,12 @@
     {
       "url": "https://www.apple.com/contact/",
       "finalUrl": "https://www.apple.com/contact/",
-      "fetchedAt": "2026-12-23T05:49:38.543Z",
+      "fetchedAt": "2026-12-24T22:02:25.281Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact - How to Contact Us - Apple",
-      "contentHash": "c84217fffc565579",
+      "contentHash": "3486301cb8bbd432",
       "phones": [
         {
           "number": "+18006927753",
@@ -140,6 +167,17 @@
       "hoursMentions": [
         "If you are buying on behalf of an educational institution, visit the Apple Store for Education Institutions or call 1–800–800–2775, 7 days a week from 9 AM to 6 PM central time7 days a week from 9:00 a.m."
       ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Sales and Refunds",
+          "url": "https://www.apple.com/us/shop/goto/help/sales_refunds"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -154,27 +192,42 @@
     {
       "url": "https://support.apple.com/en-us/111749",
       "finalUrl": "https://support.apple.com/en-us/111749",
-      "fetchedAt": "2026-12-23T05:49:39.963Z",
+      "fetchedAt": "2026-12-24T22:02:26.820Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How to contact Apple for help with accessibility features - Apple Support",
-      "contentHash": "1eb7e28f12f4aceb",
+      "contentHash": "05970e90cc9c21ac",
       "phones": [
         {
           "number": "+18772043930",
           "display": "877-204-3930",
           "via": "text",
-          "context": "g the telecommunications relay service of your choice. United States: 1-877-204-3930 (English only)United Kingdom: 0800 048 0754 (English only)Australia:"
+          "context": "g the telecommunications relay service of your choice. United States: 1-877-204-3930 (English only) United Kingdom: 0800 048 0754 (English only) Australia"
         },
         {
           "number": "+14006198141",
           "display": "400-619-8141",
           "via": "text",
-          "context": "lish only)Australia: (61) 1-300-365-083 (English only)China mainland: 400-619-8141 (Mandarin only) Provide feedback To request an accessibility enhancem"
+          "context": "sh only) Australia: (61) 1-300-365-083 (English only) China mainland: 400-619-8141 (Mandarin only) Provide feedback To request an accessibility enhancem"
         }
       ],
       "hoursMentions": [],
+      "emails": [
+        "accessibility@apple.com"
+      ],
+      "socials": [],
+      "textCodes": [
+        "546184"
+      ],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Sales and Refunds",
+          "url": "https://www.apple.com/shop/goto/help/sales_refunds"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,

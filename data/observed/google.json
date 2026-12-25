@@ -1,0 +1,198 @@
+{
+  "slug": "google",
+  "runAt": "2026-12-24T22:04:24.391Z",
+  "pages": [
+    {
+      "url": "https://support.google.com/fi/answer/6209387?hl=en",
+      "finalUrl": "https://support.google.com/fi/answer/6209387?hl=en",
+      "fetchedAt": "2026-12-24T22:04:16.033Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "What to do about a warranty issue - Google Fi Wireless Help",
+      "contentHash": "5b428a22a705ed48",
+      "phones": [
+        {
+          "number": "+18558363987",
+          "display": "855-836-3987",
+          "via": "text",
+          "context": "gle Fi expert. If you bought the phone from the Google Store: Contact 855-836-3987 to reach Google Store support. A support agent contacts you soon afte"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "you can return it for a refund",
+          "url": "https://support.google.com/fi/answer/6183893"
+        },
+        {
+          "task": "change",
+          "label": "Cancel or change your Google Fi order",
+          "url": "https://support.google.com/fi/answer/6209382?hl=en&ref_topic=6183897"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://store.google.com/us/magazine/locations?hl=en-US",
+      "finalUrl": "https://store.google.com/us/magazine/locations?hl=en-US",
+      "fetchedAt": "2026-12-24T22:04:18.114Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Google Store Locations",
+      "contentHash": "ebb2d058a508e9bc",
+      "phones": [
+        {
+          "number": "+18775335656",
+          "display": "877-533-5656",
+          "via": "text",
+          "context": "for expert product demos at any store. What’s your phone number? Call (877) 533-5656. This central line handles general questions for all Google Store loc"
+        }
+      ],
+      "hoursMentions": [
+        "Mon–Sat: 10am–9pm",
+        "Sun: 11am–7pm",
+        "Mon–Sat: 9am–7pm",
+        "Sun: 10am–6pm",
+        "Mon–Sat: 10am–8pm",
+        "Mon–Sat: 10am–9:30pm",
+        "Sun: 11am–8pm",
+        "Mon–Thu: 10am–8pm",
+        "Fri-Sat: 10am-9pm",
+        "Sun: 11am–6pm",
+        "Mon–Sun: 10am–8pm"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Noise CancelationHow active noise cancellation can help you.",
+          "url": "https://store.google.com/intl/en/ideas/articles/active-noise-cancellation-pixel-buds/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://fi.google.com/about/support-simple",
+      "finalUrl": "https://fi.google.com/about/support-simple",
+      "fetchedAt": "2026-12-24T22:04:20.349Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Google Fi Wireless Support Phone Number",
+      "contentHash": "4988c9124a53a3d6",
+      "phones": [
+        {
+          "number": "+18448255234",
+          "display": "844-825-5234",
+          "via": "json-ld",
+          "context": "ContactPoint: customer support"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://support.google.com/accessibility/answer/7641084?hl=en",
+      "finalUrl": "https://support.google.com/accessibility/answer/7641084?hl=en",
+      "fetchedAt": "2026-12-24T22:04:22.146Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact the Google Disability Support team - Google Accessibility Help",
+      "contentHash": "dfb9c08049a8f822",
+      "phones": [],
+      "hoursMentions": [
+        "You can get help in English from 4:00 AM to 7:00 PM Pacific time (PT), or 12:00 PM to 3:00 AM Greenwich Mean Time (GMT).",
+        "You can get help from 4:00 AM to 7:00 PM Pacific Time (PT).",
+        "Or from 12:00 PM to 3:00 AM Greenwich Mean Time (GMT).",
+        "You can get ASL help from 8:00 AM to 5:00 PM Pacific Time."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://about.google/company-info/contact-google/",
+      "finalUrl": "https://about.google/company-info/contact-google/",
+      "fetchedAt": "2026-12-24T22:04:22.883Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Google support: Contact information, product help, office locations - About Google",
+      "contentHash": "f854cec4b22fbfeb",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [
+        "press@google.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

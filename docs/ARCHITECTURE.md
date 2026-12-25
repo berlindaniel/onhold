@@ -77,7 +77,8 @@ Change both together and raise `SCORING_VERSION`.
 ## Collection
 
 `pipeline/collect.ts` reads each company's seed pages under fixed rules (`pipeline/lib/fetch.ts`): an honest user agent,
-robots.txt obeyed, spaced requests, a refusal left alone, no HTML stored. With `--db` it also keeps history in the `crawl`
+robots.txt obeyed, spaced requests, a refusal left alone, no HTML stored. A page that comes back without text is read
+again in a browser (`pipeline/lib/browser.ts`, by the same rules). With `--db` it also keeps history in the `crawl`
 schema: sources and how often they are due, runs, observations and changes. The site build still reads the latest
 reading from `data/observed/`.
 

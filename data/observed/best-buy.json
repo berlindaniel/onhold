@@ -1,0 +1,130 @@
+{
+  "slug": "best-buy",
+  "runAt": "2026-12-24T22:02:25.330Z",
+  "pages": [
+    {
+      "url": "https://www.bestbuy.com/contact-us",
+      "finalUrl": "https://www.bestbuy.com/contact-us",
+      "fetchedAt": "2026-12-24T22:02:07.307Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us",
+      "contentHash": "a1ee04ef43f8eaac",
+      "phones": [
+        {
+          "number": "+18882378289",
+          "display": "888-237-8289",
+          "via": "text",
+          "context": "upport Best Buy Stores Other Still have questions? Chat Chat now Call 1-888-237-8289 Visit our Support Center Check your Order Status Shipping, Delivery &"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/bestbuy",
+        "instagram.com/bestbuy",
+        "x.com/BestBuy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
+      "finalUrl": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
+      "fetchedAt": "2026-12-24T22:02:13.444Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Best Buy Return & Exchange Policy - Best Buy",
+      "contentHash": "eb74d001b642000a",
+      "phones": [
+        {
+          "number": "+18882378289",
+          "display": "888-237-8289",
+          "via": "text",
+          "context": "e or other issues. Please do not contact the store. Please call us at 1-888-BEST BUY (1-888-237-8289). Please also call us at 1-888-BEST BUY (1-888-237-82"
+        },
+        {
+          "number": "+18777022211",
+          "display": "877-702-2211",
+          "via": "text",
+          "context": "rrier service cancellation policies may vary. Call Best Buy Mobile at 1-877-702-2211 (6 a.m. to midnight CT) for instructions on how to return the device"
+        }
+      ],
+      "hoursMentions": [
+        "Our Agents are available 24 hours a day, 7 days a week."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/bestbuy",
+        "instagram.com/bestbuy",
+        "x.com/BestBuy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.bestbuy.com/site/services/computer-tablet-services/pcmcat138100050019.c?id=pcmcat138100050019",
+      "finalUrl": "https://www.bestbuy.com/site/services/computer-tablet-services/pcmcat138100050019.c?id=pcmcat138100050019",
+      "fetchedAt": "2026-12-24T22:02:21.425Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Computer, Laptop & Tablet Repairs & Services by Geek Squad - Best Buy",
+      "contentHash": "6837dc6a023f9515",
+      "phones": [
+        {
+          "number": "+18004335778",
+          "display": "800-433-5778",
+          "via": "text",
+          "context": "to determine how and where we can help you. Chat now for help or call 1-800-433-5778 Schedule an in-store appointment Computer or tablet broken or won’t s"
+        }
+      ],
+      "hoursMentions": [
+        "Total members get exclusive prices, 24/7 tech support and protection plans, including AppleCare+."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/bestbuy",
+        "instagram.com/bestbuy",
+        "x.com/BestBuy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,188 @@
+{
+  "slug": "straight-talk",
+  "runAt": "2026-12-24T22:02:34.533Z",
+  "pages": [
+    {
+      "url": "https://www.straighttalk.com/support/contact",
+      "finalUrl": "https://www.straighttalk.com/support/contact",
+      "fetchedAt": "2026-12-24T22:02:28.622Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us - Customer & Media Contact Information - Straight Talk",
+      "contentHash": "35e58623faafcd7f",
+      "phones": [
+        {
+          "number": "+18774302355",
+          "display": "877-430-2355",
+          "via": "text",
+          "context": "t Us For technical issues please contact us using an alternate device 1-877-430-CELL(2355) Self-service is right at your fingertips. Text 611611 to check"
+        },
+        {
+          "number": "+18006497570",
+          "display": "800-649-7570",
+          "via": "text",
+          "context": "airs Branch 505 Van Ness Avenue San Francisco, CA 94102 Phone Number: 1-800-649-7570* or TDD 1-800-229-6846 www.cpuc.ca.gov *Please be advised that the 1-"
+        },
+        {
+          "number": "+18002296846",
+          "display": "800-229-6846",
+          "via": "text",
+          "context": "s Avenue San Francisco, CA 94102 Phone Number: 1-800-649-7570* or TDD 1-800-229-6846 www.cpuc.ca.gov *Please be advised that the 1-800 number is an intras"
+        }
+      ],
+      "hoursMentions": [
+        "Chat is available from 8AM - 3AM (EST) 7 days a week",
+        "Available 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/StraightTalkWireless",
+        "instagram.com/mystraighttalk",
+        "x.com/MyStraightTalk"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.straighttalk.com/accessibility",
+      "finalUrl": "https://www.straighttalk.com/accessibility",
+      "fetchedAt": "2026-12-24T22:02:30.086Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessibility | Straight Talk Wireless",
+      "contentHash": "a53b78c0d9577e97",
+      "phones": [
+        {
+          "number": "+18777999989",
+          "display": "877-799-9989",
+          "via": "tel-link",
+          "context": "StraightTalk is committed to an outstanding customer experience by providing accessible products and services to those with disabilities. We monitor the website regularly to maintain this goal. If you do find any problem"
+        },
+        {
+          "number": "+18774302355",
+          "display": "877-430-2355",
+          "via": "text",
+          "context": "ur phone. If you do not have your phone, please call customer care at 1-877-430-2355. Verification Code View Send me a new code. VALIDATE You have some it"
+        }
+      ],
+      "hoursMentions": [
+        "Available 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/StraightTalkWireless",
+        "instagram.com/mystraighttalk",
+        "x.com/MyStraightTalk"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.straighttalk.com/support/terms-conditions",
+      "finalUrl": "https://www.straighttalk.com/support/terms-conditions",
+      "fetchedAt": "2026-12-24T22:02:31.571Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Arbitration, Consent & Policies - Straight Talk Terms & Conditions",
+      "contentHash": "6d02f8bdc026bd4f",
+      "phones": [
+        {
+          "number": "+18774302355",
+          "display": "877-430-2355",
+          "via": "text",
+          "context": "ce or more information, please contact Straight Talk Customer Care at 1-877-430-2355. Straight Talk reserves the right to change or modify any of these Te"
+        }
+      ],
+      "hoursMentions": [
+        "Available 24/7"
+      ],
+      "emails": [
+        "vzvaluenod@verizon.com",
+        "vzvalueoptout@verizon.com"
+      ],
+      "socials": [
+        "facebook.com/StraightTalkWireless",
+        "instagram.com/mystraighttalk",
+        "x.com/MyStraightTalk"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.straighttalk.com/support",
+      "finalUrl": "https://www.straighttalk.com/support",
+      "fetchedAt": "2026-12-24T22:02:33.079Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Help & Support - FAQs, Manuals, Order Tracking - Straight Talk",
+      "contentHash": "c4058f46a459bb43",
+      "phones": [
+        {
+          "number": "+18774302355",
+          "display": "877-430-2355",
+          "via": "text",
+          "context": "ur phone. If you do not have your phone, please call customer care at 1-877-430-2355. Verification Code View Send me a new code. VALIDATE You have some it"
+        }
+      ],
+      "hoursMentions": [
+        "Available 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/StraightTalkWireless",
+        "instagram.com/mystraighttalk",
+        "x.com/MyStraightTalk"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

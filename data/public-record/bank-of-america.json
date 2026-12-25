@@ -1,40 +1,40 @@
 {
   "slug": "bank-of-america",
-  "fetchedAt": "2026-12-23T05:50:50.977Z",
+  "fetchedAt": "2026-12-24T21:56:05.137Z",
   "cfpb": {
     "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 25619,
-    "timelyRate": 0.9931691322846325,
-    "reliefRate": 0.30182697922749646,
-    "monetaryReliefRate": 0.25410861766914156,
+    "complaints": 25621,
+    "timelyRate": 0.9931306350259552,
+    "reliefRate": 0.3023844080447854,
+    "monetaryReliefRate": 0.254488907319096,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 16719
+        "count": 16806
       },
       {
         "label": "Closed with monetary relief",
-        "count": 6092
+        "count": 6137
       },
       {
         "label": "In progress",
-        "count": 1645
+        "count": 1506
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 1144
+        "count": 1155
       },
       {
         "label": "Untimely response",
-        "count": 19
+        "count": 17
       }
     ],
     "topProducts": [
       {
         "label": "Checking or savings account",
-        "count": 9498
+        "count": 9497
       },
       {
         "label": "Credit card",
@@ -42,11 +42,11 @@
       },
       {
         "label": "Credit reporting or other personal consumer reports",
-        "count": 4655
+        "count": 4657
       },
       {
         "label": "Debt collection",
-        "count": 2011
+        "count": 2012
       }
     ],
     "topIssues": [
@@ -60,11 +60,11 @@
       },
       {
         "label": "Incorrect information on your report",
-        "count": 3048
+        "count": 3049
       },
       {
         "label": "Closing an account",
-        "count": 1409
+        "count": 1408
       },
       {
         "label": "Problem with a company's investigation into an existing problem",

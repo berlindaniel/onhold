@@ -1,0 +1,478 @@
+{
+  "slug": "boost-mobile",
+  "name": "Boost Mobile",
+  "shortName": "Boost Mobile",
+  "industry": "telecom",
+  "domain": "boostmobile.com",
+  "hq": "Englewood, CO",
+  "seeds": [
+    "https://help.boostmobile.com/docs/contact-our-support-teams",
+    "https://www.boostmobile.com/about-us",
+    "https://help.boostmobile.com/docs/activation-specialists",
+    "https://help.boostmobile.com/docs/manage-your-account"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Boost Mobile answers its main line, 833-502-6678, and its web chat with people every day from 8 a.m. to midnight Eastern, and offers automated phone and chat help around the clock. Separate lines cover activation and international service. Cancelling a line takes a call or a store visit.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-care",
+      "label": "Customer care",
+      "number": "+18335026678",
+      "display": "833-502-6678",
+      "vanity": "833-50-BOOST",
+      "primary": true,
+      "handles": [
+        "General questions",
+        "Cancelling a line",
+        "Device returns",
+        "Lost or stolen phones"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "24:00"
+          }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Boost says the same number has an automated phone system for self-service 24/7, with people available from 8 a.m. to midnight Eastern.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "activation",
+      "label": "Activation specialists",
+      "number": "+18669578278",
+      "display": "866-957-8278",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Activating a line",
+        "Switching from another carrier"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Boost describes its activation specialists as real people; the page does not say what answers the call first.",
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "id": "international",
+      "label": "International care",
+      "number": "+13035577090",
+      "display": "303-557-7090",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "International services"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Boost Mobile Chat",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://help.boostmobile.com/docs/contact-our-support-teams",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/New_York",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "open": "08:00",
+          "close": "24:00"
+        }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Opens from the chat icon in the bottom right corner of the help center. Boost says automated chat is available 24/7 and a live person by chat every day from 8 a.m. to midnight Eastern.",
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Boost Mobile stores",
+      "value": null,
+      "url": "https://www.boostmobile.com/locations",
+      "staffedByPeople": true,
+      "note": "Boost says stores can help with a phone or account, including plan changes. Its terms also let customers cancel service at a store.",
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Boost Mobile app",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Boost says customers can change plans and cancel a pre-order shipment in the app.",
+      "sources": [
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://www.facebook.com/boostmobile",
+      "staffedByPeople": null,
+      "note": "Boost lists social media among the ways to reach it and links this page from its help center.",
+      "sources": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Dispute notices",
+      "value": "Boost SubscriberCo, P.O. Box 9033, Littleton, CO 80120-9033",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "The address in Boost's terms for a Dispute Resolution Notice.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a line",
+      "path": "contact",
+      "url": "https://help.boostmobile.com/docs/manage-your-account",
+      "note": "Service is cancelled by calling customer care or visiting a store. The full billing cycle is charged and service runs until it ends. A new customer who cancels within 30 days can qualify for a refund of service. Customers moving their number should not cancel first, because the line cancels when the transfer completes.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Do not cancel first if moving the number to another carrier"
+        },
+        {
+          "label": "Phone",
+          "value": "833-502-6678"
+        },
+        {
+          "label": "In person",
+          "value": "Any Boost Mobile store"
+        },
+        {
+          "label": "Effective date",
+          "value": "End of the billing cycle"
+        },
+        {
+          "label": "Refund for unused days",
+          "value": "None after the first 30 days"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s6",
+        "s11"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return a device",
+      "path": "contact",
+      "url": "https://help.boostmobile.com/docs/return-policy",
+      "note": "Online and phone orders can be returned within 30 days of shipment by calling for a return authorization number; the customer pays return postage. Store purchases go back to a store within 30 days. Restocking fees of up to $50 per device may apply. Refunds take 7 to 14 business days to a card or 14 to 21 by check.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "30 days from shipment or store activation"
+        },
+        {
+          "label": "Condition",
+          "value": "Like new with everything that came in the box"
+        },
+        {
+          "label": "Fee",
+          "value": "Up to $50 restocking plus return postage"
+        },
+        {
+          "label": "Phone",
+          "value": "833-502-6678 for a return authorization number"
+        },
+        {
+          "label": "Refund time to a card",
+          "value": "7 to 14 business days"
+        },
+        {
+          "label": "Refund time by check",
+          "value": "14 to 21 business days"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Use the 30-day money-back guarantee",
+      "path": "contact",
+      "url": "https://help.boostmobile.com/docs/30-day-money-back-guarantee",
+      "note": "New customers who transferred a number and enrolled in AutoPay can ask customer care for a full refund of service, including taxes and fees, within 30 days of creating the account. A prorated charge applies for Boost Protect.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "New accounts with a transferred number and AutoPay"
+        },
+        {
+          "label": "Deadline",
+          "value": "30 days from account creation"
+        },
+        {
+          "label": "Fee",
+          "value": "Prorated charge for Boost Protect"
+        },
+        {
+          "label": "Phone",
+          "value": "833-502-6678"
+        },
+        {
+          "label": "Refund amount",
+          "value": "Service with taxes and fees"
+        }
+      ],
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change your plan",
+      "path": "online",
+      "url": "https://help.boostmobile.com/docs/change-your-plan",
+      "note": "Plans are changed in the online account or the Boost Mobile app. Some phone offers require staying on a specific plan. Leaving an Infinite Access plan removes device credits and cannot be reversed.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Some phone offers require a specific plan"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No return to Infinite Access plans"
+        },
+        {
+          "label": "Web",
+          "value": "My Lines then Change Plan"
+        },
+        {
+          "label": "App",
+          "value": "View Details then Change Plan"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send a Dispute Resolution Notice",
+      "path": "contact",
+      "url": "https://help.boostmobile.com/docs/general-terms-conditions",
+      "note": "Boost's terms require a signed written notice, mailed to its dispute address, before arbitration or small claims court. If the dispute is not resolved within 60 days of receipt, either side can go ahead after a phone or video conference.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Signed declaration describing each disputed charge or event"
+        },
+        {
+          "label": "Send to",
+          "value": "P.O. Box 9033 in Littleton CO 80120-9033"
+        },
+        {
+          "label": "Response time",
+          "value": "60 days from receipt"
+        },
+        {
+          "label": "Escalation",
+          "value": "Arbitration or small claims court"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Boost Mobile offers automated chat and an automated phone system 24/7 for self-service, and says people answer both from 8 a.m. to midnight Eastern every day.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Wireless phone service (full-service MVNOs) 2026",
+      "value": 74,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Support Teams",
+      "url": "https://help.boostmobile.com/docs/contact-our-support-teams",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "About Us",
+      "url": "https://www.boostmobile.com/about-us",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Manage Your Account",
+      "url": "https://help.boostmobile.com/docs/manage-your-account",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Activation Specialists",
+      "url": "https://help.boostmobile.com/docs/activation-specialists",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Boost Mobile Retail Locations",
+      "url": "https://help.boostmobile.com/docs/boost-mobile-retail-locations",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "General Terms & Conditions",
+      "url": "https://help.boostmobile.com/docs/general-terms-conditions",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Change Your Plan",
+      "url": "https://help.boostmobile.com/docs/change-your-plan",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Pre-Orders",
+      "url": "https://help.boostmobile.com/docs/pre-orders",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Meet Boost Mobile",
+      "url": "https://help.boostmobile.com/docs/welcome-to-boost-mobile",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Support Center",
+      "url": "https://help.boostmobile.com/",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Transferring Your Boost Mobile Number to Another Carrier",
+      "url": "https://help.boostmobile.com/docs/transferring-your-boost-mobile-number-to-another-carrier",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Device Return Policy",
+      "url": "https://help.boostmobile.com/docs/return-policy",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Device Returns",
+      "url": "https://help.boostmobile.com/docs/device-returns",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "30-Day Money Back Guarantee",
+      "url": "https://help.boostmobile.com/docs/30-day-money-back-guarantee",
+      "publisher": "Boost Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

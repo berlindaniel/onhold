@@ -1,0 +1,144 @@
+{
+  "slug": "doordash",
+  "runAt": "2026-12-24T22:04:25.529Z",
+  "pages": [
+    {
+      "url": "https://help.doordash.com/en-us/consumers/subcategory/general",
+      "finalUrl": "https://help.doordash.com/en-us/consumers/subcategory/general",
+      "fetchedAt": "2026-12-24T22:04:20.833Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "General | Customer Support | DoorDash Help Center",
+      "contentHash": "34773766cb4dfbe8",
+      "phones": [
+        {
+          "number": "+18554310459",
+          "display": "855-431-0459",
+          "via": "tel-link",
+          "context": "Chat with Us in the DoorDash AppCall Us at 855-431-0459"
+        }
+      ],
+      "hoursMentions": [
+        "Our chat and call support are available 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/doordash",
+        "instagram.com/doordash",
+        "x.com/doordash"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.doordash.com/es-us/consumers",
+      "finalUrl": "https://help.doordash.com/es-us/consumers",
+      "fetchedAt": "2026-12-24T22:04:22.457Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Soporte para Clientes | Centro de ayuda de DoorDash",
+      "contentHash": "8425b86231424232",
+      "phones": [
+        {
+          "number": "+18558348733",
+          "display": "855-834-8733",
+          "via": "tel-link",
+          "context": "Chatea con nosotros en la app DoorDashLlámanos al 855-834-8733"
+        }
+      ],
+      "hoursMentions": [
+        "Nuestro soporte por chat y llamada está disponible 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/doordash",
+        "instagram.com/doordash",
+        "x.com/doordash"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "How do I cancel my order?Tu Pedido de DoorDash",
+          "url": "https://help.doordash.com/es-us/consumers/article/how-do-i-cancel-my-order"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+      "finalUrl": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+      "fetchedAt": "2026-12-24T22:04:23.867Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "What to know about a recent DoorDash security incident | Customer Support | DoorDash Help Center",
+      "contentHash": "d1b2eb2bbf6155d2",
+      "phones": [
+        {
+          "number": "+18554310459",
+          "display": "855-431-0459",
+          "via": "tel-link",
+          "context": "Chat with Us in the DoorDash AppCall Us at 855-431-0459"
+        },
+        {
+          "number": "+18339185951",
+          "display": "833-918-5951",
+          "via": "text",
+          "context": "dedicated call center, available in English, French, and Spanish, at +1-833-918-5951 (toll-free) for US and Canada and +1-214-393-3323 for international c"
+        },
+        {
+          "number": "+12143933323",
+          "display": "214-393-3323",
+          "via": "text",
+          "context": "ch, and Spanish, at +1-833-918-5951 (toll-free) for US and Canada and +1-214-393-3323 for international callers, Monday to Friday, 6am-8pm PST, and weekend"
+        }
+      ],
+      "hoursMentions": [
+        "Our chat and call support are available 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/doordash",
+        "instagram.com/doordash",
+        "x.com/doordash"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

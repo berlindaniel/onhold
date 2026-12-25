@@ -1,0 +1,171 @@
+{
+  "slug": "cash-app",
+  "name": "Cash App",
+  "shortName": "Cash App",
+  "industry": "banking",
+  "domain": "cash.app",
+  "hq": "Oakland, CA",
+  "seeds": [
+    "https://cash.app/us/en/legal/tos",
+    "https://cash.app/help/contact",
+    "https://cash.app/help"
+  ],
+  "datasets": { "cfpbCompany": "Block, Inc.", "dotCarrier": null },
+  "summary": "Cash App, part of Block, takes support requests through a 24/7 chat in its app and one phone line, 800-969-1940, open 8 a.m. to 9:30 p.m. Eastern every day. Its AI assistant, Cashbot, answers support chats and can connect customers with a person.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "support",
+      "label": "Cash App Support",
+      "number": "+18009691940",
+      "display": "800-969-1940",
+      "vanity": null,
+      "primary": true,
+      "handles": ["All Cash App support", "Cash App Card disputes", "Unauthorized transactions"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "08:00", "close": "21:30" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1", "s2", "s3"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Cashbot",
+    "surfaces": ["app"],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "In the app: profile icon, Support, Start a Chat, open 24/7. Block says Cashbot may not be available to all customers and that customers can connect with a human advocate. A July 2026 settlement with state attorneys general requires a human by live chat at least 18 hours a day.",
+    "shortcut": null,
+    "sources": ["s1", "s2", "s4", "s5"]
+  },
+  "channels": [
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@CashSupport",
+      "url": "https://cash.app/help/contact",
+      "staffedByPeople": null,
+      "note": "Listed with @CashApp among Cash App's official accounts; it also lists accounts on Instagram, TikTok, Twitch, Reddit and Facebook.",
+      "sources": ["s2"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (general)",
+      "value": "Cash App, 1955 Broadway, Suite 600, Oakland, CA 94612",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Disputes go to Block, Inc., Attn: Cash Disputes, 1955 Broadway, Suite 600, MSC 211, Oakland, CA 94612.",
+      "sources": ["s2", "s3"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a Cash App Card transaction",
+      "path": "online",
+      "url": "https://cash.app/help/us/en-US/309115-cash-card-dispute-purchase",
+      "note": "Disputes start in the app under Support, Cash App Card, Dispute a purchase, or by phone, within 60 days of the monthly statement. Cash App replies within 10 business days, and a full investigation may take up to 45 days; a denied dispute can be appealed once within 60 days.",
+      "specs": [
+        { "label": "Deadline", "value": "60 days from monthly statement" },
+        { "label": "App", "value": "Support then Cash App Card then Dispute a purchase" },
+        { "label": "Phone", "value": "800-969-1940" },
+        { "label": "Response time", "value": "10 business days" },
+        { "label": "Response time: full investigation", "value": "Up to 45 days" },
+        { "label": "Escalation: appeal", "value": "60 days from denial" }
+      ],
+      "sources": ["s6"]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a payment",
+      "path": "online",
+      "url": "https://cash.app/help/us/en-US/3051-canceling-a-payment",
+      "note": "Cash App says payments between Cash App users are instant and usually cannot be canceled. The payment in the Activity feed shows a cancel option if there is one; otherwise the recipient can refund it.",
+      "specs": [
+        { "label": "Eligible", "value": "Payments that show a cancel option" },
+        { "label": "App", "value": "Payment in the Activity feed" },
+        { "label": "If not cancelable", "value": "Refund from the recipient" }
+      ],
+      "sources": ["s7"]
+    },
+    {
+      "task": "refund",
+      "label": "Get a merchant refund",
+      "path": "mixed",
+      "url": "https://cash.app/help/us/en-US/309114-merchant-refunds",
+      "note": "Cash App says a merchant refund can take up to 10 business days to arrive and then appears in the Cash App balance automatically. If it does not arrive in that time, support can help dispute the transaction.",
+      "specs": [
+        { "label": "Start point", "value": "Merchant" },
+        { "label": "Refund time", "value": "Up to 10 business days" },
+        { "label": "Refund destination", "value": "Cash App balance" },
+        { "label": "Escalation", "value": "Cash App Support after 10 days" }
+      ],
+      "sources": ["s8"]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a Cash App account",
+      "path": "online",
+      "url": "https://cash.app/help/us/en-us/3139-close-account",
+      "note": "Accounts are closed in the app under Support, Account & Settings, after all funds are cashed out. A linked personal or business account is closed too, and its funds must also be cashed out.",
+      "specs": [
+        { "label": "Condition", "value": "All funds cashed out" },
+        { "label": "App", "value": "Support then Account & Settings then Close Your Cash App Account" },
+        { "label": "Linked accounts", "value": "Closed at the same time" }
+      ],
+      "sources": ["s9"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://cash.app/help/us/4000-complaints-process",
+      "note": "Cash App asks customers to raise complaints with its support team and says complex cases get a written response as soon as possible. Its page also lists the CFPB, online or at (855) 411-2372; the CFPB says most companies respond within 15 days.",
+      "specs": [
+        { "label": "App", "value": "Support chat" },
+        { "label": "Phone", "value": "800-969-1940" },
+        { "label": "Escalation: CFPB complaint", "value": "Online or 855-411-2372" },
+        { "label": "CFPB response time", "value": "15 days (most companies)" }
+      ],
+      "sources": ["s10", "s2", "s11"]
+    }
+  ],
+  "automation": {
+    "summary": "Cashbot, an assistant built on large language models, answers customer support chats in Cash App, and customers can connect with a human advocate. No source reviewed describes what answers first on the phone line.",
+    "statements": [
+      {
+        "date": "2025-07-23",
+        "text": "Block said the share of customer inquiries Cashbot resolves without a human advocate doubled from 30% to over 60% between February and March 2025, and that it planned to place Cashbot at the entry point of in-app support.",
+        "sources": ["s4"]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": { "title": "Cash App Support", "url": "https://cash.app/help", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "How to contact Cash App Support", "url": "https://cash.app/help/contact", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "Cash App Terms of Service", "url": "https://cash.app/us/en/legal/tos", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s4": { "title": "Cash App's Cashbot Brings Thoughtful AI-Powered Support to Millions", "url": "https://cash.app/press/cashbot-brings-thoughtful-ai-powered-support-to-millions", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s5": { "title": "AG Campbell Announces $45 Million Multistate Settlement With Block, Inc. Over Deceptive Practices On Cash App", "url": "https://www.mass.gov/news/ag-campbell-announces-45-million-multistate-settlement-with-block-inc-over-deceptive-practices-on-cash-app", "publisher": "Massachusetts Attorney General", "kind": "regulator", "checkedAt": "2026-12-24" },
+    "s6": { "title": "Dispute a Cash App Card Transaction", "url": "https://cash.app/help/us/en-US/309115-cash-card-dispute-purchase", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s7": { "title": "Canceling a Payment", "url": "https://cash.app/help/us/en-US/3051-canceling-a-payment", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s8": { "title": "Merchant Refunds", "url": "https://cash.app/help/us/en-US/309114-merchant-refunds", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s9": { "title": "Close Account", "url": "https://cash.app/help/us/en-us/3139-close-account", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s10": { "title": "Complaints Process", "url": "https://cash.app/help/us/4000-complaints-process", "publisher": "Cash App", "kind": "company", "checkedAt": "2026-12-24" },
+    "s11": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-24" }
+  }
+}

@@ -1,11 +1,11 @@
 {
   "slug": "delta",
-  "runAt": "2026-12-23T05:50:13.708Z",
+  "runAt": "2026-12-24T22:01:59.544Z",
   "pages": [
     {
       "url": "https://www.delta.com/us/en/need-help/overview",
       "finalUrl": "https://www.delta.com/us/en/need-help/overview",
-      "fetchedAt": "2026-12-23T05:50:09.000Z",
+      "fetchedAt": "2026-12-24T22:01:54.894Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -149,6 +149,55 @@
         "Assistance available in Korean: Mon-Fri: 9am-6pm(KOR Time)",
         "Operating hours will be 8am-7pm Monday-Sunday"
       ],
+      "emails": [
+        "charter@delta.com",
+        "deltagiftcards@delta.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Ticket Changes & Refunds",
+          "url": "https://www.delta.com/us/en/change-cancel/overview"
+        },
+        {
+          "task": "complaint",
+          "label": "Comment/Complaint",
+          "url": "https://www.delta.com/us/en/need-help/overview?commentComplaintsForm"
+        },
+        {
+          "task": "refund",
+          "label": "Refund Requests & Status Help",
+          "url": "https://www.delta.com/us/en/need-help/support-refunds"
+        },
+        {
+          "task": "change",
+          "label": "Change or Cancel Your Flight",
+          "url": "https://www.delta.com/us/en/need-help/support-flights"
+        },
+        {
+          "task": "refund",
+          "label": "Request Refund or Reimbursement",
+          "url": "https://www.delta.com/us/en/change-cancel/cancel-flight"
+        },
+        {
+          "task": "refund",
+          "label": "Refund and Reimbursement Requests For U.S. and Canadian residents, use this form",
+          "url": "https://www.delta.com/us/en/change-cancel/cancel-flight?refund-reimbursement=true"
+        },
+        {
+          "task": "refund",
+          "label": "Check Refund Status",
+          "url": "https://www.delta.com/refunds/checkRefundsStatusAction.action"
+        },
+        {
+          "task": "complaint",
+          "label": "Comment/Complaint",
+          "url": "https://www.delta.com/global/en/need-help/overview?commentComplaintsForm"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -163,12 +212,12 @@
     {
       "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
       "finalUrl": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
-      "fetchedAt": "2026-12-23T05:50:10.969Z",
+      "fetchedAt": "2026-12-24T22:01:57.188Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Damaged, Delayed or Lost Baggage | Delta Air Lines",
-      "contentHash": "4f0a8115ba40c520",
+      "contentHash": "02a96cd9245f1ee8",
       "phones": [
         {
           "number": "+18662899673",
@@ -190,6 +239,17 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Start a Mishandled Bag Claim",
+          "url": "https://www.delta.com/bag-claim"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -204,7 +264,7 @@
     {
       "url": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance",
       "finalUrl": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance",
-      "fetchedAt": "2026-12-23T05:50:12.090Z",
+      "fetchedAt": "2026-12-24T22:01:58.121Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -261,6 +321,13 @@
         }
       ],
       "hoursMentions": [],
+      "emails": [
+        "tsa-contactcenter@dhs.gov"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,

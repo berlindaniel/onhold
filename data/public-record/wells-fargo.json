@@ -1,0 +1,73 @@
+{
+  "slug": "wells-fargo",
+  "fetchedAt": "2026-12-24T21:57:17.885Z",
+  "cfpb": {
+    "company": "WELLS FARGO & COMPANY",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 23772,
+    "timelyRate": 0.9998738011105502,
+    "reliefRate": 0.20504151330993753,
+    "monetaryReliefRate": 0.08846186767097491,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 18575
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 2724
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 2067
+      },
+      {
+        "label": "In progress",
+        "count": 406
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Checking or savings account",
+        "count": 10508
+      },
+      {
+        "label": "Credit card",
+        "count": 3926
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 3466
+      },
+      {
+        "label": "Debt collection",
+        "count": 2085
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Managing an account",
+        "count": 6270
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 2066
+      },
+      {
+        "label": "Problem with a lender or other company charging your account",
+        "count": 1545
+      },
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 1486
+      },
+      {
+        "label": "Took or threatened to take negative or legal action",
+        "count": 1095
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=WELLS+FARGO+%26+COMPANY&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

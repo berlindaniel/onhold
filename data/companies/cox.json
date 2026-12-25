@@ -1,0 +1,407 @@
+{
+  "slug": "cox",
+  "name": "Cox Communications",
+  "shortName": "Cox",
+  "industry": "telecom",
+  "domain": "cox.com",
+  "hq": "Atlanta, GA",
+  "seeds": [
+    "https://forums.cox.com/conversations/internet/connectivity/6af25be7a536d19d2e1e6267",
+    "https://forums.cox.com/conversations/phone/cox-landline-service/6ac70fdcbd498340fe4e91d5",
+    "https://www.cox.com/residential-shop/limited-accessibility.html"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Charter bought Cox on August 20, 2026 and now sells service in Cox areas as Spectrum. Existing Cox customers keep their plans, their Cox sign-in and the Cox support number, 1-800-234-3993. AI assistants named Oliver (chat) and Olive (phone) answer first and can pass a customer to a live agent.",
+  "coverageNote": "Cox's own contact and support pages could not be read. This file rests on Cox's moderated community forum, Spectrum's policy pages and case studies by Cox's technology partners.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18002343993",
+      "display": "1-800-234-3993",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Internet",
+        "TV",
+        "Home phone",
+        "Billing",
+        "Technical support"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "Google Cloud describes Olive, an AI voice agent that handles balances, payments, troubleshooting and appointments and sends more complex needs to live agents.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "ordering-help",
+      "label": "Ordering help",
+      "number": "+18446015898",
+      "display": "1-844-601-5898",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Orders by account holders"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Oliver",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.cox.com/residential/contactus.html",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": "Google Cloud (Gemini Enterprise for CX)",
+    "note": "Google Cloud describes Oliver as a 24/7 virtual chat assistant that sends more complex needs to live agents. Since the merger, Cox forum moderators also send customers to chat at spectrum.net/chat.",
+    "shortcut": null,
+    "sources": [
+      "s4",
+      "s1",
+      "s3"
+    ]
+  },
+  "channels": [
+    {
+      "type": "email",
+      "label": "Cox support email",
+      "value": "cox.help@cox.com",
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Given out by Cox forum moderators and in Cox replies to app reviews.",
+      "sources": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Spectrum on X and Facebook",
+      "value": "@Ask_Spectrum",
+      "url": "https://x.com/Ask_Spectrum",
+      "staffedByPeople": null,
+      "note": "Cox forum moderators now send customers to Spectrum's accounts, including @GetSpectrum.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "type": "community",
+      "label": "Cox Community",
+      "value": null,
+      "url": "https://forums.cox.com",
+      "staffedByPeople": true,
+      "note": "Accounts marked Moderator reply in threads and point customers to phone or chat.",
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Spectrum Stores",
+      "value": null,
+      "url": "https://www.spectrum.com/locations",
+      "staffedByPeople": true,
+      "note": "Cox's store locator address now opens Spectrum's store finder.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Cox App by Spectrum",
+      "value": null,
+      "url": "https://play.google.com/store/apps/details?id=com.cox.android.mobileconnect&hl=en_US",
+      "staffedByPeople": null,
+      "note": "Shows service details, bills, payments, outage alerts and troubleshooting articles. The same sign-in works at Cox and Spectrum.",
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "contact",
+      "url": "https://www.cox.com/residential/contactus.html",
+      "note": "A Cox forum moderator answered a cancellation request in October 2026 with the support number, 1-800-234-3993. Cox's customer agreement address now opens Spectrum's residential terms, which ask for a call or written notice and for equipment back within 10 days of termination.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "1-800-234-3993"
+        },
+        {
+          "label": "Condition: final bill",
+          "value": "Charged through the end of the monthly period"
+        },
+        {
+          "label": "Deadline: equipment return",
+          "value": "10 days after termination (Spectrum terms)"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Question a bill",
+      "path": "contact",
+      "url": "https://www.cox.com/residential/contactus.html",
+      "note": "Cox forum moderators handle billing questions by phone at 1-800-234-3993 or by email at cox.help@cox.com. Spectrum says billing cycles and prices carry over unless the customer makes a change.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "1-800-234-3993"
+        },
+        {
+          "label": "Email",
+          "value": "cox.help@cox.com"
+        },
+        {
+          "label": "Condition: prices",
+          "value": "Carry over unless the customer makes a change"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s11"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Keep a Cox plan or switch to Spectrum",
+      "path": "unknown",
+      "url": "https://www.cox.com/residential/cox-is-now-spectrum.html",
+      "note": "Charter says current Cox plans, pricing and products stay the same unless the customer changes them. Since mid-September 2026 customers in former Cox markets can choose Spectrum's plans and pricing. Routers and other equipment do not need to be replaced.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Current plan stays unless the customer changes it"
+        },
+        {
+          "label": "Eligible",
+          "value": "Spectrum plans in former Cox markets since mid-September 2026"
+        },
+        {
+          "label": "Condition: equipment",
+          "value": "No replacement needed"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s11"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.spectrum.com/policies/annual-notice",
+      "note": "Cox's annual customer notice address now opens Spectrum's, which gives a mailing address for unresolved complaints and lists state agencies. A provider must answer a complaint served by the FCC within 30 days.",
+      "specs": [
+        {
+          "label": "Mail",
+          "value": "Customer Complaint 2 Digital Place 4th Floor Simpsonville SC 29681"
+        },
+        {
+          "label": "Escalation",
+          "value": "State agency or franchise authority or the FCC"
+        },
+        {
+          "label": "Response time: FCC complaint",
+          "value": "30 days"
+        }
+      ],
+      "sources": [
+        "s13",
+        "s14"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Oliver answers in chat and Olive answers calls. Both are AI assistants built on Google's Gemini models, and both can pass a customer to a live agent.",
+    "statements": [
+      {
+        "date": "2026-08-20",
+        "text": "On closing the purchase, Charter CEO Chris Winfrey wrote to Cox customers that all Cox offshore sales and service will move to the United States within 18 months.",
+        "sources": [
+          "s12"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026",
+      "value": 72,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Subscription TV Service 2026",
+      "value": 69,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s16"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Connectivity (forum thread with a moderator reply, November 2026)",
+      "url": "https://forums.cox.com/conversations/internet/connectivity/6af25be7a536d19d2e1e6267",
+      "publisher": "Cox Community",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Cox landline service (forum thread with a moderator reply, October 2026)",
+      "url": "https://forums.cox.com/conversations/phone/cox-landline-service/6ac70fdcbd498340fe4e91d5",
+      "publisher": "Cox Community",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Cox Community home page",
+      "url": "https://forums.cox.com",
+      "publisher": "Cox Community",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Cox and Cognizant case study",
+      "url": "https://cloud.google.com/customers/cox-cognizant-gemini-enterprise-cx",
+      "publisher": "Google Cloud",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Limited Accessibility - Residential Shop",
+      "url": "https://www.cox.com/residential-shop/limited-accessibility.html",
+      "publisher": "Cox Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "My bill (forum thread with a moderator reply, September 2026)",
+      "url": "https://forums.cox.com/conversations/cox-mobile-by-spectrum/my-bill/6a9c58873e5ef4372b83718e",
+      "publisher": "Cox Community",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Cox App by Spectrum",
+      "url": "https://play.google.com/store/apps/details?id=com.cox.android.mobileconnect&hl=en_US",
+      "publisher": "Google Play",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Find Spectrum Stores & Services Near You",
+      "url": "https://www.spectrum.com/locations",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Cancel service (forum thread with a moderator reply, October 2026)",
+      "url": "https://forums.cox.com/conversations/internet/cancel-service/6ae637208957e79c5611e004",
+      "publisher": "Cox Community",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Spectrum Residential General Terms and Conditions of Service",
+      "url": "https://www.spectrum.com/policies/residential-general-terms-and-conditions-of-service",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Former Arizona Cox customers: What to know about your first Spectrum bill",
+      "url": "https://www.azfamily.com/2026/10/12/former-arizona-cox-customers-what-know-about-your-first-spectrum-bill/",
+      "publisher": "AZFamily",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Charter-Cox Transaction",
+      "url": "https://corporate.charter.com/charter-cox-transaction",
+      "publisher": "Charter Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "FCC Annual Notices and Complaint Procedures",
+      "url": "https://www.spectrum.com/policies/annual-notice",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Filing an Informal Complaint",
+      "url": "https://www.fcc.gov/consumers/guides/filing-informal-complaint",
+      "publisher": "Federal Communications Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "ACSI Subscription TV Service 2026",
+      "url": "https://theacsi.com/industries/ai-and-digital-entertainment/subscription-tv-service/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

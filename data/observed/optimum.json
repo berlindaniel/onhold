@@ -1,0 +1,304 @@
+{
+  "slug": "optimum",
+  "runAt": "2026-12-24T22:02:31.191Z",
+  "pages": [
+    {
+      "url": "https://www.optimum.com/contact-us",
+      "finalUrl": "https://www.optimum.com/contact-us",
+      "fetchedAt": "2026-12-24T22:02:23.212Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us",
+      "contentHash": "d0da98008847d726",
+      "phones": [
+        {
+          "number": "+18776949474",
+          "display": "877-694-9474",
+          "via": "tel-link",
+          "context": "877.694.9474"
+        },
+        {
+          "number": "+18777942724",
+          "display": "877-794-2724",
+          "via": "tel-link",
+          "context": "Call 877.794.2724"
+        }
+      ],
+      "hoursMentions": [
+        "upgrade – we’re here for you 24/7."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Optimum",
+        "instagram.com/Optimum",
+        "x.com/optimum"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.optimum.net/support/contact-us",
+      "finalUrl": "https://www.optimum.net/support//contact-us/",
+      "fetchedAt": "2026-12-24T22:02:24.848Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Optimum, Find a Store Location | Optimum",
+      "contentHash": "0cc85cf598408d8e",
+      "phones": [
+        {
+          "number": "+18776949474",
+          "display": "877-694-9474",
+          "via": "tel-link",
+          "context": "Contact us Chat with usAvailable 24/7 Chat now My Optimum app View and pay your bill, manage your WiFi, chat with us, and more New to Optimum? Sign up online today. Check availability877.694.9474"
+        },
+        {
+          "number": "+16313930637",
+          "display": "631-393-0637",
+          "via": "tel-link",
+          "context": "Billing & Account Sun-Sat, 8 AM-8 PM Nassau - Suffolk Counties, NY 631.393.0637"
+        },
+        {
+          "number": "+17188603514",
+          "display": "718-860-3514",
+          "via": "tel-link",
+          "context": "Technical Available 24/7 Bronx - Brooklyn - Westchester, NY 718.860.3514"
+        },
+        {
+          "number": "+12038702583",
+          "display": "203-870-2583",
+          "via": "tel-link",
+          "context": "Connecticut 203.870.2583"
+        },
+        {
+          "number": "+18774910050",
+          "display": "877-491-0050",
+          "via": "tel-link",
+          "context": "Hendersonville - West Jefferson, NC 877.491.0050"
+        },
+        {
+          "number": "+19732306048",
+          "display": "973-230-6048",
+          "via": "tel-link",
+          "context": "New Jersey - Pennsylvania 973.230.6048"
+        },
+        {
+          "number": "+18885655785",
+          "display": "888-565-5785",
+          "via": "tel-link",
+          "context": "Optimum Bulk Communities888.565.5785"
+        },
+        {
+          "number": "+18662137456",
+          "display": "866-213-7456",
+          "via": "text",
+          "context": "orry, we can't accept online payments for your account. Contact us at (866) 213-7456 to make a payment. Sorry we can't access your billing info right now."
+        }
+      ],
+      "hoursMentions": [
+        "Available 24/7",
+        "Sun-Sat, 8 AM-8 PM"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Optimum",
+        "instagram.com/optimum",
+        "x.com/optimum"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.optimum.com/accessibility",
+      "finalUrl": "https://www.optimum.com/accessibility",
+      "fetchedAt": "2026-12-24T22:02:27.819Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Optimum Accessibility Services & Support",
+      "contentHash": "20bc7caa4648558d",
+      "phones": [
+        {
+          "number": "+18776949474",
+          "display": "877-694-9474",
+          "via": "tel-link",
+          "context": "877.694.9474"
+        },
+        {
+          "number": "+18884200777",
+          "display": "888-420-0777",
+          "via": "tel-link",
+          "context": "For immediate closed captioning issues, please contact us at 1.888.420.0777 (phone), 516.803.1682 (fax) or CCQuestions@alticeusa.com."
+        },
+        {
+          "number": "+15168031682",
+          "display": "516-803-1682",
+          "via": "tel-link",
+          "context": "For immediate closed captioning issues, please contact us at 1.888.420.0777 (phone), 516.803.1682 (fax) or CCQuestions@alticeusa.com."
+        },
+        {
+          "number": "+18663474784",
+          "display": "866-347-4784",
+          "via": "tel-link",
+          "context": "866.347.4784"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "ccquestions@alticeusa.com"
+      ],
+      "socials": [
+        "facebook.com/Optimum",
+        "instagram.com/Optimum",
+        "x.com/optimum"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.optimum.com/mobile/contact",
+      "finalUrl": "https://support.optimummobile.com/hc/en-us/articles/1500002618722-Contacting-Optimum-Mobile",
+      "fetchedAt": "2026-12-24T22:02:27.927Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contacting Optimum Mobile – Optimum Mobile",
+      "contentHash": "fd486890620a410c",
+      "phones": [
+        {
+          "number": "+18662007186",
+          "display": "866-200-7186",
+          "via": "tel-link",
+          "context": "To reach Optimum Mobile Customer Service and Technical Support, call 866.200.7186, or you can dial 611 from an Optimum Mobile phone."
+        },
+        {
+          "number": "+16314143508",
+          "display": "631-414-3508",
+          "via": "tel-link",
+          "context": "Travelling internationally? You can call 631.414.3508 while abroad."
+        }
+      ],
+      "hoursMentions": [
+        "Chat support is available 24/7.",
+        "Mon - Fri 8 AM - 10 PM EST",
+        "Sat - Sun 8 AM - 8 PM EST"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Optimum",
+        "instagram.com/optimum",
+        "x.com/optimum"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Zendesk",
+          "evidence": "ile\"> <link rel=\"stylesheet\" href=\"//static.zdassets.com/hc/assets/application-25843bbe2664bbaa5"
+        },
+        {
+          "vendor": "ASAPP",
+          "evidence": "dChild(s)}(window,document,'https://sdk.asapp.com','ASAPP')); function contextProvider"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.optimum.com/moving",
+      "finalUrl": "https://www.optimum.com/moving",
+      "fetchedAt": "2026-12-24T22:02:31.095Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Move with Optimum: Transfer or Start Fresh",
+      "contentHash": "79bb7fe91774cb37",
+      "phones": [
+        {
+          "number": "+18776949474",
+          "display": "877-694-9474",
+          "via": "tel-link",
+          "context": "877.694.9474"
+        },
+        {
+          "number": "+18335493591",
+          "display": "833-549-3591",
+          "via": "tel-link",
+          "context": "OFFER for new residential customers. As of the 61st mo. service will be billed at regular rate and is subject to change. Advertised price reflects $5 discount for enrolling in Auto Pay & Paperless Billing, must maintain "
+        },
+        {
+          "number": "+18777942724",
+          "display": "877-794-2724",
+          "via": "text",
+          "context": "ubscription auto-renews each month until canceled. Cancel any time at 877-794-2724 or by logging into account at optimum.net. Cancellation effective at"
+        }
+      ],
+      "hoursMentions": [
+        "Consistent speeds 24/7/365"
+      ],
+      "emails": [
+        "competitorproof@alticeusa.com"
+      ],
+      "socials": [
+        "facebook.com/Optimum",
+        "instagram.com/Optimum",
+        "x.com/optimum"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

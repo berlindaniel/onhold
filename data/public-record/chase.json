@@ -1,48 +1,48 @@
 {
   "slug": "chase",
-  "fetchedAt": "2026-12-23T05:51:30.462Z",
+  "fetchedAt": "2026-12-24T21:56:30.449Z",
   "cfpb": {
     "company": "JPMORGAN CHASE & CO.",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 27935,
+    "complaints": 27948,
     "timelyRate": 1,
-    "reliefRate": 0.15688262774779996,
-    "monetaryReliefRate": 0.08597399775468077,
+    "reliefRate": 0.15691239238949578,
+    "monetaryReliefRate": 0.08605223178760038,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 23281
+        "count": 23308
       },
       {
         "label": "Closed with monetary relief",
-        "count": 2374
+        "count": 2379
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 1958
+        "count": 1959
       },
       {
         "label": "In progress",
-        "count": 322
+        "count": 302
       }
     ],
     "topProducts": [
       {
         "label": "Checking or savings account",
-        "count": 10050
+        "count": 10051
       },
       {
         "label": "Credit card",
-        "count": 7887
+        "count": 7891
       },
       {
         "label": "Credit reporting or other personal consumer reports",
-        "count": 4593
+        "count": 4599
       },
       {
         "label": "Debt collection",
-        "count": 2185
+        "count": 2186
       }
     ],
     "topIssues": [
@@ -56,11 +56,11 @@
       },
       {
         "label": "Problem with a purchase shown on your statement",
-        "count": 2717
+        "count": 2720
       },
       {
         "label": "Other features, terms, or problems",
-        "count": 1614
+        "count": 1615
       },
       {
         "label": "Closing an account",

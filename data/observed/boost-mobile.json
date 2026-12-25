@@ -1,0 +1,213 @@
+{
+  "slug": "boost-mobile",
+  "runAt": "2026-12-24T22:02:09.430Z",
+  "pages": [
+    {
+      "url": "https://help.boostmobile.com/docs/contact-our-support-teams",
+      "finalUrl": "https://help.boostmobile.com/docs/contact-our-support-teams",
+      "fetchedAt": "2026-12-24T22:02:04.382Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Support Teams",
+      "contentHash": "328d03c126f163b3",
+      "phones": [
+        {
+          "number": "+18335026678",
+          "display": "833-502-6678",
+          "via": "text",
+          "context": "Customer Care: For general questions, contact Boost Customer Care at (833) 502-6678. Available everyday from 8 a.m. - midnight ET. Boost Mobile Activatio"
+        },
+        {
+          "number": "+18669578278",
+          "display": "866-957-8278",
+          "via": "text",
+          "context": "ctivation assistance, contact a Boost Mobile Activation Specialist at (866) 957-8278. Available everyday from 8 a.m. - midnight ET. Boost Mobile Internati"
+        },
+        {
+          "number": "+13035577090",
+          "display": "303-557-7090",
+          "via": "text",
+          "context": "ional services questions, contact an international specialist 24/7 at +1-303-557-7090. Updated 9 months ago Helpful Links Your Privacy Choices Privacy Noti"
+        }
+      ],
+      "hoursMentions": [
+        "We're available every day: 8 am - midnight ET.",
+        "For international services questions, contact an international specialist 24/7 at +1-303-557-7090."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "Change Your Plan",
+          "url": "https://help.boostmobile.com/docs/change-your-plan"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "})(window,document,'https://sdk.asapp.com','ASAPP'); }, 900); // 2-second tim"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.boostmobile.com/about-us",
+      "finalUrl": "https://www.boostmobile.com/about-us",
+      "fetchedAt": "2026-12-24T22:02:06.325Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "About Us | Boost Mobile Company Information",
+      "contentHash": "9ec8b65b1cbe7c63",
+      "phones": [
+        {
+          "number": "+18332126678",
+          "display": "833-212-6678",
+          "via": "tel-link",
+          "context": "833-212-6678"
+        },
+        {
+          "number": "+18335026678",
+          "display": "833-502-6678",
+          "via": "tel-link",
+          "context": "1-833-502-6678"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 Convenient Self-Service",
+        "We're available every day: 8 am - midnight ET."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/boostmobile",
+        "instagram.com/boostmobile",
+        "x.com/boostmobile"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "\"true\" data-chat-hostname=\"dishwireless.asapp.com\" data-chat-app-id=\"dishwireless\" data-a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.boostmobile.com/docs/activation-specialists",
+      "finalUrl": "https://help.boostmobile.com/docs/activation-specialists",
+      "fetchedAt": "2026-12-24T22:02:07.747Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Activation Specialists",
+      "contentHash": "bc3419ca961b77e2",
+      "phones": [
+        {
+          "number": "+18669578278",
+          "display": "866-957-8278",
+          "via": "text",
+          "context": "ou may have, at any moment throughout your switch. You can call us at (866) 957-8278 whenever you need us. Updated 9 months ago Support Teams Boost Mobile"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "Change Your Plan",
+          "url": "https://help.boostmobile.com/docs/change-your-plan"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "})(window,document,'https://sdk.asapp.com','ASAPP'); }, 900); // 2-second tim"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.boostmobile.com/docs/manage-your-account",
+      "finalUrl": "https://help.boostmobile.com/docs/manage-your-account",
+      "fetchedAt": "2026-12-24T22:02:07.899Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Manage Your Account",
+      "contentHash": "cf6a6cf7a6bd53b7",
+      "phones": [
+        {
+          "number": "+18335026678",
+          "display": "833-502-6678",
+          "via": "text",
+          "context": "Customer Care. How do I cancel a line? Contact Boost Customer Care at (833) 502-6678. Can I reactivate a line? Absolutely, we'd love to have you back! Cal"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "Change Your Plan",
+          "url": "https://help.boostmobile.com/docs/change-your-plan"
+        },
+        {
+          "task": "cancel",
+          "label": "How do I cancel a line?",
+          "url": "https://help.boostmobile.com/docs/manage-your-account"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "ASAPP",
+          "evidence": "})(window,document,'https://sdk.asapp.com','ASAPP'); }, 900); // 2-second tim"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

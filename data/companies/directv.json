@@ -1,0 +1,434 @@
+{
+  "slug": "directv",
+  "name": "DirecTV",
+  "shortName": "DirecTV",
+  "industry": "telecom",
+  "domain": "directv.com",
+  "hq": "El Segundo, CA",
+  "seeds": [
+    "https://www.directv.com/customer-service",
+    "https://www.directv.com/support/article/000093538",
+    "https://www.directv.com/support/article/000098196",
+    "https://www.directv.com/corporate/accessibility/"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "DirecTV runs one main support number and a web chat from the same contact page, with separate lines for moving and reconnecting service. Satellite customers call to cancel or pause; customers with service over the internet can do it online. Its community forum closes in March 2027 and is moving to Reddit.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18005315000",
+      "display": "800-531-5000",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Technical support",
+        "Cancellations",
+        "Pausing service"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "moving",
+      "label": "Moving service",
+      "number": "+18775691131",
+      "display": "877-569-1131",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Moving service to a new address"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "reconnect",
+      "label": "Reconnect satellite service",
+      "number": "+18445112096",
+      "display": "844-511-2096",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Restarting cancelled satellite service"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "21:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "Accessibility",
+      "number": "+18663444980",
+      "display": "866-344-4980",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Accessibility questions",
+        "Closed captioning"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.directv.com/customer-service",
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The contact page has a Chat Now button, and the cancellation page opens chats for content, technical and cost reasons. The pages opened do not give chat hours or say who answers first.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "community",
+      "label": "DirecTV Help on Reddit",
+      "value": "r/DIRECTVHelpOfficial",
+      "url": "https://www.reddit.com/r/DIRECTVHelpOfficial/",
+      "staffedByPeople": null,
+      "note": "Replaces the DirecTV Community Forums, which become read-only on January 1, 2027 and close on March 31, 2027.",
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Accessibility email",
+      "value": "closedcaptioning@directv.com",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For accessibility questions and concerns.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Accessibility by mail",
+      "value": "DIRECTV, 2260 E. Imperial Way, El Segundo, CA 90245",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel or pause service",
+      "path": "mixed",
+      "url": "https://www.directv.com/customer/cancel-help",
+      "note": "Satellite customers call 800-531-5000 or chat; customers with service over the internet can sign in and select Cancel service or Pause service. Service ends with the billing cycle and partial periods are not refunded unless the law requires it. An early termination fee of up to $20 for each month left in a commitment can apply.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "800-531-5000"
+        },
+        {
+          "label": "Web: internet service only",
+          "value": "Sign in and select Cancel service"
+        },
+        {
+          "label": "Fee",
+          "value": "Up to $20 for each month left in the commitment"
+        },
+        {
+          "label": "Condition: end date",
+          "value": "End of the billing cycle"
+        },
+        {
+          "label": "Exclusion",
+          "value": "No refund for partial periods"
+        },
+        {
+          "label": "Alternative",
+          "value": "Pause service at no charge"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s7"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Return equipment",
+      "path": "mixed",
+      "url": "https://www.directv.com/support/article/000093574",
+      "note": "A device the customer owns can be returned for a full refund within 14 days of the order or ship date. Leased equipment has to go back in good condition to avoid a non-return fee, with the mailed kit or unboxed at a FedEx Office Print and Ship Center.",
+      "specs": [
+        {
+          "label": "Deadline: owned device",
+          "value": "14 days from the order or ship date"
+        },
+        {
+          "label": "Condition: leased equipment",
+          "value": "Return in good condition"
+        },
+        {
+          "label": "Fee",
+          "value": "Non-return or damaged equipment fee possible"
+        },
+        {
+          "label": "Start point",
+          "value": "Mailed return kit or FedEx Office Print and Ship Center"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Move service to a new address",
+      "path": "contact",
+      "url": "https://www.directv.com/support/article/000093538",
+      "note": "Moves are arranged by phone at 877-569-1131, up to 60 days ahead, and only by the account owner. The dish stays at the old address and the receivers move. DirecTV says a move may start a new 12- or 24-month commitment.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "877-569-1131"
+        },
+        {
+          "label": "Window",
+          "value": "Up to 60 days ahead"
+        },
+        {
+          "label": "Eligible",
+          "value": "Account owner only"
+        },
+        {
+          "label": "Condition",
+          "value": "May start a new 12 or 24 month commitment"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File an FCC complaint",
+      "path": "online",
+      "url": "https://www.fcc.gov/consumers/guides/filing-informal-complaint",
+      "note": "The FCC takes informal complaints about TV service at no charge and asks customers to try the provider first. A provider must answer a complaint served by the FCC in writing within 30 days.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Try to resolve it with DirecTV first"
+        },
+        {
+          "label": "Web",
+          "value": "fcc.gov/complaints"
+        },
+        {
+          "label": "Fee",
+          "value": "None"
+        },
+        {
+          "label": "Response time",
+          "value": "30 days"
+        }
+      ],
+      "sources": [
+        "s9"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "The DirecTV pages opened do not say whether an automated system or an agent answers calls and chats first.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Subscription TV Service 2026: Satellite",
+      "value": 71,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Subscription TV Service 2026: Streaming",
+      "value": 72,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "DIRECTV Customer Service - Phone Support & Chat",
+      "url": "https://www.directv.com/customer-service",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How to Cancel DIRECTV, Pause Service, or Get a Better Deal",
+      "url": "https://www.directv.com/customer/cancel-help",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Move your DIRECTV service to a new address",
+      "url": "https://www.directv.com/support/article/000093538",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Reconnect your DIRECTV service",
+      "url": "https://www.directv.com/support/article/000098196",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "DIRECTV Accessibility",
+      "url": "https://www.directv.com/corporate/accessibility/",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "DIRECTV Community Forums",
+      "url": "https://forums.directv.com",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Understand your DIRECTV programming commitment",
+      "url": "https://www.directv.com/support/article/000066856",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Return or recycle your DIRECTV equipment",
+      "url": "https://www.directv.com/support/article/000093574",
+      "publisher": "DIRECTV",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Filing an Informal Complaint",
+      "url": "https://www.fcc.gov/consumers/guides/filing-informal-complaint",
+      "publisher": "Federal Communications Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "ACSI Subscription TV Service 2026",
+      "url": "https://theacsi.com/industries/ai-and-digital-entertainment/subscription-tv-service/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

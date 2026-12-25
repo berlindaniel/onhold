@@ -1,0 +1,388 @@
+{
+  "slug": "microsoft",
+  "runAt": "2026-12-24T22:04:20.757Z",
+  "pages": [
+    {
+      "url": "https://support.microsoft.com/en-us/support/",
+      "finalUrl": "https://support.microsoft.com/en-us/support/",
+      "fetchedAt": "2026-12-24T22:04:16.065Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Microsoft customer support | Microsoft Support",
+      "contentHash": "2e62130a3caf3877",
+      "phones": [
+        {
+          "number": "+12128240758",
+          "display": "212-824-0758",
+          "via": "text",
+          "context": "ola +351 214 245 152 Toll Free Botswana +27 860 225 567 Toll Cameroon +1 212 824 0758 Toll Egypt (مصر) +20 2 3539 3333 Toll Ghana +27 860 225 567 Toll Côte"
+        },
+        {
+          "number": "+18778672337",
+          "display": "877-867-2337",
+          "via": "text",
+          "context": "ica +27 +27 (0)860 225 567 (0)800 167 344 Toll Toll Free Senegal +221 877 867 2337 Toll Free Sierra Leone +1 312 843 5151 Toll Tanzania +27 86 0225567 T"
+        },
+        {
+          "number": "+13128435151",
+          "display": "312-843-5151",
+          "via": "text",
+          "context": "7 344 Toll Toll Free Senegal +221 877 867 2337 Toll Free Sierra Leone +1 312 843 5151 Toll Tanzania +27 86 0225567 Toll Tunisia ( تونس/Tunisia) +27 86 02 2"
+        },
+        {
+          "number": "+18778573235",
+          "display": "877-857-3235",
+          "via": "text",
+          "context": "Country/Region Country/Region code Phone number Toll Bangladesh +880 877 857 3235 Toll Brunei (بروني) +673 8014475 Toll Free Cambodia (កម្ពុជា) +60 3 9"
+        },
+        {
+          "number": "+16738014475",
+          "display": "673-801-4475",
+          "via": "text",
+          "context": "e Phone number Toll Bangladesh +880 877 857 3235 Toll Brunei (بروني) +673 8014475 Toll Free Cambodia (កម្ពុជា) +60 3 9212 1942 Toll China (中国) +86 +86"
+        },
+        {
+          "number": "+14008203800",
+          "display": "400-820-3800",
+          "via": "text",
+          "context": "Toll Free Cambodia (កម្ពុជា) +60 3 9212 1942 Toll China (中国) +86 +86 400 820 3800 800 820 3800 Toll Free Hong Kong Special Administrative Region (香港特別行"
+        },
+        {
+          "number": "+18008203800",
+          "display": "800-820-3800",
+          "via": "text",
+          "context": "mbodia (កម្ពុជា) +60 3 9212 1942 Toll China (中国) +86 +86 400 820 3800 800 820 3800 Toll Free Hong Kong Special Administrative Region (香港特別行政區) +852 3002"
+        },
+        {
+          "number": "+14952131742",
+          "display": "495-213-1742",
+          "via": "text",
+          "context": "zakhstan (Казахстан) (In-country/region restrictions may apply) +7 +7 (495) 213 1742 8800 080 1000 Toll Toll Free Kyrgyzstan +996 749 992 28623 Toll Laos"
+        },
+        {
+          "number": "+18778604890",
+          "display": "877-860-4890",
+          "via": "text",
+          "context": "ເທດລາວ) +65 3157 6322 Toll Macao Special Administrative Region 1 +852 877 860 4890 3002 3256 Toll Toll Malaysia +60 3 9212 1942 Toll Free Myanmar +65 31"
+        },
+        {
+          "number": "+13128435155",
+          "display": "312-843-5155",
+          "via": "text",
+          "context": "8-000 Toll Free Thailand ( ไทย ) +66 1800012705 Toll Free Timor-Leste +1 312 843 5155 Toll Vietnam (Việt Nam) +84 1800400470 Toll Free Australia / Pacific"
+        },
+        {
+          "number": "+18006427676",
+          "display": "800-642-7676",
+          "via": "text",
+          "context": "number Toll Australia +61 +61 1800624449 1800197960 Toll Free Guam +1 +1 800 642 7676 305 418 9136 Toll Free Toll New Zealand +64 0800 800 004 Toll Free Eu"
+        },
+        {
+          "number": "+13054189136",
+          "display": "305-418-9136",
+          "via": "text",
+          "context": "ralia +61 +61 1800624449 1800197960 Toll Free Guam +1 +1 800 642 7676 305 418 9136 Toll Free Toll New Zealand +64 0800 800 004 Toll Free Europe Country/"
+        },
+        {
+          "number": "+13128435144",
+          "display": "312-843-5144",
+          "via": "text",
+          "context": "de Phone number Toll Albania (Shqipëria) +33 170 480 541 Toll Andorra +1 312 843 5144 Toll Armenia (In-country/region restrictions may apply) +7 495 213 17"
+        },
+        {
+          "number": "+14952131740",
+          "display": "495-213-1740",
+          "via": "text",
+          "context": "2 843 5144 Toll Armenia (In-country/region restrictions may apply) +7 495 213 1740 Toll Aruba +1 305 418 9136 Toll Austria (Österreich) +43 +43 0 8000 1"
+        },
+        {
+          "number": "+14952131741",
+          "display": "495-213-1741",
+          "via": "text",
+          "context": "Azerbaijan (Azərbaycan) (In-country/region restrictions may apply) +7 495 213 1741 Toll Belgium (België / Belgique) +32 (0)80058121 Toll Free Bosnia and"
+        },
+        {
+          "number": "+13726868868",
+          "display": "372-686-8868",
+          "via": "text",
+          "context": "k) +45 +45 82 333 100 80 404 952 Toll Toll Free Estonia (Eesti) +372 +372 686 8868 8001 1107 Toll Toll Free Finland (Suomi) +358 +358 (0)9 8171 0400 (0)"
+        },
+        {
+          "number": "+12128240768",
+          "display": "212-824-0768",
+          "via": "text",
+          "context": "90 90 (0)8 05 98 00 79 Toll Toll Free Georgia +995 +1 (0)32 297 0124 212 824 0768 Toll Germany (Deutschland) +49 +49 (0)800 808 8014 (0)800 808 8015 To"
+        },
+        {
+          "number": "+18008088014",
+          "display": "800-808-8014",
+          "via": "text",
+          "context": "+1 (0)32 297 0124 212 824 0768 Toll Germany (Deutschland) +49 +49 (0)800 808 8014 (0)800 808 8015 Toll Free Greece (Ελλάδα) +30 +30 800 331 54116 211 1"
+        },
+        {
+          "number": "+18008088015",
+          "display": "800-808-8015",
+          "via": "text",
+          "context": "24 212 824 0768 Toll Germany (Deutschland) +49 +49 (0)800 808 8014 (0)800 808 8015 Toll Free Greece (Ελλάδα) +30 +30 800 331 54116 211 18 13 880 Toll Fr"
+        },
+        {
+          "number": "+13128435152",
+          "display": "312-843-5152",
+          "via": "text",
+          "context": "(Ελλάδα) +30 +30 800 331 54116 211 18 13 880 Toll Free Toll Greenland +1 312 843 5152 Toll Hungary (Magyarország) +36 +36 1 267 4636 80 204 999 Toll Toll F"
+        },
+        {
+          "number": "+13548008109",
+          "display": "354-800-8109",
+          "via": "text",
+          "context": "(Magyarország) +36 +36 1 267 4636 80 204 999 Toll Toll Free Iceland +354 800 8109 Toll Free Ireland +353 +353 1800 832 352 1525 1812 Toll Free Toll Ita"
+        },
+        {
+          "number": "+18323521525",
+          "display": "832-352-1525",
+          "via": "text",
+          "context": "Toll Toll Free Iceland +354 800 8109 Toll Free Ireland +353 +353 1800 832 352 1525 1812 Toll Free Toll Italy (Italia) +39 +39 02 38 59 14 44 800089761 T"
+        },
+        {
+          "number": "+13128435149",
+          "display": "312-843-5149",
+          "via": "text",
+          "context": ") +39 +39 02 38 59 14 44 800089761 Toll Toll Free Jan Mayen (Latvija) +1 312 843 5149 Toll Latvia (Latvija) +371 678 52 152 Toll Lithuania (Lietuva) +370 5"
+        },
+        {
+          "number": "+18776635075",
+          "display": "877-663-5075",
+          "via": "text",
+          "context": "Republic of North Macedonia (Република Македонија) +389 +1 2 3090890 877 663 5075 Toll Toll Malta +356 8006 22 31 Toll Free Moldova +40 (0)21 204 70 40"
+        },
+        {
+          "number": "+18003311412",
+          "display": "800-331-1412",
+          "via": "text",
+          "context": "02 23 500 500 Toll Free Toll Poland (Polska) +48 +48 801 802 000 (00) 800 331 1412 Toll Free Toll Free Portugal +351 +351 800 20 91 75 213 164 094 Toll"
+        },
+        {
+          "number": "+13128435154",
+          "display": "312-843-5154",
+          "via": "text",
+          "context": "mânia) +40 +40 0800 801 046 (0)21 204 70 40 Toll Free Toll San Marino +1 312 843 5154 Toll Serbia (Srbija) +381 +381 800 190 095 (0)11 330 55 00 Toll Free"
+        },
+        {
+          "number": "+18588680800",
+          "display": "858-868-0800",
+          "via": "text",
+          "context": "5 99 00 00 Toll Free Toll Switzerland (Schweiz / Suisse) +41 +41 0848 858 868 0800 662 006 Toll Toll Free Türkiye (Türkiye) +90 0850 390 2777 Toll Ukrai"
+        },
+        {
+          "number": "+13448006006",
+          "display": "344-800-6006",
+          "via": "text",
+          "context": "4 194 800 503 405 Toll Free United Kingdom +44 +44 (0)800 026 0329 (0)344 800 6006 Toll Free North America / Central America / Caribbean Country/Region"
+        },
+        {
+          "number": "+12124976305",
+          "display": "212-497-6305",
+          "via": "text",
+          "context": "arbados +1 +1 800 642 7676 305 418 9136 Toll Free Toll Belize +1 +501 212 497 6305 877 860 4891 Toll Toll Free Bermuda +1 +1 800 642 7676 305 418 9136 T"
+        },
+        {
+          "number": "+18778604891",
+          "display": "877-860-4891",
+          "via": "text",
+          "context": "800 642 7676 305 418 9136 Toll Free Toll Belize +1 +501 212 497 6305 877 860 4891 Toll Toll Free Bermuda +1 +1 800 642 7676 305 418 9136 Toll Free Toll"
+        },
+        {
+          "number": "+18008659408",
+          "display": "800-865-9408",
+          "via": "text",
+          "context": "rgin Island) +1 +1 800 642 7676 305 418 9136 Toll Free Toll Canada +1 +1 800 865 9408 855 270 0615 Toll Free Cayman Islands +1 +1 800 642 7676 305 418 9136"
+        },
+        {
+          "number": "+18552700615",
+          "display": "855-270-0615",
+          "via": "text",
+          "context": "+1 800 642 7676 305 418 9136 Toll Free Toll Canada +1 +1 800 865 9408 855 270 0615 Toll Free Cayman Islands +1 +1 800 642 7676 305 418 9136 Toll Free To"
+        },
+        {
+          "number": "+18005425320",
+          "display": "800-542-5320",
+          "via": "text",
+          "context": "42 7676 305 418 9136 Toll Free Toll Costa Rica +506 +506 800 016 1034 800 542 5320 Toll Free Curaçao +1 305 418 9136 Toll Dominica +1 +1 800 642 7676 30"
+        },
+        {
+          "number": "+13054189143",
+          "display": "305-418-9143",
+          "via": "text",
+          "context": "20 Toll Free Curaçao +1 305 418 9136 Toll Dominica +1 +1 800 642 7676 305 418 9143 Toll Free Toll Dominican Republic (República Dominicana) +1 +1 800 64"
+        },
+        {
+          "number": "+18003000069",
+          "display": "800-300-0069",
+          "via": "text",
+          "context": "18 9136 Toll Free Toll Guadeloupe +1 305 418 9143 Toll Guatemala +502 +1 800 300 0069 305 418 9143 Toll Free Toll Haiti +1 305 418 9136 Toll Honduras +504"
+        },
+        {
+          "number": "+15547772929",
+          "display": "554-777-2929",
+          "via": "text",
+          "context": "6 Toll Free Toll Martinique +596 805 51 0105 Toll Free Mexico +52 +52 554 777 2929 800 123 3353 Toll Toll Free Montserrat +1 +1 800 642 7676 305 418 913"
+        },
+        {
+          "number": "+18008500422",
+          "display": "800-850-0422",
+          "via": "text",
+          "context": "72 (0)9 76 25 400 1 809 453 214 Toll Toll Free Jordan ( الأردن ) +966 800 850 0422 Toll Kuwait ( الكويت ) +965 22219876 Toll Lebanon ( لبنان ) +961 01 9"
+        },
+        {
+          "number": "+18002229467",
+          "display": "800-222-9467",
+          "via": "text",
+          "context": "ntry/Region code Phone number Toll Argentina +54 +54 11 6076 0010 (0) 800 222 9467 Toll Toll Free Bolivia +591 +1 800 100 714 305 418 9143 Toll Free Tol"
+        },
+        {
+          "number": "+18005420049",
+          "display": "800-542-0049",
+          "via": "text",
+          "context": "a +1 305 418 9136 Toll Guyana +1 305 418 9136 Toll Paraguay +595 +595 800 542 0049 217289207 Toll Free Toll Peru (Perú) +51 +1 1 7097831 305 418 9143 To"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://support.microsoft.com/en-us/accounts-billing/manage/get-an-exchange-or-refund-on-devices-bought-from-microsoft",
+      "finalUrl": "https://support.microsoft.com/en-us/accounts-billing/manage/get-an-exchange-or-refund-on-devices-bought-from-microsoft",
+      "fetchedAt": "2026-12-24T22:04:17.671Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Get an exchange or refund on devices bought from Microsoft | Microsoft Support",
+      "contentHash": "0e695343d131ab27",
+      "phones": [
+        {
+          "number": "+18006427676",
+          "display": "800-642-7676",
+          "via": "text",
+          "context": "are not yet available for your order, call Microsoft Sales Support at 1-800-642-7676 to initiate the return. Ship your return Pack items securely in origi"
+        }
+      ],
+      "hoursMentions": [
+        "Call Microsoft Sales Support at 1-800-642-7676 (Monday–Friday, 6 AM–6 PM PT)"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Cancel a Microsoft Store gift card",
+          "url": "https://support.microsoft.com/en-us/accounts-billing/how-to-cancel-a-microsoft-store-gift-card"
+        },
+        {
+          "task": "refund",
+          "label": "Refunds and exchanges",
+          "url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/get-a-refund-for-apps-and-games-purchased-from-microsoft-store"
+        },
+        {
+          "task": "refund",
+          "label": "Refund or cancel a subscription",
+          "url": "https://support.microsoft.com/account-billing/67dca30b-b323-44d5-acc2-e02f9902c472"
+        },
+        {
+          "task": "cancel",
+          "label": "Cancel an order",
+          "url": "https://support.microsoft.com/en-us/accounts-billing/cancel-an-order-or-pre-order-from-microsoft-store"
+        },
+        {
+          "task": "refund",
+          "label": "Status of a return and refund",
+          "url": "https://support.microsoft.com/en-us/accounts-billing/check-the-status-of-your-microsoft-store-return-or-refund"
+        },
+        {
+          "task": "refund",
+          "label": "Can't get a refund on apps and games",
+          "url": "https://support.microsoft.com/en-us/accounts-billing/can-t-get-a-refund-on-apps-and-games-from-microsoft-store"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.microsoft.com/en-us/accessibility/disability-answer-desk",
+      "finalUrl": "https://www.microsoft.com/en-us/accessibility/disability-answer-desk",
+      "fetchedAt": "2026-12-24T22:04:19.249Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Disability Answer Desk Support | Microsoft Accessibility",
+      "contentHash": "7573509e39c2001c",
+      "phones": [
+        {
+          "number": "+18009365900",
+          "display": "800-936-5900",
+          "via": "tel-link",
+          "context": "Call 1-800-936-5900"
+        },
+        {
+          "number": "+15034271234",
+          "display": "503-427-1234",
+          "via": "tel-link",
+          "context": "Videophone 1-503-427-1234"
+        }
+      ],
+      "hoursMentions": [
+        "Support for blind and low-vision users is available through a live video call Monday to Friday from 5 AM to 9 PM, and Saturday and Sunday from 6 AM to 5 PM (PST).",
+        "Chat with an expert Monday to Friday, 5 AM to 9 PM, and Saturday and Sunday, 6 AM to 5 PM (PST).",
+        "Available Monday to Friday from 5 AM to 9 PM, and Saturday and Sunday from 6 AM to 5 PM (PST).",
+        "We offer American Sign Language (ASL) support by videophone from Monday to Friday, 8:30 AM to 5 PM (PST).",
+        "Chat with an expert Monday to Friday, 2 PM to 5:30 AM, and Saturday and Sunday, 2 PM to 3 AM (PST).",
+        "Get 24/7 answers and access to resources for general issues with Xbox consoles, games, accounts, and more.",
+        "Get 24/7 answers to your Surface accessibility support questions."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "LivePerson",
+          "evidence": "<link rel=\"dns-prefetch\" href=\"https://lpcdn.lpsnmedia.net\"/> <link rel=\"preconnect\" href=\"https:/"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

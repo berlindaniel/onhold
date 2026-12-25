@@ -1,0 +1,50 @@
+{
+  "slug": "lowes",
+  "runAt": "2026-12-24T22:03:11.546Z",
+  "pages": [
+    {
+      "url": "https://corporate.lowes.com/contact-us",
+      "finalUrl": "https://corporate.lowes.com/contact-us",
+      "fetchedAt": "2026-12-24T22:03:09.170Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Lowe’s Corporate",
+      "contentHash": "8d063664b1055b80",
+      "phones": [
+        {
+          "number": "+18004456937",
+          "display": "800-445-6937",
+          "via": "tel-link",
+          "context": "For customer service inquiries, please Click Here or call 1-800-44LOWES (1-800-445-6937)"
+        },
+        {
+          "number": "+18444756937",
+          "display": "844-475-6937",
+          "via": "tel-link",
+          "context": "For job application questions or assistance, please call: 1-844-HR-Lowes (1-844-475-6937)"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/lowes",
+        "instagram.com/loweshomeimprovement",
+        "x.com/Lowes"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

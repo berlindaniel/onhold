@@ -1,0 +1,162 @@
+{
+  "slug": "citi",
+  "runAt": "2026-12-24T21:58:48.593Z",
+  "pages": [
+    {
+      "url": "https://online.citi.com/US/nga/contactus",
+      "finalUrl": "https://online.citi.com/US/nga/contactus",
+      "fetchedAt": "2026-12-24T21:58:34.369Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Contact us Citibank- Citi.com",
+      "contentHash": "d9fffb94cac853cb",
+      "phones": [
+        {
+          "number": "+18009505114",
+          "display": "800-950-5114",
+          "via": "text",
+          "context": "ds Banking Investments Lending Call Us General Support for Citi Cards 1-800-950-5114 Servicio al cliente español 1-800-947-9100 General Support & Servicin"
+        },
+        {
+          "number": "+18009479100",
+          "display": "800-947-9100",
+          "via": "text",
+          "context": "ral Support for Citi Cards 1-800-950-5114 Servicio al cliente español 1-800-947-9100 General Support & Servicing for Costco Anywhere Visa® 1-855-378-6467"
+        },
+        {
+          "number": "+18553786467",
+          "display": "855-378-6467",
+          "via": "text",
+          "context": "1-800-947-9100 General Support & Servicing for Costco Anywhere Visa® 1-855-378-6467 General Support & Servicing for Costco Anywhere Visa® Business Card 1"
+        },
+        {
+          "number": "+18553786468",
+          "display": "855-378-6468",
+          "via": "text",
+          "context": "7 General Support & Servicing for Costco Anywhere Visa® Business Card 1-855-378-6468 Collections Servicing Costco 1-855-805-5486 Collections Servicing Car"
+        },
+        {
+          "number": "+18558055486",
+          "display": "855-805-5486",
+          "via": "text",
+          "context": "where Visa® Business Card 1-855-378-6468 Collections Servicing Costco 1-855-805-5486 Collections Servicing Cards 1-800-388-2200 TTY For TTY: We accept 711"
+        },
+        {
+          "number": "+18003882200",
+          "display": "800-388-2200",
+          "via": "text",
+          "context": "llections Servicing Costco 1-855-805-5486 Collections Servicing Cards 1-800-388-2200 TTY For TTY: We accept 711 or other Relay Service Para TTY: Aceptamos"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/citibank",
+        "x.com/Citibank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://online.citi.com/US/nga/security-center",
+      "finalUrl": "https://online.citi.com/US/nga/security-center",
+      "fetchedAt": "2026-12-24T21:58:40.825Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Security Center",
+      "contentHash": "341aaa5dbd3c5afb",
+      "phones": [
+        {
+          "number": "+18009505114",
+          "display": "800-950-5114",
+          "via": "text",
+          "context": "ant Communicate & Stay Informed Contact Us Credit Cards Credit Cards: 1.800.950.5114 For TTY: We accept 711 or other Relay Service Debit Cards ATM/Debit"
+        },
+        {
+          "number": "+18882484226",
+          "display": "888-248-4226",
+          "via": "text",
+          "context": "Y: We accept 711 or other Relay Service Debit Cards ATM/Debit Cards: 1.888.248.4226 For TTY: We accept 711 or other Relay Service Suspicious emails or p"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "spoof@citi.com"
+      ],
+      "socials": [
+        "facebook.com/citibank",
+        "x.com/Citibank"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.cardbenefits.citi.com/en/Products/Fraud-Early-Warning",
+      "finalUrl": "https://www.cardbenefits.citi.com/en/Products/Fraud-Early-Warning",
+      "fetchedAt": "2026-12-24T21:58:47.201Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Citi® Card Benefits - Fraud Early Warning",
+      "contentHash": "6f445e4a5945bb30",
+      "phones": [
+        {
+          "number": "+18009505114",
+          "display": "800-950-5114",
+          "via": "text",
+          "context": "ment Card Page. If you prefer, you can reach Citi Customer Service at 1-800-950-5114 (TTY: We accept 711 or other Relay Service). Resources Customer Servi"
+        },
+        {
+          "number": "+16053352222",
+          "display": "605-335-2222",
+          "via": "text",
+          "context": "ce 1-800-950-5114 Outside of the United States, Call Citi collect at: 605-335-2222 (TTY: We accept 711 or other Relay Service) 24 hours a day, 7 days a"
+        }
+      ],
+      "hoursMentions": [
+        "24 hours a day, 7 days a week"
+      ],
+      "emails": [
+        "citicards@info3.citibank.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

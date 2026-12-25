@@ -1,18 +1,50 @@
 {
   "slug": "bank-of-america",
-  "runAt": "2026-12-23T05:49:56.575Z",
+  "runAt": "2026-12-24T22:02:50.036Z",
   "pages": [
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/",
-      "fetchedAt": "2026-12-23T05:49:50.447Z",
+      "fetchedAt": "2026-12-24T22:02:42.661Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Bank of America Customer Service & Contact Numbers",
-      "contentHash": "fb63aedbdd0a97d8",
+      "contentHash": "4970bb8de999a9a5",
       "phones": [],
-      "hoursMentions": [],
+      "hoursMentions": [
+        "Mon-Fri, 8 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/BankofAmerica",
+        "instagram.com/bankofamerica",
+        "x.com/@BofA_Help"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Dispute an ATM/Debit Card Transaction",
+          "url": "https://secure.bankofamerica.com/login/sign-in/signOnV2Screen.go?requestFrom=search&reason=disputeatmcheckcard"
+        },
+        {
+          "task": "dispute",
+          "label": "Dispute a Credit Card Transaction",
+          "url": "https://secure.bankofamerica.com/login/sign-in/signOnV2Screen.go?reason=hsdisputcard"
+        },
+        {
+          "task": "cancel",
+          "label": "Manage/Cancel Funds Transfers",
+          "url": "https://secure.bankofamerica.com/login/sign-in/signOnV2Screen.go?reason=transferfunds"
+        },
+        {
+          "task": "cancel",
+          "label": "Manage/Cancel Recurring Bill Pay",
+          "url": "https://secure.bankofamerica.com/login/sign-in/signOnV2Screen.go?reason=billpay"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -27,12 +59,12 @@
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/checking-savings/",
-      "fetchedAt": "2026-12-23T05:49:50.561Z",
+      "fetchedAt": "2026-12-24T22:02:44.089Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Bank of America Checking & Savings Customer Service & Contact Numbers",
-      "contentHash": "b139bcee0402d9f9",
+      "contentHash": "f0e74a2037bca3f0",
       "phones": [
         {
           "number": "+18004321000",
@@ -54,9 +86,19 @@
         }
       ],
       "hoursMentions": [
-        "ETSat–Sun 8 a.m.-8 p.m.",
-        "ETSpanish800.688.6086Mon–Fri 8 a.m.-11 p.m."
+        "Mon–Fri 8 a.m.-11 p.m.",
+        "Sat–Sun 8 a.m.-8 p.m.",
+        "Mon-Fri, 8 a.m."
       ],
+      "emails": [],
+      "socials": [
+        "facebook.com/BankofAmerica",
+        "instagram.com/bankofamerica",
+        "x.com/@BofA_Help"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -71,12 +113,12 @@
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/credit-card/",
-      "fetchedAt": "2026-12-23T05:49:52.059Z",
+      "fetchedAt": "2026-12-24T22:02:45.571Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Bank of America Credit Card Customer Service & Contact Numbers",
-      "contentHash": "e019842ea7ea542f",
+      "contentHash": "05cae1e25be45f05",
       "phones": [
         {
           "number": "+18007329194",
@@ -106,12 +148,28 @@
           "number": "+18004348313",
           "display": "800-434-8313",
           "via": "text",
-          "context": "ine Banking todayBy phoneTo redeem your rewards points by phone, call 800.434.8313 and select option 2 (Mon-Fri 9 a.m.-9 p.m. ET). How can I learn about"
+          "context": "e Banking today By phone To redeem your rewards points by phone, call 800.434.8313 and select option 2 (Mon-Fri 9 a.m.-9 p.m. ET). How can I learn about"
         }
       ],
       "hoursMentions": [
-        "Enroll in Online Banking todayBy phoneTo redeem your rewards points by phone, call 800.434.8313 and select option 2 (Mon-Fri 9 a.m.-9 p.m."
+        "To redeem your rewards points by phone, call 800.434.8313 and select option 2 (Mon-Fri 9 a.m.-9 p.m.",
+        "Mon-Fri, 8 a.m."
       ],
+      "emails": [],
+      "socials": [
+        "facebook.com/BankofAmerica",
+        "instagram.com/bankofamerica",
+        "x.com/@BofA_Help"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Show me how to dispute a transaction in Mobile Banking",
+          "url": "https://promo.bankofamerica.com/digital_banking_demo/"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -126,12 +184,12 @@
     {
       "url": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
       "finalUrl": "https://www.bankofamerica.com/customer-service/contact-us/privacy-security/",
-      "fetchedAt": "2026-12-23T05:49:53.611Z",
+      "fetchedAt": "2026-12-24T22:02:47.070Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Bank of America Privacy & Security Customer Service & Contact Numbers",
-      "contentHash": "ca6ab79d061d31bf",
+      "contentHash": "d692b0a36b515cd8",
       "phones": [
         {
           "number": "+18004321000",
@@ -189,12 +247,16 @@
         }
       ],
       "hoursMentions": [
-        "(local time)Home equity accounts800.934.5626Mon–Fri 7 a.m.-7 p.m.",
-        "(local time)Online Banking800.432.1000All other800.432.10001.315.724.4022 (international collect; cell phone roaming charges may apply)Mon–Fri 7 a.m.-10 p.m.",
-        "(local time)Sat–Sun 8 a.m.-5 p.m.",
-        "(local time)Spanish800.688.6086Mon–Fri 7 a.m.-10 p.m.",
-        "(local time)Sat–Sun 8 a.m.-8 p.m."
+        "Mon–Fri 7 a.m.-7 p.m.",
+        "Mon–Fri 7 a.m.-10 p.m.",
+        "Sat–Sun 8 a.m.-5 p.m.",
+        "Sat–Sun 8 a.m.-8 p.m."
       ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -209,12 +271,12 @@
     {
       "url": "https://www.bankofamerica.com/accessible-banking/contact-us/",
       "finalUrl": "https://www.bankofamerica.com/accessible-banking/contact-us/",
-      "fetchedAt": "2026-12-23T05:49:55.055Z",
+      "fetchedAt": "2026-12-24T22:02:48.655Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Accessible Banking Services – Contact Bank of America",
-      "contentHash": "625f7834f8424752",
+      "contentHash": "77ded8ee6cab9cb9",
       "phones": [
         {
           "number": "+18004321000",
@@ -295,7 +357,14 @@
           "context": "Contact your Private Bank client team or Client Banking Services at phone number for Bank of America Private Bank 800‑878‑7878"
         }
       ],
-      "hoursMentions": [],
+      "hoursMentions": [
+        "Mon-Fri 8 a.m."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,

@@ -1,0 +1,471 @@
+{
+  "slug": "optimum",
+  "name": "Optimum Communications",
+  "shortName": "Optimum",
+  "industry": "telecom",
+  "domain": "optimum.com",
+  "hq": "Long Island City, NY",
+  "seeds": [
+    "https://www.optimum.com/contact-us",
+    "https://www.optimum.net/support/contact-us",
+    "https://www.optimum.com/accessibility",
+    "https://www.optimum.com/mobile/contact",
+    "https://www.optimum.com/moving"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Optimum, called Altice USA until November 2025, points customers to 24/7 live chat first. Its support site also lists local phone numbers for parts of NY, NJ, PA, CT and NC. It filed for Chapter 11 in December 2026 and says customers will see no disruption.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18777942724",
+      "display": "877-794-2724",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Internet",
+        "TV",
+        "Home phone",
+        "Billing",
+        "Technical support",
+        "Cancellations"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Optimum says live chat lets customers skip its phone menus. Its support site lists billing calls 8 a.m. to 8 p.m. daily and technical support 24/7.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "technical-support",
+      "label": "Technical support (areas with no local number)",
+      "number": "+18776949474",
+      "display": "877-694-9474",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Technical support",
+        "New service"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s1"
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Optimum Mobile support",
+      "number": "+18662007186",
+      "display": "866-200-7186",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Optimum Mobile service",
+        "Optimum Mobile technical support"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "22:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "id": "closed-captioning",
+      "label": "Closed captioning",
+      "number": "+18884200777",
+      "display": "888-420-0777",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Closed captioning problems"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.optimum.net/support/contact-us",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Optimum says customers can start a live chat with a support agent 24/7 on the web or in the My Optimum app, which needs an Optimum ID. Optimum Mobile has its own 24/7 chat at optimum.com/mobile/contact.",
+    "shortcut": null,
+    "sources": [
+      "s3",
+      "s2",
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Optimum Stores",
+      "value": null,
+      "url": "https://www.optimum.com/locations/",
+      "staffedByPeople": true,
+      "note": "Stores take equipment returns and swaps, bill payments, account questions and device trade-ins.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "My Optimum app",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Shows and pays the bill, checks network status and opens live chat. It does not show Optimum Mobile bills.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "OptimumHelp",
+      "value": "@OptimumHelp",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed on the support site without saying which network it is on.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Optimum Phone works with teletype devices and the Telecommunications Relay Service.",
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Notices of dispute",
+      "value": "Optimum Shared Services, 1111 Stewart Ave, Bethpage, NY 11714, Attn: Customer Disputes",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "The residential terms ask for certified mail.",
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "mixed",
+      "url": "https://www.optimum.net/support/contact-us",
+      "note": "Optimum's offer terms say to cancel at 877-794-2724 or in the account at optimum.net; some offers print 877-694-9474 or 833-549-3591. Cancellation takes effect at the end of the current billing period, with exceptions printed for CT, NJ and WV, and partly used periods are not refunded. An early termination fee can apply during a promotional term.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "877-794-2724"
+        },
+        {
+          "label": "Web",
+          "value": "Account at optimum.net"
+        },
+        {
+          "label": "Condition: end date",
+          "value": "End of the current billing period"
+        },
+        {
+          "label": "Condition: state exceptions",
+          "value": "CT and NJ and WV"
+        },
+        {
+          "label": "Fee",
+          "value": "Early termination fee possible during a promotional term"
+        },
+        {
+          "label": "Equipment return",
+          "value": "Optimum store or by mail"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s4"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Dispute a charge",
+      "path": "contact",
+      "url": "https://www.optimum.com/terms-of-service/residential",
+      "note": "The residential terms ask customers to notify Optimum in writing within 30 days of receiving the bill, with enough documentation to investigate, and to keep paying the undisputed charges.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "30 days from receipt of the bill"
+        },
+        {
+          "label": "Method",
+          "value": "In writing with supporting documents"
+        },
+        {
+          "label": "Condition",
+          "value": "Undisputed charges stay due"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Move or change service",
+      "path": "mixed",
+      "url": "https://www.optimum.com/moving",
+      "note": "Most plan changes can be made in the online account, or with an agent in live chat. Moves start on the moving page. If the new address is not served, equipment goes back to a store with photo ID and account number, or by mail.",
+      "specs": [
+        {
+          "label": "Web: plan change",
+          "value": "Optimum account online"
+        },
+        {
+          "label": "Web: move",
+          "value": "optimum.com/moving"
+        },
+        {
+          "label": "Chat",
+          "value": "Live agent 24/7"
+        },
+        {
+          "label": "Equipment return",
+          "value": "Store with photo ID or by mail"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send a Notice of Dispute",
+      "path": "contact",
+      "url": "https://www.optimum.com/terms-of-service/residential",
+      "note": "The residential terms ask for a Notice of Dispute by certified mail to Optimum Shared Services, 1111 Stewart Ave, Bethpage, NY 11714, Attn: Customer Disputes. A provider must answer a complaint served by the FCC within 30 days.",
+      "specs": [
+        {
+          "label": "Mail",
+          "value": "Customer Disputes 1111 Stewart Ave Bethpage NY 11714"
+        },
+        {
+          "label": "Method",
+          "value": "Certified mail"
+        },
+        {
+          "label": "Escalation",
+          "value": "FCC informal complaint"
+        },
+        {
+          "label": "Response time: FCC complaint",
+          "value": "30 days"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s8"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Optimum has an AI agent named AVA that it describes as a partner for its service representatives. The pages opened do not say whether AVA answers chats first.",
+    "statements": [
+      {
+        "date": "2025-05-06",
+        "text": "Optimum and Google Cloud announced a multi-year agreement to use generative AI across web, app, call centers and kiosks. They said tools built with Optimum's AI agent AVA were already handling more than 50 percent of customer inquiries.",
+        "sources": [
+          "s9"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026",
+      "value": 64,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (fiber) 2026",
+      "value": 74,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Subscription TV Service 2026",
+      "value": 64,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s11"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.optimum.com/contact-us",
+      "publisher": "Optimum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Contact Optimum, Find a Store Location",
+      "url": "https://www.optimum.net/support/contact-us",
+      "publisher": "Optimum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "How to contact Optimum based on what you need",
+      "url": "https://www.optimum.com/articles/communities/how-to-contact-optimum",
+      "publisher": "Optimum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Residential General Terms and Conditions of Service",
+      "url": "https://www.optimum.com/terms-of-service/residential",
+      "publisher": "Optimum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Contacting Optimum Mobile",
+      "url": "https://www.optimum.com/mobile/contact",
+      "publisher": "Optimum Mobile",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Optimum Accessibility Services & Support",
+      "url": "https://www.optimum.com/accessibility",
+      "publisher": "Optimum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Move with Optimum: Transfer or Start Fresh",
+      "url": "https://www.optimum.com/moving",
+      "publisher": "Optimum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Filing an Informal Complaint",
+      "url": "https://www.fcc.gov/consumers/guides/filing-informal-complaint",
+      "publisher": "Federal Communications Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Optimum and Google Cloud Collaborate to Transform Optimum's Customer Experience with AI Innovation",
+      "url": "https://www.nasdaq.com/press-release/optimum-and-google-cloud-collaborate-transform-optimums-customer-experience-ai",
+      "publisher": "Optimum and Google Cloud (press release on Nasdaq)",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "ACSI Subscription TV Service 2026",
+      "url": "https://theacsi.com/industries/ai-and-digital-entertainment/subscription-tv-service/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,476 @@
+{
+  "slug": "samsung",
+  "name": "Samsung",
+  "shortName": "Samsung",
+  "industry": "retail-tech",
+  "domain": "samsung.com",
+  "hq": "Englewood Cliffs, NJ (moving to Plano, TX)",
+  "seeds": [
+    "https://www.samsung.com/us/support/contact/",
+    "https://www.samsung.com/us/support/samsung-care-plus/faqs/",
+    "https://www.samsung.com/us/support/chat/",
+    "https://order-help.us.samsung.com/page/chat"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Samsung publishes one US support number, 1-800-SAMSUNG, with daily hours, and offers chat, text and WhatsApp. Chat starts with an AI assistant that can connect to a live agent. Orders placed on Samsung.com have their own Order Support chat, and repairs are booked online for walk-in, mail-in or home service.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "samsung-support",
+      "label": "Samsung support",
+      "number": "+18007267864",
+      "display": "800-726-7864",
+      "vanity": "1-800-SAMSUNG",
+      "primary": true,
+      "handles": [
+        "Product support",
+        "Repairs",
+        "Warranty service"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Samsung said in July 2024 that an automated phone system asks why the customer is calling, uses AI to identify the product and issue, and passes that to the agent. It can also move the call to text messages.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "care-plus-cancel",
+      "label": "Samsung Care+ cancellation",
+      "number": "+18663719501",
+      "display": "866-371-9501",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Cancel a Samsung Care+ plan"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "care-plus-claims",
+      "label": "Samsung Care+ claims (Servify)",
+      "number": "+18336900918",
+      "display": "833-690-0918",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Samsung Care+ claims",
+        "Samsung Care+ support"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "AI Customer Support Assistant",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.samsung.com/us/support/chat/",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Samsung says to start with the AI assistant and connect with a live agent when more help is needed. Its contact page says Samsung Care Pros answer chat 24 hours a day, 7 days a week. Chat is also in the Samsung Members app.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text Samsung Care",
+      "value": "Text SUPPORT to 800-726-7864",
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Samsung says Care Pros answer texts 24 hours a day, 7 days a week. Spanish is supported through AI translation.",
+      "sources": [
+        "s1",
+        "s3",
+        "s6"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "WhatsApp",
+      "value": "800-726-7864",
+      "url": "https://wa.me/18007267864",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Order Support chat",
+      "value": null,
+      "url": "https://order-help.us.samsung.com/page/chat",
+      "staffedByPeople": true,
+      "note": "For orders placed on Samsung.com or in the Shop Samsung app. Samsung says agents are available 24/7.",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Walk-in repair",
+      "value": null,
+      "url": "https://www.samsung.com/us/support/service/",
+      "staffedByPeople": true,
+      "note": "Repairs are booked online as walk-in, mail-in or We Come to You service, depending on the product and location.",
+      "sources": [
+        "s1",
+        "s8"
+      ]
+    },
+    {
+      "type": "community",
+      "label": "Samsung Community",
+      "value": null,
+      "url": "https://us.community.samsung.com/t5/Samsung-Community/ct-p/us?page=1&tab=recent_topics",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return a Samsung.com purchase",
+      "path": "contact",
+      "url": "https://order-help.us.samsung.com/articles/returns-refunds/how-to-request-a-return-and-print-a-label/669e3173cd7d5a05a53183ec",
+      "note": "Most items can be returned within 15 days of delivery, with another 15 days to ship them back. The Order Support team sets up the return and emails a label. Return shipping is free; restocking fees run up to 15 percent and are waived for damaged or defective items reported in time. Samsung says it starts the refund within 10 days of processing the return and that the money can take 5 to 7 business days more.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "15 days from delivery"
+        },
+        {
+          "label": "Deadline: damage or defect",
+          "value": "Report within 5 days of delivery or 2 days after installation"
+        },
+        {
+          "label": "Fee: restocking",
+          "value": "Up to 15% by product"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Items bought from other retailers"
+        },
+        {
+          "label": "Start point",
+          "value": "Order Support chat"
+        },
+        {
+          "label": "Refund time",
+          "value": "Started within 10 days of processing then 5–7 business days"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a Samsung.com order",
+      "path": "online",
+      "url": "https://order-help.us.samsung.com/articles/order-modification-and-support/how-do-i-change-modify-or-cancel-my-order/669e317579828c791e799f24",
+      "note": "Use the Cancel button on the My Orders page. If the button is missing, the order is too far along and Samsung says Order Support cannot cancel it either. Pre-orders can be cancelled up to 24 hours after they are placed.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Cancel button still shown on the order"
+        },
+        {
+          "label": "Deadline: pre-order",
+          "value": "24 hours after placing it"
+        },
+        {
+          "label": "Start point",
+          "value": "My Orders > Cancel"
+        },
+        {
+          "label": "Start point: guest order",
+          "value": "Search Orders page"
+        },
+        {
+          "label": "Acknowledgement",
+          "value": "Confirmation by email"
+        }
+      ],
+      "sources": [
+        "s12"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel Samsung Care+",
+      "path": "mixed",
+      "url": "https://www.samsung.com/us/support/samsung-care-plus/faqs/",
+      "note": "Cancel at any time by phone, 24 hours a day, or in a Samsung account under My Subscriptions.",
+      "specs": [
+        {
+          "label": "Window",
+          "value": "Any time"
+        },
+        {
+          "label": "Web",
+          "value": "My account > My Subscriptions"
+        },
+        {
+          "label": "Phone",
+          "value": "866-371-9501"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Get a repair",
+      "path": "online",
+      "url": "https://www.samsung.com/us/support/service/",
+      "note": "Request a repair online and track it with the service request number and phone number. For home service, Samsung says a technician calls within 2 business days to confirm the time. Repairs outside the warranty are charged.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Out-of-warranty repairs are charged"
+        },
+        {
+          "label": "Start point",
+          "value": "samsung.com/us/support/service"
+        },
+        {
+          "label": "Service types",
+          "value": "Walk-in or mail-in or home visit"
+        },
+        {
+          "label": "Response time: home visit",
+          "value": "Call within 2 business days"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s8"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Escalate a dispute",
+      "path": "contact",
+      "url": "https://www.samsung.com/us/support/legal/LGL10000282/",
+      "note": "Samsung's mobile terms ask for a signed notice of the dispute by email, followed by 60 days of negotiation, before arbitration or small claims court. The arbitration opt-out is 30 days from purchase or first activation.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Support could not resolve it"
+        },
+        {
+          "label": "Start point",
+          "value": "Signed notice to disputeresolution@sea.samsung.com"
+        },
+        {
+          "label": "Response time",
+          "value": "60 days of negotiation"
+        },
+        {
+          "label": "Escalation",
+          "value": "Small claims court or arbitration"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An AI assistant answers first in Samsung's support chat and can connect to a live agent. On the phone, an automated system identifies the product and issue before an agent picks up.",
+    "statements": [
+      {
+        "date": "2024-07-10",
+        "text": "Samsung said its phone system uses AI to work out why a customer is calling and brief the agent, and that 1 in 7 callers choose to switch to text messages.",
+        "sources": [
+          "s3"
+        ]
+      },
+      {
+        "date": "2025-10-06",
+        "text": "Samsung said its support chatbot handles quick items such as repair status, store locations and troubleshooting, and that AI also gives agents information during conversations and translates Spanish text messages.",
+        "sources": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Cell Phones 2026",
+      "value": 81,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s13"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.samsung.com/us/support/contact/",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Terms and Conditions for Mobile",
+      "url": "https://www.samsung.com/us/support/legal/LGL10000282/",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Samsung Expands Next-Generation Care with AT&T and Introduces New AI-Powered Tools",
+      "url": "https://news.samsung.com/us/samsung-expands-next-generation-care-att-introduces-new-ai-powered-tools/",
+      "publisher": "Samsung Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Samsung Care+: FAQ",
+      "url": "https://www.samsung.com/us/support/samsung-care-plus/faqs/",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "AI Customer Support Assistant",
+      "url": "https://www.samsung.com/us/support/chat/",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Human-Centric Customer Care: Balancing Technology and Personal Touch",
+      "url": "https://news.samsung.com/us/human-centric-customer-care-balancing-technology-personal-touch/",
+      "publisher": "Samsung Newsroom",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Live Chat - Samsung Order Support",
+      "url": "https://order-help.us.samsung.com/page/chat",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Request Repair And Check Repair Status",
+      "url": "https://www.samsung.com/us/support/service/",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "What is Samsung's return policy?",
+      "url": "https://order-help.us.samsung.com/articles/returns-refunds/what-is-samsungs-return-policy/669e3173cd7d5a05a5318406",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "When will I receive a refund?",
+      "url": "https://order-help.us.samsung.com/articles/returns-refunds/when-will-i-receive-a-refund/669e31789ab2194ecb0359df",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "How to request a return and print a label",
+      "url": "https://order-help.us.samsung.com/articles/returns-refunds/how-to-request-a-return-and-print-a-label/669e3173cd7d5a05a53183ec",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "How do I change, modify or cancel my order?",
+      "url": "https://order-help.us.samsung.com/articles/order-modification-and-support/how-do-i-change-modify-or-cancel-my-order/669e317579828c791e799f24",
+      "publisher": "Samsung",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

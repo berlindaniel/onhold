@@ -1,0 +1,591 @@
+{
+  "slug": "us-bank",
+  "name": "U.S. Bank",
+  "shortName": "U.S. Bank",
+  "industry": "banking",
+  "domain": "usbank.com",
+  "hq": "Minneapolis, MN",
+  "seeds": [
+    "https://www.usbank.com/customer-service/knowledge-base/KB0069914.html",
+    "https://www.usbank.com/customer-service/knowledge-base/KB0280106.html",
+    "https://www.usbank.com/customer-service/online-security.html",
+    "https://www.usbank.com/financial-education/secure/check-fraud-prevention.html",
+    "https://www.usbank.com/customer-service/personal-banking/home-loans.html"
+  ],
+  "datasets": {
+    "cfpbCompany": "U.S. BANCORP",
+    "dotCarrier": null
+  },
+  "summary": "U.S. Bank runs a general line (800-872-2657) and a credit card line (800-285-8585) that it says are open around the clock, with a voice-driven automated system in front. Its Smart Assistant works in the app and online banking and can offer a live chat with a banker on weekdays, subject to topic and availability.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General customer service",
+      "number": "+18008722657",
+      "display": "800-872-2657",
+      "vanity": "800-USBANKS",
+      "primary": true,
+      "handles": [
+        "Checking and savings",
+        "Debit cards",
+        "Debit card disputes",
+        "Account closure"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "U.S. Bank describes an automated phone system on this line where callers choose an account and say what they need, such as starting a dispute.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "credit-cards",
+      "label": "Personal credit cards",
+      "number": "+18002858585",
+      "display": "800-285-8585",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Credit cards",
+        "Credit card disputes",
+        "Credit card fraud"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "U.S. Bank describes an automated phone system that takes spoken requests and connects the caller to the next available banker if a dispute cannot be handled digitally.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "fraud",
+      "label": "Fraud department",
+      "number": "+18775956256",
+      "display": "877-595-6256",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Fraud",
+        "Identity theft",
+        "Suspicious emails or texts",
+        "Check fraud"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "mortgage",
+      "label": "Mortgage customer service",
+      "number": "+18003657772",
+      "display": "800-365-7772",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Mortgages"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "20:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "14:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6",
+        "s1"
+      ]
+    },
+    {
+      "id": "online-support",
+      "label": "Online banking and bill pay technical support",
+      "number": "+18009877237",
+      "display": "800-987-7237",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Online banking",
+        "Bill pay"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "U.S. Bank Smart Assistant",
+    "surfaces": [
+      "app",
+      "web"
+    ],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Chicago",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "In the app or online banking, open Help & services, select Contact us and type a request such as \"Chat with agent\". A live chat is offered if a banker is available; otherwise U.S. Bank gives a phone number and offers a branch appointment. The assistant works in English and Spanish.",
+    "shortcut": "Type \"Chat with agent\"",
+    "sources": [
+      "s7",
+      "s8"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "Smart Assistant in the U.S. Bank Mobile App",
+      "value": null,
+      "url": "https://www.usbank.com/online-mobile-banking/smart-assistant.html",
+      "staffedByPeople": null,
+      "note": "Customers can type or say \"Customer service\" to see contact options.",
+      "sources": [
+        "s8",
+        "s1"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Branches and appointments with a banker",
+      "value": null,
+      "url": "https://www.usbank.com/about-us-bank/customer-service/schedule-appointment.html",
+      "staffedByPeople": true,
+      "note": "Appointments are offered by phone, in person or virtually.",
+      "sources": [
+        "s13",
+        "s15"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (account closure requests)",
+      "value": "U.S. Bank Customer Care Unit, EP-DM-BCCU, 1200 Energy Park Drive, St. Paul, MN 55108",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069533.html",
+      "staffedByPeople": null,
+      "note": "Written card disputes go to separate addresses in Fargo, ND, listed on the dispute help page.",
+      "sources": [
+        "s10",
+        "s3"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@usbank",
+      "url": "https://x.com/usbank",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s15"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://www.facebook.com/usbank/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s15"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessible formats",
+      "value": "711",
+      "url": "https://www.usbank.com/about-us-bank/accessibility.html",
+      "staffedByPeople": null,
+      "note": "All relay calls are accepted, and statements are available in Braille, large font or audio.",
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0110082.html",
+      "note": "Most disputes can be started in online banking or the app by selecting the transaction and choosing Dispute this transaction, or through the automated phone system. U.S. Bank asks to be contacted within 60 days from the date of the statement showing the transaction. Pending debit card charges are handled by phone.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "60 days from statement date"
+        },
+        {
+          "label": "Web or app",
+          "value": "Select the transaction then Dispute this transaction"
+        },
+        {
+          "label": "Phone for debit cards",
+          "value": "800-872-2657"
+        },
+        {
+          "label": "Phone for credit cards",
+          "value": "800-285-8585"
+        },
+        {
+          "label": "Pending debit card charges",
+          "value": "Phone only"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s9",
+        "s18"
+      ]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a checking or savings account",
+      "path": "contact",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069533.html",
+      "note": "Personal accounts can be closed by phone at 800-872-2657, at a branch, or by signed letter with the full account number. Some accounts cannot be closed by phone, and phone closures are not possible during overnight processing, generally 10:30 PM to 5 AM Central.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "Download statements before closing"
+        },
+        {
+          "label": "Phone",
+          "value": "800-872-2657"
+        },
+        {
+          "label": "Phone closures unavailable",
+          "value": "10:30 PM-5 AM CT"
+        },
+        {
+          "label": "In person",
+          "value": "Any branch"
+        },
+        {
+          "label": "Mail",
+          "value": "Signed letter with full account number"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Some accounts need a branch visit or letter"
+        }
+      ],
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get an overdraft fee waived",
+      "path": "online",
+      "url": "https://www.usbank.com/bank-accounts/checking-accounts/checking-customer-resources/overdraft-fee-forgiven.html",
+      "note": "Bank Smartly Checking customers overdrawn by $50.01 or more can have the $36 Overdraft Paid Fee waived by making qualifying deposits that bring the balance to at least $0 by 11 PM ET on the day the fee was charged. The waiver shows before the start of business the next morning. For other fee waivers related to hardship, U.S. Bank lists 888-287-7817.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "11 PM ET the day the fee was charged"
+        },
+        {
+          "label": "Eligible",
+          "value": "Bank Smartly Checking accounts"
+        },
+        {
+          "label": "Condition",
+          "value": "Balance of $0 or more after deposit"
+        },
+        {
+          "label": "Overdraft Paid Fee",
+          "value": "$36"
+        },
+        {
+          "label": "No fee",
+          "value": "Overdrawn $50 or less at end of business day"
+        },
+        {
+          "label": "Refund time",
+          "value": "By the next morning"
+        },
+        {
+          "label": "Hardship fee waivers",
+          "value": "888-287-7817"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "unknown",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "note": "U.S. Bank's customer service pages reviewed list phone, chat and branch contacts but do not describe a separate complaint process. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {
+          "label": "Bank process",
+          "value": "Not published"
+        },
+        {
+          "label": "CFPB complaint",
+          "value": "Online or 855-411-2372"
+        },
+        {
+          "label": "CFPB response time",
+          "value": "15 days (most companies)"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s17"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "The Smart Assistant answers first in the app and online banking and can offer a live chat when a banker is available. On the phone, an automated system takes spoken requests, sends a link for disputes that can be handled digitally and connects the caller to a banker for those that cannot.",
+    "statements": [
+      {
+        "date": "2026-05-07",
+        "text": "U.S. Bank said it is expanding its work with Amazon Web Services and moving toward generative AI self-service built on Amazon Connect, giving customers a 24/7 choice between self-service and human help by voice, chat and SMS.",
+        "sources": [
+          "s16"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Super Regional Banks 2026",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s19"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "How do I contact customer service for U.S. Bank?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069914.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How do I report fraud on my credit card?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0280106.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "How do I dispute a transaction on my card?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0110082.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "How to prevent check fraud",
+      "url": "https://www.usbank.com/financial-education/secure/check-fraud-prevention.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Online security",
+      "url": "https://www.usbank.com/customer-service/online-security.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Home loans customer service",
+      "url": "https://www.usbank.com/customer-service/personal-banking/home-loans.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "How do I chat with a live agent?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0224393.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "U.S. Bank Smart Assistant",
+      "url": "https://www.usbank.com/online-mobile-banking/smart-assistant.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "How long do I have to start a fraud or dispute claim?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0249198.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "How do I close my checking or savings account?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069533.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Overdraft Fee Forgiven",
+      "url": "https://www.usbank.com/bank-accounts/checking-accounts/checking-customer-resources/overdraft-fee-forgiven.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Overdrafts: Coverage, Fees & Solutions",
+      "url": "https://www.usbank.com/bank-accounts/checking-accounts/overdrafts.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Vital information",
+      "url": "https://www.usbank.com/about-us-bank/important-info.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Accessibility",
+      "url": "https://www.usbank.com/about-us-bank/accessibility.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Customer service",
+      "url": "https://www.usbank.com/customer-service.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "U.S. Bank Expands Collaboration with AWS (May 7, 2026)",
+      "url": "https://press.aboutamazon.com/aws/2026/5/u-s-bank-expands-collaboration-with-aws-to-accelerate-progressive-technology-transformation-and-ai-driven-customer-experience-innovation",
+      "publisher": "Amazon Web Services",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Submit a complaint",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "Can I file a dispute or fraud claim on a pending transaction?",
+      "url": "https://www.usbank.com/customer-service/knowledge-base/KB0244727.html",
+      "publisher": "U.S. Bank",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s19": {
+      "title": "ACSI Banks 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/banks/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

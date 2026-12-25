@@ -1,0 +1,242 @@
+{
+  "slug": "discover",
+  "name": "Discover",
+  "shortName": "Discover",
+  "industry": "banking",
+  "domain": "discover.com",
+  "hq": "McLean, VA",
+  "seeds": [
+    "https://www.discover.com/credit-cards/contact-us/",
+    "https://www.discover.com/online-banking/contact-us/",
+    "https://www.discover.com/personal-loans/contact-us/",
+    "https://www.capitalone.com/help-center/contact-us/feedback/"
+  ],
+  "datasets": { "cfpbCompany": "DISCOVER BANK", "dotCarrier": null },
+  "summary": "Discover is part of Capital One, and its card accounts are moving to Capital One's website and app through early 2027. Its card line, 800-347-2683, has live agents 24/7. Accounts still at Discover use Discover's site, app and chat; moved accounts use Capital One's.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "cards",
+      "label": "Discover card customer service",
+      "number": "+18003472683",
+      "display": "800-347-2683",
+      "vanity": "1-800-DISCOVER",
+      "primary": true,
+      "handles": ["Credit card accounts", "English and Spanish", "Questions about the move to Capital One"],
+      "hours": { "kind": "always" },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Discover says callers can reach a live agent 24/7, and that some specialized agents may not be available at all hours.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1", "s2"]
+    },
+    {
+      "id": "moved-cards",
+      "label": "Discover cards moved to Capital One",
+      "number": "+18443488660",
+      "display": "844-348-8660",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Discover by Capital One card accounts", "Feedback and complaints"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s2"]
+    },
+    {
+      "id": "bank",
+      "label": "Discover bank accounts",
+      "number": "+18003477000",
+      "display": "800-347-7000",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Checking and savings accounts not yet moved to Capital One"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s3"]
+    },
+    {
+      "id": "bank-fraud",
+      "label": "Bank phishing and fraud reports",
+      "number": "+18777371931",
+      "display": "877-737-1931",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Phishing", "Fraudulent activity on bank accounts"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s3"]
+    },
+    {
+      "id": "personal-loans",
+      "label": "Personal loans",
+      "number": "+18662481255",
+      "display": "866-248-1255",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Loan applications", "Existing personal loans"],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          { "days": ["mon", "tue", "wed", "thu", "fri"], "open": "08:00", "close": "23:00" },
+          { "days": ["sat", "sun"], "open": "09:00", "close": "18:00" }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s4"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": ["web"],
+    "url": "https://www.discover.com/credit-cards/contact-us/",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": { "kind": "unknown" },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Card customers sign in at Discover.com to message an agent in Live Chat. Once an account has moved to Capital One and the customer has enrolled online there, chat is with Eno, Capital One's assistant.",
+    "shortcut": null,
+    "sources": ["s1"]
+  },
+  "channels": [
+    {
+      "type": "accessibility",
+      "label": "Relay service",
+      "value": "711",
+      "url": "https://www.discover.com/credit-cards/contact-us/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s1", "s3"]
+    },
+    {
+      "type": "in_person",
+      "label": "Capital One branches and Cafés",
+      "value": null,
+      "url": "https://locations.capitalone.com/",
+      "staffedByPeople": true,
+      "note": "Offered for Discover savings and checking accounts once they become Capital One accounts.",
+      "sources": ["s5"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (cards)",
+      "value": "Capital One, PO Box 71083, Charlotte, NC 28272-1083",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed on Discover's card contact page for general inquiries.",
+      "sources": ["s1"]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (checking and savings)",
+      "value": "Discover, PO Box 30416, Salt Lake City, UT 84130",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s3"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Manage an account that moves to Capital One",
+      "path": "online",
+      "url": "https://www.capitalone.com/updates/discover/card-faqs/",
+      "note": "Discover says card accounts move throughout 2026 and early 2027 and that no action is needed until an email or letter arrives. After the move, the account is managed only on Capital One's website and app, and primary cardholders keep their card.",
+      "specs": [
+        { "label": "Window", "value": "Through early 2027" },
+        { "label": "Condition", "value": "Email or letter with move date" },
+        { "label": "Web: before the move", "value": "Discover.com or Discover app" },
+        { "label": "Web: after the move", "value": "Capital One website or app" },
+        { "label": "Phone: questions", "value": "800-347-2683" }
+      ],
+      "sources": ["s1", "s6"]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a card charge",
+      "path": "mixed",
+      "url": "https://www.discover.com/credit-cards/card-smarts/how-to-dispute-a-credit-card-charge/",
+      "note": "Discover advises contacting the merchant first, then the card issuer, and cites the CFPB rule that a written billing error notice must be sent within 60 days. For accounts that have moved, Capital One takes disputes in its app, on its website, by phone or by mail, and says resolution can take up to 90 days.",
+      "specs": [
+        { "label": "Condition", "value": "Contact with merchant first" },
+        { "label": "Deadline: written billing error notice", "value": "60 days" },
+        { "label": "Phone", "value": "800-347-2683" },
+        { "label": "Web: moved accounts", "value": "Capital One transaction list then Report a problem" },
+        { "label": "Response time: moved accounts", "value": "Up to 90 days" }
+      ],
+      "sources": ["s7", "s1", "s8"]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a credit card",
+      "path": "contact",
+      "url": "https://www.discover.com/credit-cards/card-smarts/how-to-cancel-a-credit-card/",
+      "note": "Discover's guide says to pay off the balance and redeem rewards first, then contact the card issuer's customer service by phone or email using the number on the back of the card, and to ask for written confirmation.",
+      "specs": [
+        { "label": "Condition", "value": "Balance paid and rewards redeemed" },
+        { "label": "Phone", "value": "Number on back of card" },
+        { "label": "Confirmation", "value": "Written notice on request" }
+      ],
+      "sources": ["s9"]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
+      "note": "Capital One's feedback and complaints page lists 800-347-2683 for Discover customers and 844-348-8660 for card accounts now called Discover by Capital One. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        { "label": "Phone: Discover accounts", "value": "800-347-2683" },
+        { "label": "Phone: moved card accounts", "value": "844-348-8660" },
+        { "label": "Escalation: CFPB complaint", "value": "Online or 855-411-2372" },
+        { "label": "CFPB response time", "value": "15 days (most companies)" }
+      ],
+      "sources": ["s2", "s10"]
+    }
+  ],
+  "automation": {
+    "summary": "Discover advertises live agents 24/7 on its card line and chat with an agent after sign-in. Accounts that have moved to Capital One can also chat with Eno, Capital One's assistant.",
+    "statements": [
+      {
+        "date": "2024-04",
+        "text": "Diginomica reported that Discover was using Google Cloud's generative AI to help call center agents find policies and procedures, and that early results showed search time reduced by as much as 70 percent.",
+        "sources": ["s11"]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": { "title": "Contact Us: Discover Credit Cards", "url": "https://www.discover.com/credit-cards/contact-us/", "publisher": "Discover", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "Complaints & feedback", "url": "https://www.capitalone.com/help-center/contact-us/feedback/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "Contact Us: Discover Online Banking", "url": "https://www.discover.com/online-banking/contact-us/", "publisher": "Discover", "kind": "company", "checkedAt": "2026-12-24" },
+    "s4": { "title": "Contact Us: Discover Personal Loans", "url": "https://www.discover.com/personal-loans/contact-us/", "publisher": "Discover", "kind": "company", "checkedAt": "2026-12-24" },
+    "s5": { "title": "Your Discover savings account is becoming a Capital One account", "url": "https://www.capitalone.com/updates/discover/savings", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-24" },
+    "s6": { "title": "Discover Card FAQs", "url": "https://www.capitalone.com/updates/discover/card-faqs/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-24" },
+    "s7": { "title": "How to Dispute a Credit Card Charge", "url": "https://www.discover.com/credit-cards/card-smarts/how-to-dispute-a-credit-card-charge/", "publisher": "Discover", "kind": "company", "checkedAt": "2026-12-24" },
+    "s8": { "title": "Credit card dispute process", "url": "https://www.capitalone.com/help-center/fraud-disputes/dispute-credit-charge/", "publisher": "Capital One", "kind": "company", "checkedAt": "2026-12-24" },
+    "s9": { "title": "How to Close a Credit Card: A Step-by-Step Guide", "url": "https://www.discover.com/credit-cards/card-smarts/how-to-cancel-a-credit-card/", "publisher": "Discover", "kind": "company", "checkedAt": "2026-12-24" },
+    "s10": { "title": "Submit a complaint", "url": "https://www.consumerfinance.gov/complaint/", "publisher": "Consumer Financial Protection Bureau", "kind": "regulator", "checkedAt": "2026-12-24" },
+    "s11": { "title": "Next '24 - Discover Financial Services sees Google Cloud's generative AI tooling as path to superior customer experience", "url": "https://diginomica.com/next-24-discover-financial-services-sees-google-clouds-generative-ai-tooling-path-superior-customer", "publisher": "diginomica", "kind": "press", "checkedAt": "2026-12-24" }
+  }
+}

@@ -1,0 +1,533 @@
+{
+  "slug": "truist",
+  "name": "Truist",
+  "shortName": "Truist",
+  "industry": "banking",
+  "domain": "truist.com",
+  "hq": "Charlotte, NC",
+  "seeds": [
+    "https://www.truist.com/contact",
+    "https://www.truist.com/fraud-and-security/report-fraud",
+    "https://www.truist.com/contact/products-and-services-directory"
+  ],
+  "datasets": {
+    "cfpbCompany": "TRUIST FINANCIAL CORPORATION",
+    "dotCarrier": null
+  },
+  "summary": "Truist handles most products through one line (844-487-8478), staffed Monday to Saturday, with fraud reports taken around the clock and automated help only on Sundays. Truist Assist, a virtual assistant in the app and online banking, can transfer customers to a live agent in certain situations.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General customer service",
+      "number": "+18444878478",
+      "display": "844-487-8478",
+      "vanity": "844-4TRUIST",
+      "primary": true,
+      "handles": [
+        "Checking and savings",
+        "Debit cards",
+        "Credit cards",
+        "Loans",
+        "Fraud reports (24/7)"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Truist lists automated assistance only on Sundays. For fraud reports it says to select option 1 and then option 4, with teammates available 24 hours a day, 7 days a week.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s5"
+      ]
+    },
+    {
+      "id": "digital-banking",
+      "label": "Online and mobile banking support",
+      "number": "+18882286654",
+      "display": "888-228-6654",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Online banking",
+        "Mobile app",
+        "Locked accounts"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Claim status and claim reviews",
+      "number": "+18664729786",
+      "display": "866-472-9786",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Status of a filed claim",
+        "Disagreement with a claim decision"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "existing-mortgage",
+      "label": "Existing mortgage",
+      "number": "+18552574040",
+      "display": "855-257-4040",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Mortgage servicing"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "new-mortgage",
+      "label": "Mortgage applications",
+      "number": "+18006347928",
+      "display": "800-634-7928",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Mortgage applications"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "09:00",
+            "close": "15:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Truist Assist",
+    "surfaces": [
+      "app",
+      "web"
+    ],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "A virtual assistant for personal and business clients, available 24/7 from an icon at the bottom of any page after signing in to online banking or the Truist Mobile app. Truist says it can transfer customers to a live agent in certain situations.",
+    "shortcut": null,
+    "sources": [
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "Truist Assist in the app and online banking",
+      "value": null,
+      "url": "https://www.truist.com/online-banking/truist-assist",
+      "staffedByPeople": null,
+      "note": "Opened from the icon at the bottom of any page or from the search bar after signing in.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Branches and appointments with a banker",
+      "value": null,
+      "url": "https://appointments.truist.com/schedule/",
+      "staffedByPeople": true,
+      "note": "Appointments are offered in person or by phone.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@Truist",
+      "url": "https://x.com/Truist",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Facebook",
+      "value": null,
+      "url": "https://facebook.com/truist",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Feedback survey",
+      "value": null,
+      "url": "https://truistcx.qualtrics.com/jfe/form/SV_5sUavghM9dnggbI",
+      "staffedByPeople": null,
+      "note": "Linked as 'Give feedback' on the contact page.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessible formats",
+      "value": "844-487-8478",
+      "url": "https://www.truist.com/accessibility",
+      "staffedByPeople": null,
+      "note": "Truist accepts 711 relay calls and offers Braille, large print and audio statements at no cost.",
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Report an unauthorized card charge",
+      "path": "mixed",
+      "url": "https://www.truist.com/fraud-and-security/report-fraud",
+      "note": "Unauthorized debit card transactions can be reported in online banking at any time; all other claims are made by phone at 844-487-8478. For electronic transfer errors, Truist must hear within 60 days after it sent the first statement showing the error. It gives results within 10 business days or takes up to 45 days (90 for point-of-sale), and a second review can be requested.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "60 days from first statement"
+        },
+        {
+          "label": "Web for debit cards",
+          "value": "Online banking at any time"
+        },
+        {
+          "label": "Phone for all claims",
+          "value": "844-487-8478"
+        },
+        {
+          "label": "Response time",
+          "value": "10 business days"
+        },
+        {
+          "label": "Extended response time",
+          "value": "45 days or 90 for point-of-sale"
+        },
+        {
+          "label": "Status for debit and ATM cards",
+          "value": "Dispute Tracker in online banking or app"
+        },
+        {
+          "label": "Escalation",
+          "value": "Second review at 866-472-9786"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s6"
+      ]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a checking or savings account",
+      "path": "contact",
+      "url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/banking/bank-services-agreement-privacy-notice.pdf",
+      "note": "The Bank Services Agreement says a customer may close an account at any time but must first notify the bank in writing or by contacting a branch or office. Not giving notice may result in additional fees, and the customer stays liable for items in process.",
+      "specs": [
+        {
+          "label": "Notice",
+          "value": "Required before closing"
+        },
+        {
+          "label": "In person",
+          "value": "Branch or office"
+        },
+        {
+          "label": "Mail",
+          "value": "Written notice"
+        },
+        {
+          "label": "Fees",
+          "value": "May continue without notice"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Request a fee refund",
+      "path": "unknown",
+      "url": null,
+      "note": "No Truist page reviewed describes how to request a fee refund. Truist lists a $36 overdraft fee, up to three per day, with no fee when the original transaction is less than $5, and no overdraft fees on Truist One Checking or Truist Confidence Account. Fees tied to unauthorized transactions are considered when a claim is processed.",
+      "specs": [
+        {
+          "label": "Process",
+          "value": "Not published"
+        },
+        {
+          "label": "Overdraft fee",
+          "value": "$36"
+        },
+        {
+          "label": "Fee limit",
+          "value": "Three per day"
+        },
+        {
+          "label": "No fee",
+          "value": "Transactions under $5"
+        },
+        {
+          "label": "Accounts without overdraft fees",
+          "value": "Truist One Checking and Truist Confidence Account"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.truist.com/contact",
+      "note": "Truist's contact page points customers to a branch or an online survey for feedback and does not describe a separate complaint process. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {
+          "label": "In person",
+          "value": "Any branch"
+        },
+        {
+          "label": "Web",
+          "value": "Feedback survey"
+        },
+        {
+          "label": "CFPB complaint",
+          "value": "Online or 855-411-2372"
+        },
+        {
+          "label": "CFPB response time",
+          "value": "15 days (most companies)"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s11"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Truist Assist, a virtual assistant in the app and online banking, answers account questions and carries out everyday tasks, with a transfer to a live agent in certain situations. The main phone line uses numbered options and offers only automated assistance on Sundays. Care center staff use AI-written call summaries.",
+    "statements": [
+      {
+        "date": "2022-09-15",
+        "text": "Truist launched Truist Assist in its app and online banking, describing it as an assistant using natural-language processing with a handoff to a contact center teammate when a request needs deeper support.",
+        "sources": [
+          "s8"
+        ]
+      },
+      {
+        "date": "2025-12-18",
+        "text": "Truist said Truist Assist, which includes the option of a transfer to a teammate, was averaging up to 440,000 conversations a month.",
+        "sources": [
+          "s9"
+        ]
+      },
+      {
+        "date": "2026-09-09",
+        "text": "Truist announced full deployment of generative AI call summaries across its care centers, supporting more than 70% of inbound client interactions and saving about 30 seconds per call.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Super Regional Banks 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact us",
+      "url": "https://www.truist.com/contact",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How to Report Fraudulent and Suspicious Activity",
+      "url": "https://www.truist.com/fraud-and-security/report-fraud",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Product & service directory",
+      "url": "https://www.truist.com/contact/products-and-services-directory",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Truist Assist",
+      "url": "https://www.truist.com/online-banking/truist-assist",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Alerts and Card Controls",
+      "url": "https://www.truist.com/fraud-and-security/alerts-and-card-controls",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Bank Services Agreement, September 28, 2026 (PDF)",
+      "url": "https://www.truist.com/content/dam/truist-bank/us/en/documents/disclosures/banking/bank-services-agreement-privacy-notice.pdf",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Accessibility at Truist",
+      "url": "https://www.truist.com/accessibility",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Truist launches Truist Assist (September 15, 2022)",
+      "url": "https://media.truist.com/2022-09-15-Truist-launches-Truist-Assist",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Truist streamlines digital account opening with direct deposit switching (December 18, 2025)",
+      "url": "https://media.truist.com/2025-12-18-Truist-streamlines-digital-account-opening-with-direct-deposit-switching",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Truist advances AI to create more meaningful client interactions (September 9, 2026)",
+      "url": "https://media.truist.com/2026-09-09-Truist-advances-AI-to-create-more-meaningful-client-interactions",
+      "publisher": "Truist",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Submit a complaint",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "ACSI Banks 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/banks/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

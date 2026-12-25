@@ -1,0 +1,136 @@
+{
+  "slug": "home-depot",
+  "runAt": "2026-12-24T22:02:28.432Z",
+  "pages": [
+    {
+      "url": "https://ir.homedepot.com/investor-resources/contact-investor-relations",
+      "finalUrl": "https://ir.homedepot.com/investor-resources/contact-investor-relations",
+      "fetchedAt": "2026-12-24T22:02:25.461Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Investor Relations | The Home Depot",
+      "contentHash": "898287e1d2661de9",
+      "phones": [
+        {
+          "number": "+17703842871",
+          "display": "770-384-2871",
+          "via": "tel-link",
+          "context": "Email: [email protected] IR Coordinator: 770-384-2871"
+        },
+        {
+          "number": "+17704338211",
+          "display": "770-433-8211",
+          "via": "tel-link",
+          "context": "For all other inquiries including Customer Care issues please call The Home Depot Store Support Center at 1-770-433-8211, or toll free 1-800-654-0688."
+        },
+        {
+          "number": "+18006540688",
+          "display": "800-654-0688",
+          "via": "tel-link",
+          "context": "For all other inquiries including Customer Care issues please call The Home Depot Store Support Center at 1-770-433-8211, or toll free 1-800-654-0688."
+        },
+        {
+          "number": "+18004663337",
+          "display": "800-466-3337",
+          "via": "text",
+          "context": "skip to main content Shop Stores Contact Customer Service 1 (800) 466-3337 Menu About Us About Us Our Story Leadership Timeline & History Sponso"
+        },
+        {
+          "number": "+18883891482",
+          "display": "888-389-1482",
+          "via": "text",
+          "context": "ee Stock Purchase Plan (ESPP) inquiries, please contact EquatePlus at 1-888-389-1482 or the Stock Administration team at [email protected], or click here."
+        },
+        {
+          "number": "+18005770177",
+          "display": "800-577-0177",
+          "via": "text",
+          "context": "Stock Purchase Plan (DSPP) inquiries, please contact Computershare at 1-800-577-0177, or click here. If you have an interest in becoming a vendor/supplier"
+        },
+        {
+          "number": "+18005533199",
+          "display": "800-553-3199",
+          "via": "text",
+          "context": "mer with a store related issue or question. Please call Customer Care 1-800-553-3199 to speak directly with a Customer Care Store Specialist. For addition"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/homedepot",
+        "instagram.com/homedepot",
+        "x.com/homedepot"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://ir.homedepot.com/investor-resources/investor-documents",
+      "finalUrl": "https://ir.homedepot.com/investor-resources/investor-documents",
+      "fetchedAt": "2026-12-24T22:02:26.968Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Investor Documents | The Home Depot",
+      "contentHash": "0390e159f9e725e2",
+      "phones": [
+        {
+          "number": "+17703842871",
+          "display": "770-384-2871",
+          "via": "tel-link",
+          "context": "Email: [email protected] IR Coordinator: 770-384-2871"
+        },
+        {
+          "number": "+17704338211",
+          "display": "770-433-8211",
+          "via": "tel-link",
+          "context": "For all other inquiries including Customer Care issues please call The Home Depot Store Support Center at 1-770-433-8211, or toll free 1-800-654-0688."
+        },
+        {
+          "number": "+18006540688",
+          "display": "800-654-0688",
+          "via": "tel-link",
+          "context": "For all other inquiries including Customer Care issues please call The Home Depot Store Support Center at 1-770-433-8211, or toll free 1-800-654-0688."
+        },
+        {
+          "number": "+18004663337",
+          "display": "800-466-3337",
+          "via": "text",
+          "context": "skip to main content Shop Stores Contact Customer Service 1 (800) 466-3337 Menu About Us About Us Our Story Leadership Timeline & History Sponso"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/homedepot",
+        "instagram.com/homedepot",
+        "x.com/homedepot"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

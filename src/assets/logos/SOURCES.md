@@ -4,24 +4,58 @@ Each file is named after the company's slug in `data/companies/`. They identify 
 nothing more. They are trademarks of their owners, who have no tie to Onhold.
 
 Where a brand has a symbol, the file holds the symbol alone, without its wordmark or background.
-Capital One and Xfinity have no separate symbol, so theirs is the wordmark. Shapes and colours are unchanged,
-except that American and United are single-colour versions.
+Where it has none, or none is freely available, the file holds the wordmark. Shapes and colours are unchanged,
+except that the Simple Icons files are single-colour versions. Where a file came without a `viewBox`, one was added from its own size.
 
 | File | Source | Listed there as |
 | --- | --- | --- |
+| alaska.svg | Wikimedia Commons, `File:Alaska Airlines logo.svg` | Public domain |
+| allegiant.svg | Wikimedia Commons, `File:Allegiant Air logo.svg` | Public domain |
 | amazon.svg | Wikimedia Commons, `File:Amazon icon.svg` | Public domain |
+| american-express.svg | Wikimedia Commons, `File:American Express logo (2018).svg` | Public domain |
 | american.svg | Simple Icons 16.41.0, `americanairlines`, in its listed brand colour | CC0 |
 | apple.svg | Wikimedia Commons, `File:Apple logo black.svg` | Public domain |
 | att.svg | Wikimedia Commons, `File:AT&T logo 2016.svg` | Public domain |
 | bank-of-america.svg | Wikimedia Commons, `File:Bank of America logo.svg` | Public domain |
+| best-buy.svg | Wikimedia Commons, `File:Best Buy logo 2018.svg` | Public domain |
+| boost-mobile.svg | Wikimedia Commons, `File:Boost Mobile USA orange logo.svg` | Public domain |
 | capital-one.svg | Wikimedia Commons, `File:Capital One logo.svg` | Public domain |
+| cash-app.svg | Simple Icons 16.41.0, `cashapp`, in its listed brand colour | CC0 |
 | chase.svg | Wikimedia Commons, `File:Chase logo 2007.svg` | Public domain |
+| citi.svg | Wikimedia Commons, `File:Citi logo March 2023.svg` | Public domain |
+| costco.svg | Wikimedia Commons, `File:Costco Wholesale logo 2010-10-26.svg` | Public domain |
+| cox.svg | Wikimedia Commons, `File:Cox Communications Logo.svg` | Public domain |
+| cricket.svg | Wikimedia Commons, `File:Cricket Wireless (2014).svg` | Public domain |
 | delta.svg | Wikimedia Commons, `File:Delta logo.svg` | Public domain |
+| directv.svg | Wikimedia Commons, `File:Blue DirecTV Logo 2025.svg` | Public domain |
+| discover.svg | Wikimedia Commons, `File:Discover Card logo.svg` | Public domain |
+| doordash.svg | Simple Icons 16.41.0, `doordash`, in its listed brand colour | CC0 |
+| ebay.svg | Wikimedia Commons, `File:EBay logo.svg` | Public domain |
+| frontier.svg | Wikimedia Commons, `File:Frontier Airlines logo.svg` | Public domain |
+| google.svg | Wikimedia Commons, `File:Google "G" logo.svg` | Public domain |
+| home-depot.svg | Wikimedia Commons, `File:The Home Depot logo.svg` | Public domain |
+| jetblue.svg | Wikimedia Commons, `File:JetBlue Airways Logo.svg` | Public domain |
+| lowes.svg | Wikimedia Commons, `File:Lowes Companies Logo.svg` | Public domain |
+| metro.svg | Wikimedia Commons, `File:Metro By T-Mobile 2022.svg` | Public domain |
+| microsoft.svg | Wikimedia Commons, `File:Microsoft icon.svg` | Public domain |
 | paypal.svg | Wikimedia Commons, `File:PayPal Logo Icon 2014.svg` | Public domain |
+| pnc.svg | Wikimedia Commons, `File:PNClogo.svg` | Public domain |
+| samsung.svg | Simple Icons 16.41.0, `samsung`, in its listed brand colour | CC0 |
 | southwest.svg | Wikimedia Commons, `File:Southwest Airlines logo 2014.svg` | Public domain |
+| spectrum.svg | Wikimedia Commons, `File:Spectrum Logo.svg` | Public domain |
+| starlink.svg | Wikimedia Commons, `File:Starlink Logo 2024.svg` | Public domain |
+| straight-talk.svg | Wikimedia Commons, `File:Straight Talk Wireless logo.svg` | Public domain |
+| synchrony.svg | Wikimedia Commons, `File:Synchrony Financial logo.svg` | Public domain |
 | t-mobile.svg | Wikimedia Commons, `File:T-Mobile logo 2022.svg` | Public domain |
+| target.svg | Simple Icons 16.41.0, `target`, in its listed brand colour | CC0 |
+| td-bank.svg | Wikimedia Commons, `File:Toronto-Dominion Bank logo.svg` | Public domain |
+| truist.svg | Wikimedia Commons, `File:Truist Financial logo.svg` | Public domain |
 | united.svg | Simple Icons 16.41.0, `unitedairlines`, in its listed brand colour | CC0 |
+| us-bank.svg | Wikimedia Commons, `File:US Bank icon 2023 red.svg` | Public domain |
+| venmo.svg | Simple Icons 16.41.0, `venmo`, in its listed brand colour | CC0 |
 | verizon.svg | Wikimedia Commons, `File:Verizon 2024.svg` | Public domain |
+| walmart.svg | Wikimedia Commons, `File:Walmart spark (2025).svg` | Public domain |
+| wells-fargo.svg | Wikimedia Commons, `File:Wells Fargo Logo (2020).svg` | Public domain |
 | xfinity.svg | Wikimedia Commons, `File:Xfinity 2017.svg` | Public domain |
 
 To add one: save `<slug>.svg` here with a tight `viewBox`, no scripts and no outside links, and add a row above.

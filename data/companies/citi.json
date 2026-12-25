@@ -1,0 +1,432 @@
+{
+  "slug": "citi",
+  "name": "Citi",
+  "shortName": "Citi",
+  "industry": "banking",
+  "domain": "citi.com",
+  "hq": "New York, NY",
+  "seeds": [
+    "https://online.citi.com/US/nga/contactus",
+    "https://online.citi.com/US/nga/security-center",
+    "https://www.cardbenefits.citi.com/en/Products/Fraud-Early-Warning"
+  ],
+  "datasets": {
+    "cfpbCompany": "CITIBANK, N.A.",
+    "dotCarrier": null
+  },
+  "summary": "Citi separates card support (800-950-5114) from bank account support (888-248-4226) and describes both as 24-hour lines. It refers customers to chat as well as phone, and to the Citi Mobile app, Citi Online and branches. Citi says its automated phone system uses generative AI to route calls.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "credit-cards",
+      "label": "Credit card support",
+      "number": "+18009505114",
+      "display": "800-950-5114",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Credit cards",
+        "Lost or stolen credit card",
+        "Credit card fraud"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Citi says the automated phone system (IVR) in U.S. Personal Banking uses generative AI for call routing and self-service.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "id": "bank-accounts",
+      "label": "Bank accounts and debit cards",
+      "number": "+18882484226",
+      "display": "888-248-4226",
+      "vanity": "1-888-CITIBANK",
+      "primary": false,
+      "handles": [
+        "Checking and savings",
+        "Debit and ATM cards",
+        "Lost or stolen debit card",
+        "Errors and unauthorized transfers"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Citi says the automated phone system (IVR) in U.S. Personal Banking uses generative AI for call routing and self-service.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "id": "costco-card",
+      "label": "Costco Anywhere Visa",
+      "number": "+18553786467",
+      "display": "855-378-6467",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Costco Anywhere Visa"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "spanish",
+      "label": "Spanish-language customer service",
+      "number": "+18009479100",
+      "display": "800-947-9100",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Service in Spanish"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Citi's site tells customers who need a representative to make contact by chat or phone, and its account agreement mentions digital chat features. The public pages reviewed do not say where the chat opens, its hours, or what answers first.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "Citi Mobile app and Citi Online",
+      "value": null,
+      "url": "https://www.citi.com/mobile",
+      "staffedByPeople": null,
+      "note": "Citi's account agreement lists signing in to Citi Online or using the Citi Mobile app as ways to make contact.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Branches",
+      "value": null,
+      "url": "https://online.citi.com/US/ag/citibank-location-finder",
+      "staffedByPeople": true,
+      "note": "The account agreement lists speaking with a banker in a branch as a contact option.",
+      "sources": [
+        "s4",
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (general correspondence)",
+      "value": "Citibank Customer Service, P.O. Box 6500, Sioux Falls, SD 57117",
+      "url": "https://online.citi.com/US/nga/contactus",
+      "staffedByPeople": null,
+      "note": "Costco Anywhere Visa correspondence and card payments have separate addresses.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Report a suspicious email",
+      "value": "spoof@citi.com",
+      "url": "https://online.citi.com/US/nga/security-center",
+      "staffedByPeople": null,
+      "note": "For phishing reports only.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and web accessibility",
+      "value": "711",
+      "url": "https://www.citi.com/accessibility",
+      "staffedByPeople": null,
+      "note": "Citi accepts 711 and other relay services on its phone lines and takes web accessibility questions by email from this page.",
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "dispute",
+      "label": "Report an error or unauthorized bank transfer",
+      "path": "contact",
+      "url": "https://www.citi.com/content/dam/cfs/mobile/assets/JRS/popups/ao/CDAA.pdf",
+      "note": "For bank accounts, Citi must hear about an electronic transfer error within 60 days after it sent the first statement showing it, by phone at 888-248-4226 or by mail. It decides within 10 business days, or takes up to 45 days (90 for point-of-sale or foreign transactions) with a provisional credit. Credit card dispute steps were not on the pages that could be read.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "60 days from first statement"
+        },
+        {
+          "label": "Phone",
+          "value": "888-248-4226"
+        },
+        {
+          "label": "Mail",
+          "value": "Citibank Client Services in San Antonio TX"
+        },
+        {
+          "label": "Response time",
+          "value": "10 business days"
+        },
+        {
+          "label": "Extended response time",
+          "value": "45 days or 90 for point-of-sale"
+        },
+        {
+          "label": "Provisional credit",
+          "value": "10 business days if review is extended"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "close_account",
+      "label": "Close a bank account",
+      "path": "unknown",
+      "url": "https://www.citi.com/content/dam/cfs/mobile/assets/JRS/popups/ao/CDAA.pdf",
+      "note": "The account agreement says a customer may close an account at any time and that requests are processed after the close of the business day received. Pending transactions, pending interest or an overdrawn balance can keep the account open for up to 21 days. It does not say which channels accept the request.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Transactions and fees paid first"
+        },
+        {
+          "label": "Processing time",
+          "value": "After close of business day received"
+        },
+        {
+          "label": "Delay with pending items or overdrawn balance",
+          "value": "Up to 21 days"
+        },
+        {
+          "label": "CD closed before maturity",
+          "value": "Early withdrawal penalty"
+        },
+        {
+          "label": "Request method",
+          "value": "Not published"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Request a fee refund",
+      "path": "unknown",
+      "url": "https://www.citi.com/banking/checking-account",
+      "note": "No Citi page reviewed describes how to request a fee refund. Citi says it does not charge overdraft or returned item fees on checking accounts.",
+      "specs": [
+        {
+          "label": "Process",
+          "value": "Not published"
+        },
+        {
+          "label": "Overdraft fee",
+          "value": "Not charged"
+        },
+        {
+          "label": "Returned item fee",
+          "value": "Not charged"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "unknown",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "note": "Citi's contact page lists phone numbers and a general correspondence address but no separate complaint process. The CFPB also accepts complaints online or by phone at (855) 411-2372 and says most companies respond within 15 days.",
+      "specs": [
+        {
+          "label": "Bank process",
+          "value": "Not published"
+        },
+        {
+          "label": "Mail",
+          "value": "General correspondence address"
+        },
+        {
+          "label": "CFPB complaint",
+          "value": "Online or 855-411-2372"
+        },
+        {
+          "label": "CFPB response time",
+          "value": "15 days (most companies)"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s9"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Citi says the automated phone system in its U.S. personal banking business uses generative AI for call routing and self-service, and that an Agent Assist tool supports its service representatives. Citi Sky, an AI assistant for Citigold wealth clients, was announced in April 2026.",
+    "statements": [
+      {
+        "date": "2025-06-23",
+        "text": "Citi said its U.S. Personal Banking operations had launched generative AI pilots: Agent Assist, which gives service teams procedures, live transcripts and call summaries, and an enhanced phone system for call routing and faster self-service.",
+        "sources": [
+          "s7"
+        ]
+      },
+      {
+        "date": "2026-04-22",
+        "text": "Citi Wealth unveiled Citi Sky, an AI assistant with voice and avatar features built with Google technology, to be offered to U.S. Citigold clients in phases starting that summer.",
+        "sources": [
+          "s8"
+        ]
+      },
+      {
+        "date": "2026-12-08",
+        "text": "Citi added account terms cautioning customers against letting third-party AI agents access their accounts, including through phone agents, its automated phone system or digital chat, and making customers responsible for instructions those agents give.",
+        "sources": [
+          "s4"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI National Banks 2026",
+      "value": 75,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://online.citi.com/US/nga/contactus",
+      "publisher": "Citi",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Fraud Early Warning",
+      "url": "https://www.cardbenefits.citi.com/en/Products/Fraud-Early-Warning",
+      "publisher": "Citi",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Security Center",
+      "url": "https://online.citi.com/US/nga/security-center",
+      "publisher": "Citi",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Consumer Deposit Account Agreement, effective November 20, 2025, with amendments through December 8, 2026 (PDF)",
+      "url": "https://www.citi.com/content/dam/cfs/mobile/assets/JRS/popups/ao/CDAA.pdf",
+      "publisher": "Citi",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Accessibility at Citi",
+      "url": "https://www.citi.com/accessibility",
+      "publisher": "Citi",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Citi Regular Checking",
+      "url": "https://www.citi.com/banking/checking-account",
+      "publisher": "Citi",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Strengthening Our Commitment to AI Innovation (June 23, 2025)",
+      "url": "https://www.citigroup.com/global/news/perspectives/2025/strengthening-commitment-ai-innovation",
+      "publisher": "Citigroup",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Citi Wealth Unveils Citi Sky (April 22, 2026)",
+      "url": "https://www.citigroup.com/global/news/press-release/2026/citi-wealth-unveils-citi-sky-ai-powered-member-google-cloud-deepmind-technologies",
+      "publisher": "Citigroup",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Submit a complaint",
+      "url": "https://www.consumerfinance.gov/complaint/",
+      "publisher": "Consumer Financial Protection Bureau",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "ACSI Banks 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/banks/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

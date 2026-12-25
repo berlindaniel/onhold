@@ -45,4 +45,4 @@ jobs:
           COLLECTOR_USER_AGENT: ${{ vars.COLLECTOR_USER_AGENT }}
         run: |
           if [ -z "$COLLECTOR_USER_AGENT" ]; then unset COLLECTOR_USER_AGENT; fi
-          node pipeline/collect.ts --db --due --shard ${{ matrix.shard }}/2
+          pnpm collect --db --due --shard ${{ matrix.shard }}/2

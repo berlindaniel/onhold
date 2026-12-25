@@ -1,0 +1,130 @@
+{
+  "slug": "starlink",
+  "runAt": "2026-12-24T22:02:47.838Z",
+  "pages": [
+    {
+      "url": "https://starlink.com/support/article/bdb63773-e93b-74e8-8e12-2da2fb6d534e",
+      "finalUrl": "https://starlink.com/support/article/bdb63773-e93b-74e8-8e12-2da2fb6d534e",
+      "fetchedAt": "2026-12-24T22:02:36.152Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Contact Starlink Customer Support - Starlink Help Center",
+      "contentHash": "a34be6463b3dfc79",
+      "phones": [
+        {
+          "number": "+18884678275",
+          "display": "888-467-8275",
+          "via": "tel-link",
+          "context": "Call (888) GO-STARLINK"
+        },
+        {
+          "number": "+15038006318",
+          "display": "503-800-6318",
+          "via": "tel-link",
+          "context": "By phone: +503 800 6318"
+        },
+        {
+          "number": "+13548004117",
+          "display": "354-800-4117",
+          "via": "tel-link",
+          "context": "By phone: 800 4117"
+        },
+        {
+          "number": "+18446143915",
+          "display": "844-614-3915",
+          "via": "tel-link",
+          "context": "By phone: +1 844 614 3915"
+        },
+        {
+          "number": "+12214454280",
+          "display": "221-445-4280",
+          "via": "text",
+          "context": "our Starlink Help Center. Create a support ticket here. By phone: +54 221 445 4280 If you don't have an account or can't access your account, contact us"
+        },
+        {
+          "number": "+18005191669",
+          "display": "800-519-1669",
+          "via": "text",
+          "context": "in our Starlink Help Center. Create a support ticket here. By phone: 800 519 1669 If you don't have an account or can't access your account, contact us"
+        },
+        {
+          "number": "+18004600052",
+          "display": "800-460-0052",
+          "via": "text",
+          "context": "ur Starlink Help Center. Create a support ticket here. By phone: +506 800 460 0052 If you don't have an account or can't access your account, contact us"
+        },
+        {
+          "number": "+18008801382",
+          "display": "800-880-1382",
+          "via": "text",
+          "context": "our Starlink Help Center. Create a support ticket here. By phone: +52 800 880 1382 If you don't have an account or can't access your account, contact us"
+        }
+      ],
+      "hoursMentions": [
+        "If you still need help, Starlink Support is available 24/7.",
+        "Call (24/7): 888-GO-STARLINK (888-467-8275)",
+        "Business hours: 9am–6pm WIB; Monday through Friday"
+      ],
+      "emails": [],
+      "socials": [
+        "x.com/starlink"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://starlink.com/support",
+      "finalUrl": "https://starlink.com/support",
+      "fetchedAt": "2026-12-24T22:02:42.113Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Starlink Help Center",
+      "contentHash": "d3d08d429abab325",
+      "phones": [
+        {
+          "number": "+18884678275",
+          "display": "888-467-8275",
+          "via": "tel-link",
+          "context": "Call (888) GO-STARLINK"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "x.com/starlink"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "How do I change my service plan?",
+          "url": "https://starlink.com/support/article/903869c7-4eff-bf52-76c8-2af222799734"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

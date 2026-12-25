@@ -1,0 +1,73 @@
+{
+  "slug": "pnc",
+  "fetchedAt": "2026-12-24T21:56:57.113Z",
+  "cfpb": {
+    "company": "PNC Bank N.A.",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 4036,
+    "timelyRate": 1,
+    "reliefRate": 0.10078997548351948,
+    "monetaryReliefRate": 0.08962135657858894,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 3301
+      },
+      {
+        "label": "In progress",
+        "count": 365
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 329
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 41
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Checking or savings account",
+        "count": 2341
+      },
+      {
+        "label": "Mortgage",
+        "count": 430
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 393
+      },
+      {
+        "label": "Credit card",
+        "count": 272
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Managing an account",
+        "count": 1422
+      },
+      {
+        "label": "Problem with a lender or other company charging your account",
+        "count": 305
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 272
+      },
+      {
+        "label": "Trouble during payment process",
+        "count": 234
+      },
+      {
+        "label": "Closing an account",
+        "count": 233
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=PNC+Bank+N.A.&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

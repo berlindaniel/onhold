@@ -9,14 +9,15 @@
     "https://www.verizon.com/support/contact-us/",
     "https://www.verizon.com/support/disconnect-cancel-mobile/",
     "https://www.verizon.com/support/residential/account/manage-service/cancel",
-    "https://www.verizon.com/accessibility/"
+    "https://www.verizon.com/accessibility/",
+    "https://www.verizon.com/about/account-security/overview"
   ],
   "datasets": {
     "cfpbCompany": null,
     "dotCarrier": null
   },
   "summary": "Verizon splits phone support between mobile (800-922-0204, or *611 from a Verizon phone) and Fios and home services (1-800-VERIZON), with separate accessibility and fraud lines. Chat opens with the AI-based Verizon Assistant and offers live agents around the clock; cancellations go through a call or a chat.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "mobile-customer-service",
@@ -220,6 +221,7 @@
       "web",
       "app"
     ],
+    "url": "https://www.verizon.com/support/contact-us/",
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": {
@@ -348,15 +350,16 @@
     {
       "task": "complaint",
       "label": "File a Notice of Dispute",
-      "path": "unknown",
-      "url": null,
+      "path": "online",
+      "url": "https://www.verizon.com/about/nod/notice-of-dispute-wireless-form",
       "note": "The customer agreement requires written notice to Verizon's dispute resolution manager, using its Notice of Dispute form, at least 60 days before starting arbitration.",
       "specs": [
         {"label": "Method", "value": "Notice of Dispute form"},
         {"label": "Deadline", "value": "60 days before arbitration"}
       ],
       "sources": [
-        "s6"
+        "s6",
+        "s13"
       ]
     }
   ],
@@ -427,28 +430,28 @@
       "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
       "publisher": "Verizon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s2": {
       "title": "How to disconnect your Verizon Fios service FAQs",
       "url": "https://www.verizon.com/support/residential/account/manage-service/cancel",
       "publisher": "Verizon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s3": {
       "title": "Accessibility Resource Center",
       "url": "https://www.verizon.com/accessibility/",
       "publisher": "Verizon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s4": {
       "title": "Identify and Protect Against Hacks & Fraud",
       "url": "https://www.verizon.com/about/account-security/overview",
       "publisher": "Verizon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s5": {
       "title": "Paying your Verizon mobile bill FAQs",
@@ -462,7 +465,7 @@
       "url": "https://www.verizon.com/support/customer-agreement/",
       "publisher": "Verizon",
       "kind": "company",
-      "checkedAt": "2026-12-23"
+      "checkedAt": "2026-12-24"
     },
     "s7": {
       "title": "Understand and change your mobile plan FAQs",
@@ -498,6 +501,13 @@
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
       "checkedAt": "2026-12-23"
+    },
+    "s13": {
+      "title": "Notice of dispute form",
+      "url": "https://www.verizon.com/about/nod/notice-of-dispute-wireless-form",
+      "publisher": "Verizon",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
     }
   }
 }

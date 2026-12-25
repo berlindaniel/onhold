@@ -1,0 +1,481 @@
+{
+  "slug": "best-buy",
+  "name": "Best Buy",
+  "shortName": "Best Buy",
+  "industry": "retail-tech",
+  "domain": "bestbuy.com",
+  "hq": "Richfield, MN",
+  "seeds": [
+    "https://www.bestbuy.com/contact-us",
+    "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
+    "https://www.bestbuy.com/site/services/computer-tablet-services/pcmcat138100050019.c?id=pcmcat138100050019"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Best Buy's Contact Us page offers chat and one main number, 888-237-8289, which Best Buy says is answered 24 hours a day, 7 days a week. An AI assistant works on the site, in the app and on the phone line and can pass customers to an agent.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18882378289",
+      "display": "888-237-8289",
+      "vanity": "1-888-BEST-BUY",
+      "primary": true,
+      "handles": [
+        "Orders",
+        "Returns",
+        "Memberships",
+        "Delivery",
+        "Geek Squad"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "Accenture, which worked on the system, says a gen AI virtual assistant answers customers who call support and connects them to an agent if they want a person.",
+      "callback": null,
+      "humanRoute": "My Best Buy Total members who call from the phone number on their membership are routed straight to an expert.",
+      "shortcut": "Total members: call from linked number",
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "geek-squad",
+      "label": "Geek Squad",
+      "number": "+18004335778",
+      "display": "800-433-5778",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Computer and tablet repair",
+        "Tech support"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Best Buy Mobile",
+      "number": "+18777022211",
+      "display": "877-702-2211",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Phone returns by mail",
+        "Activated devices"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "06:00",
+            "close": "24:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://www.bestbuy.com/contact-us",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": "Google Cloud (Gemini and Vertex AI)",
+    "note": "'Chat now' is on the Contact Us page. Accenture says Best Buy's gen AI virtual assistant works on BestBuy.com and in the app and connects customers to a care agent if they want one. For My Best Buy Total members, Best Buy says experts are available by chat 24/7 after signing in.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s3",
+      "s4",
+      "s6"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Best Buy stores",
+      "value": null,
+      "url": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
+      "staffedByPeople": true,
+      "note": "Any store or online purchase from Best Buy can be returned to any Best Buy store.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Geek Squad chat",
+      "value": null,
+      "url": "https://www.bestbuy.com/site/electronics/services/pcmcat1528819595254.c?id=pcmcat1528819595254",
+      "staffedByPeople": true,
+      "note": "The Services page offers a chat with a Geek Squad Agent.",
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return an item for a refund",
+      "path": "online",
+      "url": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
+      "note": "Returns can go to any store or by mail with a free prepaid label from the order page. The standard window is 15 days, 60 days for My Best Buy Plus and Total members, and 14 days for activatable devices. Most purchases from October 30 to December 31, 2026 can be returned until January 15, 2027. Some opened products carry a 15% restocking fee. Mailed returns are processed within 7 to 10 business days of receipt, and the bank may take up to 10 more days.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "15 days (standard)"
+        },
+        {
+          "label": "Return window: Plus and Total members",
+          "value": "60 days"
+        },
+        {
+          "label": "Return window: activatable devices",
+          "value": "14 days (Verizon 30 days)"
+        },
+        {
+          "label": "Holiday deadline",
+          "value": "Jan 15 2027 (most items bought Oct 30 – Dec 31 2026)"
+        },
+        {
+          "label": "Restocking fee",
+          "value": "15% on some opened products"
+        },
+        {
+          "label": "Start point",
+          "value": "Any store or the order page for a free label"
+        },
+        {
+          "label": "Refund time: by mail",
+          "value": "7–10 business days after receipt"
+        },
+        {
+          "label": "Refund time: bank",
+          "value": "Up to 10 more days"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel an order",
+      "path": "mixed",
+      "url": "https://www.bestbuy.com/site/help-topics/cancel-your-order/pcmcat203900050004.c?id=pcmcat203900050004",
+      "note": "Open the order and use the Cancel button beside the item, which works until the shipping process starts. Store pickup orders can be cancelled at any time. Scheduled delivery or installation is cancelled by calling 888-237-8289 one day before the appointment. Orders paid by gift card are credited within 30 minutes.",
+      "specs": [
+        {
+          "label": "Deadline: shipping",
+          "value": "Before the shipping process starts"
+        },
+        {
+          "label": "Deadline: store pickup",
+          "value": "Any time (held 5 days)"
+        },
+        {
+          "label": "Deadline: delivery or installation",
+          "value": "1 day before the appointment"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Digital content"
+        },
+        {
+          "label": "Web",
+          "value": "Order details > Cancel"
+        },
+        {
+          "label": "Phone: delivery or installation",
+          "value": "888-237-8289"
+        },
+        {
+          "label": "Refund time: gift card",
+          "value": "Within 30 minutes"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report a damaged or wrong item",
+      "path": "mixed",
+      "url": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
+      "note": "Damaged, defective or incorrect items go back to Best Buy within the return period for a replacement; for a mail return Best Buy asks customers to call 888-237-8289 first. For major appliances, customers can refuse the delivery or call straight away, not the store. For Marketplace items, customers notify the seller through their Best Buy account.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Within the return period"
+        },
+        {
+          "label": "Start point",
+          "value": "Any store for a replacement"
+        },
+        {
+          "label": "Phone: return by mail",
+          "value": "888-237-8289"
+        },
+        {
+          "label": "Phone: major appliances",
+          "value": "888-237-8289 (not the store)"
+        },
+        {
+          "label": "Web: Marketplace items",
+          "value": "Best Buy account > notify the seller"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel My Best Buy Plus or Total",
+      "path": "online",
+      "url": "https://www.bestbuy.com/site/best-buy-membership/best-buy-membership-faqs/pcmcat1630361388557.c?id=pcmcat1630361388557",
+      "note": "Memberships renew yearly and can be cancelled in the BestBuy.com account or by calling 888-237-8289. Within 60 days of purchase or renewal the fee is refunded in full, less the value of benefits used; after that the refund is prorated, less benefits used. Cancelling Total also ends its protection plans.",
+      "specs": [
+        {
+          "label": "Window: full refund",
+          "value": "60 days from purchase or renewal"
+        },
+        {
+          "label": "Refund after 60 days",
+          "value": "Prorated by days remaining"
+        },
+        {
+          "label": "Deduction",
+          "value": "Value of benefits already used"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Total protection plans end with the membership"
+        },
+        {
+          "label": "Web",
+          "value": "BestBuy.com account > subscriptions"
+        },
+        {
+          "label": "Phone",
+          "value": "888-237-8289"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s9"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://www.bestbuy.com/contact-us",
+      "note": "Best Buy's Contact Us page offers topic menus, chat and 888-237-8289, and lists no separate complaints form.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Contact Us page"
+        },
+        {
+          "label": "Method",
+          "value": "Chat or phone"
+        },
+        {
+          "label": "Phone",
+          "value": "888-237-8289"
+        },
+        {
+          "label": "Phone hours",
+          "value": "24 hours daily"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Accenture says a gen AI virtual assistant offers self-service on BestBuy.com, in the app and on the support line before connecting customers to an agent. Best Buy began rolling out a second assistant, Ask Blue, in August 2026.",
+    "statements": [
+      {
+        "date": "2024-04-09",
+        "text": "Best Buy, Google Cloud and Accenture announced a gen AI virtual assistant for US customers on BestBuy.com, in the app and on the phone line, covering troubleshooting, delivery changes and memberships, plus real-time tools for care agents.",
+        "sources": [
+          "s6"
+        ]
+      },
+      {
+        "date": "2025-05",
+        "text": "CEO Corie Barry told investors that updated phone menus and conversational AI in Best Buy's customer service centers had lowered contact costs and reduced call transfers while improving customer satisfaction.",
+        "sources": [
+          "s10"
+        ]
+      },
+      {
+        "date": "2026-08",
+        "text": "Best Buy announced Ask Blue, a conversational AI shopping and support assistant on its website that can connect a customer with a human support specialist.",
+        "sources": [
+          "s11"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Specialty Retailers 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 80,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.bestbuy.com/contact-us",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Best Buy Return & Exchange Policy",
+      "url": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Best Buy humanizes the customer support experience",
+      "url": "https://www.accenture.com/us-en/case-studies/data-ai/best-buy-humanizes-customer-experience-genai",
+      "publisher": "Accenture",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Best Buy Membership FAQs",
+      "url": "https://www.bestbuy.com/site/best-buy-membership/best-buy-membership-faqs/pcmcat1630361388557.c?id=pcmcat1630361388557",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Computer, Laptop & Tablet Repairs & Services by Geek Squad",
+      "url": "https://www.bestbuy.com/site/services/computer-tablet-services/pcmcat138100050019.c?id=pcmcat138100050019",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Best Buy, Google Cloud and Accenture Partner to Create a Better Customer Support Experience with Generative AI",
+      "url": "https://newsroom.accenture.com/news/2024/best-buy-google-cloud-and-accenture-partner-to-create-a-better-customer-support-experience-with-generative-ai",
+      "publisher": "Accenture",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Services",
+      "url": "https://www.bestbuy.com/site/electronics/services/pcmcat1528819595254.c?id=pcmcat1528819595254",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Cancel or Change Your Best Buy Order",
+      "url": "https://www.bestbuy.com/site/help-topics/cancel-your-order/pcmcat203900050004.c?id=pcmcat203900050004",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "My Best Buy Memberships",
+      "url": "https://www.bestbuy.com/site/electronics/best-buy-membership/pcmcat1679668833285.c?id=pcmcat1679668833285",
+      "publisher": "Best Buy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Best Buy to integrate agentic AI to improve customer service",
+      "url": "https://www.digitalcommerce360.com/2025/05/30/best-buy-agentic-ai-customer-service/",
+      "publisher": "Digital Commerce 360",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "How Best Buy is using AI",
+      "url": "https://www.digitalcommerce360.com/2026/09/24/ecommerce-trends-how-best-buy-is-using-ai/",
+      "publisher": "Digital Commerce 360",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

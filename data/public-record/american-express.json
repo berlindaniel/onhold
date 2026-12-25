@@ -1,0 +1,73 @@
+{
+  "slug": "american-express",
+  "fetchedAt": "2026-12-24T21:55:56.196Z",
+  "cfpb": {
+    "company": "AMERICAN EXPRESS COMPANY",
+    "windowStart": "2025-12-01",
+    "windowEnd": "2026-11-30",
+    "complaints": 11999,
+    "timelyRate": 0.9897491457621469,
+    "reliefRate": 0.2439106332941374,
+    "monetaryReliefRate": 0.11120443473878716,
+    "responses": [
+      {
+        "label": "Closed with explanation",
+        "count": 9002
+      },
+      {
+        "label": "Closed with non-monetary relief",
+        "count": 1580
+      },
+      {
+        "label": "Closed with monetary relief",
+        "count": 1324
+      },
+      {
+        "label": "In progress",
+        "count": 93
+      }
+    ],
+    "topProducts": [
+      {
+        "label": "Credit card",
+        "count": 6213
+      },
+      {
+        "label": "Credit reporting or other personal consumer reports",
+        "count": 2795
+      },
+      {
+        "label": "Debt collection",
+        "count": 1696
+      },
+      {
+        "label": "Checking or savings account",
+        "count": 614
+      }
+    ],
+    "topIssues": [
+      {
+        "label": "Problem with a purchase shown on your statement",
+        "count": 2223
+      },
+      {
+        "label": "Incorrect information on your report",
+        "count": 1879
+      },
+      {
+        "label": "Other features, terms, or problems",
+        "count": 1054
+      },
+      {
+        "label": "Took or threatened to take negative or legal action",
+        "count": 784
+      },
+      {
+        "label": "Problem with a company's investigation into an existing problem",
+        "count": 736
+      }
+    ],
+    "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=AMERICAN+EXPRESS+COMPANY&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"
+  },
+  "dot": null
+}

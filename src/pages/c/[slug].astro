@@ -31,6 +31,8 @@ const f = c.facts;
 const m = measures(c);
 const history = trend(c);
 const primary = f.phones.find((p) => p.primary) ?? null;
+// no number on file means "not confirmed", not "no phone", when the company's own pages could not be read
+const phoneDoor = !primary && f.coverageNote ? 'unknown' : c.door.phone;
 const sourceIds = Object.keys(f.sources).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const tri = (value: boolean | null): { kind: GlyphKind; label: string } =>
@@ -144,9 +146,9 @@ const peers: Bar[] = cfpb
             <dl class="spec">
               <div><dt>Number</dt><dd>{primary
                 ? <span class="number"><a class="num" href={`tel:${primary.number}`}>{primary.display}</a> <button class="btn btn--quiet btn--small" type="button" data-copy={primary.display} aria-label="Copy number"><Icon name="copy" /> <span data-copy-label>Copy</span></button></span>
-                : <>None published <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
-              <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : 'None'}</dd></div>
-              <div><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
+                : <>{f.coverageNote ? 'Not confirmed' : 'None published'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
+              <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
+              <div><dt>Answered by</dt><dd><Glyph kind={phoneDoor} label={DOOR[phoneDoor]} text small /></dd></div>
               <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
               <div><dt>Source</dt><dd>{primary ? <SourceKeys refs={primary.sources} /> : 'None'}</dd></div>
             </dl>
@@ -157,8 +159,9 @@ const peers: Bar[] = cfpb
             <dl class="spec">
               <div><dt>Name</dt><dd>{f.chat.available
                 ? <>{f.chat.name ?? `${f.shortName} chat`}<span class="detail">{f.chat.surfaces.map((surface) => SURFACE[surface]).join(' + ') || 'Location not confirmed'}</span></>
-                : 'None found'}</dd></div>
-              <div><dt>Human hours</dt><dd>{f.chat.available ? <OpenHours hours={f.chat.humanHours as Hours} /> : 'None'}</dd></div>
+                : f.coverageNote ? 'Not confirmed' : 'None found'}</dd></div>
+              {f.chat.url && <div><dt>Link</dt><dd><a href={f.chat.url} rel="noopener">{host(f.chat.url)}</a></dd></div>}
+              <div><dt>Human hours</dt><dd>{f.chat.available ? <OpenHours hours={f.chat.humanHours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={c.door.chat} label={DOOR[c.door.chat]} text small /></dd></div>
               <div><dt>Transfer to human</dt><dd><Glyph kind={tri(f.chat.humanHandoff).kind} label={tri(f.chat.humanHandoff).label} text small /></dd></div>
               <div><dt>Source</dt><dd>{f.chat.sources.length ? <SourceKeys refs={f.chat.sources} /> : 'None'}</dd></div>
@@ -411,13 +414,15 @@ const peers: Bar[] = cfpb
   }
   .company {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--s-4);
     padding-top: var(--s-4);
   }
+  /* never narrower than its longest word: what does not fit beside it moves to the next line */
   .company h1 {
     flex: 1 1 0;
-    min-width: 0;
+    min-width: min-content;
   }
 
   /* the same parts carry the same names on a row of the index: see Travel.astro */

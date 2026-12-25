@@ -1,0 +1,250 @@
+{
+  "slug": "lowes",
+  "name": "Lowe's",
+  "shortName": "Lowe's",
+  "industry": "retail-tech",
+  "domain": "lowes.com",
+  "hq": "Mooresville, NC",
+  "seeds": [
+    "https://corporate.lowes.com/contact-us"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Lowe's corporate site sends customer service questions to the contact page on Lowes.com or to 800-445-6937. Lowes.com also has Mylow, an AI assistant for home improvement and product questions.",
+  "coverageNote": "Lowes.com could not be read by our tools, so this page rests on Lowe's corporate site and news reports. Hours, support chat and other routes marked not confirmed may be published there.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18004456937",
+      "display": "800-445-6937",
+      "vanity": "1-800-44LOWES",
+      "primary": true,
+      "handles": [
+        "General customer service"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": false,
+    "name": null,
+    "surfaces": [],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "No support chat could be confirmed because Lowes.com could not be read. Mylow, an assistant for project and product questions, is listed under other channels.",
+    "shortcut": null,
+    "sources": []
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Lowes.com contact page",
+      "value": "lowes.com/l/contact-us",
+      "url": "https://www.lowes.com/l/contact-us.html",
+      "staffedByPeople": null,
+      "note": "Linked from Lowe's corporate contact page for customer service inquiries.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Lowe's stores",
+      "value": null,
+      "url": null,
+      "staffedByPeople": true,
+      "note": "Returns can be dropped off at a store.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Mylow project and product assistant",
+      "value": null,
+      "url": "https://www.lowes.com/Mylow",
+      "staffedByPeople": false,
+      "note": "An AI assistant for home improvement, project and product questions. The pages read do not describe it handling returns or order problems.",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Return an item for a refund",
+      "path": "mixed",
+      "url": null,
+      "note": "Hunker reported in December 2026 that most unused merchandise can be returned within 90 days, by mail or at a store. The window is 365 days for trees, shrubs and perennials and for purchases on a Lowe's credit card or business rewards account, 30 days for other plants and 48 hours for tile saws. Trading cards, whole-house generators and safety masks cannot be returned.",
+      "specs": [
+        {
+          "label": "Return window",
+          "value": "90 days (most unused items)"
+        },
+        {
+          "label": "Return window: Lowe's credit card",
+          "value": "365 days"
+        },
+        {
+          "label": "Return window: trees and shrubs and perennials",
+          "value": "365 days"
+        },
+        {
+          "label": "Return window: other plants",
+          "value": "30 days"
+        },
+        {
+          "label": "Return window: tile saws",
+          "value": "48 hours"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Trading cards and whole-house generators and safety masks"
+        },
+        {
+          "label": "Start point",
+          "value": "Any store or by mail"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "contact",
+      "url": "https://corporate.lowes.com/contact-us",
+      "note": "Lowe's corporate contact page directs customer service inquiries to the Lowes.com contact page or 800-445-6937, and lists no separate complaints address.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Lowes.com contact page"
+        },
+        {
+          "label": "Phone",
+          "value": "800-445-6937"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Mylow, an AI assistant, answers project and product questions on Lowes.com. Lowe's has also tested an AI voice agent that takes calls to its stores. The pages read do not describe automation on the main customer service line.",
+    "statements": [
+      {
+        "date": "2025-03-05",
+        "text": "Lowe's launched Mylow, a virtual home improvement assistant developed with OpenAI, on desktop and mobile web, with voice and app versions to follow.",
+        "sources": [
+          "s2"
+        ]
+      },
+      {
+        "date": "2026-02-04",
+        "text": "Lowe's executive Chandu Nair told Retail Brew that an AI voice agent tested in all stores since 2025 takes customer calls and answers many of them without a handoff to a person.",
+        "sources": [
+          "s5"
+        ]
+      },
+      {
+        "date": "2026-12-09",
+        "text": "Lowe's said customers had more than 2 million conversations with Mylow over Black Friday weekend, and that Mylow and its store-associate version had answered more than 40 million home improvement questions.",
+        "sources": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Specialty Retailers 2026",
+      "value": 81,
+      "scale": 100,
+      "industryAverage": 80,
+      "year": 2026,
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Online Retailers 2026",
+      "value": 74,
+      "scale": 100,
+      "industryAverage": 79,
+      "year": 2026,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://corporate.lowes.com/contact-us",
+      "publisher": "Lowe's",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Meet Mylow: Lowe's Unveils First Ever AI-Powered Virtual Home Improvement Assistant",
+      "url": "https://corporate.lowes.com/newsroom/stories/inside-lowes/meet-mylow-lowes-unveils-first-ever-ai-powered-virtual-home-improvement-assistant",
+      "publisher": "Lowe's",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Lowe's Builds Mylow to Turn Requests from Outside AI Agents Into Orders",
+      "url": "https://distributionstrategy.com/2026/12/lowes-builds-mylow-to-turn-requests-from-outside-ai-agents-into-orders/",
+      "publisher": "Distribution Strategy Group",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Lowe's Made A Return Policy Change That Shoppers Might Not Love",
+      "url": "https://www.hunker.com/2332304/lowes-return-policy-change/",
+      "publisher": "Hunker",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Lowe's tests AI voice agents to handle customer calls across all stores",
+      "url": "https://www.retailbrew.com/stories/2026/02/04/lowe-s-tests-ai-voice-agents-to-handle-customer-calls-across-all-stores",
+      "publisher": "Retail Brew",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "ACSI Retail and Consumer Shipping Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/01/26jan_Retail-Shipping-Study-Final.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

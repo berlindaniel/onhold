@@ -1,0 +1,465 @@
+{
+  "slug": "jetblue",
+  "name": "JetBlue Airways",
+  "shortName": "JetBlue",
+  "industry": "airline",
+  "domain": "jetblue.com",
+  "hq": "New York, NY",
+  "seeds": [
+    "https://www.jetblue.com/at-the-airport/accessibility-assistance/intellectual-developmental-cognitive-disabilities",
+    "https://www.jetblue.com/help/bag-claims",
+    "https://www.jetblue.com/at-the-airport/accessibility-assistance/accessibility-information",
+    "https://www.jetblue.com/help/receipts-and-itineraries",
+    "https://www.jetblue.com/contact-us"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": "JetBlue Airways"
+  },
+  "summary": "JetBlue's contact page names chat as the fastest way to get help and also offers Apple Messages and an email form. Phone lines cover general support, bag claims, disability assistance and vacation packages. Changing or cancelling by phone or chat costs $25 per person; doing it online avoids that fee.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-support",
+      "label": "Customer Support",
+      "number": "+18005382583",
+      "display": "800-538-2583",
+      "vanity": "1-800-JETBLUE",
+      "primary": true,
+      "handles": [
+        "Booking help",
+        "Special service requests",
+        "Hotel reimbursement"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "baggage",
+      "label": "Central Baggage Services",
+      "number": "+18665385438",
+      "display": "866-538-5438",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Bag claim help",
+        "Damage to a delayed bag"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "label": "Disability Assistance Line",
+      "number": "+18552325463",
+      "display": "855-232-5463",
+      "vanity": "1-855-ADA-LINE",
+      "primary": false,
+      "handles": [
+        "Disability assistance",
+        "Accessibility concerns after travel"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "For an accessibility concern after travel, JetBlue says to call and ask to speak with a CRO (Complaints Resolution Official).",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "vacations",
+      "label": "JetBlue Vacations",
+      "number": "+18445282229",
+      "display": "844-528-2229",
+      "vanity": "1-844-JBVACAY",
+      "primary": false,
+      "handles": [
+        "Vacation packages",
+        "Package receipts"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Amelia",
+    "surfaces": [
+      "web",
+      "app",
+      "imessage"
+    ],
+    "url": "https://www.jetblue.com/contact-us",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": "ASAPP",
+    "note": "JetBlue's contact page offers Start a chat and a separate Apple Messages conversation. Vendor ASAPP says JetBlue's AI agent is called Amelia 2.0 and that JetBlue crewmembers also handle conversations. JetBlue's own pages do not give chat hours or describe the handoff.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s10"
+    ]
+  },
+  "channels": [
+    {
+      "type": "messaging",
+      "label": "Apple Messages",
+      "value": null,
+      "url": "https://www.jetblue.com/contact-us",
+      "staffedByPeople": null,
+      "note": "The contact page links a conversation in Apple Messages as an alternative to web chat.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Email form",
+      "value": null,
+      "url": "https://www.jetblue.com/contact-us",
+      "staffedByPeople": null,
+      "note": "For feedback about a JetBlue trip. JetBlue says responses may take up to 10 days.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Customer Support postal address",
+      "value": "JetBlue Airways Corporation, Attn: Customer Support, 27-01 Queen Plaza North, Long Island, NY 11101",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "As printed by the Department of Transportation.",
+      "sources": [
+        "s12"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay",
+      "value": "Dial 711",
+      "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/accessibility-information",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "refund",
+      "label": "Refund a ticket",
+      "path": "online",
+      "url": "https://www.jetblue.com/help/refunds",
+      "note": "Refunds start by cancelling the trip in Manage Trips. Refundable fares cancelled before departure go back to the original form of payment; most other refunds are JetBlue travel credit. JetBlue lists travel credit as immediate and credit card refunds as 7 to 10 business days.",
+      "specs": [
+        {
+          "label": "Eligible: refund to original payment",
+          "value": "Refundable fares or trips JetBlue disrupted"
+        },
+        {
+          "label": "Deadline",
+          "value": "Before scheduled departure"
+        },
+        {
+          "label": "Start point",
+          "value": "Manage Trips then cancel"
+        },
+        {
+          "label": "Refund time: credit card",
+          "value": "7 to 10 business days"
+        },
+        {
+          "label": "Refund time: travel credit",
+          "value": "Immediate"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a flight",
+      "path": "online",
+      "url": "https://www.jetblue.com/help/changes-cancellations-and-standby",
+      "note": "Changes must be made before scheduled departure. Most fares have no change fee except Base fares, and any fare difference applies. JetBlue adds a $25 nonrefundable fee per person for changing or cancelling by phone or chat.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Before scheduled departure"
+        },
+        {
+          "label": "Change fee",
+          "value": "None on most fares except Base fares"
+        },
+        {
+          "label": "Fee: by phone or chat",
+          "value": "$25 per person"
+        },
+        {
+          "label": "Start point",
+          "value": "Manage Trips"
+        },
+        {
+          "label": "Web",
+          "value": "Confirmation code and last name"
+        }
+      ],
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a flight",
+      "path": "online",
+      "url": "https://www.jetblue.com/help/changes-cancellations-and-standby",
+      "note": "Trips booked 7 or more days before departure can be cancelled within 24 hours of booking with no cancellation fee, if the whole booking is cancelled. This does not apply to JetBlue Vacations. After that, nonrefundable fares return any balance as travel credit. Cancelling by phone or chat adds $25 per person.",
+      "specs": [
+        {
+          "label": "No-fee window",
+          "value": "24 hours from booking"
+        },
+        {
+          "label": "Condition",
+          "value": "Booked 7 or more days before departure"
+        },
+        {
+          "label": "Exclusion",
+          "value": "JetBlue Vacations bookings"
+        },
+        {
+          "label": "Fee: by phone or chat",
+          "value": "$25 per person"
+        },
+        {
+          "label": "Start point",
+          "value": "Manage Trips"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report delayed or damaged baggage",
+      "path": "online",
+      "url": "https://www.jetblue.com/help/bag-claims",
+      "note": "JetBlue asks for the online claim form within four hours of landing. If a delayed bag arrives damaged, call Central Baggage Services within four hours of delivery with photos of the damage. The claim portal shows status and takes receipts for essentials.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "4 hours from landing"
+        },
+        {
+          "label": "Deadline: damage to a delayed bag",
+          "value": "4 hours from delivery"
+        },
+        {
+          "label": "Web",
+          "value": "Online claim form"
+        },
+        {
+          "label": "Phone",
+          "value": "866-538-5438"
+        }
+      ],
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "online",
+      "url": "https://www.jetblue.com/contact-us",
+      "note": "Complaints go through the form on the contact page, and responses may take up to 10 days. JetBlue asks customers with an accessibility concern after travel to call 855-232-5463 and ask for a Complaints Resolution Official, because email is slower for those cases.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Email form on the contact page"
+        },
+        {
+          "label": "Response time",
+          "value": "Up to 10 days"
+        },
+        {
+          "label": "Phone: accessibility concerns",
+          "value": "855-232-5463"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s6"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "ASAPP, JetBlue's customer support technology vendor, says JetBlue uses an AI agent called Amelia 2.0 that handles basic and complex customer interactions. JetBlue's contact page puts chat ahead of its other contact options.",
+    "statements": [
+      {
+        "date": "2021-01-27",
+        "text": "JetBlue selected ASAPP's artificial intelligence platform for its digital and telephone support channels, to raise the productivity of the crewmembers who work on them.",
+        "sources": [
+          "s11"
+        ]
+      },
+      {
+        "date": "2023-05",
+        "text": "ASAPP reported that JetBlue's virtual agents reached a 45% containment rate in May 2023, up 36% from a year earlier.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Airlines 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s13"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.jetblue.com/contact-us",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Customer Service Plan",
+      "url": "https://www.jetblue.com/customer-assurance/customer-service-plan",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Intellectual, Developmental & Cognitive Disabilities",
+      "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/intellectual-developmental-cognitive-disabilities",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Bag Claims",
+      "url": "https://www.jetblue.com/help/bag-claims",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Accessibility Information",
+      "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/accessibility-information",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Air Travel Accessibility Concerns",
+      "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/air-travel-accessibility-concerns",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Receipts and Itineraries",
+      "url": "https://www.jetblue.com/help/receipts-and-itineraries",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Refunds",
+      "url": "https://www.jetblue.com/help/refunds",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Changes, Cancellations, and Standby",
+      "url": "https://www.jetblue.com/help/changes-cancellations-and-standby",
+      "publisher": "JetBlue",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "ASAPP AI drives digital adoption in JetBlue's CX transformation",
+      "url": "https://www.asapp.com/case-studies/jetblue-case-study",
+      "publisher": "ASAPP",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "JetBlue Selects ASAPP Artificial Intelligence Platform for Customer Experience Transformation",
+      "url": "https://www.asapp.com/press/jetblue-selects-asapp-artificial-intelligence-platform-for-customer-experience-transformation",
+      "publisher": "ASAPP",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Airline Consumer Contacts",
+      "url": "https://www.transportation.gov/airconsumer/airline-consumer-contacts",
+      "publisher": "U.S. Department of Transportation",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

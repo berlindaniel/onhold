@@ -90,6 +90,8 @@ export const Chat = z.object({
   /** Product name of the assistant if it has one, e.g. "Erica", "Eno", "Xfinity Assistant" */
   name: z.string().nullable().default(null),
   surfaces: z.array(z.enum(['web', 'app', 'sms', 'imessage', 'whatsapp', 'facebook', 'x'])).default([]),
+  /** The company's own page where the chat opens. null when it lives only in the app or no page is known to open it */
+  url: z.string().url().nullable().default(null),
   frontDoor: FrontDoor,
   /** Can a chat reach a human agent? true / false / null = no source says */
   humanHandoff: z.boolean().nullable(),

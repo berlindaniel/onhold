@@ -1,30 +1,30 @@
 {
   "slug": "capital-one",
-  "fetchedAt": "2026-12-23T05:50:52.106Z",
+  "fetchedAt": "2026-12-24T21:56:17.218Z",
   "cfpb": {
     "company": "CAPITAL ONE FINANCIAL CORPORATION",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 36743,
+    "complaints": 36734,
     "timelyRate": 1,
-    "reliefRate": 0.16684781094111417,
-    "monetaryReliefRate": 0.06172839506172839,
+    "reliefRate": 0.16710573750034663,
+    "monetaryReliefRate": 0.06178419899614542,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 29896
+        "count": 30035
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 3772
+        "count": 3798
       },
       {
         "label": "Closed with monetary relief",
-        "count": 2215
+        "count": 2228
       },
       {
         "label": "In progress",
-        "count": 860
+        "count": 673
       }
     ],
     "topProducts": [
@@ -34,21 +34,21 @@
       },
       {
         "label": "Credit reporting or other personal consumer reports",
-        "count": 10846
+        "count": 10836
       },
       {
         "label": "Checking or savings account",
-        "count": 4652
+        "count": 4653
       },
       {
         "label": "Debt collection",
-        "count": 3921
+        "count": 3920
       }
     ],
     "topIssues": [
       {
         "label": "Incorrect information on your report",
-        "count": 7306
+        "count": 7298
       },
       {
         "label": "Problem with a purchase shown on your statement",
@@ -56,11 +56,11 @@
       },
       {
         "label": "Managing an account",
-        "count": 2928
+        "count": 2929
       },
       {
         "label": "Problem with a company's investigation into an existing problem",
-        "count": 2728
+        "count": 2726
       },
       {
         "label": "Improper use of your report",

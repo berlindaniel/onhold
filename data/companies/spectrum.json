@@ -1,0 +1,475 @@
+{
+  "slug": "spectrum",
+  "name": "Spectrum (Charter)",
+  "shortName": "Spectrum",
+  "industry": "telecom",
+  "domain": "spectrum.com",
+  "hq": "Stamford, CT",
+  "seeds": [
+    "https://www.spectrum.com/contact-us",
+    "https://www.spectrum.com/policies/annual-notice",
+    "https://www.spectrum.com/mobile/contact-spectrum-mobile",
+    "https://community.spectrum.net/discussion/173794/new-to-the-spectrum-community-please-take-a-moment-to-review-the-following-important-information",
+    "https://corporate.charter.com/newsroom/spectrum-launches-new-disability-support-team"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Spectrum staffs its main support lines and its chat around the clock, with a separate line for Spectrum Mobile. Home services are cancelled by phone or in writing. Charter, which runs Spectrum, bought Cox Communications on August 20, 2026; Cox customers still have their own support number.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18557577328",
+      "display": "1-855-757-7328",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Internet",
+        "TV",
+        "Home phone",
+        "Billing",
+        "Cancellations",
+        "Complaints"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "account-billing",
+      "label": "Account and billing support",
+      "number": "+18339490036",
+      "display": "833-949-0036",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Account questions",
+        "Billing"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "mobile",
+      "label": "Spectrum Mobile support",
+      "number": "+18667822681",
+      "display": "866-782-2681",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Spectrum Mobile service",
+        "Spectrum Mobile billing"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "service-changes",
+      "label": "Add, move or cancel service",
+      "number": "+18557077328",
+      "display": "855-707-7328",
+      "vanity": "1-855-70-SPECTRUM",
+      "primary": false,
+      "handles": [
+        "Adding services",
+        "Transfers",
+        "Cancellations"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "disability-support",
+      "label": "Disability Support",
+      "number": "+18447621301",
+      "display": "844-762-1301",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Closed captioning",
+        "Guide narration",
+        "Technical support for customers with disabilities"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.spectrum.net/chat",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "always"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Charter says live agents give technical and billing help by chat and that current customers can use Spectrum.net chat at any time. The Spectrum Mobile page offers a live agent 24/7, with Spanish-speaking chat agents daily from 11 a.m. to 8 p.m. Eastern. No page opened says whether an automated assistant answers first.",
+    "shortcut": null,
+    "sources": [
+      "s8",
+      "s4",
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Spectrum Stores",
+      "value": null,
+      "url": "https://www.spectrum.com/locations",
+      "staffedByPeople": true,
+      "note": "Nearly 100 stores offer a live video interpreter for American Sign Language at no cost.",
+      "sources": [
+        "s1",
+        "s9"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "Ask Spectrum on X",
+      "value": "@Ask_Spectrum",
+      "url": "https://x.com/Ask_Spectrum",
+      "staffedByPeople": null,
+      "note": "Company forum moderators send customers here by direct message, and to the Spectrum page on Facebook.",
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "type": "community",
+      "label": "Spectrum Community",
+      "value": null,
+      "url": "https://community.spectrum.net",
+      "staffedByPeople": true,
+      "note": "Posts marked Verified Employee Moderator come from staff, who usually reply within 24 hours. Moderators cannot add, remove, transfer or cancel services.",
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Written complaints",
+      "value": "Spectrum, Attention: Customer Complaint, 2 Digital Place, 4th Floor, Simpsonville, SC 29681",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For complaints that a call to customer service did not resolve.",
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel service",
+      "path": "contact",
+      "url": "https://www.spectrum.com/policies/residential-general-terms-and-conditions-of-service",
+      "note": "The residential terms say to cancel by calling 855-757-7328 or by sending written notice to 2 Digital Place, Floor 4, Simpsonville, SC 29681. Service is paid through the end of the current monthly period, and equipment not returned within 10 days is charged. Spectrum Mobile is cancelled at 833-559-2634 or in a store, with no proration of the monthly charge.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "855-757-7328"
+        },
+        {
+          "label": "Mail",
+          "value": "2 Digital Place Floor 4 Simpsonville SC 29681"
+        },
+        {
+          "label": "Phone: Spectrum Mobile",
+          "value": "833-559-2634 or a Spectrum Store"
+        },
+        {
+          "label": "Condition: final bill",
+          "value": "Charged through the end of the monthly period"
+        },
+        {
+          "label": "Deadline: equipment return",
+          "value": "10 days after termination"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s11"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Use the 30-day money-back guarantee",
+      "path": "contact",
+      "url": "https://www.spectrum.com/policies/residential-customer-guarantees",
+      "note": "New or upgraded services can be refunded if the request is made within 30 days of installation or the change of service, and the customer did not have that service in the previous 90 days. The money comes as a bill credit first. Taxes, fees and device purchases are not covered.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "30 days from installation or change of service"
+        },
+        {
+          "label": "Eligible",
+          "value": "Service not held in the previous 90 days"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Taxes and fees and device purchases"
+        },
+        {
+          "label": "Phone",
+          "value": "1-855-70-SPECTRUM"
+        },
+        {
+          "label": "Refund method",
+          "value": "Bill credit first then a refund if all services end"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Move service to a new address",
+      "path": "contact",
+      "url": "https://www.spectrum.com/contact-us",
+      "note": "Spectrum's contact page says to check availability at the new address and to call 888-692-8635 to activate service there.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Check availability at the new address"
+        },
+        {
+          "label": "Phone",
+          "value": "888-692-8635"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://www.spectrum.com/policies/annual-notice",
+      "note": "Spectrum asks customers to call 855-757-7328 first, then to mail an unresolved complaint to Customer Complaint, 2 Digital Place, 4th Floor, Simpsonville, SC 29681, or to go to the franchise authority or a listed state agency. A provider must answer a complaint served by the FCC within 30 days.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "855-757-7328"
+        },
+        {
+          "label": "Mail",
+          "value": "Customer Complaint 2 Digital Place 4th Floor Simpsonville SC 29681"
+        },
+        {
+          "label": "Escalation",
+          "value": "State agency or franchise authority or the FCC"
+        },
+        {
+          "label": "Response time: FCC complaint",
+          "value": "30 days"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s12"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Spectrum says live agents staff its phones and chat 24/7. The pages opened do not say whether an automated system answers calls or chats first.",
+    "statements": [
+      {
+        "date": "2026-08-20",
+        "text": "On closing the Cox purchase, Charter CEO Chris Winfrey wrote that Spectrum customers are supported entirely by U.S.-based employees and that all Cox offshore sales and service will move to the United States within 18 months.",
+        "sources": [
+          "s13"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Internet service providers (non-fiber) 2026",
+      "value": 71,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s14"
+      ]
+    },
+    {
+      "name": "ACSI",
+      "label": "ACSI Subscription TV Service 2026",
+      "value": 69,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Spectrum Customer Service & Support",
+      "url": "https://www.spectrum.com/contact-us",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "FCC Annual Notices and Complaint Procedures",
+      "url": "https://www.spectrum.com/policies/annual-notice",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Spectrum Residential General Terms and Conditions of Service",
+      "url": "https://www.spectrum.com/policies/residential-general-terms-and-conditions-of-service",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Contact Mobile Customer Support",
+      "url": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Spectrum Residential Customer Guarantee",
+      "url": "https://www.spectrum.com/policies/residential-customer-guarantees",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "New to the Spectrum Community? (post by an employee moderator)",
+      "url": "https://community.spectrum.net/discussion/173794/new-to-the-spectrum-community-please-take-a-moment-to-review-the-following-important-information",
+      "publisher": "Spectrum Community",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Spectrum Launches New Disability Support Team",
+      "url": "https://corporate.charter.com/newsroom/spectrum-launches-new-disability-support-team",
+      "publisher": "Charter Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Spectrum Chat Support Provides Customers with 24/7 Service",
+      "url": "https://corporate.charter.com/newsroom/spectrum-chat-support-provides-customers-with-24-7-service",
+      "publisher": "Charter Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Spectrum Offers In-Store Virtual ASL Service for Deaf Customers",
+      "url": "https://corporate.charter.com/newsroom/spectrum-offers-in-store-virtual-asl-service",
+      "publisher": "Charter Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Connectivity (forum thread with a moderator reply, November 2026)",
+      "url": "https://forums.cox.com/conversations/internet/connectivity/6af25be7a536d19d2e1e6267",
+      "publisher": "Cox Community",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Spectrum Residential Mobile Terms and Conditions of Service",
+      "url": "https://www.spectrum.com/policies/spectrum-residential-mobile-service-agreement",
+      "publisher": "Spectrum",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Filing an Informal Complaint",
+      "url": "https://www.fcc.gov/consumers/guides/filing-informal-complaint",
+      "publisher": "Federal Communications Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Charter-Cox Transaction",
+      "url": "https://corporate.charter.com/charter-cox-transaction",
+      "publisher": "Charter Communications",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Subscription TV Service 2026",
+      "url": "https://theacsi.com/industries/ai-and-digital-entertainment/subscription-tv-service/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

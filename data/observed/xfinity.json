@@ -1,47 +1,68 @@
 {
   "slug": "xfinity",
-  "runAt": "2026-12-23T05:50:49.839Z",
+  "runAt": "2026-12-24T22:03:07.994Z",
   "pages": [
     {
       "url": "https://www.xfinity.com/support/contact-us",
       "finalUrl": "https://www.xfinity.com/support/contact-us",
-      "fetchedAt": "2026-12-23T05:50:40.510Z",
+      "fetchedAt": "2026-12-24T22:02:54.419Z",
       "status": 200,
       "outcome": "ok",
-      "via": "http",
+      "via": "browser",
       "title": "Xfinity Customer Service - Contact Us",
-      "contentHash": "47d2a515ef2f05b8",
+      "contentHash": "0ab7f13ef21eed56",
       "phones": [],
-      "hoursMentions": [],
+      "hoursMentions": [
+        "We’re here to support you 24/7."
+      ],
+      "emails": [],
+      "socials": [
+        "m.me/xfinity",
+        "x.com/xfinitysupport"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
         "virtualAssistant": false,
         "callback": false,
-        "textSupport": false,
+        "textSupport": true,
         "tty": false,
-        "community": false
+        "community": true
       },
-      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+      "note": null
     },
     {
       "url": "https://www.xfinity.com/support/cancel-service",
       "finalUrl": "https://www.xfinity.com/cancel",
-      "fetchedAt": "2026-12-23T05:50:42.024Z",
+      "fetchedAt": "2026-12-24T22:03:01.019Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How to Cancel, Pause, or Move your Xfinity Services",
-      "contentHash": "469e32554e181166",
+      "contentHash": "2e98fc8b72a3d18e",
       "phones": [
         {
           "number": "+18009346489",
           "display": "800-934-6489",
           "via": "text",
-          "context": "finity service work better for you. If you need to cancel, call us at 1-800-934-6489, schedule a call or visit an Xfinity Store.It's easy to adjust your s"
+          "context": "finity service work better for you. If you need to cancel, call us at 1-800-934-6489, schedule a call or visit an Xfinity Store. It's easy to adjust your"
         }
       ],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "cancel or transfer the account to a new owner",
+          "url": "https://www.xfinity.com/support/account-management/bereavement"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -56,16 +77,23 @@
     {
       "url": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
       "finalUrl": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
-      "fetchedAt": "2026-12-23T05:50:43.971Z",
+      "fetchedAt": "2026-12-24T22:03:03.406Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Get Help from Xfinity Assistant",
-      "contentHash": "ad79ea733815ce91",
+      "contentHash": "de3b67df42e53e2c",
       "phones": [],
       "hoursMentions": [
         "Just chat with Xfinity Assistant to get help online 24/7.",
         "Get 24/7 real-time support, pay your bill, view plan details, get outage updates, and more."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [
+        "Say “Xfinity Assistant\":"
       ],
       "chatVendors": [],
       "signals": {
@@ -74,19 +102,19 @@
         "callback": false,
         "textSupport": false,
         "tty": true,
-        "community": false
+        "community": true
       },
       "note": null
     },
     {
       "url": "https://www.xfinity.com/support/articles/accessibility-services",
       "finalUrl": "https://www.xfinity.com/support/articles/accessibility-services",
-      "fetchedAt": "2026-12-23T05:50:49.435Z",
+      "fetchedAt": "2026-12-24T22:03:04.887Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Accessibility Support Center for Customers with Disabilities",
-      "contentHash": "4bc7d737b646d476",
+      "contentHash": "beb7e6dec4a83110",
       "phones": [
         {
           "number": "+18552700379",
@@ -96,8 +124,109 @@
         }
       ],
       "hoursMentions": [
-        "Contact the Accessibility Support Center Contact the center 8:00 a.m.–11:00 p.m."
+        "Contact the center 8:00 a.m.–11:00 p.m."
       ],
+      "emails": [
+        "accessibility@comcast.com"
+      ],
+      "socials": [],
+      "textCodes": [
+        "266278"
+      ],
+      "taskLinks": [],
+      "options": [
+        "Just say “accessibility” or the issue (e.g., “large-button remote,” “Audio description”)."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.xfinity.com/policies/mobile/bill-disclosures",
+      "finalUrl": "https://www.xfinity.com/policies/mobile/bill-disclosures",
+      "fetchedAt": "2026-12-24T22:03:05.982Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Xfinity Mobile and NOW Mobile Billing Disclosures",
+      "contentHash": "2801e8f2ed33c409",
+      "phones": [
+        {
+          "number": "+18889364968",
+          "display": "888-936-4968",
+          "via": "tel-link",
+          "context": "If you believe there is an error on your bill or have a question about your service, please call Xfinity Mobile customer support at (888) 936-4968 or call Comcast Business Mobile customer support at (844) 963-0206."
+        },
+        {
+          "number": "+18449630206",
+          "display": "844-963-0206",
+          "via": "tel-link",
+          "context": "If you believe there is an error on your bill or have a question about your service, please call Xfinity Mobile customer support at (888) 936-4968 or call Comcast Business Mobile customer support at (844) 963-0206."
+        },
+        {
+          "number": "+18007352929",
+          "display": "800-735-2929",
+          "via": "tel-link",
+          "context": "English: 1 (800) 735-2929"
+        },
+        {
+          "number": "+18008553000",
+          "display": "800-855-3000",
+          "via": "tel-link",
+          "context": "Spanish: 1 (800) 855-3000"
+        },
+        {
+          "number": "+18007352922",
+          "display": "800-735-2922",
+          "via": "tel-link",
+          "context": "English: 1 (800) 735-2922"
+        },
+        {
+          "number": "+18008547784",
+          "display": "800-854-7784",
+          "via": "tel-link",
+          "context": "English & Spanish: 1 (800) 854-7784"
+        },
+        {
+          "number": "+18883821222",
+          "display": "888-382-1222",
+          "via": "tel-link",
+          "context": "Telephone Solicitors are prohibited from placing calls to any consumer listed on the National Do Not Call Registry. If you are receiving unwanted phone calls, you can register your telephone number on the National Do Not"
+        },
+        {
+          "number": "+18884275772",
+          "display": "888-427-5772",
+          "via": "tel-link",
+          "context": "If you have a question about your bill, please call Xfinity Mobile customer support at (888) 936-4968 or call Comcast Business Mobile customer support at (844) 963-0206. If you are not satisfied with Xfinity Mobile’s res"
+        },
+        {
+          "number": "+18006497570",
+          "display": "800-649-7570",
+          "via": "text",
+          "context": "ng means if you prefer not to submit your complaint online: Telephone 1-800-649-7570 (8:30 AM to 4:30 PM, Monday through Friday) Mail California Public Ut"
+        }
+      ],
+      "hoursMentions": [
+        "1-800-649-7570 (8:30 AM to 4:30 PM, Monday through Friday)"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "complaint",
+          "label": "complaint form",
+          "url": "https://portal.ct.gov/-/media/DCP/pdf/forms/ComplaintFormNoCallpdf.pdf?la=en&hash=F82A7414702DCDF0C3539689B3CB2B5D"
+        }
+      ],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,

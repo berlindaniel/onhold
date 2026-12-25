@@ -1,0 +1,142 @@
+{
+  "slug": "cash-app",
+  "runAt": "2026-12-24T22:02:48.418Z",
+  "pages": [
+    {
+      "url": "https://cash.app/us/en/legal/tos",
+      "finalUrl": "https://cash.app/us/en/legal/tos",
+      "fetchedAt": "2026-12-24T22:02:31.602Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "US | Terms of Service | Cash App",
+      "contentHash": "a2a2084d577bfa96",
+      "phones": [
+        {
+          "number": "+18009691940",
+          "display": "800-969-1940",
+          "via": "text",
+          "context": "you can submit a dispute in the app via the chat function. Call us at 1-800-969-1940. Please note this is the only phone number available for Cash App sup"
+        },
+        {
+          "number": "+18554112372",
+          "display": "855-411-2372",
+          "via": "text",
+          "context": "t a prepaid account, call the consumer financial protection bureau at 1-855-411-2372 or cfpb.gov/complaint. Details about your Cash App Account Monthly Fe"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/SquareCash",
+        "instagram.com/cashapp",
+        "x.com/cashapp"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://cash.app/help/contact",
+      "finalUrl": "https://cash.app/help/contact",
+      "fetchedAt": "2026-12-24T22:02:36.161Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "How to contact Cash Support",
+      "contentHash": "0e15ed89766a7f51",
+      "phones": [
+        {
+          "number": "+18009691940",
+          "display": "800-969-1940",
+          "via": "tel-link",
+          "context": "Call us at (800) 969-1940Available daily, 8 AM-9:30 PM ET"
+        }
+      ],
+      "hoursMentions": [
+        "We're here to help every day from 8 AM to 9:30 PM ET.",
+        "Open your mobile app to chat 24/7",
+        "Available daily, 8 AM-9:30 PM ET"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/SquareCash",
+        "instagram.com/cashapp",
+        "x.com/CashSupport",
+        "x.com/cashapp"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "complaint",
+          "label": "Complaint Process",
+          "url": "https://cash.app/help/us/4000-complaints-process"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://cash.app/help",
+      "finalUrl": "https://cash.app/help",
+      "fetchedAt": "2026-12-24T22:02:42.654Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Cash App - Support",
+      "contentHash": "efa33b42f06d6ec8",
+      "phones": [
+        {
+          "number": "+18009691940",
+          "display": "800-969-1940",
+          "via": "tel-link",
+          "context": "Call us at (800) 969-1940Available daily, 8 AM-9:30 PM ET"
+        }
+      ],
+      "hoursMentions": [
+        "Open your mobile app to chat 24/7",
+        "Available daily, 8 AM-9:30 PM ET"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "How Do I Cancel a Payment?",
+          "url": "https://cash.app/help/us/en-US/3051-canceling-a-payment"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

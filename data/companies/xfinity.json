@@ -9,11 +9,12 @@
     "https://www.xfinity.com/support/contact-us",
     "https://www.xfinity.com/support/cancel-service",
     "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant",
-    "https://www.xfinity.com/support/articles/accessibility-services"
+    "https://www.xfinity.com/support/articles/accessibility-services",
+    "https://www.xfinity.com/policies/mobile/bill-disclosures"
   ],
   "datasets": { "cfpbCompany": null, "dotCarrier": null },
   "summary": "Xfinity runs one main customer service line (1-800-XFINITY) and routes most digital contact through Xfinity Assistant, a virtual assistant on the web, in the app and by text that can pass a conversation to an agent. Cancellation is handled by phone, by a scheduled call or at a store.",
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "phones": [
     {
       "id": "customer-service",
@@ -71,6 +72,7 @@
     "available": true,
     "name": "Xfinity Assistant",
     "surfaces": ["web", "app", "sms"],
+    "url": "https://www.xfinity.com/xfinityassistant/",
     "frontDoor": "ai",
     "humanHandoff": true,
     "humanHours": { "kind": "unknown" },
@@ -181,13 +183,15 @@
       "task": "refund",
       "label": "Dispute a bill or request a credit",
       "path": "contact",
-      "url": null,
-      "note": "The services agreement says customers must contact Xfinity within 120 days of the bill date to dispute a charge or request a credit. A pro rata credit for a service interruption must be requested within 120 days of the interruption.",
+      "url": "https://www.xfinity.com/support/articles/dispute-bill",
+      "note": "Xfinity says a disputed charge is reviewed with a representative after the customer contacts it or chats with Xfinity Assistant, and that most reviews are completed within 30 days. Customers must contact Xfinity within 120 days of the bill date to dispute a charge or request a credit. A pro rata credit for a service interruption must be requested within 120 days of the interruption.",
       "specs": [
         {"label": "Deadline: bill dispute", "value": "120 days from bill date"},
-        {"label": "Deadline: outage credit", "value": "120 days from interruption"}
+        {"label": "Deadline: outage credit", "value": "120 days from interruption"},
+        {"label": "Start point", "value": "Contact page or Xfinity Assistant"},
+        {"label": "Response time", "value": "30 days (most reviews)"}
       ],
-      "sources": ["s8"]
+      "sources": ["s13", "s8"]
     },
     {
       "task": "change",
@@ -205,14 +209,16 @@
       "task": "complaint",
       "label": "File a Notice of Dispute",
       "path": "online",
-      "url": null,
-      "note": "The services agreement says a Notice of Dispute form from xfinity.com/nod can be mailed to Comcast's legal department or submitted electronically, and must be sent before either side starts arbitration.",
+      "url": "https://www.xfinity.com/nod",
+      "note": "Xfinity asks customers to try a Comcast specialist first. If the issue is not resolved, a Notice of Dispute can be submitted online, by mail or by email to Comcast's legal department, which says it makes contact to try to resolve the dispute within 60 days. The services agreement says the notice must be sent before either side starts arbitration.",
       "specs": [
+        {"label": "Condition", "value": "Unresolved by a Comcast specialist"},
         {"label": "Form", "value": "xfinity.com/nod"},
-        {"label": "Submission", "value": "Mail or electronic"},
-        {"label": "Deadline", "value": "Before arbitration"}
+        {"label": "Submission", "value": "Online or mail or email"},
+        {"label": "Deadline", "value": "Before arbitration"},
+        {"label": "Response time", "value": "60 days from submission (target)"}
       ],
-      "sources": ["s8"]
+      "sources": ["s14", "s8"]
     }
   ],
   "automation": {
@@ -251,17 +257,19 @@
     }
   ],
   "sources": {
-    "s1": { "title": "Cancel Xfinity service", "url": "https://www.xfinity.com/support/cancel-service", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
-    "s2": { "title": "Get Help from Xfinity Assistant", "url": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
-    "s3": { "title": "Accessibility Support Center for Customers with Disabilities", "url": "https://www.xfinity.com/support/articles/accessibility-services", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s1": { "title": "Cancel Xfinity service", "url": "https://www.xfinity.com/support/cancel-service", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "Get Help from Xfinity Assistant", "url": "https://www.xfinity.com/support/articles/get-help-from-xfinity-assistant", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "Accessibility Support Center for Customers with Disabilities", "url": "https://www.xfinity.com/support/articles/accessibility-services", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" },
     "s4": { "title": "Help and support in American Sign Language (ASL) and by text", "url": "https://www.xfinity.com/support/articles/asl-help-videos", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
-    "s5": { "title": "Xfinity Mobile and NOW Mobile Billing Disclosures", "url": "https://www.xfinity.com/policies/mobile/bill-disclosures", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
+    "s5": { "title": "Xfinity Mobile and NOW Mobile Billing Disclosures", "url": "https://www.xfinity.com/policies/mobile/bill-disclosures", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" },
     "s6": { "title": "Customer service phone number (forum thread with Official Employee replies)", "url": "https://forums.xfinity.com/conversations/customer-service/customer-service-phone-number/69c3b9655db00a70e7cda649", "publisher": "Xfinity Community Forum", "kind": "company", "checkedAt": "2026-12-23" },
     "s7": { "title": "Customer call back option (forum thread with Official Employee replies)", "url": "https://forums.xfinity.com/conversations/customer-service/customer-call-back-option/69ff8160c30e8c2a1386d655", "publisher": "Xfinity Community Forum", "kind": "company", "checkedAt": "2026-12-23" },
     "s8": { "title": "Xfinity Residential Services Agreement (Stnd 0426)", "url": "https://assets.xfinity.com/assets/dotcom/projects/cix-5055_xfinity-com-welcome-kit-legal/RSA_N1_042026.pdf", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
     "s9": { "title": "How do I switch to the latest plan?", "url": "https://www.xfinity.com/support/articles/upgrade-latest-xfinity-plan", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-23" },
     "s10": { "title": "Comcast drops more broadband subs as restructuring and layoffs loom", "url": "https://lightreading.com/cable-technology/comcast-drops-more-broadband-subs-as-restructuring-and-layoffs-loom", "publisher": "Light Reading", "kind": "press", "checkedAt": "2026-12-23" },
     "s11": { "title": "Comcast touts customer service contact rates down 20% this year", "url": "https://www.customerexperiencedive.com/news/comcast-touts-customer-service-contact-rates-down-20-this-year/833786/", "publisher": "CX Dive", "kind": "press", "checkedAt": "2026-12-23" },
-    "s12": { "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" }
+    "s12": { "title": "ACSI Telecommunications, Cell Phone, and Smartwatch Study 2026", "url": "https://theacsi.com/wp-content/uploads/2026/05/26may_Telecom-Cell-Smartwatch-Study.pdf", "publisher": "American Customer Satisfaction Index", "kind": "research", "checkedAt": "2026-12-23" },
+    "s13": { "title": "Dispute a charge on your Xfinity bill", "url": "https://www.xfinity.com/support/articles/dispute-bill", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" },
+    "s14": { "title": "Notice of Dispute", "url": "https://www.xfinity.com/nod", "publisher": "Comcast Xfinity", "kind": "company", "checkedAt": "2026-12-24" }
   }
 }

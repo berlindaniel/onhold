@@ -1,0 +1,140 @@
+{
+  "slug": "alaska",
+  "runAt": "2026-12-24T21:58:36.360Z",
+  "pages": [
+    {
+      "url": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
+      "finalUrl": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
+      "fetchedAt": "2026-12-24T21:58:32.831Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact us - Alaska Airlines",
+      "contentHash": "fe6b5f8f10e76bbd",
+      "phones": [
+        {
+          "number": "+18002527522",
+          "display": "800-252-7522",
+          "via": "text",
+          "context": "data rates may apply. Message frequency varies. For help, please call 800-252-7522. To opt-out, reply STOP. Chats and text may be monitored or recorded"
+        },
+        {
+          "number": "+18005030101",
+          "display": "800-503-0101",
+          "via": "text",
+          "context": "00-ALASKAAIR) Service hours: Available 24/7 Accessible services help: 1-800-503-0101 Hearing and speech disability (TTY) access is available. Dial 711 for"
+        },
+        {
+          "number": "+18004454435",
+          "display": "800-445-4435",
+          "via": "text",
+          "context": "11 for relay services. Group reservations for ten or more passengers: 1-800-445-4435 Group travel hours: 6am - 6pm PT, Monday-Friday 7:30am - 6pm PT, Satu"
+        },
+        {
+          "number": "+18006545669",
+          "display": "800-654-5669",
+          "via": "text",
+          "context": "- 6pm PT, Saturday Customer Care post-flight questions / complaints: 1-800-654-5669 Post-flight hours: 7am - 7pm PT, Monday-Friday 8am - 5pm PT, Saturday"
+        },
+        {
+          "number": "+18339028667",
+          "display": "833-902-8667",
+          "via": "text",
+          "context": "ss is available. Dial 711 for relay services. Atmos™ Rewards account: 1-833-902-8667 Account hours: 7am - 7pm PT, Monday-Friday 8am - 5pm PT, Saturday Hea"
+        },
+        {
+          "number": "+13545395343",
+          "display": "354-539-5343",
+          "via": "text",
+          "context": "02111984028 Hours of Operation (Local Time): Available 24/7 Iceland: +3545395343 Hours of Operation (Local Time): Available 24/7 Italy: +390230617037"
+        },
+        {
+          "number": "+16846991875",
+          "display": "684-699-1875",
+          "via": "text",
+          "context": "Operation (Local Time): Available 24/7 South Pacific American Samoa: (684) 699-1875 Hours of Operation (Local Time): Mon – Fri 8am – 4pm (SST) Australia:"
+        },
+        {
+          "number": "+13125965795",
+          "display": "312-596-5795",
+          "via": "text",
+          "context": "stralia: +61 286078904 New Zealand: +64 98875333 All other locations: 1-312-596-5795 (regular tolls apply) International (Outside the US and Canada) To co"
+        }
+      ],
+      "hoursMentions": [
+        "Available 24/7",
+        "6am - 6pm PT, Monday-Friday",
+        "7:30am - 6pm PT, Saturday",
+        "7am - 7pm PT, Monday-Friday",
+        "8am - 5pm PT, Saturday",
+        "Mon – Fri, 9am – 5pm",
+        "Mon – Fri, 9am – 1pm, 2:00 PM-5:30 PM",
+        "Mon – Fri, 9:15am – 5:30pm",
+        "Mon – Fri, 9am – 6pm",
+        "Mon – Fri, 9am – 12:30pm, 2:00 PM-5:30 PM",
+        "Mon – Fri, 8:30am – 12pm, 1:00 PM-5:30 PM",
+        "Mon – Fri 8am – 4pm (SST)"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/alaskaairlines",
+        "instagram.com/alaskaair",
+        "x.com/AlaskaAir"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Google Dialogflow / CCAI",
+          "evidence": "styleEl.textContent = ` df-messenger { --df-messenger-window-fon"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.alaskaair.com/content/about-us/help-contact",
+      "finalUrl": "https://www.alaskaair.com/content/about-us/help-contact",
+      "fetchedAt": "2026-12-24T21:58:35.321Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Help Center - Alaska Airlines",
+      "contentHash": "306396210b820cd0",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/alaskaairlines",
+        "instagram.com/alaskaair",
+        "x.com/AlaskaAir"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Google Dialogflow / CCAI",
+          "evidence": "atScript.src = \"https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-me"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

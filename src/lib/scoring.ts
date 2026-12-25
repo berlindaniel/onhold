@@ -49,7 +49,7 @@ export function reach(company: CompanyFile): Reach {
 
   const weekly = primary ? staffedHoursPerWeek(primary.hours as never) : null;
   if (!primary) {
-    checks.push({ id: 'hours', label: 'Hours the main line is staffed', points: 0, max: 15, status: 'unmet', detail: 'No phone line', sources: [] });
+    checks.push({ id: 'hours', label: 'Hours the main line is staffed', points: 0, max: 15, status: absent, detail: unread ?? 'No phone line', sources: [] });
   } else if (weekly === null) {
     checks.push({ id: 'hours', label: 'Hours the main line is staffed', points: 0, max: 15, status: 'unconfirmed', detail: 'Hours are not published', sources: primary.sources });
   } else {
