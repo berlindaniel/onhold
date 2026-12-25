@@ -1,0 +1,18 @@
+{
+  "slug": "aetna",
+  "snapshots": [
+    {
+      "day": "2026-12-25",
+      "scoringVersion": 2,
+      "availability": 39,
+      "automationFirst": null,
+      "staffedHours": 50,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}

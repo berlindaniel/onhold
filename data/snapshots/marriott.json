@@ -1,0 +1,18 @@
+{
+  "slug": "marriott",
+  "snapshots": [
+    {
+      "day": "2026-12-25",
+      "scoringVersion": 2,
+      "availability": 70,
+      "automationFirst": 100,
+      "staffedHours": 168,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}

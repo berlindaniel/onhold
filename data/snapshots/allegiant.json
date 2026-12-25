@@ -1,0 +1,18 @@
+{
+  "slug": "allegiant",
+  "snapshots": [
+    {
+      "day": "2026-12-25",
+      "scoringVersion": 2,
+      "availability": 40,
+      "automationFirst": null,
+      "staffedHours": 168,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null
+    }
+  ]
+}
