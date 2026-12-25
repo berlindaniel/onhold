@@ -19,19 +19,18 @@ import { RATING_DIMENSIONS, REACHED_BY } from '../../pipeline/schema.ts';
 
 const all = companies();
 const anySample = all.some((c) => c.stats?.sample);
-const withCfpb = all.filter((c) => c.record?.cfpb).length;
-const withDot = all.filter((c) => c.record?.dot).length;
+const withDot = all.some((c) => c.record?.dot);
 
 /**
  * One step on screen at a time. `id` is the address of the step: /method/#score
- * `intro` holds the owner's own words (2026-12-23). Keep them word for word.
+ * `intro` holds the owner's own words (2026-12-23, edited by them 2026-12-24). Keep them word for word.
  */
 const STEPS = [
-  { id: 'collect', name: 'Collect', title: 'Collect data', intro: "Customer support links and guides are scattered across help pages, complaint records, stale websites, and other inferior experiences. Onhold brings it together in one place. Tap any source number on a company page to see exactly where our facts came from." },
-  { id: 'score', name: 'Score', title: 'Score companies', intro: "We score brands so that they can be held externally accountable for their customer support quality. The algorithm prioritizes whether you can reach a human, how long the engagement takes, and whether you got the result you needed." },
-  { id: 'route', name: 'Route', title: 'Rank routes to human', intro: "Sometimes you just need a person. We rank every documented way to reach one, from a direct answer down to the main phone line. Open Talk to a person on any company page, start with the first route and only move down the list if you need to." },
-  { id: 'reports', name: 'Reports', title: 'Check customer reports', intro: `Help improve Onhold by reporting your experience with us. Every report is human-verified and checked before it counts towards ratings, so fakes and pile-ons have a hard time moving a score.${anySample ? ' Until enough real reports arrive, you’ll see labeled sample data.' : ''}` },
-  { id: 'limits', name: 'Correct', title: 'Correct errors', intro: "Phone numbers, links, and policies can change quickly, so sometimes we’ll get it wrong. Spot something off? Send us a correction with a source. The team reviews it and the fix joins a public history that anyone can check." },
+  { id: 'collect', name: 'Collection', title: 'Collection', intro: "Onhold brings customer support links, user guides, help pages, and more all together in one place. Tap any source number on a company page to see exactly where our facts came from." },
+  { id: 'score', name: 'Scoring', title: 'Scoring', intro: "We score brands so that they can be held externally accountable for their customer support quality. The algorithm prioritizes whether you can easily reach a human, how long the engagement takes, and whether you got the result you needed." },
+  { id: 'route', name: 'Routing', title: 'Routing', intro: "Sometimes you just need a person. We rank every documented way to reach one, from a direct answer down to the main phone line. Open Talk to a person on any company page, start with the first route and only move down the list if you need to." },
+  { id: 'reports', name: 'Reports', title: 'Reports', intro: `Help improve Onhold by reporting your experience with us. Every report is human-verified and checked before it counts towards ratings, so fakes and pile-ons have a hard time moving a score.${anySample ? ' Until enough real reports arrive, you’ll see labeled sample data.' : ''}` },
+  { id: 'limits', name: 'Corrections', title: 'Corrections', intro: "Phone numbers, links, and policies can change quickly, so sometimes we’ll get it wrong. Spot something off? Send us a correction with a source. The team reviews it and the fix joins a public history that anyone can check." },
 ];
 
 /** The worked example: every company's checks, drawn as the chosen one's bars. */
@@ -48,14 +47,14 @@ const note = (b: { points: number; max: number; open: boolean }) => `${b.points}
 const definition = Object.fromEntries(MEASURES.map((m) => [m.id, m]));
 const FORMULA = {
   speed: [
-    { label: 'Reports', detail: `Previous ${WINDOW} days` },
-    { label: 'Daily value', detail: 'Median minutes to human' },
-    { label: 'Speed', detail: '1 month average of daily values' },
+    { label: 'Reports', detail: `All reports from the previous ${WINDOW} days` },
+    { label: 'Daily value', detail: 'The median wait to reach a person' },
+    { label: 'Speed', detail: 'The average of the daily values over one month' },
   ],
   quality: [
-    { label: 'Reports', detail: `Previous ${WINDOW} days` },
-    { label: 'Daily value', detail: 'Mean of Overall ratings' },
-    { label: 'Quality', detail: '1 month average of daily values' },
+    { label: 'Reports', detail: `All reports from the previous ${WINDOW} days` },
+    { label: 'Daily value', detail: 'The average of the Overall ratings' },
+    { label: 'Quality', detail: 'The average of the daily values over one month' },
   ],
 };
 const COLORS = {
@@ -65,7 +64,7 @@ const COLORS = {
 ---
 <Base
   title="Our Methods | Onhold"
-  description="Onhold method specification. Data collection. Scores. Route to human order. Report checks. Limits and corrections."
+  description="Where Onhold gets its facts, how each score is worked out, how reports are checked and what we can’t cover."
 >
   <div class="wrap">
     <header class="pagehead"><h1>Our Methods</h1></header>
@@ -83,36 +82,38 @@ const COLORS = {
             <table class="data data--stack">
               <thead><tr><th scope="col">Source</th><th scope="col">Contents</th><th scope="col">Result on Onhold</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Cited facts</th><td data-label="Contents">Phone + hours + chat + channels + request methods</td><td data-label="Result">Availability Score + Phone status + Guides</td></tr>
-                <tr><th scope="row">Customer reports</th><td data-label="Contents">Opinion and experience. One contact per report.</td><td data-label="Result">Speed + Quality</td></tr>
-                <tr><th scope="row">Public record</th><td data-label="Contents">Official complaint datasets. Published values only.</td><td data-label="Result">Complaint figures. Excluded from all scores.</td></tr>
+                <tr><th scope="row">Cited facts</th><td data-label="Contents">Phone numbers, hours, chat and other channels</td><td data-label="Result">The Availability Score, phone status and guides</td></tr>
+                <tr><th scope="row">Customer reports</th><td data-label="Contents">Customer experiences</td><td data-label="Result">The Speed and Quality scores</td></tr>
+                <tr><th scope="row">Public record</th><td data-label="Contents">Government complaint data</td><td data-label="Result">Complaint numbers, not scored</td></tr>
               </tbody>
             </table>
-            <p class="fine">Source and check date per cited fact. No mixing of sources in one score.</p>
           </div>
           <div class="folds">
             <Fold title="Data collection" id="collecting">
               <Fragment slot="meta">Weekly</Fragment>
               <Order rows={[
-                { label: 'Page read', detail: 'Automated. Phone numbers + hours + chat signals. robots.txt and refusals observed.' },
-                { label: 'Research', detail: 'Hours + first answer + transfer to human + policy. Citation required per item.' },
-                { label: 'Official datasets', detail: 'Regulator API or report' },
-                { label: 'Validation', detail: 'Schema check + citation check + phone number comparison' },
-                { label: 'Change review', detail: 'Manual approval before publication' },
+                { label: 'Page read', detail: 'Software reads each company’s pages. It skips any page that doesn’t allow it.' },
+                { label: 'Research', detail: 'We look up hours, routes to a person and policies. Every item needs a source.' },
+                { label: 'Official datasets', detail: 'We load complaint data that regulators publish.' },
+                { label: 'Validation', detail: 'Software checks sources and phone numbers.' },
+                { label: 'Change review', detail: 'A person approves each change.' },
               ]} />
             </Fold>
             <Fold title="Public record" id="record">
-              <Fragment slot="meta">{withCfpb + withDot} companies</Fragment>
+              <Fragment slot="meta">Government data</Fragment>
               <dl class="spec">
                 <div><dt>Financial source</dt><dd><a href="https://www.consumerfinance.gov/data-research/consumer-complaints/" rel="noopener">CFPB Consumer Complaint Database</a></dd></div>
-                <div><dt>Financial coverage</dt><dd>{withCfpb} companies. Last 12 complete months.</dd></div>
-                <div><dt>Complaints in progress</dt><dd>Excluded from rates</dd></div>
-                <div><dt>Complaint facts</dt><dd>Not verified by CFPB</dd></div>
-                <div><dt>Complaint count</dt><dd>Company size dependent. Rates preferred for comparison.</dd></div>
-                <div><dt>Airline source</dt><dd><a href="https://www.transportation.gov/individuals/aviation-consumer-protection/air-travel-consumer-reports" rel="noopener">DOT Air Travel Consumer Report</a></dd></div>
-                <div><dt>Airline coverage</dt><dd>{withDot} companies loaded</dd></div>
-                <div><dt>Telecom and retail source</dt><dd>None available by company</dd></div>
-                <div><dt>Satisfaction survey</dt><dd>ACSI. Private survey. Total company satisfaction. Not a support measure.</dd></div>
+                <div><dt>Period</dt><dd>The last 12 complete months</dd></div>
+                <div><dt>Complaints in progress</dt><dd>Not counted</dd></div>
+                <div><dt>Complaint facts</dt><dd>Not verified by the CFPB</dd></div>
+                <div><dt>Complaint count</dt><dd>Bigger companies get more complaints, so compare the rates.</dd></div>
+                {withDot ? (
+                  <>
+                    <div><dt>Airline source</dt><dd><a href="https://www.transportation.gov/individuals/aviation-consumer-protection/air-travel-consumer-reports" rel="noopener">DOT Air Travel Consumer Report</a></dd></div>
+                  </>
+                ) : <div><dt>Airline source</dt><dd>Not loaded yet</dd></div>}
+                <div><dt>Telecom and retail source</dt><dd>No public data by company</dd></div>
+                <div><dt>Satisfaction survey</dt><dd>American Customer Satisfaction Index, a private survey of the whole company, not just its support</dd></div>
               </dl>
             </Fold>
           </div>
@@ -146,9 +147,9 @@ const COLORS = {
               </div>
               <dl class="spec measurebox__key">
                   <div><dt>Data</dt><dd>{definition.availability.origin}</dd></div>
-                  <div><dt>Hatched bar</dt><dd>Not confirmed. No source for or against. 0 points.</dd></div>
-                  <div><dt>Empty bar</dt><dd>Not found. Absent from pages checked. 0 points.</dd></div>
-                  <div><dt>Not scored</dt><dd>Wait time. Service quality. Use of automation.</dd></div>
+                  <div><dt>Hatched bar</dt><dd>Not confirmed, 0 points</dd></div>
+                  <div><dt>Empty bar</dt><dd>Not found, 0 points</dd></div>
+                  <div><dt>Not scored</dt><dd>Wait times, service quality and the use of AI</dd></div>
               </dl>
               <ul class="bars rubric" aria-label="Points per check">
                 {REACH_RUBRIC.map((row, i) => (
@@ -170,10 +171,10 @@ const COLORS = {
                     {COLORS[id].map((stop) => <li><span class="stops__bar" style={`background:${stop.fill}`} aria-hidden="true"></span>{stop.label}</li>)}
                   </ul>
                   <dl class="spec">
-                    <div><dt>Scale</dt><dd>{id === 'speed' ? `Minutes. Bar limit ${WAIT_SCALE}.` : definition[id].scale}</dd></div>
+                    <div><dt>Scale</dt><dd>{id === 'speed' ? `Minutes. The bar stops at ${WAIT_SCALE}.` : definition[id].scale}</dd></div>
                     <div><dt>Better value</dt><dd>{definition[id].better}</dd></div>
                     <div><dt>Data</dt><dd>{definition[id].origin}</dd></div>
-                    <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} counted reports on {MIN_SCORE_DAYS} days</dd></div>
+                    <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} reports from {MIN_SCORE_DAYS} different days</dd></div>
                   </dl>
                 </div>
                 <Order rows={FORMULA[id]} />
@@ -194,13 +195,14 @@ const COLORS = {
               <ScaleKey label="Line height + color" />
               <dl class="spec">
                 <div><dt>Range</dt><dd>{RANGES.map((r) => r.name).join(' or ')}</dd></div>
-                <div><dt>Resolution</dt><dd>1 value per day. 1 day range = previous day + latest day.</dd></div>
-                <div><dt>Top number</dt><dd>Mean of daily values in range. Range without data = last recorded value.</dd></div>
-                <div><dt>Report lines</dt><dd>Previous {WINDOW} days per point. {MIN_SCORE_N} reports minimum. Sample minimum 3.</dd></div>
-                <div><dt>Human vs automated</dt><dd>Human % = 100 less mean automation share. Automated = menus + bots + AI assistants.</dd></div>
-                <div><dt>Past month change</dt><dd>Latest recorded value less last value 30+ days earlier. Arrow = direction of number. Green better. Red worse.</dd></div>
-                <div><dt>Missing day</dt><dd>Dotted line between recorded days. No value. No estimate.</dd></div>
-                <div><dt>Past days</dt><dd>Fixed at time of record</dd></div>
+                <div><dt>Resolution</dt><dd>One value per day</dd></div>
+                <div><dt>Top number</dt><dd>The average over the range you choose, or the last value we recorded</dd></div>
+                <div><dt>Report lines</dt><dd>Each point covers the {WINDOW} days before it and needs {MIN_SCORE_N} reports. Sample lines need 3.</dd></div>
+                <div><dt>Human vs automated</dt><dd>How much of the help came from people. Menus, bots and AI count as automated.</dd></div>
+                <div><dt>Past month change</dt><dd>The latest value against the one from at least 30 days earlier. Green is better, red is worse.</dd></div>
+                <div><dt>Missing day</dt><dd>A dotted line. We don’t estimate.</dd></div>
+                <div><dt>Past days</dt><dd>Never changed</dd></div>
+                <div><dt>Industry trends</dt><dd>The average of the companies in an industry. Every company counts the same.</dd></div>
               </dl>
             </Fold>
           </div>
@@ -216,43 +218,42 @@ const COLORS = {
           </div>
           <div class="block" id="guides">
             <Order rows={ROUTE_TIERS.map((tier) => ({ label: tier.label, detail: tier.rule }))} />
-            <p class="fine">Cited facts only. No effect from reports.</p>
           </div>
           <div class="folds">
             <Fold title="Answered by" id="front-door">
               <dl class="spec">
-                <div><dt><Glyph kind="person" label="Human" text small /></dt><dd>Human answer. No automated step.</dd></div>
-                <div><dt><Glyph kind="menu" label="Menu" text small /></dt><dd>Scripted phone tree or fixed buttons</dd></div>
-                <div><dt><Glyph kind="ai" label="AI" text small /></dt><dd>Conversational assistant. Free speech or text.</dd></div>
-                <div><dt><Glyph kind="unknown" label="Not confirmed" text small /></dt><dd>No source</dd></div>
-                <div><dt>Scoring effect</dt><dd>None</dd></div>
+                <div><dt><Glyph kind="person" label="Human" text small /></dt><dd>A person answers, with nothing automated before them.</dd></div>
+                <div><dt><Glyph kind="menu" label="Menu" text small /></dt><dd>A phone menu or a set of buttons</dd></div>
+                <div><dt><Glyph kind="ai" label="AI" text small /></dt><dd>An automated assistant you talk or type to</dd></div>
+                <div><dt><Glyph kind="unknown" label="Not confirmed" text small /></dt><dd>No source says who answers first.</dd></div>
+                <div><dt>Effect on scores</dt><dd>None</dd></div>
               </dl>
             </Fold>
             <Fold title="Guides" id="journeys">
               <Fragment slot="meta">{STAGES.length} steps</Fragment>
               <Order rows={STAGES.map((stage) => ({ label: stage.label, detail: stage.rule }))} />
               <dl class="spec">
-                <div><dt>Input</dt><dd>Cited facts only. Step without documented facts omitted.</dd></div>
-                <div><dt>Staffed channels per guide</dt><dd>{STAFFED_SHOWN}</dd></div>
-                <div><dt>Questions and answers</dt><dd>Fact labels turned into questions by fixed rules. Same question for all companies.</dd></div>
-                <div><dt>Names on tags</dt><dd>Documented by cited source</dd></div>
-                <div><dt>Tips on what to say and keep</dt><dd>Same for all companies. No source. A documented key or phrase comes first.</dd></div>
-                <div><dt>AI agent prompt</dt><dd>Cited facts + request. No customer reports. Editable before use.</dd></div>
+                <div><dt>Input</dt><dd>Only facts with a source</dd></div>
+                <div><dt>Other staffed contact options</dt><dd>Up to {STAFFED_SHOWN} per guide</dd></div>
+                <div><dt>Questions and answers</dt><dd>The same questions for every company</dd></div>
+                <div><dt>Names on tags</dt><dd>As the source writes them</dd></div>
+                <div><dt>Tips on what to say and keep</dt><dd>Our own tips, the same for every company. A key or phrase from a source comes first.</dd></div>
+                <div><dt>AI agent prompt</dt><dd>Our sourced facts and your request, no customer reports. You can edit it.</dd></div>
               </dl>
             </Fold>
             <Fold title="Request methods" id="requests">
               <dl class="spec">
-                <div><dt><Glyph kind={METHOD.online.kind} label={METHOD.online.label} text small /></dt><dd>Full completion on website or app</dd></div>
-                <div><dt><Glyph kind={METHOD.mixed.kind} label={METHOD.mixed.label} text small /></dt><dd>Online start. Human needed in some cases.</dd></div>
-                <div><dt><Glyph kind={METHOD.contact.kind} label={METHOD.contact.label} text small /></dt><dd>Call or chat or visit required</dd></div>
-                <div><dt><Glyph kind={METHOD.unknown.kind} label={METHOD.unknown.label} text small /></dt><dd>No source</dd></div>
+                <div><dt><Glyph kind={METHOD.online.kind} label={METHOD.online.label} text small /></dt><dd>All of it on the website or in the app</dd></div>
+                <div><dt><Glyph kind={METHOD.mixed.kind} label={METHOD.mixed.label} text small /></dt><dd>Starts online, may need a person</dd></div>
+                <div><dt><Glyph kind={METHOD.contact.kind} label={METHOD.contact.label} text small /></dt><dd>Call, chat or visit</dd></div>
+                <div><dt><Glyph kind={METHOD.unknown.kind} label={METHOD.unknown.label} text small /></dt><dd>No source found</dd></div>
               </dl>
             </Fold>
             <Fold title="Phone status" id="live">
               <dl class="spec">
-                <div><dt>Input</dt><dd>Published hours + device clock</dd></div>
-                <div><dt>Local time hours</dt><dd>Device timezone</dd></div>
-                <div><dt>Not included</dt><dd>Holiday hours. Outages.</dd></div>
+                <div><dt>Input</dt><dd>Published hours and the clock on your device</dd></div>
+                <div><dt>Hours in local time</dt><dd>Your device’s time zone</dd></div>
+                <div><dt>Not included</dt><dd>Holiday hours and outages</dd></div>
               </dl>
             </Fold>
           </div>
@@ -264,18 +265,18 @@ const COLORS = {
           <div class="opening">
             <h2 id="reports-title" tabindex="-1">{STEPS[3].title}</h2>
             <p>{STEPS[3].intro}</p>
-            <a class="btn btn--quiet btn--small" href={href('/report/')}><Icon name="plus" /> Report a contact</a>
+            <a class="btn btn--quiet btn--small" href={href('/report/')}><Icon name="plus" /> File a report</a>
           </div>
           <div class="block">
             <Order rows={[
-              { label: 'Report form', detail: BACKEND ? 'Onhold database. One contact per report.' : 'Public GitHub issue. One contact per report.' },
+              { label: 'Report form', detail: BACKEND ? 'One report per problem' : 'One public GitHub issue per problem' },
               ...(BACKEND ? [
-                { label: 'Bot test', detail: 'Cloudflare Turnstile' },
+                { label: 'Bot test', detail: 'Checks that you’re a person' },
               ] : []),
-              { label: 'Review', detail: BACKEND ? 'Automatic checks. Maintainer reads held reports.' : 'Privacy and spam check by maintainer' },
-              { label: 'Score', detail: `After ${MIN_SCORE_N} counted reports on ${MIN_SCORE_DAYS} days` },
+              { label: 'Review', detail: BACKEND ? 'Software checks every report, and a person reviews the ones that look off.' : 'A person checks it for spam and private details.' },
+              { label: 'Score', detail: `Counts once a company has ${MIN_SCORE_N} reports from ${MIN_SCORE_DAYS} different days` },
             ]} />
-            <p class="fine">Self-selected reporters. Not a survey.</p>
+            <p class="fine">Reports come from people who chose to send one. This isn’t a scientific survey.</p>
           </div>
           <div class="folds">
             <Fold title="Ratings" id="ratings">
@@ -284,7 +285,7 @@ const COLORS = {
                 {RATING_DIMENSIONS.map((d) => (
                   <div>
                     <dt>{CATEGORY[d.id].label}</dt>
-                    <dd>{CATEGORY[d.id].measures}{d.id === 'people' ? ' (human contact only)' : d.id === 'automation' ? ' (automated contact only)' : ''}</dd>
+                    <dd>{CATEGORY[d.id].measures}{d.id === 'people' ? ' (only if you reached one)' : d.id === 'automation' ? ' (only if you dealt with one)' : ''}</dd>
                   </div>
                 ))}
                 <div><dt>Access methods recorded</dt><dd>{REACHED_BY.map((way) => <span class="line">{WAY[way.id]}</span>)}</dd></div>
@@ -292,15 +293,15 @@ const COLORS = {
             </Fold>
             <Fold title="Report limits" id="report-limits">
               <dl class="spec">
-                <div><dt>Per company per day</dt><dd>Full weight up to {DAY_CAP} reports or {DAY_CAP_FACTOR}x the usual day. Shared weight above limit.</dd></div>
-                <div><dt>Channel value minimum</dt><dd>{MIN_REQUEST_N} reports</dd></div>
+                <div><dt>Per company per day</dt><dd>Full weight up to {DAY_CAP}, or {DAY_CAP_FACTOR} times a usual day if that’s higher. Beyond that, they share the same total weight, so one busy day can’t swing a score.</dd></div>
+                <div><dt>Wait by contact method</dt><dd>{MIN_REQUEST_N} reports or more</dd></div>
               </dl>
             </Fold>
             {BACKEND && (
               <Fold title="Fake report checks" id="report-checks">
-                <Fragment slot="meta">Held for manual check</Fragment>
+                <Fragment slot="meta">A person reviews these</Fragment>
                 <ul class="triggers">
-                  {['Report burst', 'Rising volume', 'Copied comment', 'Shared network', 'Identical extreme scores'].map((t) => <li>{t}</li>)}
+                  {['A sudden burst of reports', 'An unusual rise in reports', 'A copied comment', 'Many reports from one network', 'Identical extreme ratings'].map((t) => <li>{t}</li>)}
                 </ul>
               </Fold>
             )}
@@ -308,8 +309,7 @@ const COLORS = {
               <Fold title="Identity data" id="report-identity">
                 <Fragment slot="meta">None in reports</Fragment>
                 <dl class="spec">
-                  <div><dt>Network address</dt><dd>Not stored in readable form</dd></div>
-                  <div><dt>Deletion</dt><dd>After 90 days</dd></div>
+                  <div><dt>Network address</dt><dd>Never stored in readable form, and deleted after 90 days</dd></div>
                 </dl>
               </Fold>
             )}
@@ -317,15 +317,15 @@ const COLORS = {
               <Fold title="Sample data" id="sample">
                 <Fragment slot="meta"><span class="sample">Sample</span></Fragment>
                 <dl class="spec">
-                  <div><dt>Status</dt><dd>Synthetic. No real customer reports.</dd></div>
-                  <div><dt>Affected values</dt><dd>Speed. Quality. All customer report figures.</dd></div>
-                  <div><dt>Unaffected values</dt><dd>Availability Score. Phone status. Guides. Public record.</dd></div>
-                  <div><dt>Distribution</dt><dd>Same for all companies. Company differences = random noise.</dd></div>
-                  <div><dt>Trend history</dt><dd>9 months of added synthetic reports. Trend graphs only.</dd></div>
-                  <div><dt>Marking</dt><dd>SAMPLE tag or dashed frame. Grey figures.</dd></div>
-                  <div><dt>Sorting by sample value</dt><dd>Disabled on index</dd></div>
-                  <div><dt>Removal</dt><dd>{MIN_SCORE_N} counted reports on {MIN_SCORE_DAYS} days per company</dd></div>
-                  <div><dt>Generator</dt><dd><a href={`${REPO_URL}/blob/main/pipeline/make-sample-reports.ts`}>Source code</a></dd></div>
+                  <div><dt>Status</dt><dd>Made up, not from any customer</dd></div>
+                  <div><dt>What’s made up</dt><dd>Speed, Quality and everything else that comes from customer reports</dd></div>
+                  <div><dt>What’s real</dt><dd>The Availability Score, phone status, guides and public record</dd></div>
+                  <div><dt>Differences between companies</dt><dd>Random</dd></div>
+                  <div><dt>Trend history</dt><dd>9 months of made-up history</dd></div>
+                  <div><dt>How to spot them</dt><dd>A “Sample” tag, a dashed frame or grey numbers</dd></div>
+                  <div><dt>Sorting</dt><dd>Not possible on made-up numbers</dd></div>
+                  <div><dt>When they go away</dt><dd>Once a company has {MIN_SCORE_N} real reports from {MIN_SCORE_DAYS} different days within {WINDOW} days</dd></div>
+                  <div><dt>How we made them</dt><dd><a href={`${REPO_URL}/blob/main/pipeline/make-sample-reports.ts`}>Read the code</a></dd></div>
                 </dl>
               </Fold>
             )}
@@ -343,9 +343,9 @@ const COLORS = {
             <div class="block">
               <h3>Correction</h3>
               <Order rows={[
-                { label: 'Submit', detail: 'Data correction form with source' },
-                { label: 'Review', detail: 'Manual approval before publication' },
-                { label: 'Publish', detail: 'Public change history' },
+                { label: 'Submit', detail: 'You send us the correction and a source.' },
+                { label: 'Review', detail: 'A person checks it before we publish it.' },
+                { label: 'Publish', detail: 'The change appears in our public history.' },
               ]} />
               <div class="links">
                 <a class="btn btn--go btn--small" href={`${REPO_URL}/issues/new?template=correction.yml`}>Data correction <Icon name="out" /></a>
@@ -356,12 +356,11 @@ const COLORS = {
             <div class="block">
               <h3>Limits</h3>
               <dl class="spec">
-                <div><dt>Region</dt><dd>US</dd></div>
-                <div><dt>Language</dt><dd>English</dd></div>
-                <div><dt>Companies</dt><dd>{all.length}</dd></div>
-                <div><dt>Data age</dt><dd>Check date per source</dd></div>
-                <div><dt>Limited data flag</dt><dd>Company support pages not readable. Missing routes = not confirmed.</dd></div>
-                <div><dt>Company relationship</dt><dd>None</dd></div>
+                <div><dt>Region</dt><dd>We only cover the US.</dd></div>
+                <div><dt>Language</dt><dd>We only cover support in English.</dd></div>
+                <div><dt>Data age</dt><dd>Each source shows the date we last checked it.</dd></div>
+                <div><dt>“Limited data” label</dt><dd>We couldn’t read that company’s support pages, so it may offer more than we list.</dd></div>
+                <div><dt>Ties to companies</dt><dd>We aren’t affiliated with any company on this site.</dd></div>
               </dl>
             </div>
           </div>

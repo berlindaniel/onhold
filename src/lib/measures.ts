@@ -18,9 +18,9 @@ export interface MeasureValue {
 export const WAIT_SCALE = 60;
 
 export const MEASURES = [
-  { id: 'availability', label: 'Availability Score', definition: 'Documented human access and staffed hours', scale: '0–100', better: 'Higher', origin: 'Cited sources' },
-  { id: 'speed', label: 'Speed', definition: 'Wait for human (1mo average)', scale: 'Minutes', better: 'Lower', origin: 'Customer reports' },
-  { id: 'quality', label: 'Quality', definition: 'Customer rating (1mo average)', scale: '1–5', better: 'Higher', origin: 'Customer reports' },
+  { id: 'availability', label: 'Availability Score', definition: 'How easy it is to reach a human', scale: '0–100', better: 'Higher', origin: 'Cited sources' },
+  { id: 'speed', label: 'Speed', definition: 'Average wait to reach a person', scale: 'Minutes', better: 'Lower', origin: 'Customer reports' },
+  { id: 'quality', label: 'Quality', definition: 'Average customer rating', scale: '1–5', better: 'Higher', origin: 'Customer reports' },
 ] as const;
 
 /** Speed and Quality are the default numbers of their trend graphs, so a page never shows two values for one measure. */

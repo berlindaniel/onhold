@@ -1,0 +1,35 @@
+---
+/** Under a question, after a told story: the visitor's own words, and a yes button while the answer is still our guess. Filled by src/scripts/draft.ts. */
+---
+<div class="heard" data-heard hidden>
+  <p data-heard-text></p>
+  <button class="btn btn--quiet btn--small" type="button" data-accept hidden></button>
+</div>
+
+<style>
+  .heard {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px var(--s-3);
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+  .heard[hidden],
+  .heard .btn[hidden] {
+    display: none;
+  }
+  .heard p {
+    flex: 1 1 300px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .heard p :global(strong) {
+    color: var(--ink);
+  }
+  @media (max-width: 560px) {
+    .heard p {
+      flex-basis: 100%;
+    }
+  }
+</style>

@@ -32,6 +32,8 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 4. Consumer ratings and reviews of support contacts, including how often refunds, changes and other complex requests succeed.
 5. A guide: the documented routes to an agent, most direct first, then one entry per common request with its method, deadlines and fees.
 
+It also sets the two kinds of help side by side on `/ai-vs-human/`, as the owner laid it out on 2026-12-24: industry trends (the share handled by AI against people, with average quality on the same days), an interactive map of who answers first at each company, and how to keep holding companies accountable with resources on Onhold and beyond it.
+
 Every company carries the same three measures: **Availability Score** (cited facts), **Speed** and **Quality** (consumer reports).
 
 **Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. The owner's landing slogan, set 2026-12-24: "Get help. Help others." The line under it makes clear that filing reports is a core part of Onhold: it keeps the information accurate and holds brands accountable. No other page carries slogans.
@@ -51,6 +53,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 ## Capabilities and Constraints
 
 - The published site is static. Reports go to a separate backend; visitors have no accounts.
+- A visitor can tell the story out loud or type it, and AI fills in the report form from it (owner's request, 2026-12-24). The visitor checks every answer before sending. AI never writes in a visitor's name: the comment holds only their own sentences.
 - Public GitHub repo; Cloudflare hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.
 - Launch decision (owner): the reports layer is seeded with synthetic sample reports so the interface is populated. Every sample report and every figure derived from one is labeled SAMPLE, is generated from one shared random distribution so it says nothing about any company, and never feeds the objective scores. Sample data lives apart from real reports and is removed once real ones arrive.
@@ -61,20 +64,21 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 
 - Name: Onhold (confirmed by the owner).
 - Binding reference from the brief: "The UI should be inspired by Flighty."
-- Voice (the owner's words, 2026-12-23): "pure descriptors, avoid commas and catchphrases. talk like you're bound to industrial spec code language." That holds for data. Guides are the exception (the owner's words, 2026-12-24): "so easy that a 5 year old or a grandparent without technology experience could read them and understand what to do", with "consistent visual constructs from guide to guide". Neutral toward companies.
+- Voice (the owner's words, 2026-12-23): "pure descriptors, avoid commas and catchphrases. talk like you're bound to industrial spec code language." That holds for labels and data. Every sentence follows `docs/VOICE.md`, since the owner asked on 2026-12-24 that anything AI writes here be "wholly human" and "concise, clear, and human tone in text". Guides go further (the owner's words, 2026-12-24): "so easy that a 5 year old or a grandparent without technology experience could read them and understand what to do", with "consistent visual constructs from guide to guide". Neutral toward companies.
+- Text (owner's rules, 2026-12-24): "Make normal, full sentences." No mention of how many companies are covered, since the catalog keeps growing. Visual screens carry little text, and descriptive pages do the explaining.
 - Layout (the owner's words): "simple graphs, charts, space in the layout, lists/tables, and symmetrical/easy to view constructs."
 
 ## Evidence on Hand
 
 - Seed dataset in `data/`: company facts collected by the pipeline and by cited research, with source URLs.
 - Official datasets: CFPB Consumer Complaint Database (financial companies), US DOT Air Travel Consumer Report (airlines).
-- No real consumer reports yet; the reports layer holds labeled synthetic samples only. No testimonials, press or traffic figures. Do not fabricate any of these.
+- Almost no real consumer reports yet (one on 2026-12-24); the reports layer shows labeled synthetic samples until a company has enough. No testimonials, press or traffic figures. Do not fabricate any of these.
 
 ## Product Principles
 
 1. Facts and opinion never share a number. Sourced facts, public record and consumer reports are shown as separate layers.
 2. Every figure shows its source, sample size and date.
-3. Fair to companies: describe automation, do not condemn it; publish corrections and replies.
+3. On the customer's side and fair to companies: say plainly what a bad call feels like, but take no points off for using automation, and say nothing about one company that its sources or reports do not show. Publish corrections and replies.
 4. Answer the immediate question first: how do I reach someone who can fix this, right now?
 5. The method and the data are public and repeatable.
 6. A guide never invents a tip. Its routes and shortcuts come from cited sources by one fixed rule for every company; reports are shown apart from it, counted and labeled.

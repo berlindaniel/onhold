@@ -5,7 +5,7 @@ import { ASKS_DATA_USE, BACKEND } from '../lib/backend.ts';
 import { REPO_URL, href } from '../lib/data.ts';
 import { CODE_DAYS } from '../../shared/delete-code.ts';
 ---
-<Base title="Privacy | Onhold" description="Data stored by Onhold. Purpose. Retention. Third parties.">
+<Base title="Privacy | Onhold" description="What Onhold collects when you visit or send a report, who else can see it, and how to have it deleted.">
   <div class="wrap page">
     <header class="pagehead">
       <h1>Privacy</h1>
@@ -13,52 +13,64 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
 
     <div class="sections">
       <section aria-labelledby="visit-title">
-        <h2 id="visit-title">Site visit</h2>
+        <h2 id="visit-title">When you visit</h2>
         <dl class="spec panel">
           <div><dt>Account</dt><dd>None</dd></div>
           <div><dt>Advertising</dt><dd>None</dd></div>
-          <div><dt>Analytics</dt><dd>None</dd></div>
-          <div><dt>Access logs</dt><dd>Network address. Held by hosting provider.</dd></div>
+          <div><dt>Analytics</dt><dd>No analytics or tracking</dd></div>
+          <div><dt>Access logs</dt><dd>Our hosting company logs your network address.</dd></div>
         </dl>
       </section>
 
       {BACKEND ? (
         <>
           <section aria-labelledby="public-title">
-            <h2 id="public-title">Public report data</h2>
+            <h2 id="public-title">When you send a report</h2>
             <dl class="spec panel">
-              <div><dt>Content</dt><dd>Report form fields. Contact details and codes blanked in comments.</dd></div>
-              <div><dt>Publication</dt><dd>After automatic checks. Held reports after review.</dd></div>
-              <div><dt>Retention</dt><dd>No limit. Private archive after 90 days.</dd></div>
+              <div><dt>Your report</dt><dd>Anyone can see your answers and your comment. We blank out contact details and codes, but software can miss them, so please leave them out.</dd></div>
+              <div><dt>Publication</dt><dd>Software checks it for spam and private details first. A person reviews anything that looks off.</dd></div>
+              <div><dt>Retention</dt><dd>It comes off the site after 90 days. We keep a copy in a private archive with no end date.</dd></div>
             </dl>
           </section>
 
           <section aria-labelledby="use-title">
-            <h2 id="use-title">Data use</h2>
+            <h2 id="use-title">How we use your report</h2>
             <dl class="spec panel">
-              <div><dt>Publication</dt><dd>Required to send a report</dd></div>
+              <div><dt>Publication</dt><dd>By sending a report, you allow us to publish it.</dd></div>
               <div><dt>AI and ML model training</dt><dd>{ASKS_DATA_USE ? 'Only reports with this box ticked' : 'None'}</dd></div>
               <div><dt>Sale of de-identified reports</dt><dd>{ASKS_DATA_USE ? 'Only reports with this box ticked' : 'None'}</dd></div>
-              <div><dt>Sale of group totals</dt><dd>All published reports. Groups under 20 left out.</dd></div>
-              <div><dt>Company payment</dt><dd>No effect on scores or review</dd></div>
+              <div><dt>Sale of group totals</dt><dd>We may sell totals based on published reports, never for a group with fewer than 20.</dd></div>
+              <div><dt>Money from companies</dt><dd>Nobody can pay to change a score or remove a report.</dd></div>
             </dl>
           </section>
 
           <section aria-labelledby="private-title">
-            <h2 id="private-title">Private report data</h2>
+            <h2 id="private-title">What stays private</h2>
             <dl class="spec panel">
-              <div><dt>Name, email, account</dt><dd>Not collected</dd></div>
-              <div><dt>Network address</dt><dd>Rate limit and fake report check. Not stored in readable form. Deleted after 90 days.</dd></div>
-              <div><dt>Delete code</dt><dd>Not stored in readable form. Deleted after 90 days.</dd></div>
-              <div><dt>Comment as written</dt><dd>Review only. Deleted after 90 days.</dd></div>
+              <div><dt>Name, email, account</dt><dd>Never asked for</dd></div>
+              <div><dt>Network address</dt><dd>Used to spot fake reports and limit how many one connection can send. Never stored in readable form, and deleted after 90 days.</dd></div>
+              <div><dt>Delete code</dt><dd>Never stored in readable form, so we can’t look it up for you. Deleted after 90 days.</dd></div>
+              <div><dt>Comment as you wrote it</dt><dd>Only a person who reviews your report can see the original. Deleted after 90 days, or later if the report is still waiting for a review.</dd></div>
             </dl>
           </section>
 
+          {BACKEND.draft && (
+            <section aria-labelledby="aloud-title">
+              <h2 id="aloud-title">When you tell your story</h2>
+              <dl class="spec panel">
+                <div><dt>Your voice</dt><dd>Your browser turns it into text, and may send the recording to the company that makes the browser. Onhold never receives the recording.</dd></div>
+                <div><dt>Your story, told or typed</dt><dd>An outside AI service reads it to populate the form. We first remove any phone numbers, email addresses and card numbers we can spot. Onhold doesn’t store it.</dd></div>
+                <div><dt>What the AI service keeps</dt><dd>Normally nothing after 30 days, or up to 2 years if its safety checks flag something. It doesn’t train its models on your story.</dd></div>
+              </dl>
+            </section>
+          )}
+
           <section aria-labelledby="services-title">
-            <h2 id="services-title">Service providers</h2>
+            <h2 id="services-title">Other companies involved</h2>
             <dl class="spec panel">
-              <div><dt>Hosting and storage</dt><dd>Site visits + report data</dd></div>
-              <div><dt>Bot test</dt><dd>Network address + browser data (report form and report deletion only)</dd></div>
+              <div><dt>Hosting and storage</dt><dd>They handle your visit and your report.</dd></div>
+              <div><dt>Bot test</dt><dd>On the report form and the delete page, it checks your network address and details about your browser.</dd></div>
+              {BACKEND.draft && <div><dt>AI that fills in the form</dt><dd>It receives your story, if you tell or type one.</dd></div>}
             </dl>
           </section>
         </>
@@ -74,11 +86,11 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
       )}
 
       <section aria-labelledby="request-title">
-        <h2 id="request-title">Deletion request</h2>
+        <h2 id="request-title">Deletion</h2>
         <dl class="spec panel">
-          {BACKEND && <div><dt>With delete code</dt><dd><a href={href('/delete/')}>Report deletion</a> for {CODE_DAYS} days</dd></div>}
-          <div><dt>{BACKEND ? 'Without code' : 'Method'}</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>{BACKEND ? 'Public request form' : 'Public GitHub issue'}</a>{BACKEND && ' (external account required)'}</dd></div>
-          <div><dt>Required</dt><dd>Company + contact date. No private data.</dd></div>
+          {BACKEND && <div><dt>With your delete code</dt><dd><a href={href('/delete/')}>Delete it yourself</a> for up to {CODE_DAYS} days after you sent it.</dd></div>}
+          <div><dt>{BACKEND ? 'Without the code' : 'Method'}</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Send us a public request</a> with a free GitHub account.</dd></div>
+          <div><dt>What to tell us</dt><dd>The company and the date you contacted them. The request is public, so leave out anything private.</dd></div>
         </dl>
       </section>
     </div>
@@ -97,7 +109,20 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
   .sections h2 {
     margin-bottom: var(--s-4);
   }
+  .sections dd {
+    font-weight: 500;
+  }
   .sections .panel {
     padding: var(--s-5) var(--s-6);
+  }
+  /* Whole sentences need the full width on a phone. */
+  @media (max-width: 560px) {
+    .sections .panel {
+      padding: var(--s-4) var(--s-5);
+    }
+    .sections .spec > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--s-1);
+    }
   }
 </style>

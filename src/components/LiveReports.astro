@@ -5,13 +5,12 @@
  */
 import { CHANNEL, OUTCOME, REQUEST } from '../lib/labels.ts';
 import { LIVE_URL } from '../lib/backend.ts';
-import { MIN_SCORE_N } from '../lib/scoring.ts';
 import { REACHED_BY } from '../../pipeline/schema.ts';
 interface Props { slug: string }
 const { slug } = Astro.props;
 ---
 {LIVE_URL && (
-  <div class="live panel" data-live={`${LIVE_URL}/v1/companies/${slug}.json`} data-labels={JSON.stringify({ request: REQUEST, channel: CHANNEL, outcome: OUTCOME, reached: Object.fromEntries(REACHED_BY.map((r) => [r.id, r.label])) })} data-minimum={MIN_SCORE_N} hidden>
+  <div class="live panel" data-live={`${LIVE_URL}/v1/companies/${slug}.json`} data-labels={JSON.stringify({ request: REQUEST, channel: CHANNEL, outcome: OUTCOME, reached: Object.fromEntries(REACHED_BY.map((r) => [r.id, r.label])) })} hidden>
     <h3>Last 30 days</h3>
     <dl class="spec">
       <div><dt>Published reports</dt><dd class="num" data-figure="reports"></dd></div>
@@ -20,8 +19,8 @@ const { slug } = Astro.props;
       <div><dt>Resolved</dt><dd class="num" data-figure="resolved_rate" data-unit="%"></dd></div>
     </dl>
     <div data-worked hidden>
-      <h3>What reporters say worked</h3>
-      <p class="live__note">From reports in the last 90 days. Not checked against company sources.</p>
+      <h3>What worked for other customers</h3>
+      <p class="live__note">These tips come from customers. We haven’t checked them.</p>
       <ul class="live__list" data-worked-list></ul>
     </div>
     <h3>Latest reports</h3>
@@ -33,7 +32,7 @@ const { slug } = Astro.props;
   interface Live {
     worked: { request: string; channel: string; reached_by: string | null; reports: number; resolved_rate: number; wait_minutes: number | null }[];
     window: Record<string, number | null>;
-    recent: { contacted_on: string; request: string; channel: string; outcome: string; rating_overall: number; comment: string | null }[];
+    recent: { contacted_on: string; request: string; channel: string; outcome: string; reached_human: boolean; minutes_to_human: number | null; rating_overall: number; comment: string | null }[];
   }
   for (const root of document.querySelectorAll<HTMLElement>('[data-live]')) {
     const labels = JSON.parse(root.dataset.labels!) as Record<'request' | 'channel' | 'outcome' | 'reached', Record<string, string>>;
@@ -44,14 +43,15 @@ const { slug } = Astro.props;
         for (const el of root.querySelectorAll<HTMLElement>('[data-figure]')) {
           const value = live.window[el.dataset.figure!];
           el.textContent = value === null || value === undefined
-            ? `Below ${root.dataset.minimum} reports`
+            ? 'Not enough reports yet'
             : `${value.toFixed(Number(el.dataset.digits ?? 0))}${el.dataset.unit ?? ''}`;
         }
         // Report text is written by strangers: set as text, never as markup.
         root.querySelector('[data-recent]')!.replaceChildren(...live.recent.slice(0, 10).map((r) => {
           const item = document.createElement('li');
           const head = document.createElement('span');
-          head.textContent = [r.contacted_on, labels.request[r.request], labels.channel[r.channel], labels.outcome[r.outcome], `${r.rating_overall} / 5`].join(' · ');
+          const wait = !r.reached_human ? 'No person' : r.minutes_to_human === null ? null : `${r.minutes_to_human} min to a person`;
+          head.textContent = [r.contacted_on, labels.request[r.request], labels.channel[r.channel], wait, labels.outcome[r.outcome], `${r.rating_overall} / 5`].filter(Boolean).join(' · ');
           item.append(head);
           if (r.comment) {
             const text = document.createElement('p');

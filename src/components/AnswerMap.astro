@@ -1,0 +1,598 @@
+---
+/**
+ * The map: every company as a tile in the territory of its industry, coloured by who answers first.
+ * A visitor switches between chat and phone, picks out one kind of answer, and opens a tile.
+ * Without JavaScript the map shows chat, and each tile leads to the company's own page.
+ */
+import Glyph from './Glyph.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { INDUSTRIES, href, type Company } from '../lib/data.ts';
+import { ANSWER, LANES, evidence } from '../lib/first-answer.ts';
+
+interface Props {
+  companies: Company[];
+}
+const all = [...Astro.props.companies].sort((a, b) => a.facts.shortName.localeCompare(b.facts.shortName));
+const logos = import.meta.glob('../assets/logos/*.svg');
+const marked = (slug: string) => `../assets/logos/${slug}.svg` in logos;
+/** Biggest industry first. Three tiles high on a wide screen, so the width of a territory follows its size. */
+const lands = Object.entries(INDUSTRIES)
+  .map(([id, { label }]) => ({ id, label, members: all.filter((c) => c.facts.industry === id) }))
+  .filter((land) => land.members.length)
+  .sort((a, b) => b.members.length - a.members.length)
+  .map((land) => ({ ...land, wide: Math.max(3, Math.ceil(land.members.length / 3)) }));
+const data = Object.fromEntries(all.map((c) => [c.facts.slug, evidence(c)]));
+export type MapData = typeof data;
+---
+<div class="map" data-map>
+  <script is:inline>document.currentScript.parentElement.dataset.live = '';</script>
+  <div class="map__head">
+    <div class="seg" role="group" aria-label="Way of contact">
+      <button type="button" class="seg__btn" data-channel="chat" aria-pressed="true">Chat</button>
+      <button type="button" class="seg__btn" data-channel="phone" aria-pressed="false">Phone</button>
+    </div>
+    <div class="map__key" role="group" aria-label="Show one answer">
+      {LANES.map((lane) => (
+        <button type="button" class="key" data-only={lane.id} aria-pressed="false"><span class={`key__swatch tint--${lane.id}`} aria-hidden="true"><Glyph kind={lane.id} label="" small /></span>{lane.label}</button>
+      ))}
+    </div>
+  </div>
+  <p class="map__none" role="status" data-none hidden><span>None confirmed yet.</span> <a href={href('/report/')}>File a report</a></p>
+  <p class="visually-hidden" aria-live="polite" data-say></p>
+
+  <div class="map__lands" data-lands>
+    {lands.map((land) => (
+      <section class="land" style={`--wide:${land.wide}`} aria-label={land.label}>
+        <h3 class="land__name">{land.label}</h3>
+        <ul class="land__tiles" role="list" data-land>
+          {land.members.map((c) => (
+            <li class:list={['spot', `tint--${c.door.chat}`]} data-company={c.facts.slug} data-chat={c.door.chat} data-phone={c.door.phone}>
+              <a class="spot__link" href={href(`/c/${c.facts.slug}/#who`)}>
+                <span class="spot__plate">
+                  {marked(c.facts.slug) ? <Logo slug={c.facts.slug} name={c.facts.shortName} lazy /> : <span class="spot__word" aria-hidden="true">{c.facts.shortName}</span>}
+                </span>
+                <span class="visually-hidden">{c.facts.shortName}: </span>
+                <span class="spot__answer" data-answer><Glyph kind={c.door.chat} label={ANSWER[c.door.chat]} small /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <p class="tip" aria-hidden="true" data-tip hidden></p>
+  <div class="card" popover role="dialog" aria-labelledby="card-title" data-card>
+    <div class="card__head">
+      <p class="card__title" id="card-title" tabindex="-1" data-title></p>
+      <button class="card__close" type="button" aria-label="Close" data-close><Icon name="no" /></button>
+    </div>
+    <ul class="card__answers" data-answers></ul>
+    <dl data-facts></dl>
+    <p class="card__links"><a data-guide>Guide</a> <a data-sources>Sources</a> <a data-report>File a report</a></p>
+  </div>
+  {LANES.map((lane) => <template data-glyph={lane.id}><Glyph kind={lane.id} label={ANSWER[lane.id]} small /></template>)}
+  <script type="application/json" is:inline data-evidence set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+</div>
+
+<script>
+  import type { MapData } from './AnswerMap.astro';
+  import type { Channel, Door } from '../lib/first-answer.ts';
+
+  const root = document.querySelector<HTMLElement>('[data-map]')!;
+  const part = <T extends HTMLElement = HTMLElement>(name: string, from: ParentNode = root) => from.querySelector<T>(`[data-${name}]`)!;
+  const every = <T extends HTMLElement>(selector: string) => [...root.querySelectorAll<T>(selector)];
+  const data = JSON.parse(part('evidence').textContent!) as MapData;
+  const tiles = every('.spot');
+  const link = (tile: HTMLElement) => tile.querySelector<HTMLAnchorElement>('a')!;
+  const channels = every<HTMLButtonElement>('button[data-channel]');
+  const keys = every<HTMLButtonElement>('button[data-only]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const word = (door: Door) => keys.find((k) => k.dataset.only === door)!.textContent!.trim();
+  const glyph = (door: Door) => root.querySelector<HTMLTemplateElement>(`template[data-glyph="${door}"]`)!.content.cloneNode(true);
+  const answer = (tile: HTMLElement) => tile.dataset[channel] as Door;
+  let channel: Channel = 'chat';
+  let only: Door | null = null;
+
+  /* ---- colours ---- */
+
+  function dress(tile: HTMLElement) {
+    const door = answer(tile);
+    tile.className = `${tile.className.replace(/\btint--\w+/, `tint--${door}`)}`;
+    part('answer', tile).replaceChildren(glyph(door));
+  }
+  /** Tiles whose answer differs turn over, in a wave from the left. */
+  function turn() {
+    const left = root.getBoundingClientRect().left;
+    for (const tile of tiles) {
+      if (tile.dataset.chat === tile.dataset.phone) continue;
+      if (calm.matches) { dress(tile); continue; }
+      const delay = (tile.getBoundingClientRect().left - left) / 3;
+      tile.animate({ transform: ['rotateY(0)', 'rotateY(90deg)'] }, { duration: 170, delay, easing: 'ease-in', fill: 'forwards' }).finished.then((out) => {
+        dress(tile);
+        out.cancel();
+        tile.animate({ transform: ['rotateY(-90deg)', 'rotateY(0)'] }, { duration: 260, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+      }, () => dress(tile));
+    }
+  }
+  function light(door: Door | null) {
+    for (const tile of tiles) tile.classList.toggle('is-dim', door !== null && answer(tile) !== door);
+  }
+  function tell() {
+    const count = (door: Door) => tiles.filter((tile) => answer(tile) === door).length;
+    part('none').hidden = only === null || count(only) > 0;
+    part('say').textContent = `${channel === 'chat' ? 'Chat' : 'Phone'}: ${(only ? [only] : keys.map((k) => k.dataset.only as Door)).map((door) => `${word(door)} ${count(door)}`).join(', ')}`;
+  }
+  for (const button of channels) button.addEventListener('click', () => {
+    if (button.dataset.channel === channel) return;
+    channel = button.dataset.channel as Channel;
+    for (const b of channels) b.setAttribute('aria-pressed', String(b === button));
+    if (card.matches(':popover-open')) card.hidePopover();
+    turn();
+    light(only);
+    tell();
+  });
+  for (const key of keys) {
+    const door = key.dataset.only as Door;
+    key.addEventListener('click', () => {
+      only = only === door ? null : door;
+      for (const k of keys) k.setAttribute('aria-pressed', String(k.dataset.only === only));
+      light(only);
+      tell();
+    });
+    key.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') light(door); });
+    key.addEventListener('pointerleave', () => light(only));
+  }
+
+  /* ---- the name of a tile, while the pointer or the keyboard is on it ---- */
+
+  const tip = part('tip');
+  function hint(tile: HTMLElement | null) {
+    tip.hidden = !tile || (current !== null && link(tile) === current);
+    if (!tile || tip.hidden) return;
+    tip.textContent = data[tile.dataset.company!].name;
+    const at = tile.getBoundingClientRect();
+    const x = Math.min(innerWidth - tip.offsetWidth - 8, Math.max(8, at.left + at.width / 2 - tip.offsetWidth / 2));
+    tip.style.translate = `${x}px ${at.top - tip.offsetHeight - 8}px`;
+  }
+  for (const tile of tiles) {
+    tile.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hint(tile); });
+    tile.addEventListener('pointerleave', () => hint(null));
+    link(tile).addEventListener('focus', () => { if (link(tile).matches(':focus-visible')) hint(tile); });
+    link(tile).addEventListener('blur', () => hint(null));
+  }
+
+  /* ---- keyboard: one stop per territory, arrow keys inside it ---- */
+
+  for (const land of every('[data-land]')) {
+    const mine = [...land.children] as HTMLElement[];
+    mine.forEach((tile, i) => (link(tile).tabIndex = i ? -1 : 0));
+    land.addEventListener('keydown', (event) => {
+      const at = (event.target as HTMLElement).closest<HTMLAnchorElement>('.spot__link');
+      if (!at) return;
+      if (event.key === ' ') { event.preventDefault(); at.click(); return; }
+      const i = mine.indexOf(at.closest<HTMLElement>('.spot')!);
+      const across = mine.filter((tile) => tile.offsetTop === mine[0].offsetTop).length;
+      const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + across, ArrowUp: i - across, Home: 0, End: mine.length - 1 }[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      if (!mine[to]) return;
+      at.tabIndex = -1;
+      link(mine[to]).tabIndex = 0;
+      link(mine[to]).focus();
+    });
+  }
+
+  /* ---- one company ---- */
+
+  const card = part('card');
+  const sheet = matchMedia('(max-width: 640px)');
+  let current: HTMLAnchorElement | null = null;
+  /** A press outside closes the card before the click arrives: on its own tile that click must not open it again. */
+  let pressed: HTMLAnchorElement | null = null;
+
+  function fill(tile: HTMLElement) {
+    const c = data[tile.dataset.company!];
+    part('title').textContent = c.name;
+    part('answers').replaceChildren(...(['chat', 'phone'] as const).map((way) => {
+      const row = document.createElement('li');
+      const door = tile.dataset[way] as Door;
+      const words = document.createElement('span');
+      words.append(Object.assign(document.createElement('small'), { textContent: way === 'chat' ? 'Chat' : 'Phone' }), word(door));
+      row.append(glyph(door), words);
+      return row;
+    }));
+    const facts: [string, string | null][] = [['Shortcut', c[channel].past], [channel === 'chat' ? 'Chat name' : 'Number', c[channel].name]];
+    part('facts').replaceChildren(...facts.filter(([, value]) => value).map(([name, value]) => {
+      const row = document.createElement('div');
+      row.append(Object.assign(document.createElement('dt'), { textContent: name }), Object.assign(document.createElement('dd'), { textContent: value }));
+      return row;
+    }));
+    part<HTMLAnchorElement>('guide').href = c.guide;
+    part<HTMLAnchorElement>('sources').href = c.sources;
+    part<HTMLAnchorElement>('report').href = c.report;
+  }
+  /** Beside the tile and never over it. On a phone the card is a sheet at the bottom (see the styles). */
+  function place() {
+    if (!current || sheet.matches) { card.style.translate = ''; return; }
+    const at = current.getBoundingClientRect();
+    const { offsetWidth: w, offsetHeight: h } = card;
+    const x = at.right + 8 + w + 12 <= innerWidth ? at.right + 8 : at.left - w - 8;
+    card.style.translate = `${Math.max(12, x)}px ${Math.max(12, Math.min(at.top, innerHeight - h - 12))}px`;
+  }
+  root.addEventListener('pointerdown', (event) => {
+    const at = (event.target as Element).closest<HTMLAnchorElement>('.spot__link');
+    pressed = at && at === current ? at : null;
+  }, { capture: true });
+  part('lands').addEventListener('click', (event) => {
+    const at = (event.target as Element).closest<HTMLAnchorElement>('.spot__link');
+    // a new tab or window still gets the company's page
+    if (!at || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    const again = pressed === at;
+    pressed = null;
+    if (again) return;
+    const tile = at.closest<HTMLElement>('.spot')!;
+    fill(tile);
+    // right after its tile, so its links are the next stops of the Tab key
+    tile.append(card);
+    // opening one card straight from another skips the first one's close event
+    current?.setAttribute('aria-expanded', 'false');
+    current = at;
+    at.setAttribute('aria-expanded', 'true');
+    hint(null);
+    card.showPopover();
+    place();
+    part('title').focus({ preventScroll: true });
+  });
+  card.addEventListener('toggle', (event) => {
+    if (event.newState !== 'closed' || !current) return;
+    current.setAttribute('aria-expanded', 'false');
+    current = null;
+  });
+  part('close').addEventListener('click', () => card.hidePopover());
+  addEventListener('scroll', () => {
+    hint(null);
+    if (!current) return;
+    const { top, bottom } = current.getBoundingClientRect();
+    if (!sheet.matches && (bottom < 0 || top > innerHeight)) card.hidePopover();
+    else place();
+  }, { passive: true });
+  addEventListener('resize', place);
+  addEventListener('pagehide', () => { if (current) card.hidePopover(); });
+  for (const tile of tiles) {
+    const a = link(tile);
+    a.setAttribute('role', 'button');
+    a.setAttribute('aria-haspopup', 'dialog');
+    a.setAttribute('aria-expanded', 'false');
+  }
+</script>
+
+<style>
+  .map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  /* the switches need the script; the map does not */
+  .map:not([data-live]) .map__head {
+    display: none;
+  }
+  .map__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3);
+  }
+  .map__key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 0 16px 0 8px;
+    border: 2px solid transparent;
+    border-radius: var(--r-pill);
+    background: none;
+    color: var(--ink);
+    font-size: var(--t-small);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .key:hover {
+    background: var(--paper-2);
+  }
+  .key[aria-pressed="true"] {
+    border-color: var(--ink);
+  }
+  .map__none {
+    display: flex;
+    gap: 10px;
+    font-weight: 700;
+  }
+  .map__none[hidden] {
+    display: none;
+  }
+
+  .map__lands {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .land {
+    flex: var(--wide) 1 calc(var(--wide) * 74px);
+    min-width: 0;
+    padding: 14px 16px 18px;
+    border-radius: var(--r-row);
+    background: var(--paper-1);
+  }
+  .land__name {
+    margin-bottom: 12px;
+    font-size: var(--t-body);
+    font-weight: 800;
+  }
+  .land__tiles {
+    display: grid;
+    grid-template-columns: repeat(var(--wide), minmax(0, 1fr));
+    gap: 7px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    perspective: 900px;
+  }
+
+  .spot {
+    min-width: 0;
+    border-radius: 16px;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .spot.is-dim {
+    opacity: 0.14;
+  }
+  .spot__link {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-items: center;
+    gap: 4px;
+    padding: 5px 5px 6px;
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+    transition: scale 200ms var(--ease-out);
+  }
+  .spot__link:hover,
+  .spot__link[aria-expanded="true"] {
+    scale: 1.07;
+  }
+  .spot__plate {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 50px;
+    padding: 0 5px;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--paper-0);
+    color: var(--ink);
+  }
+  .spot__plate :global(.logo) {
+    --tall: 32px;
+    --wide: 100%;
+    max-width: 56px;
+  }
+  .spot__word {
+    font-size: 0.75rem;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+    line-height: 1.1;
+    text-align: center;
+  }
+  /* the mark stands on the tile itself, so it needs no disc of its own */
+  .spot__answer {
+    display: grid;
+    place-items: center;
+    height: 20px;
+  }
+  .spot__answer :global(.glyph) {
+    width: 20px;
+    height: 20px;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+  .spot__answer :global(.glyph svg) {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* who answers first */
+  .tint--person {
+    background: var(--person);
+    color: var(--person-ink);
+  }
+  .tint--menu {
+    background: var(--rate-2);
+    color: var(--ink);
+  }
+  .tint--ai {
+    background: var(--ink);
+    color: var(--paper-0);
+  }
+  .tint--unknown {
+    background: var(--paper-0);
+    color: var(--ink-3);
+    outline: 1.5px dashed var(--edge);
+    outline-offset: -1.5px;
+  }
+  .tint--none {
+    background: var(--hatch), var(--paper-0);
+    color: var(--ink-3);
+  }
+  .key__swatch {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+  }
+  .key__swatch :global(.glyph) {
+    width: 30px;
+    height: 30px;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  .tip {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 6;
+    padding: 6px 12px;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--paper-0);
+    font-size: var(--t-small);
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .tip[hidden] {
+    display: none;
+  }
+
+  .card {
+    position: fixed;
+    inset: 0 auto auto 0;
+    width: 300px;
+    max-height: calc(100dvh - 24px);
+    margin: 0;
+    padding: 18px 20px;
+    overflow-y: auto;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-row);
+    background: var(--paper-0);
+    color: var(--ink);
+    font-size: var(--t-small);
+    text-align: left;
+  }
+  .card:popover-open {
+    display: grid;
+    gap: 14px;
+  }
+  .card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .card__title {
+    font-size: var(--t-lead);
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .card__title:focus {
+    outline: none;
+  }
+  .card__close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    margin: -8px -10px -8px 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .card__close:hover {
+    background: var(--paper-2);
+  }
+  .card__close :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .card__answers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .card__answers :global(li) {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .card__answers :global(small) {
+    display: block;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+    font-weight: 700;
+  }
+  .card dl {
+    display: grid;
+    gap: 8px;
+  }
+  .card dl:empty {
+    display: none;
+  }
+  .card dl :global(dt) {
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  .card dl :global(dd) {
+    margin: 0;
+    font-weight: 800;
+  }
+  .card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-weight: 700;
+  }
+
+  /* fewer territories to a row, so the tiles fill it instead of stretching */
+  @media (max-width: 1000px) {
+    .land__tiles {
+      grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    }
+  }
+  @media (max-width: 640px) {
+    .land {
+      flex-basis: 100%;
+      padding: 12px 12px 14px;
+    }
+    .land__tiles {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .spot__plate {
+      height: 42px;
+      padding: 0 3px;
+    }
+    .spot__word {
+      font-size: 0.625rem;
+    }
+    .card {
+      inset: auto 0 0;
+      width: 100%;
+      max-width: none;
+      border-width: 2px 0 0;
+      border-radius: var(--r-panel) var(--r-panel) 0 0;
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      font-size: var(--t-body);
+    }
+  }
+</style>

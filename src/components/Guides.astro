@@ -93,8 +93,8 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
       ))}
 
       {([
-        { id: 'done', scene: 'done', title: 'You did it!', text: 'Tell us how it went. It helps the next person.' },
-        { id: 'stuck', scene: 'rate', title: 'Those are all the ways we know', text: 'Tell us what happened. Your report warns others and shows the company what to fix.' },
+        { id: 'done', scene: 'done', title: 'That worked', text: 'Please file a report to tell us how long it took, so other customers know before they call.' },
+        { id: 'stuck', scene: 'rate', title: 'Those are all the steps we have', text: 'Please file a report anyway, so other customers know what happened.' },
       ] as const).map((end) => (
         <section class="step end" aria-label={end.title} data-end={end.id}>
           <span class="end__scene"><Scene name={end.scene} /></span>
@@ -108,7 +108,7 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
           </div>
         </section>
       ))}
-      <p class="guide__source">Facts from <SourceKeys refs={guide.sources} /> <span>Tips on what to say and keep are from Onhold.</span></p>
+      <p class="guide__source">Facts from <SourceKeys refs={guide.sources} /> <span>The tips on what to say and what to keep are ours.</span></p>
     </article>
   ))}
   <noscript><style is:inline>

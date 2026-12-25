@@ -9,7 +9,7 @@ interface Props {
   title: string;
   description: string;
   /** the tab this page belongs to; the list of companies has none, the wordmark leads there */
-  current?: 'how' | 'report' | 'help';
+  current?: 'how' | 'versus' | 'report' | 'help';
   /** the list of companies has a search field of its own */
   search?: boolean;
   /** id of the element that must be parsed before the first paint, so motion between pages has something to land on */
@@ -49,8 +49,9 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
         </a>
         <nav class="nav" aria-label="Main">
           <a href={href('/how/')} aria-current={current === 'how' ? 'page' : undefined}>How to use<span class="nav__more"> Onhold</span></a>
-          <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}>File a report</a>
-          <a href={href('/help/')} aria-current={current === 'help' ? 'page' : undefined}>Help center</a>
+          <a href={href('/ai-vs-human/')} aria-current={current === 'versus' ? 'page' : undefined}>AI vs. Human</a>
+          <a href={href('/report/')} aria-current={current === 'report' ? 'page' : undefined}><span class="nav__long">File a report</span><span class="nav__short">Report</span></a>
+          <a href={href('/help/')} aria-current={current === 'help' ? 'page' : undefined}>Help<span class="nav__more"> center</span></a>
         </nav>
         {search && (
           <form class="jump topbar__action" role="search" data-jump>
@@ -58,7 +59,7 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
             <span class="jump__icon"><Icon name="search" /></span>
             <input class="field jump__input" id="jump-input" type="search" name="q" placeholder="Company name" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="jump-list" />
             <div class="menu-panel jump__panel" data-jump-panel hidden>
-              <ul class="menu-rows" id="jump-list" role="listbox" aria-label="Companies">
+              <ul class="menu-rows" id="jump-list" tabindex="-1" role="listbox" aria-label="Companies">
                 {targets.map(({ facts }) => (
                   <li role="option" id={`jump-${facts.slug}`} aria-selected="false" data-name={`${facts.shortName} ${facts.name}`.toLowerCase()}>
                     <MenuRow name={facts.shortName} detail={INDUSTRIES[facts.industry].label} logo={facts.slug} href={href(`/c/${facts.slug}/`)} tabindex="-1" />
@@ -119,6 +120,34 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
   }
   .skip:focus {
     top: 12px;
+  }
+  .nav__short {
+    display: none;
+  }
+  /* four tabs on one line, and room for the search beside them */
+  @media (max-width: 560px), (min-width: 861px) and (max-width: 1080px) {
+    .nav__more {
+      display: none;
+    }
+  }
+  @media (min-width: 861px) and (max-width: 1080px) {
+    .nav a {
+      padding-inline: 14px;
+    }
+  }
+  @media (max-width: 560px) {
+    .nav {
+      margin-inline: -6px;
+      width: calc(100% + 12px);
+    }
+  }
+  @media (max-width: 360px) {
+    .nav__long {
+      display: none;
+    }
+    .nav__short {
+      display: inline;
+    }
   }
   .jump {
     position: relative;

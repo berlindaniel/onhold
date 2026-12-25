@@ -7,7 +7,7 @@ import { DELETE_CODE, codeDay } from './delete-code.ts';
 import { REACHED_BY, Report } from '../pipeline/schema.ts';
 
 /** Raise this when the wording a reporter agrees to changes (report form and privacy page). */
-export const CONSENT_VERSION = 1;
+export const CONSENT_VERSION = 2;
 export const COMMENT_MAX = 600;
 
 const rating = z.number().int().min(1).max(5);
@@ -48,7 +48,8 @@ export const Submission = z.object({
   /** hidden form field: people leave it empty */
   website: z.string().max(200).default(''),
   consent: z.object({
-    version: z.literal(CONSENT_VERSION),
+    // The site and the Worker deploy at different moments, so earlier wordings still count.
+    version: z.number().int().min(1).max(CONSENT_VERSION),
     publish: z.literal(true),
     model: z.boolean(),
     commercial: z.boolean(),

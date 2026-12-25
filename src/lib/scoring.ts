@@ -123,8 +123,10 @@ export interface FrontDoorSummary {
 
 export function frontDoor(company: CompanyFile): FrontDoorSummary {
   const primary = company.phones.find((p) => p.primary);
-  const phone: FrontDoorSummary['phone'] = primary ? primary.frontDoor : 'none';
-  const chat: FrontDoorSummary['chat'] = company.chat.available ? company.chat.frontDoor : 'none';
+  // a channel we did not find on pages we could not read is unsettled, not absent
+  const absent = company.coverageNote ? 'unknown' : 'none';
+  const phone: FrontDoorSummary['phone'] = primary ? primary.frontDoor : absent;
+  const chat: FrontDoorSummary['chat'] = company.chat.available ? company.chat.frontDoor : absent;
   const values = [phone, chat]
     .map((d) => (d === 'none' ? null : DOOR_VALUE[d]))
     .filter((v): v is number => v !== null);
@@ -354,11 +356,11 @@ export const REACH_SHORT: Record<string, string> = {
 
 /** The Availability rubric as shown on the method page. Keep in step with reach() above. */
 export const REACH_RUBRIC = [
-  { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'General customer service number on citable page' },
-  { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Staffed hours per week ÷ 168 × 15. Unpublished hours = 0.' },
-  { id: 'chat', max: 20, label: 'Chat can reach a human agent', rule: 'Confirmed transfer from chat to human' },
-  { id: 'callback', max: 10, label: 'Offers a call back', rule: 'Callback or scheduled call' },
-  { id: 'messaging', max: 10, label: 'Text or social messages answered by people', rule: 'Confirmed human staffing on text or message or social channel' },
-  { id: 'in-person', max: 10, label: 'In-person help', rule: 'Support at stores or branches or service desks' },
-  { id: 'access', max: 10, label: 'Accessibility route', rule: 'TTY or relay or sign language service' },
+  { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'The company publishes a general customer service number.' },
+  { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Points go up with the hours a week the main line is staffed. If the hours aren’t published, it earns 0.' },
+  { id: 'chat', max: 20, label: 'Chat can reach a human agent', rule: 'A source confirms that the chat can transfer you to a person.' },
+  { id: 'callback', max: 10, label: 'Offers a call back', rule: 'You can ask for a call back or schedule a call.' },
+  { id: 'messaging', max: 10, label: 'Text or social messages answered by people', rule: 'A source confirms that people answer texts, messages or social media.' },
+  { id: 'in-person', max: 10, label: 'In-person help', rule: 'You can get help at a store, a branch or a service desk.' },
+  { id: 'access', max: 10, label: 'Accessibility route', rule: 'The company offers TTY, relay or sign language service.' },
 ] as const;

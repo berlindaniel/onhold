@@ -1,0 +1,53 @@
+---
+/**
+ * One question of the report form. `group` is a set of choices, otherwise it labels the one control with the id `for`.
+ * The words are in src/lib/ask.ts.
+ */
+import Heard from './Heard.astro';
+import type { Field } from '../lib/ask.ts';
+interface Props {
+  field: Field;
+  label: string;
+  hint?: string;
+  optional?: boolean;
+  /** id of the control it labels; without one the question is a group */
+  for?: string;
+  /** choices of which one is taken */
+  radio?: boolean;
+}
+const { field, label, hint, optional = false, for: control, radio = false } = Astro.props;
+const id = `ask-${field}`;
+---
+<div class="ask" role={control ? undefined : radio ? 'radiogroup' : 'group'} aria-labelledby={control ? undefined : id} aria-describedby={!control && hint ? `${id}-hint` : undefined} data-ask={field}>
+  <div class="ask__head">
+    {control
+      ? <label class="ask__label" id={id} for={control}>{label}{optional && <span class="dim"> (optional)</span>}</label>
+      : <span class="ask__label" id={id}>{label}{optional && <span class="dim"> (optional)</span>}</span>}
+    {hint && <p class="ask__hint" id={`${id}-hint`}>{hint}</p>}
+  </div>
+  <slot />
+  <Heard />
+</div>
+
+<style>
+  .ask {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    /* a question arrives when the one before it is answered */
+    animation: ask-in 320ms var(--ease-out);
+  }
+  .ask[hidden] {
+    display: none;
+  }
+  @keyframes ask-in {
+    from { opacity: 0; translate: 0 -10px; }
+  }
+  .ask__label {
+    font-weight: 700;
+  }
+  .ask__hint {
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+</style>

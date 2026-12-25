@@ -32,6 +32,26 @@ export function redact(text: string): { text: string; hold: boolean } {
   return { text: blanked, hold: UNSURE.some((pattern) => pattern.test(blanked)) };
 }
 
+const DIGIT = '(?:zero|oh|one|two|three|four|five|six|seven|eight|nine|hundred|double|triple)';
+/** Told out loud, a phone number runs into the wait that follows it, so only the shapes of private numbers go. */
+const SPOKEN: [RegExp, string][] = [
+  [/[^\s@]+@[^\s@]+\.[a-z]{2,}/gi, '[email]'],
+  [/\b[\w-]+(?: dot [\w-]+)* at [\w-]+ dot (?:com|net|org|edu|gov|co|io)\b/gi, '[email]'],
+  [/\b[\w.-]+ at (?:gmail|yahoo|hotmail|outlook|icloud|aol|proton|protonmail|comcast|live|msn|me)\.(?:com|net|me)\b/gi, '[email]'],
+  [/\b(?:https?:\/\/|www\.)\S+/gi, '[link]'],
+  // cards, then social security numbers, then phones, then other grouped numbers, then anything long and unbroken
+  [/(?<![\w$])(?:(?:\d{4}[\s-]){3}\d{4}|\d{4}[\s-]\d{6}[\s-]\d{5})(?!\w)/g, '[number]'],
+  [/(?<![\w$])\d{3}[\s-]\d{2}[\s-]\d{4}(?!\w)/g, '[number]'],
+  [/(?<![\w$])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}(?!\w)/g, '[number]'],
+  [/(?<![\w$])(?:\d{3}[\s-]\d{3}[\s-]\d{3}|\d{2,4}[\s-]\d{4}[\s-]\d{4}|\d{4}[\s-]\d{4}(?:[\s-]\d{2}(?!\s*(?:min|hour|dollar|buck|time|day)))?)(?!\w)/g, '[number]'],
+  [/(?<![\w$])(?:\d[\s-]){6,}\d(?!\w)/g, '[number]'],
+  [/(?<![\w$])\d{7,}(?!\w)/g, '[number]'],
+  [new RegExp(`\\b(?:${DIGIT}[\\s-]+){6,}${DIGIT}\\b`, 'gi'), '[number]'],
+  REPLACE.at(-1)!,
+];
+/** For a dictated story, before a model reads it. The comment made from it still goes through redact(). */
+export const maskSpoken = (text: string) => SPOKEN.reduce((out, [pattern, label]) => out.replace(pattern, label), text);
+
 /** Shorter comments are too alike by chance to say anything. */
 const MIN_COPY_LENGTH = 30;
 const BANDS = 8;

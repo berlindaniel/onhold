@@ -5,10 +5,10 @@ import { BACKEND } from '../lib/backend.ts';
 import { href } from '../lib/data.ts';
 import { CODE_DAYS } from '../../shared/delete-code.ts';
 ---
-<Base title="Report deletion | Onhold" description="Delete a customer service report with its delete code." current="report">
+<Base title="Delete your report | Onhold" description="Delete a report you sent to Onhold by using the delete code we gave you." current="report">
   <div class="wrap page">
     <header class="pagehead">
-      <h1>Report deletion</h1>
+      <h1>Delete your report</h1>
     </header>
 
     <section class="panel card" aria-live="polite">
@@ -16,22 +16,24 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
         <form data-delete data-endpoint={BACKEND.remove} data-sitekey={BACKEND.siteKey} novalidate>
           <label class="row" for="code">
             <span class="row__label">Delete code</span>
-            <span class="row__hint">Shown after submission. Valid {CODE_DAYS} days.</span>
+            <span class="row__hint">The code we gave you after your report. Works for {CODE_DAYS} days.</span>
             <input class="field" id="code" name="code" autocomplete="off" spellcheck="false" autocapitalize="off" />
           </label>
           <div class="bottest" data-bot-test></div>
           <p class="error" data-error role="alert" hidden></p>
           <button class="btn btn--call" type="submit">Delete report</button>
         </form>
-        <dl class="spec" data-done hidden>
-          <div><dt>Status</dt><dd>Deletion requested</dd></div>
-          <div><dt>Report</dt><dd>Removed within minutes if the code matches</dd></div>
-          <div><dt>Company figures</dt><dd>Updated within minutes</dd></div>
-        </dl>
+        <noscript>
+          {/* without its script the form would put the code in the address */}
+          <style is:inline>[data-delete] { display: none !important; }</style>
+          <p>This form needs JavaScript, which is turned off in your browser. You can also <a href={href('/privacy/#request-title')}>ask us to delete your report</a>.</p>
+        </noscript>
+        <div class="done" data-done hidden>
+          <h2>We’ve received your code</h2>
+          <p>If it matches a report, that report will be gone within a few minutes. This page can’t tell you whether it matched.</p>
+        </div>
       ) : (
-        <dl class="spec">
-          <div><dt>Method</dt><dd><a href={href('/privacy/')}>Privacy</a></dd></div>
-        </dl>
+        <p>Reports are public GitHub issues for now. You can <a href={href('/privacy/#request-title')}>ask us to delete yours</a>.</p>
       )}
     </section>
   </div>
@@ -40,10 +42,11 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
     import { botTest } from '../lib/bot-test.ts';
     import { CODE_DAYS, DELETE_CODE, codeDay } from '../../shared/delete-code.ts';
 
+    const NOT_A_CODE = 'That isn’t a whole delete code. It should be a date, a dash, then 64 letters and numbers.';
     const REFUSED: Record<number, string> = {
-      400: 'Not valid: Delete code',
-      403: 'Bot test failed. Retry.',
-      429: 'Request limit reached. Retry after 1 minute.',
+      400: NOT_A_CODE,
+      403: 'The bot test didn’t pass. Try it once more.',
+      429: 'There have been too many tries from your connection. Wait a minute and try again.',
     };
     const form = document.querySelector<HTMLFormElement>('[data-delete]');
     const bot = form && botTest(form.querySelector<HTMLElement>('[data-bot-test]')!, form.dataset.sitekey!);
@@ -54,9 +57,9 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
       const fail = (message: string) => { error.textContent = message; error.hidden = false; };
       const code = new FormData(form).get('code')!.toString().trim().toLowerCase();
       error.hidden = true;
-      if (!DELETE_CODE.test(code)) return fail('Not valid: Delete code');
-      if (Date.now() - Date.parse(codeDay(code)) > (CODE_DAYS + 1) * 86_400_000) return fail('Code expired. See Privacy for deletion requests.');
-      if (!bot!.token) return fail('Required: Bot test');
+      if (!DELETE_CODE.test(code)) return fail(NOT_A_CODE);
+      if (Date.now() - Date.parse(codeDay(code)) > (CODE_DAYS + 1) * 86_400_000) return fail(`That code has expired. Codes work for ${CODE_DAYS} days. The Privacy page says how to ask us instead.`);
+      if (!bot!.token) return fail('The bot test above the button isn’t done yet. Finish it, then try again.');
       button.disabled = true;
       try {
         const response = await fetch(form.dataset.endpoint!, {
@@ -65,11 +68,11 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           body: JSON.stringify({ code, token: bot!.token }),
           signal: AbortSignal.timeout(30_000),
         });
-        if (!response.ok) return fail(REFUSED[response.status] ?? 'Server error. Retry.');
+        if (!response.ok) return fail(REFUSED[response.status] ?? 'Something broke on our end and we didn’t get your code. Try again in a minute.');
         form.hidden = true;
         document.querySelector<HTMLElement>('[data-done]')!.hidden = false;
       } catch {
-        fail('Connection failed. Retry.');
+        fail('We lost the connection and can’t tell if your code arrived. Sending it again is safe.');
       } finally {
         button.disabled = false;
         bot!.reset();
@@ -106,6 +109,13 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
   .row__hint {
     color: var(--ink-3);
     font-size: var(--t-micro);
+  }
+  .done {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .done[hidden] {
+    display: none;
   }
   .bottest {
     min-height: 65px;
