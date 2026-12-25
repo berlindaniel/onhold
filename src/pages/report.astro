@@ -6,6 +6,7 @@ import Order from '../components/Order.astro';
 import ReportStage from '../components/ReportStage.astro';
 import Select from '../components/Select.astro';
 import { ASKS_DATA_USE, BACKEND } from '../lib/backend.ts';
+import { CODE_DAYS } from '../../shared/delete-code.ts';
 import { CONSENT_VERSION } from '../../shared/report.ts';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { CATEGORY, WAY } from '../lib/labels.ts';
@@ -224,6 +225,8 @@ const AFTER = BACKEND
         <dl class="spec">
           <div><dt>Status</dt><dd>Automatic checks</dd></div>
           <div><dt>Company</dt><dd data-receipt-company></dd></div>
+          <div><dt>Delete code</dt><dd><code data-receipt-code></code></dd></div>
+          <div><dt>Code use</dt><dd><a href={href('/delete/')}>Report deletion</a>. Shown once. Valid {CODE_DAYS} days.</dd></div>
         </dl>
         <div class="form__actions">
           <a class="btn btn--call" data-receipt-link href={href('/')}>Company page</a>
@@ -242,6 +245,8 @@ const AFTER = BACKEND
   </div>
 
   <script>
+    import { botTest } from '../lib/bot-test.ts';
+
     const form = document.querySelector<HTMLFormElement>('[data-report-form]')!;
     const company = form.elements.namedItem('company') as HTMLSelectElement;
     const date = form.elements.namedItem('date') as HTMLInputElement;
@@ -467,29 +472,8 @@ const AFTER = BACKEND
       comment: value('text') || null,
     });
 
-    // Cloudflare Turnstile. Each token works once, so the test starts over after every attempt.
-    interface Turnstile { render(el: HTMLElement, options: Record<string, unknown>): string; reset(id: string): void }
-    let botToken = '';
-    let resetBotTest = () => {};
-    const botTest = form.querySelector<HTMLElement>('[data-bot-test]');
-    if (botTest) {
-      const script = document.createElement('script');
-      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
-      script.onload = () => {
-        const { turnstile } = window as unknown as { turnstile: Turnstile };
-        const id = turnstile.render(botTest, {
-          sitekey: form.dataset.sitekey,
-          theme: 'light',
-          size: botTest.clientWidth < 300 ? 'compact' : 'normal',
-          callback: (token: string) => { botToken = token; },
-          'expired-callback': () => { botToken = ''; },
-          'error-callback': () => { botToken = ''; },
-        });
-        resetBotTest = () => { botToken = ''; turnstile.reset(id); };
-      };
-      script.onerror = () => { botTest.textContent = 'Bot test not loaded. Page reload required.'; };
-      document.head.append(script);
-    }
+    const botEl = form.querySelector<HTMLElement>('[data-bot-test]');
+    const bot = botEl && botTest(botEl, form.dataset.sitekey!);
 
     const REFUSED: Record<number, string> = {
       400: 'Report not accepted. Check values.',
@@ -497,12 +481,13 @@ const AFTER = BACKEND
       429: 'Report limit reached. Retry after 1 hour.',
     };
 
-    // One id per filled-in report, so that a retry after a lost answer stores it once.
+    // One id and delete code per filled-in report, so that a retry after a lost answer stores it once.
     const id = crypto.randomUUID();
+    const deleteCode = [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join('');
     const checked = (name: string) => (form.elements.namedItem(name) as HTMLInputElement | null)?.checked ?? false;
 
     async function send() {
-      if (!botToken) {
+      if (!bot?.token) {
         fail('Required: Bot test');
         return;
       }
@@ -515,7 +500,8 @@ const AFTER = BACKEND
           body: JSON.stringify({
             id,
             report: row(),
-            token: botToken,
+            token: bot.token,
+            delete_code: deleteCode,
             website: value('website'),
             consent: { version: Number(form.dataset.consent), publish: true, model: checked('useModel'), commercial: checked('useCommercial') },
           }),
@@ -527,6 +513,8 @@ const AFTER = BACKEND
         }
         const receipt = document.querySelector<HTMLElement>('[data-receipt]')!;
         receipt.querySelector('[data-receipt-company]')!.textContent = value('company');
+        const { received_on } = (await response.json()) as { received_on: string };
+        receipt.querySelector('[data-receipt-code]')!.textContent = `${received_on.replaceAll('-', '')}-${deleteCode}`;
         receipt.querySelector<HTMLAnchorElement>('[data-receipt-link]')!.href = `${form.dataset.home}c/${slug()}/`;
         form.hidden = true;
         receipt.hidden = false;
@@ -536,7 +524,7 @@ const AFTER = BACKEND
         fail('Connection failed. Report not sent. Retry.');
       } finally {
         button.disabled = false;
-        resetBotTest();
+        bot.reset();
       }
     }
 
@@ -614,6 +602,9 @@ const AFTER = BACKEND
   }
   .field--short {
     max-width: 220px;
+  }
+  [data-receipt-code] {
+    overflow-wrap: anywhere;
   }
   .bottest {
     min-height: 65px;

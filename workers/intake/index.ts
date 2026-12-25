@@ -1,23 +1,26 @@
 /**
- * The only way a report gets in: POST /v1/reports.
+ * The only way a report gets in, POST /v1/reports, and the way its sender takes it out, POST /v1/deletions.
  *
  *   1. the request must come from the site
  *   2. the rate limit (approximate here, exact in the database)
  *   3. the report must match shared/report.ts
  *   4. Cloudflare Turnstile must confirm the bot test
  *   5. the comment is redacted, and the network address is sealed for the way through the queue
- *   6. the report goes on the queue, and the answer is 202
+ *   6. the report goes on the queue, and the answer is 202 with the day it was received
+ *
+ * A deletion passes 1, 2 and 4 as well. The answer does not say whether the code matched.
  *
  * This Worker cannot reach the database.
  * Secrets (.dev.vars locally, `wrangler secret put` hosted): TURNSTILE_SECRET_KEY, QUEUE_KEY.
  * Variable: SITE_URLS, full site addresses, comma-separated.
  */
-import { Submission } from '../../shared/report.ts';
+import { codeDay, codeSecret } from '../../shared/delete-code.ts';
+import { Deletion, Submission } from '../../shared/report.ts';
 import { clean, fingerprint, redact } from '../../shared/comment.ts';
-import { seal, type Message } from '../../shared/message.ts';
+import { seal, sha256, type DeleteMessage, type Message } from '../../shared/message.ts';
 
 interface Env {
-  REPORTS: Queue<Message>;
+  REPORTS: Queue<Message | DeleteMessage>;
   LIMITER: RateLimit;
   SITE_URLS: string;
   TURNSTILE_SECRET_KEY: string;
@@ -59,10 +62,12 @@ export default {
       headers['access-control-allow-headers'] = 'content-type';
       headers['access-control-allow-methods'] = 'POST';
     }
-    const answer = (status: number, message: string) => new Response(JSON.stringify({ message }), { status, headers });
-    const received = () => answer(202, 'Report received');
+    const answer = (status: number, message: string, more = {}) => new Response(JSON.stringify({ message, ...more }), { status, headers });
+    const now = new Date().toISOString();
+    const received = () => answer(202, 'Report received', { received_on: now.slice(0, 10) });
 
-    if (new URL(request.url).pathname !== '/v1/reports') return answer(404, 'Not found');
+    const path = new URL(request.url).pathname;
+    if (path !== '/v1/reports' && path !== '/v1/deletions') return answer(404, 'Not found');
     if (request.method === 'OPTIONS') return new Response(null, { status: site ? 204 : 403, headers });
     if (request.method !== 'POST') return answer(405, 'Method not allowed');
     if (!site) return answer(403, 'Origin not allowed');
@@ -78,13 +83,22 @@ export default {
       if (raw.length > 12_000) return answer(400, 'Report not readable');
       let body: unknown;
       try { body = JSON.parse(raw); } catch { return answer(400, 'Report not readable'); }
+      const local = ['localhost', '127.0.0.1'].includes(new URL(site).hostname);
+
+      if (path === '/v1/deletions') {
+        const deletion = Deletion.safeParse(body);
+        if (!deletion.success) return answer(400, 'Code not valid');
+        const { code, token } = deletion.data;
+        if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
+        await env.REPORTS.send({ delete: { day: codeDay(code), hash: await sha256(codeSecret(code)) } });
+        return answer(202, 'Deletion received');
+      }
+
       // Look accepted, do nothing.
       if ((body as { website?: unknown } | null)?.website) return received();
       const parsed = Submission.safeParse(body);
       if (!parsed.success) return answer(400, 'Report not accepted');
-      const { id, report, token, consent } = parsed.data;
-
-      const local = ['localhost', '127.0.0.1'].includes(new URL(site).hostname);
+      const { id, report, token, delete_code, consent } = parsed.data;
       if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
 
       const written = clean(report.comment ?? '');
@@ -93,7 +107,7 @@ export default {
 
       await env.REPORTS.send({
         id,
-        created_at: new Date().toISOString(),
+        created_at: now,
         report: {
           ...report,
           comment: written || null,
@@ -103,6 +117,7 @@ export default {
           comment_bands: prints?.bands ?? null,
         },
         sealed: await seal(from, env.QUEUE_KEY, id),
+        delete_hash: delete_code ? await sha256(delete_code) : null,
         consent: { version: consent.version, model: consent.model, commercial: consent.commercial },
       });
       return received();

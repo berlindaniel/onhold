@@ -1,5 +1,5 @@
 /**
- * The queue message, and the sealing of its private part. A queue keeps messages for days when something is
+ * The queue messages, and the sealing of its private part. A queue keeps messages for days when something is
  * down, so the network address travels encrypted.
  */
 export interface Message {
@@ -8,10 +8,18 @@ export interface Message {
   report: Record<string, unknown>;
   /** the sender's network address, sealed with QUEUE_KEY */
   sealed: string;
+  delete_hash: string | null;
   consent: { version: number; model: boolean; commercial: boolean };
 }
 
+/** A reporter deletes their report. Only the hash of the code goes further than the intake Worker. */
+export interface DeleteMessage {
+  delete: { day: string; hash: string };
+}
+
 const encoder = new TextEncoder();
+export const sha256 = async (text: string) =>
+  [...new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
 const toBase64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));

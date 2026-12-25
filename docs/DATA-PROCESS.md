@@ -234,7 +234,7 @@ Done on 2026-12-24, with the `workers` login only. For a new project:
 10. **By hand:** send one report on mobile data and one from a computer;
     `select count(distinct network) from intake.senders` must give 2. Watch the dead-letter queue.
 
-Remove the test reports afterwards: `select intake.erase('<report id>');` in the SQL editor.
+Delete the test reports afterwards with their codes, which tests the delete page too.
 
 Before the form asks for model training or sale: have the privacy notice, terms and wording reviewed, then set
 `ASKS_DATA_USE` in `src/lib/backend.ts`. Before a large promotion: load test.

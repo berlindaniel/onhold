@@ -3,6 +3,7 @@
  * The field names are the database's column names.
  */
 import { z } from 'zod';
+import { DELETE_CODE, codeDay } from './delete-code.ts';
 import { REACHED_BY, Report } from '../pipeline/schema.ts';
 
 /** Raise this when the wording a reporter agrees to changes (report form and privacy page). */
@@ -42,6 +43,8 @@ export const Submission = z.object({
   report: SentReport,
   /** the bot test's token */
   token: z.string().max(2048),
+  /** made by the sender and shown to them once, after the day it was received; deletes the report */
+  delete_code: z.string().regex(/^[0-9a-f]{64}$/).optional(),
   /** hidden form field: people leave it empty */
   website: z.string().max(200).default(''),
   consent: z.object({
@@ -52,3 +55,8 @@ export const Submission = z.object({
   }),
 });
 export type Submission = z.input<typeof Submission>;
+
+export const Deletion = z.object({
+  code: z.string().regex(DELETE_CODE).refine((code) => z.iso.date().safeParse(codeDay(code)).success),
+  token: z.string().max(2048),
+});
