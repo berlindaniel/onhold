@@ -1,0 +1,290 @@
+{
+  "slug": "state-farm",
+  "runAt": "2026-12-24T22:38:40.230Z",
+  "pages": [
+    {
+      "url": "https://www.statefarm.com/contact-us",
+      "finalUrl": "https://www.statefarm.com/contact-us",
+      "fetchedAt": "2026-12-24T22:38:34.120Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us - Customer Care - State Farm®",
+      "contentHash": "878ed34bfae75059",
+      "phones": [
+        {
+          "number": "+18007325246",
+          "display": "800-732-5246",
+          "via": "tel-link",
+          "context": "800-SF-CLAIM (800-732-5246)"
+        },
+        {
+          "number": "+18886244410",
+          "display": "888-624-4410",
+          "via": "tel-link",
+          "context": "888-624-4410"
+        },
+        {
+          "number": "+18668551212",
+          "display": "866-855-1212",
+          "via": "tel-link",
+          "context": "866-855-1212"
+        },
+        {
+          "number": "+18772920398",
+          "display": "877-292-0398",
+          "via": "tel-link",
+          "context": "877-292-0398"
+        },
+        {
+          "number": "+18004400998",
+          "display": "800-440-0998",
+          "via": "tel-link",
+          "context": "800-440-0998"
+        },
+        {
+          "number": "+18008902233",
+          "display": "800-890-2233",
+          "via": "tel-link",
+          "context": "Consumer: 800-890-2233"
+        },
+        {
+          "number": "+18006887119",
+          "display": "800-688-7119",
+          "via": "tel-link",
+          "context": "Business: 800-688-7119"
+        },
+        {
+          "number": "+18337280344",
+          "display": "833-728-0344",
+          "via": "tel-link",
+          "context": "Consumer: 833-728-0344"
+        },
+        {
+          "number": "+18337280345",
+          "display": "833-728-0345",
+          "via": "tel-link",
+          "context": "Business: 833-728-0345"
+        },
+        {
+          "number": "+18662079079",
+          "display": "866-207-9079",
+          "via": "tel-link",
+          "context": "Loan Services: 866-207-9079"
+        },
+        {
+          "number": "+18003154757",
+          "display": "800-315-4757",
+          "via": "tel-link",
+          "context": "Account closed or paid off as of 12/10/2020 — FIS 866-207-9079M–F 8 a.m.–8 p.m. CT Account was open as of 12/11/2020 — Specialized Loan Services, LLC 800-315-4757M–F 7 a.m.–7 p.m. CT"
+        },
+        {
+          "number": "+18003576246",
+          "display": "800-357-6246",
+          "via": "tel-link",
+          "context": "HSA was in an open status on 7/30/2020 — HSA Bank 800-357-6246HSA was in a closed status before 7/30/2020 — State Farm, go to statefarm.com/bankfaq"
+        },
+        {
+          "number": "+18006314545",
+          "display": "800-631-4545",
+          "via": "tel-link",
+          "context": "For help with your State Farm BMA, contact Life Company ASC: 800-631-4545M–F 8 a.m.–4:15 p.m. CT"
+        },
+        {
+          "number": "+18776275757",
+          "display": "877-627-5757",
+          "via": "tel-link",
+          "context": "24/7 Phone line: 877-627-5757"
+        },
+        {
+          "number": "+18007828332",
+          "display": "800-782-8332",
+          "via": "tel-link",
+          "context": "800-STATE-FARM (800-782-8332)Leave a comment"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 Phone line",
+        "M-F 8 a.m.–8 p.m.",
+        "M–F 8 a.m.–8 p.m.",
+        "M–F 7 a.m.–7 p.m.",
+        "M–F 8 a.m.–4:15 p.m.",
+        "Sun–Sat 24/7",
+        "24/7 Phone line: 877-627-5757"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://reportloss.claims.statefarm.com/start-claim"
+        },
+        {
+          "task": "claim",
+          "label": "Track a claim",
+          "url": "https://www.statefarm.com/claims/check-existing-claim"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.statefarm.com/customer-care/faqs/insurance",
+      "finalUrl": "https://www.statefarm.com/customer-care/faqs/insurance",
+      "fetchedAt": "2026-12-24T22:38:35.498Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Insurance FAQ - State Farm®",
+      "contentHash": "d3b2f4d6a787be5d",
+      "phones": [
+        {
+          "number": "+18557337333",
+          "display": "855-733-7333",
+          "via": "tel-link",
+          "context": "The State Farm toll-free customer service number is 855-733-7333855-733-7333."
+        },
+        {
+          "number": "+18007828332",
+          "display": "800-782-8332",
+          "via": "tel-link",
+          "context": "You can contact us at 800-782-8332800-782-8332."
+        },
+        {
+          "number": "+18772740543",
+          "display": "877-274-0543",
+          "via": "tel-link",
+          "context": "For calls during business hours, your call will be directed to an agent near you. For calls after-hours and on weekends, your call will be directed to a Customer Care Center representative. Spanish-speaking representativ"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "How to Cancel Your State Farm® Insurance Policy",
+          "url": "https://www.statefarm.com/help-center/account-management"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.statefarm.com/claims/home-and-property",
+      "finalUrl": "https://www.statefarm.com/claims/home-and-property",
+      "fetchedAt": "2026-12-24T22:38:37.372Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Home ＆ Property Claims - State Farm®",
+      "contentHash": "7e03db9dd7f2e27f",
+      "phones": [
+        {
+          "number": "+18007325246",
+          "display": "800-732-5246",
+          "via": "tel-link",
+          "context": "You can file your claim through the State Farm® app or on our website. You can also call us at 800-SF-CLAIM (800-732-5246) to file. We’ll let you know we received your claim."
+        }
+      ],
+      "hoursMentions": [
+        "Call 800-SF-CLAIM (800-732-5246) 24/7",
+        "Or call 800-SF-Claim (800-732-5246), 24/7"
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://reportloss.claims.statefarm.com/start-claim"
+        },
+        {
+          "task": "claim",
+          "label": "Track a claim",
+          "url": "https://www.statefarm.com/claims/check-existing-claim"
+        },
+        {
+          "task": "claim",
+          "label": "File your claim online",
+          "url": "https://www.statefarm.com/claims"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.statefarm.com/claims/get-roadside-assistance",
+      "finalUrl": "https://www.statefarm.com/claims/get-roadside-assistance",
+      "fetchedAt": "2026-12-24T22:38:39.030Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Get Roadside Assistance - State Farm®",
+      "contentHash": "86ab6332a48555b2",
+      "phones": [
+        {
+          "number": "+18776275757",
+          "display": "877-627-5757",
+          "via": "tel-link",
+          "context": "Contact our service provider at 877-627-5757877-627-5757."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Track a claim",
+          "url": "https://www.statefarm.com/claims/check-existing-claim"
+        }
+      ],
+      "options": [
+        "The back of your insurance ID card will say \"Coverage H\" if you have Emergency Roadside Service coverage"
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

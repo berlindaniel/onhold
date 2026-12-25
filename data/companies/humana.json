@@ -1,0 +1,509 @@
+{
+  "slug": "humana",
+  "name": "Humana",
+  "shortName": "Humana",
+  "industry": "insurance",
+  "domain": "humana.com",
+  "hq": "Louisville, KY",
+  "seeds": [
+    "https://www.humana.com/contact-us",
+    "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
+    "https://www.humana.com/member/exceptions-and-appeals",
+    "https://www.humana.com/legal/disclaimer-and-licensure"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Humana publishes separate lines by plan type, with 800-457-4708 for Medicare plans on weekdays, and tells employer plan members to call the number on their ID card. Members can chat with an agent after signing in to MyHumana. Medicaid members use the contact page for their state.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "medicare",
+      "label": "Medicare plan members",
+      "number": "+18004574708",
+      "display": "800-457-4708",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Medicare Advantage",
+        "Medicare drug plans",
+        "Benefits",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "local",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "general",
+      "label": "Humana general line",
+      "number": "+18004486262",
+      "display": "800-448-6262",
+      "vanity": "1-800-4HUMANA",
+      "primary": false,
+      "handles": [
+        "General questions",
+        "Non-members"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Humana lists 8 a.m. to 8 p.m. Eastern for this line without saying which days.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "dental-vision",
+      "label": "Individual dental and vision plans",
+      "number": "+18778771051",
+      "display": "877-877-1051",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Dental plans",
+        "Vision plans"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "employer",
+      "label": "Employer plan members without an ID card",
+      "number": "+18664277478",
+      "display": "866-427-7478",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Employer group plans"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Humana asks employer plan members to call the number on the back of their ID card and gives this line for those without a card.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "disenrollment",
+      "label": "Medicare disenrollment and cancellation questions",
+      "number": "+18002857197",
+      "display": "800-285-7197",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Leaving a Medicare plan",
+        "Canceling before coverage starts"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "local",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "From October 15 to March 31 the line is also open on weekends, 8 a.m. to 8 p.m.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://account.humana.com/",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Humana says members can chat with an agent through MyHumana by signing in and selecting the chat icon. General chat hours are not published; the Ohio Medicaid page lists Monday through Friday, 8 a.m. to 8 p.m. Eastern.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@HumanaHelp",
+      "url": "https://twitter.com/HumanaHelp",
+      "staffedByPeople": null,
+      "note": "Humana says it is on X daily, 6 a.m. to 8 p.m. Eastern.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Online appeal and grievance form",
+      "value": null,
+      "url": "https://resolutions.humana.com/grievances-appeals-forms/member-info",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (employer plan grievances and appeals)",
+      "value": "Humana Grievances and Appeals, P.O. Box 14546, Lexington, KY 40512-4546",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Medicare expedited appeals go to P.O. Box 14165, Lexington, KY 40512-4165.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay calls",
+      "value": "711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1",
+        "s5"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File or track a claim",
+      "path": "mixed",
+      "url": "https://www.humana.com/member/documents-and-forms",
+      "note": "Members can see claims in MyHumana. For medical services received in the United States, Humana asks members to mail a completed Health Benefits Claim Form. Most out-of-network dental claims are processed within 30 days.",
+      "specs": [
+        {
+          "label": "Mail",
+          "value": "Health Benefits Claim Form"
+        },
+        {
+          "label": "Medicare drug claims",
+          "value": "Medicare Prescription Drug Claim Form"
+        },
+        {
+          "label": "Response time for dental claims",
+          "value": "30 days for most out-of-network services"
+        },
+        {
+          "label": "Track",
+          "value": "Claims page in MyHumana"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Appeal a denied claim",
+      "path": "mixed",
+      "url": "https://www.humana.com/member/exceptions-and-appeals",
+      "note": "Medicare Advantage and Medicare drug plan members have 65 days from the date of the denial notice to appeal, online, by mail or fax, or by phone. Humana decides within 30 days before care, 60 days after care and 7 days for drug coverage. Employer plan members follow the time limits in their plan materials.",
+      "specs": [
+        {
+          "label": "Deadline for Medicare Advantage",
+          "value": "65 days from the date of the denial notice"
+        },
+        {
+          "label": "Deadline for Medicare drug plans",
+          "value": "65 days from the date of the denial notice"
+        },
+        {
+          "label": "Deadline for employer plans",
+          "value": "See the plan materials"
+        },
+        {
+          "label": "Web",
+          "value": "Online appeal and grievance form"
+        },
+        {
+          "label": "Phone",
+          "value": "Number on the back of the member ID card"
+        },
+        {
+          "label": "Phone for expedited appeals",
+          "value": "800-867-6601"
+        },
+        {
+          "label": "Response time before care (Medicare Advantage)",
+          "value": "30 days"
+        },
+        {
+          "label": "Response time after care (Medicare Advantage)",
+          "value": "60 days"
+        },
+        {
+          "label": "Response time for Medicare drug plans",
+          "value": "7 days"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s8"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Leave a Medicare plan",
+      "path": "online",
+      "url": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
+      "note": "Humana says members cannot disenroll by calling. They fill out an online request, or mail or fax a form, from October 15 to December 7, from January 1 to March 31 for Medicare Advantage, or in a Special Election Period. From January to March, coverage ends at the end of the month the request arrives for members returning to Original Medicare.",
+      "specs": [
+        {
+          "label": "Window for all Medicare plans",
+          "value": "Oct 15-Dec 7"
+        },
+        {
+          "label": "Window for Medicare Advantage",
+          "value": "Jan 1-Mar 31"
+        },
+        {
+          "label": "Web",
+          "value": "Online disenrollment request"
+        },
+        {
+          "label": "Mail",
+          "value": "PO Box 14168 Lexington KY 40512-4168"
+        },
+        {
+          "label": "Fax",
+          "value": "800-633-8188"
+        },
+        {
+          "label": "Phone",
+          "value": "Questions only at 800-285-7197"
+        },
+        {
+          "label": "End of coverage (Jan-Mar requests)",
+          "value": "End of the month the request arrives"
+        }
+      ],
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint or grievance",
+      "path": "mixed",
+      "url": "https://www.humana.com/member/exceptions-and-appeals",
+      "note": "Members can file a grievance online, by mail or fax with Humana's form, or by calling Customer Care at the number on their ID card. Medicare also takes complaints about Medicare plans, through its online form.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Online appeal and grievance form"
+        },
+        {
+          "label": "Phone",
+          "value": "Number on the back of the member ID card"
+        },
+        {
+          "label": "Mail or fax",
+          "value": "Appeal Complaint or Grievance Form"
+        },
+        {
+          "label": "Escalation for Medicare plans",
+          "value": "Medicare Complaint Form at medicare.gov"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s9"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Humana describes AI that supports its member advocates during calls rather than an assistant that answers members. The pages reviewed do not describe what answers first on its phone lines or in chat.",
+    "statements": [
+      {
+        "date": "2026-02-03",
+        "text": "Humana launched Agent Assist, built with Google Cloud AI, which summarizes calls in real time and surfaces information for its member advocates. Advocates began using it in October 2025, with full rollout planned for 2026.",
+        "sources": [
+          "s10"
+        ]
+      },
+      {
+        "date": "2026-02-03",
+        "text": "Humana said it has more than 20,000 member advocates handling up to 80 million calls a year, and that they remain accountable for member engagement and decisions when using the tool.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Health Insurance 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 75,
+      "year": 2026,
+      "sources": [
+        "s11"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Humana",
+      "url": "https://www.humana.com/contact-us",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Disclaimer and Licensure Information",
+      "url": "https://www.humana.com/legal/disclaimer-and-licensure",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Disenrollment and cancellation from a Medicare Advantage or prescription drug plan",
+      "url": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Contact Us: Humana Healthy Horizons in Ohio",
+      "url": "https://www.humana.com/medicaid/ohio/support/contact-us",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Grievances, appeals and exceptions",
+      "url": "https://www.humana.com/member/exceptions-and-appeals",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Documents and forms",
+      "url": "https://www.humana.com/member/documents-and-forms",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Help and customer support",
+      "url": "https://www.humana.com/help",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Grievances, appeals and exceptions for Humana Employer plans",
+      "url": "https://www.humana.com/member/exceptions-and-appeals/drug-exceptions-appeals",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Filing a complaint",
+      "url": "https://www.medicare.gov/providers-services/claims-appeals-complaints/complaints",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Humana Redefines the Member Experience with Agent Assist (February 3, 2026)",
+      "url": "https://news.humana.com/news/articles/humana-redefines-the-member-experience-with-agent-assist-built-with-google-cloud",
+      "publisher": "Humana",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "ACSI Health Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/health-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

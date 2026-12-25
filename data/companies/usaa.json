@@ -1,0 +1,425 @@
+{
+  "slug": "usaa",
+  "name": "USAA",
+  "shortName": "USAA",
+  "industry": "insurance",
+  "domain": "usaa.com",
+  "hq": "San Antonio, TX",
+  "seeds": [
+    "https://www.usaa.com/support/",
+    "https://www.usaa.com/support/insurance/claims/",
+    "https://www.usaa.com/support/insurance/claims/roadside-assistance/",
+    "https://www.usaa.com/support/insurance/auto/cancel/",
+    "https://www.usaa.com/support/security/report-fraud/"
+  ],
+  "datasets": {
+    "cfpbCompany": "UNITED SERVICES AUTOMOBILE ASSOCIATION",
+    "dotCarrier": null
+  },
+  "summary": "USAA insures and banks for military members, veterans and their families. One main number (800-531-8722) reaches every department Monday to Saturday, with 24/7 lines for roadside help and debit card fraud. Claims can be filed and tracked online or in the app at any time.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "main",
+      "label": "Main line for all departments",
+      "number": "+18005318722",
+      "display": "800-531-8722",
+      "vanity": "800-531-USAA",
+      "primary": true,
+      "handles": [
+        "Insurance policies",
+        "Claims",
+        "Cancellations",
+        "Billing",
+        "Banking"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "06:00",
+            "close": "22:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "USAA says any department can be reached through this number. It works as #8722 from most mobile carriers.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "Roadside assistance",
+      "number": "+18005318555",
+      "display": "800-531-8555",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Towing",
+        "Jump start",
+        "Lockout",
+        "Flat tire",
+        "Fuel delivery"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "debit-fraud",
+      "label": "ATM and debit card fraud",
+      "number": "+18009514539",
+      "display": "800-951-4539",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Unauthorized debit card charges"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "app"
+    ],
+    "url": null,
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The USAA app has a virtual assistant that takes spoken or typed questions. USAA says it can help a member who needs a person get to the right place, but does not say a person joins the chat.",
+    "shortcut": null,
+    "sources": [
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "USAA Mobile App",
+      "value": null,
+      "url": "https://www.usaa.com/mobile-app",
+      "staffedByPeople": null,
+      "note": "Files and tracks claims, requests roadside help and opens the virtual assistant.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Messages to a claims adjuster",
+      "value": null,
+      "url": "https://www.usaa.com/support/insurance/claims/",
+      "staffedByPeople": true,
+      "note": "Sent from My Claims Center after signing in.",
+      "sources": [
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (auto and property claims)",
+      "value": "USAA Claims Service, P.O. Box 33490, San Antonio, TX 78265",
+      "url": "https://www.usaa.com/support/",
+      "staffedByPeople": null,
+      "note": "The main mailing address is 9800 Fredericksburg Rd., San Antonio, TX 78288.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessibility services",
+      "value": "711",
+      "url": "https://www.usaa.com/accessibility/",
+      "staffedByPeople": null,
+      "note": "USAA accepts relay calls and offers free translation by phone.",
+      "sources": [
+        "s8",
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File or track an auto or home claim",
+      "path": "online",
+      "url": "https://www.usaa.com/support/insurance/claims/",
+      "note": "Claims can be started at any time on usaa.com or in the app, and tracked in My Claims Center. After an accident that leaves a car undrivable, USAA says to call 800-531-8722 to report the claim and arrange a tow. An inspection typically takes 1 to 7 business days.",
+      "specs": [
+        {
+          "label": "Web or app",
+          "value": "Claims center any time"
+        },
+        {
+          "label": "Phone if the car cannot be driven",
+          "value": "800-531-8722"
+        },
+        {
+          "label": "Track",
+          "value": "My Claims Center"
+        },
+        {
+          "label": "Inspection time",
+          "value": "1 to 7 business days"
+        }
+      ],
+      "sources": [
+        "s6",
+        "s3",
+        "s7"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel an auto policy",
+      "path": "contact",
+      "url": "https://www.usaa.com/support/insurance/auto/cancel/",
+      "note": "USAA says members cancel auto insurance by talking to a representative at 800-531-8722 during its phone hours. In most cases a refund of prepaid premium is sent within 3 to 10 business days unless there is a balance due.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "New policy in effect or car already sold"
+        },
+        {
+          "label": "Phone",
+          "value": "800-531-8722"
+        },
+        {
+          "label": "Phone hours",
+          "value": "Mon-Fri 6 AM-10 PM CT and Sat 8 AM-8 PM CT"
+        },
+        {
+          "label": "Refund time",
+          "value": "3 to 10 business days in most cases"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get a refund on an insurance bill",
+      "path": "mixed",
+      "url": "https://www.usaa.com/support/insurance/auto-property-billing/faq/",
+      "note": "When a cancelled or changed policy leaves a credit, USAA applies it to another active policy with a balance or refunds it. An electronic refund usually takes 1 to 3 days and a mailed check 7 to 10 days, though some take up to 2 billing cycles. A credit on a fully paid account can be claimed by refund request online.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "No balance on another active policy"
+        },
+        {
+          "label": "Web",
+          "value": "Refund request from your insurance bill"
+        },
+        {
+          "label": "Refund time (electronic)",
+          "value": "1 to 3 days"
+        },
+        {
+          "label": "Refund time (check)",
+          "value": "7 to 10 days"
+        },
+        {
+          "label": "Longest refund time",
+          "value": "2 billing cycles"
+        }
+      ],
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a denied home claim",
+      "path": "contact",
+      "url": "https://www.usaa.com/support/insurance/claims/homeowners/faq",
+      "note": "USAA says a member can discuss a denial or ask for a new review with the adjuster by phone or by message in the claims center, and can send new information. It emails the coverage decision. The claims FAQ does not describe a further appeal.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Your adjuster"
+        },
+        {
+          "label": "Web or app",
+          "value": "Message in My Claims Center"
+        },
+        {
+          "label": "Phone",
+          "value": "800-531-8722"
+        },
+        {
+          "label": "Helps your case",
+          "value": "New information about the claim"
+        },
+        {
+          "label": "Escalation",
+          "value": "Further appeal not published"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s6"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "A virtual assistant in the USAA app answers spoken or typed questions. USAA says it also uses AI in claims, for example to help assess liability and to build repair estimates from photos, with people guiding and monitoring the technology.",
+    "statements": [
+      {
+        "date": "2025-05-13",
+        "text": "USAA's chief data analytics and AI officer said front-office staff use an AI system built on 20,000 documents to find answers to members' questions faster, instead of searching and reading the documents themselves.",
+        "sources": [
+          "s11"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Property & Casualty Insurance 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "USAA Customer Service and Support",
+      "url": "https://www.usaa.com/support/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Cancel your Auto Insurance Policy",
+      "url": "https://www.usaa.com/support/insurance/auto/cancel/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "24/7 Roadside Assistance",
+      "url": "https://www.usaa.com/support/insurance/claims/roadside-assistance/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Report Fraud and Suspicious Activity",
+      "url": "https://www.usaa.com/support/security/report-fraud/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Download USAA Mobile App",
+      "url": "https://www.usaa.com/mobile-app",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Claims Center: File a Claim, Check Status Online",
+      "url": "https://www.usaa.com/support/insurance/claims/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Car Insurance Claims FAQs",
+      "url": "https://www.usaa.com/support/insurance/claims/auto/faq",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Accessibility Information",
+      "url": "https://www.usaa.com/accessibility/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "General Insurance Billing Frequently Asked Questions",
+      "url": "https://www.usaa.com/support/insurance/auto-property-billing/faq/",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Homeowners Insurance Claims FAQs",
+      "url": "https://www.usaa.com/support/insurance/claims/homeowners/faq",
+      "publisher": "USAA",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "USAA takes an 'experiment and see' approach with AI (May 13, 2025)",
+      "url": "https://www.techtarget.com/news/USAA-takes-an-experiment-and-see-approach-with-AI/834384/",
+      "publisher": "TechTarget",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "ACSI Property and Casualty Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/property-and-casualty-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

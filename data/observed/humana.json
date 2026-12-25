@@ -1,0 +1,223 @@
+{
+  "slug": "humana",
+  "runAt": "2026-12-24T22:47:46.278Z",
+  "pages": [
+    {
+      "url": "https://www.humana.com/contact-us",
+      "finalUrl": "https://www.humana.com/contact-us",
+      "fetchedAt": "2026-12-24T22:47:34.617Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Humana | Humana",
+      "contentHash": "24ec63dd9fe5035b",
+      "phones": [
+        {
+          "number": "+18004574708",
+          "display": "800-457-4708",
+          "via": "text",
+          "context": "the phone numbers and other information you need. Medicare plans Call 800-457-4708 (TTY: 711), Monday – Friday, 8 a.m. – 8 p.m., local time. Individual"
+        },
+        {
+          "number": "+18778771051",
+          "display": "877-877-1051",
+          "via": "text",
+          "context": "8 a.m. – 8 p.m., local time. Individual dental and vision plans Call 877-877-1051, Monday – Friday, 8 a.m. – 9 p.m. Eastern time Medicaid plans Visit M"
+        },
+        {
+          "number": "+18002322006",
+          "display": "800-232-2006",
+          "via": "text",
+          "context": "r group (up to 100 employees) Please call Humana Business Services at 800-232-2006 (TTY: 711), Monday – Friday, 7 a.m. – 7 p.m. Central time Large busi"
+        },
+        {
+          "number": "+18664277478",
+          "display": "866-427-7478",
+          "via": "text",
+          "context": "on the back of your Humana member ID card. Don’t have your card? Call 866-427-7478. Help for agents Have questions? Call 800-592-3005 Register for Agent"
+        },
+        {
+          "number": "+18005923005",
+          "display": "800-592-3005",
+          "via": "text",
+          "context": "ve your card? Call 866-427-7478. Help for agents Have questions? Call 800-592-3005 Register for Agent Self-Service Interested in contracting with us? Le"
+        }
+      ],
+      "hoursMentions": [
+        "We’re on X (Twitter) daily, 6 a.m.",
+        "Call 800-457-4708 (TTY: 711), Monday – Friday, 8 a.m.",
+        "Call 877-877-1051, Monday – Friday, 8 a.m.",
+        "Please call Humana Business Services at 800-232-2006 (TTY: 711), Monday – Friday, 7 a.m.",
+        "To learn more about our group benefits options, call Humana Business Services at 800-232-2006 (TTY: 711), Monday- Friday, 7a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "x.com/HumanaHelp"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
+      "finalUrl": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
+      "fetchedAt": "2026-12-24T22:47:36.106Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Disenrollment and Cancellation from Humana Plans",
+      "contentHash": "f072536af11f7933",
+      "phones": [
+        {
+          "number": "+18006338188",
+          "display": "800-633-8188",
+          "via": "text",
+          "context": "ion: Disenrollment P.O. Box 14168 Lexington, KY 40512-4168 Or fax to: 800-633-8188 If you have additional questions about cancellation or disenrollment,"
+        },
+        {
+          "number": "+18002857197",
+          "display": "800-285-7197",
+          "via": "text",
+          "context": "tions about cancellation or disenrollment, call Humana Customer Care: 800-285-7197 (TTY: 711) Monday – Friday, 8 a.m. – 8 p.m. 7 days a week, 8 a.m. – 8"
+        },
+        {
+          "number": "+18779128880",
+          "display": "877-912-8880",
+          "via": "text",
+          "context": "lease contact the Illinois Client Enrollment Services to disenroll at 877-912-8880 (TTY: 866-565-8576), Monday – Friday, 8 a.m. – 6 p.m., and Saturday,"
+        },
+        {
+          "number": "+18665658576",
+          "display": "866-565-8576",
+          "via": "text",
+          "context": "llinois Client Enrollment Services to disenroll at 877-912-8880 (TTY: 866-565-8576), Monday – Friday, 8 a.m. – 6 p.m., and Saturday, 9 a.m. – 3 p.m., Ce"
+        },
+        {
+          "number": "+18009849095",
+          "display": "800-984-9095",
+          "via": "text",
+          "context": "n as part of your disenrollment, you can call our Sales department at 800-984-9095 (TTY: 711), Monday – Friday, 8 a.m. – 8 p.m., Eastern time. If you ha"
+        }
+      ],
+      "hoursMentions": [
+        "Monday – Friday, 8 a.m.",
+        "7 days a week, 8 a.m.",
+        "Please contact the Illinois Client Enrollment Services to disenroll at 877-912-8880 (TTY: 866-565-8576), Monday – Friday, 8 a.m.",
+        "If you’re interested in enrolling in a new Humana plan as part of your disenrollment, you can call our Sales department at 800-984-9095 (TTY: 711), Monday – Friday, 8 a.m.",
+        "15 – March 31) 7 days a week, 8 a.m."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Disenrollment and cancellation",
+          "url": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.humana.com/member/exceptions-and-appeals",
+      "finalUrl": "https://www.humana.com/member/exceptions-and-appeals",
+      "fetchedAt": "2026-12-24T22:47:37.588Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Exception and Appeals Process Information | Humana",
+      "contentHash": "44e269bdd91ec76e",
+      "phones": [
+        {
+          "number": "+18008676601",
+          "display": "800-867-6601",
+          "via": "text",
+          "context": "imum function. Here are the ways to submit an expedited appeal: Phone—800-867-6601 Fax (Part D only)—Download a Appeal, Complaint and Grievance form pdf"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "complaint",
+          "label": "Appeal, Complaint and Grievance form pdf opens in new window",
+          "url": "https://assets.humana.com/is/content/humana/G-A_Form_Clean_2024pdf"
+        },
+        {
+          "task": "complaint",
+          "label": "Appeal, Complaint or Grievance Form – Spanish pdf opens in new window",
+          "url": "https://assets.humana.com/is/content/humana/G-A_Form_Clean_SP_2024pdf"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.humana.com/legal/disclaimer-and-licensure",
+      "finalUrl": "https://www.humana.com/legal/disclaimer-and-licensure",
+      "fetchedAt": "2026-12-24T22:47:40.572Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Disclaimer and Licensure Information - Humana",
+      "contentHash": "a1103e02032a13ce",
+      "phones": [
+        {
+          "number": "+18004486262",
+          "display": "800-448-6262",
+          "via": "text",
+          "context": "ng statement. For non-Humana members, please contact Customer Care at 1-800-4HUMANA. Product and service descriptions The product and service description"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "copyrights@humana.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

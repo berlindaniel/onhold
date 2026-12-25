@@ -1,0 +1,729 @@
+{
+  "slug": "kaiser-permanente",
+  "name": "Kaiser Permanente",
+  "shortName": "Kaiser Permanente",
+  "industry": "insurance",
+  "domain": "kaiserpermanente.org",
+  "hq": "Oakland, CA",
+  "seeds": [
+    "https://healthy.kaiserpermanente.org/support/change-plan-information",
+    "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=HMO&Entity=KAISER_N",
+    "https://myhealth.kaiserpermanente.org/discover/contact/",
+    "https://healthy.kaiserpermanente.org/get-care/traveling/costs-claims"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Kaiser Permanente has no single national line. Member Services numbers and hours differ by region, and the California line, 800-464-4000, is listed as open 24/7. Chat with KP on kp.org reaches Member Services as well as clinicians, with hours that vary by region.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "california",
+      "label": "Member Services: California",
+      "number": "+18004644000",
+      "display": "800-464-4000",
+      "vanity": null,
+      "primary": true,
+      "area": "California",
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims",
+        "Grievances"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Kaiser Permanente lists this line as open 24/7. California's health plan report card says it closes on holidays and at 10 p.m. on some holiday eves.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "mid-atlantic",
+      "label": "Member Services: Maryland, Virginia and Washington, D.C.",
+      "number": "+18007777902",
+      "display": "800-777-7902",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:30",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "The line is closed on holidays.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3"
+      ]
+    },
+    {
+      "id": "colorado",
+      "label": "Member Services: Colorado",
+      "number": "+18006329700",
+      "display": "800-632-9700",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Denver",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "northwest",
+      "label": "Member Services: Oregon and Southwest Washington",
+      "number": "+18008132000",
+      "display": "800-813-2000",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "18:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "washington",
+      "label": "Member Services: Washington",
+      "number": "+18889014636",
+      "display": "888-901-4636",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "The line is closed on major holidays.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "id": "georgia",
+      "label": "Member Services: Georgia",
+      "number": "+18888655813",
+      "display": "888-865-5813",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "hawaii",
+      "label": "Member Services: Hawaii",
+      "number": "+18009665955",
+      "display": "800-966-5955",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "Pacific/Honolulu",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "12:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "nevada",
+      "label": "Member Services: Nevada",
+      "number": "+18559375768",
+      "display": "855-937-5768",
+      "vanity": "1-855-WE-R-KPNV",
+      "primary": false,
+      "handles": [
+        "Benefits",
+        "Billing",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Chat with KP",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://healthy.kaiserpermanente.org/support",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Members can chat with Member Services, a clinician, a pharmacist, a financial counselor or a mental health specialist. The support page says virtual support is available 24/7, while staffed hours vary by region: Washington lists Monday through Friday, 8 a.m. to 5 p.m.",
+    "shortcut": null,
+    "sources": [
+      "s5",
+      "s6",
+      "s4"
+    ]
+  },
+  "channels": [
+    {
+      "type": "email",
+      "label": "Email to Member Services",
+      "value": null,
+      "url": "https://healthy.kaiserpermanente.org/secure/messages?compose=member-services",
+      "staffedByPeople": null,
+      "note": "For non-urgent questions after sign-in, with a response within 3 days.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Member Services offices in California",
+      "value": null,
+      "url": "https://healthy.kaiserpermanente.org/support/member-services-locations",
+      "staffedByPeople": true,
+      "note": "Northern California lists Monday through Friday, 9 a.m. to 4:30 p.m., and Southern California 9 a.m. to 5 p.m., with early closing on some Thursdays.",
+      "sources": [
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (claims in California)",
+      "value": "KFHP Claims Department, P.O. Box 8002, Pleasanton, CA 94588 (Northern) or P.O. Box 7004, Downey, CA 90242 (Southern)",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Listed for KP Plus plans.",
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay calls",
+      "value": "711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s3",
+        "s10"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File a claim for care outside Kaiser Permanente",
+      "path": "mixed",
+      "url": "https://healthy.kaiserpermanente.org/get-care/traveling/costs-claims",
+      "note": "Members who paid for emergency or urgent care while traveling can sign in, open kp.org/billing and select Submit a claim. Kaiser Permanente asks for itemized bills, medical records and proof of payment, and says claims can take about 45 days to process. Members without an account can call 951-268-3900.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "Itemized bills with medical records and proof of payment"
+        },
+        {
+          "label": "Web",
+          "value": "kp.org/billing then Submit a claim"
+        },
+        {
+          "label": "Phone without an online account",
+          "value": "951-268-3900"
+        },
+        {
+          "label": "Response time",
+          "value": "About 45 days"
+        },
+        {
+          "label": "Track",
+          "value": "Billing and Claims page"
+        }
+      ],
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Appeal a denied claim",
+      "path": "mixed",
+      "url": "https://healthy.kaiserpermanente.org/support/claims-summary-help",
+      "note": "Members follow the steps on their Explanation of Benefits or contact Member Services. California KP Plus plans and Colorado HMO and DHMO Plus plans must receive the appeal within 180 days of the notice, and federal employee plans in Northern California within 6 months. KP Plus decisions come within 30 days at each level.",
+      "specs": [
+        {
+          "label": "Deadline for KP Plus plans in California",
+          "value": "180 days from receiving the notice"
+        },
+        {
+          "label": "Deadline for HMO and DHMO Plus in Colorado",
+          "value": "180 days from receiving the notice"
+        },
+        {
+          "label": "Deadline for federal employees in N California",
+          "value": "6 months from the decision (in writing)"
+        },
+        {
+          "label": "Start point",
+          "value": "Steps on the Explanation of Benefits"
+        },
+        {
+          "label": "Phone",
+          "value": "Member Services for the region"
+        },
+        {
+          "label": "Response time for KP Plus plans",
+          "value": "30 days at each level"
+        },
+        {
+          "label": "Escalation in California",
+          "value": "Department of Managed Health Care after 30 days"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s9",
+        "s12",
+        "s13",
+        "s14"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint or grievance",
+      "path": "mixed",
+      "url": "https://healthy.kaiserpermanente.org/support/submit-a-complaint",
+      "note": "Members can file a complaint online by choosing their region of membership, and can check the status of a grievance or appeal after signing in. In California, members can go to the Department of Managed Health Care after taking part in the plan's grievance process for 30 days.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Submit a complaint form (choose the region)"
+        },
+        {
+          "label": "Phone",
+          "value": "Member Services for the region"
+        },
+        {
+          "label": "Track",
+          "value": "Grievance and Appeal Case Status page"
+        },
+        {
+          "label": "Escalation in California",
+          "value": "Department of Managed Health Care after 30 days"
+        }
+      ],
+      "sources": [
+        "s15",
+        "s5",
+        "s14"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a plan or region",
+      "path": "mixed",
+      "url": "https://healthy.kaiserpermanente.org/support/change-plan-information",
+      "note": "Most changes to individual and family plans are made in open enrollment or after a qualifying life event: at kp.org/managemycoverage for plans bought directly, or through the exchange. Employer plan members add a newborn or adopted child through the employer within 31 days.",
+      "specs": [
+        {
+          "label": "Window",
+          "value": "Open enrollment or a qualifying life event"
+        },
+        {
+          "label": "Deadline to add a child (employer plans)",
+          "value": "31 days from birth or adoption"
+        },
+        {
+          "label": "Deadline to add a child (individual plans)",
+          "value": "60 days from birth or adoption"
+        },
+        {
+          "label": "Web for plans bought directly",
+          "value": "kp.org/managemycoverage"
+        },
+        {
+          "label": "Start point for exchange plans",
+          "value": "State health insurance exchange"
+        },
+        {
+          "label": "Phone",
+          "value": "Member Services for the region"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "End an individual or family plan",
+      "path": "mixed",
+      "url": "https://healthy.kaiserpermanente.org/support/change-plan-information",
+      "note": "In California, members who bought an individual or family plan directly can end coverage at any time of year with the Account Change Form; the requested end date is not guaranteed. Members enrolled through Covered California make the change at CoveredCA.com. Other regions have their own forms on the same page.",
+      "specs": [
+        {
+          "label": "Window in California",
+          "value": "Any time of year"
+        },
+        {
+          "label": "Form",
+          "value": "Account Change Form for the region"
+        },
+        {
+          "label": "Condition",
+          "value": "Requested end date not guaranteed"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Dependents lose coverage when the subscriber leaves"
+        },
+        {
+          "label": "Start point for Covered California plans",
+          "value": "CoveredCA.com"
+        },
+        {
+          "label": "Phone for enrollment questions in California",
+          "value": "800-255-5169"
+        }
+      ],
+      "sources": [
+        "s16",
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Kaiser Permanente describes Chat with KP as virtual support available 24/7 but does not say whether an automated assistant answers first. In Southern California, an AI tool in the patient portal guides members who are booking appointments.",
+    "statements": [
+      {
+        "date": "2025-08-11",
+        "text": "The Permanente Federation described an AI navigator, launched in Southern California in October 2024, that lets members type a request in their own words when booking care and can connect urgent cases to a clinician.",
+        "sources": [
+          "s17"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Health Insurance 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 75,
+      "year": 2026,
+      "sources": [
+        "s18"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Change Plan Information (Member Services numbers by region)",
+      "url": "https://healthy.kaiserpermanente.org/support/change-plan-information",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Kaiser Permanente Northern California HMO, 2025-26 report card",
+      "url": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=HMO&Entity=KAISER_N",
+      "publisher": "California Office of the Patient Advocate",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Contact us: Mid-Atlantic States",
+      "url": "https://myhealth.kaiserpermanente.org/discover/contact/",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Support Center: Washington",
+      "url": "https://healthy.kaiserpermanente.org/washington/support",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Support Center",
+      "url": "https://healthy.kaiserpermanente.org/support",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Chat with KP",
+      "url": "https://healthy.kaiserpermanente.org/get-care/online-health-chat",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Support Center: Northern California",
+      "url": "https://healthy.kaiserpermanente.org/northern-california/support",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Support Center: Southern California",
+      "url": "https://healthy.kaiserpermanente.org/southern-california/support",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Member Claims: KP Plus, California",
+      "url": "https://choiceproducts-california.kaiserpermanente.org/kp-plus/member-information/claims/",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Costs and claims for care while traveling",
+      "url": "https://healthy.kaiserpermanente.org/get-care/traveling/costs-claims",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Help with Claims",
+      "url": "https://healthy.kaiserpermanente.org/support/claims-summary-help",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Member Claims: HMO and DHMO Plus, Colorado",
+      "url": "https://choiceproducts-colorado.kaiserpermanente.org/hmo-dhmo-plus/member-information/claims/",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Kaiser Permanente Northern California 2026 federal employee brochure",
+      "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/BrochureJson?brochureNumber=73-003&year=2026",
+      "publisher": "U.S. Office of Personnel Management",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "How to File a Complaint",
+      "url": "https://www.dmhc.ca.gov/fileacomplaint.aspx",
+      "publisher": "California Department of Managed Health Care",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Submit a complaint",
+      "url": "https://healthy.kaiserpermanente.org/support/submit-a-complaint",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Individual and Family Plans Account Change Form, California 2027",
+      "url": "https://healthy.kaiserpermanente.org/content/dam/kporg/final/documents/forms/individual-and-family-plans-account-change-form-ca-en.pdf",
+      "publisher": "Kaiser Permanente",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "AI-powered patient portal enhances access (August 11, 2025)",
+      "url": "https://permanente.org/ai-powered-patient-portal-enhances-access-safety-and-patient-satisfaction/",
+      "publisher": "Permanente Medicine",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "ACSI Health Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/health-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

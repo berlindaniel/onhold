@@ -1,0 +1,306 @@
+{
+  "slug": "duke-energy",
+  "runAt": "2026-12-24T22:47:37.592Z",
+  "pages": [
+    {
+      "url": "https://be-right-back.duke-energy.com/home",
+      "finalUrl": "https://be-right-back.duke-energy.com/home",
+      "fetchedAt": "2026-12-24T22:47:31.706Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Be Right Back",
+      "contentHash": "218f902b2832ccf2",
+      "phones": [
+        {
+          "number": "+18007527504",
+          "display": "800-752-7504",
+          "via": "tel-link",
+          "context": "If you smell natural gas or a suspect a gas leak, evacuate the area and call Piedmont Natural Gas at 800.752.7504, Duke Energy at 800.634.4300 or 911."
+        },
+        {
+          "number": "+18006344300",
+          "display": "800-634-4300",
+          "via": "tel-link",
+          "context": "If you smell natural gas or a suspect a gas leak, evacuate the area and call Piedmont Natural Gas at 800.752.7504, Duke Energy at 800.634.4300 or 911."
+        },
+        {
+          "number": "+18002288485",
+          "display": "800-228-8485",
+          "via": "tel-link",
+          "context": "Florida: 800.228.8485"
+        },
+        {
+          "number": "+18007693766",
+          "display": "800-769-3766",
+          "via": "tel-link",
+          "context": "Duke Energy Carolinas: 800 POWERON (800.769.3766)"
+        },
+        {
+          "number": "+18004196356",
+          "display": "800-419-6356",
+          "via": "tel-link",
+          "context": "Duke Energy Progress: 800.419.6356"
+        },
+        {
+          "number": "+18003433525",
+          "display": "800-343-3525",
+          "via": "tel-link",
+          "context": "Indiana: 800.343.3525"
+        },
+        {
+          "number": "+18005435599",
+          "display": "800-543-5599",
+          "via": "tel-link",
+          "context": "Ohio: 800.543.5599"
+        },
+        {
+          "number": "+18007008744",
+          "display": "800-700-8744",
+          "via": "tel-link",
+          "context": "Florida: 800.700.8744"
+        },
+        {
+          "number": "+18007779898",
+          "display": "800-777-9898",
+          "via": "tel-link",
+          "context": "Duke Energy Carolinas: 800.777.9898"
+        },
+        {
+          "number": "+18004522777",
+          "display": "800-452-2777",
+          "via": "tel-link",
+          "context": "Duke Energy Progress: 800.452.2777"
+        },
+        {
+          "number": "+18005212232",
+          "display": "800-521-2232",
+          "via": "tel-link",
+          "context": "Indiana: 800.521.2232"
+        },
+        {
+          "number": "+18005446900",
+          "display": "800-544-6900",
+          "via": "tel-link",
+          "context": "Ohio: 800.544.6900"
+        },
+        {
+          "number": "+18005593853",
+          "display": "800-559-3853",
+          "via": "tel-link",
+          "context": "Media Contacts - 800.559.3853"
+        },
+        {
+          "number": "+18004883853",
+          "display": "800-488-3853",
+          "via": "tel-link",
+          "context": "Investor Relations - 800.488.3853"
+        },
+        {
+          "number": "+18773483612",
+          "display": "877-348-3612",
+          "via": "tel-link",
+          "context": "Media Contacts - 877.348.3612"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [
+        "57801"
+      ],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.duke-energy.com/safety-and-preparedness/overhead-power-lines",
+      "finalUrl": "https://www.duke-energy.com/safety-and-preparedness/overhead-power-lines",
+      "fetchedAt": "2026-12-24T22:47:33.013Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Overhead Power Lines - Duke Energy",
+      "contentHash": "4c483413cb40fd3d",
+      "phones": [
+        {
+          "number": "+18007693766",
+          "display": "800-769-3766",
+          "via": "tel-link",
+          "context": "800.769.3766 or 800.POWERON"
+        },
+        {
+          "number": "+18004196356",
+          "display": "800-419-6356",
+          "via": "tel-link",
+          "context": "800.419.6356"
+        },
+        {
+          "number": "+18003433525",
+          "display": "800-343-3525",
+          "via": "tel-link",
+          "context": "800.343.3525"
+        },
+        {
+          "number": "+18005435599",
+          "display": "800-543-5599",
+          "via": "tel-link",
+          "context": "800.543.5599"
+        },
+        {
+          "number": "+18002288485",
+          "display": "800-228-8485",
+          "via": "tel-link",
+          "context": "800.228.8485"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/DukeEnergy",
+        "instagram.com/duke_energy",
+        "x.com/DukeEnergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sprinklr",
+          "evidence": "\\\"https:\\u002F\\u002Fprod-live-chat.sprinklr.com\\u002Fapi\\u002Flivechat\\u002Fhandshake\\u"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.duke-energy.com/safety-and-preparedness/natural-gas-safety",
+      "finalUrl": "https://www.duke-energy.com/safety-and-preparedness/natural-gas-safety",
+      "fetchedAt": "2026-12-24T22:47:34.751Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Natural Gas Safety - Duke Energy",
+      "contentHash": "c10464e11c107019",
+      "phones": [
+        {
+          "number": "+18006344300",
+          "display": "800-634-4300",
+          "via": "tel-link",
+          "context": "From a safe location, call 911 and Duke Energy at 800.634.4300"
+        },
+        {
+          "number": "+18003825544",
+          "display": "800-382-5544",
+          "via": "tel-link",
+          "context": "Natural gas is a safe, clean, and reliable energy source when treated and handled with respect. Working around gas lines requires a strong focus on safety. Distribution pipeline systems are used to deliver natural gas. W"
+        },
+        {
+          "number": "+18007526007",
+          "display": "800-752-6007",
+          "via": "tel-link",
+          "context": "Natural gas is a safe, clean, and reliable energy source when treated and handled with respect. Working around gas lines requires a strong focus on safety. Distribution pipeline systems are used to deliver natural gas. W"
+        },
+        {
+          "number": "+18003622764",
+          "display": "800-362-2764",
+          "via": "tel-link",
+          "context": "Natural gas is a safe, clean, and reliable energy source when treated and handled with respect. Working around gas lines requires a strong focus on safety. Distribution pipeline systems are used to deliver natural gas. W"
+        },
+        {
+          "number": "+18005446900",
+          "display": "800-544-6900",
+          "via": "tel-link",
+          "context": "Distribution piping systems are used to deliver natural gas. When natural gas systems leak, natural gas will normally rise away from the surface and dissipate. Trouble may occur, however, if natural gas migrates under th"
+        },
+        {
+          "number": "+15132872110",
+          "display": "513-287-2110",
+          "via": "tel-link",
+          "context": "About hydrostatic pressure testing Pipeline testing involves pressurizing a section of the pipe with water to a much higher level than the pipe will ever operate with natural gas, thus validating the safe operating press"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "pipelinetesting@duke-energy.com"
+      ],
+      "socials": [
+        "facebook.com/DukeEnergy",
+        "instagram.com/duke_energy",
+        "x.com/DukeEnergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sprinklr",
+          "evidence": "\\\"https:\\u002F\\u002Fprod-live-chat.sprinklr.com\\u002Fapi\\u002Flivechat\\u002Fhandshake\\u"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.duke-energy.com/customer-service",
+      "finalUrl": "https://www.duke-energy.com/customer-service",
+      "fetchedAt": "2026-12-24T22:47:36.314Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Residential Customer Service - Duke Energy",
+      "contentHash": "39b1d41ad35dd307",
+      "phones": [],
+      "hoursMentions": [
+        "Specialists are available Monday – Friday from 8 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/DukeEnergy",
+        "instagram.com/duke_energy",
+        "x.com/DukeEnergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sprinklr",
+          "evidence": "\\\"https:\\u002F\\u002Fprod-live-chat.sprinklr.com\\u002Fapi\\u002Flivechat\\u002Fhandshake\\u"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

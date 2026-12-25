@@ -1,0 +1,517 @@
+{
+  "slug": "unitedhealthcare",
+  "name": "UnitedHealthcare",
+  "shortName": "UnitedHealthcare",
+  "industry": "insurance",
+  "domain": "uhc.com",
+  "hq": "Minnetonka, MN",
+  "seeds": [
+    "https://retiree.uhc.com/main",
+    "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=PPO&Entity=PACIFICARE_PPO",
+    "https://reportcard.opa.ca.gov/profile.aspx?Entity=PACIFICARE&EntityType=HMO",
+    "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/BrochureJson?brochureNumber=73-890&year=2026"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "UnitedHealthcare tells members to sign in to their plan account or call the number on their health plan ID card, because each plan has its own line. Avery, its AI companion, answers members in the UnitedHealthcare app and on myuhc.com at any hour and can transfer them to an advocate.",
+  "coverageNote": "UnitedHealthcare's own contact and member pages could not be read by our tools. Members can call the number on their ID card. The lines listed here cover single plan types and come from its retiree site and government plan listings.",
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "ppo",
+      "label": "California PPO plan member services",
+      "number": "+18666332446",
+      "display": "866-633-2446",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "PPO plans",
+        "Benefits",
+        "Claims"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "20:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "california-hmo",
+      "label": "California HMO plan member services",
+      "number": "+18006248822",
+      "display": "800-624-8822",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "California HMO plans"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "21:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "federal",
+      "label": "Federal employee plan customer service",
+      "number": "+18778359861",
+      "display": "877-835-9861",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Federal employee health plans",
+        "Claims",
+        "Appeals",
+        "ID cards"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "group-retiree",
+      "label": "Group Medicare Advantage for retirees",
+      "number": "+18777140178",
+      "display": "877-714-0178",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Employer-sponsored retiree plans"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Avery",
+    "surfaces": [
+      "web",
+      "app"
+    ],
+    "url": "https://member.uhc.com/myuhc",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": true,
+    "vendor": null,
+    "note": "Avery is a generative AI companion for eligible members that responds 24/7. UnitedHealthcare says it transfers members to an advocate when a live call is needed or requested; advocate hours are not published in the pages reviewed.",
+    "shortcut": null,
+    "sources": [
+      "s5",
+      "s6",
+      "s7",
+      "s13"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "UnitedHealthcare app",
+      "value": null,
+      "url": "https://apps.apple.com/us/app/unitedhealthcare/id1348316600",
+      "staffedByPeople": null,
+      "note": "App release notes say members with employer plans can use Get Support to connect with Avery.",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Medicare plan appeals and grievances online form",
+      "value": null,
+      "url": "https://memberforms.uhc.com/MR-AppealsandGrievance.html",
+      "staffedByPeople": null,
+      "note": "For Medicare plan members.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (federal employee plan appeals)",
+      "value": "UnitedHealthcare FEHB Program Appeals, P.O. Box 30573, Salt Lake City, UT 84130-0573",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Claims for these plans go to P.O. Box 30555, Salt Lake City, UT 84130-0555.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TTY and relay calls",
+      "value": "711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File a claim",
+      "path": "contact",
+      "url": null,
+      "note": "UnitedHealthcare's 2026 federal employee brochure says providers file claims in most cases. When a member must file, the claim goes by mail with itemized bills by December 31 of the year after the service, and UnitedHealthcare gives its decision within 30 days. Other plans may set different deadlines.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "In most cases the provider files the claim"
+        },
+        {
+          "label": "Deadline for federal employee plans",
+          "value": "December 31 of the year after the service"
+        },
+        {
+          "label": "Mail for federal employee plans",
+          "value": "PO Box 30555 Salt Lake City UT 84130-0555"
+        },
+        {
+          "label": "Phone for federal employee plans",
+          "value": "877-835-9861"
+        },
+        {
+          "label": "Phone for other plans",
+          "value": "Number on the member ID card"
+        },
+        {
+          "label": "Response time for federal employee plans",
+          "value": "30 days after the claim arrives"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s12"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Appeal a denied claim",
+      "path": "mixed",
+      "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+      "note": "HealthCare.gov says an internal appeal with a health insurer must be filed within 180 days of receiving the denial notice. UnitedHealthcare group Medicare Advantage members have 65 days from the date of the notice and can appeal online, in writing or by phone. Federal employee plan members must write within 6 months of the decision.",
+      "specs": [
+        {
+          "label": "Deadline for employer and individual plans",
+          "value": "180 days from receiving the denial notice"
+        },
+        {
+          "label": "Deadline for Medicare Advantage",
+          "value": "65 days from the date of the notice"
+        },
+        {
+          "label": "Deadline for federal employee plans",
+          "value": "6 months from the decision (in writing)"
+        },
+        {
+          "label": "Web for Medicare plans",
+          "value": "Medicare Plan Appeals and Grievances form"
+        },
+        {
+          "label": "Phone",
+          "value": "Number on the member ID card"
+        },
+        {
+          "label": "Response time before care",
+          "value": "30 days"
+        },
+        {
+          "label": "Response time after care",
+          "value": "60 days (30 days for federal employee plans)"
+        },
+        {
+          "label": "Escalation",
+          "value": "External review after the internal appeal"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s8",
+        "s3"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a Medicare plan grievance",
+      "path": "mixed",
+      "url": "https://memberforms.uhc.com/MR-AppealsandGrievance.html",
+      "note": "UnitedHealthcare group Medicare Advantage members can file a grievance within 60 days of the event, online, in writing or by calling Customer Service at the number in their plan documents from 8 a.m. to 8 p.m. local time, 7 days a week. Medicare takes complaints about Medicare plans at 1-800-MEDICARE.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "60 days from the event"
+        },
+        {
+          "label": "Web",
+          "value": "Medicare Plan Appeals and Grievances form"
+        },
+        {
+          "label": "Phone",
+          "value": "Customer Service number in the plan documents"
+        },
+        {
+          "label": "Phone hours",
+          "value": "8 AM-8 PM local time daily"
+        },
+        {
+          "label": "Response time for expedited grievances",
+          "value": "24 hours"
+        },
+        {
+          "label": "Escalation",
+          "value": "Medicare at 800-633-4227"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s14"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Leave or cancel a plan",
+      "path": "mixed",
+      "url": "https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan",
+      "note": "How to leave depends on the plan. Group retiree plan members are told to speak with their benefits administrator, Marketplace plans are ended in the Marketplace account, and Medicare Advantage plans can be dropped from October 15 to December 7 or January 1 to March 31, including by calling 1-800-MEDICARE.",
+      "specs": [
+        {
+          "label": "Start point for group retiree plans",
+          "value": "Plan benefits administrator"
+        },
+        {
+          "label": "Start point for Marketplace plans",
+          "value": "HealthCare.gov account"
+        },
+        {
+          "label": "Window for Medicare Advantage",
+          "value": "Oct 15-Dec 7 or Jan 1-Mar 31"
+        },
+        {
+          "label": "Phone for Medicare plans",
+          "value": "800-633-4227"
+        },
+        {
+          "label": "Check first",
+          "value": "Start date of the new coverage"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s11",
+        "s15"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Avery, a generative AI companion, answers members in the app and on myuhc.com and passes the conversation to a human advocate when a live call is needed or requested. It also gives advocates summaries and information during member contacts.",
+    "statements": [
+      {
+        "date": "2026-10-26",
+        "text": "UnitedHealthcare told Fierce Healthcare it is expanding Avery to 21 million members. It said Avery has resolved 90% of member interactions and can hand the remaining 10% to a human advocate.",
+        "sources": [
+          "s6"
+        ]
+      },
+      {
+        "date": "2026-03-26",
+        "text": "UnitedHealthcare introduced Avery, a generative AI companion that answers coverage and claims questions 24/7, first for about 6.5 million employer plan members and 160,000 Medicare Advantage members.",
+        "sources": [
+          "s5"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Health Insurance 2026",
+      "value": 74,
+      "scale": 100,
+      "industryAverage": 75,
+      "year": 2026,
+      "sources": [
+        "s16"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "UnitedHealthcare Insurance Co. PPO, 2025-26 report card",
+      "url": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=PPO&Entity=PACIFICARE_PPO",
+      "publisher": "California Office of the Patient Advocate",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "UnitedHealthcare of California HMO, 2025-26 report card",
+      "url": "https://reportcard.opa.ca.gov/profile.aspx?Entity=PACIFICARE&EntityType=HMO",
+      "publisher": "California Office of the Patient Advocate",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "UnitedHealthcare Choice Open Access 2026 federal employee brochure",
+      "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/BrochureJson?brochureNumber=73-890&year=2026",
+      "publisher": "U.S. Office of Personnel Management",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "UnitedHealthcare for Group Retirees",
+      "url": "https://retiree.uhc.com/main",
+      "publisher": "UnitedHealthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "UnitedHealthcare Introduces AI Companion (March 26, 2026)",
+      "url": "https://www.unitedhealthgroup.com/newsroom/2026/2026-03-26-uhc-introduces-ai-companion-empowering-people-with-simpler-navigation-personal-experience.html",
+      "publisher": "UnitedHealth Group",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "UnitedHealthcare expands AI companion Avery to 21M members",
+      "url": "https://www.fiercehealthcare.com/payers/unitedhealthcare-expands-ai-companion-avery-21m-members",
+      "publisher": "Fierce Healthcare",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "UnitedHealthcare app listing",
+      "url": "https://apps.apple.com/us/app/unitedhealthcare/id1348316600",
+      "publisher": "Apple App Store",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Medical appeals and grievances",
+      "url": "https://retiree.uhc.com/main/additional-resources/medical-appeals-grievances",
+      "publisher": "UnitedHealthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Internal appeals",
+      "url": "https://www.healthcare.gov/appeal-insurance-company-decision/internal-appeals/",
+      "publisher": "HealthCare.gov",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Joining a plan",
+      "url": "https://www.medicare.gov/basics/get-started-with-medicare/get-more-coverage/joining-a-plan",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "How do I cancel my Marketplace plan?",
+      "url": "https://www.healthcare.gov/how-to-cancel-a-marketplace-plan/",
+      "publisher": "HealthCare.gov",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Contact us",
+      "url": "https://www.unitedhealthgroup.com/contact-us.html",
+      "publisher": "UnitedHealth Group",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Contact us (links to myuhc.com)",
+      "url": "https://www.uhcprovider.com/en/contact-us.html",
+      "publisher": "UnitedHealthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Filing a complaint",
+      "url": "https://www.medicare.gov/providers-services/claims-appeals-complaints/complaints",
+      "publisher": "Centers for Medicare & Medicaid Services",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Frequently asked questions",
+      "url": "https://retiree.uhc.com/main/additional-resources/faq",
+      "publisher": "UnitedHealthcare",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "ACSI Health Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/health-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

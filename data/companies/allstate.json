@@ -1,0 +1,416 @@
+{
+  "slug": "allstate",
+  "name": "Allstate",
+  "shortName": "Allstate",
+  "industry": "insurance",
+  "domain": "allstate.com",
+  "hq": "Northbrook, IL",
+  "seeds": [
+    "https://www.allstate.com/help-support/contact",
+    "https://www.allstate.com/help-support/contact/call-center",
+    "https://www.allstate.com/help-support/claims",
+    "https://www.allstate.com/roadside-assistance"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Allstate asks existing customers to start with chat, email, the app or their own agent, and also lists a call center (800-726-6033) that it says answers around the clock. Claims and roadside assistance have their own numbers.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "call-center",
+      "label": "Customer service call center",
+      "number": "+18007266033",
+      "display": "800-726-6033",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Policy questions",
+        "Online account help",
+        "Quotes"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Allstate says licensed agents on this line help in English and Spanish.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Auto and property claims",
+      "number": "+18002557828",
+      "display": "800-255-7828",
+      "vanity": "800-ALLSTATE",
+      "primary": false,
+      "handles": [
+        "File a claim",
+        "Claim status",
+        "Claims against Allstate customers"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "Roadside assistance",
+      "number": "+18003478880",
+      "display": "800-347-8880",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Towing",
+        "Jump start",
+        "Flat tire",
+        "Pay-per-use service"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Ask Allstate",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.allstate.com/help-support/contact",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Allstate says support by chat is open 24/7 and that the Chat button connects customers with a representative. Ask Allstate is an AI agent that trade press says took 15% of one service chat group's volume from July through September 2026. Allstate's pages do not say which of the two answers first or when representatives are on.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s7",
+      "s8",
+      "s9"
+    ]
+  },
+  "channels": [
+    {
+      "type": "in_person",
+      "label": "Local Allstate agent",
+      "value": null,
+      "url": "https://agents.allstate.com/locator.html",
+      "staffedByPeople": true,
+      "note": "Customers can see their own agent in My Account.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Email form",
+      "value": null,
+      "url": "https://www.allstate.com/help-support/contact/email",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X (Twitter)",
+      "value": "@Allstate",
+      "url": "https://twitter.com/allstate",
+      "staffedByPeople": null,
+      "note": "Allstate invites questions, comments and feedback there.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (property and casualty claims)",
+      "value": "Allstate Insurance Company, PO Box 660636, Dallas, TX 75266",
+      "url": "https://www.allstate.com/help-support/claims",
+      "staffedByPeople": null,
+      "note": "The headquarters address in Northbrook does not receive mail.",
+      "sources": [
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Accommodation requests by email",
+      "value": "accessibility@allstate.com",
+      "url": "https://www.allstate.com/accessibility",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File or track a claim",
+      "path": "online",
+      "url": "https://www.allstate.com/claims/file-track",
+      "note": "Most claims can be filed and tracked in My Account. People who are not customers call 800-255-7828. An update should show within 24 to 48 hours of filing, and a covered claim may be settled within 48 hours of an adjuster being assigned.",
+      "specs": [
+        {
+          "label": "Web or app",
+          "value": "My Account"
+        },
+        {
+          "label": "Phone",
+          "value": "800-255-7828"
+        },
+        {
+          "label": "Track",
+          "value": "MyClaim in My Account or the app"
+        },
+        {
+          "label": "Update time",
+          "value": "24 to 48 hours after filing"
+        },
+        {
+          "label": "Settlement time",
+          "value": "Possibly within 48 hours of adjuster assignment"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a policy",
+      "path": "contact",
+      "url": "https://www.allstate.com/help-support/my-policy",
+      "note": "Allstate tells customers to contact it to review their options and get help with the cancellation. Its help pages do not list an online form, a fee or a refund time.",
+      "specs": [
+        {
+          "label": "Phone",
+          "value": "800-726-6033 any time"
+        },
+        {
+          "label": "Chat",
+          "value": "Open 24/7"
+        },
+        {
+          "label": "In person",
+          "value": "Your Allstate agent"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s7",
+        "s1"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Disagree with a claim estimate",
+      "path": "contact",
+      "url": "https://www.allstate.com/help-support/claims/faqs",
+      "note": "Allstate says customers who do not agree with an estimate should contact their claim representative, who will work with them on a fair solution. The claims FAQ does not describe a formal appeal.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Your claim representative"
+        },
+        {
+          "label": "Web or app",
+          "value": "Message your claims contact in MyClaim"
+        },
+        {
+          "label": "Phone",
+          "value": "800-255-7828"
+        },
+        {
+          "label": "Escalation",
+          "value": "Appeal process not published"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Give feedback about an agent",
+      "path": "mixed",
+      "url": "https://www.allstate.com/help-support/contact/agent-feedback",
+      "note": "Allstate says feedback about an agent can go by email from the agent's own page or by phone at 800-255-7828 at any time. It does not describe a wider complaint process.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Email from the agent's page"
+        },
+        {
+          "label": "Phone",
+          "value": "800-255-7828"
+        }
+      ],
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Allstate has an AI customer service agent, Ask Allstate, that handles part of its service chat. Its help pages also offer chat with a representative, and the call center page says callers speak live to an expert.",
+    "statements": [
+      {
+        "date": "2026-11-11",
+        "text": "Trade press, citing Allstate's third-quarter presentation, reported that Ask Allstate has served one group of auto customers since July and took 15% of that group's service chats through September. Allstate said 88% of customers said it met their needs.",
+        "sources": [
+          "s8"
+        ]
+      },
+      {
+        "date": "2026-11-06",
+        "text": "Allstate's CEO said customers could expect a personal agentic assistant early in 2027, for people who do not want to call an agent or use the website.",
+        "sources": [
+          "s9"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Property & Casualty Insurance 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s13"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Allstate: Chat, Find an Agent, Email & More",
+      "url": "https://www.allstate.com/help-support/contact",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Allstate call center",
+      "url": "https://www.allstate.com/help-support/contact/call-center",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Claims Help",
+      "url": "https://www.allstate.com/help-support/claims",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "File or Track a Claim",
+      "url": "https://www.allstate.com/claims/file-track",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Claims Frequently Asked Questions",
+      "url": "https://www.allstate.com/help-support/claims/faqs",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Roadside Assistance",
+      "url": "https://www.allstate.com/roadside-assistance",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Policy Frequently Asked Questions",
+      "url": "https://www.allstate.com/help-support/my-policy/faqs",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Allstate to launch personal agentic AI assistant in early 2027 (November 11, 2026)",
+      "url": "https://www.insurtechinsights.com/news/allstate-to-launch-personal-agentic-ai-assistant-in-early-2027/7381/",
+      "publisher": "Insurtech Insights",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Allstate's AI Ecosystem to Include a Personal Agentic Assistant for Customers (November 6, 2026)",
+      "url": "https://www.insurancejournal.com/news/national/2026/11/06/891775.htm",
+      "publisher": "Insurance Journal",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Allstate Website Accessibility Statement",
+      "url": "https://www.allstate.com/accessibility",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Access & Manage Your Policy Information",
+      "url": "https://www.allstate.com/help-support/my-policy",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Submit agent feedback",
+      "url": "https://www.allstate.com/help-support/contact/agent-feedback",
+      "publisher": "Allstate",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "ACSI Property and Casualty Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/property-and-casualty-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

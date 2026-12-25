@@ -1,0 +1,213 @@
+{
+  "slug": "fpl",
+  "runAt": "2026-12-24T22:38:41.447Z",
+  "pages": [
+    {
+      "url": "https://www.fpl.com/support/contact.html",
+      "finalUrl": "https://www.fpl.com/support/contact.html",
+      "fetchedAt": "2026-12-24T22:38:34.078Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "FPL | Contact Us",
+      "contentHash": "5fc4ba95eae0ac37",
+      "phones": [
+        {
+          "number": "+18889888249",
+          "display": "888-988-8249",
+          "via": "tel-link",
+          "context": "1-888-988-8249"
+        },
+        {
+          "number": "+18004688243",
+          "display": "800-468-8243",
+          "via": "tel-link",
+          "context": "1-800-468-8243"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/fplconnect",
+        "x.com/insidefpl"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.fpl.com/northwest/support/contact-us.html",
+      "finalUrl": "https://www.fpl.com/northwest/support/contact-us.html",
+      "fetchedAt": "2026-12-24T22:38:35.479Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "FPL Northwest FL | Support | Contact Us",
+      "contentHash": "6198a298f42735c1",
+      "phones": [
+        {
+          "number": "+18883264853",
+          "display": "888-326-4853",
+          "via": "tel-link",
+          "context": "1-888-326-4853"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/fplconnect",
+        "x.com/insidefpl"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Amazon Connect",
+          "evidence": "ult--12\"> <style> .nee-fpl-region-fpl #amazon-connect-chat-widget { display: none !important;"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.fpl.com/support/report-concerns.html",
+      "finalUrl": "https://www.fpl.com/support/report-concerns.html",
+      "fetchedAt": "2026-12-24T22:38:36.944Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "FPL | Support | Report Power Related Concerns",
+      "contentHash": "62de6a449d171493",
+      "phones": [
+        {
+          "number": "+18004688243",
+          "display": "800-468-8243",
+          "via": "tel-link",
+          "context": "Call 1-800-4-OUTAGE (1-800-468-8243) immediately to report a dangerous condition such as a downed power line. Please note, if you have already reported a downed power line, there is no need to report it again."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/fplconnect",
+        "x.com/insidefpl"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.fpl.com/support/contact/general-support/topic-not-listed.html",
+      "finalUrl": "https://www.fpl.com/support/contact/general-support/topic-not-listed.html",
+      "fetchedAt": "2026-12-24T22:38:38.450Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "I have a different issue",
+      "contentHash": "29b18d02e23a53e3",
+      "phones": [
+        {
+          "number": "+18339190948",
+          "display": "833-919-0948",
+          "via": "text",
+          "context": "ion of your request Speak with an agent for urgent account inquiries: 1-833-919-0948 Monday - Friday 7:30AM - 7:30PM Saturday 8AM - 5PM < Back About FPL N"
+        }
+      ],
+      "hoursMentions": [
+        "Monday - Friday 7:30AM - 7:30PM",
+        "Saturday 8AM - 5PM"
+      ],
+      "emails": [
+        "support@fpl.com"
+      ],
+      "socials": [
+        "facebook.com/fplconnect",
+        "x.com/insidefpl"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.fpl.com/reliability/power-disturbances/claims-policy.html",
+      "finalUrl": "https://www.fpl.com/reliability/power-disturbances/claims-policy.html",
+      "fetchedAt": "2026-12-24T22:38:39.936Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "FPL | Power Disturbances Claims Policy",
+      "contentHash": "a8a14f8e62fb10fc",
+      "phones": [
+        {
+          "number": "+18884437717",
+          "display": "888-443-7717",
+          "via": "text",
+          "context": "eciation to determine compensation for equipment loss. Claims Hotline 1-888-443-7717 Please note that our company, like all other utilities, cannot guaran"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/fplconnect",
+        "x.com/insidefpl"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Click here to start your Equipment Claim or Food Loss Claim",
+          "url": "https://assureclaimsprd-florida-power.dxc-ins.com/Shell/Webform/Pagebuilder.aspx"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

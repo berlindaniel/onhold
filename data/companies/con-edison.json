@@ -1,0 +1,589 @@
+{
+  "slug": "con-edison",
+  "name": "Con Edison",
+  "shortName": "Con Edison",
+  "industry": "utilities",
+  "domain": "coned.com",
+  "hq": "New York, NY",
+  "seeds": [
+    "https://www.coned.com/en/contact-us",
+    "https://www.coned.com/en/services-and-outages/service-management-page",
+    "https://www.coned.com/en/safety/energy-safety/gas-safety",
+    "https://www.coned.com/en/accounts-billing/payment-plans-assistance/special-services"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Con Edison supplies electricity in New York City and Westchester County, gas in Manhattan, the Bronx, Queens and Westchester, and steam in Manhattan. One number, 1-800-752-6633, takes bill questions, outages, downed wires and gas leaks around the clock. A virtual assistant named Watt can pass a chat to a live agent.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18007526633",
+      "display": "1-800-752-6633",
+      "vanity": "1-800-75-CONED",
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Service questions",
+        "Spanish"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "The call center offers an automated voice system in seven languages. Con Edison warns of longer waits all day on Mondays and from 4 to 7 p.m. on other weekdays.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "gas-electric-emergency",
+      "label": "Gas leak, carbon monoxide, downed power line or outage",
+      "number": "+18007526633",
+      "display": "1-800-752-6633",
+      "vanity": "1-800-75-CONED",
+      "primary": false,
+      "handles": [
+        "Gas leak",
+        "Carbon monoxide",
+        "Downed power line",
+        "Power outage"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Con Edison says to leave the area and call 911 or this number.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "gas-emergency-national-grid",
+      "label": "Gas leak, or 911 (National Grid gas customers)",
+      "number": "+17186434050",
+      "display": "1-718-643-4050",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Gas leak"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "steam-emergency",
+      "label": "Steam emergency (Manhattan steam service)",
+      "number": "+18009149112",
+      "display": "1-800-914-9112",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Steam emergency",
+        "Steam service on or off"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "disconnected-service",
+      "label": "Disconnected service or credit notice",
+      "number": "+18772626633",
+      "display": "1-877-262-6633",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Service shut off for nonpayment",
+        "Credit notice"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "start-move-stop",
+      "label": "Start, move or stop service",
+      "number": "+18777796943",
+      "display": "1-877-779-6943",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Start service",
+        "Move service",
+        "Stop service"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Watt",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.coned.com/en/contact-us",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The contact page has a Live Chat button. Con Edison's filings describe Watt as a virtual assistant available 24 hours a day that offers a live agent after three failed tries at entering payment details. Agent hours for chat are not published.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s6",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Report an outage or service issue online",
+      "value": null,
+      "url": "https://www.coned.com/en/services-and-outages/report-track-service-issue/report-outage-status",
+      "staffedByPeople": null,
+      "note": "Not for gas emergencies: Con Edison says to leave and call 911 or 1-800-752-6633.",
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "sms",
+      "label": "Outage updates by text",
+      "value": "Text REG to 688-243",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "After sign-up, customers can report an outage and get status updates by text.",
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Email form",
+      "value": null,
+      "url": "https://www.coned.com/en/contact-us",
+      "staffedByPeople": null,
+      "note": "On the contact page. Con Edison says replies may be delayed by a high volume of messages.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "in_person",
+      "label": "Walk-in centers (Mon to Fri 8:30 a.m. to 5 p.m.)",
+      "value": null,
+      "url": "https://www.coned.com/en/accounts-billing/payment-options",
+      "staffedByPeople": true,
+      "note": "For account questions and payments.",
+      "sources": [
+        "s10",
+        "s3"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "TDD line (hearing impaired)",
+      "value": "1-800-642-2308",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For billing and service questions.",
+      "sources": [
+        "s11",
+        "s2"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mailing address",
+      "value": "Con Edison, Cooper Station, P.O. Box 138, New York, NY 10276-0138",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://www.coned.com/en/services-and-outages/service-management-page",
+      "note": "Home customers can start, move or stop service online. A move date can be no more than 30 days ahead, and moving needs an online account or a call to 1-877-779-6943. New customers without a valid ID pay a deposit.",
+      "specs": [
+        {
+          "label": "Window: move date",
+          "value": "Within 30 days from today"
+        },
+        {
+          "label": "Condition: deposit",
+          "value": "Required without a valid ID"
+        },
+        {
+          "label": "Web",
+          "value": "Start or move or stop service page"
+        },
+        {
+          "label": "Phone",
+          "value": "1-877-779-6943"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a bill",
+      "path": "contact",
+      "url": "https://www.coned.com/en/contact-us",
+      "note": "Con Edison asks customers to call, then to ask for a supervisor if the concern is not resolved. No action is taken to collect the disputed amount while the inquiry is open, but the rest of the bill is due on time. After that, the case can go to the state at 1-800-342-3377.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Undisputed amount is still due on time"
+        },
+        {
+          "label": "Collection during review",
+          "value": "Paused for the disputed amount"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-752-6633"
+        },
+        {
+          "label": "Escalation",
+          "value": "Supervisor and then the state at 1-800-342-3377"
+        }
+      ],
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Get more time to pay a bill",
+      "path": "online",
+      "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance",
+      "note": "Customers can request an extension of up to 10 days, or sign in to choose a payment agreement that spreads a past-due balance over monthly installments. Customers with lower income or a recent change in finances may get special terms through the Financial Statement Form.",
+      "specs": [
+        {
+          "label": "Window: extension",
+          "value": "Up to 10 days"
+        },
+        {
+          "label": "Eligible: special terms",
+          "value": "Income limits or recent change in finances"
+        },
+        {
+          "label": "Payment agreement",
+          "value": "Monthly installments chosen in My Account"
+        },
+        {
+          "label": "Web",
+          "value": "Payment Plans and Assistance page"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s13"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for spoiled food or medicine after an outage",
+      "path": "online",
+      "url": "https://www.coned.com/en/services-and-outages/claim-form",
+      "note": "Covers outages of more than 12 hours in a 24-hour period caused by a failure in Con Edison's local system, not by storms. File within 30 days. Food claims up to $280 need an itemized list; $280 to $655 also needs proof of loss. Con Edison allows about 30 days to investigate. Damage to motors, equipment or appliances is not covered. Other losses use the non-outage claim form, also within 30 days.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Outage over 12 hours in 24 from a local system failure"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Storm outages and damage to appliances or equipment"
+        },
+        {
+          "label": "Deadline",
+          "value": "30 days from the outage"
+        },
+        {
+          "label": "Food limit",
+          "value": "$655 (proof of loss needed above $280)"
+        },
+        {
+          "label": "Web",
+          "value": "Residential claim form"
+        },
+        {
+          "label": "Response time",
+          "value": "About 30 days"
+        }
+      ],
+      "sources": [
+        "s14",
+        "s15",
+        "s16"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint with the state",
+      "path": "online",
+      "url": "https://dps.ny.gov/file-complaint",
+      "note": "The New York Department of Public Service asks customers to try the utility first. It then passes the complaint to the utility, which has two weeks to respond before the customer can ask for the case to be escalated. For a final disconnection notice, call the hotline at 800-342-3355, weekdays 7:30 a.m. to 7:30 p.m.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Try to resolve it with Con Edison first"
+        },
+        {
+          "label": "Web",
+          "value": "Department of Public Service complaint form"
+        },
+        {
+          "label": "Phone",
+          "value": "800-342-3377"
+        },
+        {
+          "label": "Phone: final disconnection notice",
+          "value": "800-342-3355 (weekdays 7:30 a.m. to 7:30 p.m.)"
+        },
+        {
+          "label": "Response time",
+          "value": "2 weeks for the utility"
+        },
+        {
+          "label": "Escalation",
+          "value": "Department investigation and then an informal hearing"
+        }
+      ],
+      "sources": [
+        "s17"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Watt, a virtual assistant, answers first in chat and can pass a customer to a live agent. Its call center offers an automated voice system in seven languages.",
+    "statements": [
+      {
+        "date": "2025-11-26",
+        "text": "Con Edison told its regulator that Watt now offers a live agent when a customer enters invalid payment information three times.",
+        "sources": [
+          "s6"
+        ]
+      },
+      {
+        "date": "2026-02-27",
+        "text": "Con Edison reported that Watt kept about $341,000 worth of calls from its call center in 2025, at an average cost of $10.88 a call.",
+        "sources": [
+          "s7"
+        ]
+      },
+      {
+        "date": "2026-04-01",
+        "text": "Con Edison's 2026 outreach plan says it will hire more bilingual representatives and give representatives a knowledge base with built-in AI to find information faster.",
+        "sources": [
+          "s3"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities: Northeast 2026",
+      "value": 74,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s18"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us: Emergencies, Service Issues & Support",
+      "url": "https://www.coned.com/en/contact-us",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Your Rights and Responsibilities as a Residential Customer (February 2025)",
+      "url": "https://www.coned.com/-/media/files/coned/documents/accountandbilling/res-rights-english.pdf",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "2026 Outreach and Education Plan with 2025 Results (filed April 1, 2026)",
+      "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B20624A9D-0000-C735-BAB7-8104D7312045%7D&DocTitle=Con+Edison+2025-26+Outreach+and+Education+Plan",
+      "publisher": "Con Edison, filed with the New York Department of Public Service",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Gas Safety Tips, Resources, and Guides",
+      "url": "https://www.coned.com/en/safety/energy-safety/gas-safety",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Start, Move, or Stop Service",
+      "url": "https://www.coned.com/en/services-and-outages/service-management-page",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Strategic Customer Experience Portfolio Report Q3 2025",
+      "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B8065C19A-0000-C526-BC24-422E51CE9D34%7D",
+      "publisher": "Con Edison, filed with the New York Department of Public Service",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Strategic Customer Experience Portfolio Report Q4 2025",
+      "url": "https://documents.dps.ny.gov/public/Common/ViewDoc.aspx?DocRefId=%7B7023A09C-0000-C025-A5F7-3E9AF50B1BEE%7D&DocTitle=Con+Edison+Strategic+CX+Report+Q4+2025_Clean",
+      "publisher": "Con Edison, filed with the New York Department of Public Service",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Report an Outage or Service Issue",
+      "url": "https://www.coned.com/en/services-and-outages/report-track-service-issue/report-outage-status",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Report Outages & Service Issues",
+      "url": "https://www.coned.com/en/services-and-outages/report-track-service-issue",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Ways to Pay Your Con Edison Electric Bill",
+      "url": "https://www.coned.com/en/accounts-billing/payment-options",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Special Services and Protections",
+      "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/special-services",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Payment Plans and Assistance",
+      "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "About Payment Agreements",
+      "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/about-payment-agreements",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "File a Claim: Outage-Related or Property Loss",
+      "url": "https://www.coned.com/en/services-and-outages/claim-form",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Residential Spoilage Claim Form",
+      "url": "https://www.coned.com/en/services-and-outages/claim-form/residential-spoilage-claim-form",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "Non-Outage Claims",
+      "url": "https://www.coned.com/en/services-and-outages/claim-form/general-claim-form",
+      "publisher": "Con Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "File a Complaint",
+      "url": "https://dps.ny.gov/file-complaint",
+      "publisher": "New York Department of Public Service",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s18": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "slug": "xcel-energy",
+  "name": "Xcel Energy",
+  "shortName": "Xcel Energy",
+  "industry": "utilities",
+  "domain": "xcelenergy.com",
+  "hq": "Minneapolis, MN",
+  "seeds": [
+    "https://co.my.xcelenergy.com/s/billing-payment/bill-backer",
+    "https://mn.my.xcelenergy.com/s/billing-payment/bill-backer",
+    "https://co.my.xcelenergy.com/customersupport/s/contactsupport",
+    "https://co.my.xcelenergy.com/customersupport/s/article/How-can-I-contact-the-Xcel-Energy-Claims-Department"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Xcel Energy serves parts of Colorado, Michigan, Minnesota, New Mexico, North Dakota, South Dakota, Texas and Wisconsin. Customer service and emergency numbers are the same in all eight states; claims numbers differ by state. Electric and gas emergency lines are open 24 hours. A Digital Assistant answers chat first and can transfer to an agent.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Residential customer service (all states)",
+      "number": "+18008954999",
+      "display": "800-895-4999",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Payment arrangements",
+        "Start or stop service",
+        "Street light outages"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "local",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "09:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Xcel Energy says an automated phone system on this line takes payments, including on holidays when the contact centers are closed.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "electric-emergency",
+      "label": "Power outage or downed power line (all states)",
+      "number": "+18008951999",
+      "display": "800-895-1999",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outages",
+        "Downed power lines",
+        "Electric emergencies"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "For a downed line, Xcel Energy says to clear the area first, then call. It says to call 911 if life is at risk.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "id": "gas-emergency",
+      "label": "Gas leak (after 911): CO, MI, MN, ND, WI",
+      "number": "+18008952999",
+      "display": "800-895-2999",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Gas leaks",
+        "Gas outages",
+        "Colorado",
+        "Michigan",
+        "Minnesota",
+        "North Dakota",
+        "Wisconsin"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Xcel Energy says to leave the area and call 911 before calling this line.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6",
+        "s2",
+        "s5",
+        "s1"
+      ]
+    },
+    {
+      "id": "claims-south-west",
+      "label": "Claims: Colorado, New Mexico, Texas",
+      "number": "+13032942828",
+      "display": "303-294-2828",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Damage claims",
+        "Colorado",
+        "New Mexico",
+        "Texas"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "This is a recorded line; callers leave a message with a daytime number and mailing address.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "id": "claims-midwest",
+      "label": "Claims: MI, MN, ND, SD, WI",
+      "number": "+16122154512",
+      "display": "612-215-4512",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Damage claims",
+        "Michigan",
+        "Minnesota",
+        "North Dakota",
+        "South Dakota",
+        "Wisconsin"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "This is a recorded line; callers leave a message with a daytime number and mailing address.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s7"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Digital Assistant",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://my.xcelenergy.com/customersupport/s/contactsupport",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Chicago",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri"
+          ],
+          "open": "08:00",
+          "close": "17:00"
+        }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The page asks for a state first. The assistant opens in the lower right corner during business hours. Xcel Energy says the transfer option may not appear when too many people are waiting. Emergencies must be reported by phone.",
+    "shortcut": "Select \"Transfer to Agent\"",
+    "sources": [
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Report an outage by text",
+      "value": "Text OUT to 98936",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For electric outages. Text STAT to the same number for the outage status.",
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay service",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "For deaf and hard of hearing customers, 24 hours a day, 7 days a week.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X and Facebook",
+      "value": "@XcelEnergy",
+      "url": "https://twitter.com/XcelEnergy",
+      "staffedByPeople": null,
+      "note": "Linked from the contact page.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Account questions and complaints",
+      "value": "Xcel Energy, P.O. Box 8, Eau Claire, WI 54702-0008",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Xcel Energy's bill page says to register any inquiry or complaint at this address.",
+      "sources": [
+        "s2",
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://my.xcelenergy.com/s/moving",
+      "note": "Requests can be made online from a few business days to 60 days before the move, and cannot be backdated. Processing can take up to two weeks, but Xcel Energy keeps the date requested. If service is disconnected at the new address, it asks customers to call.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Start or stop or transfer service page"
+        },
+        {
+          "label": "Window",
+          "value": "A few business days to 60 days before the move"
+        },
+        {
+          "label": "Condition",
+          "value": "No backdating after a move"
+        },
+        {
+          "label": "Phone: service off at new address",
+          "value": "800-895-4999"
+        },
+        {
+          "label": "Response time",
+          "value": "Up to 2 weeks (requested date is kept)"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Question a bill or ask for a payment arrangement",
+      "path": "mixed",
+      "url": "https://my.xcelenergy.com/s/billing-payment/energy-assistance/pay-arrangements",
+      "note": "Payment arrangements are set up in My Account with a down payment from a bank account, then monthly installments on top of the regular bill. The online tool does not work with Averaged Monthly Payment, an active arrangement or a verbal password on the account; those customers call. Minnesota customers who cannot agree on terms can appeal to the state's Consumer Affairs Office.",
+      "specs": [
+        {
+          "label": "Start point: bill question",
+          "value": "Customer service at 800-895-4999"
+        },
+        {
+          "label": "Web: payment arrangement",
+          "value": "Pay Bill in My Account"
+        },
+        {
+          "label": "Fee: payment arrangement",
+          "value": "Down payment by bank account"
+        },
+        {
+          "label": "Exclusion: online arrangement",
+          "value": "Active arrangement or Averaged Monthly Payment"
+        },
+        {
+          "label": "Escalation: Minnesota",
+          "value": "Consumer Affairs Office at 800-657-3782"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s11",
+        "s1"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for damage",
+      "path": "online",
+      "url": "https://my.xcelenergy.com/customersupport/s/claims-services",
+      "note": "Claims are filed online or by mail with a state form, with receipts and photos as proof. Processing can take 90 days or more. Time limits follow each state's law. Xcel Energy says it is not liable for damage from outages, surges or causes beyond its control. A denied claim can be appealed.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Online claim form (email address required)"
+        },
+        {
+          "label": "Mail",
+          "value": "Claim form for your state"
+        },
+        {
+          "label": "Condition: proof",
+          "value": "Receipts and photos of the damage"
+        },
+        {
+          "label": "Deadline",
+          "value": "Set by state law"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Outages and surges beyond Xcel Energy control"
+        },
+        {
+          "label": "Response time",
+          "value": "90 days or more for complex claims"
+        },
+        {
+          "label": "Escalation",
+          "value": "Request an appeal if denied"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s13",
+        "s14"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint",
+      "path": "contact",
+      "url": "https://my.xcelenergy.com/s/billing-payment/bill-backer",
+      "note": "Xcel Energy's bill page says to register complaints by mail at its Eau Claire address. Each state's utility commission oversees its service. In Minnesota the commission's Consumer Affairs Office is at 800-657-3782 or consumer.puc@state.mn.us.",
+      "specs": [
+        {
+          "label": "Mail",
+          "value": "P.O. Box 8 Eau Claire WI 54702-0008"
+        },
+        {
+          "label": "Phone",
+          "value": "800-895-4999"
+        },
+        {
+          "label": "Escalation",
+          "value": "Your state utility commission"
+        },
+        {
+          "label": "Escalation: Minnesota",
+          "value": "Consumer Affairs Office at 800-657-3782"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s11",
+        "s12"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "A Digital Assistant answers first in web chat and can transfer the customer to an agent on weekdays. An automated phone system on the main line takes payments when the contact centers are closed.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities 2026",
+      "value": 73,
+      "scale": 100,
+      "industryAverage": 72,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Support",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/contactsupport",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Back Page of Bill (Bill Backer), Colorado",
+      "url": "https://co.my.xcelenergy.com/s/billing-payment/bill-backer",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "On what holidays is the Customer Service call center closed?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/On-what-holidays-is-the-Customer-Service-call-center-closed",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "What do I do in an emergency situation?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/What-do-I-do-in-an-emergency-situation",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Back Page of Bill (Bill Backer), Minnesota",
+      "url": "https://mn.my.xcelenergy.com/s/billing-payment/bill-backer",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "What do I do in an emergency gas situation?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/What-do-I-do-in-an-emergency-gas-situation",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "How can I contact the Xcel Energy Claims Department?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/How-can-I-contact-the-Xcel-Energy-Claims-Department",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "When should I provide notice of my move?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/When-should-I-provide-notice-of-my-move",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "When will my start, stop, or transfer request be processed?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/When-will-my-start-stop-or-transfer-request-be-processed",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Payment Arrangements, Colorado",
+      "url": "https://co.my.xcelenergy.com/s/billing-payment/energy-assistance/pay-arrangements",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Payment Arrangements, Minnesota",
+      "url": "https://mn.my.xcelenergy.com/s/billing-payment/energy-assistance/pay-arrangements",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Claims Services Policy and Process",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/claims-services",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Is there a time limit on filing a claim?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/Is-there-a-time-limit-on-filing-a-claim",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "What are my options if my claim with Xcel Energy is denied?",
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/What-are-my-options-if-my-claim-with-Xcel-Energy-is-denied",
+      "publisher": "Xcel Energy",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "slug": "marriott",
+  "name": "Marriott",
+  "shortName": "Marriott",
+  "industry": "travel",
+  "domain": "marriott.com",
+  "hq": "Bethesda, MD",
+  "seeds": [
+    "https://www.marriott.com/help/global-phone-reservation-numbers.mi",
+    "https://www.marriott.com/help/loyalty-customer-support.mi",
+    "https://help.marriott.com/s/article/customer-support-contact-details",
+    "https://help.marriott.com/s/article/reservations-phone-number"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Marriott has separate lines for reservations, customer care and Marriott Bonvoy accounts. An AI assistant answers chat in its Help Center at any hour, with live associates for some guests from 8 a.m. to 8 p.m. Central. Problems with a bill or a stay start with the hotel or an online form.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-care",
+      "label": "Customer Care",
+      "number": "+18005354028",
+      "display": "1-800-535-4028",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Help with a stay",
+        "General questions"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "reservations",
+      "label": "Reservations",
+      "number": "+18882362427",
+      "display": "1-888-236-2427",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "New bookings",
+        "Changes",
+        "Cancellations"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Marriott gives this line for making, changing or cancelling a reservation.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "bonvoy",
+      "label": "Marriott Bonvoy member support",
+      "number": "+18006277468",
+      "display": "1-800-627-7468",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Bonvoy accounts",
+        "Points and awards",
+        "Bookings made with points"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s5",
+        "s2"
+      ]
+    },
+    {
+      "id": "tdd",
+      "label": "Reservations for callers with hearing loss (TDD)",
+      "number": "+18002287014",
+      "display": "1-800-228-7014",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "TDD"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "homes-villas",
+      "label": "Homes & Villas by Marriott Bonvoy",
+      "number": "+18337642004",
+      "display": "1-833-764-2004",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Vacation home bookings"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "AI Virtual Assistant",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://help.marriott.com/s/",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/Chicago",
+      "spans": [
+        {
+          "days": [
+            "mon",
+            "tue",
+            "wed",
+            "thu",
+            "fri",
+            "sat",
+            "sun"
+          ],
+          "open": "08:00",
+          "close": "20:00"
+        }
+      ]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Marriott says eligible guests may be offered a live associate during a Virtual Assistant chat, after an identity check. The notice shown when a chat starts says the chat runs on AI only and gives the phone list for reaching a person.",
+    "shortcut": null,
+    "sources": [
+      "s6",
+      "s7",
+      "s8"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Contact Us form",
+      "value": null,
+      "url": "https://www.marriott.com/marriott/contact.mi",
+      "staffedByPeople": true,
+      "note": "Covers bill copies, concerns about a stay and website problems. Marriott asks members to sign in first so their details are filled in.",
+      "sources": [
+        "s9",
+        "s10",
+        "s11"
+      ]
+    },
+    {
+      "type": "messaging",
+      "label": "Chat with the hotel in the Marriott Bonvoy app",
+      "value": "Marriott Bonvoy app",
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Opens within the reservation from two days before check-in and goes to the hotel itself.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a reservation",
+      "path": "online",
+      "url": "https://www.marriott.com/reservation/lookupReservation.mi",
+      "note": "Most reservations can be cancelled on the website or in the app within the hotel's cancellation window. The rate and hotel set any penalty, and the deadline is in the confirmation email. Points come back if the booking is cancelled in time.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "In the confirmation email"
+        },
+        {
+          "label": "Fee",
+          "value": "Set by the rate and the hotel"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Bookings made through a third-party site or a group"
+        },
+        {
+          "label": "Web and app",
+          "value": "Trips > reservation > Cancel"
+        },
+        {
+          "label": "Points bookings",
+          "value": "Points returned if cancelled in time"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s9"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a reservation",
+      "path": "mixed",
+      "url": "https://www.marriott.com/reservation/lookupReservation.mi",
+      "note": "Dates, guests and room type can be changed on the website or in the app, and the rate may change. A guest name change or a change to a stay in progress needs the hotel or a reservation associate.",
+      "specs": [
+        {
+          "label": "Web and app",
+          "value": "Trips > reservation > Modify"
+        },
+        {
+          "label": "Phone only",
+          "value": "Guest name change or a stay in progress"
+        },
+        {
+          "label": "Cost",
+          "value": "Daily rate may change"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s9"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Fix a billing error",
+      "path": "mixed",
+      "url": "https://help.marriott.com/s/article/billing-issue-help",
+      "note": "Before checkout, the front desk can correct errors. After checkout, guests call the hotel's accounting department or use the Contact Us form, with a response in up to 5 business days. A refund may take 7 to 14 days to appear on a statement.",
+      "specs": [
+        {
+          "label": "Start point: before checkout",
+          "value": "Hotel front desk"
+        },
+        {
+          "label": "Start point: after checkout",
+          "value": "Hotel accounting department or Contact Us form"
+        },
+        {
+          "label": "Form topic",
+          "value": "Concerns About a Stay > Billing Accuracy"
+        },
+        {
+          "label": "Response time",
+          "value": "Up to 5 business days"
+        },
+        {
+          "label": "Refund time",
+          "value": "7 to 14 days to appear on a statement"
+        }
+      ],
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Complain about a stay",
+      "path": "online",
+      "url": "https://www.marriott.com/marriott/contact.mi",
+      "note": "The Contact Us form has a topic for compliments and concerns about a stay, covering rooms, staff and lost items. For Homes & Villas stays, Marriott asks guests to contact the local property manager first.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Contact Us form"
+        },
+        {
+          "label": "Form topic",
+          "value": "Compliment/Concerns About a Stay"
+        },
+        {
+          "label": "Condition: Homes & Villas",
+          "value": "Local property manager first"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-535-4028 (24/7)"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s11",
+        "s3"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "An AI Virtual Assistant answers first in Marriott's Help Center chat, and some guests can be connected with a live associate during set hours. Marriott says some requests still need a phone call for security reasons.",
+    "statements": [
+      {
+        "date": "2026-05-06",
+        "text": "CEO Tony Capuano said Marriott was rolling out AI-powered desktop assistance at its customer engagement centers and using AI for messages to guests before arrival.",
+        "sources": [
+          "s13"
+        ]
+      },
+      {
+        "date": "2026-12-01",
+        "text": "Marriott's help article on chat said its Virtual Assistant is available 24/7 for tasks such as login help and reservation questions, and that eligible guests may be connected with a live associate from 8 a.m. to 8 p.m. Central.",
+        "sources": [
+          "s6"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Lodging 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Marriott Reservation Telephone Numbers",
+      "url": "https://www.marriott.com/help/global-phone-reservation-numbers.mi",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "How Do I Contact Marriott Reservations by Phone? (Oct 22, 2026)",
+      "url": "https://help.marriott.com/s/article/reservations-phone-number",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "How Do I Contact Marriott Customer Support? (Oct 22, 2026)",
+      "url": "https://help.marriott.com/s/article/customer-support-contact-details",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Marriott Bonvoy Customer Service",
+      "url": "https://www.marriott.com/help/loyalty-customer-support.mi",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "What Is the Phone Number for Marriott Bonvoy? (Oct 22, 2026)",
+      "url": "https://help.marriott.com/s/article/marriott-bonvoy-phone-number",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "How Do I Use Marriott Chat Support? (Dec 1, 2026)",
+      "url": "https://help.marriott.com/s/article/live-chat-support-available",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Marriott Bonvoy Customer Service and Online Help",
+      "url": "https://help.marriott.com/s/",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Contact Support",
+      "url": "https://help.marriott.com/s/more-help",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Contact Us",
+      "url": "https://www.marriott.com/marriott/contact.mi",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "What Do I Do if I Have a Billing Issue? (Dec 8, 2026)",
+      "url": "https://help.marriott.com/s/article/billing-issue-help",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "How Do I Email Marriott?",
+      "url": "https://help.marriott.com/s/article/how-to-email-marriott",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "How Can I Change or Cancel My Marriott Reservation? (Oct 22, 2026)",
+      "url": "https://help.marriott.com/s/article/change-cancel-marriott-reservation",
+      "publisher": "Marriott International",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Marriott (MAR) Q1 2026 Earnings Transcript",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/05/06/marriott-mar-q1-2026-earnings-transcript/",
+      "publisher": "The Motley Fool",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

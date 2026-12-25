@@ -92,7 +92,7 @@ const peers: Bar[] = cfpb
 ---
 <Base
   title={`${f.shortName} customer service | Onhold`}
-  description={`${f.name} customer service. ${primary ? `Phone ${primary.display}. ` : ''}Hours. Routes to human. Refund and cancellation methods. Availability Score ${c.reach.score} / 100.`}
+  description={`${f.name} customer service. ${primary ? `Phone ${primary.display}${primary.area ? ` (${primary.area})` : ''}. ` : ''}Hours. Routes to human. Refund and cancellation methods. Availability Score ${c.reach.score} / 100.`}
   landing="measures"
 >
   <div class="wrap">
@@ -146,7 +146,10 @@ const peers: Bar[] = cfpb
             <dl class="spec">
               <div><dt>Number</dt><dd>{primary
                 ? <span class="number"><a class="num" href={`tel:${primary.number}`}>{primary.display}</a> <button class="btn btn--quiet btn--small" type="button" data-copy={primary.display} aria-label="Copy number"><Icon name="copy" /> <span data-copy-label>Copy</span></button></span>
-                : <>{f.coverageNote ? 'Not confirmed' : 'None published'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
+                : f.phones.length > 0
+                  ? <>Main number not confirmed <a class="nowrap" href="#lines">Other numbers</a></>
+                  : <>{f.coverageNote ? 'Not confirmed' : 'None published'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
+              {primary?.area && <div><dt>Area</dt><dd>{primary.area} <a href="#lines">Other areas</a></dd></div>}
               <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={phoneDoor} label={DOOR[phoneDoor]} text small /></dd></div>
               <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
@@ -265,6 +268,7 @@ const peers: Bar[] = cfpb
               <div class="pair">
                 <dl class="spec">
                   <div><dt>Period</dt><dd>{formatDate(cfpb.windowStart)} – {formatDate(cfpb.windowEnd)}</dd></div>
+                  {f.industry === 'insurance' && <div><dt>Products covered</dt><dd>Banking and credit, not insurance</dd></div>}
                   <div><dt>Complaints</dt><dd>{cfpb.complaints.toLocaleString('en-US')}</dd></div>
                   <div><dt>Closed with relief</dt><dd>{pct(cfpb.reliefRate, 1)}</dd></div>
                   <div><dt>Closed with money</dt><dd>{pct(cfpb.monetaryReliefRate, 1)}</dd></div>

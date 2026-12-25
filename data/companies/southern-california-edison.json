@@ -1,0 +1,509 @@
+{
+  "slug": "southern-california-edison",
+  "name": "Southern California Edison (SCE)",
+  "shortName": "SCE",
+  "industry": "utilities",
+  "domain": "sce.com",
+  "hq": "Rosemead, CA",
+  "seeds": [
+    "https://www.sce.com/customer-service-center/help-center/my-account/other/contact-sce",
+    "https://www.sce.com/outages-safety/report-outage-safety-issue",
+    "https://www.sce.com/customer-service-center/help-center/request-support/claims",
+    "https://www.sce.com/outages-safety/safety-resources-support/emergency-support-center"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "SCE supplies electricity in central, coastal and Southern California, outside the City of Los Angeles and some other cities. Support is by phone six days a week, with a separate 24-hour line for outages and safety hazards. The AskSCE chatbot answers questions online at any hour. For a downed power line, SCE says to call 911 first.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service",
+      "number": "+18006554555",
+      "display": "1-800-655-4555",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Payment arrangements",
+        "Start or stop service",
+        "Trees near power lines"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "outage-safety",
+      "label": "Outage or electrical hazard (downed line: call 911 first)",
+      "number": "+18006111911",
+      "display": "1-800-611-1911",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Power outages",
+        "Objects caught in power lines",
+        "Safety hazards"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4",
+        "s3",
+        "s1"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Claims help",
+      "number": "+18002513311",
+      "display": "1-800-251-3311",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Damage claims",
+        "Food loss claims"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "id": "disaster-support",
+      "label": "Disaster support",
+      "number": "+18002507339",
+      "display": "1-800-250-7339",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Customers affected by a disaster",
+        "Payment arrangements after a disaster"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Los_Angeles",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "AskSCE",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://ask.sce.com/",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": false,
+    "vendor": null,
+    "note": "SCE says the AskSCE chatbot is available 24/7. It introduces itself as a question-and-answer bot, and SCE's pages do not say whether an agent can join.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "accessibility",
+      "label": "TTY line",
+      "value": "1-800-352-8580",
+      "url": "https://www.sce.com/customer-service-center/help-center/my-account/other/contact-sce",
+      "staffedByPeople": null,
+      "note": "Same hours as customer service: Monday to Friday 7 a.m. to 7 p.m. and Saturday 8 a.m. to 5 p.m., except holidays.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "MySCE mobile app",
+      "value": null,
+      "url": null,
+      "staffedByPeople": null,
+      "note": "Shows the account and bills. Contact details by topic are under Settings, Resources, Contact SCE.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X",
+      "value": "@SCE",
+      "url": "https://twitter.com/SCE",
+      "staffedByPeople": null,
+      "note": "SCE describes its social accounts as a source of updates, tips and alerts.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Residential customer mail",
+      "value": "Southern California Edison, P.O. Box 600, Rosemead, CA 91771-0001",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://www.sce.com/customer-service-center/help-center/stop-start-move-service",
+      "note": "Requests go through SCE's online Move Center, with a start or stop date up to 30 days ahead and no past start dates. A driver's license or ID and a Social Security number are needed. If SCE asks for proof of identity, two documents are due within 5 business days and review takes 1 to 2 business days.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "SCE Move Center"
+        },
+        {
+          "label": "Window: start or stop date",
+          "value": "Up to 30 days ahead"
+        },
+        {
+          "label": "Condition: details needed",
+          "value": "Driver license or ID and Social Security number"
+        },
+        {
+          "label": "Deadline: identity documents if asked",
+          "value": "5 business days"
+        },
+        {
+          "label": "Response time: document review",
+          "value": "1 to 2 business days"
+        }
+      ],
+      "sources": [
+        "s8",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a bill or ask for a payment arrangement",
+      "path": "mixed",
+      "url": "https://www.sce.com/customer-service-center/help-center/billing-payments/paying-your-bill/how-do-payment-arrangements-work",
+      "note": "A billing dispute that SCE does not resolve can go to the California Public Utilities Commission (CPUC). Overdue balances can be paid later in full or in monthly installments, with no down payment on a first arrangement. A late charge still applies. Accounts already disconnected, due for disconnection that day, or on the Arrearage Management or Budget Billing plans are excluded.",
+      "specs": [
+        {
+          "label": "Start point: bill dispute",
+          "value": "Customer service at 1-800-655-4555"
+        },
+        {
+          "label": "Escalation: bill dispute",
+          "value": "CPUC at 1-800-649-7570"
+        },
+        {
+          "label": "Web: payment arrangement",
+          "value": "My Account"
+        },
+        {
+          "label": "Eligible: 24-month plan",
+          "value": "Residential balance more than 60 days past due"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Disconnected account or AMP or Budget Billing Plan"
+        },
+        {
+          "label": "Fee",
+          "value": "Late charge still applies"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s12",
+        "s5"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for damage or spoiled food",
+      "path": "online",
+      "url": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
+      "note": "Claims can be filed entirely online, or by email, fax or mail with a form. SCE aims to decide most within 30 days. The legal limit is 3 years for property damage and 2 years for bodily injury. SCE generally does not pay for losses from causes outside its control. Eaton Fire claims use a separate program. SCE also credits $30 if power is not restored within 24 hours, with exceptions such as storms.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Online claim form"
+        },
+        {
+          "label": "Email",
+          "value": "claims@sce.com"
+        },
+        {
+          "label": "Deadline: property damage",
+          "value": "3 years"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Losses from weather or events outside SCE control"
+        },
+        {
+          "label": "Exclusion: Eaton Fire",
+          "value": "Separate compensation program"
+        },
+        {
+          "label": "Response time",
+          "value": "30 days (goal for most claims)"
+        },
+        {
+          "label": "Credit: outage over 24 hours",
+          "value": "$30 (exceptions apply)"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s13"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Complain to the state regulator",
+      "path": "online",
+      "url": "https://www.cpuc.ca.gov/consumer-support/file-a-complaint/utility-complaint",
+      "note": "The California Public Utilities Commission's Consumer Affairs Branch takes complaints about SCE. It asks customers to try the utility first and says its online form is the fastest route. A formal complaint is the next step if the informal one does not help.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Contact SCE first"
+        },
+        {
+          "label": "Web",
+          "value": "CPUC online complaint form"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-649-7570 (CPUC)"
+        },
+        {
+          "label": "Escalation",
+          "value": "Formal complaint to the CPUC"
+        }
+      ],
+      "sources": [
+        "s14",
+        "s5"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "AskSCE, a chatbot, answers common questions on the web at any hour. SCE's pages do not describe what answers its phone lines first.",
+    "statements": [
+      {
+        "date": "2025-10-07",
+        "text": "An SCE analytics manager said his team, which works on customer service, billing and marketing, spent about a year and a half organizing company knowledge and customer data before building an AI agent.",
+        "sources": [
+          "s15"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities: West 2026",
+      "value": 69,
+      "scale": 100,
+      "industryAverage": 71,
+      "year": 2026,
+      "sources": [
+        "s16"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "How to Contact SCE",
+      "url": "https://www.sce.com/customer-service-center/help-center/my-account/other/contact-sce",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "About SCE",
+      "url": "https://www.sce.com/about-sce",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Electricity Safety Tips",
+      "url": "https://www.sce.com/outages-safety/stay-safe/electrical-safety",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Report Power Outage or Safety Issue",
+      "url": "https://www.sce.com/outages-safety/report-outage-safety-issue",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Submit Claim",
+      "url": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Emergency Support Center",
+      "url": "https://www.sce.com/outages-safety/safety-resources-support/emergency-support-center",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Ask SCE Chatbot",
+      "url": "https://ask.sce.com/",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Request & View Start/Stop Service Date",
+      "url": "https://www.sce.com/customer-service-center/help-center/stop-start-move-service/faq/request-specific-date-to-start-stop-service",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Submit Verification to Start Service",
+      "url": "https://www.sce.com/customer-service-center/help-center/stop-start-move-service/faq/submit-verification-documents-for-start-of-service",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Start Service For Your Home",
+      "url": "https://www.sce.com/oto/residential-move-center/start-service",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "How Do Payment Arrangements Work?",
+      "url": "https://www.sce.com/customer-service-center/help-center/billing-payments/paying-your-bill/how-do-payment-arrangements-work",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "24-Month Payment Plan Eligibility",
+      "url": "https://www.sce.com/customer-service-center/help-center/billing-payments/paying-your-bill/24-month-payment-arrangement",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Our Service Guarantee",
+      "url": "https://www.sce.com/outages-safety/outage-center/our-service-guarantee",
+      "publisher": "Southern California Edison",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Utility Complaint",
+      "url": "https://www.cpuc.ca.gov/consumer-support/file-a-complaint/utility-complaint",
+      "publisher": "California Public Utilities Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "Smarter service, stronger systems: Inside the rise of agentic AI at SoCal Edison and GreenShield",
+      "url": "https://siliconangle.com/2025/10/07/agentic-ai-socal-edison-greenshield-customer-engagement-uipathfusion/",
+      "publisher": "SiliconANGLE",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s16": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

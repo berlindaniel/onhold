@@ -1,0 +1,234 @@
+{
+  "slug": "amtrak",
+  "name": "Amtrak",
+  "shortName": "Amtrak",
+  "industry": "travel",
+  "domain": "amtrak.com",
+  "hq": "Washington, DC",
+  "seeds": [
+    "https://www.amtrak.com/contact-us/helpful-links-and-phone-numbers",
+    "https://www.amtrak.com/contact-us/chat",
+    "https://www.amtrak.com/planning-booking/policies/amtrak-customer-service-commitments"
+  ],
+  "datasets": { "cfpbCompany": null, "dotCarrier": null },
+  "summary": "One number, 1-800-USA-RAIL, covers reservations and customer service, with a call back option at busy times. Live agents answer web chat from 7 AM to 11 PM Eastern, the assistant Julie answers at other hours, and representatives also take texts. Most tickets can be changed or cancelled online.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Reservations and customer service",
+      "number": "+18008727245",
+      "display": "800-872-7245",
+      "vanity": "1-800-USA-RAIL",
+      "primary": true,
+      "handles": ["Reservations", "Changes", "Refunds", "Baggage claims", "Accessibility"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "menu",
+      "frontDoorNote": "Amtrak describes its virtual assistant Julie as the voice callers hear on this line. For a baggage claim it says to ask for Customer Relations.",
+      "callback": true,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1", "s2", "s3", "s4"]
+    },
+    {
+      "id": "guest-rewards",
+      "label": "Amtrak Guest Rewards",
+      "number": "+18003075000",
+      "display": "800-307-5000",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Guest Rewards accounts"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1"]
+    },
+    {
+      "id": "police",
+      "label": "Amtrak Police (emergencies)",
+      "number": "+18003310008",
+      "display": "800-331-0008",
+      "vanity": null,
+      "primary": false,
+      "handles": ["Emergencies", "Crime", "Suspicious activity"],
+      "hours": { "kind": "unknown" },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Amtrak also takes these reports by text to APD11 (27311) and says to call 911 in an emergency.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": ["s1", "s5"]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Julie",
+    "surfaces": ["web"],
+    "url": "https://www.amtrak.com/contact-us/chat",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "weekly",
+      "tz": "America/New_York",
+      "spans": [{ "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], "open": "07:00", "close": "23:00" }]
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The chat window says it uses both live agents and an automated chatbot. Outside live chat hours Amtrak points visitors to Julie.",
+    "shortcut": null,
+    "sources": ["s6", "s7", "s2"]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Text a customer service representative",
+      "value": "Text 268725 (AMTRAK)",
+      "url": "https://www.amtrak.com/planning-booking/policies/amtrak-customer-service-commitments",
+      "staffedByPeople": true,
+      "note": "Handles trip changes, cancellations and questions. Amtrak also lists texts to 1-800-872-7245 between 7 AM and 11 PM Eastern.",
+      "sources": ["s8", "s1"]
+    },
+    {
+      "type": "email",
+      "label": "Email form",
+      "value": null,
+      "url": "https://www.amtrak.com/contact-us/email",
+      "staffedByPeople": true,
+      "note": "Amtrak says a customer care representative replies within 7 to 10 days. Tickets cannot be changed or cancelled this way.",
+      "sources": ["s5"]
+    },
+    {
+      "type": "mail",
+      "label": "Baggage claims",
+      "value": "Office of Customer Relations, Attn: Baggage Claims, 1 Massachusetts Ave NW, Washington, DC 20001",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s4"]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay service",
+      "value": "Dial 711",
+      "url": "https://www.amtrak.com/contact-us/helpful-links-and-phone-numbers",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": ["s1"]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a trip",
+      "path": "mixed",
+      "url": "https://www.amtrak.com/planning-booking/changes-refunds/canceling-a-reservation-and-getting-a-refund",
+      "note": "Cancel under My Trip on Amtrak.com or in the app before departure. Reserved tickets get a full refund if cancelled within 24 hours of purchase, unreserved within 1 hour. A trip that was changed after booking may not cancel online. Tickets not cancelled before departure lose their value.",
+      "specs": [
+        { "label": "Deadline", "value": "Before departure" },
+        { "label": "Full refund window: reserved ticket", "value": "24 hours from purchase" },
+        { "label": "Full refund window: unreserved ticket", "value": "1 hour from purchase" },
+        { "label": "Exclusion", "value": "Trips changed after booking may not cancel online" },
+        { "label": "Web", "value": "My Trip > Cancel Trip" },
+        { "label": "Phone", "value": "800-872-7245" },
+        { "label": "Text", "value": "268725 (AMTRAK)" }
+      ],
+      "sources": ["s9", "s10", "s8"]
+    },
+    {
+      "task": "refund",
+      "label": "Get a ticket refund",
+      "path": "mixed",
+      "url": "https://www.amtrak.com/planning-booking/changes-refunds/refund-and-cancellation-policy",
+      "note": "Before departure, Flex fares are refunded in full, Value fares minus 30% and Sale fares minus 50%. Private rooms lose 25% from 120 days before departure, and within 14 days the rest comes back as an eVoucher. Fees are waived for illness with a doctor's note. Card refunds arrive within 14 days.",
+      "specs": [
+        { "label": "Deadline", "value": "Cancel before departure" },
+        { "label": "Fee: Flex fare", "value": "None" },
+        { "label": "Fee: Value fare", "value": "30% of the fare" },
+        { "label": "Fee: Sale fare", "value": "50% of the fare" },
+        { "label": "Fee: private room under 121 days", "value": "25% of the fare" },
+        { "label": "Condition: illness waiver", "value": "Doctor's note" },
+        { "label": "Web", "value": "Amtrak.com or the Amtrak app" },
+        { "label": "Refund time: credit card", "value": "14 days" }
+      ],
+      "sources": ["s10", "s8"]
+    },
+    {
+      "task": "change",
+      "label": "Change a trip",
+      "path": "mixed",
+      "url": "https://www.amtrak.com/planning-booking/changes-refunds/changing-a-reservation",
+      "note": "Amtrak charges no change fee, but a fare difference may apply. Flex fares can be changed; Value fares cannot. Changes are made on Amtrak.com or in the app with the reservation number, or with an agent.",
+      "specs": [
+        { "label": "Fee", "value": "None (fare difference may apply)" },
+        { "label": "Not eligible", "value": "Value fares" },
+        { "label": "Deadline", "value": "Before departure" },
+        { "label": "Web", "value": "Modify Trip on Amtrak.com" },
+        { "label": "App", "value": "Trip Tools > Modify Reservation" },
+        { "label": "Phone", "value": "800-872-7245" }
+      ],
+      "sources": ["s11", "s10", "s12"]
+    },
+    {
+      "task": "claim",
+      "label": "Report a lost item or a bag claim",
+      "path": "mixed",
+      "url": "https://www.amtrak.com/onboard/baggage-policy/reporting-lost-items",
+      "note": "Items left on a train or in a station are reported online and tracked with a Lost Item ID. Damaged bags must be reported before leaving the station, and claims for lost checked bags sent to Customer Relations within 30 days. Liability for checked bags is limited to $500 per passenger, and Amtrak accepts none for carry-on bags.",
+      "specs": [
+        { "label": "Deadline: damaged bag", "value": "Before leaving the station" },
+        { "label": "Deadline: lost checked bag", "value": "30 days from the incident" },
+        { "label": "Exclusion", "value": "No liability for carry-on bags" },
+        { "label": "Liability limit: checked bags", "value": "$500 per passenger" },
+        { "label": "Web: lost item", "value": "Lost item report" },
+        { "label": "Phone: baggage claim", "value": "800-872-7245 and ask for Customer Relations" },
+        { "label": "Response: lost item", "value": "Email updates for up to 30 days" }
+      ],
+      "sources": ["s13", "s4"]
+    },
+    {
+      "task": "complaint",
+      "label": "Make a complaint",
+      "path": "online",
+      "url": "https://www.amtrak.com/contact-us/email",
+      "note": "Choose Travel Experience Feedback on the email form. Amtrak says a customer care representative replies within 7 to 10 days. Phone, text and web chat also take concerns.",
+      "specs": [
+        { "label": "Web", "value": "Email form > Travel Experience Feedback" },
+        { "label": "Phone", "value": "800-872-7245" },
+        { "label": "Text", "value": "268725 (AMTRAK)" },
+        { "label": "Response time", "value": "7–10 days" }
+      ],
+      "sources": ["s5", "s8"]
+    }
+  ],
+  "automation": {
+    "summary": "Julie, Amtrak's virtual assistant, is the voice on its main phone line and answers typed questions on its website. The website chat also connects to live agents from 7 AM to 11 PM Eastern.",
+    "statements": [
+      {
+        "date": "2021-01-19",
+        "text": "An Amtrak manager told Verint, which developed the website assistant, that Julie answers about 10,000 customer queries a day and that unnecessary escalation calls to agents fell by 20%.",
+        "sources": ["s14"]
+      }
+    ]
+  },
+  "benchmarks": [],
+  "sources": {
+    "s1": { "title": "Helpful Phone Numbers and Links", "url": "https://www.amtrak.com/contact-us/helpful-links-and-phone-numbers", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s2": { "title": "Meet Julie: Your Virtual Assistant", "url": "https://www.amtrak.com/about-julie-amtrak-virtual-travel-assistant", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s3": { "title": "Customer Experience Enhancements", "url": "https://www.amtrak.com/about-amtrak/service-enhancements-highlights.html", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s4": { "title": "Limitation of Liability for Baggage", "url": "https://www.amtrak.com/onboard/baggage-policy/lost-items-limited-liability-for-baggage", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s5": { "title": "E-mail Us", "url": "https://www.amtrak.com/contact-us/email", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s6": { "title": "Chat with a Live Agent", "url": "https://www.amtrak.com/contact-us/chat", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s7": { "title": "Contact Us", "url": "https://www.amtrak.com/contact-us", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s8": { "title": "Amtrak Customer Service Commitments", "url": "https://www.amtrak.com/planning-booking/policies/amtrak-customer-service-commitments", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s9": { "title": "How to Cancel Your Reservation", "url": "https://www.amtrak.com/planning-booking/changes-refunds/canceling-a-reservation-and-getting-a-refund", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s10": { "title": "Refunds and Cancellations", "url": "https://www.amtrak.com/planning-booking/changes-refunds/refund-and-cancellation-policy", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s11": { "title": "How to Change Your Reservation", "url": "https://www.amtrak.com/planning-booking/changes-refunds/changing-a-reservation", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s12": { "title": "Top 10 Frequently Asked Questions", "url": "https://www.amtrak.com/contact-us/top-10-faq-questions", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s13": { "title": "Reporting Lost Items", "url": "https://www.amtrak.com/onboard/baggage-policy/reporting-lost-items", "publisher": "Amtrak", "kind": "company", "checkedAt": "2026-12-24" },
+    "s14": { "title": "All Aboard: A Q&A with Allen Sebrell, Amtrak", "url": "https://www.verint.com/blog/all-aboard-q-a-with-allen-sebrell-amtrak/", "publisher": "Verint", "kind": "press", "checkedAt": "2026-12-24" }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "slug": "lyft",
+  "runAt": "2026-12-24T22:49:51.027Z",
+  "pages": [
+    {
+      "url": "https://help.lyft.com/hc/en-us",
+      "finalUrl": "https://help.lyft.com/hc/en-us",
+      "fetchedAt": "2026-12-24T22:49:46.094Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Lyft Help",
+      "contentHash": "17dedf2a4ac23c0b",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "close_account",
+          "label": "Delete my account",
+          "url": "https://help.lyft.com/hc/en-us/articles/115012925847-Delete-my-account"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.lyft.com/hc/en-us/all/articles/5533816871-service-animal-policy-riders",
+      "finalUrl": "https://help.lyft.com/hc/en-us/all/articles/5533816871-service-animal-policy-riders",
+      "fetchedAt": "2026-12-24T22:49:47.608Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Service animal policy for US riders - Lyft Help",
+      "contentHash": "76640476e3323b36",
+      "phones": [
+        {
+          "number": "+18445541297",
+          "display": "844-554-1297",
+          "via": "text",
+          "context": "aking a ride with a service animal using: Our Service Animal Hotline: 1-844-554-1297 The ‘Contact us’ button at the end of the article The Lyft app Note:"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
+      "finalUrl": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
+      "fetchedAt": "2026-12-24T22:49:49.235Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Cancel and no-show policy for riders - Lyft Help",
+      "contentHash": "850869b31077097d",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "Cancel and no-show policy for riders",
+          "url": "https://help.lyft.com/hc/en-us/articles/115012922687-Cancel-and-no-show-policy-for-riders"
+        },
+        {
+          "task": "dispute",
+          "label": "Dispute ride fare or charges",
+          "url": "https://account.lyft.com/auth?locale_language=en-us&next=https%3A%2F%2Fhelp.lyft.com%2Fhc%2Fen-us%2Friderautomations%3Fride_selector%3Dtrue"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

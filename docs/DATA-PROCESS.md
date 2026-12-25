@@ -65,7 +65,7 @@ A company is listed when all of these hold:
 
 1. It sells to US consumers and is still open to customers.
 2. It is named in the latest [ACSI](https://theacsi.com/) study for its industry, or it is a large national brand chosen by hand
-   (Allegiant, American Express, Discover, Synchrony, PayPal, Cash App, Venmo, Microsoft and DoorDash).
+   (Allegiant, American Express, Discover, Synchrony, PayPal, Cash App, Venmo, Microsoft, DoorDash and Amtrak).
 3. It has its own support. A brand whose customers call the parent company's number gets no page of its own.
 
 Industries are seeded in this order: airlines, telecom, banking and retail and tech first, then insurance, utilities and other
@@ -77,9 +77,14 @@ Left out on purpose: Spirit Airlines stopped flying on 2026-05-02. Sun Country b
 support; it is a candidate. Netflix is researched but waits for a person to confirm its phone number: its main site does not
 allow automated readers, and without the number its Availability Score would read 0.
 
+A utility is listed under the name on the customer's bill, so Exelon's Chicago company is ComEd and Southern Company's Atlanta one is
+Georgia Power. A utility that uses different phone numbers by state gets one phone line per state and purpose, with the state in the
+label. The site prints a line's label and never its `frontDoorNote`, so an outage or gas leak number must be a line of its own.
+
 When a company closes, merges its support into another or changes its name, edit or remove its file in a pull request that cites
-the announcement. Cox (bought by Charter in August 2026) and Discover (moving to Capital One through early 2027) are the
-ones to watch.
+the announcement. The ones to watch: Cox (bought by Charter in August 2026), Discover (moving to Capital One through early 2027),
+Duke Energy (plans to combine its Carolinas and Progress utilities on 2027-01-01, so their phone numbers may change) and Dominion
+Energy (sale to NextEra expected to close in the second half of 2027).
 
 ## Adding a company
 

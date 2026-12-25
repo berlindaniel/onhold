@@ -1,0 +1,403 @@
+{
+  "slug": "hilton",
+  "name": "Hilton",
+  "shortName": "Hilton",
+  "industry": "travel",
+  "domain": "hilton.com",
+  "hq": "McLean, VA",
+  "seeds": [
+    "https://www.hilton.com/en/help-center/",
+    "https://www.hilton.com/en/hilton-honors/support-faq/",
+    "https://www.hilton.com/en/hilton-honors/terms/",
+    "https://www.hilton.com/en/book/reservation/find/"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Hilton's Help Center lists one main phone number for reservations and Hilton Honors, a chat open 24/7 and a way to request a call. It does not print hours for the phone line. Most bookings can be changed or cancelled online, and refunds and billing errors start with the hotel.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-care",
+      "label": "Reservations and Customer Care",
+      "number": "+18004466677",
+      "display": "1-800-446-6677",
+      "vanity": "1-800-4HONORS",
+      "primary": true,
+      "handles": [
+        "Changes that cannot be made online",
+        "Hilton Honors accounts",
+        "Points bookings"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": true,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "reservations",
+      "label": "Reservations",
+      "number": "+18004458667",
+      "display": "1-800-445-8667",
+      "vanity": "1-800-HILTONS",
+      "primary": false,
+      "handles": [
+        "New bookings",
+        "Bookings affected by travel disruption"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3",
+        "s5"
+      ]
+    },
+    {
+      "id": "find-reservation",
+      "label": "Help finding a reservation",
+      "number": "+18006991829",
+      "display": "1-800-699-1829",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Lost confirmation number"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "id": "account-inquiry",
+      "label": "Automated Hilton Honors account line",
+      "number": "+18005488690",
+      "display": "1-800-548-8690",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Hilton Honors account information"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "menu",
+      "frontDoorNote": "Hilton lists this number as its automated account inquiry line.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s3"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.hilton.com/en/help-center/",
+    "frontDoor": "unknown",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Hilton describes its chat as 24/7 support and says guests can connect with a Team Member by selecting Chat Now. It does not say whether an automated assistant answers first or give separate hours for Team Members.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s4",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "callback",
+      "label": "Request a Call in the Help Center",
+      "value": null,
+      "url": "https://www.hilton.com/en/help-center/reservations/how-to-change-your-reservation/",
+      "staffedByPeople": true,
+      "note": "Hilton's help articles offer a Request a Call icon next to chat for connecting with a Team Member.",
+      "sources": [
+        "s4",
+        "s5"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Billing Issue form",
+      "value": null,
+      "url": "https://www.hilton.com/en/help-center/reservations/report-a-billing-issue/",
+      "staffedByPeople": null,
+      "note": "For billing errors the hotel has not resolved.",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Stay Feedback form",
+      "value": null,
+      "url": "https://www.hilton.com/en/help-center/reservations/stay-feedback/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Be My Eyes video call",
+      "value": "Be My Eyes app",
+      "url": "https://www.hilton.com/en/help-center/hotel-information/what-is-the-be-my-eyes-program/",
+      "staffedByPeople": true,
+      "note": "Connects guests who are blind or have low vision with a Hilton representative by video, 7 a.m. to 11 p.m. Central, seven days a week.",
+      "sources": [
+        "s9"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a reservation",
+      "path": "online",
+      "url": "https://www.hilton.com/en/book/reservation/find/",
+      "note": "Bookings can be cancelled online, in the app, through the hotel or with Customer Support. It is free within the hotel's cancellation policy, and a late cancellation fee that varies by hotel may apply after that.",
+      "specs": [
+        {
+          "label": "Deadline",
+          "value": "Set by the hotel's cancellation policy"
+        },
+        {
+          "label": "Fee: in time",
+          "value": "None"
+        },
+        {
+          "label": "Fee: late",
+          "value": "Varies by hotel"
+        },
+        {
+          "label": "Web and app",
+          "value": "Your stay > Cancel reservation"
+        },
+        {
+          "label": "Without an account",
+          "value": "Modify link in the confirmation email"
+        }
+      ],
+      "sources": [
+        "s5",
+        "s6"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a reservation",
+      "path": "online",
+      "url": "https://www.hilton.com/en/book/reservation/find/",
+      "note": "Bookings made directly with Hilton can be changed on the website or in the app, by chat or by requesting a call. New dates may change the rate. Hilton cannot adjust bookings made through third parties.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Bookings made directly with Hilton"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Third-party bookings (contact the seller)"
+        },
+        {
+          "label": "Web and app",
+          "value": "Your stay > Change reservation"
+        },
+        {
+          "label": "Cost",
+          "value": "New dates may change the rate"
+        },
+        {
+          "label": "If stuck",
+          "value": "Chat Now or Request a Call"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Get a refund or fix a billing error",
+      "path": "mixed",
+      "url": "https://www.hilton.com/en/help-center/reservations/report-a-billing-issue/",
+      "note": "The hotel that collected the payment processes refunds, which can take up to 30 days. For a billing error, Hilton asks guests to contact the hotel first and then use its Billing Issue form.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "The hotel that took the payment"
+        },
+        {
+          "label": "Web",
+          "value": "Billing Issue form"
+        },
+        {
+          "label": "Refund time",
+          "value": "Up to 30 days"
+        },
+        {
+          "label": "If stuck",
+          "value": "Chat Now or Request a Call"
+        }
+      ],
+      "sources": [
+        "s7",
+        "s5"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Give feedback or complain about a stay",
+      "path": "online",
+      "url": "https://www.hilton.com/en/help-center/reservations/stay-feedback/",
+      "note": "Hilton asks guests to use its Stay Feedback form for comments on a recent stay. It does not state a response time.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Stay Feedback form"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Hilton's Help Center offers chat at any hour without saying whether an automated assistant answers first. A separate phone line gives Hilton Honors account information automatically.",
+    "statements": [
+      {
+        "date": "2026-10-27",
+        "text": "CEO Christopher Nassetta said Hilton was preparing its technology for agentic AI, which he expects to change how the company handles customer service.",
+        "sources": [
+          "s10"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Lodging 2026",
+      "value": 79,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s11"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Hilton Help Center",
+      "url": "https://www.hilton.com/en/help-center/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Hilton Honors FAQ",
+      "url": "https://www.hilton.com/en/hilton-honors/support-faq/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Hilton Honors Terms and Conditions",
+      "url": "https://www.hilton.com/en/hilton-honors/terms/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "How to change your reservation",
+      "url": "https://www.hilton.com/en/help-center/reservations/how-to-change-your-reservation/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "How to cancel your reservation",
+      "url": "https://www.hilton.com/en/help-center/reservations/how-to-cancel-your-reservation/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Find a stay",
+      "url": "https://www.hilton.com/en/book/reservation/find/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Report a Billing Issue",
+      "url": "https://www.hilton.com/en/help-center/reservations/report-a-billing-issue/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Stay feedback",
+      "url": "https://www.hilton.com/en/help-center/reservations/stay-feedback/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Be My Eyes Partnership",
+      "url": "https://www.hilton.com/en/help-center/hotel-information/what-is-the-be-my-eyes-program/",
+      "publisher": "Hilton",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Hilton expects agentic AI to simplify the hotel customer experience",
+      "url": "https://finance.yahoo.com/technology/ai/articles/hilton-expects-agentic-ai-simplify-190711281.html",
+      "publisher": "Yahoo Finance",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

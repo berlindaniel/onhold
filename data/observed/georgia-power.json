@@ -1,0 +1,226 @@
+{
+  "slug": "georgia-power",
+  "runAt": "2026-12-24T22:38:49.049Z",
+  "pages": [
+    {
+      "url": "https://www.georgiapower.com/about/safety/fraud-protection.html",
+      "finalUrl": "https://www.georgiapower.com/about/safety/fraud-protection.html",
+      "fetchedAt": "2026-12-24T22:38:41.679Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Fraud Protection & Awareness | Georgia Power",
+      "contentHash": "8448b7ff703ce12e",
+      "phones": [
+        {
+          "number": "+18886605890",
+          "display": "888-660-5890",
+          "via": "tel-link",
+          "context": "If you have any concerns about a possible scam or questions about your Georgia Power account, call us at 1-888-660-5890 Monday–Friday from 7 a.m. to 7 p.m."
+        }
+      ],
+      "hoursMentions": [
+        "If you have any concerns about a possible scam or questions about your Georgia Power account, call us at 1-888-660-5890 Monday–Friday from 7 a.m.",
+        "Representatives are available to assist you Monday–Friday from 7 am to 7 pm."
+      ],
+      "emails": [
+        "do-not-reply@georgiapower.com",
+        "g2georgiapps@southernco.com"
+      ],
+      "socials": [
+        "facebook.com/GeorgiaPower",
+        "instagram.com/ga_power",
+        "x.com/georgiapower"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.georgiapower.com/about/outages.html",
+      "finalUrl": "https://www.georgiapower.com/about/outages.html",
+      "fetchedAt": "2026-12-24T22:38:43.082Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report an Outage & Track Restoration | Georgia Power",
+      "contentHash": "4b75fa7a67770fa8",
+      "phones": [
+        {
+          "number": "+18888910938",
+          "display": "888-891-0938",
+          "via": "text",
+          "context": "r outage? Go Back NEVER go near downed power lines. Please call us at 1-888-891-0938 or call 911 to have the line barricaded until it can be repaired. War"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/GeorgiaPower",
+        "instagram.com/ga_power",
+        "x.com/georgiapower"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.georgiapower.com/about/outages/restoration.html",
+      "finalUrl": "https://www.georgiapower.com/about/outages/restoration.html",
+      "fetchedAt": "2026-12-24T22:38:44.555Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Power Restoration Process | Georgia Power",
+      "contentHash": "5aa16dbb928a42ed",
+      "phones": [
+        {
+          "number": "+18777493931",
+          "display": "877-749-3931",
+          "via": "text",
+          "context": "ers to notify the residents. When the repair is complete, please call 1-877-749-3931 so that the reconnection of your service can be scheduled. What does"
+        },
+        {
+          "number": "+18888910938",
+          "display": "888-891-0938",
+          "via": "text",
+          "context": "r outage? Go Back NEVER go near downed power lines. Please call us at 1-888-891-0938 or call 911 to have the line barricaded until it can be repaired. War"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/GeorgiaPower",
+        "instagram.com/ga_power",
+        "x.com/georgiapower"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.georgiapower.com/residential/billing-payment-options.html",
+      "finalUrl": "https://www.georgiapower.com/residential/billing-payment-options.html",
+      "fetchedAt": "2026-12-24T22:38:46.070Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Georgia Power Billing & Payment Options",
+      "contentHash": "65539b1267a5c70a",
+      "phones": [
+        {
+          "number": "+18886605890",
+          "display": "888-660-5890",
+          "via": "tel-link",
+          "context": "Using Checking/Savings Account Call 1‑888‑660‑5890"
+        },
+        {
+          "number": "+18006722402",
+          "display": "800-672-2402",
+          "via": "tel-link",
+          "context": "1‑800‑672‑2402"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/GeorgiaPower",
+        "instagram.com/ga_power",
+        "x.com/georgiapower"
+      ],
+      "textCodes": [
+        "99123"
+      ],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.georgiapower.com/residential/billing-payment-options/understanding-deposits.html",
+      "finalUrl": "https://www.georgiapower.com/residential/billing-payment-options/understanding-deposits.html",
+      "fetchedAt": "2026-12-24T22:38:47.572Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Understanding Deposits",
+      "contentHash": "6c5f7746781891f4",
+      "phones": [
+        {
+          "number": "+18886605890",
+          "display": "888-660-5890",
+          "via": "tel-link",
+          "context": "We're here to help. Contact our residential customer service specialists Monday–Friday from 7 am to 7 pm at 1-888-660-5890. You can also contact the business customer service center Monday–Friday from 7 am to 6 pm at 1-8"
+        },
+        {
+          "number": "+18886555888",
+          "display": "888-655-5888",
+          "via": "text",
+          "context": "e business customer service center Monday–Friday from 7 am to 6 pm at 1-888-655-5888. Contact Us Additional Resources: Manage Account Already a customer?"
+        }
+      ],
+      "hoursMentions": [
+        "Georgia Power's customer-service representatives are available to assist you 24 hours a day, seven days a week.",
+        "Contact our residential customer service specialists Monday–Friday from 7 am to 7 pm at 1-888-660-5890.",
+        "You can also contact the business customer service center Monday–Friday from 7 am to 6 pm at 1-888-655-5888."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/GeorgiaPower",
+        "instagram.com/ga_power",
+        "x.com/georgiapower"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

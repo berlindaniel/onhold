@@ -1,0 +1,466 @@
+{
+  "slug": "progressive",
+  "name": "Progressive",
+  "shortName": "Progressive",
+  "industry": "insurance",
+  "domain": "progressive.com",
+  "hq": "Mayfield Village, OH",
+  "seeds": [
+    "https://www.progressive.com/contact-us/",
+    "https://www.progressive.com/claims/roadside-assistance/",
+    "https://www.progressive.com/auto/faq/",
+    "https://www.progressive.com/claims/"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Progressive says it can be reached at any time by phone, chat, email or social media. Its general line (1-888-671-4405) takes claims, policy changes, billing and roadside requests 24/7, and the chat on its contact page opens with Flo, an AI assistant.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "general",
+      "label": "General customer service",
+      "number": "+18886714405",
+      "display": "1-888-671-4405",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Claims",
+        "Policy changes",
+        "Billing",
+        "Quotes",
+        "Roadside assistance"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "Progressive's contact page says \"Just tell us what you need\" and lists requests such as reporting an accident, changing a policy and checking a bill.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "claims-roadside",
+      "label": "Claims and roadside assistance",
+      "number": "+18007764737",
+      "display": "1-800-776-4737",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "File a claim",
+        "Roadside assistance",
+        "Policy questions"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "spanish",
+      "label": "Customer service in Spanish",
+      "number": "+18339514271",
+      "display": "1-833-951-4271",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Customer service in Spanish",
+        "Claims in Spanish"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "06:00",
+            "close": "24:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "The claims department on this line keeps shorter hours, 7 AM to 7:30 PM Central every day.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "fraud",
+      "label": "Report fraud or identity theft",
+      "number": "+18882880770",
+      "display": "1-888-288-0770",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Insurance fraud",
+        "Identity theft"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "07:00",
+            "close": "22:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Flo",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.progressive.com/contact-us/",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The contact page offers chat at any time and introduces Flo as an AI assistant. It does not say whether a representative can join that chat.",
+    "shortcut": null,
+    "sources": [
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Email form",
+      "value": null,
+      "url": "https://www.progressive.com/contact-us/",
+      "staffedByPeople": null,
+      "note": "Progressive gives an average response of 5 business days for claim questions and 2 business days for roadside questions.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "app",
+      "label": "Progressive mobile app",
+      "value": null,
+      "url": "https://www.progressive.com/mobile-app/",
+      "staffedByPeople": null,
+      "note": "Reports claims, sends photos, shows claim status and requests roadside help.",
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mail (corporate headquarters)",
+      "value": "The Progressive Corporation, 300 North Commons Blvd., Mayfield Village, Ohio 44143",
+      "url": "https://www.progressive.com/contact-us/",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay calls and accessibility services",
+      "value": "1-888-671-4405",
+      "url": "https://www.progressive.com/web-site-accessibility/",
+      "staffedByPeople": null,
+      "note": "711 and Video Relay Service callers use the general line. Messages for accessibility services can be left at 1-833-938-1702.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "claim",
+      "label": "File or track a claim",
+      "path": "online",
+      "url": "https://www.progressive.com/claims/",
+      "note": "Policyholders can file a claim after logging in, in the app or by phone at 1-800-776-4737. People without an account can file as a guest. Progressive says it resolves many property damage claims within 7 to 14 days.",
+      "specs": [
+        {
+          "label": "Web or app",
+          "value": "Log in or continue as a guest"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-776-4737 any time"
+        },
+        {
+          "label": "Track",
+          "value": "Online or in the app"
+        },
+        {
+          "label": "Resolution time",
+          "value": "7 to 14 days for many property damage claims"
+        }
+      ],
+      "sources": [
+        "s2",
+        "s4",
+        "s7",
+        "s8"
+      ]
+    },
+    {
+      "task": "cancel",
+      "label": "Cancel a policy",
+      "path": "contact",
+      "url": "https://www.progressive.com/auto/faq/",
+      "note": "Progressive says a policy can be cancelled at any time by contacting it, and a representative will help. Money paid in advance is refunded. Its glossary for agent-sold policies says a cancel fee may apply midterm and varies by state.",
+      "specs": [
+        {
+          "label": "Check first",
+          "value": "New policy in effect before cancelling"
+        },
+        {
+          "label": "Fee",
+          "value": "May apply midterm and varies by state"
+        },
+        {
+          "label": "Phone",
+          "value": "1-888-671-4405 any time"
+        },
+        {
+          "label": "Refund",
+          "value": "Premium paid in advance"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s1",
+        "s9",
+        "s10"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a policy",
+      "path": "online",
+      "url": "https://www.progressive.com/auto/faq/",
+      "note": "Vehicles, drivers and addresses can be changed after logging in, or by phone at any time. A new vehicle or address may take effect right away, while coverage changes may take a few days.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Log in to your policy"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-776-4737 any time"
+        },
+        {
+          "label": "Processing time",
+          "value": "At once or a few days for coverage changes"
+        }
+      ],
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Question a repair estimate or claim",
+      "path": "contact",
+      "url": "https://www.progressive.com/claims/faq/",
+      "note": "Progressive says questions go to the claims representative. If repairs turn up more damage from the same loss, it will inspect the vehicle again and work with the shop to update the estimate. The claims pages reviewed do not describe a formal appeal.",
+      "specs": [
+        {
+          "label": "Start point",
+          "value": "Your claims representative"
+        },
+        {
+          "label": "Extra damage found",
+          "value": "Vehicle inspected again and estimate updated"
+        },
+        {
+          "label": "Escalation",
+          "value": "Appeal process not published"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Send a question or concern",
+      "path": "online",
+      "url": "https://www.progressive.com/contact-us/",
+      "note": "The email form on the contact page takes claim questions and general questions or concerns. Progressive gives an average response time of 5 business days for claim topics.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Email form on the contact page"
+        },
+        {
+          "label": "Phone",
+          "value": "1-888-671-4405"
+        },
+        {
+          "label": "Response time",
+          "value": "5 business days on average for claim topics"
+        }
+      ],
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "On Progressive's contact page, chat opens with Flo, described as an AI assistant. Phone lines are listed next to it as open 24/7.",
+    "statements": [
+      {
+        "date": "2026-03-10",
+        "text": "Trade press reported that Progressive's CEO told investors the company had formed an AI Strategy Council, and that some customers may come to be served by an agentic AI agent while more complex needs still call for a human.",
+        "sources": [
+          "s11"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Property & Casualty Insurance 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s12"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Progressive via Chat, Email, or Phone",
+      "url": "https://www.progressive.com/contact-us/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Roadside Assistance & Trip Interruption Claims",
+      "url": "https://www.progressive.com/claims/roadside-assistance/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Car Insurance FAQ",
+      "url": "https://www.progressive.com/auto/faq/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "File or View Your Insurance Claim",
+      "url": "https://www.progressive.com/claims/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Progressive mobile app",
+      "url": "https://www.progressive.com/mobile-app/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Web Site Accessibility",
+      "url": "https://www.progressive.com/web-site-accessibility/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Claims FAQ",
+      "url": "https://www.progressive.com/claims/faq/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "How to report a claim online",
+      "url": "https://www.progressive.com/claims/faq/how-to-report-a-claim/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Online Help: Cancel Fee",
+      "url": "https://onlineservice-yourpolicy1.progressive.com/staticpages/Agency/help.cancelFee.htm",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "How To Cancel Car Insurance",
+      "url": "https://www.progressive.com/answers/how-to-cancel-car-insurance/",
+      "publisher": "Progressive",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Progressive investors hear about AI strategies, successes (March 10, 2026)",
+      "url": "https://www.repairerdrivennews.com/2026/03/10/progressive-investors-hear-about-ai-strategies-successes/",
+      "publisher": "Repairer Driven News",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "ACSI Property and Casualty Insurance 2026",
+      "url": "https://theacsi.com/industries/finance-and-insurance/property-and-casualty-insurance/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

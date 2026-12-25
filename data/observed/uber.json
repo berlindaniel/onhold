@@ -1,0 +1,165 @@
+{
+  "slug": "uber",
+  "runAt": "2026-12-24T22:49:55.993Z",
+  "pages": [
+    {
+      "url": "https://help.uber.com/riders",
+      "finalUrl": "https://help.uber.com/riders",
+      "fetchedAt": "2026-12-24T22:49:52.241Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Uber Rider Support & Customer Service | Uber Help",
+      "contentHash": "faf1a10b90232229",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/uber",
+        "instagram.com/uber",
+        "x.com/uber"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.uber.com/us/en/contact/",
+      "finalUrl": "https://www.uber.com/us/en/contact/",
+      "fetchedAt": "2026-12-24T22:49:54.153Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Uber and Uber Eats Contact Information | Uber",
+      "contentHash": "ebab92b462b36773",
+      "phones": [
+        {
+          "number": "+18332753287",
+          "display": "833-275-3287",
+          "via": "tel-link",
+          "context": "Uber Eats marketplace Call 833-275-3287 for 24/7 phone support in the US"
+        },
+        {
+          "number": "+18333054871",
+          "display": "833-305-4871",
+          "via": "tel-link",
+          "context": "Admins Call 833-305-4871 for phone support in the US, or log in at this Help Center page"
+        },
+        {
+          "number": "+18448228237",
+          "display": "844-822-8237",
+          "via": "tel-link",
+          "context": "Carriers Contact Uber Freight Support at freight-carrier@uber.com or call 844-822-8237 (English or Spanish) or 833-956-0471 (French)"
+        },
+        {
+          "number": "+18339560471",
+          "display": "833-956-0471",
+          "via": "tel-link",
+          "context": "Carriers Contact Uber Freight Support at freight-carrier@uber.com or call 844-822-8237 (English or Spanish) or 833-956-0471 (French)"
+        },
+        {
+          "number": "+18772898237",
+          "display": "877-289-8237",
+          "via": "tel-link",
+          "context": "Shippers Contact Uber Freight Support at shipper-support@uber.com or call 877-289-8237"
+        }
+      ],
+      "hoursMentions": [
+        "Call 833-275-3287 for 24/7 phone support in the US",
+        "Reach out via email to uberdirect@uber.com for 24/7 support in the US and Canada"
+      ],
+      "emails": [
+        "business-support@uber.com",
+        "freight-carrier@uber.com",
+        "freight@uber.com",
+        "shipper-support@uber.com",
+        "uberdirect@uber.com"
+      ],
+      "socials": [
+        "instagram.com/uber",
+        "x.com/uber"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Drift",
+          "evidence": "m/pixel idsync.rlcdn.com/ p.rfihub.com/ js.driftt.com https://munchkin.marketo.net/munchkin.j"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.uber.com/en/riders/article/report-a-zero-tolerance-complaint?nodeId=f5b8ae8d-746f-4eb2-a08e-4cad0ca6d463",
+      "finalUrl": "https://help.uber.com/en/riders/article/report-a-zero-tolerance-complaint?nodeId=f5b8ae8d-746f-4eb2-a08e-4cad0ca6d463",
+      "fetchedAt": "2026-12-24T22:49:55.641Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Report a zero-tolerance complaint | Riders | Uber Help",
+      "contentHash": "e17f82ce73923574",
+      "phones": [
+        {
+          "number": "+18002856172",
+          "display": "800-285-6172",
+          "via": "text",
+          "context": "13f-8042009ecc01) Contacting Uber’s Safety Incident Reporting Line at 1-800-285-6172 Emailing customercomplaints@uber.com You can also submit a report to"
+        },
+        {
+          "number": "+12066842489",
+          "display": "206-684-2489",
+          "via": "text",
+          "context": "a-customer/file-a-complaint/taxi-for-hire-and-tnc-complaints) Calling 206-684-2489 Emailing consumerprotection@seattle.gov Can we help with anything els"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "consumerprotection@seattle.gov",
+        "customercomplaints@uber.com"
+      ],
+      "socials": [
+        "facebook.com/uber",
+        "instagram.com/uber",
+        "x.com/uber"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "complaint",
+          "label": "https://www.seattle.gov/your-rights-as-a-customer/file-a-complaint/taxi-for-hire",
+          "url": "https://www.seattle.gov/your-rights-as-a-customer/file-a-complaint/taxi-for-hire-and-tnc-complaints"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

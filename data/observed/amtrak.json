@@ -1,0 +1,194 @@
+{
+  "slug": "amtrak",
+  "runAt": "2026-12-24T22:49:55.641Z",
+  "pages": [
+    {
+      "url": "https://www.amtrak.com/contact-us/helpful-links-and-phone-numbers",
+      "finalUrl": "https://www.amtrak.com/contact-us/helpful-links-and-phone-numbers",
+      "fetchedAt": "2026-12-24T22:49:51.218Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Helpful Phone Numbers and Links | Amtrak",
+      "contentHash": "5f86ebe8efc243ad",
+      "phones": [
+        {
+          "number": "+18008727245",
+          "display": "800-872-7245",
+          "via": "text",
+          "context": "ustomer service center is experiencing longer than normal hold times. 1-800-USA-RAIL (1-800-872-7245) TTY/TDD: Dial 711 to engage a Telephone Relay Servic"
+        },
+        {
+          "number": "+12158567924",
+          "display": "215-856-7924",
+          "via": "text",
+          "context": "to 1-800-872-7245 or web chat via Amtrak.com. International Visitors 1-215-856-7924 Group Travel Requests 1-800-872-1477 Amtrak Guest Rewards 1-800-307-5"
+        },
+        {
+          "number": "+18008721477",
+          "display": "800-872-1477",
+          "via": "text",
+          "context": "trak.com. International Visitors 1-215-856-7924 Group Travel Requests 1-800-872-1477 Amtrak Guest Rewards 1-800-307-5000 Amtrak Vacations 1-800-AMTRAK-2 A"
+        },
+        {
+          "number": "+18003075000",
+          "display": "800-307-5000",
+          "via": "text",
+          "context": "15-856-7924 Group Travel Requests 1-800-872-1477 Amtrak Guest Rewards 1-800-307-5000 Amtrak Vacations 1-800-AMTRAK-2 Amtrak Headquarters 1 Massachusetts A"
+        },
+        {
+          "number": "+12029064020",
+          "display": "202-906-4020",
+          "via": "text",
+          "context": "01 Report an Accessibility Issue 1-800-USA-RAIL Advertising Inquiries 202-906-4020 News Media Inquiries Request Sponsorship Career Opportunities Report"
+        },
+        {
+          "number": "+18003310008",
+          "display": "800-331-0008",
+          "via": "text",
+          "context": "rtunities Report suspicious activities & emergencies to Amtrak Police 1-800-331-0008 Txt-a-Tip to APD11 (27311) (Messaging and Data rates may apply. Txt H"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with a live Agent every day from 7:00am - 11:00pm ET."
+      ],
+      "emails": [
+        "brandmanagement@amtrak.com"
+      ],
+      "socials": [
+        "facebook.com/amtrak",
+        "instagram.com/amtrak",
+        "x.com/amtrak"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Changes & Refunds",
+          "url": "https://www.amtrak.com/planning-booking/changes-refunds"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Nuance (Microsoft)",
+          "evidence": "non-category-C0003\" src='https://amtrak.inq.com/chatskins/launch/inqChatLaunch10006734.js'></scri"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": true,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.amtrak.com/contact-us/chat",
+      "finalUrl": "https://www.amtrak.com/contact-us/chat",
+      "fetchedAt": "2026-12-24T22:49:52.676Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Chat with a Live Agent | Amtrak",
+      "contentHash": "83f74d1e6f621c4a",
+      "phones": [],
+      "hoursMentions": [
+        "Chat with a live Agent every day from 7:00am - 11:00pm ET.",
+        "Live chat is available daily 7:00 am to 11:00 pm Eastern time."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/amtrak",
+        "instagram.com/amtrak",
+        "x.com/amtrak"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Changes & Refunds",
+          "url": "https://www.amtrak.com/planning-booking/changes-refunds"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Nuance (Microsoft)",
+          "evidence": "non-category-C0003\" src='https://amtrak.inq.com/chatskins/launch/inqChatLaunch10006734.js'></scri"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.amtrak.com/planning-booking/policies/amtrak-customer-service-commitments",
+      "finalUrl": "https://www.amtrak.com/planning-booking/policies/amtrak-customer-service-commitments",
+      "fetchedAt": "2026-12-24T22:49:54.157Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Amtrak Customer Service Commitments | Amtrak",
+      "contentHash": "e1fe3cd5d44ec442",
+      "phones": [
+        {
+          "number": "+18008727245",
+          "display": "800-872-7245",
+          "via": "text",
+          "context": "k.com, with customer ticketing agents in the station or calling us at 1-800-USA RAIL (1-800-872-7245). Our Customer Relations team monitors for significan"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with a live Agent every day from 7:00am - 11:00pm ET."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/amtrak",
+        "instagram.com/amtrak",
+        "x.com/amtrak",
+        "x.com/amtrakalerts",
+        "x.com/amtraknecalerts"
+      ],
+      "textCodes": [
+        "268725"
+      ],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Changes & Refunds",
+          "url": "https://www.amtrak.com/planning-booking/changes-refunds"
+        },
+        {
+          "task": "refund",
+          "label": "refund and exchange policy",
+          "url": "https://www.amtrak.com/planning-booking/changes-refunds/refund-and-cancellation-policy"
+        }
+      ],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Nuance (Microsoft)",
+          "evidence": "non-category-C0003\" src='https://amtrak.inq.com/chatskins/launch/inqChatLaunch10006734.js'></scri"
+        }
+      ],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": true,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

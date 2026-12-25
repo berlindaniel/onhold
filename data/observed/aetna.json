@@ -1,0 +1,327 @@
+{
+  "slug": "aetna",
+  "runAt": "2026-12-24T22:47:45.303Z",
+  "pages": [
+    {
+      "url": "https://www.aetna.com/individuals-families/member-rights-resources/member-services.html",
+      "finalUrl": "https://www.aetna.com/individuals-families/member-rights-resources/member-services.html",
+      "fetchedAt": "2026-12-24T22:47:37.816Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Aetna Member Services & Contact Options | Aetna",
+      "contentHash": "66095f39583b84ff",
+      "phones": [
+        {
+          "number": "+18008723862",
+          "display": "800-872-3862",
+          "via": "tel-link",
+          "context": "General question? Call our corporate contact center at 1-800-US-AETNA (1-800-872-3862) ${tty}. They don’t have member account info, but they can share contact options for Aetna Member Services."
+        },
+        {
+          "number": "+18002275720",
+          "display": "800-227-5720",
+          "via": "tel-link",
+          "context": "For questions about pharmacy or CVS Caremark® Mail Service Pharmacy, call 1-800-227-5720 (TDD: 1-800-823-6373)."
+        },
+        {
+          "number": "+18008236373",
+          "display": "800-823-6373",
+          "via": "tel-link",
+          "context": "For questions about pharmacy or CVS Caremark® Mail Service Pharmacy, call 1-800-227-5720 (TDD: 1-800-823-6373)."
+        },
+        {
+          "number": "+19876543210",
+          "display": "987-654-3210",
+          "via": "text",
+          "context": "OBILE NUMBER Please be sure to add a 1 before your mobile number, ex: 19876543210 This search uses the five-tier version of this plan Each main plan ty"
+        },
+        {
+          "number": "+12522277015",
+          "display": "252-227-7015",
+          "via": "text",
+          "context": "documentation are subject to the limited rights restrictions of DFARS 252.227-7015(b)(2) (June 1995) and/or subject to the restrictions of DFARS 227.720"
+        }
+      ],
+      "hoursMentions": [
+        "Monday to Friday, 8 AM to 6 PM ET",
+        "Monday to Friday 7 AM to 11 PM ET",
+        "Saturday 7:00 AM to 9:30 PM ET",
+        "Sunday 8 AM to 6 PM ET"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/aetna",
+        "instagram.com/aetna"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.aetna.com/medicare/contact-member-services.html",
+      "finalUrl": "https://www.aetna.com/medicare/contact-member-services.html",
+      "fetchedAt": "2026-12-24T22:47:39.245Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Aetna Medicare Member Services | Aetna Medicare",
+      "contentHash": "bf28a788bf890936",
+      "phones": [
+        {
+          "number": "+18449793435",
+          "display": "844-979-3435",
+          "via": "tel-link",
+          "context": "Call us at 1-844-979-3435 ${tty}"
+        },
+        {
+          "number": "+18662355660",
+          "display": "866-235-5660",
+          "via": "tel-link",
+          "context": "Call us at 1-866-235-5660 ${tty}"
+        },
+        {
+          "number": "+18886246290",
+          "display": "888-624-6290",
+          "via": "tel-link",
+          "context": "Call us at 1-888-624-6290 ${tty}"
+        },
+        {
+          "number": "+18882672637",
+          "display": "888-267-2637",
+          "via": "tel-link",
+          "context": "Call us at 1-888-267-2637 ${tty}"
+        },
+        {
+          "number": "+18664091221",
+          "display": "866-409-1221",
+          "via": "tel-link",
+          "context": "Call us at 1-866-409-1221 ${tty}"
+        },
+        {
+          "number": "+18335951008",
+          "display": "833-595-1008",
+          "via": "tel-link",
+          "context": "Call us at 1-833-595-1008 ${tty}"
+        },
+        {
+          "number": "+18448265291",
+          "display": "844-826-5291",
+          "via": "tel-link",
+          "context": "Call us at 1-844-826-5291 ${tty}"
+        }
+      ],
+      "hoursMentions": [
+        "7 days a week, 8 AM to 8 PM",
+        "7 days a week, 24 hours a day",
+        "Monday to Friday, 8 AM to 8 PM ET",
+        "Monday to Friday, 8 AM to 9 PM ET",
+        "Monday to Friday, 8 AM to 8 PM"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/aetna",
+        "instagram.com/aetna"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.aetna.com/medicare/contact-us/complaint-grievance.html",
+      "finalUrl": "https://www.aetna.com/medicare/contact-us/complaint-grievance.html",
+      "fetchedAt": "2026-12-24T22:47:40.836Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "File a Complaint or Grievance | Aetna Medicare",
+      "contentHash": "6291143944a60207",
+      "phones": [
+        {
+          "number": "+18335706670",
+          "display": "833-570-6670",
+          "via": "tel-link",
+          "context": "Call 1-833-570-6670 (TTY: 711) Monday to Friday, 8 AM to 8 PM"
+        },
+        {
+          "number": "+18664091221",
+          "display": "866-409-1221",
+          "via": "tel-link",
+          "context": "Call 1-866-409-1221 (TTY: 711) 7 days a week, 8 AM to 8 PM"
+        },
+        {
+          "number": "+18662355660",
+          "display": "866-235-5660",
+          "via": "tel-link",
+          "context": "Call 1-866-235-5660 (TTY: 711)"
+        },
+        {
+          "number": "+18448265291",
+          "display": "844-826-5291",
+          "via": "tel-link",
+          "context": "Call 1-844-826-5291 (TTY: 711) Monday to Friday, 8 AM to 8 PM"
+        },
+        {
+          "number": "+18006334227",
+          "display": "800-633-4227",
+          "via": "tel-link",
+          "context": "Call 1-800-MEDICARE ${tty} or 1-800-633-4227 ${tty}. You can also submit a Medicare Electronic Complaint form online."
+        },
+        {
+          "number": "+17247414956",
+          "display": "724-741-4956",
+          "via": "text",
+          "context": "etna Medicare grievance form Grievance form Fax or mail your form Fax 1-724-741-4956 Mail Aetna Medicare Advantage Plan Aetna Medicare Grievances PO Box 1"
+        }
+      ],
+      "hoursMentions": [
+        "Monday to Friday, 8 AM to 8 PM",
+        "7 days a week, 8 AM to 8 PM",
+        "7 days a week, 24 hours a day."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/aetna",
+        "instagram.com/aetna"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "complaint",
+          "label": "Medicare Electronic Complaint form online",
+          "url": "https://www.medicare.gov/my/medicare-complaint"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.aetna.com/accessibility/accessibility-services.html",
+      "finalUrl": "https://www.aetna.com/accessibility/accessibility-services.html",
+      "fetchedAt": "2026-12-24T22:47:43.001Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Accessibility Services",
+      "contentHash": "0a2823e7550d6821",
+      "phones": [
+        {
+          "number": "+18554015713",
+          "display": "855-401-5713",
+          "via": "tel-link",
+          "context": "1-855-401-5713 (TTY: 711)"
+        },
+        {
+          "number": "+19876543210",
+          "display": "987-654-3210",
+          "via": "text",
+          "context": "OBILE NUMBER Please be sure to add a 1 before your mobile number, ex: 19876543210 This search uses the five-tier version of this plan Each main plan ty"
+        },
+        {
+          "number": "+12522277015",
+          "display": "252-227-7015",
+          "via": "text",
+          "context": "documentation are subject to the limited rights restrictions of DFARS 252.227-7015(b)(2) (June 1995) and/or subject to the restrictions of DFARS 227.720"
+        }
+      ],
+      "hoursMentions": [
+        "If you need assistance, please call 1-855-401-5713 (TTY: 711) from 9 AM to 5 PM Eastern Time, Monday through Friday."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/aetna",
+        "instagram.com/aetna"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.aetna.com/medicare/contact-us/print-forms.html",
+      "finalUrl": "https://www.aetna.com/medicare/contact-us/print-forms.html",
+      "fetchedAt": "2026-12-24T22:47:43.758Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Find forms for your Medicare plan | Aetna Medicare",
+      "contentHash": "8ac858776638bf1a",
+      "phones": [
+        {
+          "number": "+18667565514",
+          "display": "866-756-5514",
+          "via": "text",
+          "context": "or fewer left until the end of the month: You should fax your form to 1-866-756-5514. Important note: Do you have a Medicare Advantage plan that includes"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/aetna",
+        "instagram.com/aetna"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "Log in to file a reimbursement claim online",
+          "url": "https://health.medicare.aetna.com/digital-claims?icid=amcom_print-forms_reimbursement_claim"
+        },
+        {
+          "task": "claim",
+          "label": "Log in to file a fitness claim online",
+          "url": "https://health.medicare.aetna.com/digital-claims?icid=amcom_print-forms_fitness_claim"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": true,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

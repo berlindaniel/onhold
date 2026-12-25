@@ -1,0 +1,70 @@
+{
+  "slug": "expedia",
+  "runAt": "2026-12-24T22:38:52.446Z",
+  "pages": [
+    {
+      "url": "https://www.expediagroup.com/en-us/travel-with-us",
+      "finalUrl": "https://www.expediagroup.com/en-us/travel-with-us",
+      "fetchedAt": "2026-12-24T22:38:49.533Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Travel with us | Expedia Group",
+      "contentHash": "80c7f60bbf64cffd",
+      "phones": [],
+      "hoursMentions": [
+        "Every stay is backed by our VrboCare guarantee, 24/7 support, and verified reviews, so you can book with confidence and enjoy your time together."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/expedia.group",
+        "instagram.com/accounts",
+        "x.com/ExpediaGroup"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://ir.expediagroup.com/news-and-events/news/news-details/2026/Fall-2026-Product-Release-Expedia-Group-launches-AI-powered-tools-and-services-to-simplify-the-entire-trip-from-planning-and-booking-to-payment-and-support-/default.aspx",
+      "finalUrl": "https://ir.expediagroup.com/news-and-events/news/news-details/2026/Fall-2026-Product-Release-Expedia-Group-launches-AI-powered-tools-and-services-to-simplify-the-entire-trip-from-planning-and-booking-to-payment-and-support-/default.aspx",
+      "fetchedAt": "2026-12-24T22:38:50.993Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Expedia Group",
+      "contentHash": "029eb14c445f511c",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/expedia.group",
+        "instagram.com/expediagroup",
+        "x.com/expediagroup"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

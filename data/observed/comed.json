@@ -1,0 +1,169 @@
+{
+  "slug": "comed",
+  "runAt": "2026-12-24T22:38:54.432Z",
+  "pages": [
+    {
+      "url": "https://www.comed.com/my-account/customer-support/contact-us/contact-information",
+      "finalUrl": "https://www.comed.com/my-account/customer-support/contact-us/contact-information",
+      "fetchedAt": "2026-12-24T22:38:35.468Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Contact Information | ComEd - An Exelon Company",
+      "contentHash": "40a6cfadf0da7c0f",
+      "phones": [
+        {
+          "number": "+18003347661",
+          "display": "800-334-7661",
+          "via": "tel-link",
+          "context": "If you see downed power lines, leave the area immediately and then call ComEd. Representatives are available 24 hours a day, 7 days a week: 1-800-EDISON-1 (1-800-334-7661)."
+        },
+        {
+          "number": "+18009558237",
+          "display": "800-955-8237",
+          "via": "tel-link",
+          "context": "Spanish: 1-800-95-LUCES (1-800-955-8237)"
+        },
+        {
+          "number": "+18774266331",
+          "display": "877-426-6331",
+          "via": "tel-link",
+          "context": "Business: 1-877-4-COMED-1 (1-877-426-6331)"
+        },
+        {
+          "number": "+18554332700",
+          "display": "855-433-2700",
+          "via": "tel-link",
+          "context": "Energy Efficiency Program Inquiries: 1-855-433-2700"
+        },
+        {
+          "number": "+18888062273",
+          "display": "888-806-2273",
+          "via": "tel-link",
+          "context": "Assistance Programs:1-888-806-CARE (1-888-806-2273)"
+        },
+        {
+          "number": "+18663688326",
+          "display": "866-368-8326",
+          "via": "tel-link",
+          "context": "Smart Meter Inquiries: 1-866-368-8326"
+        },
+        {
+          "number": "+18005260844",
+          "display": "800-526-0844",
+          "via": "tel-link",
+          "context": "TTY: 1-800-526-0844"
+        },
+        {
+          "number": "+13127447000",
+          "display": "312-744-7000",
+          "via": "tel-link",
+          "context": "Within the City of Chicago: \"DIGGER\" (Chicago Utility Alert Network) 1-312-744-7000"
+        },
+        {
+          "number": "+18008920123",
+          "display": "800-892-0123",
+          "via": "tel-link",
+          "context": "Outside the City of Chicago: J.U.L.I.E. (Joint Utility Locating for Excavators): 1-800-892-0123 or 811"
+        }
+      ],
+      "hoursMentions": [
+        "Representatives are available 24 hours a day, 7 days a week: 1-800-EDISON-1 (1-800-334-7661).",
+        "Experience shorter wait times from Tuesday to Friday between 11:00 a.m.",
+        "Get access to your account 24/7 without having to wait in line or on hold.",
+        "The online services and phone number are available 24 hours a day, 7 days a week."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [
+        "For Billing or Payment Matters, press 2."
+      ],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.comed.com/my-account/customer-support/contact-us",
+      "finalUrl": "https://www.comed.com/my-account/customer-support/contact-us",
+      "fetchedAt": "2026-12-24T22:38:41.989Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Contact Us | ComEd - An Exelon Company",
+      "contentHash": "9fcb45f59ad668c5",
+      "phones": [
+        {
+          "number": "+18003347661",
+          "display": "800-334-7661",
+          "via": "tel-link",
+          "context": "1-800-334-7661"
+        }
+      ],
+      "hoursMentions": [
+        "Representatives are available 24 hours a day, 7 days a week."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [
+        "26633"
+      ],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.comed.com/outages/experiencing-an-outage",
+      "finalUrl": "https://www.comed.com/outages/experiencing-an-outage",
+      "fetchedAt": "2026-12-24T22:38:48.344Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Experiencing an Outage | ComEd - An Exelon Company",
+      "contentHash": "9ae999ff9a1abde8",
+      "phones": [
+        {
+          "number": "+18003347661",
+          "display": "800-334-7661",
+          "via": "tel-link",
+          "context": "If you see downed power lines, leave the area immediately. To report downed power lines, call ComEd at 1-800-EDISON-1 (1-800-334-7661)."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [
+        "26633"
+      ],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

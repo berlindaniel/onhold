@@ -1,0 +1,96 @@
+{
+  "slug": "booking-com",
+  "runAt": "2026-12-24T22:39:06.578Z",
+  "pages": [
+    {
+      "url": "https://www.booking.com/customer-service.html",
+      "finalUrl": "https://www.booking.com/customer-service.html",
+      "fetchedAt": "2026-12-24T22:38:53.995Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Booking.com Customer Service",
+      "contentHash": "e9c97c624d859d77",
+      "phones": [],
+      "hoursMentions": [
+        "For anything urgent, you can call us 24/7 at a local or international phone number."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Partner dispute",
+          "url": "https://secure.booking.com/content/complaints.html"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.booking.com/content/terms.html",
+      "finalUrl": "https://www.booking.com/content/terms.html",
+      "fetchedAt": "2026-12-24T22:39:00.320Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Booking.com: Terms and Conditions.",
+      "contentHash": "fb720ef9e5e1ee75",
+      "phones": [
+        {
+          "number": "+18888503958",
+          "display": "888-850-3958",
+          "via": "text",
+          "context": "ing.com B.V., Oosterdokskade 163, 1011 DL Amsterdam, the Netherlands, +1 888 850 3958, copyright@booking.com. A16. What if something goes wrong? 1. If you"
+        }
+      ],
+      "hoursMentions": [
+        "Contact us using the Help Center (available 24 hours a day) if you need help with anything."
+      ],
+      "emails": [
+        "adr@coi.cz",
+        "copyright@booking.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "dispute",
+          "label": "Dispute Resolution page",
+          "url": "https://secure.booking.com/dispute_resolution.en-us.html"
+        },
+        {
+          "task": "refund",
+          "label": "F6. Amendments, cancellations, and refunds",
+          "url": "https://www.booking.com/content/terms.html"
+        },
+        {
+          "task": "dispute",
+          "label": "Partner dispute",
+          "url": "https://secure.booking.com/content/complaints.html"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

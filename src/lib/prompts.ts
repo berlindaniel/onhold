@@ -36,7 +36,7 @@ export function prompts(f: CompanyFile): { label: string; text: string }[] {
       text: build(task.label, [
         ...task.specs.map((row) => `- ${row.label}: ${row.value}`),
         ...(task.url ? [`- Page: ${task.url}`] : []),
-        ...(phone ? [`- Phone: ${phone.display}`] : []),
+        ...(phone ? [`- Phone: ${phone.display}${phone.area ? ` (${phone.area})` : ''}`] : []),
       ]),
     })),
     { label: 'Reach a human', text: build('Reach a human agent', routes) },

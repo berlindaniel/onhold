@@ -1,0 +1,484 @@
+{
+  "slug": "hertz",
+  "name": "Hertz",
+  "shortName": "Hertz",
+  "industry": "travel",
+  "domain": "hertz.com",
+  "hq": "Estero, FL",
+  "seeds": [
+    "https://hertz.my.site.com/supporthub/article/What-Hertz-support-numbers-are-available-for-specific-types-of-assistance",
+    "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-cannot-view-my-reservation-online-on-Hertz",
+    "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-need-roadside-assistance",
+    "https://www.hertz.com/rentacar/reservation/reviewmodifycancel/templates/rentalTerms.jsp?KEYWORD=CANCELLATIONUSA&EOAG=LAX"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Hertz's Support Hub gives a customer support number, a 24-hour roadside line and separate lines for insurance replacement rentals and TDD callers. A Hertz executive said in November 2025 that AI handles nearly three quarters of US phone and chat support. Bookings can be changed or cancelled online.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-support",
+      "label": "Customer support",
+      "number": "+18775998916",
+      "display": "877-599-8916",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Existing reservations",
+        "Reservations that do not show online"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "ai",
+      "frontDoorNote": "CX Dive reported in November 2025 that AI handles nearly three quarters of Hertz's US inbound call and chat support. The report does not name a number.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s7"
+      ]
+    },
+    {
+      "id": "roadside",
+      "label": "Emergency roadside assistance",
+      "number": "+18006545060",
+      "display": "800-654-5060",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Breakdowns",
+        "Accidents",
+        "Replacement vehicle"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "For the US and Canada. Hertz lists 787-200-2761 for Puerto Rico.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    {
+      "id": "customer-care",
+      "label": "Customer Care for prepaid extensions",
+      "number": "+18006543131",
+      "display": "800-654-3131",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Extending prepaid rentals not booked on Hertz.com"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "id": "insurance-replacement",
+      "label": "Insurance replacement rentals",
+      "number": "+18007044473",
+      "display": "800-704-4473",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Insurance replacement rentals"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "tdd",
+      "label": "Hearing impaired (TDD)",
+      "number": "+18006542280",
+      "display": "800-654-2280",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "TDD calls"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.hertz.com/supporthub/",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Hertz's help articles link to a Chat Now feature on its Support Hub, where a chatbot answers. Hertz says live agents are not available through the chat in its damage inspection reports. No source settles whether the main chat can reach an agent.",
+    "shortcut": null,
+    "sources": [
+      "s8",
+      "s9",
+      "s7"
+    ]
+  },
+  "channels": [
+    {
+      "type": "form",
+      "label": "Customer support form",
+      "value": null,
+      "url": "https://www.hertz.com/rentacar/misc/index.jsp?targetPage=CustomerSupportForm.jsp",
+      "staffedByPeople": null,
+      "note": "For past rentals, receipts, pre-existing damage, vehicle condition and loyalty questions. Hertz says a team member replies within 3 to 5 business days.",
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Lost and Found report",
+      "value": null,
+      "url": "https://app.reunitus.com/lf-pax/hertz/location-selection",
+      "staffedByPeople": null,
+      "note": "Hertz's contact page links here for items left in a car rented in the US.",
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a booking and get a refund",
+      "path": "online",
+      "url": "https://hertz.my.site.com/supporthub/article/what-is-the-no-show-fee-policy-for-hertz",
+      "note": "Pay Later bookings can be cancelled free before pickup. Prepaid bookings are free to cancel within 24 hours of booking, then cost up to $100 more than 24 hours before pickup and up to $200 within 24 hours of pickup. A prepaid no-show loses the full amount, and unused rental days are not refunded. Hertz says refunds take about 5 to 7 business days and banks may take up to 10.",
+      "specs": [
+        {
+          "label": "Fee: Pay Later booking",
+          "value": "None before pickup"
+        },
+        {
+          "label": "Free cancellation: prepaid",
+          "value": "24 hours from booking"
+        },
+        {
+          "label": "Fee: prepaid over 24 hours before pickup",
+          "value": "Up to $100"
+        },
+        {
+          "label": "Fee: prepaid under 24 hours before pickup",
+          "value": "Up to $200"
+        },
+        {
+          "label": "Exclusion: prepaid",
+          "value": "No refund for a no-show or unused days"
+        },
+        {
+          "label": "Web",
+          "value": "Reservation lookup > Cancel"
+        },
+        {
+          "label": "Refund time",
+          "value": "5–7 business days (banks up to 10)"
+        }
+      ],
+      "sources": [
+        "s10",
+        "s5",
+        "s11"
+      ]
+    },
+    {
+      "task": "change",
+      "label": "Change a booking",
+      "path": "mixed",
+      "url": "https://hertz.my.site.com/supporthub/article/How-to-view-modify-or-cancel-reservation-on-Hertz-com",
+      "note": "Look up the booking on Hertz.com with a confirmation number and last name to change place, date or time. A change can alter the rate. Prepaid bookings cannot be edited online less than 24 hours before pickup, and bookings made through another site are changed there.",
+      "specs": [
+        {
+          "label": "Deadline: prepaid online edit",
+          "value": "24 hours before pickup"
+        },
+        {
+          "label": "Condition",
+          "value": "Rate can change with new dates or place"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Third-party bookings are changed with the seller"
+        },
+        {
+          "label": "Web",
+          "value": "Reservation lookup > Modify"
+        },
+        {
+          "label": "Phone: booking does not show online",
+          "value": "877-599-8916"
+        }
+      ],
+      "sources": [
+        "s11",
+        "s12",
+        "s13",
+        "s1"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Report an accident or a lost item",
+      "path": "mixed",
+      "url": "https://hertz.my.site.com/supporthub/article/what-do-I-do-if-I-was-involved-in-an-accident",
+      "note": "Hertz asks renters to report any accident to the police, then to complete an accident report online if the car can be driven or call roadside assistance if it cannot. Items left in a car go through its online Lost and Found.",
+      "specs": [
+        {
+          "label": "Information needed",
+          "value": "Police report number and officer details"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Do not agree to repairs yourself"
+        },
+        {
+          "label": "Web: car can be driven",
+          "value": "Online accident report"
+        },
+        {
+          "label": "Phone: car cannot be driven",
+          "value": "800-654-5060"
+        },
+        {
+          "label": "Web: lost item",
+          "value": "Hertz Lost and Found"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s6"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a damage charge",
+      "path": "mixed",
+      "url": "https://hertz.my.site.com/supporthub/article/damage-assessment-disagreement",
+      "note": "Use the Chat with support now feature in the post-rental inspection report and follow the prompts. Hertz says live agents are not available through that chat, and points to its usual Customer Care channels instead.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "You received a post-rental inspection report"
+        },
+        {
+          "label": "Start point",
+          "value": "Inspection report > Chat with support now"
+        },
+        {
+          "label": "Escalation",
+          "value": "Customer Care (no live agents in that chat)"
+        }
+      ],
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Complain about a past rental",
+      "path": "online",
+      "url": "https://www.hertz.com/rentacar/misc/index.jsp?targetPage=CustomerSupportForm.jsp",
+      "note": "The customer support form has a Past Rental option and choices for pre-existing damage, an unclean car or a low fuel level. Hertz says a team member responds within 3 to 5 business days.",
+      "specs": [
+        {
+          "label": "Information needed",
+          "value": "Rental record number"
+        },
+        {
+          "label": "Web",
+          "value": "Customer support form > Past Rental"
+        },
+        {
+          "label": "Response time",
+          "value": "3–5 business days"
+        }
+      ],
+      "sources": [
+        "s6"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "AI answers most of Hertz's US phone and chat support, according to a company executive. A chatbot takes reports of pre-existing damage and questions about damage charges.",
+    "statements": [
+      {
+        "date": "2025-11-04",
+        "text": "Chief commercial officer Sandeep Dube said on Hertz's third-quarter 2025 earnings call that nearly three quarters of US inbound chat and call support is handled by an AI, CX Dive reported.",
+        "sources": [
+          "s7"
+        ]
+      },
+      {
+        "date": "2026-01-13",
+        "text": "A Microsoft customer story said Hertz was piloting an AI agent at one location that helps staff answer vehicle questions on roadside assistance calls, and that it cut the time to resolve issues by over 15%.",
+        "sources": [
+          "s14"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Car Rentals 2026",
+      "value": 77,
+      "scale": 100,
+      "industryAverage": 76,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "What do I do if I cannot view my reservation online on Hertz?",
+      "url": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-cannot-view-my-reservation-online-on-Hertz",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "What Hertz support numbers are available for specific types of assistance?",
+      "url": "https://hertz.my.site.com/supporthub/article/What-Hertz-support-numbers-are-available-for-specific-types-of-assistance",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "How do I get roadside assistance?",
+      "url": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-need-roadside-assistance",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "What do I do if I was involved in an accident?",
+      "url": "https://hertz.my.site.com/supporthub/article/what-do-I-do-if-I-was-involved-in-an-accident",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Rental Terms: Amendments, Cancellation, No Show",
+      "url": "https://www.hertz.com/rentacar/reservation/reviewmodifycancel/templates/rentalTerms.jsp?KEYWORD=CANCELLATIONUSA&EOAG=LAX",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Contact Us: Customer Support",
+      "url": "https://www.hertz.com/rentacar/misc/index.jsp?targetPage=CustomerSupportForm.jsp",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Hertz shows wins from customer service investments, names CX chief",
+      "url": "https://finance.yahoo.com/news/hertz-shows-wins-customer-investments-134936000.html",
+      "publisher": "CX Dive (via Yahoo Finance)",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Report pre-existing damage",
+      "url": "https://hertz.my.site.com/supporthub/article/how-do-I-report-pre-existing-damage-on-my-vehicle",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "What should I do if I disagree with the damage assessment?",
+      "url": "https://hertz.my.site.com/supporthub/article/damage-assessment-disagreement",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "What is the Cancellation and No-Show Policy?",
+      "url": "https://hertz.my.site.com/supporthub/article/what-is-the-no-show-fee-policy-for-hertz",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "How do I view, modify or cancel my reservation on Hertz.com?",
+      "url": "https://hertz.my.site.com/supporthub/article/How-to-view-modify-or-cancel-reservation-on-Hertz-com",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Can the pickup or return location, date, or time be changed?",
+      "url": "https://hertz.my.site.com/supporthub/article/Can-the-pickup-or-return-location-date-or-time-be-changed",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Can I add insurance coverage to my reservation?",
+      "url": "https://hertz.my.site.com/supporthub/article/Can-I-add-insurance-coverage-to-my-reservation",
+      "publisher": "Hertz",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "Hertz drives process automation and AI-enabled innovation with Power Platform",
+      "url": "https://www.microsoft.com/en/customers/story/25989-hertz-microsoft-power-platform",
+      "publisher": "Microsoft",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Travel Study 2026",
+      "url": "https://theacsi.com/wp-content/uploads/2026/04/26apr_Travel-Study-FINAL.pdf",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

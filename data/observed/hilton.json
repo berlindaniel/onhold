@@ -1,0 +1,196 @@
+{
+  "slug": "hilton",
+  "runAt": "2026-12-24T22:39:11.682Z",
+  "pages": [
+    {
+      "url": "https://www.hilton.com/en/help-center/",
+      "finalUrl": "https://www.hilton.com/en/help-center/",
+      "fetchedAt": "2026-12-24T22:38:59.981Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Hilton Help Center - Customer Care",
+      "contentHash": "a3424607f94e2066",
+      "phones": [
+        {
+          "number": "+18004466677",
+          "display": "800-446-6677",
+          "via": "tel-link",
+          "context": "Phone: +1-800-4honorsGlobal phone numbers, Opens new tab"
+        }
+      ],
+      "hoursMentions": [
+        "Chat with us for quick, 24/7 support, or reach us by phone."
+      ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "change",
+          "label": "How to change your reservation",
+          "url": "https://www.hilton.com/en/help-center/reservations/how-to-change-your-reservation/"
+        },
+        {
+          "task": "cancel",
+          "label": "How to cancel your reservation",
+          "url": "https://www.hilton.com/en/help-center/reservations/how-to-cancel-your-reservation/"
+        },
+        {
+          "task": "cancel",
+          "label": "ReservationsFind out how to book, change, or cancel a stay.",
+          "url": "https://www.hilton.com/en/help-center/reservations/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.hilton.com/en/hilton-honors/support-faq/",
+      "finalUrl": "https://www.hilton.com/en/hilton-honors/support-faq/",
+      "fetchedAt": "2026-12-24T22:39:01.490Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "About Hilton Honors - FAQ and Details on the Program",
+      "contentHash": "a0133243fe4129f5",
+      "phones": [
+        {
+          "number": "+18004466677",
+          "display": "800-446-6677",
+          "via": "tel-link",
+          "context": "You can redeem Hilton Honors Points online, Opens new tab, on the Hilton Honors App, or by calling +1 800-4HONORS, Opens new tab or one of our global phone numbers, Opens new tab."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.hilton.com/en/hilton-honors/terms/",
+      "finalUrl": "https://www.hilton.com/en/hilton-honors/terms/",
+      "fetchedAt": "2026-12-24T22:39:03.458Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Terms and Conditions for Hilton Honors Member Rewards",
+      "contentHash": "c032d4aa387c5c31",
+      "phones": [
+        {
+          "number": "+18004466677",
+          "display": "800-446-6677",
+          "via": "tel-link",
+          "context": "Private Hilton Honors Reservation Number in the U.S. and Canada: +1 800-4HONORS, Opens new tab. Outside the U.S. and Canada, call one of our global phone numbers, Opens new tab."
+        },
+        {
+          "number": "+18004458667",
+          "display": "800-445-8667",
+          "via": "text",
+          "context": "if applicable). If you are making a reservation by phone, please call +1-800-HILTONS (445-8667) or view all Hilton Reservations Worldwide phone numbers, O"
+        },
+        {
+          "number": "+18005488690",
+          "display": "800-548-8690",
+          "via": "text",
+          "context": "urs a day, seven (7) days a week. In the U.S. and Canada (toll-free): 1-800-548-8690. Outside the U.S.: +1-800-449-4155. Pre-Registration and Digital Chec"
+        },
+        {
+          "number": "+18004494155",
+          "display": "800-449-4155",
+          "via": "text",
+          "context": "In the U.S. and Canada (toll-free): 1-800-548-8690. Outside the U.S.: +1-800-449-4155. Pre-Registration and Digital Check-In: Available to all Members for"
+        },
+        {
+          "number": "+18445938299",
+          "display": "844-593-8299",
+          "via": "text",
+          "context": "0 U.S. dollars Members can redeem Points for Event Credits by calling +1 844-593-8299. The Event Credit voucher for the corresponding amount will then be s"
+        }
+      ],
+      "hoursMentions": [
+        "Automated Account Inquiry: Telephone 24 hours a day, seven (7) days a week."
+      ],
+      "emails": [
+        "asiahiltonhonors@hilton.com",
+        "hiltonhonors@hilton.com",
+        "hiltonhonorsde@hilton.com",
+        "hiltonhonorses@hilton.com",
+        "hiltonhonorsfr@hilton.com",
+        "hiltonhonorsita@hilton.com",
+        "meahiltonhonors@hilton.com",
+        "mexicohiltonhonors@hilton.com",
+        "priorityletter@hilton.com"
+      ],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.hilton.com/en/book/reservation/find/",
+      "finalUrl": "https://www.hilton.com/en/book/reservation/find/",
+      "fetchedAt": "2026-12-24T22:39:04.652Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Retrieve",
+      "contentHash": "b95cd100aee77648",
+      "phones": [
+        {
+          "number": "+18006991829",
+          "display": "800-699-1829",
+          "via": "text",
+          "context": "umber, or need help finding your reservation, feel free to call us at +1-800-699-1829."
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "Very little text; page is probably rendered by JavaScript (try --browser)"
+    }
+  ]
+}

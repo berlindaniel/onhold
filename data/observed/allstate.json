@@ -1,0 +1,208 @@
+{
+  "slug": "allstate",
+  "runAt": "2026-12-24T22:39:01.011Z",
+  "pages": [
+    {
+      "url": "https://www.allstate.com/help-support/contact",
+      "finalUrl": "https://www.allstate.com/help-support/contact",
+      "fetchedAt": "2026-12-24T22:38:54.355Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Allstate: Chat, Find an Agent, Email & More | Allstate",
+      "contentHash": "f6ea1bf0599e26f9",
+      "phones": [
+        {
+          "number": "+18007266033",
+          "display": "800-726-6033",
+          "via": "tel-link",
+          "context": "Existing customers who need support with their Allstate account are encouraged to contact us online via email or chat, as well as explore the various options for account management through My Account and the Allstate Mob"
+        }
+      ],
+      "hoursMentions": [
+        "Allstate support is available via chat 24/7"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Allstate",
+        "instagram.com/allstate",
+        "x.com/allstate"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://www.allstate.com/claims/file-track"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.allstate.com/help-support/contact/call-center",
+      "finalUrl": "https://www.allstate.com/help-support/contact/call-center",
+      "fetchedAt": "2026-12-24T22:38:56.359Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Call Center | 24/7 Support | Allstate",
+      "contentHash": "eda0d1ef73b50a8b",
+      "phones": [
+        {
+          "number": "+18007266033",
+          "display": "800-726-6033",
+          "via": "tel-link",
+          "context": "Call 800-726-6033 or chat now."
+        }
+      ],
+      "hoursMentions": [
+        "Get 24/7 support"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Allstate",
+        "instagram.com/allstate",
+        "x.com/allstate"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://www.allstate.com/claims/file-track"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": true,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.allstate.com/help-support/claims",
+      "finalUrl": "https://www.allstate.com/help-support/claims",
+      "fetchedAt": "2026-12-24T22:38:57.683Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Claims Help | File or Track a Claim | Allstate Insurance",
+      "contentHash": "b6fe6c060f4c6b7e",
+      "phones": [
+        {
+          "number": "+18002557828",
+          "display": "800-255-7828",
+          "via": "tel-link",
+          "context": "Not an Allstate customer? Call 800-255-7828 to file your claim or create a guest account to track an existing claim."
+        },
+        {
+          "number": "+18003663495",
+          "display": "800-366-3495",
+          "via": "tel-link",
+          "context": "800-366-3495"
+        },
+        {
+          "number": "+18774996418",
+          "display": "877-499-6418",
+          "via": "tel-link",
+          "context": "877-499-6418"
+        },
+        {
+          "number": "+18558212331",
+          "display": "855-821-2331",
+          "via": "tel-link",
+          "context": "Call 855-821-2331"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [
+        "lifeprotection@allstate.com"
+      ],
+      "socials": [
+        "facebook.com/Allstate",
+        "instagram.com/allstate",
+        "x.com/allstate"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File or track your claim",
+          "url": "https://www.allstate.com/claims/file-track"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.allstate.com/roadside-assistance",
+      "finalUrl": "https://www.allstate.com/roadside-assistance",
+      "fetchedAt": "2026-12-24T22:38:59.684Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Roadside Assistance | Allstate Insurance",
+      "contentHash": "d088a2e03319d492",
+      "phones": [
+        {
+          "number": "+18003478880",
+          "display": "800-347-8880",
+          "via": "tel-link",
+          "context": "Call 800-347-8880 to use your Allstate® roadside plan or policy coverage, or ask about Allstate’s pay-per-use service with no membership required."
+        }
+      ],
+      "hoursMentions": [
+        "24/7 access"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/Allstate",
+        "instagram.com/allstate",
+        "x.com/allstate"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://www.allstate.com/claims/file-track"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

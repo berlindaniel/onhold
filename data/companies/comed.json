@@ -1,0 +1,489 @@
+{
+  "slug": "comed",
+  "name": "ComEd (Commonwealth Edison)",
+  "shortName": "ComEd",
+  "industry": "utilities",
+  "domain": "comed.com",
+  "hq": "Chicago, IL",
+  "seeds": [
+    "https://www.comed.com/my-account/customer-support/contact-us/contact-information",
+    "https://www.comed.com/my-account/customer-support/contact-us",
+    "https://www.comed.com/outages/experiencing-an-outage"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "ComEd, part of Exelon, delivers electricity in northern Illinois. One number serves both customer service, staffed on weekdays, and downed power lines, staffed around the clock. A chat assistant named Atom opens on ComEd's website, and outages can be reported by text.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Residential customer service",
+      "number": "+18003347661",
+      "display": "1-800-334-7661",
+      "vanity": "1-800-EDISON-1",
+      "primary": true,
+      "handles": [
+        "Billing",
+        "Payment arrangements",
+        "Start or stop service",
+        "Claim forms"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "ComEd says waits are shorter Tuesday to Friday from 11 a.m. to 4 p.m. and longer on Mondays.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "emergency",
+      "label": "Downed power line or electric emergency",
+      "number": "+18003347661",
+      "display": "1-800-334-7661",
+      "vanity": "1-800-EDISON-1",
+      "primary": false,
+      "handles": [
+        "Downed power lines",
+        "Electric emergencies"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "ComEd says to leave the area first, then call. Representatives take these calls 24 hours a day.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "spanish",
+      "label": "Customer service in Spanish",
+      "number": "+18009558237",
+      "display": "1-800-955-8237",
+      "vanity": "1-800-95-LUCES",
+      "primary": false,
+      "handles": [
+        "Spanish",
+        "Billing",
+        "Residential service"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "19:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "assistance",
+      "label": "Bill assistance programs",
+      "number": "+18888062273",
+      "display": "1-888-806-2273",
+      "vanity": "1-888-806-CARE",
+      "primary": false,
+      "handles": [
+        "Bill assistance programs"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Atom",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.comed.com/my-account/customer-support/contact-us",
+    "frontDoor": "ai",
+    "humanHandoff": true,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "Atom opens on comed.com pages with topic buttons and a message box. ComEd's Bill Support page also offers live chat with an agent on the Assistance Programs page, without giving hours.",
+    "shortcut": null,
+    "sources": [
+      "s2",
+      "s5"
+    ]
+  },
+  "channels": [
+    {
+      "type": "sms",
+      "label": "Report an outage by text",
+      "value": "Text OUT to 26633",
+      "url": "https://www.comed.com/outages/experiencing-an-outage",
+      "staffedByPeople": null,
+      "note": "Text STAT to the same number for the current outage status. Downed power lines should be reported by phone.",
+      "sources": [
+        "s4",
+        "s2"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Contact form",
+      "value": null,
+      "url": "https://secure.comed.com/MyAccount/CustomerSupport/Pages/ContactUsForms.aspx",
+      "staffedByPeople": null,
+      "note": "For billing, meter reading, damage claims and service requests. ComEd says it may take 3 to 10 business days and must not be used for emergencies.",
+      "sources": [
+        "s6"
+      ]
+    },
+    {
+      "type": "social",
+      "label": "X and Facebook",
+      "value": "@ComEd",
+      "url": "https://twitter.com/ComEd",
+      "staffedByPeople": true,
+      "note": "ComEd says its social media team helps Monday to Friday from 8 a.m. to 5 p.m.",
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Customer Care Center",
+      "value": "ComEd Customer Care Center, P.O. Box 805379, Chicago, IL 60680-5379",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://secure.comed.com/CustomerServices/service/landing",
+      "note": "ComEd takes start, stop and move requests online and lets customers change or review them there. On December 24, 2026 the page accepted dates up to January 22, 2027, about 30 days ahead. Help is by phone at 1-800-334-7661.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Start or move or stop service page"
+        },
+        {
+          "label": "Window: service date",
+          "value": "About 30 days ahead"
+        },
+        {
+          "label": "Web: change a request",
+          "value": "View My Request on the same page"
+        },
+        {
+          "label": "Phone",
+          "value": "1-800-334-7661"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Dispute a bill or ask for a payment arrangement",
+      "path": "mixed",
+      "url": "https://www.comed.com/my-account/my-dashboard/payment-options/payment-arrangements",
+      "note": "Under Illinois rules the customer contacts the utility first, pays the part not in dispute, and gets an answer within 14 days. The utility cannot charge late fees on the disputed amount or disconnect over it while the complaint is open. A ComEd payment arrangement needs a down payment and spreads the rest over 4 to 12 months. A due date can be extended by up to 21 days.",
+      "specs": [
+        {
+          "label": "Start point: bill dispute",
+          "value": "Customer service at 1-800-334-7661"
+        },
+        {
+          "label": "Condition: bill dispute",
+          "value": "Pay the part not in dispute"
+        },
+        {
+          "label": "Response time: bill dispute",
+          "value": "14 days (Illinois rule)"
+        },
+        {
+          "label": "Web: payment arrangement",
+          "value": "Eligibility check in My Account"
+        },
+        {
+          "label": "Fee: payment arrangement",
+          "value": "Down payment then 4 to 12 months"
+        },
+        {
+          "label": "Exclusion: payment arrangement",
+          "value": "Active arrangement or default in the last 12 months"
+        },
+        {
+          "label": "Window: due date extension",
+          "value": "Up to 21 days"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s3",
+        "s10"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for property damage",
+      "path": "mixed",
+      "url": "https://www.comed.com/my-account/customer-support/contact-us/damage-claim",
+      "note": "The claim form can be downloaded or requested by phone, then emailed or mailed back. A case manager then contacts the customer. ComEd says it is not responsible for damage from causes beyond its control, such as storms, and that its tariff limits its liability.",
+      "specs": [
+        {
+          "label": "Web",
+          "value": "Damage claim form (PDF)"
+        },
+        {
+          "label": "Phone: form by mail",
+          "value": "1-800-334-7661"
+        },
+        {
+          "label": "Email",
+          "value": "ComedClaims@ComEd.com"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Storms and other causes beyond ComEd control"
+        },
+        {
+          "label": "Acknowledgement",
+          "value": "Contact from a case manager"
+        }
+      ],
+      "sources": [
+        "s11"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Complain to the state regulator",
+      "path": "online",
+      "url": "https://keepwarm.illinois.gov/utility-complaints.html",
+      "note": "The Illinois Commerce Commission (ICC) takes complaints that ComEd has not resolved. ComEd must answer an informal complaint within 14 days, and ICC staff then have 14 days to review the answer with the customer. ComEd cannot disconnect over the disputed amount while the complaint is open. A formal complaint is the next step.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Contact ComEd first"
+        },
+        {
+          "label": "Web",
+          "value": "Illinois Commerce Commission complaint form"
+        },
+        {
+          "label": "Response time: ComEd",
+          "value": "14 days"
+        },
+        {
+          "label": "Response time: ICC review",
+          "value": "14 days after the ComEd answer"
+        },
+        {
+          "label": "Escalation",
+          "value": "Formal complaint to the ICC"
+        },
+        {
+          "label": "Deadline: refund complaint",
+          "value": "2 years"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s13"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Atom, a chat assistant, opens on ComEd's website and offers help with bills, outages, moves and payment help. A separate online tool, the Smart Assistance Manager, matches customers with bill assistance programs.",
+    "statements": [
+      {
+        "date": "2023-12-07",
+        "text": "ComEd described its Smart Assistance Manager, launched in August 2022, as a virtual assistant and self-service tool that matches customers with payment help so they do not have to call to ask.",
+        "sources": [
+          "s14"
+        ]
+      }
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities: Midwest 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 73,
+      "year": 2026,
+      "sources": [
+        "s15"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Information",
+      "url": "https://www.comed.com/my-account/customer-support/contact-us/contact-information",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "Contact Us",
+      "url": "https://www.comed.com/my-account/customer-support/contact-us",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Payment Assistance Programs",
+      "url": "https://www.comed.com/my-account/customer-support/payment-assistance",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Experiencing an Outage",
+      "url": "https://www.comed.com/outages/experiencing-an-outage",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Bill Support",
+      "url": "https://www.comed.com/my-account/my-dashboard/understanding-my-bill/bill-support",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Contact Us Online",
+      "url": "https://secure.comed.com/MyAccount/CustomerSupport/Pages/ContactUsForms.aspx",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Social Media",
+      "url": "https://www.comed.com/my-account/customer-support/contact-us/social-media",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Start, Move, or Stop Your Service",
+      "url": "https://secure.comed.com/CustomerServices/service/landing",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "Payment Arrangements",
+      "url": "https://www.comed.com/my-account/my-dashboard/payment-options/payment-arrangements",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Illinois Administrative Code, title 83, section 280.220: Utility Complaint Process",
+      "url": "https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-83-SS-280.220",
+      "publisher": "Cornell Legal Information Institute",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Damage Claim",
+      "url": "https://www.comed.com/my-account/customer-support/contact-us/damage-claim",
+      "publisher": "ComEd",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Utility Complaints",
+      "url": "https://keepwarm.illinois.gov/utility-complaints.html",
+      "publisher": "State of Illinois",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Illinois Administrative Code, title 83, section 280.230: Commission Complaint Process",
+      "url": "https://www.law.cornell.edu/regulations/illinois/Ill-Admin-Code-tit-83-SS-280.230",
+      "publisher": "Cornell Legal Information Institute",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "The heart of SAM at ComEd (December 7, 2023)",
+      "url": "https://poweringlives.comed.com/the-heart-of-sam-at-comed",
+      "publisher": "ComEd Powering Lives Network",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s15": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

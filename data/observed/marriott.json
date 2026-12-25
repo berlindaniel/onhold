@@ -1,0 +1,448 @@
+{
+  "slug": "marriott",
+  "runAt": "2026-12-24T22:38:59.777Z",
+  "pages": [
+    {
+      "url": "https://www.marriott.com/help/global-phone-reservation-numbers.mi",
+      "finalUrl": "https://www.marriott.com/help/global-phone-reservation-numbers.mi",
+      "fetchedAt": "2026-12-24T22:38:39.824Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Marriott | Worldwide Hotel Telephone Reservations",
+      "contentHash": "a96d4cb70e9f55f8",
+      "phones": [
+        {
+          "number": "+18882362427",
+          "display": "888-236-2427",
+          "via": "text",
+          "context": "30 brands. US/CANADA NUMBERS Marriott Hotel Reservations: US/Canada: +1(888) 236-2427 Edition: US/Canada: +1(800) 466-9695 JW Marriott: US/Canada: +1(800)"
+        },
+        {
+          "number": "+18004669695",
+          "display": "800-466-9695",
+          "via": "text",
+          "context": "t Hotel Reservations: US/Canada: +1(888) 236-2427 Edition: US/Canada: +1(800) 466-9695 JW Marriott: US/Canada: +1(800) 268-3777 Homes and Villas by Marriott"
+        },
+        {
+          "number": "+18002683777",
+          "display": "800-268-3777",
+          "via": "text",
+          "context": "236-2427 Edition: US/Canada: +1(800) 466-9695 JW Marriott: US/Canada: +1(800) 268-3777 Homes and Villas by Marriott Bonvoy: US/Canada: +1(833) 764-2004 Glob"
+        },
+        {
+          "number": "+18337642004",
+          "display": "833-764-2004",
+          "via": "text",
+          "context": "ada: +1(800) 268-3777 Homes and Villas by Marriott Bonvoy: US/Canada: +1(833) 764-2004 Global: +1(786) 522-2680 Luxury Reservations: +1(866) 229-1198 EDITIO"
+        },
+        {
+          "number": "+17865222680",
+          "display": "786-522-2680",
+          "via": "text",
+          "context": "es and Villas by Marriott Bonvoy: US/Canada: +1(833) 764-2004 Global: +1(786) 522-2680 Luxury Reservations: +1(866) 229-1198 EDITION | JW Marriott | St. Reg"
+        },
+        {
+          "number": "+18662291198",
+          "display": "866-229-1198",
+          "via": "text",
+          "context": "anada: +1(833) 764-2004 Global: +1(786) 522-2680 Luxury Reservations: +1(866) 229-1198 EDITION | JW Marriott | St. Regis The Luxury Collection | The Ritz-Ca"
+        },
+        {
+          "number": "+18005428680",
+          "display": "800-542-8680",
+          "via": "text",
+          "context": "tion | The Ritz-Carlton W Hotels | Lefay The Ritz-Carlton: US/Canada: +1(800) 542-8680 W Hotels: US/Canada: +1(877) 946-8357 Gaylord: US/Canada: +1(877) 382"
+        },
+        {
+          "number": "+18779468357",
+          "display": "877-946-8357",
+          "via": "text",
+          "context": "ay The Ritz-Carlton: US/Canada: +1(800) 542-8680 W Hotels: US/Canada: +1(877) 946-8357 Gaylord: US/Canada: +1(877) 382-7299 Meetings and Events: US/Canada:"
+        },
+        {
+          "number": "+18773827299",
+          "display": "877-382-7299",
+          "via": "text",
+          "context": "0) 542-8680 W Hotels: US/Canada: +1(877) 946-8357 Gaylord: US/Canada: +1(877) 382-7299 Meetings and Events: US/Canada: +1(800) 831-4004 St. Regis: US/Canada"
+        },
+        {
+          "number": "+18008314004",
+          "display": "800-831-4004",
+          "via": "text",
+          "context": "Gaylord: US/Canada: +1(877) 382-7299 Meetings and Events: US/Canada: +1(800) 831-4004 St. Regis: US/Canada: +1(877) 787-3447 The Luxury Collection: US/Cana"
+        },
+        {
+          "number": "+18777873447",
+          "display": "877-787-3447",
+          "via": "text",
+          "context": "eetings and Events: US/Canada: +1(800) 831-4004 St. Regis: US/Canada: +1(877) 787-3447 The Luxury Collection: US/Canada: +1(800) 325-3589 Marriott All Inclu"
+        },
+        {
+          "number": "+18003253589",
+          "display": "800-325-3589",
+          "via": "text",
+          "context": "Regis: US/Canada: +1(877) 787-3447 The Luxury Collection: US/Canada: +1(800) 325-3589 Marriott All Inclusive Resorts: US/Canada: 1(844)-683-8959 Global: +1"
+        },
+        {
+          "number": "+18446838959",
+          "display": "844-683-8959",
+          "via": "text",
+          "context": "S/Canada: +1(800) 325-3589 Marriott All Inclusive Resorts: US/Canada: 1(844)-683-8959 Global: +1(402)-390-1647 UK: 0 800 085 8179 Global Reservation Number"
+        },
+        {
+          "number": "+14023901647",
+          "display": "402-390-1647",
+          "via": "text",
+          "context": "89 Marriott All Inclusive Resorts: US/Canada: 1(844)-683-8959 Global: +1(402)-390-1647 UK: 0 800 085 8179 Global Reservation Numbers Toll-free numbers are a"
+        },
+        {
+          "number": "+18009862313",
+          "display": "800-986-2313",
+          "via": "text",
+          "context": "Marriott (Toll) +0800 22 1222 Antigua & Barbuda Marriott (Toll-free) +1 800 986 2313 Argentina Marriott (Toll) +0800 444 9846 Aruba Marriott (Toll-free) +"
+        },
+        {
+          "number": "+18009565620",
+          "display": "800-956-5620",
+          "via": "text",
+          "context": "ustria Marriott (Toll-free) +0800 296703 Bahamas Marriott (Toll-free) +1 800 956 5620 Bahrain Marriott (Toll-free) +800 80 567 Barbados Marriott (Toll-free"
+        },
+        {
+          "number": "+18002289290",
+          "display": "800-228-9290",
+          "via": "text",
+          "context": "ahrain Marriott (Toll-free) +800 80 567 Barbados Marriott (Toll-free) +1 800 228 9290 Belgium Marriott (Toll-free) +0800 18222 Bermuda Marriott (Toll-free)"
+        },
+        {
+          "number": "+18665806279",
+          "display": "866-580-6279",
+          "via": "text",
+          "context": "nada Marriott (Toll-free) +1 888 236 2427 From the US or Canada, call 18665806279 for French Cayman Islands Marriott (Toll-free) +1 800 228 9290 Chile"
+        },
+        {
+          "number": "+16012913943",
+          "display": "601-291-3943",
+          "via": "text",
+          "context": "36 China Marriott (Toll-free) +4006 886 886 Colombia Marriott (Toll) +6012913943 Costa Rica Marriott (Toll-free) +08000521390 Czech Republic Marriott"
+        },
+        {
+          "number": "+18009862410",
+          "display": "800-986-2410",
+          "via": "text",
+          "context": "Denmark Marriott (Toll-free) +800 10422 Dominica Marriott (Toll-free) +1 800 986 2410 Dominican Republic Marriott (Toll-free) +1 800 956 5620 Ecuador Marri"
+        },
+        {
+          "number": "+18002582555",
+          "display": "800-258-2555",
+          "via": "text",
+          "context": "Hungary Marriott (Toll-free) +06800 11998 India Marriott (Toll-free) +1800 258 2555 Indonesia Marriott (Toll-free) +8001503066 Ireland Marriott (Toll-fre"
+        },
+        {
+          "number": "+18009862454",
+          "display": "800-986-2454",
+          "via": "text",
+          "context": "taly Marriott (Toll-free) +800 22 89 29 00 Jamaica Marriott Toll-free+1 800 986 2454 Toll +8766779028 Japan Marriott (Toll-free) +0120 988 267 Marriott (T"
+        },
+        {
+          "number": "+18766779028",
+          "display": "876-677-9028",
+          "via": "text",
+          "context": "ree) +800 22 89 29 00 Jamaica Marriott Toll-free+1 800 986 2454 Toll +8766779028 Japan Marriott (Toll-free) +0120 988 267 Marriott (Toll) +03-6757-912"
+        },
+        {
+          "number": "+18338756444",
+          "display": "833-875-6444",
+          "via": "text",
+          "context": "479 Pakistan Marriott (Toll) +0518105000 Panama Marriott (Toll-free) +833 875 6444 Paraguay Marriott (Toll) +009 800 441 0010 Peru Marriott (Toll-free)"
+        },
+        {
+          "number": "+18004410010",
+          "display": "800-441-0010",
+          "via": "text",
+          "context": "nama Marriott (Toll-free) +833 875 6444 Paraguay Marriott (Toll) +009 800 441 0010 Peru Marriott (Toll-free) +0800 52184 Philippines Marriott (Toll-free"
+        },
+        {
+          "number": "+18004411205",
+          "display": "800-441-1205",
+          "via": "text",
+          "context": "Marriott (Toll-free) +1 800 1312 0082 Poland Marriott (Toll-free) +00 800 4411205 Portugal Marriott (Toll-free) +800 844094 Puerto Rico Marriott (Toll-"
+        },
+        {
+          "number": "+18008528518",
+          "display": "800-852-8518",
+          "via": "text",
+          "context": "ia Marriott (Toll-free) +800 111 1630 Singapore Marriott (Toll-free) +800 852 8518 South Africa Marriott (Toll) +272 1427 7950 South Korea Marriott (Tol"
+        },
+        {
+          "number": "+18006212137",
+          "display": "800-621-2137",
+          "via": "text",
+          "context": "go Marriott (Toll-free) +1 800 956 5620 Türkiye Marriott (Toll-free) +8006212137 Turks & Caicos Marriott (Toll-free) +1 800 008 3545 United Arab Emira"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/marriottbonvoy",
+        "instagram.com/marriottbonvoy",
+        "x.com/marriottbonvoy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.marriott.com/help/loyalty-customer-support.mi",
+      "finalUrl": "https://www.marriott.com/help/loyalty-customer-support.mi",
+      "fetchedAt": "2026-12-24T22:38:41.852Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Marriott Bonvoy™ Customer Service | Loyalty Customer Support",
+      "contentHash": "b38adc267896df59",
+      "phones": [
+        {
+          "number": "+18006277468",
+          "display": "800-627-7468",
+          "via": "text",
+          "context": "appropriate country code. United States & Canada Marriott (Toll-free) +1-800-627-7468 International Marriott (Toll-free) +80062774680 Australia Marriott (T"
+        },
+        {
+          "number": "+14006889889",
+          "display": "400-688-9889",
+          "via": "text",
+          "context": "67 Cambodia Marriott (Toll) +65 3105 1867 China Marriott (Toll-free) +400 688 9889 Fiji French Polynesia Marriott (Toll) +65 3105 1867 Germany Marriott"
+        },
+        {
+          "number": "+18002582527",
+          "display": "800-258-2527",
+          "via": "text",
+          "context": "g Kong, China Marriott (Toll) +85230181466 India Marriott (Toll-free) +18002582527 Indonesia Marriott (Toll-free) +0800-150-3013 Japan Marriott (Toll-fr"
+        },
+        {
+          "number": "+18008501674",
+          "display": "800-850-1674",
+          "via": "text",
+          "context": "ar Marriott (Toll-free) +800101714 Saudi Arabia Marriott (Toll-free) +8008501674 Singapore Marriott (Toll-free) +800-852-8506 Taiwan, China Marriott ("
+        },
+        {
+          "number": "+18008528506",
+          "display": "800-852-8506",
+          "via": "text",
+          "context": "abia Marriott (Toll-free) +8008501674 Singapore Marriott (Toll-free) +800-852-8506 Taiwan, China Marriott (Toll-free) +00-809-092-923 Thailand Marriott"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/marriottbonvoy",
+        "instagram.com/marriottbonvoy",
+        "x.com/marriottbonvoy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.marriott.com/s/article/customer-support-contact-details",
+      "finalUrl": "https://help.marriott.com/s/article/customer-support-contact-details",
+      "fetchedAt": "2026-12-24T22:38:45.238Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "How Do I Contact Marriott Customer Support?",
+      "contentHash": "66026e4a2c606f1b",
+      "phones": [
+        {
+          "number": "+18005354028",
+          "display": "800-535-4028",
+          "via": "text",
+          "context": "For members in the US and Canada, you can reach the team directly at 1 (800) 535-4028. Contact Methods for Global Support Use the following resources to fi"
+        }
+      ],
+      "hoursMentions": [
+        "The Marriott International Customer Care Team is available 24 hours a day, 7 days a week to assist with your travel needs."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/marriottbonvoy",
+        "instagram.com/marriottbonvoy",
+        "x.com/marriottbonvoy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.marriott.com/s/article/reservations-phone-number",
+      "finalUrl": "https://help.marriott.com/s/article/reservations-phone-number",
+      "fetchedAt": "2026-12-24T22:38:53.244Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "How Do I Contact Marriott Reservations by Phone?",
+      "contentHash": "29be7949b6fd4822",
+      "phones": [
+        {
+          "number": "+18882362427",
+          "display": "888-236-2427",
+          "via": "tel-link",
+          "context": "Toll-Free Reservation Line: 1 (888) 236-2427"
+        },
+        {
+          "number": "+18006277468",
+          "display": "800-627-7468",
+          "via": "tel-link",
+          "context": "Marriott Bonvoy® Member Support: 1 (800) 627-7468"
+        },
+        {
+          "number": "+18002287014",
+          "display": "800-228-7014",
+          "via": "tel-link",
+          "context": "Hearing Impaired (TDD): 1 (800) 228-7014"
+        },
+        {
+          "number": "+18004669695",
+          "display": "800-466-9695",
+          "via": "tel-link",
+          "context": "Edition Reservations: 1 (800) 466-9695"
+        },
+        {
+          "number": "+18002683777",
+          "display": "800-268-3777",
+          "via": "tel-link",
+          "context": "JW Marriott Reservations: 1 (800) 268-3777"
+        },
+        {
+          "number": "+18777873447",
+          "display": "877-787-3447",
+          "via": "tel-link",
+          "context": "St Regis Reservations: 1 (877) 787-3447"
+        },
+        {
+          "number": "+18003253589",
+          "display": "800-325-3589",
+          "via": "tel-link",
+          "context": "The Luxury Collection Reservations: 1 (800) 325-3589"
+        },
+        {
+          "number": "+18005428680",
+          "display": "800-542-8680",
+          "via": "tel-link",
+          "context": "The Ritz-Carlton Reservations: 1 (800) 542-8680"
+        },
+        {
+          "number": "+18779468357",
+          "display": "877-946-8357",
+          "via": "tel-link",
+          "context": "W Hotels Reservations: 1 (877) 946-8357"
+        },
+        {
+          "number": "+18773827299",
+          "display": "877-382-7299",
+          "via": "tel-link",
+          "context": "Gaylord Hotels Reservations: 1 (877) 382-7299"
+        },
+        {
+          "number": "+18002852684",
+          "display": "800-285-2684",
+          "via": "tel-link",
+          "context": "Atlantis Reservations: 1 (800) 285-2684"
+        },
+        {
+          "number": "+18446838959",
+          "display": "844-683-8959",
+          "via": "tel-link",
+          "context": "All-Inclusive Reservations: 1 (844) 683-8959"
+        },
+        {
+          "number": "+18008314004",
+          "display": "800-831-4004",
+          "via": "tel-link",
+          "context": "Meetings and Events: 1 (800) 831-4004"
+        },
+        {
+          "number": "+18337642004",
+          "display": "833-764-2004",
+          "via": "tel-link",
+          "context": "Homes and Villas by Marriott Bonvoy®: 1 (833) 764-2004"
+        },
+        {
+          "number": "+14023901647",
+          "display": "402-390-1647",
+          "via": "tel-link",
+          "context": "All-Inclusive Reservations Globally: +1 (402) 390-1647"
+        },
+        {
+          "number": "+17865222680",
+          "display": "786-522-2680",
+          "via": "tel-link",
+          "context": "Homes and Villas by Marriott Bonvoy® Globally: +1 (786) 522-2680"
+        }
+      ],
+      "hoursMentions": [
+        "In addition to phone support, you can manage your travel 24/7 through our digital channels:"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/marriottbonvoy",
+        "instagram.com/marriottbonvoy",
+        "x.com/marriottbonvoy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

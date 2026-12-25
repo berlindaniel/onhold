@@ -1,0 +1,259 @@
+{
+  "slug": "xcel-energy",
+  "runAt": "2026-12-24T22:39:24.580Z",
+  "pages": [
+    {
+      "url": "https://co.my.xcelenergy.com/s/billing-payment/bill-backer",
+      "finalUrl": "https://co.my.xcelenergy.com/s/billing-payment/bill-backer",
+      "fetchedAt": "2026-12-24T22:38:56.447Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Bill Backer | Billing & Payment | Xcel Energy",
+      "contentHash": "98942e0af62f6350",
+      "phones": [
+        {
+          "number": "+18008952999",
+          "display": "800-895-2999",
+          "via": "tel-link",
+          "context": "Natural gas emergencies: 800-895-2999"
+        },
+        {
+          "number": "+18008954999",
+          "display": "800-895-4999",
+          "via": "tel-link",
+          "context": "800-895-4999"
+        },
+        {
+          "number": "+18004814700",
+          "display": "800-481-4700",
+          "via": "tel-link",
+          "context": "800-481-4700"
+        },
+        {
+          "number": "+18008951999",
+          "display": "800-895-1999",
+          "via": "text",
+          "context": "u need below. Available 24 hours, 7 days a week Electric emergencies: 1-800-895-1999 Natural gas emergencies: 800-895-2999 Telecommunications Relay Servic"
+        }
+      ],
+      "hoursMentions": [
+        "Monday-Friday: 7 a.m.",
+        "Monday-Friday: 8 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/XcelEnergy",
+        "instagram.com/xcelenergy",
+        "x.com/XcelEnergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://mn.my.xcelenergy.com/s/billing-payment/bill-backer",
+      "finalUrl": "https://mn.my.xcelenergy.com/s/billing-payment/bill-backer",
+      "fetchedAt": "2026-12-24T22:39:04.916Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Bill Backer | Billing & Payment | Xcel Energy",
+      "contentHash": "6e7c3ed32cb181ac",
+      "phones": [
+        {
+          "number": "+18008952999",
+          "display": "800-895-2999",
+          "via": "tel-link",
+          "context": "Natural gas emergencies: 800-895-2999"
+        },
+        {
+          "number": "+18008954999",
+          "display": "800-895-4999",
+          "via": "tel-link",
+          "context": "800-895-4999"
+        },
+        {
+          "number": "+18004814700",
+          "display": "800-481-4700",
+          "via": "tel-link",
+          "context": "800-481-4700"
+        },
+        {
+          "number": "+18008951999",
+          "display": "800-895-1999",
+          "via": "text",
+          "context": "u need below. Available 24 hours, 7 days a week Electric emergencies: 1-800-895-1999 Natural gas emergencies: 800-895-2999 Telecommunications Relay Servic"
+        }
+      ],
+      "hoursMentions": [
+        "Monday-Friday: 7 a.m.",
+        "Monday-Friday: 8 a.m."
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/XcelEnergy",
+        "instagram.com/xcelenergy",
+        "x.com/XcelEnergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://co.my.xcelenergy.com/customersupport/s/contactsupport",
+      "finalUrl": "https://co.my.xcelenergy.com/customersupport/s/contactsupport",
+      "fetchedAt": "2026-12-24T22:39:11.792Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "Contact Support | Customer Support | Xcel Energy",
+      "contentHash": "f94e5c5952d27350",
+      "phones": [
+        {
+          "number": "+18008952999",
+          "display": "800-895-2999",
+          "via": "tel-link",
+          "context": "Call 911 for help. After calling 911, contact us at 800-895-2999."
+        },
+        {
+          "number": "+18008954999",
+          "display": "800-895-4999",
+          "via": "tel-link",
+          "context": "800-895-4999"
+        },
+        {
+          "number": "+18004814700",
+          "display": "800-481-4700",
+          "via": "tel-link",
+          "context": "800-481-4700"
+        },
+        {
+          "number": "+18006282121",
+          "display": "800-628-2121",
+          "via": "tel-link",
+          "context": "800-628-2121"
+        },
+        {
+          "number": "+16123305500",
+          "display": "612-330-5500",
+          "via": "tel-link",
+          "context": "612-330-5500"
+        }
+      ],
+      "hoursMentions": [
+        "Monday-Friday: 7 am to 7 pm CT & MT",
+        "Saturday: 9 am to 5 pm CT & MT",
+        "Monday-Friday: 8 am to 5 pm CT & MT",
+        "Available 24 hours a day, 7 days a week.",
+        "Monday-Friday: 7 am to 5 pm CT & MT",
+        "Monday to Friday: 8 am to 5 pm CT"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/XcelEnergy",
+        "instagram.com/XcelEnergy",
+        "x.com/XcelEnergy"
+      ],
+      "textCodes": [
+        "98936"
+      ],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": true,
+        "callback": false,
+        "textSupport": false,
+        "tty": true,
+        "community": true
+      },
+      "note": null
+    },
+    {
+      "url": "https://co.my.xcelenergy.com/customersupport/s/article/How-can-I-contact-the-Xcel-Energy-Claims-Department",
+      "finalUrl": "https://co.my.xcelenergy.com/customersupport/s/article/How-can-I-contact-the-Xcel-Energy-Claims-Department",
+      "fetchedAt": "2026-12-24T22:39:18.459Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "browser",
+      "title": "How can I contact the Xcel Energy Claims Department?, , Xcel Energy",
+      "contentHash": "67bd7e4dce0781ba",
+      "phones": [
+        {
+          "number": "+13032942828",
+          "display": "303-294-2828",
+          "via": "text",
+          "context": "co Xcel Energy – Claims Department PO Box 840 Denver, CO 80201 Phone: 303-294-2828* Michigan, Minnesota, North Dakota, South Dakota and Wisconsin Xcel E"
+        },
+        {
+          "number": "+16122154512",
+          "display": "612-215-4512",
+          "via": "text",
+          "context": "epartment 401 Nicollet Mall – 8th Floor Minneapolis, MN 55401, Phone: 612-215-4512* *Please note that the claims phone numbers go to recorded lines. Ple"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [
+        "facebook.com/XcelEnergy",
+        "instagram.com/XcelEnergy",
+        "x.com/XcelEnergy"
+      ],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Salesforce (Embedded Service / Agentforce)",
+          "evidence": "nsafe-inline' https://service.force.com/embeddedservice/ https://cdn.content.aws-dev2-uswest2.a"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
+      },
+      "note": null
+    }
+  ]
+}

@@ -1,0 +1,562 @@
+{
+  "slug": "liberty-mutual",
+  "runAt": "2026-12-24T22:38:49.175Z",
+  "pages": [
+    {
+      "url": "https://www.libertymutual.com/customer-support",
+      "finalUrl": "https://www.libertymutual.com/customer-support",
+      "fetchedAt": "2026-12-24T22:38:41.723Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Liberty Mutual Customer Service | Liberty Mutual",
+      "contentHash": "adab2cebb01af64c",
+      "phones": [
+        {
+          "number": "+18443498391",
+          "display": "844-349-8391",
+          "via": "tel-link",
+          "context": "844-349-8391(personal insurance)"
+        },
+        {
+          "number": "+18449251271",
+          "display": "844-925-1271",
+          "via": "tel-link",
+          "context": "844-925-1271(small business insurance)"
+        },
+        {
+          "number": "+18002252467",
+          "display": "800-225-2467",
+          "via": "tel-link",
+          "context": "Or call:800-2CLAIMS"
+        },
+        {
+          "number": "+18443252467",
+          "display": "844-325-2467",
+          "via": "tel-link",
+          "context": "Call:844-325-2467"
+        },
+        {
+          "number": "+18003620000",
+          "display": "800-362-0000",
+          "via": "tel-link",
+          "context": "Call:800-362-0000"
+        },
+        {
+          "number": "+18446298981",
+          "display": "844-629-8981",
+          "via": "tel-link",
+          "context": "844-629-8981"
+        },
+        {
+          "number": "+18777623101",
+          "display": "877-762-3101",
+          "via": "tel-link",
+          "context": "877-762-3101"
+        },
+        {
+          "number": "+16173579500",
+          "display": "617-357-9500",
+          "via": "tel-link",
+          "context": "Q: How do I report fraud? A: Contact Liberty Mutual immediately if you believe you need to report insurance fraud.Report fraudOr dial our fraud line at 617-357-9500."
+        },
+        {
+          "number": "+18002908711",
+          "display": "800-290-8711",
+          "via": "tel-link",
+          "context": "Q: What's the best way to get customer support at Liberty Mutual? A: The easiest — and fastest — way to get answers to your customer support questions is by logging in online. Use our customer portal to view and manage y"
+        },
+        {
+          "number": "+18002952723",
+          "display": "800-295-2723",
+          "via": "tel-link",
+          "context": "800-295-2723 (personal insurance)"
+        },
+        {
+          "number": "+18449251273",
+          "display": "844-925-1273",
+          "via": "tel-link",
+          "context": "844-925-1273 (small business insurance)"
+        }
+      ],
+      "hoursMentions": [
+        "Log in to view your policy, make changes, and get insurance help 24/7.",
+        "24/7 Roadside Assistance"
+      ],
+      "emails": [
+        "abuse@libertymutual.com"
+      ],
+      "socials": [
+        "facebook.com/libertymutual",
+        "instagram.com/libertymutual"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File an auto glass claim",
+          "url": "https://submit.glassclaim.com/SelfService/Default.aspx?ClientTag=6D13AEF6-CE16-400F-9A29-A1AED5C47D48"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim against a Liberty Mutual customer",
+          "url": "https://www.libertymutual.com/claims-center/third-party-claims"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://fileaclaim.libertymutual.com/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.libertymutual.com/customer-support/frequently-asked-questions",
+      "finalUrl": "https://www.libertymutual.com/customer-support/frequently-asked-questions",
+      "fetchedAt": "2026-12-24T22:38:43.256Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Frequently Asked Questions | Liberty Mutual",
+      "contentHash": "b9f6580a0bf717ae",
+      "phones": [
+        {
+          "number": "+18443498391",
+          "display": "844-349-8391",
+          "via": "tel-link",
+          "context": "844-349-8391(personal insurance)"
+        },
+        {
+          "number": "+18449251271",
+          "display": "844-925-1271",
+          "via": "tel-link",
+          "context": "844-925-1271(small business insurance)"
+        },
+        {
+          "number": "+18002252467",
+          "display": "800-225-2467",
+          "via": "tel-link",
+          "context": "Or call:800-2CLAIMS"
+        },
+        {
+          "number": "+18443252467",
+          "display": "844-325-2467",
+          "via": "tel-link",
+          "context": "Call:844-325-2467"
+        },
+        {
+          "number": "+18003620000",
+          "display": "800-362-0000",
+          "via": "tel-link",
+          "context": "Call:800-362-0000"
+        },
+        {
+          "number": "+18446298981",
+          "display": "844-629-8981",
+          "via": "tel-link",
+          "context": "844-629-8981"
+        },
+        {
+          "number": "+18777623101",
+          "display": "877-762-3101",
+          "via": "tel-link",
+          "context": "877-762-3101"
+        },
+        {
+          "number": "+16173579500",
+          "display": "617-357-9500",
+          "via": "tel-link",
+          "context": "Q: How do I report fraud?A: Contact Liberty Mutual immediately if you believe you need to report insurance fraud.Report fraudOr dial our fraud line at 617-357-9500."
+        },
+        {
+          "number": "+18002908711",
+          "display": "800-290-8711",
+          "via": "tel-link",
+          "context": "Q: What's the best way to get customer support at Liberty Mutual?A: The easiest — and fastest — way to get answers to your customer support questions is by logging in online. Use our customer portal to view and manage yo"
+        },
+        {
+          "number": "+18002952723",
+          "display": "800-295-2723",
+          "via": "tel-link",
+          "context": "800-295-2723 (personal insurance)"
+        },
+        {
+          "number": "+18449251273",
+          "display": "844-925-1273",
+          "via": "tel-link",
+          "context": "844-925-1273 (small business insurance)"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 Roadside Assistance"
+      ],
+      "emails": [
+        "abuse@libertymutual.com"
+      ],
+      "socials": [
+        "facebook.com/libertymutual",
+        "instagram.com/libertymutual"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File an auto glass claim",
+          "url": "https://submit.glassclaim.com/SelfService/Default.aspx?ClientTag=6D13AEF6-CE16-400F-9A29-A1AED5C47D48"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim against a Liberty Mutual customer",
+          "url": "https://www.libertymutual.com/claims-center/third-party-claims"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://fileaclaim.libertymutual.com/"
+        },
+        {
+          "task": "claim",
+          "label": "File a glass claim",
+          "url": "https://selfservice.glassclaim.com/?issPage=entry-page&clienttag=6D13AEF6-CE16-400F-9A29-A1AED5C47D48"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.libertymutual.com/customer-support/claims-support",
+      "finalUrl": "https://www.libertymutual.com/customer-support/claims-support",
+      "fetchedAt": "2026-12-24T22:38:44.690Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Claims Support | Liberty Mutual",
+      "contentHash": "cccdcc88c24f3e31",
+      "phones": [
+        {
+          "number": "+18443498391",
+          "display": "844-349-8391",
+          "via": "tel-link",
+          "context": "844-349-8391(personal insurance)"
+        },
+        {
+          "number": "+18449251271",
+          "display": "844-925-1271",
+          "via": "tel-link",
+          "context": "844-925-1271(small business insurance)"
+        },
+        {
+          "number": "+18002252467",
+          "display": "800-225-2467",
+          "via": "tel-link",
+          "context": "Or call:800-2CLAIMS"
+        },
+        {
+          "number": "+18443252467",
+          "display": "844-325-2467",
+          "via": "tel-link",
+          "context": "Call:844-325-2467"
+        },
+        {
+          "number": "+18003620000",
+          "display": "800-362-0000",
+          "via": "tel-link",
+          "context": "Call:800-362-0000"
+        },
+        {
+          "number": "+18446298981",
+          "display": "844-629-8981",
+          "via": "tel-link",
+          "context": "844-629-8981"
+        },
+        {
+          "number": "+18777623101",
+          "display": "877-762-3101",
+          "via": "tel-link",
+          "context": "877-762-3101"
+        },
+        {
+          "number": "+18002952723",
+          "display": "800-295-2723",
+          "via": "tel-link",
+          "context": "800-295-2723 (personal insurance)"
+        },
+        {
+          "number": "+18449251273",
+          "display": "844-925-1273",
+          "via": "tel-link",
+          "context": "844-925-1273 (small business insurance)"
+        }
+      ],
+      "hoursMentions": [
+        "You can file your claim online, track its progress, and manage your claim whenever you'd like, 24/7.",
+        "24/7 Roadside Assistance"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/libertymutual",
+        "instagram.com/libertymutual"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File an auto glass claim",
+          "url": "https://submit.glassclaim.com/SelfService/Default.aspx?ClientTag=6D13AEF6-CE16-400F-9A29-A1AED5C47D48"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim against a Liberty Mutual customer",
+          "url": "https://www.libertymutual.com/claims-center/third-party-claims"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://fileaclaim.libertymutual.com/"
+        },
+        {
+          "task": "claim",
+          "label": "File a glass claim",
+          "url": "https://selfservice.glassclaim.com/?issPage=entry-page&clienttag=6D13AEF6-CE16-400F-9A29-A1AED5C47D48"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.libertymutual.com/vehicle/auto-insurance/coverage/roadside-assistance",
+      "finalUrl": "https://www.libertymutual.com/vehicle/auto-insurance/coverage/roadside-assistance",
+      "fetchedAt": "2026-12-24T22:38:46.182Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "24-Hour Roadside Assistance | Liberty Mutual",
+      "contentHash": "ded67a4a4f7b4773",
+      "phones": [
+        {
+          "number": "+18002953428",
+          "display": "800-295-3428",
+          "via": "tel-link",
+          "context": "800-295-3428(personal insurance)"
+        },
+        {
+          "number": "+18449251271",
+          "display": "844-925-1271",
+          "via": "tel-link",
+          "context": "844-925-1271(small business insurance)"
+        },
+        {
+          "number": "+18002252467",
+          "display": "800-225-2467",
+          "via": "tel-link",
+          "context": "Or call:800-2CLAIMS"
+        },
+        {
+          "number": "+18443252467",
+          "display": "844-325-2467",
+          "via": "tel-link",
+          "context": "Call:844-325-2467"
+        },
+        {
+          "number": "+18003620000",
+          "display": "800-362-0000",
+          "via": "tel-link",
+          "context": "Call:800-362-0000"
+        },
+        {
+          "number": "+18446298981",
+          "display": "844-629-8981",
+          "via": "tel-link",
+          "context": "844-629-8981"
+        },
+        {
+          "number": "+18777623101",
+          "display": "877-762-3101",
+          "via": "tel-link",
+          "context": "877-762-3101"
+        },
+        {
+          "number": "+18449251273",
+          "display": "844-925-1273",
+          "via": "tel-link",
+          "context": "844-925-1273 (small business insurance)"
+        }
+      ],
+      "hoursMentions": [
+        "To get 24/7 help, call: 877-762-3101",
+        "24/7 Roadside Assistance"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/libertymutual",
+        "instagram.com/libertymutual"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File an auto glass claim",
+          "url": "https://submit.glassclaim.com/SelfService/Default.aspx?ClientTag=6D13AEF6-CE16-400F-9A29-A1AED5C47D48"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim against a Liberty Mutual customer",
+          "url": "https://www.libertymutual.com/claims-center/third-party-claims"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://fileaclaim.libertymutual.com/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.libertymutual.com/cancelling-your-policy",
+      "finalUrl": "https://www.libertymutual.com/cancelling-your-policy",
+      "fetchedAt": "2026-12-24T22:38:47.653Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Cancelling Your Policy | Liberty Mutual",
+      "contentHash": "33667912ec9a6c01",
+      "phones": [
+        {
+          "number": "+18443498391",
+          "display": "844-349-8391",
+          "via": "tel-link",
+          "context": "844-349-8391(personal insurance)"
+        },
+        {
+          "number": "+18449251271",
+          "display": "844-925-1271",
+          "via": "tel-link",
+          "context": "844-925-1271(small business insurance)"
+        },
+        {
+          "number": "+18002252467",
+          "display": "800-225-2467",
+          "via": "tel-link",
+          "context": "Or call:800-2CLAIMS"
+        },
+        {
+          "number": "+18443252467",
+          "display": "844-325-2467",
+          "via": "tel-link",
+          "context": "Call:844-325-2467"
+        },
+        {
+          "number": "+18003620000",
+          "display": "800-362-0000",
+          "via": "tel-link",
+          "context": "Call:800-362-0000"
+        },
+        {
+          "number": "+18446298981",
+          "display": "844-629-8981",
+          "via": "tel-link",
+          "context": "844-629-8981"
+        },
+        {
+          "number": "+18777623101",
+          "display": "877-762-3101",
+          "via": "tel-link",
+          "context": "877-762-3101"
+        },
+        {
+          "number": "+18002908711",
+          "display": "800-290-8711",
+          "via": "tel-link",
+          "context": "If you're moving to a state, let Liberty Mutual help ease the transition. You may not need to switch providers. Give us a call at 800-290-8711 and our customer service experts can help you get a quote for insurance in yo"
+        },
+        {
+          "number": "+18002952723",
+          "display": "800-295-2723",
+          "via": "tel-link",
+          "context": "800-295-2723 (personal insurance)"
+        },
+        {
+          "number": "+18449251273",
+          "display": "844-925-1273",
+          "via": "tel-link",
+          "context": "844-925-1273 (small business insurance)"
+        }
+      ],
+      "hoursMentions": [
+        "24/7 Roadside Assistance"
+      ],
+      "emails": [],
+      "socials": [
+        "facebook.com/libertymutual",
+        "instagram.com/libertymutual"
+      ],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "claim",
+          "label": "File an auto glass claim",
+          "url": "https://submit.glassclaim.com/SelfService/Default.aspx?ClientTag=6D13AEF6-CE16-400F-9A29-A1AED5C47D48"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim against a Liberty Mutual customer",
+          "url": "https://www.libertymutual.com/claims-center/third-party-claims"
+        },
+        {
+          "task": "claim",
+          "label": "File a claim",
+          "url": "https://fileaclaim.libertymutual.com/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": true,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

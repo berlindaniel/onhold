@@ -1,0 +1,537 @@
+{
+  "slug": "fpl",
+  "name": "Florida Power & Light (FPL)",
+  "shortName": "FPL",
+  "industry": "utilities",
+  "domain": "fpl.com",
+  "hq": "Juno Beach, FL",
+  "seeds": [
+    "https://www.fpl.com/support/contact.html",
+    "https://www.fpl.com/northwest/support/contact-us.html",
+    "https://www.fpl.com/support/report-concerns.html",
+    "https://www.fpl.com/support/contact/general-support/topic-not-listed.html",
+    "https://www.fpl.com/reliability/power-disturbances/claims-policy.html"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "FPL supplies electricity in Florida. Customer service has one number for most of the state and another for Northwest Florida; outages and downed power lines go to 1-800-468-8243 at any time in both regions. A virtual assistant named Julia answers questions on the website.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "customer-service",
+      "label": "Customer service (Florida except Northwest)",
+      "number": "+18889888249",
+      "display": "1-888-988-8249",
+      "vanity": null,
+      "primary": true,
+      "area": "Florida except Northwest",
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "Account questions"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "19:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "09:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "FPL asks callers to have a full Social Security number, or the FPL account number and the last four digits of the Social Security number.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s9"
+      ]
+    },
+    {
+      "id": "outage-emergency",
+      "label": "Outage and downed power line (all FPL areas)",
+      "number": "+18004688243",
+      "display": "1-800-468-8243",
+      "vanity": "1-800-4-OUTAGE",
+      "primary": false,
+      "handles": [
+        "Power outage",
+        "Downed power line",
+        "Unsafe electrical equipment"
+      ],
+      "hours": {
+        "kind": "always"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "FPL says to call 911 for life-threatening emergencies.",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s1",
+        "s3",
+        "s6"
+      ]
+    },
+    {
+      "id": "customer-service-northwest",
+      "label": "Customer service (Northwest Florida)",
+      "number": "+18883264853",
+      "display": "1-888-326-4853",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Billing",
+        "Start or stop service",
+        "Account questions"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/Chicago",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:00",
+            "close": "18:00"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "16:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "urgent-account",
+      "label": "Urgent account questions (agent)",
+      "number": "+18339190948",
+      "display": "1-833-919-0948",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Urgent account inquiries"
+      ],
+      "hours": {
+        "kind": "weekly",
+        "tz": "America/New_York",
+        "spans": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "07:30",
+            "close": "19:30"
+          },
+          {
+            "days": [
+              "sat"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ]
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": "FPL's help page lists this line to \"speak with an agent for urgent account inquiries\".",
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "claims",
+      "label": "Damage claims hotline",
+      "number": "+18884437717",
+      "display": "1-888-443-7717",
+      "vanity": null,
+      "primary": false,
+      "handles": [
+        "Equipment damage claim",
+        "Food loss claim"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s5"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": "Julia",
+    "surfaces": [
+      "web"
+    ],
+    "url": "https://www.fpl.com/support/contact.html",
+    "frontDoor": "ai",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": null,
+    "vendor": null,
+    "note": "The contact page opens a chat with Julia, introduced as \"your virtual support expert\", in English and Spanish. No FPL page read says whether an agent can join the chat.",
+    "shortcut": null,
+    "sources": [
+      "s1"
+    ]
+  },
+  "channels": [
+    {
+      "type": "email",
+      "label": "Support email",
+      "value": "support@fpl.com",
+      "url": "https://www.fpl.com/support/contact/general-support/topic-not-listed.html",
+      "staffedByPeople": null,
+      "note": "FPL asks for the bill account number, the last four digits of the Social Security number and a description, and says most requests get a response within minutes.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Online outage report and status",
+      "value": null,
+      "url": "https://www.fpl.com/my-account/web-outage.html",
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s3",
+        "s13"
+      ]
+    },
+    {
+      "type": "accessibility",
+      "label": "Relay service (hearing or speech)",
+      "value": "Dial 711",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s9"
+      ]
+    },
+    {
+      "type": "mail",
+      "label": "Mailing address",
+      "value": "General Mail Facility, Miami, FL 33188-0001",
+      "url": null,
+      "staffedByPeople": null,
+      "note": null,
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "change",
+      "label": "Start, stop or move service",
+      "path": "online",
+      "url": "https://www.fpl.com/landing/service-order.html",
+      "note": "Service can be started, stopped or moved on FPL.com. FPL says it can typically connect service the same day if the order arrives by 12 p.m. Monday to Saturday, otherwise the following business day. Customers who need service at both addresses for more than 45 days must open a second account instead of transferring.",
+      "specs": [
+        {
+          "label": "Information needed",
+          "value": "Service address and start date and ID"
+        },
+        {
+          "label": "Condition: overlap at two addresses",
+          "value": "45 days maximum for a transfer"
+        },
+        {
+          "label": "Web",
+          "value": "Start or stop or move form on FPL.com"
+        },
+        {
+          "label": "Connection time",
+          "value": "Same day if ordered by 12 p.m. Mon to Sat"
+        },
+        {
+          "label": "Connection time (later orders)",
+          "value": "Next business day"
+        }
+      ],
+      "sources": [
+        "s7"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Question a bill that looks wrong",
+      "path": "contact",
+      "url": "https://www.fpl.com/support/contact/balance-and-billing-information/i-have-a-question-about-my-bill/too-high/too-high-yes/i-feel-my-bill-is-wrong.html",
+      "note": "FPL says it cannot handle a bill that feels wrong online and asks customers to call 1-888-988-8249 with the account number and the last four digits of the Social Security number.",
+      "specs": [
+        {
+          "label": "Information needed",
+          "value": "Account number and last four digits of SSN"
+        },
+        {
+          "label": "Phone",
+          "value": "1-888-988-8249"
+        },
+        {
+          "label": "Escalation",
+          "value": "Florida Public Service Commission at 800-342-3552"
+        }
+      ],
+      "sources": [
+        "s9",
+        "s11"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Ask for more time to pay",
+      "path": "online",
+      "url": "https://www.fpl.com/account/bill/payment-extension.html",
+      "note": "Eligibility for an online payment extension depends on payment history, time as a customer and the past-due amount. The payment still counts as late: the charge is $5 or 1.5% of the past-due balance, whichever is greater. Missing the extended date can lead to disconnection.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "Based on payment history and past-due amount"
+        },
+        {
+          "label": "Late payment fee",
+          "value": "$5 or 1.5% of past-due balance (whichever is greater)"
+        },
+        {
+          "label": "Condition",
+          "value": "Service may be shut off if the new date is missed"
+        },
+        {
+          "label": "Web",
+          "value": "Request Extension button on FPL.com"
+        },
+        {
+          "label": "Response time",
+          "value": "Immediate online confirmation"
+        }
+      ],
+      "sources": [
+        "s10"
+      ]
+    },
+    {
+      "task": "claim",
+      "label": "Claim for damage or food loss",
+      "path": "online",
+      "url": "https://www.fpl.com/reliability/power-disturbances/claims-policy.html",
+      "note": "Equipment and food loss claims start with an online form. FPL says it is not responsible for losses caused by weather, animals or third parties, and uses depreciation to set compensation. Its goal is a decision within 30 days of receiving all relevant information. A denied claim can be appealed to a claims agent.",
+      "specs": [
+        {
+          "label": "Exclusion",
+          "value": "Weather and animal contact and third-party damage"
+        },
+        {
+          "label": "Condition",
+          "value": "Repair estimates or receipts and photos"
+        },
+        {
+          "label": "Web",
+          "value": "Equipment or Food Loss Claim form"
+        },
+        {
+          "label": "Phone",
+          "value": "1-888-443-7717"
+        },
+        {
+          "label": "Response time",
+          "value": "30 days after all information (goal)"
+        },
+        {
+          "label": "Escalation",
+          "value": "Appeal to a claims agent or small claims court"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "File a complaint with the state",
+      "path": "online",
+      "url": "https://www.floridapsc.com/consumer-complaint-form",
+      "note": "The Florida Public Service Commission takes electric complaints through an online form and by phone at 800-342-3552, in English and Spanish, 8 a.m. to 5 p.m. Eastern, Monday to Friday except state holidays. Online submissions may be public records.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Submission may become a public record"
+        },
+        {
+          "label": "Web",
+          "value": "Florida PSC consumer complaint form"
+        },
+        {
+          "label": "Phone",
+          "value": "800-342-3552 (Mon to Fri 8 a.m. to 5 p.m. ET)"
+        }
+      ],
+      "sources": [
+        "s12",
+        "s11"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Julia, a virtual support expert, answers first in chat on FPL's website. FPL's pages do not describe what answers first on its phone lines.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Electric Investor-Owned Utilities: South 2026",
+      "value": 76,
+      "scale": 100,
+      "industryAverage": 75,
+      "year": 2026,
+      "sources": [
+        "s14"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact Us",
+      "url": "https://www.fpl.com/support/contact.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "FPL Northwest FL: Contact Us",
+      "url": "https://www.fpl.com/northwest/support/contact-us.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Report Power Related Concerns",
+      "url": "https://www.fpl.com/support/report-concerns.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "I have a different issue",
+      "url": "https://www.fpl.com/support/contact/general-support/topic-not-listed.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "Power Disturbances Claims Policy",
+      "url": "https://www.fpl.com/reliability/power-disturbances/claims-policy.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "FPL Northwest FL: Safety",
+      "url": "https://www.fpl.com/northwest/about/safety.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Service Order (start, stop, move and deposit FAQs)",
+      "url": "https://www.fpl.com/landing/service-order.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "I feel my bill is wrong",
+      "url": "https://www.fpl.com/support/contact/balance-and-billing-information/i-have-a-question-about-my-bill/too-high/too-high-yes/i-feel-my-bill-is-wrong.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "Payment Extension",
+      "url": "https://www.fpl.com/account/bill/payment-extension.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s11": {
+      "title": "Contact Information",
+      "url": "https://www.floridapsc.com/contact-information",
+      "publisher": "Florida Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s12": {
+      "title": "Consumer Complaint Form",
+      "url": "https://www.floridapsc.com/consumer-complaint-form",
+      "publisher": "Florida Public Service Commission",
+      "kind": "regulator",
+      "checkedAt": "2026-12-24"
+    },
+    "s13": {
+      "title": "Power Outages (report or check status)",
+      "url": "https://www.fpl.com/my-account/web-outage.html",
+      "publisher": "Florida Power & Light",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s14": {
+      "title": "ACSI Electric Investor-Owned Utilities 2026",
+      "url": "https://theacsi.com/industries/energy-utilities/investor-owned-utilities/electric-investor-owned-utilities/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}
