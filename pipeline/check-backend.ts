@@ -45,5 +45,13 @@ const other = await post('https://example.com');
 result('other sites are refused', other.status === 403 && other.text.includes('Origin'), `${other.status} ${other.text}`);
 const own = await post(new URL(site).origin);
 result('the form is reachable and an invalid bot test is refused', own.status === 403 && own.text.includes('Bot test'), `${own.status} ${own.text} (502: a setting or the visitor address is missing, or a test key is in use)`);
+const deletion = await fetch(`${intake}/v1/deletions`, {
+  method: 'POST',
+  headers: { origin: new URL(site).origin, 'content-type': 'application/json' },
+  body: JSON.stringify({ code: `20260101-${'0'.repeat(64)}`, token: 'check' }),
+  signal: AbortSignal.timeout(20_000),
+}).then(async (r) => ({ status: r.status, text: await r.text() }));
+result('a deletion without a bot test is refused', deletion.status === 403 && deletion.text.includes('Bot test'), `${deletion.status} ${deletion.text}`);
+await refused('the public key cannot delete a report', db('rpc/delete_by_code', { method: 'POST', body: { codes: [] } }));
 console.log(failed ? `${failed} failed` : 'All checks passed. Still needed by hand: one report from a phone and one from a computer.');
 process.exitCode = failed ? 1 : 0;

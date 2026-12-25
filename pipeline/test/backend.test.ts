@@ -7,7 +7,7 @@
  */
 import { after, before, test } from 'node:test';
 import assert from 'node:assert/strict';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import postgres from 'postgres';
 import { DB_URL, db, isLocal } from '../lib/db.ts';
 import type { Report } from '../schema.ts';
@@ -27,6 +27,10 @@ const today = new Date().toISOString().slice(0, 10);
 const daysAgo = (n: number) => new Date(Date.parse(today) - n * 86_400_000).toISOString().slice(0, 10);
 const RUN = `${process.pid}-${Date.now()}`;
 const address = () => `198.51.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+const secret = () => randomUUID().replaceAll('-', '') + randomUUID().replaceAll('-', '');
+const hashOf = (text: string) => createHash('sha256').update(text).digest('hex');
+/** As the receipt shows it. */
+const codeOf = (deleteCode: string, day = today) => `${day.replaceAll('-', '')}-${deleteCode}`;
 
 const report = (over: Record<string, unknown> = {}) => ({
   company: A, contacted_on: today, contacted_hour: 14, request: 'refund', channel: 'phone', ai_share: 30,
@@ -34,7 +38,7 @@ const report = (over: Record<string, unknown> = {}) => ({
   rating_overall: 4, rating_access: 4, rating_speed: 3, rating_resolution: 5, rating_people: 5, rating_automation: 2, comment: null, ...over,
 });
 
-interface Sender { id?: string; address?: string; token?: string; website?: string; origin?: string; consent?: unknown }
+interface Sender { id?: string; address?: string; token?: string; website?: string; origin?: string; deleteCode?: string; consent?: unknown }
 /** Through the intake Worker, like the form. Every call is a new address unless given. */
 const submit = (body: unknown, s: Sender = {}) =>
   fetch(`${INTAKE}/v1/reports`, {
@@ -42,8 +46,16 @@ const submit = (body: unknown, s: Sender = {}) =>
     headers: { origin: s.origin ?? SITE, 'content-type': 'application/json', 'cf-connecting-ip': s.address ?? address() },
     body: JSON.stringify({
       id: s.id ?? randomUUID(), report: body, token: s.token ?? 'test', website: s.website ?? '',
-      consent: s.consent ?? { version: 1, publish: true, model: true, commercial: false },
+      delete_code: s.deleteCode ?? secret(), consent: s.consent ?? { version: 1, publish: true, model: true, commercial: false },
     }),
+  }).then(async (r) => { await r.text(); return r.status; });
+
+/** Through the intake Worker, like the delete page. */
+const remove = (code: unknown, s: Sender = {}) =>
+  fetch(`${INTAKE}/v1/deletions`, {
+    method: 'POST',
+    headers: { origin: s.origin ?? SITE, 'content-type': 'application/json', 'cf-connecting-ip': s.address ?? address() },
+    body: JSON.stringify({ code, token: s.token ?? 'test' }),
   }).then(async (r) => { await r.text(); return r.status; });
 
 type Row = Record<string, any>;
@@ -73,7 +85,7 @@ const status = (expected: number) => (error: { status?: number; message: string 
 
 /** A queue message as the consumer would hand it to the database. */
 const item = (over: Record<string, unknown> = {}, more: Record<string, unknown> = {}) => ({
-  id: randomUUID(), created_at: new Date().toISOString(), report: report(over), address: address(), consent: { version: 1, model: true, commercial: false }, ...more,
+  id: randomUUID(), created_at: new Date().toISOString(), report: report(over), address: address(), delete_hash: hashOf(secret()), consent: { version: 1, model: true, commercial: false }, ...more,
 });
 const ingest = (items: unknown[]) => sql`select public.ingest_batch(${sql.json(items as never)})`;
 /** Straight into the table, for tests about figures and not about intake. */
@@ -186,22 +198,58 @@ test('one network is limited at the edge each minute and in the database each ho
   assert.equal(n, 30);
 });
 
-test('a removed report leaves nothing behind, and the public cannot remove one', async () => {
-  const row = await send({ comment: 'please remove me later on' });
+test('the reporter deletes with the receipt code, and nothing is left behind', async () => {
+  const deleteCode = secret();
+  const row = await send({ comment: 'please remove me later on' }, { deleteCode });
+  const other = await send();
   await score();
-  await assert.rejects(rpc('delete_report', { code: 'any' }), status(404));
-  await sql`select intake.erase(${row.id})`;
-  assert.equal(await rowOf(row.id), undefined);
+  assert.equal(await remove(codeOf(deleteCode)), 202);
+  await until(async () => !(await rowOf(row.id)), 'report deleted');
   for (const table of ['comments', 'bands', 'senders', 'receipts']) {
     assert.equal((await sql`select 1 from ${sql(`intake.${table}`)} where report_id = ${row.id}`).length, 0, table);
   }
   assert.equal((await sql`select 1 from intake.deletions where report_id = ${row.id}`).length, 1);
+  assert.ok(await rowOf(other.id), 'only that report');
+});
+
+test('nobody deletes a report without its code', async () => {
+  const deleteCode = secret();
+  const row = await send({}, { deleteCode });
+  await score();
+  const [{ delete_hash }] = await sql`select delete_hash from intake.receipts where report_id = ${row.id}`;
+  assert.equal(delete_hash, hashOf(deleteCode), 'only the hash is kept');
+
+  // Refused at the door.
+  assert.equal(await remove(codeOf(deleteCode), { token: '' }), 403);
+  assert.equal(await remove(codeOf(deleteCode), { origin: 'https://example.com' }), 403);
+  for (const bad of [deleteCode, codeOf(deleteCode, '2026-02-30'), codeOf(deleteCode, '0000-01-01'), codeOf('%'.repeat(64)), codeOf(''), null, { $ne: '' }]) {
+    assert.equal(await remove(bad), 400, JSON.stringify(bad));
+  }
+  const net = address();
+  const flood = await Promise.all(Array.from({ length: 14 }, () => remove(codeOf(secret()), { address: net })));
+  assert.equal(flood.filter((status) => status === 429).length, 4, flood.join(' '));
+
+  // Codes that match nothing: made up, another day, and the stored hash itself, as if it had leaked.
+  const tries = [secret(), delete_hash as string].map((s) => ({ day: today, hash: hashOf(s) }));
+  const [{ gone }] = await sql`select public.delete_by_code(${sql.json([...tries, { day: daysAgo(1), hash: delete_hash }])}) as gone`;
+  assert.deepEqual(gone, []);
+
+  // A report's id is public. Sending it again with another code must not attach that code, also once the id is forgotten.
+  const mine = secret();
+  assert.equal(await submit(report(), { id: row.id, deleteCode: mine }), 202);
+  await sleep(1500);
+  await sql`delete from intake.ids where id = ${row.id}`;
+  assert.equal(await submit(report(), { id: row.id, deleteCode: mine }), 202);
+  await until(async () => (await sql`select 1 from intake.rejects where id = ${row.id}`).length, 'second report under the same id refused');
+  assert.deepEqual((await sql`select public.delete_by_code(${sql.json([{ day: today, hash: hashOf(mine) }])}) as gone`)[0].gone, []);
+  assert.equal((await sql`select 1 from public.reports where id = ${row.id}`).length, 1);
+  await sql`delete from intake.rejects where id = ${row.id}`;
 });
 
 test('the public cannot write, moderate, run jobs or read private columns', async () => {
   const denied = (error: { status?: number }) => { assert.ok([401, 403, 404].includes(error.status!), String(error.status)); return true; };
   for (const [name, body] of [
-    ['ingest_batch', { items: [] }], ['archive_lot', {}], ['score_reports', {}], ['refresh_stats', {}], ['maintain', {}],
+    ['ingest_batch', { items: [] }], ['archive_lot', {}], ['delete_by_code', { codes: [] }], ['score_reports', {}], ['refresh_stats', {}], ['maintain', {}],
     ['live_figures', {}], ['review_queue', {}], ['review_summary', {}], ['moderate', { ids: [], action: 'publish' }], ['take_snapshot', { facts: [] }],
   ] as const) await assert.rejects(rpc(name, body), denied, name);
   await assert.rejects(db('reports', { method: 'POST', body: { company: A } }), denied);
@@ -315,13 +363,14 @@ test('the modeling view never uses a snapshot from the day of the contact or lat
   assert.ok(DB_URL);
 });
 
-test('reports older than 90 days move to the archive and figures stay', async () => {
+test('reports older than 90 days move to the archive, figures stay, and the delete code ends', async () => {
   const cron = () => fetch(`${JOBS}/__scheduled?cron=*+*+*+*+*`).catch(() => { throw new Error(`No jobs Worker at ${JOBS}. Run pnpm workers:jobs`); });
   await clean();
   const day = daysAgo(100);
+  const code = secret();
   const old = [0, 1].map((i) => item(
     { company: B, contacted_on: day, ...(i ? { comment: 'My name is Jordan and nobody helped', comment_state: 'held' } : {}) },
-    { created_at: `${day}T12:00:00.000Z` },
+    { created_at: `${day}T12:00:00.000Z`, ...(i ? {} : { delete_hash: hashOf(code) }) },
   ));
   await ingest(old);
   // As it stood when the reports were new: summed then, and not again.
@@ -336,6 +385,7 @@ test('reports older than 90 days move to the archive and figures stay', async ()
     await refresh();
     assert.equal((await sql`select n from intake.day_stats where company = ${B}`)[0].n, 2);
     assert.equal((await sql`select reports from export.archived where day = ${day}`)[0].reports, 1);
+    assert.deepEqual((await sql`select public.delete_by_code(${sql.json([{ day, hash: hashOf(code) }])}) as gone`)[0].gone, []);
   } finally {
     await sql`delete from export.archived where day = ${day}`;
     await sql`delete from export.rows where report_id = ${old[0].id}`;

@@ -2,7 +2,8 @@
 /** What a report leaves behind, in plain terms: no provider names, no storage methods. Keep in step with supabase/migrations, workers/ and CONSENT_VERSION in shared/report.ts. */
 import Base from '../layouts/Base.astro';
 import { ASKS_DATA_USE, BACKEND } from '../lib/backend.ts';
-import { REPO_URL } from '../lib/data.ts';
+import { REPO_URL, href } from '../lib/data.ts';
+import { CODE_DAYS } from '../../shared/delete-code.ts';
 ---
 <Base title="Privacy | Onhold" description="Data stored by Onhold. Purpose. Retention. Third parties.">
   <div class="wrap page">
@@ -48,6 +49,7 @@ import { REPO_URL } from '../lib/data.ts';
             <dl class="spec panel">
               <div><dt>Name, email, account</dt><dd>Not collected</dd></div>
               <div><dt>Network address</dt><dd>Rate limit and fake report check. Not stored in readable form. Deleted after 90 days.</dd></div>
+              <div><dt>Delete code</dt><dd>Not stored in readable form. Deleted after 90 days.</dd></div>
               <div><dt>Comment as written</dt><dd>Review only. Deleted after 90 days.</dd></div>
             </dl>
           </section>
@@ -56,7 +58,7 @@ import { REPO_URL } from '../lib/data.ts';
             <h2 id="services-title">Service providers</h2>
             <dl class="spec panel">
               <div><dt>Hosting and storage</dt><dd>Site visits + report data</dd></div>
-              <div><dt>Bot test</dt><dd>Network address + browser data (report form only)</dd></div>
+              <div><dt>Bot test</dt><dd>Network address + browser data (report form and report deletion only)</dd></div>
             </dl>
           </section>
         </>
@@ -74,7 +76,8 @@ import { REPO_URL } from '../lib/data.ts';
       <section aria-labelledby="request-title">
         <h2 id="request-title">Deletion request</h2>
         <dl class="spec panel">
-          <div><dt>Method</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>{BACKEND ? 'Public request form' : 'Public GitHub issue'}</a>{BACKEND && ' (external account required)'}</dd></div>
+          {BACKEND && <div><dt>With delete code</dt><dd><a href={href('/delete/')}>Report deletion</a> for {CODE_DAYS} days</dd></div>}
+          <div><dt>{BACKEND ? 'Without code' : 'Method'}</dt><dd><a href={`${REPO_URL}/issues/new?template=correction.yml`}>{BACKEND ? 'Public request form' : 'Public GitHub issue'}</a>{BACKEND && ' (external account required)'}</dd></div>
           <div><dt>Required</dt><dd>Company + contact date. No private data.</dd></div>
         </dl>
       </section>

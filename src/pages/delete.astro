@@ -1,0 +1,120 @@
+---
+/** A reporter removes their own report with the code shown after sending. */
+import Base from '../layouts/Base.astro';
+import { BACKEND } from '../lib/backend.ts';
+import { href } from '../lib/data.ts';
+import { CODE_DAYS } from '../../shared/delete-code.ts';
+---
+<Base title="Report deletion | Onhold" description="Delete a customer service report with its delete code." current="report">
+  <div class="wrap page">
+    <header class="pagehead">
+      <h1>Report deletion</h1>
+    </header>
+
+    <section class="panel card" aria-live="polite">
+      {BACKEND ? (
+        <form data-delete data-endpoint={BACKEND.remove} data-sitekey={BACKEND.siteKey} novalidate>
+          <label class="row" for="code">
+            <span class="row__label">Delete code</span>
+            <span class="row__hint">Shown after submission. Valid {CODE_DAYS} days.</span>
+            <input class="field" id="code" name="code" autocomplete="off" spellcheck="false" autocapitalize="off" />
+          </label>
+          <div class="bottest" data-bot-test></div>
+          <p class="error" data-error role="alert" hidden></p>
+          <button class="btn btn--call" type="submit">Delete report</button>
+        </form>
+        <dl class="spec" data-done hidden>
+          <div><dt>Status</dt><dd>Deletion requested</dd></div>
+          <div><dt>Report</dt><dd>Removed within minutes if the code matches</dd></div>
+          <div><dt>Company figures</dt><dd>Updated within minutes</dd></div>
+        </dl>
+      ) : (
+        <dl class="spec">
+          <div><dt>Method</dt><dd><a href={href('/privacy/')}>Privacy</a></dd></div>
+        </dl>
+      )}
+    </section>
+  </div>
+
+  <script>
+    import { botTest } from '../lib/bot-test.ts';
+    import { CODE_DAYS, DELETE_CODE, codeDay } from '../../shared/delete-code.ts';
+
+    const REFUSED: Record<number, string> = {
+      400: 'Not valid: Delete code',
+      403: 'Bot test failed. Retry.',
+      429: 'Request limit reached. Retry after 1 minute.',
+    };
+    const form = document.querySelector<HTMLFormElement>('[data-delete]');
+    const bot = form && botTest(form.querySelector<HTMLElement>('[data-bot-test]')!, form.dataset.sitekey!);
+    form?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const error = form.querySelector<HTMLElement>('[data-error]')!;
+      const button = form.querySelector('button')!;
+      const fail = (message: string) => { error.textContent = message; error.hidden = false; };
+      const code = new FormData(form).get('code')!.toString().trim().toLowerCase();
+      error.hidden = true;
+      if (!DELETE_CODE.test(code)) return fail('Not valid: Delete code');
+      if (Date.now() - Date.parse(codeDay(code)) > (CODE_DAYS + 1) * 86_400_000) return fail('Code expired. See Privacy for deletion requests.');
+      if (!bot!.token) return fail('Required: Bot test');
+      button.disabled = true;
+      try {
+        const response = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ code, token: bot!.token }),
+          signal: AbortSignal.timeout(30_000),
+        });
+        if (!response.ok) return fail(REFUSED[response.status] ?? 'Server error. Retry.');
+        form.hidden = true;
+        document.querySelector<HTMLElement>('[data-done]')!.hidden = false;
+      } catch {
+        fail('Connection failed. Retry.');
+      } finally {
+        button.disabled = false;
+        bot!.reset();
+      }
+    });
+  </script>
+</Base>
+
+<style>
+  .page {
+    padding-bottom: var(--s-8);
+  }
+  .card {
+    max-width: 740px;
+    padding: var(--s-6);
+  }
+  form {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4);
+  }
+  form[hidden] {
+    display: none;
+  }
+  .row {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+  }
+  .row__label {
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .row__hint {
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+  }
+  .bottest {
+    min-height: 65px;
+    font-size: var(--t-small);
+  }
+  .error {
+    padding: 14px 20px;
+    border: 1.5px solid var(--ink-2);
+    border-radius: var(--r-well);
+    font-size: var(--t-small);
+  }
+</style>

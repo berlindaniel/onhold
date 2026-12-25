@@ -61,9 +61,14 @@ every push to `main`. The Workers are deployed by hand.
    The company page shows them in "Last 30 days" beside the figures built into the page.
 6. **Archive** (`archive_lot()`, run by the jobs Worker). After 90 days a report leaves the database for a gzipped JSONL
    file in `onhold-archive`, one file per day, or several for a busy day. Reports waiting for a decision stay. Rollups stay.
-7. **Removal.** Reporters cannot remove a report themselves: it holds no identity to check. A maintainer does it on
-   request with `select intake.erase('<report id>')`. An archived report is a line in `reports/<day>/`, in the file named
-   after the first digits of its id, or `all`.
+7. **Deletion by the reporter.** The receipt shows a code once: the day of receipt and 256 random bits made in the browser
+   (`shared/delete-code.ts`). `/delete/` sends it to `POST /v1/deletions` on the intake Worker, behind the same site check,
+   rate limit and bot test as a report. The consumer calls `delete_by_code()`. Only the code's hash is stored, and the
+   answer does not say whether a code matched. A code ends after 90 days, when its report is archived: a list of codes
+   waiting for the archive could be filled by anyone.
+8. **Removal by a maintainer**, on request: `select intake.erase('<report id>')`. An archived report is a line in
+   `reports/<day>/`, in the file named after the first digits of its id, or `all`. Nothing proves who sent a report
+   except its code, so a company asking for a removal is not a reason to do it.
 
 ### Weights
 
@@ -133,7 +138,7 @@ refused rows 30 days.
 | Role | May |
 | --- | --- |
 | anonymous (public key) | read published columns |
-| `onhold_worker` | ingest, score, roll up, read live figures, archive, housekeeping |
+| `onhold_worker` | ingest, delete by code, score, roll up, read live figures, archive, housekeeping |
 | `onhold_crawler` | read and write `crawl` |
 | `onhold_export` | read the three export views, record a release |
 | secret key | moderate, take snapshots |
@@ -179,8 +184,8 @@ module, or edits a Worker's configuration, without a change to the text above. I
 
 | Worker | What it is |
 | --- | --- |
-| `workers/consumer` | Takes reports off the queue in batches and stores them. (reads `onhold-reports`, database) |
-| `workers/intake` | The only way a report gets in: POST /v1/reports. (`api.onhold.fyi`, writes `onhold-reports`) |
+| `workers/consumer` | Takes reports off the queue in batches and stores them, and deletes reports by their delete code. (reads `onhold-reports`, database) |
+| `workers/intake` | The only way a report gets in, POST /v1/reports, and the way its sender takes it out, POST /v1/deletions. (`api.onhold.fyi`, writes `onhold-reports`) |
 | `workers/jobs` | Every minute: score new reports, rebuild the figures that changed, write the files the site reads, and move reports older than 90 days to the archive. (`live.onhold.fyi`, cron `* * * * *`, cron `23 3 * * *`, R2 `onhold-public`, R2 `onhold-archive`, database) |
 
 ### Shared code
@@ -188,7 +193,8 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | File | What it is |
 | --- | --- |
 | `shared/comment.ts` | What happens to a comment before it is stored: invisible characters go, contact details are blanked, and anything that may still name a person is held for a reviewer. |
-| `shared/message.ts` | The queue message, and the sealing of its private part. |
+| `shared/delete-code.ts` | The day the report was received, and the secret its sender made: 20261224-<64 hex digits>. |
+| `shared/message.ts` | The queue messages, and the sealing of its private part. |
 | `shared/report.ts` | What the report form sends. |
 
 ### Database migrations
@@ -205,6 +211,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `supabase/migrations/20261224130000_one_report_and_archive.sql` | One kind of report, and an archive. |
 | `supabase/migrations/20261224140000_no_delete_code.sql` | No delete code. |
 | `supabase/migrations/20261224150000_more_industries.sql` | Insurance, utilities and travel. |
+| `supabase/migrations/20261225100000_delete_code.sql` | The delete code again, without the openings of the first one. |
 
 ### Pipeline scripts
 

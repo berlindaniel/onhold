@@ -12,7 +12,7 @@ if (intake) {
   const local = ['localhost', '127.0.0.1'].includes(new URL(intake).hostname);
   if (!local && /^[123]x0{8}/.test(siteKey)) throw new Error('PUBLIC_TURNSTILE_SITE_KEY is a Cloudflare test key. Use a real one.');
 }
-export const BACKEND = siteKey && intake ? { submit: `${intake}/v1/reports`, siteKey } : null;
+export const BACKEND = siteKey && intake ? { submit: `${intake}/v1/reports`, remove: `${intake}/v1/deletions`, siteKey } : null;
 
 /**
  * Whether the form asks for AI training and sale of single reports. Off until the wording has had a legal review; every
