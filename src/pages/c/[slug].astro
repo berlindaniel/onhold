@@ -149,7 +149,7 @@ const peers: Bar[] = cfpb
                 : f.phones.length > 0
                   ? <>Main number not confirmed <a class="nowrap" href="#lines">Other numbers</a></>
                   : <>{f.coverageNote ? 'Not confirmed' : 'None published'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
-              {primary?.area && <div><dt>Area</dt><dd>{primary.area} <a href="#lines">Other areas</a></dd></div>}
+              {primary?.area && <div><dt>Serves</dt><dd>{primary.area} <a href="#lines">Other numbers</a></dd></div>}
               <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={phoneDoor} label={DOOR[phoneDoor]} text small /></dd></div>
               <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>

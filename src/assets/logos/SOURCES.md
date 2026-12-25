@@ -59,6 +59,7 @@ except that the Simple Icons files are single-colour versions. Where a file came
 | marriott.svg | Wikimedia Commons, `File:Marriott International.svg` | Public domain |
 | metro.svg | Wikimedia Commons, `File:Metro By T-Mobile 2022.svg` | Public domain |
 | microsoft.svg | Wikimedia Commons, `File:Microsoft icon.svg` | Public domain |
+| netflix.svg | Wikimedia Commons, `File:Netflix 2016 N logo.svg` | Public domain |
 | paypal.svg | Wikimedia Commons, `File:PayPal Logo Icon 2014.svg` | Public domain |
 | pge.svg | Wikimedia Commons, `File:Pacific Gas and Electric Company logo.svg` | Public domain |
 | pnc.svg | Wikimedia Commons, `File:PNClogo.svg` | Public domain |

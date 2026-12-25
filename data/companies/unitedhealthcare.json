@@ -16,9 +16,32 @@
     "dotCarrier": null
   },
   "summary": "UnitedHealthcare tells members to sign in to their plan account or call the number on their health plan ID card, because each plan has its own line. Avery, its AI companion, answers members in the UnitedHealthcare app and on myuhc.com at any hour and can transfer them to an advocate.",
-  "coverageNote": "UnitedHealthcare's own contact and member pages could not be read by our tools. Members can call the number on their ID card. The lines listed here cover single plan types and come from its retiree site and government plan listings.",
+  "coverageNote": "UnitedHealthcare's own contact and member pages could not be read by our tools. A person read the number for plans through work there. Members of other plans can call the number on their ID card. The other lines come from its retiree site and government plan listings.",
   "checkedAt": "2026-12-24",
   "phones": [
+    {
+      "id": "main",
+      "label": "Member services, plans through work",
+      "number": "+18668014409",
+      "display": "1-866-801-4409",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Employer health plans"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s17"
+      ],
+      "area": "Plans through work"
+    },
     {
       "id": "ppo",
       "label": "California PPO plan member services",
@@ -511,6 +534,13 @@
       "url": "https://theacsi.com/industries/finance-and-insurance/health-insurance/",
       "publisher": "American Customer Satisfaction Index",
       "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s17": {
+      "title": "Contact us",
+      "url": "https://www.uhc.com/contact-us",
+      "publisher": "UnitedHealthcare",
+      "kind": "company",
       "checkedAt": "2026-12-24"
     }
   }

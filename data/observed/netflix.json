@@ -1,0 +1,98 @@
+{
+  "slug": "netflix",
+  "runAt": "2026-12-24T22:04:28.966Z",
+  "pages": [
+    {
+      "url": "https://help.netflix.com/en/node/33335",
+      "finalUrl": "https://help.netflix.com/en/node/33335",
+      "fetchedAt": "2026-12-24T22:04:24.840Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact us from the Netflix app | Netflix Help Center",
+      "contentHash": "8175bf2c8aa0b461",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [
+        {
+          "vendor": "Sprinklr",
+          "evidence": "ps://s3.amazonaws.com/prod-cdata-secure.sprinklr.com/DAM/3877/ccdd227d-4718-4e43-8a0a-ae27ff"
+        }
+      ],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.netflix.com/en/contactus",
+      "finalUrl": "https://help.netflix.com/en/contactus",
+      "fetchedAt": "2026-12-24T22:04:25.988Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Contact Us | Netflix Help Center",
+      "contentHash": "7794a239be0956db",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://help.netflix.com/en/node/1019",
+      "finalUrl": "https://help.netflix.com/en/node/1019",
+      "fetchedAt": "2026-12-24T22:04:27.450Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "Unrecognized or unauthorized charges from Netflix | Netflix Help Center",
+      "contentHash": "343b693d68aadec8",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "cancel",
+          "label": "How to cancel Netflix",
+          "url": "https://help.netflix.com/en/node/407"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    }
+  ]
+}

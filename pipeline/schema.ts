@@ -69,7 +69,7 @@ export const PhoneLine = z.object({
   vanity: z.string().nullable().default(null),
   /** One line per company is primary: the general customer service number. None only when coverageNote says it could not be confirmed. */
   primary: z.boolean(),
-  /** Who a primary line serves when that is not every US customer, e.g. "California". The site prints it beside the number and lists every line instead of offering a direct call. */
+  /** Who a primary line serves when that is not every US customer, e.g. "California" or "Plans through work". The site prints it beside the number and lists every line instead of offering a direct call. */
   area: descriptor(40).nullable().default(null),
   /** Short tags for what the line handles, e.g. ["Changes", "Refunds"] */
   handles: z.array(z.string()).default([]),

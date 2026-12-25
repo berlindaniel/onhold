@@ -1,0 +1,303 @@
+{
+  "slug": "netflix",
+  "name": "Netflix",
+  "shortName": "Netflix",
+  "industry": "retail-tech",
+  "domain": "netflix.com",
+  "hq": "Los Gatos, CA",
+  "seeds": [
+    "https://help.netflix.com/en/node/33335",
+    "https://help.netflix.com/en/contactus",
+    "https://help.netflix.com/en/node/1019"
+  ],
+  "datasets": {
+    "cfpbCompany": null,
+    "dotCarrier": null
+  },
+  "summary": "Netflix offers calls and chat from the Help section of its mobile app, for members and non-members. Its sign-in help page also lists a toll-free number, without hours. The contact page asks what the problem is first. Cancelling is done online, and Netflix's terms say payments are nonrefundable.",
+  "coverageNote": null,
+  "checkedAt": "2026-12-24",
+  "phones": [
+    {
+      "id": "main",
+      "label": "Customer service",
+      "number": "+18445697700",
+      "display": "1-844-569-7700",
+      "vanity": null,
+      "primary": true,
+      "handles": [
+        "Account help",
+        "Billing"
+      ],
+      "hours": {
+        "kind": "unknown"
+      },
+      "frontDoor": "unknown",
+      "frontDoorNote": null,
+      "callback": null,
+      "humanRoute": null,
+      "shortcut": null,
+      "sources": [
+        "s10"
+      ]
+    }
+  ],
+  "chat": {
+    "available": true,
+    "name": null,
+    "surfaces": [
+      "app"
+    ],
+    "url": null,
+    "frontDoor": "unknown",
+    "humanHandoff": null,
+    "humanHours": {
+      "kind": "unknown"
+    },
+    "loginRequired": false,
+    "vendor": null,
+    "note": "In the mobile app, members go to My Netflix, open the menu, tap Help and then Chat. People without an account tap Help at the top right. A Netflix job posting read in December 2026 describes virtual agents that talk with members, but the help pages do not say what answers first.",
+    "shortcut": null,
+    "sources": [
+      "s1",
+      "s2"
+    ]
+  },
+  "channels": [
+    {
+      "type": "app",
+      "label": "Call from the Netflix app",
+      "value": "My Netflix > menu > Help > Call",
+      "url": "https://help.netflix.com/en/node/33335",
+      "staffedByPeople": null,
+      "note": "The call runs over Wi-Fi or mobile data, so no phone number is needed. It works on iPhone, iPad and Android, with or without an account.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "type": "form",
+      "label": "Contact page",
+      "value": null,
+      "url": "https://help.netflix.com/en/contactus",
+      "staffedByPeople": null,
+      "note": "Asks for details of the problem, then suggests a solution. It also links to password, email and payment updates.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "type": "email",
+      "label": "Report a fake Netflix message or phone number",
+      "value": "phishing@netflix.com",
+      "url": "https://help.netflix.com/en/node/65674",
+      "staffedByPeople": null,
+      "note": "Netflix asks for a copy of any phone number, website or app that pretends to be Netflix or its customer service.",
+      "sources": [
+        "s4"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "task": "cancel",
+      "label": "Cancel a Netflix membership",
+      "path": "online",
+      "url": "https://www.netflix.com/cancelplan",
+      "note": "Cancel at any time from the Manage your membership page. Access lasts until the end of the billing period. If there is no cancel option, the account is billed through a partner and must be cancelled there. Deleting the app does not cancel.",
+      "specs": [
+        {
+          "label": "Condition: partner billing",
+          "value": "Cancel with the partner"
+        },
+        {
+          "label": "Start point",
+          "value": "netflix.com/cancelplan"
+        },
+        {
+          "label": "Access ends",
+          "value": "End of billing period"
+        },
+        {
+          "label": "Acknowledgement",
+          "value": "Confirmation by email"
+        }
+      ],
+      "sources": [
+        "s5"
+      ]
+    },
+    {
+      "task": "dispute",
+      "label": "Report a charge you do not recognize",
+      "path": "contact",
+      "url": "https://help.netflix.com/en/node/1019",
+      "note": "Netflix asks you to contact it at once if you never signed up or think someone is using your payment details. A charge after cancelling can mean the account was restarted by accident: cancel again, change the password and sign out of all devices.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "You never signed up or did not agree to the charge"
+        },
+        {
+          "label": "Start point",
+          "value": "help.netflix.com/contactus"
+        },
+        {
+          "label": "Charged after cancelling",
+          "value": "Cancel again then change password"
+        },
+        {
+          "label": "Card details stolen",
+          "value": "Contact your card issuer"
+        }
+      ],
+      "sources": [
+        "s4",
+        "s6",
+        "s7"
+      ]
+    },
+    {
+      "task": "refund",
+      "label": "Ask for a refund",
+      "path": "contact",
+      "url": "https://help.netflix.com/legal/termsofuse",
+      "note": "Netflix's terms say payments are nonrefundable, with no credit for partly used periods. They also say Netflix may give a refund or credit at its own discretion.",
+      "specs": [
+        {
+          "label": "Eligible",
+          "value": "At Netflix's discretion"
+        },
+        {
+          "label": "Exclusion",
+          "value": "Partly used billing periods"
+        },
+        {
+          "label": "Start point",
+          "value": "help.netflix.com/contactus"
+        }
+      ],
+      "sources": [
+        "s3",
+        "s8"
+      ]
+    },
+    {
+      "task": "complaint",
+      "label": "Escalate a dispute",
+      "path": "contact",
+      "url": "https://help.netflix.com/legal/termsofuse",
+      "note": "Netflix's terms ask for a Notice of Dispute by email with your contact details, a description and the result you want. Both sides then try to settle for at least 30 days before arbitration. Small claims court is also allowed.",
+      "specs": [
+        {
+          "label": "Condition",
+          "value": "Name and account contact details and result sought"
+        },
+        {
+          "label": "Start point",
+          "value": "InformalResolution@netflix.com"
+        },
+        {
+          "label": "Response time",
+          "value": "At least 30 days to settle"
+        },
+        {
+          "label": "Escalation",
+          "value": "Small claims court or arbitration"
+        }
+      ],
+      "sources": [
+        "s8"
+      ]
+    }
+  ],
+  "automation": {
+    "summary": "Netflix's help pages do not say whether a person or an automated assistant answers its calls and chats first. No company statement on automation in customer support was found.",
+    "statements": []
+  },
+  "benchmarks": [
+    {
+      "name": "ACSI",
+      "label": "ACSI Video Streaming Service 2026",
+      "value": 78,
+      "scale": 100,
+      "industryAverage": 77,
+      "year": 2026,
+      "sources": [
+        "s9"
+      ]
+    }
+  ],
+  "sources": {
+    "s1": {
+      "title": "Contact us from the Netflix app",
+      "url": "https://help.netflix.com/en/node/33335",
+      "publisher": "Netflix",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s2": {
+      "title": "AI Conversational Designer - Netflix",
+      "url": "https://www.showbizjobs.com/jobs/netflix-conversational-ai-solutions-architect-in-los-gatos/jid-re4e10d",
+      "publisher": "ShowbizJobs",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    },
+    "s3": {
+      "title": "Contact Us",
+      "url": "https://help.netflix.com/en/contactus",
+      "publisher": "Netflix",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s4": {
+      "title": "Phishing or suspicious emails or texts claiming to be from Netflix",
+      "url": "https://help.netflix.com/en/node/65674",
+      "publisher": "Netflix",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s5": {
+      "title": "How to cancel Netflix",
+      "url": "https://help.netflix.com/en/node/407",
+      "publisher": "Netflix",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s6": {
+      "title": "Unrecognized or unauthorized charges from Netflix",
+      "url": "https://help.netflix.com/en/node/1019",
+      "publisher": "Netflix",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s7": {
+      "title": "Charged after canceling Netflix",
+      "url": "https://help.netflix.com/en/node/124418",
+      "publisher": "Netflix",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s8": {
+      "title": "Netflix Terms of Use",
+      "url": "https://help.netflix.com/legal/termsofuse",
+      "publisher": "Netflix",
+      "kind": "company",
+      "checkedAt": "2026-12-24"
+    },
+    "s9": {
+      "title": "ACSI Video Streaming Service 2026",
+      "url": "https://theacsi.com/industries/ai-and-digital-entertainment/video-streaming-service/",
+      "publisher": "American Customer Satisfaction Index",
+      "kind": "research",
+      "checkedAt": "2026-12-24"
+    },
+    "s10": {
+      "title": "What is the phone number for Netflix? (quotes the \"Questions? Call\" line on Netflix's sign-in help page)",
+      "url": "https://techdows.com/what-is-the-phone-number-for-netflix-current-us-number-and-safe-contact-options.html",
+      "publisher": "Techdows",
+      "kind": "press",
+      "checkedAt": "2026-12-24"
+    }
+  }
+}

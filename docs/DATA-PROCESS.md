@@ -74,8 +74,11 @@ travel. A new industry also needs its value in `Industry` (`pipeline/schema.ts`)
 company of that industry, or the daily snapshot fails.
 
 Left out on purpose: Spirit Airlines stopped flying on 2026-05-02. Sun Country belongs to Allegiant but still has its own
-support; it is a candidate. Netflix is researched but waits for a person to confirm its phone number: its main site does not
-allow automated readers, and without the number its Availability Score would read 0.
+support; it is a candidate.
+
+Two main phone numbers were supplied by a person, because the company's own page does not allow automated readers:
+UnitedHealthcare's, from uhc.com/contact-us, and Netflix's, which also rests on a guide that quotes Netflix's sign-in help page.
+The weekly refresh cannot confirm either one, so look at both by eye now and then.
 
 A utility is listed under the name on the customer's bill, so Exelon's Chicago company is ComEd and Southern Company's Atlanta one is
 Georgia Power. A utility that uses different phone numbers by state gets one phone line per state and purpose, with the state in the
