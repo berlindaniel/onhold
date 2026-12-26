@@ -1,7 +1,8 @@
 /**
  * Takes reports off the queue in batches and stores them, deletes reports by their delete code, counts votes in the AI
  * debate, and keeps the companies people ask for.
- * A message is redelivered until it is stored; storing one twice does nothing.
+ * A message is redelivered until it is stored; storing one twice does nothing. What fails for ten minutes moves to a second
+ * queue, which this Worker also reads, every three hours for twelve days (wrangler.jsonc sets both delays).
  *
  * Secret: QUEUE_KEY (as on the intake Worker).
  */
@@ -13,14 +14,14 @@ interface Env {
   QUEUE_KEY: string;
 }
 
-interface Extra { message: { retry(options?: QueueRetryOptions): void }; item: Record<string, unknown> }
+interface Extra { message: { retry(): void }; item: Record<string, unknown> }
 /** Stores what came along with the reports. If that fails, only these messages come back. */
 async function apart(extras: Extra[], store: (rows: Extra['item'][]) => PromiseLike<unknown>) {
   try {
     await store(extras.map(({ item }) => item));
   } catch (error) {
     console.error(error instanceof Error ? error.message : 'Not stored');
-    for (const { message } of extras) message.retry({ delaySeconds: 30 });
+    for (const { message } of extras) message.retry();
   }
 }
 
@@ -54,8 +55,8 @@ export default {
       if (items.length) await sql`select public.ingest_batch(${sql.json(items as never)})`;
       if (deletions.length) {
         const [{ gone }] = await sql<{ gone: string[] }[]>`select to_json(public.delete_by_code(${sql.json(deletions.map((d) => d.code))})) as gone`;
-        // The queue keeps no order, so the report may still be on its way. Two more looks, then the code is wrong.
-        for (const { message, code } of deletions) if (!gone.includes(code.hash) && message.attempts < 3) message.retry({ delaySeconds: 60 });
+        // The queue keeps no order, and after an outage a report can come in hours late, so a code is looked up again until it expires.
+        for (const { message, code } of deletions) if (!gone.includes(code.hash)) message.retry();
       }
       // Neither of these holds up the reports that came with them.
       if (votes.length) await apart(votes, (rows) => sql`select public.ingest_votes(${sql.json(rows as never)})`);
@@ -64,7 +65,7 @@ export default {
       batch.ackAll();
     } catch (error) {
       console.error(error instanceof Error ? error.message : 'Batch not stored');
-      batch.retryAll({ delaySeconds: 30 });
+      batch.retryAll();
     } finally {
       ctx.waitUntil(sql.end());
     }

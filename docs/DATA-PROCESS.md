@@ -173,6 +173,18 @@ pnpm dev                 # the report form now submits to the local backend
 pnpm test:backend        # needs db:start, workers:dev and workers:jobs
 ```
 
+### Daily watch
+
+`.github/workflows/watch.yml` runs every day at 14:07 UTC, or by hand from the Actions tab.
+
+- It opens one GitHub issue, assigned to the owner, while something needs a person: reports to review, reports the database
+  refused, or new company requests. The issue closes by itself on the next run after the work is done. For company requests that
+  means marking them planned, added or declined. The repository is public, so the issue never says how many or which.
+- It fails, and GitHub mails the owner, when the live backend doesn't answer as it should (`pnpm check-backend`) or reports wait more
+  than 30 minutes to be scored.
+
+`pnpm watch-backend` answers the same question on your computer, with the settings `pnpm review-reports` uses.
+
 ### Moderating
 
 Most reports publish on their own. `pnpm review-reports` lists the held ones, their flags and the flagged waves.
@@ -226,6 +238,7 @@ Done on 2026-12-24, with the `workers` login only. For a new project:
    `onhold_crawler` and `onhold_export`.
 3. **Cloudflare** (paid Workers plan, R2 turned on):
    `wrangler queues create onhold-reports`, `wrangler queues create onhold-reports-dead`,
+   `wrangler queues update onhold-reports-dead --message-retention-period-secs 1209600` (14 days),
    `wrangler r2 bucket create` for `onhold-public`, `onhold-archive` and `onhold-exports` (keep the last two private), and
    `wrangler hyperdrive create onhold-db --caching-disabled` with the `workers` login and the database's direct address
    (`db.<project>.supabase.co`, port 5432). Put its id in `workers/consumer/wrangler.jsonc` and
@@ -245,7 +258,7 @@ Done on 2026-12-24, with the `workers` login only. For a new project:
 9. **Old address:** redirect `berlindaniel.github.io/onhold/` to the new one, and check that a company page lands on the
    same company.
 10. **By hand:** send one report on mobile data and one from a computer;
-    `select count(distinct network) from intake.senders` must give 2. Watch the dead-letter queue.
+    `select count(distinct network) from intake.senders` must give 2. Start the Backend watch workflow once.
 
 Delete the test reports afterwards with their codes, which tests the delete page too.
 

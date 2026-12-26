@@ -13,7 +13,7 @@ site (Astro, static files on Cloudflare)
   │ POST /v1/reports, /v1/votes, /v1/requests
   ▼
 intake Worker ──► queue onhold-reports ──► consumer Worker ──► Postgres (Supabase, via Hyperdrive)
-                     └► onhold-reports-dead                        │
+                     └► onhold-reports-dead ──► (same) ────────────┤
                                                                    │ every minute: score, roll up
 site ◄── GET v1/*.json ── jobs Worker ◄── R2 onhold-public ◄───────┤
                                                                    │ after 90 days
@@ -57,7 +57,9 @@ intake before merging: the site goes out by itself, and an older intake refuses 
    database access. The browser chooses the report id, so a retry stores one report.
 2. **Consumer** (`workers/consumer/`). Takes up to 100 messages, calls `ingest_batch()`.
    A bad row is written to `intake.rejects` without its content and does not fail the batch. A message that keeps failing
-   goes to the dead-letter queue.
+   for ten minutes goes to `onhold-reports-dead`. The same Worker tries it there every three hours for twelve days, so a long
+   outage delays reports, votes, requests and deletions and does not lose them. A delete code that matches nothing takes the
+   same way, since its report may still be on it.
 3. **Scoring** (`score_reports()`, run by the jobs Worker). Adds flags, then publishes the report or holds it for a person.
 4. **Rollups** (`refresh_stats()`). Recomputes only the company-days that changed, into `intake.day_stats`.
 5. **Publishing.** The jobs Worker writes `v1/companies.json` and `v1/companies/<slug>.json` to R2, cached for 60 seconds.
@@ -218,6 +220,8 @@ The last row assumes Worker logs are sampled (`observability.head_sampling_rate`
 
 ## Not built yet
 
+- Backups of the database. `supabase backups list` showed none on 2026-12-26. Daily snapshots, vote totals and archived reports
+  also exist outside it; reports of the last 90 days, rollups and company requests don't.
 - Load test of the hosted system. Do it before a promotion that could bring many visitors at once.
 - A scheduled host for the export job.
 - Legal review of the privacy notice, terms and data sale before commercial consent is collected.
@@ -238,7 +242,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 
 | Worker | What it is |
 | --- | --- |
-| `workers/consumer` | Takes reports off the queue in batches and stores them, deletes reports by their delete code, counts votes in the AI debate, and keeps the companies people ask for. (reads `onhold-reports`, database) |
+| `workers/consumer` | Takes reports off the queue in batches and stores them, deletes reports by their delete code, counts votes in the AI debate, and keeps the companies people ask for. (reads `onhold-reports`, reads `onhold-reports-dead`, database) |
 | `workers/intake` | The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, the help with filling it in, POST /v1/drafts, the way an answer to the AI debate gets in, POST /v1/votes, and the way to ask for a company, POST /v1/requests. (`api.onhold.fyi`, writes `onhold-reports`) |
 | `workers/jobs` | Every minute: score new reports, rebuild the figures that changed, write the files the site reads, and move reports older than 90 days to the archive. (`live.onhold.fyi`, cron `* * * * *`, cron `23 3 * * *`, R2 `onhold-public`, R2 `onhold-archive`, database) |
 
@@ -298,6 +302,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `pipeline/schema.ts` | Source of truth for every data file under data/. |
 | `pipeline/snapshot.ts` | Take today's snapshot of every company: scores from the cited facts (computed here, by the site's own code) and 30-day report figures (computed in the database). |
 | `pipeline/validate.ts` | Validate every data file against pipeline/schema.ts and the cross-file rules the schema cannot express. |
+| `pipeline/watch-backend.ts` | Is anything on the backend waiting for a person? The daily watch (.github/workflows/watch.yml) runs this and keeps one GitHub issue open while something is. |
 
 ### Workflows
 
@@ -309,5 +314,6 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `.github/workflows/deploy.yml` | Deploy site |
 | `.github/workflows/refresh-data.yml` | Refresh data |
 | `.github/workflows/reports.yml` | Reports |
+| `.github/workflows/watch.yml` | Backend watch |
 
 <!-- inventory:end -->
