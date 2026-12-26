@@ -249,15 +249,23 @@ const Heading = daily ? 'h2' : 'h3';
     font-size: var(--t-h2);
     line-height: 1;
   }
-  /* home: one question, as large as a headline, with its answers side by side */
+  /* home: one question across the page, as large as a headline and centred like the one above it */
   .debate--daily {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
     gap: 12px;
   }
   .debate--daily .topic {
-    align-content: space-between;
-    padding: var(--s-5);
+    gap: var(--s-4);
+    padding: var(--s-6) var(--s-5);
+    text-align: center;
+  }
+  .debate--daily .topic > * {
+    width: 100%;
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .debate--daily .topic .topic__question {
+    max-width: 960px;
   }
   .debate--daily .topic__question {
     font-size: var(--t-h1);
@@ -265,9 +273,25 @@ const Heading = daily ? 'h2' : 'h3';
     letter-spacing: -0.015em;
   }
   .debate--daily .topic__answer {
+    position: relative;
+    justify-content: center;
     min-height: 64px;
-    padding-inline: 26px;
+    padding-inline: 52px;
     font-size: var(--t-lead);
+    text-align: center;
+  }
+  .debate--daily .topic__answer :global(svg) {
+    position: absolute;
+    right: 24px;
+  }
+  .debate--daily .topic__basis {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px var(--s-5);
+  }
+  .debate--daily .topic__basis div {
+    justify-content: center;
   }
   .debate--daily .topic:not([data-current]) {
     display: none;
@@ -278,6 +302,7 @@ const Heading = daily ? 'h2' : 'h3';
   .debate__on {
     display: flex;
     align-items: center;
+    justify-content: center;
     gap: var(--s-4);
     font-size: var(--t-small);
     font-weight: 700;
@@ -309,10 +334,13 @@ const Heading = daily ? 'h2' : 'h3';
     .debate--daily .topic__question {
       font-size: var(--t-h2);
     }
+    /* two equal halves, or one above the other where the words don't fit */
     .debate--daily .topic__answer {
+      flex: 1 1 calc(50% - 4px);
       min-height: 52px;
-      padding-inline: 16px;
+      padding-inline: 12px;
       font-size: var(--t-body);
+      white-space: nowrap;
     }
     /* side by side, each as wide as its words need */
     .topic__answers,

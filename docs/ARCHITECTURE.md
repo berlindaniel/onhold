@@ -61,9 +61,8 @@ intake before merging: the site goes out by itself, and an older intake refuses 
 3. **Scoring** (`score_reports()`, run by the jobs Worker). Adds flags, then publishes the report or holds it for a person.
 4. **Rollups** (`refresh_stats()`). Recomputes only the company-days that changed, into `intake.day_stats`.
 5. **Publishing.** The jobs Worker writes `v1/companies.json` and `v1/companies/<slug>.json` to R2, cached for 60 seconds.
-   The company page shows them in "Last 30 days" beside the figures built into the page. The index reads
-   `v1/companies.json` every minute while it is in view, then up to five company files whose counts changed, and lists the
-   three newest reports (`src/scripts/feed.ts`).
+   The company page shows them in "Last 30 days" beside the figures built into the page, and reads them again every minute
+   while it is in view (`src/scripts/feed.ts`).
 6. **Archive** (`archive_lot()`, run by the jobs Worker). After 90 days a report leaves the database for a gzipped JSONL
    file in `onhold-archive`, one file per day, or several for a busy day. Reports waiting for a decision stay. Rollups stay.
 7. **Deletion by the reporter.** The receipt shows a code once: the day of receipt and 256 random bits made in the browser
