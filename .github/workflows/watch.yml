@@ -1,0 +1,59 @@
+name: Backend watch
+
+# Once a day: does the live backend answer as it should, and is something waiting for a person? A failed run means that something
+# is broken, and GitHub mails the maintainer. Work that is waiting opens one issue, which closes by itself when it is done.
+on:
+  schedule:
+    - cron: '7 14 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: backend-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: vars.PUBLIC_SUPABASE_URL != ''
+    runs-on: ubuntu-latest
+    env:
+      PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+      PUBLIC_SUPABASE_KEY: ${{ vars.PUBLIC_SUPABASE_KEY }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: See what is waiting
+        id: watch
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: node pipeline/watch-backend.ts
+      - name: Tell the maintainer
+        # not when the database could not be asked: then nobody knows
+        if: ${{ !cancelled() && steps.watch.outputs.known == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WAITING: ${{ steps.watch.outputs.waiting }}
+        run: |
+          gh label create waiting --color FFD447 --description "The backend needs a person" --force
+          open=$(gh issue list --label waiting --state open --limit 1 --json number -q '.[0].number // empty')
+          if [ -n "$WAITING" ] && [ -z "$open" ]; then
+            gh issue create --title "Onhold is waiting for a person" --body "$WAITING" --label waiting --assignee "$GITHUB_REPOSITORY_OWNER"
+          elif [ -n "$WAITING" ]; then
+            gh issue edit "$open" --body "$WAITING"
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Nothing is waiting anymore."
+          fi
+      - name: Check the live backend
+        if: ${{ !cancelled() }}
+        env:
+          PUBLIC_INTAKE_URL: ${{ vars.PUBLIC_INTAKE_URL }}
+          PUBLIC_LIVE_URL: ${{ vars.PUBLIC_LIVE_URL }}
+        run: pnpm check-backend https://onhold.fyi/

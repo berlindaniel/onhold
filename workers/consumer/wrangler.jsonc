@@ -8,7 +8,10 @@
   "workers_dev": false,
   "queues": {
     "consumers": [
-      { "queue": "onhold-reports", "max_batch_size": 100, "max_batch_timeout": 1, "max_retries": 20, "retry_delay": 30, "dead_letter_queue": "onhold-reports-dead" }
+      { "queue": "onhold-reports", "max_batch_size": 100, "max_batch_timeout": 1, "max_retries": 20, "retry_delay": 30, "dead_letter_queue": "onhold-reports-dead" },
+      // What failed for ten minutes comes here and is tried every three hours for twelve days. The queue keeps messages for 14
+      // (`wrangler queues update onhold-reports-dead --message-retention-period-secs 1209600`).
+      { "queue": "onhold-reports-dead", "max_batch_size": 100, "max_batch_timeout": 1, "max_retries": 100, "retry_delay": 10800 }
     ]
   },
   // `wrangler hyperdrive create` gives the id. It should log in as a role granted only onhold_worker.

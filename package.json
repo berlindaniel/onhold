@@ -29,6 +29,7 @@
     "review-reports": "node pipeline/review-reports.ts",
     "pull-reports": "node pipeline/pull-reports.ts",
     "check-backend": "node pipeline/check-backend.ts",
+    "watch-backend": "node pipeline/watch-backend.ts",
     "docs:update": "node pipeline/docs.ts",
     "docs:check": "node pipeline/docs.ts --check",
     "prepare": "git config core.hooksPath .githooks || true",

@@ -1,7 +1,7 @@
 /**
  * Check a hosted backend before and after going live. Changes nothing.
  *
- *   PUBLIC_SUPABASE_URL=... PUBLIC_SUPABASE_KEY=... PUBLIC_INTAKE_URL=... node pipeline/check-backend.ts https://onhold.fyi/
+ *   PUBLIC_SUPABASE_URL=... PUBLIC_SUPABASE_KEY=... PUBLIC_INTAKE_URL=... PUBLIC_LIVE_URL=... node pipeline/check-backend.ts https://onhold.fyi/
  */
 import { DB_URL, db } from './lib/db.ts';
 import { CONSENT_VERSION } from '../shared/report.ts';
@@ -52,6 +52,25 @@ const deletion = await fetch(`${intake}/v1/deletions`, {
   signal: AbortSignal.timeout(20_000),
 }).then(async (r) => ({ status: r.status, text: await r.text() }));
 result('a deletion without a bot test is refused', deletion.status === 403 && deletion.text.includes('Bot test'), `${deletion.status} ${deletion.text}`);
+for (const [name, path, body] of [
+  ['a vote', 'votes', { topic: 'pay', first: true }],
+  ['a company request', 'requests', { name: 'Backend check', site: '' }],
+] as const) {
+  const response = await fetch(`${intake}/v1/${path}`, {
+    method: 'POST',
+    headers: { origin: new URL(site).origin, 'content-type': 'application/json' },
+    body: JSON.stringify({ id: crypto.randomUUID(), token: 'check', ...body }),
+    signal: AbortSignal.timeout(20_000),
+  });
+  const text = await response.text();
+  result(`${name} without a bot test is refused`, response.status === 403 && text.includes('Bot test'), `${response.status} ${text}`);
+}
+const live = process.env.PUBLIC_LIVE_URL?.replace(/\/$/, '');
+if (!live) throw new Error('PUBLIC_LIVE_URL is missing');
+for (const file of ['companies', 'debate', 'filing']) {
+  const response = await fetch(`${live}/v1/${file}.json`, { signal: AbortSignal.timeout(20_000) });
+  result(`${file}.json is published`, response.ok && Boolean(await response.json().catch(() => null)), String(response.status));
+}
 await refused('the public key cannot delete a report', db('rpc/delete_by_code', { method: 'POST', body: { codes: [] } }));
 console.log(failed ? `${failed} failed` : 'All checks passed. Still needed by hand: one report from a phone and one from a computer.');
 process.exitCode = failed ? 1 : 0;
