@@ -80,7 +80,7 @@ export const SERIES = [
   { id: 'speed', label: 'Speed', cited: false, scale: `0–${WAIT_POOR} min (longer waits show as ${WAIT_POOR})`, unit: 'min', value: (v: number) => String(Math.round(v)), good: (v: number) => good.wait(v), ticks: ['0', String(WAIT_POOR / 2), String(WAIT_POOR)], change: { unit: 'min', digits: 0, up: 'slower', down: 'faster' }, ends: null },
   { id: 'quality', label: 'Quality', cited: false, scale: '1–5', unit: '/ 5', value: (v: number) => v.toFixed(1), good: (v: number) => good.rating(v), ticks: ['5', '3', '1'], change: { unit: 'pts', digits: 1, up: '', down: '' }, ends: null },
   { id: 'agent', label: 'Human vs automated', cited: false, scale: '100% human to 100% automated', unit: '% human', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: 'more human', down: 'less human' }, ends: ['More human', 'More automated'] },
-  { id: 'resolved', label: 'Resolved', cited: false, scale: '0–100%', unit: '%', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  { id: 'resolved', label: 'Problems fixed', cited: false, scale: '0–100%', unit: '%', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
 ] as const;
 type Series = (typeof SERIES)[number];
 export const format = (s: Series, v: number) => `${s.value(v)}${s.unit.startsWith('%') ? '' : ' '}${s.unit}`;

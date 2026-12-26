@@ -1,5 +1,6 @@
 /** The card beside the report form. It fills in with every answer, and after sending it is the receipt. */
-import { ENDED, dayWords } from '../lib/ask.ts';
+import { dayWords } from '../lib/ask.ts';
+import { OUTCOME } from '../lib/labels.ts';
 import type { Field } from '../lib/ask.ts';
 import type { Report } from '../../pipeline/schema.ts';
 import type { Answers } from './report-answers.ts';
@@ -57,7 +58,7 @@ export function reportCard(card: HTMLElement, form: HTMLFormElement, answers: An
     }
     const outcome = answers.read('outcome') as Report['outcome'] | null;
     const times = number('contacts');
-    put('outcome', outcome && [ENDED[outcome], times !== null && !answers.problem('contacts') && times > 1 && `after ${times} tries`].filter(Boolean).join(' '));
+    put('outcome', outcome && [OUTCOME[outcome], times !== null && !answers.problem('contacts') && times > 1 && `after ${times} tries`].filter(Boolean).join(' '));
   }
   answers.onChange(refresh);
 }

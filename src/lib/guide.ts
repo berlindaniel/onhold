@@ -17,7 +17,7 @@ export const ROUTE_TIERS = [
   { id: 'callback', icon: 'callback', label: 'Callback', rule: 'The company calls you back.' },
   { id: 'shortcut', icon: 'phone', label: 'Phone shortcut', rule: 'You press a key or say a phrase to reach a person.' },
   { id: 'handoff', icon: 'chat', label: 'Chat transfer', rule: 'The chat can transfer you to a person.' },
-  { id: 'staffed', icon: 'people', label: 'Staffed channel', rule: 'People answer texts, messages, social media or email, or help you in person.' },
+  { id: 'staffed', icon: 'people', label: 'Message or visit', rule: 'People answer texts, messages, social media or email, or help you in person.' },
   { id: 'line', icon: 'phone', label: 'Main line', rule: 'You call the main number, and we haven’t found a shortcut.' },
 ] as const;
 export type RouteTier = (typeof ROUTE_TIERS)[number]['id'];

@@ -8,8 +8,6 @@ export function findings(all: Company[]) {
   return {
     /** of the chats where a source says who answers first */
     aiFirst: share(confirmed.filter((c) => c.door.chat === 'ai').length, confirmed.length),
-    /** companies where a source says a person answers first, by phone or in chat */
-    personFirst: all.filter((c) => c.door.phone === 'person' || c.door.chat === 'person').length,
   };
 }
 export type Findings = ReturnType<typeof findings>;

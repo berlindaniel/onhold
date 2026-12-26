@@ -80,6 +80,7 @@ export function receipt(page: HTMLElement, answers: Answers, code: string) {
     find('code').textContent = code;
     find<HTMLAnchorElement>('link').href = `${page.dataset.home}c/${slug}/`;
     heading.textContent = page.dataset.thanks!;
+    page.querySelector('[data-takes]')?.remove();
     page.querySelector('[data-card-title]')!.textContent = 'Your report';
     find('card').append(page.querySelector('[data-card]')!);
     page.querySelector<HTMLElement>('[data-working]')!.hidden = true;

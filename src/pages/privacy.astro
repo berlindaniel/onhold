@@ -19,6 +19,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           <div><dt>Advertising</dt><dd>None</dd></div>
           <div><dt>Analytics</dt><dd>No analytics or tracking</dd></div>
           <div><dt>Kept in your browser</dt><dd>Your hold clock, best game, past waits and a copy of your AI debate answers stay in your browser. <button class="btn btn--quiet btn--small" type="button" data-clear>Clear them</button></dd></div>
+          <div><dt>Unsent report</dt><dd>Your answers stay in the browser tab until you send the report or close the tab.</dd></div>
           <div><dt>AI debate</dt><dd>We count your answer without your name. We keep your network address in unreadable form for 30 days, to limit repeat answers.</dd></div>
           <div><dt>Company requests</dt><dd>We keep the company name and website, and nothing about you.</dd></div>
           <div><dt>Access logs</dt><dd>Our hosting company logs your network address.</dd></div>
@@ -73,7 +74,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
             <h2 id="services-title">Other companies involved</h2>
             <dl class="spec panel">
               <div><dt>Hosting and storage</dt><dd>They handle your visit and your report.</dd></div>
-              <div><dt>Bot test</dt><dd>On the report form and the delete page, it checks your network address and details about your browser.</dd></div>
+              <div><dt>Person check</dt><dd>When you send a report, a delete code, a company request or an AI debate answer, it checks your network address and details about your browser.</dd></div>
               {BACKEND.draft && <div><dt>AI that fills in the form</dt><dd>It receives your story, if you tell or type one.</dd></div>}
             </dl>
           </section>

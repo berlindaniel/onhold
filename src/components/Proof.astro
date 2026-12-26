@@ -1,7 +1,7 @@
 ---
 /**
- * Three large figures, each over what it says and a link to its source. Two are counted from cited facts (src/lib/findings.ts).
- * The third is an estimate until enough reports have been timed, then their average (src/lib/filing.ts).
+ * Two large figures, each over what it says and a link to its source. One is counted from cited facts (src/lib/findings.ts).
+ * The other is an estimate until enough reports have been timed, then their average (src/lib/filing.ts).
  */
 import type { Findings } from '../lib/findings.ts';
 import { LIVE_URL } from '../lib/backend.ts';
@@ -13,7 +13,6 @@ interface Props {
 const { found } = Astro.props;
 const FIGURES = [
   { value: `${found.aiFirst}%`, unit: '', text: 'of chats open with AI, based on the ones we could confirm', link: 'Who answers first', url: `${href('/ai-vs-human/')}#first-title` },
-  { value: String(found.personFirst), unit: '', text: `${found.personFirst === 1 ? 'company' : 'companies'} confirmed to have a person answer first`, link: 'Who answers first', url: `${href('/ai-vs-human/')}#first-title` },
   { value: String(estimate()), unit: 'min', filing: true, text: 'average time to file a report on Onhold', note: 'A small amount of time goes a long way towards holding brands accountable.', link: 'How we work it out', url: href('/help/#filing') },
 ];
 ---
@@ -29,21 +28,13 @@ const FIGURES = [
 </ul>
 
 <script>
-  import { average, type Filing } from '../lib/filing.ts';
-  import { read } from '../scripts/feed.ts';
-
-  const el = document.querySelector<HTMLElement>('[data-filing]');
-  const real = el && average(await read<Filing>(`${el.dataset.filing}/v1/filing.json`));
-  if (el && real) {
-    el.querySelector('[data-value]')!.textContent = String(real);
-    el.querySelector('[data-estimated]')!.remove();
-  }
+  import '../scripts/filing.ts';
 </script>
 
 <style>
   .proof {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s-5) var(--s-6);
   }
   .proof li {
@@ -81,7 +72,7 @@ const FIGURES = [
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s-3);
     }
-    /* the figure beside its words, so three fit on one screen */
+    /* the figure beside its words, so both fit on one screen */
     .proof li {
       grid-template-columns: 7.25rem minmax(0, 1fr);
       gap: 2px 14px;

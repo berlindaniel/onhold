@@ -10,6 +10,7 @@ import StoryBox from '../components/StoryBox.astro';
 import { ASK, BAR, CHANNELS, DAYS, DAY_OR_MORE, HEARD, OUTCOMES, REQUESTS, SEND, STEPS, WAITS, WAYS } from '../lib/ask.ts';
 import { ASKS_DATA_USE, BACKEND, LIVE_URL } from '../lib/backend.ts';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
+import { estimate } from '../lib/filing.ts';
 import { MIN_SCORE_N } from '../lib/scoring.ts';
 import { CODE_DAYS } from '../../shared/delete-code.ts';
 import { COMMENT_MAX, CONSENT_VERSION } from '../../shared/report.ts';
@@ -30,6 +31,7 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
   <div class="wrap page" data-report-page data-loading data-home={href('/')} data-live={LIVE_URL} data-minimum={MIN_SCORE_N} data-thanks="Thank you. We’ve received your report." data-delete-url={new URL(href('/delete/'), Astro.site).href}>
     <header class="pagehead">
       <h1>Tell us how it went</h1>
+      <p class="lead" data-filing={LIVE_URL} data-takes>Takes about <span data-value>{estimate()}</span> <span data-unit>minutes</span></p>
     </header>
 
     <div class="layout" data-working>
@@ -232,6 +234,7 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
 
   <script>
     import '../scripts/report-form.ts';
+    import '../scripts/filing.ts';
   </script>
 </Base>
 

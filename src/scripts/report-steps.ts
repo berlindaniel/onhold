@@ -2,7 +2,8 @@
  * The steps of the report form. One is open at a time, and a question appears when the one before it is answered.
  * After a told story every step is open at once, on one page (draft.ts).
  */
-import { ENDED, SHORT, WRONG, dayWords, waitWords } from '../lib/ask.ts';
+import { SHORT, WRONG, dayWords, waitWords } from '../lib/ask.ts';
+import { OUTCOME } from '../lib/labels.ts';
 import type { Field } from '../lib/ask.ts';
 import type { Answers } from './report-answers.ts';
 import type { Report } from '../../pipeline/schema.ts';
@@ -37,7 +38,7 @@ export function reportSteps(form: HTMLFormElement, answers: Answers) {
       const [person, share] = [answers.read('reached_human') === true, Number(answers.read('ai_share'))];
       return [person ? 'Reached a person' : 'No person', person && waitWords(Number(answers.read('minutes_to_human'))), share ? `${share}% bot` : 'No bot'];
     },
-    () => [ENDED[answers.read('outcome') as Report['outcome']], stars('rating_overall')],
+    () => [OUTCOME[answers.read('outcome') as Report['outcome']], stars('rating_overall')],
     () => [],
   ];
 

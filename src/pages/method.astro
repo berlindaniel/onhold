@@ -24,12 +24,13 @@ const withDot = all.some((c) => c.record?.dot);
 /**
  * One step on screen at a time. `id` is the address of the step: /method/#score
  * `intro` holds the owner's own words (2026-12-23, edited by them 2026-12-24). Keep them word for word.
+ * They approved a correction to how reports are checked on 2026-12-25.
  */
 const STEPS = [
   { id: 'collect', name: 'Collection', title: 'Collection', intro: "Onhold brings customer support links, user guides, help pages, and more all together in one place. Tap any source number on a company page to see exactly where our facts came from." },
   { id: 'score', name: 'Scoring', title: 'Scoring', intro: "We score brands so that they can be held externally accountable for their customer support quality. The algorithm prioritizes whether you can easily reach a human, how long the engagement takes, and whether you got the result you needed." },
   { id: 'route', name: 'Routing', title: 'Routing', intro: "Sometimes you just need a person. We rank every documented way to reach one, from a direct answer down to the main phone line. Open Talk to a person on any company page, start with the first route and only move down the list if you need to." },
-  { id: 'reports', name: 'Reports', title: 'Reports', intro: `Help improve Onhold by reporting your experience with us. Every report is human-verified and checked before it counts towards ratings, so fakes and pile-ons have a hard time moving a score.${anySample ? ' Until enough real reports arrive, you’ll see labeled sample data.' : ''}` },
+  { id: 'reports', name: 'Reports', title: 'Reports', intro: `Help improve Onhold by reporting your experience with us. Every report is checked before it counts towards ratings, and a person reviews anything that looks off, so fakes and pile-ons have a hard time moving a score.${anySample ? ' Until enough real reports arrive, you’ll see labeled sample data.' : ''}` },
   { id: 'limits', name: 'Corrections', title: 'Corrections', intro: "Phone numbers, links, and policies can change quickly, so sometimes we’ll get it wrong. Spot something off? Send us a correction with a source. The team reviews it and the fix joins a public history that anyone can check." },
 ];
 
@@ -272,7 +273,7 @@ const COLORS = {
             <Order rows={[
               { label: 'Report form', detail: BACKEND ? 'One report per problem' : 'One public GitHub issue per problem' },
               ...(BACKEND ? [
-                { label: 'Bot test', detail: 'Checks that you’re a person' },
+                { label: 'Person check', detail: 'Confirms that you aren’t a bot' },
               ] : []),
               { label: 'Review', detail: BACKEND ? 'Software checks every report, and a person reviews the ones that look off.' : 'A person checks it for spam and private details.' },
               { label: 'Score', detail: `Counts once a company has ${MIN_SCORE_N} reports from ${MIN_SCORE_DAYS} different days` },
@@ -289,7 +290,7 @@ const COLORS = {
                     <dd>{CATEGORY[d.id].measures}{d.id === 'people' ? ' (only if you reached one)' : d.id === 'automation' ? ' (only if you dealt with one)' : ''}</dd>
                   </div>
                 ))}
-                <div><dt>Access methods recorded</dt><dd>{REACHED_BY.map((way) => <span class="line">{WAY[way.id]}</span>)}</dd></div>
+                <div><dt>How they got through</dt><dd>{REACHED_BY.map((way) => <span class="line">{WAY[way.id]}</span>)}</dd></div>
               </dl>
             </Fold>
             <Fold title="Report limits" id="report-limits">

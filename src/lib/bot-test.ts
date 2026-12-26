@@ -16,6 +16,9 @@ interface Options {
   onAsk?(asking: boolean): void;
 }
 
+/** Nothing a visitor can retry: the check has to load first. */
+export const CHECK_GONE = 'The check that you’re a person didn’t load. If you use an ad blocker, turn it off here and reload the page.';
+
 export function botTest(el: HTMLElement, sitekey: string, { quiet = false, onAsk = () => {} }: Options = {}): BotTest {
   let asking = false;
   let waiting: { resolve(token: string): void; reject(error: Error): void; timer: number }[] = [];
@@ -69,7 +72,7 @@ export function botTest(el: HTMLElement, sitekey: string, { quiet = false, onAsk
   };
   script.onerror = () => {
     test.gone = true;
-    if (!quiet) el.textContent = 'The bot test didn’t load. If you use an ad blocker, turn it off here and reload the page.';
+    if (!quiet) el.textContent = CHECK_GONE;
     settle(new Error('No bot test'));
   };
   document.head.append(script);

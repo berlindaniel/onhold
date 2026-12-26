@@ -13,10 +13,11 @@ export const REQUEST: Record<Report['request'], string> = {
 export const CHANNEL: Record<Report['channel'], string> = {
   phone: 'Phone', chat: 'Chat', app: 'Website or app', sms: 'Text', social: 'Social', email: 'Email', in_person: 'In person',
 };
+/** The same words as the report form, so a visitor finds what they answered. */
 export const OUTCOME: Record<Report['outcome'], string> = {
-  resolved: 'Resolved',
-  partial: 'Partial',
-  unresolved: 'Unresolved',
+  resolved: 'Fixed',
+  partial: 'Partly fixed',
+  unresolved: 'Not fixed',
 };
 export const OUTCOME_ORDER: Report['outcome'][] = ['resolved', 'partial', 'unresolved'];
 
@@ -39,11 +40,11 @@ export const CHANNEL_TYPE: Record<CompanyFile['channels'][number]['type'], strin
 /** Shown names for the rating categories. The schema labels stay as they are: the issue ingester matches on them. */
 export const CATEGORY: Record<RatingDimension, { label: string; measures: string }> = {
   overall: { label: 'Overall', measures: 'How the whole experience went' },
-  access: { label: 'Access', measures: 'How easy it was to reach the right place' },
+  access: { label: 'Getting through', measures: 'How easy it was to reach the right place' },
   speed: { label: 'Speed', measures: 'How customers felt about the wait' },
   resolution: { label: 'Result', measures: 'How much of what they asked for they got' },
   people: { label: 'Human help', measures: 'How much the person helped' },
-  automation: { label: 'Automation', measures: 'How much the bot or menu helped' },
+  automation: { label: 'Bot or menu', measures: 'How much the bot or menu helped' },
 };
 export const WAY: Record<ReachedBy, string> = {
   answered: 'Direct answer', asked: 'Spoken or typed request', key: 'Key press', callback: 'Callback', handed: 'Transfer', other: 'Other',

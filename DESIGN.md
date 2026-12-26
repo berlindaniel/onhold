@@ -276,7 +276,7 @@ These rules hold for labels only. Sentences, wherever they stand, follow `docs/V
 
 **The One Job Rule.** Yellow is a person or the one thing to do next. At most one yellow button is in sight at a time: File a report at the top of a company page (owner's request, 2026-12-24), the action of the step in a guide, and on the report form Start talking, then Fill in my report, then Send my report. Everything automated is black and white.
 
-**The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, closure types, relief rates) stay ink. Trend lines take the same colours by height (owner's request, 2026-12-23).
+**The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, company responses, shares paid or acted on) stay ink. Trend lines take the same colours by height (owner's request, 2026-12-23).
 
 **The Shape First Rule.** No meaning rests on colour alone. Discs differ by symbol and fill, open is a filled dot and closed a ring.
 
@@ -400,7 +400,7 @@ Five rounds about facts already on the site: who answers the phone, which of two
 Ten slots, filled by real reports only, with File a report and I’m on hold now beside them. It goes away once the company has a real score.
 
 ### Findings (`Proof.astro`, `src/lib/findings.ts`)
-Three large figures over a short line and a link to their source. Two are computed from cited facts at build time. The third is the time it takes to file a report (owner's request, 2026-12-26): the word "estimated" stands in front of it until 10 reports have been timed, and the Help center says how the estimate is made.
+Two large figures over a short line and a link to their source. One is computed from cited facts at build time. The other is the time it takes to file a report (owner's request, 2026-12-26): the word "estimated" stands in front of it until 10 reports have been timed, and the Help center says how the estimate is made.
 
 ### Shared picture (`src/scripts/share-picture.ts`)
 A square drawn in the browser after a report is sent: the wait between the two bars of the pause mark, the bot's share, onhold.fyi. It states what the visitor reported and nothing else, and leaves the device only when they share or save it.
@@ -425,7 +425,7 @@ Who answers first at every company (owner's request, 2026-12-24). One territory 
 What happens after you call or open the chat, left to right: you, who answers, the handover, a person. A solid line is confirmed, a dotted one is not. A "?" stop links to the report form. At 700px and under the two paths run down the page side by side.
 
 ### Trend graphs (`Trend.astro`)
-One small graph per measure: Availability Score, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
+One small graph per measure: Availability Score, Speed, Quality, Human vs automated, Problems fixed. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
 Human vs automated names both ends of its axis: More human up, More automated down.
 One range control sets every graph: 1d, 1w, 1mo (default), 6m, 1yr. Values are daily, so 1d is the day before and the latest. Pointer, touch and arrow keys choose a day on all graphs at once, and each prints its value and that date in place of the average. A graph without data on that day keeps its average. A range without data prints the last recorded value and its date. Days without data have no value: a dotted line of the same weight and colours joins the days on either side (owner's request, 2026-12-23), and the section says "Dotted line = no data". Nothing is drawn after the last recorded day. A graph with fewer than two days in range says so, such as "Record start 2026-12-23".
 Three equal columns filled from the left (owner's request, 2026-12-23), two at 960px and under, phones included. There Human vs automated takes the last row alone, because it names both ends of its axis. On phones the plot is 92px tall and the dates are printed once under all graphs. Every graph sits on white: a solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to the Daily values table and the spec close the section.
@@ -443,7 +443,7 @@ Rows of one outlined list, parted by hairlines. Each is a native `details`: titl
 Human (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashed). Yes, Partial and No for facts. Always beside a text label.
 
 ### Route to human
-Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Talk to a person guide steps through all of them, one route per step, with hours and one action. A documented shortcut is the second picture of its step ("Press 0").
+Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Message or visit, Main line. The index shows the first tier a company documents. The Talk to a person guide steps through all of them, one route per step, with hours and one action. A documented shortcut is the second picture of its step ("Press 0").
 
 ### Company logos (`Logo.astro`)
 Files in `src/assets/logos/`, named by company slug, with origins in `SOURCES.md` there. No tile, tint or border. Centred in a 64 by 42px box in the index; 76px tall on a company page (40px on phones). In the index on phones the box is 44 by 26px.
