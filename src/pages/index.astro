@@ -8,7 +8,6 @@ import LineStatus from '../components/LineStatus.astro';
 import Logo from '../components/Logo.astro';
 import Measure from '../components/Measure.astro';
 import Proof from '../components/Proof.astro';
-import RightNow from '../components/RightNow.astro';
 import ScaleKey from '../components/ScaleKey.astro';
 import ScoreBox from '../components/ScoreBox.astro';
 import { INDUSTRIES, companies, href } from '../lib/data.ts';
@@ -79,7 +78,6 @@ const rows = all.map((c) => {
 
     <div class="today">
       <Debate daily />
-      <RightNow />
     </div>
 
     <div class="board" data-board>
@@ -497,15 +495,10 @@ const rows = all.map((c) => {
     margin-top: var(--s-2);
   }
   .today {
-    display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: var(--s-4);
     margin-bottom: var(--s-6);
   }
   @media (max-width: 900px) {
     .today {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 10px;
       margin-bottom: var(--s-3);
     }
   }

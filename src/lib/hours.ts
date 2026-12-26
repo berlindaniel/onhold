@@ -84,8 +84,6 @@ export interface LineState {
   label: string;
   /** "Closes 10 PM ET" */
   detail: string;
-  /** minutes until it opens or closes; null when it never does, or nobody knows */
-  until: number | null;
 }
 
 /** Minutes since Monday 00:00 as seen in `tz` ("local" = the viewer's own zone). */
@@ -100,14 +98,14 @@ function weekMinuteIn(tz: string, now: Date): number {
 }
 
 export function lineState(hours: Hours, now: Date): LineState {
-  if (hours.kind === 'always') return { state: 'open', label: 'Open', detail: '24 hours daily', until: null };
-  if (hours.kind === 'unknown') return { state: 'unknown', label: 'Hours unknown', detail: '', until: null };
+  if (hours.kind === 'always') return { state: 'open', label: 'Open', detail: '24 hours daily' };
+  if (hours.kind === 'unknown') return { state: 'unknown', label: 'Hours unknown', detail: '' };
 
   const zone = hours.tz === 'local' ? '' : ` ${tzLabel(hours.tz)}`;
   const minute = weekMinuteIn(hours.tz, now);
   const intervals = weekIntervals(hours);
   if (intervals.length === 1 && intervals[0][0] === 0 && intervals[0][1] === WEEK) {
-    return { state: 'open', label: 'Open', detail: '24 hours daily', until: null };
+    return { state: 'open', label: 'Open', detail: '24 hours daily' };
   }
   // An interval ending at week's end may continue into Monday morning.
   const wrapsWeek = intervals.length > 1 && intervals[0][0] === 0 && intervals[intervals.length - 1][1] === WEEK;
@@ -119,7 +117,6 @@ export function lineState(hours: Hours, now: Date): LineState {
         state: 'open',
         label: 'Open',
         detail: `Closes ${formatClock(realEnd)}${zone}`,
-        until: realEnd - minute,
       };
     }
   }
@@ -135,6 +132,5 @@ export function lineState(hours: Hours, now: Date): LineState {
     state: 'closed',
     label: 'Closed',
     detail: `Opens ${when}${formatClock(opensAt)}${zone}`,
-    until: opensAt - minute,
   };
 }
