@@ -32,11 +32,11 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 4. Consumer ratings and reviews of support contacts, including how often refunds, changes and other complex requests succeed.
 5. A guide: the documented routes to an agent, most direct first, then one entry per common request with its method, deadlines and fees.
 
-It is built to make visitors want to take part (owner's request, 2026-12-25: "a more gamified, live-updating, compelling platform" with a "clear provocative edge"): a daily question on AI in customer service with a running count of the answers, a guessing game about cited facts, a clock for people who are on hold, and live reports. The edge comes from questions and sourced figures, never from a claim about a company.
+It is built to make visitors want to take part (owner's request, 2026-12-25: "a more gamified, live-updating, compelling platform" with a "clear provocative edge"): questions on AI in customer service with a running count of the answers, a guessing game about cited facts, a clock for people who are on hold, and live reports. The edge comes from questions and sourced figures, never from a claim about a company.
 
 It also sets the two kinds of help side by side on `/ai-vs-human/`, as the owner laid it out on 2026-12-24: industry trends (the share handled by AI against people, with average quality on the same days), an interactive map of who answers first at each company, and how to keep holding companies accountable with resources on Onhold and beyond it.
 
-Every company carries the same three measures: **Availability Score** (cited facts), **Speed** and **Quality** (consumer reports).
+Every company carries an **Overall Score** (owner's request, 2026-12-25) and the same three measures: **Availability Score** (cited facts), **Speed** and **Quality** (consumer reports). The Overall Score is an absolute number from 0 to 100 with fixed weights: outcomes count the most, then availability and speed equally, then everything else.
 
 **Mission (the owner's words):** to empower consumers to hold businesses accountable for providing the highest quality, fairest, quickest customer service. The owner's landing slogan, set 2026-12-24: "Get help. Help others." The line under it makes clear that filing reports is a core part of Onhold: it keeps the information accurate and holds brands accountable. No other page carries slogans.
 
@@ -59,7 +59,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 - Public GitHub repo; Cloudflare hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.
 - Launch decision (owner): the reports layer is seeded with synthetic sample reports so the interface is populated. Every sample report and every figure derived from one is labeled SAMPLE, is generated from one shared random distribution so it says nothing about any company, and never feeds the objective scores. Sample data lives apart from real reports and is removed once real ones arrive.
-- Terminology on the site: **Availability Score** (documented human access and staffed hours, 0 to 100; called `reach` in code and data), **Answered by** (what answers first on each channel: human, menu or AI; `frontDoor` in code), **Human** (a person at the company; "agent" alone is not used, since visitors read it as AI), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
+- Terminology on the site: **Overall Score** (outcomes, availability, speed, human help and who answers first by fixed weights, 0 to 100; `src/lib/overall.ts`), **Availability Score** (documented human access and staffed hours, 0 to 100; called `reach` in code and data), **Answered by** (what answers first on each channel: human, menu or AI; `frontDoor` in code), **Human** (a person at the company; "agent" alone is not used, since visitors read it as AI), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
 - Undecided: moderation policy at scale, company right-of-reply workflow beyond GitHub issues, coverage beyond the US.
 
 ## Brand Commitments

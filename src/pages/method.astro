@@ -12,6 +12,7 @@ import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { ROUTE_TIERS, STAFFED_SHOWN, STAGES } from '../lib/guide.ts';
 import { CATEGORY, METHOD, WAY } from '../lib/labels.ts';
 import { MEASURES, WAIT_SCALE } from '../lib/measures.ts';
+import { OVERALL_PARTS } from '../lib/overall.ts';
 import { RANGES, SERIES, WINDOW } from '../lib/trend.ts';
 import { WAIT_POOR, good, tone } from '../lib/scale.ts';
 import { DAY_CAP, DAY_CAP_FACTOR, MIN_REQUEST_N, MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
@@ -83,8 +84,8 @@ const COLORS = {
             <table class="data data--stack">
               <thead><tr><th scope="col">Source</th><th scope="col">Contents</th><th scope="col">Result on Onhold</th></tr></thead>
               <tbody>
-                <tr><th scope="row">Cited facts</th><td data-label="Contents">Phone numbers, hours, chat and other channels</td><td data-label="Result">The Availability Score, phone status and guides</td></tr>
-                <tr><th scope="row">Customer reports</th><td data-label="Contents">Customer experiences</td><td data-label="Result">The Speed and Quality scores</td></tr>
+                <tr><th scope="row">Cited facts</th><td data-label="Contents">Phone numbers, hours, chat and other channels</td><td data-label="Result">The Availability Score, part of the Overall Score, phone status and guides</td></tr>
+                <tr><th scope="row">Customer reports</th><td data-label="Contents">Customer experiences</td><td data-label="Result">The Speed and Quality scores, and most of the Overall Score</td></tr>
                 <tr><th scope="row">Public record</th><td data-label="Contents">Government complaint data</td><td data-label="Result">Complaint numbers, not scored</td></tr>
               </tbody>
             </table>
@@ -132,6 +133,31 @@ const COLORS = {
               <div class="seg" role="group" aria-label="Measure">
                 {MEASURES.map((m, i) => <button type="button" class="seg__btn" data-measure={m.id} aria-pressed={String(i === 0)} aria-controls={m.id}>{m.label}</button>)}
               </div>
+            </div>
+
+            <div class="measurebox" id="overall" data-panel>
+              <div class="measurebox__side">
+                <h3>{definition.overall.definition}</h3>
+                <dl class="spec">
+                  <div><dt>Scale</dt><dd>{definition.overall.scale}</dd></div>
+                  <div><dt>Better value</dt><dd>{definition.overall.better}</dd></div>
+                  <div><dt>Data</dt><dd>{definition.overall.origin}</dd></div>
+                  <div><dt>Score minimum</dt><dd>{MIN_SCORE_N} reports from {MIN_SCORE_DAYS} different days</dd></div>
+                  <div><dt>Score</dt><dd>The average of the daily points over one month</dd></div>
+                  <div><dt>Missing figure</dt><dd>No Overall Score</dd></div>
+                  <div><dt>Not scored</dt><dd>Phone status, Route to human and government complaint data</dd></div>
+                </dl>
+              </div>
+              <ul class="bars rubric" aria-label="Points per part">
+                {OVERALL_PARTS.map((part) => (
+                  <li class="bar">
+                    <span class="bar__label">{part.label}</span>
+                    <span class="bar__value num">{part.max} points</span>
+                    <span class="rail" style={`--value:${part.max}`} aria-hidden="true"></span>
+                    <span class="rubric__rule">{part.rule}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
             <div class="measurebox" id="availability" data-panel>
@@ -227,7 +253,7 @@ const COLORS = {
                 <div><dt><Glyph kind="menu" label="Menu" text small /></dt><dd>A phone menu or a set of buttons</dd></div>
                 <div><dt><Glyph kind="ai" label="AI" text small /></dt><dd>An automated assistant you talk or type to</dd></div>
                 <div><dt><Glyph kind="unknown" label="Not confirmed" text small /></dt><dd>No source says who answers first.</dd></div>
-                <div><dt>Effect on scores</dt><dd>None</dd></div>
+                <div><dt>Effect on scores</dt><dd>Up to {OVERALL_PARTS.find((part) => part.id === 'first')!.max} of the 100 points in the Overall Score</dd></div>
               </dl>
             </Fold>
             <Fold title="Guides" id="journeys">
@@ -320,12 +346,12 @@ const COLORS = {
                 <Fragment slot="meta"><span class="sample">Sample</span></Fragment>
                 <dl class="spec">
                   <div><dt>Status</dt><dd>Made up, not from any customer</dd></div>
-                  <div><dt>What’s made up</dt><dd>Speed, Quality and everything else that comes from customer reports</dd></div>
+                  <div><dt>What’s made up</dt><dd>Speed, Quality, the Overall Score and everything else that uses customer reports</dd></div>
                   <div><dt>What’s real</dt><dd>The Availability Score, phone status, guides and public record</dd></div>
                   <div><dt>Differences between companies</dt><dd>Random</dd></div>
                   <div><dt>Trend history</dt><dd>9 months of made-up history</dd></div>
                   <div><dt>How to spot them</dt><dd>A “Sample” tag, a dashed frame or grey numbers</dd></div>
-                  <div><dt>Sorting</dt><dd>Not possible on made-up numbers</dd></div>
+                  <div><dt>Sorting</dt><dd>The company list is sorted by Overall Score, even while it’s made up. Made-up Speed and Quality can’t be sorted.</dd></div>
                   <div><dt>When they go away</dt><dd>Once a company has {MIN_SCORE_N} real reports from {MIN_SCORE_DAYS} different days within {WINDOW} days</dd></div>
                   <div><dt>How we made them</dt><dd><a href={`${REPO_URL}/blob/main/pipeline/make-sample-reports.ts`}>Read the code</a></dd></div>
                 </dl>
@@ -377,7 +403,7 @@ const COLORS = {
     </div>
     <noscript><style is:inline>
       .method .rail-steps, .method .go, .method .picker, .method .pick { display: none !important; }
-      .method .stage:not(#collect), .method #speed, .method #quality { display: block !important; margin-top: 72px; }
+      .method .stage:not(#collect), .method #availability, .method #speed, .method #quality { display: block !important; margin-top: 72px; }
     </style></noscript>
   </div>
   <script type="application/json" set:html={JSON.stringify(SCORES).replaceAll('<', '\\u003c')} id="scores"></script>
@@ -467,7 +493,7 @@ const COLORS = {
     example.addEventListener('change', draw);
     addEventListener('pageshow', draw);
 
-    measure('availability');
+    measure('overall');
     show(0);
     follow();
   </script>
@@ -563,6 +589,11 @@ const COLORS = {
 
   .picker {
     display: flex;
+  }
+  .picker .seg {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
   .measurebox {
     display: block;

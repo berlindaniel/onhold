@@ -5,6 +5,7 @@
  */
 import Icon from './Icon.astro';
 import { href, type Company } from '../lib/data.ts';
+import { OVERALL_PARTS } from '../lib/overall.ts';
 import { scoreData } from '../lib/score-box.ts';
 import { REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 
@@ -13,6 +14,7 @@ interface Props {
 }
 const data = {
   base: href('/c/'),
+  parts: OVERALL_PARTS.map((x) => [x.label, x.max] as const),
   checks: REACH_RUBRIC.map((x) => [REACH_SHORT[x.id], x.max] as const),
   companies: Object.fromEntries(Astro.props.companies.map((c) => [c.facts.slug, { name: c.facts.shortName, ...scoreData(c) }])),
 };
@@ -51,7 +53,7 @@ export type ScoreBoxData = typeof data;
     return row;
   }
 
-  type Measure = 'availability' | 'speed' | 'quality';
+  type Measure = 'overall' | 'availability' | 'speed' | 'quality';
 
   function fill(button: HTMLButtonElement) {
     const slug = button.closest<HTMLElement>('[data-company]')!.dataset.company!;
@@ -61,7 +63,14 @@ export type ScoreBoxData = typeof data;
     let facts: [string, string][];
     let link: [string, string];
 
-    if (id === 'availability') {
+    if (id === 'overall') {
+      rows = (c.overall ?? []).map((got, i) => {
+        const [label, max] = data.parts[i];
+        return got === null ? bar(label, 'Not confirmed', 0, null) : bar(label, `${got} / ${max}`, (Number(got) / max) * 100, good.score(Number(got), max));
+      });
+      facts = [['Reports', String(c.quality?.n ?? c.real)]];
+      link = ['#overall', 'See the breakdown'];
+    } else if (id === 'availability') {
       rows = data.checks.map(([label, max], i) => {
         const points = c.checks[i];
         return points < 0 ? bar(label, 'Not confirmed', 0, null) : bar(label, `${points} / ${max}`, (points / max) * 100, good.score(points, max));
@@ -82,7 +91,7 @@ export type ScoreBoxData = typeof data;
     part('title').textContent = `${c.name}: ${label}`;
     part('sample').hidden = id === 'availability' || !c.sample;
     part('value').textContent = button.querySelector('.measure__figure')!.textContent!.replace(/\s+/g, ' ').trim();
-    part('sub').hidden = id !== 'availability';
+    part('sub').hidden = !['overall', 'availability'].includes(id) || !rows.length;
     part('rows').replaceChildren(...rows);
     part('facts').replaceChildren(...facts.map(([name, value]) => {
       const row = document.createElement('div');
@@ -184,7 +193,7 @@ export type ScoreBoxData = typeof data;
     transition: background-color 160ms var(--ease-out);
   }
   /* in a card the three scores stand closer together */
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .score {
       width: calc(100% + 12px);
       max-width: none;
@@ -212,7 +221,7 @@ export type ScoreBoxData = typeof data;
       --more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.200' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v5.500M12 7.500v.1'/%3E%3C/svg%3E");
     }
   }
-  @media (hover: none) and (max-width: 1080px) {
+  @media (hover: none) and (max-width: 1180px) {
     .score::after {
       top: 12px;
       right: 6px;

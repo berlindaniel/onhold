@@ -19,7 +19,8 @@ import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../li
 import { journeys } from '../../lib/guide.ts';
 import type { Hours } from '../../lib/hours.ts';
 import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
-import { MEASURES, WAIT_SCALE, measures } from '../../lib/measures.ts';
+import { MEASURES, WAIT_SCALE, measures, overallParts } from '../../lib/measures.ts';
+import { OVERALL_PARTS, points } from '../../lib/overall.ts';
 import { good } from '../../lib/scale.ts';
 import { REACH_SHORT } from '../../lib/scoring.ts';
 import { SERIES, TABLE_DAYS, change, format, trend } from '../../lib/trend.ts';
@@ -59,6 +60,11 @@ const waits: Bar[] = stats
   : [];
 
 /* ---- reference ---- */
+const overall: Bar[] = (overallParts(c) ?? []).map((got, i) => {
+  const { id, label, max } = OVERALL_PARTS[i];
+  const open = id === 'first' && got === 0 && c.door.index === null;
+  return { label, value: open ? 'Not confirmed' : `${points(got)} / ${max}`, fill: (got / max) * 100, good: good.score(got, max), open };
+});
 const checks: Bar[] = c.reach.checks.map((check) => ({
   label: REACH_SHORT[check.id],
   value: check.status === 'unconfirmed' ? 'Not confirmed' : `${check.points} / ${check.max}`,
@@ -117,7 +123,7 @@ const peers: Bar[] = cfpb
 
     <div class="sections">
       <section id="measures" aria-label="Measures">
-        <ul class="trio">
+        <ul class="trio trio--measures">
           {MEASURES.map((x) => (
             <li class:list={['trio__cell', m[x.id].sample && 'trio__cell--sample']}>
               <h2 class="trio__label">{x.label} {m[x.id].sample && <span class="sample">Sample</span>}</h2>
@@ -217,6 +223,15 @@ const peers: Bar[] = cfpb
       <section aria-labelledby="reference-title">
         <h2 id="reference-title">Reference</h2>
         <div class="folds">
+          {overall.length > 0 && (
+            <Fold title="Overall Score" id="overall">
+              <Fragment slot="meta">{m.overall.value} / 100 {m.overall.sample && <span class="sample">Sample</span>}</Fragment>
+              <div class="columns"><Bars rows={overall} /></div>
+              <dl class="spec">
+                <div><dt>Scoring</dt><dd><a href={href('/method/#overall')}>Our Methods</a></dd></div>
+              </dl>
+            </Fold>
+          )}
           <Fold title="Availability Score" id="availability">
             <Fragment slot="meta">{c.reach.score} / 100</Fragment>
             <div class="columns"><Bars rows={checks} /></div>
@@ -450,6 +465,8 @@ const peers: Bar[] = cfpb
   @media screen and (prefers-reduced-motion: no-preference) {
     .company > :global(.logo img) { view-transition-name: company-logo; }
     .company__name { view-transition-name: company-name; }
+    .trio__cell :global([data-part="overall-figure"]) { view-transition-name: overall-figure; }
+    .trio__cell :global([data-part="overall-bar"]) { view-transition-name: overall-bar; }
     .trio__cell :global([data-part="availability-figure"]) { view-transition-name: availability-figure; }
     .trio__cell :global([data-part="speed-figure"]) { view-transition-name: speed-figure; }
     .trio__cell :global([data-part="quality-figure"]) { view-transition-name: quality-figure; }
@@ -461,6 +478,7 @@ const peers: Bar[] = cfpb
     }
     .trio__cell:nth-child(2) :global(.rail)::before { animation-delay: 210ms !important; }
     .trio__cell:nth-child(3) :global(.rail)::before { animation-delay: 300ms !important; }
+    .trio__cell:nth-child(4) :global(.rail)::before { animation-delay: 390ms !important; }
   }
 
   /* three equal cells */
@@ -468,6 +486,18 @@ const peers: Bar[] = cfpb
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s-4);
+  }
+  /* the Overall Score leads: beside the three it is made of, or on a row of its own above them */
+  .trio--measures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (max-width: 1180px) {
+    .trio--measures {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .trio--measures > :first-child {
+      grid-column: 1 / -1;
+    }
   }
   .trio__cell {
     display: grid;
@@ -496,7 +526,7 @@ const peers: Bar[] = cfpb
     overflow-x: auto;
   }
   .daily {
-    min-width: 620px;
+    min-width: 720px;
   }
   .daily :is(th, td) {
     padding-block: 9px;
@@ -618,7 +648,7 @@ const peers: Bar[] = cfpb
     /* the three measures stay side by side: label, figure, bar and change line up across them */
     .trio:not(.trio--bars) {
       gap: 12px;
-      grid-template-rows: repeat(3, auto);
+      grid-template-rows: repeat(6, auto);
     }
     .trio__cell {
       display: grid;
@@ -781,7 +811,7 @@ const peers: Bar[] = cfpb
       display: none;
     }
     .daily {
-      min-width: 440px;
+      min-width: 520px;
     }
     .daily :is(th, td) {
       padding-block: 6px;

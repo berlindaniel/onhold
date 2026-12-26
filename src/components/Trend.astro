@@ -15,7 +15,7 @@ interface Props {
   trend: Trend;
 }
 const { trend } = Astro.props;
-/** The three measures at the top of the page: on a phone they already gave their change there. */
+/** The measures at the top of the page: on a phone they already gave their change there. */
 const LEADS = new Set<string>(MEASURES.map((m) => m.id));
 const last = trend.days.at(-1)!;
 const first = trend.days.at(-1 - DEFAULT_RANGE.span)!;
@@ -52,7 +52,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
 
   <div class="trend__grid" data-grid tabindex="0" role="group" aria-label="Trend graphs. Left and right arrow keys select a day.">
     {cells.map(({ s, sample, now, top, moved }) => (
-      <div class:list={['tcell', sample && 'tcell--sample', s.ends && 'tcell--wide', LEADS.has(s.id) && 'tcell--lead']} data-cell>
+      <div class:list={['tcell', sample && 'tcell--sample', LEADS.has(s.id) && 'tcell--lead']} data-cell>
         <h3 class="tcell__label">{s.label} {sample && <span class="sample">Sample</span>}</h3>
         <p class="tcell__figure">
           <span class="num" data-value>{top?.value ?? 'No data'}</span>
@@ -388,11 +388,6 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
   @media (max-width: 960px) {
     .trend__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    /* five graphs in twos: the one that names both ends of its axis takes the last row */
-    .tcell--wide {
-      grid-column: 1 / -1;
-      order: 1;
     }
   }
   /* a phone: the same pairs, closer and lower */

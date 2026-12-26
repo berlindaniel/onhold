@@ -1,6 +1,8 @@
 /** What the box behind a score needs: what went into the number, and how much of it there is. */
 import type { Company } from './data.ts';
 import { CATEGORY, CHANNEL } from './labels.ts';
+import { overallParts } from './measures.ts';
+import { points } from './overall.ts';
 import { reportStats } from './scoring.ts';
 import { DEFAULT_RANGE, WINDOW, trend, type SeriesId } from './trend.ts';
 
@@ -12,6 +14,8 @@ interface Basis {
   also: [string, string][];
 }
 export interface ScoreData {
+  /** points per part of the Overall Score as printed; null for a part no source settles */
+  overall: (string | null)[] | null;
   /** points of the seven checks in order; -1 when no source settles one */
   checks: number[];
   checked: string;
@@ -59,6 +63,7 @@ export function scoreData(c: Company): ScoreData {
     };
   };
   return {
+    overall: overallParts(c)?.map((p, i, all) => (i === all.length - 1 && p === 0 && c.door.index === null ? null : points(p))) ?? null,
     checks: c.reach.checks.map((x) => (x.status === 'unconfirmed' ? -1 : x.points)),
     checked: c.facts.checkedAt,
     sample: Boolean(c.stats?.sample),

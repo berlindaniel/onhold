@@ -2,24 +2,17 @@
 /**
  * The questions people disagree on (src/lib/debate.ts). A visitor answers first and sees the figure after, so the figure
  * doesn't answer for them. The share starts at a published survey and moves with every answer (src/scripts/debate.ts).
- * `daily` shows one at a time, a different one each day, for the home page. Without JavaScript the surveys are there to read.
+ * Without JavaScript the surveys are there to read.
  */
 import Icon from './Icon.astro';
 import { BACKEND, LIVE_URL } from '../lib/backend.ts';
-import { href } from '../lib/data.ts';
 import { TOPICS } from '../lib/debate.ts';
 import { START } from '../lib/poll.ts';
-
-interface Props {
-  daily?: boolean;
-}
-const { daily = false } = Astro.props;
-const Heading = daily ? 'h2' : 'h3';
 ---
-<div class:list={['debate', daily && 'debate--daily']} data-debate data-endpoint={BACKEND?.vote} data-sitekey={BACKEND?.siteKey} data-live={LIVE_URL}>
-  {TOPICS.map((topic, i) => (
-    <article class="topic panel" id={daily ? undefined : `debate-${topic.id}`} data-topic={topic.id} data-survey={topic.survey?.share} data-current={daily && i === 0 ? '' : undefined} aria-labelledby={`topic-${topic.id}`}>
-      <Heading class="topic__question" id={`topic-${topic.id}`}>{topic.question}</Heading>
+<div class="debate" data-debate data-endpoint={BACKEND?.vote} data-sitekey={BACKEND?.siteKey} data-live={LIVE_URL}>
+  {TOPICS.map((topic) => (
+    <article class="topic panel" id={`debate-${topic.id}`} data-topic={topic.id} data-survey={topic.survey?.share} aria-labelledby={`topic-${topic.id}`}>
+      <h3 class="topic__question" id={`topic-${topic.id}`}>{topic.question}</h3>
       <div class="topic__answers" role="group" aria-labelledby={`topic-${topic.id}`}>
         {topic.answers.map((answer, n) => <button class="topic__answer" type="button" aria-pressed="false" data-answer={n}><span>{answer}</span><Icon name="yes" /></button>)}
       </div>
@@ -42,21 +35,6 @@ const Heading = daily ? 'h2' : 'h3';
       </div>
     </article>
   ))}
-  {daily && (
-    <script is:inline>
-      // before the first paint, so that no other question flashes by
-      (() => {
-        const topics = [...document.currentScript.parentElement.querySelectorAll('[data-topic]')];
-        const now = new Date();
-        const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
-        topics.forEach((topic, i) => topic.toggleAttribute('data-current', i === day % topics.length));
-      })();
-    </script>
-    <p class="debate__on" data-on hidden>
-      <button class="btn btn--quiet btn--small" type="button" data-next>Next question</button>
-      <a href={`${href('/ai-vs-human/')}#debate`}>All questions</a>
-    </p>
-  )}
   <div class="debate__bot" data-debate-bot></div>
   <noscript><style is:inline>.topic__answers, .topic__trend, [data-count] { display: none !important; } .topic__result { display: grid !important; }</style></noscript>
 </div>
@@ -249,74 +227,13 @@ const Heading = daily ? 'h2' : 'h3';
     font-size: var(--t-h2);
     line-height: 1;
   }
-  /* home: one question across the page, as large as a headline and centred like the one above it */
-  .debate--daily {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
-  .debate--daily .topic {
-    gap: var(--s-4);
-    padding: var(--s-6) var(--s-5);
-    text-align: center;
-  }
-  .debate--daily .topic > * {
-    width: 100%;
-    max-width: 760px;
-    margin-inline: auto;
-  }
-  .debate--daily .topic .topic__question {
-    max-width: 960px;
-  }
-  .debate--daily .topic__question {
-    font-size: var(--t-h1);
-    line-height: 1.12;
-    letter-spacing: -0.015em;
-  }
-  .debate--daily .topic__answer {
-    position: relative;
-    justify-content: center;
-    min-height: 64px;
-    padding-inline: 52px;
-    font-size: var(--t-lead);
-    text-align: center;
-  }
-  .debate--daily .topic__answer :global(svg) {
-    position: absolute;
-    right: 24px;
-  }
-  .debate--daily .topic__basis {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2px var(--s-5);
-  }
-  .debate--daily .topic__basis div {
-    justify-content: center;
-  }
-  .debate--daily .topic:not([data-current]) {
-    display: none;
-  }
-  .debate--daily .topic__answers {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .debate__on {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--s-4);
-    font-size: var(--t-small);
-    font-weight: 700;
-  }
-  .debate__on[hidden] {
-    display: none;
-  }
   @media (max-width: 1080px) {
-    .debate:not(.debate--daily) {
+    .debate {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 700px) {
-    .debate:not(.debate--daily) {
+    .debate {
       grid-template-columns: minmax(0, 1fr);
       gap: 10px;
     }
@@ -328,23 +245,8 @@ const Heading = daily ? 'h2' : 'h3';
     .topic__question {
       font-size: 1.1875rem;
     }
-    .debate--daily .topic {
-      padding: var(--s-3) 14px 14px;
-    }
-    .debate--daily .topic__question {
-      font-size: var(--t-h2);
-    }
-    /* two equal halves, or one above the other where the words don't fit */
-    .debate--daily .topic__answer {
-      flex: 1 1 calc(50% - 4px);
-      min-height: 52px;
-      padding-inline: 12px;
-      font-size: var(--t-body);
-      white-space: nowrap;
-    }
     /* side by side, each as wide as its words need */
-    .topic__answers,
-    .debate--daily .topic__answers {
+    .topic__answers {
       display: flex;
       flex-wrap: wrap;
     }

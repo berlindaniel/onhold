@@ -2,12 +2,13 @@
  * The trend graphs: one per measure, all drawn the same way, one point per day.
  * Height is how good the value is, from 0 (poor) to 100 (good), by the same rule that colours the bars.
  *
- * Availability comes from daily snapshots. The report lines come from the same snapshots once a company has real
+ * The Overall Score is worked out per day from the others (overall.ts). Availability comes from daily snapshots. The report lines come from the same snapshots once a company has real
  * reports. Until then they are worked out from the sample reports, by the same rules, and tagged SAMPLE.
  * A day with no data has no value: nothing is filled in or carried forward. A dotted line joins the days on either side.
  */
 import type { Report } from '../../pipeline/schema.ts';
 import type { Company } from './data.ts';
+import { overallPoints, sum } from './overall.ts';
 import { WAIT_POOR, good } from './scale.ts';
 import { MIN_SCORE_DAYS, MIN_SCORE_N, dayWeights, receivedOn, reportDays, weightedMean, weightedMedian } from './scoring.ts';
 
@@ -76,6 +77,7 @@ export function windowStats(reports: Report[], day: string, min = { count: MIN_S
  * directions when the axis runs between two things. `change` words a difference: its unit, decimals and what up and down mean.
  */
 export const SERIES = [
+  { id: 'overall', label: 'Overall Score', cited: false, scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
   { id: 'availability', label: 'Availability Score', cited: true, scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
   { id: 'speed', label: 'Speed', cited: false, scale: `0–${WAIT_POOR} min (longer waits show as ${WAIT_POOR})`, unit: 'min', value: (v: number) => String(Math.round(v)), good: (v: number) => good.wait(v), ticks: ['0', String(WAIT_POOR / 2), String(WAIT_POOR)], change: { unit: 'min', digits: 0, up: 'slower', down: 'faster' }, ends: null },
   { id: 'quality', label: 'Quality', cited: false, scale: '1–5', unit: '/ 5', value: (v: number) => v.toFixed(1), good: (v: number) => good.rating(v), ticks: ['5', '3', '1'], change: { unit: 'pts', digits: 1, up: '', down: '' }, ends: null },
@@ -90,6 +92,8 @@ export type SeriesId = (typeof SERIES)[number]['id'];
 export interface TrendDay {
   day: string;
   values: Record<SeriesId, number | null>;
+  /** points per part of the Overall Score */
+  parts: number[] | null;
 }
 export interface Trend {
   /** oldest first; SPAN + 1 days */
@@ -115,16 +119,15 @@ function build(c: Company): Trend | null {
     const day = addDays(last, i - length + 1);
     const snapshot = taken.get(day);
     const stats = sample ? windowStats(reports, day, SAMPLE_MIN) : snapshot;
-    return {
-      day,
-      values: {
-        availability: snapshot?.availability ?? null,
-        agent: stats?.agentShare ?? null,
-        quality: stats?.quality ?? null,
-        speed: stats?.waitMinutes ?? null,
-        resolved: stats?.resolvedRate ?? null,
-      },
+    const values = {
+      availability: snapshot?.availability ?? null,
+      agent: stats?.agentShare ?? null,
+      quality: stats?.quality ?? null,
+      speed: stats?.waitMinutes ?? null,
+      resolved: stats?.resolvedRate ?? null,
     };
+    const parts = overallPoints({ ...values, human: values.agent, automationFirst: snapshot?.automationFirst ?? null });
+    return { day, values: { overall: parts && sum(parts), ...values }, parts };
   });
   return days.some((d) => Object.values(d.values).some((v) => v !== null)) ? { days, sample } : null;
 }

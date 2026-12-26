@@ -1460,6 +1460,8 @@ th[aria-sort="descending"] .sorthead::after {
 ::view-transition-new(company-name),
 ::view-transition-old(company-logo),
 ::view-transition-new(company-logo),
+::view-transition-old(overall-figure),
+::view-transition-new(overall-figure),
 ::view-transition-old(availability-figure),
 ::view-transition-new(availability-figure),
 ::view-transition-old(speed-figure),
@@ -1470,6 +1472,8 @@ th[aria-sort="descending"] .sorthead::after {
   height: 100%;
 }
 /* a bar is a bar at any size: stretch it, so the filled share never jumps */
+::view-transition-old(overall-bar),
+::view-transition-new(overall-bar),
 ::view-transition-old(availability-bar),
 ::view-transition-new(availability-bar),
 ::view-transition-old(speed-bar),

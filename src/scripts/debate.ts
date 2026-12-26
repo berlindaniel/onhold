@@ -56,7 +56,6 @@ async function send(root: HTMLElement) {
 
 for (const root of document.querySelectorAll<HTMLElement>('[data-debate]')) {
   const topics = [...root.querySelectorAll<HTMLElement>('[data-topic]')];
-  const on = root.querySelector<HTMLElement>('[data-on]');
   const tally = document.querySelector<HTMLElement>('[data-debate-count]');
   const idOf = (topic: HTMLElement) => topic.dataset.topic!;
   const lines = new Map<HTMLElement, Point[]>();
@@ -81,7 +80,6 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-debate]')) {
     const own = given[idOf(topic)];
     topic.toggleAttribute('data-answered', Boolean(own));
     topic.toggleAttribute('data-fresh', fresh);
-    if (on && topic.hasAttribute('data-current')) on.hidden = !own;
     if (tally) tally.textContent = `${topics.filter((t) => given[idOf(t)]).length} of ${topics.length} answered`;
     if (!own) return;
     for (const button of topic.querySelectorAll<HTMLButtonElement>('[data-answer]')) {
@@ -131,17 +129,6 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-debate]')) {
       topic.querySelector('[data-say]')!.textContent = `${topic.querySelector('[data-to]')!.textContent === 'Today' ? 'Today' : day}: ${share === null ? 'no data' : `${Math.round(share)}%`}`;
     });
   }
-  root.querySelector('[data-next]')?.addEventListener('click', () => {
-    const at = topics.findIndex((topic) => topic.hasAttribute('data-current'));
-    const later = [...topics.slice(at + 1), ...topics.slice(0, at + 1)];
-    // unanswered ones first, then round again
-    const next = later.find((topic) => !given[idOf(topic)]) ?? later[0];
-    for (const topic of topics) topic.toggleAttribute('data-current', topic === next);
-    show(next);
-    const question = next.querySelector<HTMLElement>('.topic__question')!;
-    question.tabIndex = -1;
-    question.focus({ preventScroll: true });
-  });
 
   if (root.dataset.live) whileSeen(60_000, async () => {
     const file = await read<Record<string, VoteDays>>(`${root.dataset.live}/v1/debate.json`);

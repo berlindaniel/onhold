@@ -297,6 +297,7 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 
 | Score | Source | Defined in |
 | --- | --- | --- |
+| Overall Score, 0 to 100 | curated facts and reports, or sample reports | `overallPoints()` in `src/lib/overall.ts` |
 | Availability Score, 0 to 100 (`reach` in code) | curated facts only | `reach()` in `src/lib/scoring.ts` |
 | Speed, Quality | reports, or sample reports | `measures()` in `src/lib/measures.ts` |
 | What answers first | curated facts only | `frontDoor()` |
@@ -309,6 +310,24 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 | Public record | CFPB / DOT as published | `pipeline/public-record.ts` |
 
 Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`) together.
+
+### Overall Score
+
+| Part | Points | Full points | No points |
+| --- | --- | --- | --- |
+| Outcomes | 40 | Quality 5 and every problem fixed (half each) | Quality 1 and none fixed |
+| Availability | 25 | Availability Score 100 | 0 |
+| Speed | 25 | No wait for a person | A wait of 30 minutes or more |
+| Human help | 5 | People gave all of the help | Menus, bots and AI gave all of it |
+| Who answers first | 5 | A person, by phone and in chat | AI, or not confirmed |
+
+- Points run in a straight line between the two ends. They are added up per day, and the score shown is the average of the days over one month.
+- It is absolute: a company's score never depends on how others do.
+- It needs every report figure. Without one there is no score, and the weights don't shift. A first answer that isn't confirmed earns 0.
+- Phone status and Route to human are left out, because the Availability Score already counts staffed hours and routes. The public record is left out, because only some industries have one.
+- It carries the Sample tag for as long as the company's reports are samples.
+- The index opens with the highest Overall Score first, samples included. Once a real score exists, sample scores rank last. The Availability Score settles a tie.
+- It is worked out at build time from the daily snapshots and is not stored. Changing a weight therefore redraws its past, so say so on the method page when you do. `SCORING_VERSION` covers the stored figures only.
 
 ## Guides
 
