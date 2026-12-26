@@ -13,10 +13,10 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
 
     <section class="panel card" aria-live="polite">
       {BACKEND ? (
-        <form data-delete data-endpoint={BACKEND.remove} data-sitekey={BACKEND.siteKey} novalidate>
+        <form data-delete data-ask={href('/privacy/#request-title')} data-endpoint={BACKEND.remove} data-sitekey={BACKEND.siteKey} novalidate>
           <label class="row" for="code">
             <span class="row__label">Delete code</span>
-            <span class="row__hint">The code we gave you after your report. Works for {CODE_DAYS} days.</span>
+            <span class="row__hint">The code we gave you after you sent your report. It works for {CODE_DAYS} days.</span>
             <input class="field" id="code" name="code" autocomplete="off" spellcheck="false" autocapitalize="off" />
           </label>
           <div class="bottest" data-bot-test></div>
@@ -39,14 +39,14 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
   </div>
 
   <script>
-    import { botTest } from '../lib/bot-test.ts';
+    import { CHECK_GONE, botTest } from '../lib/bot-test.ts';
     import { CODE_DAYS, DELETE_CODE, codeDay } from '../../shared/delete-code.ts';
 
-    const NOT_A_CODE = 'That isn’t a whole delete code. It should be a date, a dash, then 64 letters and numbers.';
+    const NOT_A_CODE = 'That isn’t a complete delete code. Please copy all of it: a date, a dash, then 64 letters and numbers.';
     const REFUSED: Record<number, string> = {
       400: NOT_A_CODE,
-      403: 'The bot test didn’t pass. Try it once more.',
-      429: 'There have been too many tries from your connection. Wait a minute and try again.',
+      403: 'The check that you’re a person didn’t go through. Please try once more.',
+      429: 'We’ve received too many tries from your connection at once. Please wait a minute and try again.',
     };
     const form = document.querySelector<HTMLFormElement>('[data-delete]');
     const bot = form && botTest(form.querySelector<HTMLElement>('[data-bot-test]')!, form.dataset.sitekey!);
@@ -54,12 +54,14 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
       event.preventDefault();
       const error = form.querySelector<HTMLElement>('[data-error]')!;
       const button = form.querySelector('button')!;
-      const fail = (message: string) => { error.textContent = message; error.hidden = false; };
+      const fail = (...message: (string | Node)[]) => { error.replaceChildren(...message); error.hidden = false; };
       const code = new FormData(form).get('code')!.toString().trim().toLowerCase();
       error.hidden = true;
       if (!DELETE_CODE.test(code)) return fail(NOT_A_CODE);
-      if (Date.now() - Date.parse(codeDay(code)) > (CODE_DAYS + 1) * 86_400_000) return fail(`That code has expired. Codes work for ${CODE_DAYS} days. The Privacy page says how to ask us instead.`);
-      if (!bot!.token) return fail('The bot test above the button isn’t done yet. Finish it, then try again.');
+      if (Date.now() - Date.parse(codeDay(code)) > (CODE_DAYS + 1) * 86_400_000) {
+        return fail(`That code has expired. Codes work for ${CODE_DAYS} days, but you can still `, Object.assign(document.createElement('a'), { href: form.dataset.ask, textContent: 'ask us to delete your report' }), '.');
+      }
+      if (!bot!.token) return fail(bot!.gone ? CHECK_GONE : 'The check that you’re a person isn’t done yet. Please finish it above the button, then try again.');
       button.disabled = true;
       try {
         const response = await fetch(form.dataset.endpoint!, {
@@ -68,11 +70,11 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           body: JSON.stringify({ code, token: bot!.token }),
           signal: AbortSignal.timeout(30_000),
         });
-        if (!response.ok) return fail(REFUSED[response.status] ?? 'Something broke on our end and we didn’t get your code. Try again in a minute.');
+        if (!response.ok) return fail(REFUSED[response.status] ?? 'Something broke on our end and we didn’t get your code. Please try again in a few minutes.');
         form.hidden = true;
         document.querySelector<HTMLElement>('[data-done]')!.hidden = false;
       } catch {
-        fail('We lost the connection and can’t tell if your code arrived. Sending it again is safe.');
+        fail('The connection dropped, so we can’t tell whether your code arrived. Please send it again. Sending it twice does no harm.');
       } finally {
         button.disabled = false;
         bot!.reset();

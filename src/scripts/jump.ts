@@ -11,6 +11,7 @@ function finder(form: HTMLFormElement) {
   const input = form.querySelector<HTMLInputElement>('input')!;
   const panel = form.querySelector<HTMLElement>('[data-jump-panel]')!;
   const none = form.querySelector<HTMLElement>('[data-jump-none]')!;
+  const wanted = none.querySelector<HTMLAnchorElement>('[data-jump-request]')!;
   const options = [...panel.querySelectorAll<HTMLElement>('[role="option"]')];
 
   /** Enter takes the first name that starts with the words, or else the first that holds them. */
@@ -19,6 +20,8 @@ function finder(form: HTMLFormElement) {
     for (const option of options) option.hidden = !option.dataset.name!.includes(query);
     const hits = list.shown();
     none.hidden = hits.length > 0;
+    // what was typed is the name to ask for
+    wanted.search = new URLSearchParams({ name: input.value.trim() }).toString();
     list.activate(query ? hits.find((option) => option.dataset.name!.startsWith(query)) ?? hits[0] ?? null : null);
   }
   const go = (option: HTMLElement) => option.querySelector('a')!.click();

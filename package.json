@@ -33,7 +33,7 @@
     "docs:update": "node pipeline/docs.ts",
     "docs:check": "node pipeline/docs.ts --check",
     "prepare": "git config core.hooksPath .githooks || true",
-    "test": "node --test pipeline/test/issue-flags.test.ts pipeline/test/comment.test.ts pipeline/test/collect.test.ts pipeline/test/draft.test.ts pipeline/test/industry.test.ts pipeline/test/guide.test.ts pipeline/test/play.test.ts",
+    "test": "node --test pipeline/test/issue-flags.test.ts pipeline/test/comment.test.ts pipeline/test/collect.test.ts pipeline/test/draft.test.ts pipeline/test/industry.test.ts pipeline/test/guide.test.ts pipeline/test/play.test.ts pipeline/test/overall.test.ts",
     "test:backend": "node --test --test-concurrency=1 pipeline/test/backend.test.ts pipeline/test/export.test.ts"
   },
   "engines": {

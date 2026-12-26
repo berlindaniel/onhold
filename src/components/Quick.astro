@@ -132,7 +132,8 @@ const ready = prompts(f);
       await navigator.clipboard.writeText(prompt.value);
       return 'Copied';
     } catch {
-      return 'Copy failed';
+      prompt.select();
+      return 'Selected, ready to copy';
     }
   };
   request.addEventListener('change', () => {

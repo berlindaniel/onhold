@@ -231,7 +231,7 @@ The guides, How to use Onhold and the Help center are for someone who has never 
 **Key Characteristics:**
 - Two kinds of screen (owner's rule, 2026-12-24). Visual ones (charts, graphs, the form) carry little text. Descriptive ones (guides, help, methods) explain. `docs/VOICE.md` says which is which.
 - Two voices. Labels and values are descriptors. Everything that is a sentence sounds like a person said it (`docs/VOICE.md`).
-- Three measures on every company, always in this order: Availability Score, Speed, Quality.
+- The Overall Score and three measures on every company, always in this order: Overall Score, Availability Score, Speed, Quality.
 - Two chart forms: a horizontal bar with its label and value above it, and one small trend graph per measure.
 - Equal columns and mirrored panels. The same rows in the same order on every company page.
 - Detail is folded. A closed company page shows measures, contact, the agent routes and report charts.
@@ -276,11 +276,11 @@ These rules hold for labels only. Sentences, wherever they stand, follow `docs/V
 
 **The One Job Rule.** Yellow is a person or the one thing to do next. At most one yellow button is in sight at a time: File a report at the top of a company page (owner's request, 2026-12-24), the action of the step in a guide, and on the report form Start talking, then Fill in my report, then Send my report. Everything automated is black and white.
 
-**The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, closure types, relief rates) stay ink. Trend lines take the same colours by height (owner's request, 2026-12-23).
+**The Red to Green Rule.** A bar on a poor to good scale is coloured by how good its value is: red, amber, green (owner's request, 2026-12-23). Scores by share of the maximum, ratings from 1 to 5, waits from 0 to 30 minutes, results by outcome. Amounts with no good end (complaint counts, company responses, shares paid or acted on) stay ink. Trend lines take the same colours by height (owner's request, 2026-12-23).
 
 **The Shape First Rule.** No meaning rests on colour alone. Discs differ by symbol and fill, open is a filled dot and closed a ring.
 
-**The Grey Sample Rule.** Sourced figures are ink at 800. Synthetic figures are Ink 3 at 700 with a SAMPLE tag, and their columns cannot be sorted.
+**The Grey Sample Rule.** Sourced figures are ink at 800. Synthetic figures are Ink 3 at 700 with a SAMPLE tag, and their columns cannot be sorted. The one exception is the Overall Score, which orders the index from the start (owner's request, 2026-12-25). Real scores rank above sample ones.
 
 ## Typography
 
@@ -299,14 +299,14 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 
 - One centred wrap, 1320px, 44px sides (16px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (44px on phones).
-- **Index:** centred headline between the two bars of the pause mark, intro with File a report and I’m on hold now, one debate question centred across the whole row (owner's request, 2026-12-26), then industry tabs and a fixed table that opens with 10 rows at every width. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company, then six columns: Availability Score, Who answers, Speed, Quality, Phone status, Route to human. Rows are at least 128px tall.
-- **Index at 1080px and under:** the same table in three columns, no cards. A row is the company, then two lines of three: Availability, Speed, Quality over Who answers, Phone status, Route to human. The headings stand in the same places and dock under the tabs, so each label is on screen once and still sorts. At 820px and under the company stands above its two lines, and the search tucks under the tabs. The list opens with 10 rows and "Show all companies" at every width (`SHORT` in `index.astro`). A search or an industry shows every match, Back returns to the open list, and without JavaScript every row shows. The headings stay put on a screen under 500px tall.
-- **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (three equal cells), Who you'll get (one path each for phone and chat), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (reports toward a real score, then three equal charts), Reference (folds).
+- **Index:** centred headline between the two bars of the pause mark, intro with File a report and I’m on hold now, each with a hover preview of what it gives the visitor (owner's request, 2026-12-25; the list needs no introduction), then industry tabs and a fixed table, highest Overall Score first, that opens with 10 rows at every width. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company, then seven columns: Overall Score, Availability Score, Who answers, Speed, Quality, Phone status, Route to human. Rows are at least 128px tall.
+- **Index at 1180px and under:** the same table in three columns, no cards. A row is the company and its Overall Score, then two lines of three: Availability, Speed, Quality over Who answers, Phone status, Route to human. The headings stand in the same places and dock under the tabs, so each label is on screen once and still sorts. At 820px and under the company and its Overall Score stand above the two lines, and the search tucks under the tabs. The list opens with 10 rows and "Show all companies" at every width (`SHORT` in `index.astro`). A search or an industry shows every match, Back returns to the open list, and without JavaScript every row shows. The headings stay put on a screen under 500px tall.
+- **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (four equal cells; at 1180px and under the Overall Score takes a row of its own above the three), Who you'll get (one path each for phone and chat), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (reports toward a real score, then three equal charts), Reference (folds).
 - **Top bar:** three tabs, How to use Onhold, File a report, Help center (owner's request, 2026-12-24). The index has none selected; the wordmark leads there. Our Methods, Privacy, corrections and requests are in the footer and the Help center.
 - **How to use Onhold:** three numbered pictures, why a report matters, what the numbers mean. **Help center:** four big choices, then questions in folds.
 - **AI vs. Human, in order:** The AI debate, Industry trends, Guessing game, Who answers first (the map), Hold companies accountable.
 - **Our Methods:** a rail of five steps, one on screen at a time: Collect, Score, Route, Reports, Correct. Each opens with a short explainer, then one list, table or worked example. The rest is folded under it. **Report form:** six steps in one outlined list, one open at a time, plus a 420px list of what follows (owner's request, 2026-12-23).
-- **Phones keep things side by side** (owner's request, 2026-12-25): pages are dense and short, a label is said once, and graphs never stand one to a row. The three measures stay three across, Phone and Chat stay two across in Who answers first and in Contact, and trend graphs, report charts and guide choices pair up. What the page has already said at the top (the change of the three measures, the File a report button, source keys in the paths) is not repeated lower down.
+- **Phones keep things side by side** (owner's request, 2026-12-25): pages are dense and short, a label is said once, and graphs never stand one to a row. The three measures stay three across under the Overall Score, Phone and Chat stay two across in Who answers first and in Contact, and trend graphs, report charts and guide choices pair up. What the page has already said at the top (the change of the three measures, the File a report button, source keys in the paths) is not repeated lower down.
 - At 820px tables marked `data--stack` become one block per row: its name, then its values two to a line, each under its label.
 - A field is at least 16px on phones, or iOS zooms the page when it is tapped.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
@@ -343,6 +343,9 @@ A figure and its unit over a bar. Large on a company page (26px bar), compact in
 
 ### Bars (`Bars.astro`)
 The chart for anything at one point in time. Rows of label, value and bar on one scale per chart. `quiet` is a comparison row, `open` is hatched. No axes, legends or hover labels: the value is always printed.
+
+### Overall Score (`src/lib/overall.ts`)
+One absolute number from 0 to 100 (owner's request, 2026-12-25). It leads the measures and is drawn like them. Its box, its fold on the company page and Our Methods all list the same five parts with their points: Outcomes 40, Availability 25, Speed 25, Human help 5, Who answers first 5. The points shown always add up to the score.
 
 ### One number per measure
 Speed and Quality on the index and at the top of a company page are the 1mo average, the default number of their trend graph (owner's request, 2026-12-23). `measures()` and the graphs share `average()`.
@@ -390,7 +393,7 @@ One disc for every step (`.stepdisc`): ringed ahead, filled when current, ticked
 A bar docked at the bottom of every page while someone is on hold. It starts from "I’m on hold now", or offers itself after a tap on a company's number. It shows the time, the company and what the time is worth at average US hourly earnings (Help center, `#clock`). "A person answered" and "I gave up" stop it and open the report form with the company, day, hour, channel, result and wait filled in. Closing it leaves an Undo for 8 seconds. The two bars of its pause mark fill once a minute. While it runs its button is the only yellow one.
 
 ### AI debate (`Debate.astro`, `src/lib/debate.ts`, `src/lib/poll.ts`)
-One card per question people disagree on: two answers, then the share, its trend and where it started. The visitor answers first, so the figure doesn't answer for them. An answer is final. The index shows one question a day.
+One card per question people disagree on: two answers, then the share, its trend and where it started. The visitor answers first, so the figure doesn't answer for them. An answer is final.
 The share starts at a published survey on the day Onhold went live (2026-12-24), and every answer on Onhold moves it (owner's request, 2026-12-25). The survey counts as 100 answers. Answers and the survey lose weight evenly and drop out after nine months, unless fewer than 100 would be left (owner's request, 2026-12-25). A question without a survey shows a share from 10 answers on. The graph is the one the company trends use, 0 to 100 with an ink line, since no answer is the good one. The survey and the number of Onhold answers always stand under it, and the Help center explains how the two are put together. Every survey figure is read at its source before it is added.
 
 ### Guessing game (`Guess.astro`, `src/lib/rounds.ts`)
@@ -400,7 +403,7 @@ Five rounds about facts already on the site: who answers the phone, which of two
 Ten slots, filled by real reports only, with File a report and I’m on hold now beside them. It goes away once the company has a real score.
 
 ### Findings (`Proof.astro`, `src/lib/findings.ts`)
-Three large figures over a short line and a link to their source. Two are computed from cited facts at build time. The third is the time it takes to file a report (owner's request, 2026-12-26): the word "estimated" stands in front of it until 10 reports have been timed, and the Help center says how the estimate is made.
+Two large figures over a short line and a link to their source. One is computed from cited facts at build time. The other is the time it takes to file a report (owner's request, 2026-12-26): the word "estimated" stands in front of it until 10 reports have been timed, and the Help center says how the estimate is made.
 
 ### Shared picture (`src/scripts/share-picture.ts`)
 A square drawn in the browser after a report is sent: the wait between the two bars of the pause mark, the bot's share, onhold.fyi. It states what the visitor reported and nothing else, and leaves the device only when they share or save it.
@@ -425,10 +428,10 @@ Who answers first at every company (owner's request, 2026-12-24). One territory 
 What happens after you call or open the chat, left to right: you, who answers, the handover, a person. A solid line is confirmed, a dotted one is not. A "?" stop links to the report form. At 700px and under the two paths run down the page side by side.
 
 ### Trend graphs (`Trend.astro`)
-One small graph per measure: Availability Score, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
+One small graph per measure: Overall Score, Availability Score, Speed, Quality, Human vs automated, Problems fixed. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
 Human vs automated names both ends of its axis: More human up, More automated down.
 One range control sets every graph: 1d, 1w, 1mo (default), 6m, 1yr. Values are daily, so 1d is the day before and the latest. Pointer, touch and arrow keys choose a day on all graphs at once, and each prints its value and that date in place of the average. A graph without data on that day keeps its average. A range without data prints the last recorded value and its date. Days without data have no value: a dotted line of the same weight and colours joins the days on either side (owner's request, 2026-12-23), and the section says "Dotted line = no data". Nothing is drawn after the last recorded day. A graph with fewer than two days in range says so, such as "Record start 2026-12-23".
-Three equal columns filled from the left (owner's request, 2026-12-23), two at 960px and under, phones included. There Human vs automated takes the last row alone, because it names both ends of its axis. On phones the plot is 92px tall and the dates are printed once under all graphs. Every graph sits on white: a solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to the Daily values table and the spec close the section.
+Three equal columns filled from the left (owner's request, 2026-12-23), two at 960px and under, phones included. On phones the plot is 92px tall and the dates are printed once under all graphs. Every graph sits on white: a solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to the Daily values table and the spec close the section.
 
 ### Spec list (`.spec`)
 A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Source row holds the keys and comes last.
@@ -443,7 +446,7 @@ Rows of one outlined list, parted by hairlines. Each is a native `details`: titl
 Human (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashed). Yes, Partial and No for facts. Always beside a text label.
 
 ### Route to human
-Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Talk to a person guide steps through all of them, one route per step, with hours and one action. A documented shortcut is the second picture of its step ("Press 0").
+Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Message or visit, Main line. The index shows the first tier a company documents. The Talk to a person guide steps through all of them, one route per step, with hours and one action. A documented shortcut is the second picture of its step ("Press 0").
 
 ### Company logos (`Logo.astro`)
 Files in `src/assets/logos/`, named by company slug, with origins in `SOURCES.md` there. No tile, tint or border. Centred in a 64 by 42px box in the index; 76px tall on a company page (40px on phones). In the index on phones the box is 44 by 26px.

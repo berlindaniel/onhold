@@ -4,6 +4,14 @@
  */
 import type { APIRoute } from 'astro';
 import { companies } from '../lib/data.ts';
+import { overallParts } from '../lib/measures.ts';
+import { OVERALL_PARTS, points, sum } from '../lib/overall.ts';
+
+/** Null until a company has enough reports. `sample` says whether the reports behind it are synthetic. */
+function overall(c: ReturnType<typeof companies>[number]) {
+  const parts = overallParts(c);
+  return parts && { score: Math.round(sum(parts)), sample: Boolean(c.stats?.sample), parts: OVERALL_PARTS.map(({ id, max }, i) => ({ id, points: Number(points(parts[i])), max })) };
+}
 
 export const GET: APIRoute = () => {
   const body = {
@@ -12,6 +20,7 @@ export const GET: APIRoute = () => {
     companies: companies().map((c) => ({
       ...c.facts,
       scores: {
+        overall: overall(c),
         reach: c.reach.score,
         reachChecks: c.reach.checks.map(({ id, points, max, status, detail }) => ({ id, points, max, status, detail })),
         frontDoor: c.door,

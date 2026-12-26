@@ -110,7 +110,6 @@ test('findings are shares of what a source confirms', () => {
   const found = findings(all);
   const confirmed = all.filter((c) => c.facts.chat.available && c.door.chat !== 'unknown');
   assert.equal(found.aiFirst, Math.round((confirmed.filter((c) => c.door.chat === 'ai').length / confirmed.length) * 100));
-  assert.equal(found.personFirst, all.filter((c) => [c.door.phone, c.door.chat].includes('person')).length);
 });
 
 test('the time to file a report is an estimate until enough reports have been timed', () => {

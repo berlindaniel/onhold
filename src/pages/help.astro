@@ -42,6 +42,7 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
     id: 'scores',
     questions: [
       { id: 'score', q: 'How is a score made?', a: 'Tap any score on the list of companies to see what went into it.', links: [[href('/method/#score'), 'All scoring rules']] },
+      { id: 'overall', q: 'What is the Overall Score?', a: 'It is one number from 0 to 100 for a company’s customer service. Outcomes count the most. Availability and speed come next and count equally. Human help and who answers first count the least.', links: [[href('/method/#overall'), 'How the points add up']] },
       { id: 'sample', q: 'What does “Sample” mean?', a: `Those numbers are made up. We replace them once a company has ${MIN_SCORE_N} real reports from ${MIN_SCORE_DAYS} different days within a month.`, links: [[href('/method/#sample'), 'How the sample is made']] },
       { id: 'pay', q: 'Can a company pay for a better score?', ...(BACKEND
         ? { a: 'No. Nobody can pay to change a score or remove a report. We may sell totals based on published reports, but buyers have no say in the scores.', links: [[href('/privacy/#use-title'), 'What we may sell']] as [string, string][] }
@@ -53,11 +54,11 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
     id: 'reports',
     questions: [
       { id: 'file', q: 'How do I file a report?', a: 'Choose the company and answer a few short questions.', links: [[href('/report/'), 'File a report']] },
-      { id: 'filing', q: 'How do you know how long it takes to file a report?', a: `The time on the home page starts as an estimate. The form asks up to ${questions()} questions, and Pew Research Center finds that an ordinary survey question takes about ${SECONDS_EACH} seconds to answer. Once ${MIN_TIMED} reports have been timed, we show their average instead.`, links: [[SECONDS_SOURCE, 'Pew Research Center']] },
+      { id: 'filing', q: 'How do you know how long it takes to file a report?', a: `The time we show starts as an estimate. The form asks up to ${questions()} questions, and Pew Research Center finds that an ordinary survey question takes about ${SECONDS_EACH} seconds to answer. Once ${MIN_TIMED} reports have been timed, we show their average instead.`, links: [[SECONDS_SOURCE, 'Pew Research Center']] },
       ...(BACKEND?.draft
         ? [{ id: 'aloud', q: 'Can I describe what happened out loud?', a: 'Yes. Our AI tooling will populate the form on your behalf, and you can change anything before submitting.', links: [[href('/report/'), 'File a report'], [href('/privacy/#aloud-title'), 'What happens to what you say']] } as Question]
         : []),
-      { id: 'bots', q: 'Why do you ask about bots?', a: 'To show how much of customer service is automated, and whether it actually helps. Using AI doesn’t lower a company’s score.' },
+      { id: 'bots', q: 'Why do you ask about bots?', a: 'To show how much of customer service is automated, and whether it actually helps. Using AI doesn’t change a company’s Availability Score, Speed or Quality. It can change up to 10 of the 100 points in the Overall Score.' },
       BACKEND
         ? { id: 'name', q: 'Will people see my name?', a: 'No. We don’t ask for your name or email. Anyone can read your comment, so leave private details out of it.' }
         : { id: 'name', q: 'Will people see my name?', a: 'People see the name of the GitHub account you send it with. Please leave names, account numbers and phone numbers out of your comment.' },

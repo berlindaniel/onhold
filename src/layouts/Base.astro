@@ -67,7 +67,7 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
                   </li>
                 ))}
               </ul>
-              <p class="jump__none" data-jump-none hidden>Company not listed</p>
+              <p class="jump__none" data-jump-none hidden>We may not cover that company yet. <a href={href('/request/')} data-jump-request>Request it</a></p>
             </div>
           </form>
         )}

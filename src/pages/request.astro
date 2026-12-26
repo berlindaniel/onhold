@@ -45,7 +45,7 @@ const here = companies().map(({ facts }) => ({ slug: facts.slug, short: facts.sh
   </div>
 
   <script>
-    import { botTest } from '../lib/bot-test.ts';
+    import { CHECK_GONE, botTest } from '../lib/bot-test.ts';
 
     const REFUSED: Record<number, string> = {
       400: 'Please enter the company’s name.',
@@ -78,7 +78,7 @@ const here = companies().map(({ facts }) => ({ slug: facts.slug, short: facts.sh
         button.disabled = true;
         try {
           const token = await bot.ready().catch(() => null);
-          if (!token) return fail(REFUSED[403]);
+          if (!token) return fail(bot.gone ? CHECK_GONE : REFUSED[403]);
           const response = await fetch(form.dataset.endpoint!, {
             method: 'POST',
             headers: { 'content-type': 'application/json' },

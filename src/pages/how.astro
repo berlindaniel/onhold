@@ -21,6 +21,7 @@ const REPORT: Frame[] = [
 ];
 const fact = (scene: Fact['scene'], question: string, text: string): Fact => ({ scene, question, answers: [{ about: null, text }] });
 const NUMBERS: Fact[] = [
+  fact('list', 'Overall Score', 'Outcomes, availability and speed in one number, on a 0-100 scale. Outcomes count the most.'),
   fact('person', 'Availability Score', 'How easy it is to reach a human, on a 0-100 scale. Uses an objective formula.'),
   fact('clock', 'Speed', 'Average number of minutes customers waited to reach a person.'),
   fact('rate', 'Quality', 'Average customer rating, on a 1-5 scale.'),

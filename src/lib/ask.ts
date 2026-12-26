@@ -1,5 +1,5 @@
 /**
- * Every word of the report form, for the page and its scripts. The charts keep names of their own (labels.ts).
+ * Every word of the report form, for the page and its scripts. The words for an outcome are in labels.ts, shared with the charts.
  * A field has the name of its database column, so a told story, the form and the report agree without a table between them.
  */
 import type { RatingDimension, ReachedBy, Report } from '../../pipeline/schema.ts';
@@ -56,8 +56,6 @@ export const WAYS: Record<ReachedBy, string> = {
   handed: 'The bot passed me on', other: 'Another way',
 };
 export const OUTCOMES: Record<Report['outcome'], string> = { resolved: 'Yes', partial: 'Partly', unresolved: 'No' };
-/** The outcome on its own, away from its question. */
-export const ENDED: Record<Report['outcome'], string> = { resolved: 'Fixed', partial: 'Partly fixed', unresolved: 'Not fixed' };
 /** Waits to tap, in minutes. The two fields beside them take any other. */
 export const WAITS: [number, string][] = [[0, 'No wait'], [5, '5 min'], [15, '15 min'], [30, '30 min'], [45, '45 min'], [60, '1 hour'], [120, '2 hours']];
 export const DAY_OR_MORE = 'A day or more (we count it as 24 hours)';
@@ -98,7 +96,7 @@ export const WRONG = {
   needed: (names: string[]) => `Please answer these first: ${names.join(', ')}.`,
   future: 'That date is in the future. Please choose an earlier one.',
   old: 'We only accept reports about the last year. Please choose a later date.',
-  wait: 'That’s more than a day, so please choose “A day or more.”',
+  wait: 'Please enter a wait of up to 24 hours. If it was longer, choose “A day or more.”',
   whole: 'Please round it to a whole minute.',
   contacts: 'Please enter a number from 1 to 50.',
   comment: (max: number) => `Your comment is longer than ${max} characters. Please shorten it a little.`,
@@ -106,7 +104,7 @@ export const WRONG = {
 };
 /** What went wrong with sending, by the Worker's answer. */
 export const REFUSED: Record<number, string> = {
-  400: 'We couldn’t accept this report. Your answers are still here, so please try again in a few minutes.',
+  400: 'We couldn’t accept this report. Please reload the page and send it again. Your answers will still be here.',
   403: 'The check that you’re a person didn’t go through. Please try once more.',
   429: 'We’ve received too many reports from your connection at once. Please wait a minute and send it again.',
 };

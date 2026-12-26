@@ -19,7 +19,8 @@ import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../li
 import { journeys } from '../../lib/guide.ts';
 import type { Hours } from '../../lib/hours.ts';
 import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
-import { MEASURES, WAIT_SCALE, measures } from '../../lib/measures.ts';
+import { MEASURES, WAIT_SCALE, measures, overallParts } from '../../lib/measures.ts';
+import { OVERALL_PARTS, points } from '../../lib/overall.ts';
 import { good } from '../../lib/scale.ts';
 import { REACH_SHORT } from '../../lib/scoring.ts';
 import { SERIES, TABLE_DAYS, change, format, trend } from '../../lib/trend.ts';
@@ -59,6 +60,11 @@ const waits: Bar[] = stats
   : [];
 
 /* ---- reference ---- */
+const overall: Bar[] = (overallParts(c) ?? []).map((got, i) => {
+  const { id, label, max } = OVERALL_PARTS[i];
+  const open = id === 'first' && got === 0 && c.door.index === null;
+  return { label, value: open ? 'Not confirmed' : `${points(got)} / ${max}`, fill: (got / max) * 100, good: good.score(got, max), open };
+});
 const checks: Bar[] = c.reach.checks.map((check) => ({
   label: REACH_SHORT[check.id],
   value: check.status === 'unconfirmed' ? 'Not confirmed' : `${check.points} / ${check.max}`,
@@ -70,9 +76,16 @@ const checkSources = [...new Set(c.reach.checks.flatMap((check) => check.sources
 
 const cfpb = c.record?.cfpb ?? null;
 const dot = c.record?.dot ?? null;
+/**
+ * The CFPB's categories in plain words. "Relief" is what a company reports it did, and doesn't mean the problem was fixed
+ * (CFPB Consumer Response Annual Report 2025, "Complaint response categories").
+ */
+const CLOSURE: Record<string, string> = {
+  'Closed with monetary relief': 'Paid', 'Closed with non-monetary relief': 'Took other action', 'Closed with explanation': 'Explained only',
+};
 const closures: Bar[] = cfpb
   ? [...cfpb.responses].sort((a, b) => b.count - a.count).map((row) => ({
-      label: row.label.replace('Closed with ', '').replace(/^./, (ch) => ch.toUpperCase()),
+      label: CLOSURE[row.label] ?? row.label,
       value: pct(row.count / cfpb.complaints, 1),
       fill: (row.count / cfpb.complaints) * 100,
     }))
@@ -110,7 +123,7 @@ const peers: Bar[] = cfpb
 
     <div class="sections">
       <section id="measures" aria-label="Measures">
-        <ul class="trio">
+        <ul class="trio trio--measures">
           {MEASURES.map((x) => (
             <li class:list={['trio__cell', m[x.id].sample && 'trio__cell--sample']}>
               <h2 class="trio__label">{x.label} {m[x.id].sample && <span class="sample">Sample</span>}</h2>
@@ -148,10 +161,10 @@ const peers: Bar[] = cfpb
             <h3><Icon name="phone" /> Phone</h3>
             <dl class="spec">
               <div><dt>Number</dt><dd>{primary
-                ? <span class="number"><a class="num" href={`tel:${primary.number}`}>{primary.display}</a> <button class="btn btn--quiet btn--small" type="button" data-copy={primary.display} aria-label="Copy number"><Icon name="copy" /> <span data-copy-label>Copy</span></button></span>
+                ? <span class="number"><a class="num" href={`tel:${primary.number}`}>{primary.display}</a> <button class="btn btn--quiet btn--small" type="button" data-copy={primary.display}><Icon name="copy" /> <span role="status" data-copy-label>Copy</span><span class="visually-hidden"> number</span></button></span>
                 : f.phones.length > 0
                   ? <>Main number not confirmed <a class="nowrap" href="#lines">Other numbers</a></>
-                  : <>{f.coverageNote ? 'Not confirmed' : 'None published'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
+                  : <>{f.coverageNote ? 'Not confirmed' : 'None found'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
               {primary?.area && <div><dt>Serves</dt><dd>{primary.area} <a href="#lines">Other numbers</a></dd></div>}
               <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
@@ -192,12 +205,12 @@ const peers: Bar[] = cfpb
           <div class:list={['reports', 'fence', !sample && 'fence--cited']}>
             <div class="trio trio--bars">
               <Bars title="Rating by category" rows={categories} />
-              <Bars title="Result" rows={results} />
+              <Bars title="Outcome" rows={results} />
               <Bars title="Median wait" rows={waits} />
             </div>
             {sample && (
               <p class="samplenote">
-                <a href={href('/method/#sample')}>How we made them</a>
+                <a href={href('/method/#sample')}>How we made these numbers</a>
               </p>
             )}
           </div>
@@ -210,6 +223,15 @@ const peers: Bar[] = cfpb
       <section aria-labelledby="reference-title">
         <h2 id="reference-title">Reference</h2>
         <div class="folds">
+          {overall.length > 0 && (
+            <Fold title="Overall Score" id="overall">
+              <Fragment slot="meta">{m.overall.value} / 100 {m.overall.sample && <span class="sample">Sample</span>}</Fragment>
+              <div class="columns"><Bars rows={overall} /></div>
+              <dl class="spec">
+                <div><dt>Scoring</dt><dd><a href={href('/method/#overall')}>Our Methods</a></dd></div>
+              </dl>
+            </Fold>
+          )}
           <Fold title="Availability Score" id="availability">
             <Fragment slot="meta">{c.reach.score} / 100</Fragment>
             <div class="columns"><Bars rows={checks} /></div>
@@ -276,13 +298,14 @@ const peers: Bar[] = cfpb
                   <div><dt>Period</dt><dd>{formatDate(cfpb.windowStart)} – {formatDate(cfpb.windowEnd)}</dd></div>
                   {f.industry === 'insurance' && <div><dt>Products covered</dt><dd>Banking and credit, not insurance</dd></div>}
                   <div><dt>Complaints</dt><dd>{cfpb.complaints.toLocaleString('en-US')}</dd></div>
-                  <div><dt>Closed with relief</dt><dd>{pct(cfpb.reliefRate, 1)}</dd></div>
-                  <div><dt>Closed with money</dt><dd>{pct(cfpb.monetaryReliefRate, 1)}</dd></div>
+                  <div><dt>Closed with payment or action</dt><dd>{pct(cfpb.reliefRate, 1)}</dd></div>
+                  <div><dt>Closed with payment</dt><dd>{pct(cfpb.monetaryReliefRate, 1)}</dd></div>
+                  <div><dt>Responses</dt><dd>Reported by the company</dd></div>
                   <div><dt>On-time response</dt><dd>{pct(cfpb.timelyRate, 1)}</dd></div>
                   <div><dt>Source</dt><dd><a href={cfpb.url} rel="noopener">{host(cfpb.url)}</a></dd></div>
                 </dl>
-                <Bars title="Closure type" rows={closures} />
-                <Bars title="Relief rate by company" rows={peers} />
+                <Bars title="Company response" rows={closures} />
+                <Bars title="Paid or took action, by company" rows={peers} />
                 <Bars title="Top issues by complaint count" rows={issues} />
               </div>
             </Fold>
@@ -351,7 +374,7 @@ const peers: Bar[] = cfpb
                     <th scope="col" data-sort="text"><button type="button" class="sorthead">Request</button></th>
                     <th scope="col" data-sort="text"><button type="button" class="sorthead">Channel</button></th>
                     <th scope="col" data-sort="num"><button type="button" class="sorthead">Wait</button></th>
-                    <th scope="col" data-sort="text"><button type="button" class="sorthead">Result</button></th>
+                    <th scope="col" data-sort="text"><button type="button" class="sorthead">Outcome</button></th>
                     <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Rating</button></th>
                   </tr>
                 </thead>
@@ -407,7 +430,9 @@ const peers: Bar[] = cfpb
         await navigator.clipboard.writeText(button.dataset.copy!);
         label.textContent = 'Copied';
       } catch {
-        label.textContent = 'Copy failed';
+        // the number is selected instead, ready for the browser's own copy
+        getSelection()?.selectAllChildren(button.previousElementSibling!);
+        label.textContent = 'Selected, ready to copy';
       }
       setTimeout(() => (label.textContent = 'Copy'), 2200);
     });
@@ -440,6 +465,8 @@ const peers: Bar[] = cfpb
   @media screen and (prefers-reduced-motion: no-preference) {
     .company > :global(.logo img) { view-transition-name: company-logo; }
     .company__name { view-transition-name: company-name; }
+    .trio__cell :global([data-part="overall-figure"]) { view-transition-name: overall-figure; }
+    .trio__cell :global([data-part="overall-bar"]) { view-transition-name: overall-bar; }
     .trio__cell :global([data-part="availability-figure"]) { view-transition-name: availability-figure; }
     .trio__cell :global([data-part="speed-figure"]) { view-transition-name: speed-figure; }
     .trio__cell :global([data-part="quality-figure"]) { view-transition-name: quality-figure; }
@@ -451,6 +478,7 @@ const peers: Bar[] = cfpb
     }
     .trio__cell:nth-child(2) :global(.rail)::before { animation-delay: 210ms !important; }
     .trio__cell:nth-child(3) :global(.rail)::before { animation-delay: 300ms !important; }
+    .trio__cell:nth-child(4) :global(.rail)::before { animation-delay: 390ms !important; }
   }
 
   /* three equal cells */
@@ -458,6 +486,18 @@ const peers: Bar[] = cfpb
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s-4);
+  }
+  /* the Overall Score leads: beside the three it is made of, or on a row of its own above them */
+  .trio--measures {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  @media (max-width: 1180px) {
+    .trio--measures {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .trio--measures > :first-child {
+      grid-column: 1 / -1;
+    }
   }
   .trio__cell {
     display: grid;
@@ -486,7 +526,7 @@ const peers: Bar[] = cfpb
     overflow-x: auto;
   }
   .daily {
-    min-width: 620px;
+    min-width: 720px;
   }
   .daily :is(th, td) {
     padding-block: 9px;
@@ -596,6 +636,10 @@ const peers: Bar[] = cfpb
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--s-5);
     }
+    /* a label on two lines keeps the bars of its row level */
+    .trio--bars > :global(:first-child .bar) {
+      align-content: end;
+    }
   }
   @media (max-width: 820px) {
     .columns :global(.bars) {
@@ -604,7 +648,7 @@ const peers: Bar[] = cfpb
     /* the three measures stay side by side: label, figure, bar and change line up across them */
     .trio:not(.trio--bars) {
       gap: 12px;
-      grid-template-rows: repeat(3, auto);
+      grid-template-rows: repeat(6, auto);
     }
     .trio__cell {
       display: grid;
@@ -767,7 +811,7 @@ const peers: Bar[] = cfpb
       display: none;
     }
     .daily {
-      min-width: 440px;
+      min-width: 520px;
     }
     .daily :is(th, td) {
       padding-block: 6px;

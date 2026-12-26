@@ -62,7 +62,11 @@ export function listbox(field: HTMLElement, panel: HTMLElement, choose: (option:
   });
   // pressing an option must not take the focus, or the list would close under the pointer
   panel.addEventListener('mousedown', (event) => event.preventDefault());
-  field.addEventListener('blur', () => open(false));
+  // the Tab key may move on to a link inside the panel
+  for (const el of [field, panel]) el.addEventListener('focusout', (event) => {
+    const to = event.relatedTarget as Node | null;
+    if (!to || !(field.contains(to) || panel.contains(to))) open(false);
+  });
   document.addEventListener('pointerdown', (event) => {
     const target = event.target as Node;
     if (!panel.contains(target) && !field.contains(target)) open(false);
