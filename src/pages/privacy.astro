@@ -52,6 +52,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
             <dl class="spec panel">
               <div><dt>Name, email, account</dt><dd>Never asked for</dd></div>
               <div><dt>Network address</dt><dd>Used to spot fake reports and limit how many one connection can send. Never stored in readable form, and deleted after 90 days.</dd></div>
+              <div><dt>Time to fill in the form</dt><dd>Added to a daily total for all reports. We don’t keep it with your report.</dd></div>
               <div><dt>Delete code</dt><dd>Never stored in readable form, so we can’t look it up for you. Deleted after 90 days.</dd></div>
               <div><dt>Comment as you wrote it</dt><dd>Only a person who reviews your report can see the original. Deleted after 90 days, or later if the report is still waiting for a review.</dd></div>
             </dl>

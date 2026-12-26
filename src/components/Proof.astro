@@ -1,28 +1,44 @@
 ---
-/** Three findings about all companies together, each a large figure over what it counts. Only cited facts (src/lib/findings.ts). */
+/**
+ * Three large figures, each over what it says and a link to its source. Two are counted from cited facts (src/lib/findings.ts).
+ * The third is an estimate until enough reports have been timed, then their average (src/lib/filing.ts).
+ */
 import type { Findings } from '../lib/findings.ts';
+import { LIVE_URL } from '../lib/backend.ts';
 import { href } from '../lib/data.ts';
+import { estimate } from '../lib/filing.ts';
 interface Props {
   found: Findings;
 }
 const { found } = Astro.props;
-const [minutes, seconds] = [Math.floor(found.complaintEvery / 60), found.complaintEvery % 60];
-const monthOf = (date: string) => new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(date));
 const FIGURES = [
   { value: `${found.aiFirst}%`, unit: '', text: 'of chats open with AI, based on the ones we could confirm', link: 'Who answers first', url: `${href('/ai-vs-human/')}#first-title` },
   { value: String(found.personFirst), unit: '', text: `${found.personFirst === 1 ? 'company' : 'companies'} confirmed to have a person answer first`, link: 'Who answers first', url: `${href('/ai-vs-human/')}#first-title` },
-  { value: `${minutes}:${String(seconds).padStart(2, '0')}`, unit: 'min', text: 'average time between federal complaints about the banks and payment apps on Onhold', link: `CFPB, ${monthOf(found.period.from)} to ${monthOf(found.period.to)}`, url: 'https://www.consumerfinance.gov/data-research/consumer-complaints/' },
+  { value: String(estimate()), unit: 'min', filing: true, text: 'average time to file a report on Onhold', note: 'A small amount of time goes a long way towards holding brands accountable.', link: 'How we work it out', url: href('/help/#filing') },
 ];
 ---
 <ul class="proof" role="list">
   {FIGURES.map((x) => (
-    <li>
-      <p class="proof__value"><span class="num">{x.value}</span>{x.unit && <span class="proof__unit"> {x.unit}</span>}</p>
-      <p class="proof__text">{x.text}</p>
+    <li data-filing={x.filing && LIVE_URL}>
+      <p class="proof__value"><span class="num" data-value>{x.value}</span>{x.unit && <span class="proof__unit"> {x.unit}</span>}</p>
+      <p class="proof__text">{x.filing && <span data-estimated>estimated </span>}{x.text}</p>
+      {x.note && <p class="proof__note">{x.note}</p>}
       <p class="proof__link"><a href={x.url}>{x.link}</a></p>
     </li>
   ))}
 </ul>
+
+<script>
+  import { average, type Filing } from '../lib/filing.ts';
+  import { read } from '../scripts/feed.ts';
+
+  const el = document.querySelector<HTMLElement>('[data-filing]');
+  const real = el && average(await read<Filing>(`${el.dataset.filing}/v1/filing.json`));
+  if (el && real) {
+    el.querySelector('[data-value]')!.textContent = String(real);
+    el.querySelector('[data-estimated]')!.remove();
+  }
+</script>
 
 <style>
   .proof {
@@ -52,6 +68,10 @@ const FIGURES = [
     font-weight: 700;
     line-height: 1.4;
   }
+  .proof__note {
+    color: var(--ink-2);
+    line-height: 1.45;
+  }
   .proof__link {
     color: var(--ink-3);
     font-size: var(--t-small);
@@ -72,10 +92,11 @@ const FIGURES = [
       font-size: 2.5rem;
     }
     .proof__value {
-      grid-row: span 2;
+      grid-row: span 3;
     }
     .proof__unit,
-    .proof__text {
+    .proof__text,
+    .proof__note {
       font-size: var(--t-small);
     }
     .proof__link {

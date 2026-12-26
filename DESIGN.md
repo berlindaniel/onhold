@@ -400,7 +400,7 @@ Five rounds about facts already on the site: who answers the phone, which of two
 Ten slots, filled by real reports only, with File a report and I’m on hold now beside them. It goes away once the company has a real score.
 
 ### Findings (`Proof.astro`, `src/lib/findings.ts`)
-Three large figures over a short line and a link to their source. Computed from cited facts at build time.
+Three large figures over a short line and a link to their source. Two are computed from cited facts at build time. The third is the time it takes to file a report (owner's request, 2026-12-26): the word "estimated" stands in front of it until 10 reports have been timed, and the Help center says how the estimate is made.
 
 ### Shared picture (`src/scripts/share-picture.ts`)
 A square drawn in the browser after a report is sent: the wait between the two bars of the pause mark, the bot's share, onhold.fyi. It states what the visitor reported and nothing else, and leaves the device only when they share or save it.

@@ -54,6 +54,7 @@ export async function send(form: HTMLFormElement, answers: Answers, bot: BotTest
         report: report(answers),
         token,
         delete_code: saved.secret,
+        seconds: Math.min(3600, Math.max(1, Math.round(saved.spent / 1000))),
         website: (form.elements.namedItem('website') as HTMLInputElement).value,
         consent: { version: Number(form.dataset.consent), publish: true, model: ticked('useModel'), commercial: ticked('useCommercial') },
       }),

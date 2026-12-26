@@ -15,6 +15,8 @@ export interface Saved {
   /** the story the draft was made from, which may have been edited since */
   told: string;
   draft: Draft | null;
+  /** milliseconds spent on the form */
+  spent: number;
 }
 
 export function load(): Saved | null {
@@ -37,5 +39,5 @@ export function forget() {
 export const fresh = (): Saved => ({
   id: crypto.randomUUID(),
   secret: [...crypto.getRandomValues(new Uint8Array(32))].map((b) => b.toString(16).padStart(2, '0')).join(''),
-  answers: {}, comment: { text: '', post: null, undecided: false }, story: '', told: '', draft: null,
+  answers: {}, comment: { text: '', post: null, undecided: false }, story: '', told: '', draft: null, spent: 0,
 });

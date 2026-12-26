@@ -9,6 +9,8 @@ export interface Message {
   /** the sender's network address, sealed with QUEUE_KEY */
   sealed: string;
   delete_hash: string | null;
+  /** time spent on the form */
+  seconds?: number;
   consent: { version: number; model: boolean; commercial: boolean };
 }
 

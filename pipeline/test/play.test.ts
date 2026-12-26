@@ -5,6 +5,7 @@ import { companies } from '../../src/lib/data.ts';
 import { TOPICS } from '../../src/lib/debate.ts';
 import { ENOUGH, MAX_AGE, MIN_VOTES, START, count, history, path, withOwn, type VoteDays } from '../../src/lib/poll.ts';
 import { TOPIC_IDS } from '../../shared/vote.ts';
+import { MIN_TIMED, average, estimate, questions } from '../../src/lib/filing.ts';
 import { findings } from '../../src/lib/findings.ts';
 import { APART, ROUNDS, deal, players } from '../../src/lib/rounds.ts';
 
@@ -109,5 +110,14 @@ test('findings are shares of what a source confirms', () => {
   const found = findings(all);
   const confirmed = all.filter((c) => c.facts.chat.available && c.door.chat !== 'unknown');
   assert.equal(found.aiFirst, Math.round((confirmed.filter((c) => c.door.chat === 'ai').length / confirmed.length) * 100));
-  assert.ok(found.complaintEvery > 0);
+  assert.equal(found.personFirst, all.filter((c) => [c.door.phone, c.door.chat].includes('person')).length);
+});
+
+test('the time to file a report is an estimate until enough reports have been timed', () => {
+  assert.equal(questions(), 16);
+  assert.equal(estimate(), 3);
+  assert.equal(average(null), null);
+  assert.equal(average({ reports: MIN_TIMED - 1, seconds: 4000 }), null);
+  assert.equal(average({ reports: MIN_TIMED, seconds: MIN_TIMED * 130 }), 2);
+  assert.equal(average({ reports: MIN_TIMED, seconds: MIN_TIMED * 21 }), 1, 'never zero minutes');
 });

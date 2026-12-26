@@ -45,6 +45,8 @@ export const Submission = z.object({
   token: z.string().max(2048),
   /** made by the sender and shown to them once, after the day it was received; deletes the report */
   delete_code: z.string().regex(/^[0-9a-f]{64}$/).optional(),
+  /** time spent on the form; only added to the day's total */
+  seconds: z.number().int().min(1).max(3600).optional(),
   /** hidden form field: people leave it empty */
   website: z.string().max(200).default(''),
   consent: z.object({
