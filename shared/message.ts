@@ -17,6 +17,16 @@ export interface DeleteMessage {
   delete: { day: string; hash: string };
 }
 
+/** An answer in the AI debate. */
+export interface VoteMessage {
+  vote: { id: string; at: string; topic: string; first: boolean; sealed: string };
+}
+
+/** A company someone asked for. Nothing about who asked. */
+export interface RequestMessage {
+  request: { id: string; at: string; name: string; site: string };
+}
+
 const encoder = new TextEncoder();
 export const sha256 = async (text: string) =>
   [...new Uint8Array(await crypto.subtle.digest('SHA-256', encoder.encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');

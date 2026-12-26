@@ -448,13 +448,50 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
   }
 
   @media (max-width: 640px) {
+    .picker__ask {
+      margin-bottom: 10px;
+      font-size: var(--t-lead);
+    }
     .guide {
-      gap: var(--s-4);
+      gap: var(--s-3);
       padding: var(--s-3);
       border-radius: var(--r-row);
     }
-    .step {
+    .guide__tools {
+      gap: 8px;
+    }
+    .guide__head {
+      gap: 4px var(--s-3);
+      padding-bottom: 10px;
+    }
+    .guide__head h3 {
+      font-size: var(--t-body);
+    }
+    .progress {
+      gap: 10px;
+      font-size: var(--t-micro);
+    }
+    .progress__bar {
+      gap: 4px;
+    }
+    .progress__bar i {
+      width: 18px;
+      height: 8px;
+    }
+    .step,
+    .way {
       gap: var(--s-4);
+    }
+    .ways {
+      gap: 8px;
+      font-size: var(--t-body);
+    }
+    .ways p {
+      flex-basis: 100%;
+    }
+    .known--more,
+    .step__go {
+      padding-top: var(--s-3);
     }
     .step h4 {
       font-size: var(--t-h2);
@@ -462,8 +499,17 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
     .ready__scene {
       display: none;
     }
+    .ticks {
+      gap: 0;
+    }
     .tick {
-      font-size: 1.25rem;
+      gap: 12px;
+      min-height: 46px;
+      font-size: var(--t-lead);
+    }
+    .tick input {
+      width: 26px;
+      height: 26px;
     }
     .step__go,
     .answer {
@@ -481,13 +527,21 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
     }
     .answer p {
       margin: 0;
+      font-size: var(--t-lead);
     }
-    /* the way on comes first under the thumb, the way back below it */
-    .answer {
-      grid-row: 1;
+    /* Yes, No and Back on one line, the way on first */
+    .step__go:has([data-back] + .answer) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--s-2);
+    }
+    [data-back] + .answer {
+      display: contents;
+    }
+    .step__go:has(.answer) [data-back] {
+      order: 1;
     }
     .step__go .btn {
-      min-height: 60px;
+      min-height: 50px;
       padding-inline: 14px;
       line-height: 1.2;
     }
@@ -496,10 +550,10 @@ const QUESTION: Record<Step['ask'], string | null> = { next: null, person: 'Did 
       gap: var(--s-3);
     }
     .end__scene {
-      width: 150px;
+      width: 110px;
     }
     .end__words p {
-      font-size: var(--t-lead);
+      font-size: var(--t-body);
     }
   }
 </style>

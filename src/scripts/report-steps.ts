@@ -139,11 +139,28 @@ export function reportSteps(form: HTMLFormElement, answers: Answers) {
       if (below > 0 && room > 0) scrollBy({ top: Math.min(below, room), behavior: glide() });
     }, document.activeElement?.matches('input[type="number"], input[type="date"]') ? 700 : 60);
   }
+  /** Steps that have moved on by themselves. Someone who comes back to change an answer decides when they are done. */
+  const passed = new Set<number>();
+  let tapped = 0;
+  form.addEventListener('pointerup', () => { tapped = Date.now(); });
+  /**
+   * The last answer of a step is also the way on. Only a tap on a choice counts: arrow keys pass over choices, a slider
+   * is dragged past the answer, and a number may not be finished.
+   */
+  function moveOn(field: Field): boolean {
+    const choice = answers.asks.get(field)!.querySelector('input[type="radio"]') !== null;
+    const quick = field === 'company' || (choice && Date.now() - tapped < 500);
+    if (together || at === last || at < reached || passed.has(at) || !quick || openIn(stages[at]).length) return false;
+    const from = at;
+    passed.add(from);
+    if (field === 'company') advance();
+    // long enough to see the answer land
+    else setTimeout(() => { if (at === from && !together) advance(); }, 380);
+    return true;
+  }
   answers.onChange((field) => {
     refresh();
-    // the first step holds one question, so its answer is also the way on
-    if (field === 'company' && !together && at === 0 && !answers.open('company')) advance();
-    else if (field) follow(field);
+    if (field && !moveOn(field)) follow(field);
   });
 
   return {

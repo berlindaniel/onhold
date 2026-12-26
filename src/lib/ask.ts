@@ -58,6 +58,8 @@ export const WAYS: Record<ReachedBy, string> = {
 export const OUTCOMES: Record<Report['outcome'], string> = { resolved: 'Yes', partial: 'Partly', unresolved: 'No' };
 /** The outcome on its own, away from its question. */
 export const ENDED: Record<Report['outcome'], string> = { resolved: 'Fixed', partial: 'Partly fixed', unresolved: 'Not fixed' };
+/** Waits to tap, in minutes. The two fields beside them take any other. */
+export const WAITS: [number, string][] = [[0, 'No wait'], [5, '5 min'], [15, '15 min'], [30, '30 min'], [45, '45 min'], [60, '1 hour'], [120, '2 hours']];
 export const DAY_OR_MORE = 'A day or more (we count it as 24 hours)';
 
 /** What each number of stars means. The person and the bot share their words, so the two can be compared. */
@@ -88,6 +90,9 @@ export function waitWords(minutes: number): string {
 export const dayWords = (date: string, style: 'long' | 'short' = 'long') =>
   new Intl.DateTimeFormat('en-US', { weekday: style, month: style, day: 'numeric', timeZone: 'UTC' }).format(Date.parse(date));
 
+/** Beside the bar over the form. Nothing until a handful is left. */
+export const LEFT = (open: number) => (open === 0 ? 'Ready to send' : open <= 6 ? `${open} ${open === 1 ? 'question' : 'questions'} left` : '');
+
 /** What is wrong with an answer. */
 export const WRONG = {
   needed: (names: string[]) => `Please answer these first: ${names.join(', ')}.`,
@@ -105,6 +110,9 @@ export const REFUSED: Record<number, string> = {
   403: 'The check that you’re a person didn’t go through. Please try once more.',
   429: 'We’ve received too many reports from your connection at once. Please wait a minute and send it again.',
 };
+/** On the receipt: everything sent from this browser. Waits that never reached a person have no length. */
+export const TOTAL = (reports: number, minutes: number) =>
+  `You’ve sent ${reports} ${reports === 1 ? 'report' : 'reports'}${minutes ? ` and waited ${waitWords(minutes)}` : ''}.`;
 export const SEND = {
   button: 'Send my report',
   busy: 'Sending your report',

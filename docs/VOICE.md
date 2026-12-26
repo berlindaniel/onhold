@@ -8,7 +8,7 @@ The owner's rule (2026-12-24): "Make normal, full sentences and use traditional 
 
 The owner's rule (2026-12-24): keep "visual experiences (graphs, charts, and kinda forms)" apart from "descriptive experiences (guides, articles, docs, etc.)", and don't overfill the visual ones "with text that is unecessary or overly descriptive".
 
-- **Visual:** the list of companies, charts, trend graphs, the AI vs. Human page, the company page, the score box, the report form and its receipt. A plain heading, short labels, and at most one short line where the reader would otherwise be lost. Never describe what the picture already shows.
+- **Visual:** the list of companies, the debate, Right now, the guessing game, the hold clock, charts, trend graphs, the AI vs. Human page, the company page, the score box, the report form and its receipt. A plain heading, short labels, and at most one short line where the reader would otherwise be lost. Never describe what the picture already shows.
 - **Descriptive:** How to use Onhold, the guides, the Help center, Our Methods, Privacy. Explanations live here, and a visual links to them.
 
 ## The owner's own edits

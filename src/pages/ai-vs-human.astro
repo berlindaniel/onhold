@@ -1,15 +1,19 @@
 ---
 /**
  * AI vs. Human, as the owner laid it out (2026-12-24): the trends of whole industries, a map of who answers first at
- * every company, and how to keep companies accountable on Onhold and beyond it.
+ * every company, and how to keep companies accountable on Onhold and beyond it. The debate opens the page, and the
+ * guessing game comes before the map, which holds some of its answers.
  */
 import Base from '../layouts/Base.astro';
 import AnswerMap from '../components/AnswerMap.astro';
+import Debate from '../components/Debate.astro';
 import Frames from '../components/Frames.astro';
+import Guess from '../components/Guess.astro';
 import Icon from '../components/Icon.astro';
 import IndustryTrends from '../components/IndustryTrends.astro';
 import MenuRow from '../components/MenuRow.astro';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
+import { TOPICS } from '../lib/debate.ts';
 import { REGULATOR, type Frame } from '../lib/guide.ts';
 
 const all = companies();
@@ -42,7 +46,7 @@ const BEYOND: Resource[] = [
 ---
 <Base
   title="AI vs. Human | Onhold"
-  description="Industry trends in AI and human customer service, a map of who answers first at each company, and how to hold companies accountable."
+  description="Where people stand on AI in customer service, industry trends, a map of who answers first at each company, and how to hold companies accountable."
   current="versus"
 >
   <div class="wrap">
@@ -50,9 +54,22 @@ const BEYOND: Resource[] = [
       <h1>AI vs. Human</h1>
     </header>
     <div class="sections">
+      <section id="debate" aria-labelledby="debate-title">
+        <div class="sectionhead">
+          <h2 id="debate-title">The AI debate</h2>
+          <p class="tally" role="status" data-debate-count>0 of {TOPICS.length} answered</p>
+        </div>
+        <Debate />
+      </section>
+
       <section aria-labelledby="trends-title">
         <h2 id="trends-title">Industry trends</h2>
         <IndustryTrends companies={all} />
+      </section>
+
+      <section id="game" aria-labelledby="game-title">
+        <h2 id="game-title">Guessing game</h2>
+        <Guess companies={all} />
       </section>
 
       <section aria-labelledby="first-title">
@@ -62,7 +79,7 @@ const BEYOND: Resource[] = [
 
       <section aria-labelledby="account-title">
         <h2 id="account-title">Hold companies accountable</h2>
-        <Frames frames={LOOP} />
+        <Frames frames={LOOP} row />
         {([['On Onhold', HERE], ['Beyond Onhold', BEYOND]] as const).map(([title, rows]) => (
           <div class="part">
             <h3>{title}</h3>
@@ -79,6 +96,10 @@ const BEYOND: Resource[] = [
 </Base>
 
 <style>
+  .tally {
+    color: var(--ink-2);
+    font-weight: 700;
+  }
   .part {
     margin-top: var(--s-6);
   }
@@ -131,8 +152,42 @@ const BEYOND: Resource[] = [
     }
   }
   @media (max-width: 700px) {
+    .part {
+      margin-top: var(--s-5);
+    }
+    .part h3 {
+      margin-bottom: 8px;
+      font-size: var(--t-lead);
+    }
+    /* one outlined list in place of a box for each */
     .resources {
       grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      overflow: hidden;
+      border: 1.5px solid var(--edge);
+      border-radius: var(--r-row);
+    }
+    .resources li + li {
+      border-top: 1px solid var(--line);
+    }
+    .resources :global(.menu-row) {
+      gap: 10px;
+      min-height: 54px;
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 0;
+      font-size: var(--t-small);
+      line-height: 1.3;
+    }
+    .resources :global(.menu-row:focus-visible) {
+      outline-offset: -3px;
+    }
+    .resources :global(.menu-row__detail),
+    .reply {
+      font-size: var(--t-micro);
+    }
+    .reply small {
+      font-size: 0.8125rem;
     }
   }
 </style>

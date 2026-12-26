@@ -29,48 +29,53 @@ const { slug } = Astro.props;
 )}
 
 <script>
-  interface Live {
-    worked: { request: string; channel: string; reached_by: string | null; reports: number; resolved_rate: number; wait_minutes: number | null }[];
-    window: Record<string, number | null>;
-    recent: { contacted_on: string; request: string; channel: string; outcome: string; reached_human: boolean; minutes_to_human: number | null; rating_overall: number; comment: string | null }[];
+  import { read, waited, type LiveCompany } from '../scripts/feed.ts';
+  import { whileSeen } from '../scripts/kept.ts';
+
+  /** Slots filled on the way to a real score (Goal.astro). The count of the last build is a floor. */
+  function toward(reports: number) {
+    const goal = document.querySelector<HTMLElement>('[data-goal]');
+    if (!goal) return;
+    const slots = [...goal.querySelectorAll('.goal__slots li')];
+    const count = Math.min(slots.length, Math.max(reports, goal.querySelectorAll('.is-in').length));
+    slots.forEach((slot, i) => slot.classList.toggle('is-in', i < count));
+    goal.querySelector('[data-goal-count]')!.textContent = `${count} of ${goal.dataset.minimum}`;
   }
   for (const root of document.querySelectorAll<HTMLElement>('[data-live]')) {
     const labels = JSON.parse(root.dataset.labels!) as Record<'request' | 'channel' | 'outcome' | 'reached', Record<string, string>>;
-    void fetch(root.dataset.live!, { signal: AbortSignal.timeout(8000) })
-      .then((response) => (response.ok ? (response.json() as Promise<Live>) : null))
-      .then((live) => {
-        if (!live?.recent.length) return;
-        for (const el of root.querySelectorAll<HTMLElement>('[data-figure]')) {
-          const value = live.window[el.dataset.figure!];
-          el.textContent = value === null || value === undefined
-            ? 'Not enough reports yet'
-            : `${value.toFixed(Number(el.dataset.digits ?? 0))}${el.dataset.unit ?? ''}`;
+    whileSeen(60_000, async () => {
+      const live = await read<LiveCompany>(root.dataset.live!);
+      if (!live?.recent.length) return;
+      toward(live.window.reports ?? 0);
+      for (const el of root.querySelectorAll<HTMLElement>('[data-figure]')) {
+        const value = live.window[el.dataset.figure!];
+        el.textContent = value === null || value === undefined
+          ? 'Not enough reports yet'
+          : `${value.toFixed(Number(el.dataset.digits ?? 0))}${el.dataset.unit ?? ''}`;
+      }
+      // Report text is written by strangers: set as text, never as markup.
+      root.querySelector('[data-recent]')!.replaceChildren(...live.recent.slice(0, 10).map((r) => {
+        const item = document.createElement('li');
+        const head = document.createElement('span');
+        head.textContent = [r.contacted_on, labels.request[r.request], labels.channel[r.channel], waited(r), labels.outcome[r.outcome], `${r.rating_overall} / 5`].filter(Boolean).join(' · ');
+        item.append(head);
+        if (r.comment) {
+          const text = document.createElement('p');
+          text.textContent = r.comment;
+          item.append(text);
         }
-        // Report text is written by strangers: set as text, never as markup.
-        root.querySelector('[data-recent]')!.replaceChildren(...live.recent.slice(0, 10).map((r) => {
-          const item = document.createElement('li');
-          const head = document.createElement('span');
-          const wait = !r.reached_human ? 'No person' : r.minutes_to_human === null ? null : `${r.minutes_to_human} min to a person`;
-          head.textContent = [r.contacted_on, labels.request[r.request], labels.channel[r.channel], wait, labels.outcome[r.outcome], `${r.rating_overall} / 5`].filter(Boolean).join(' · ');
-          item.append(head);
-          if (r.comment) {
-            const text = document.createElement('p');
-            text.textContent = r.comment;
-            item.append(text);
-          }
-          return item;
-        }));
-        const worked = live.worked.filter((w) => w.reached_by).slice(0, 6);
-        root.querySelector('[data-worked-list]')!.replaceChildren(...worked.map((w) => {
-          const item = document.createElement('li');
-          item.textContent = [labels.request[w.request], labels.channel[w.channel], labels.reached[w.reached_by!], `${w.resolved_rate}% resolved`, `${w.reports} reports`,
-            w.wait_minutes === null ? null : `${w.wait_minutes} min median wait`].filter(Boolean).join(' · ');
-          return item;
-        }));
-        root.querySelector<HTMLElement>('[data-worked]')!.hidden = !worked.length;
-        root.hidden = false;
-      })
-      .catch(() => {});
+        return item;
+      }));
+      const worked = live.worked.filter((w) => w.reached_by).slice(0, 6);
+      root.querySelector('[data-worked-list]')!.replaceChildren(...worked.map((w) => {
+        const item = document.createElement('li');
+        item.textContent = [labels.request[w.request], labels.channel[w.channel], labels.reached[w.reached_by!], `${w.resolved_rate}% resolved`, `${w.reports} reports`,
+          w.wait_minutes === null ? null : `${w.wait_minutes} min median wait`].filter(Boolean).join(' · ');
+        return item;
+      }));
+      root.querySelector<HTMLElement>('[data-worked]')!.hidden = !worked.length;
+      root.hidden = false;
+    });
   }
 </script>
 
@@ -99,5 +104,24 @@ const { slug } = Astro.props;
   .live__list :global(li + li) {
     padding-top: var(--s-3);
     border-top: 1px solid var(--line);
+  }
+  @media (max-width: 640px) {
+    .live {
+      gap: var(--s-3);
+      margin-top: var(--s-4);
+      padding: 14px;
+    }
+    /* four figures, two to a line */
+    .live .spec {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px var(--s-4);
+    }
+    .live .spec > div {
+      display: block;
+      min-height: 0;
+      padding: 0;
+      border: 0;
+    }
   }
 </style>

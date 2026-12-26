@@ -122,13 +122,19 @@
 }
 @media (max-width: 760px) {
   :root {
+    --t-h3: 1.25rem;      /* 20 */
+    --t-h2: 1.5rem;       /* 24 */
+    --t-h1: 1.75rem;      /* 28 */
+    --t-display: 2rem;    /* 32 */
     --s-2: 8px;
-    --s-3: 14px;
-    --s-4: 20px;
-    --s-5: 24px;
-    --s-6: 32px;
-    --s-7: 60px;
-    --s-8: 88px;
+    --s-3: 12px;
+    --s-4: 16px;
+    --s-5: 20px;
+    --s-6: 28px;
+    --s-7: 44px;
+    --s-8: 60px;
+    --r-row: 18px;
+    --r-panel: 22px;
   }
 }
 
@@ -149,6 +155,12 @@ html {
   scrollbar-color: var(--paper-3) var(--paper-0);
   scroll-padding-top: 104px;
   interpolate-size: allow-keywords;
+}
+@media (max-width: 760px) {
+  html {
+    line-height: 1.5;
+    scroll-padding-top: 20px;
+  }
 }
 
 body {
@@ -309,9 +321,16 @@ input, textarea {
   color: var(--paper-0);
 }
 @media (max-width: 860px) {
+  .topbar {
+    padding-block: 10px 4px;
+  }
   .topbar__inner {
-    gap: var(--s-3);
+    gap: 6px var(--s-3);
+    min-height: 0;
     flex-wrap: wrap;
+  }
+  .wordmark {
+    min-height: 44px;
   }
   .nav {
     order: 3;
@@ -352,6 +371,15 @@ input, textarea {
   justify-content: space-between;
   padding-block: var(--s-6);
 }
+@media (max-width: 760px) {
+  .footer {
+    font-size: var(--t-micro);
+  }
+  .footer__inner {
+    padding-block: var(--s-4) var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+}
 .footer__facts {
   display: flex;
   flex-wrap: wrap;
@@ -368,6 +396,14 @@ input, textarea {
   display: flex;
   flex-wrap: wrap;
   gap: var(--s-2) var(--s-5);
+}
+@media (max-width: 760px) {
+  .footer__links {
+    row-gap: 0;
+  }
+  .footer__links a {
+    padding-block: 7px;
+  }
 }
 
 /* ---------- buttons: capsules ---------- */
@@ -428,11 +464,19 @@ input, textarea {
   height: 24px;
 }
 @media (max-width: 640px) {
+  .btn {
+    min-height: 48px;
+    padding-inline: 20px;
+  }
+  .btn--small {
+    min-height: 42px;
+    padding-inline: 16px;
+  }
   .btn--big {
     width: 100%;
-    min-height: 64px;
-    padding: 8px 18px;
-    font-size: 1.25rem;
+    min-height: 56px;
+    padding: 8px 16px;
+    font-size: var(--t-lead);
     line-height: 1.2;
   }
 }
@@ -888,18 +932,7 @@ th[aria-sort="descending"] .sorthead::after {
   font-size: var(--t-h2);
   letter-spacing: -0.01em;
 }
-@media (max-width: 480px) {
-  .measure--compact .measure__figure {
-    gap: 4px;
-  }
-  .measure--compact .num {
-    font-size: 1.625rem;
-  }
-}
 @media (max-width: 360px) {
-  .measure--compact .num {
-    font-size: var(--t-body);
-  }
   .door,
   .status {
     white-space: normal !important;
@@ -913,6 +946,25 @@ th[aria-sort="descending"] .sorthead::after {
 }
 .measure--compact .rail {
   height: 14px;
+}
+/* three side by side on a phone */
+@media (max-width: 640px) {
+  .measure--compact {
+    gap: 5px;
+  }
+  .measure--compact .measure__figure {
+    gap: 4px;
+  }
+  .measure--compact .num {
+    font-size: 1.25rem;
+    line-height: 1.2;
+  }
+  .measure--compact .measure__unit {
+    font-size: 0.8125rem;
+  }
+  .measure--compact .rail {
+    height: 8px;
+  }
 }
 /* synthetic figures step back from sourced ones */
 .measure--sample .num {
@@ -942,6 +994,22 @@ th[aria-sort="descending"] .sorthead::after {
 }
 .bar .rail {
   grid-column: 1 / -1;
+}
+@media (max-width: 640px) {
+  .chart-bars__title {
+    margin-bottom: 10px;
+    font-size: var(--t-body);
+  }
+  .bars {
+    gap: 11px;
+  }
+  .bar {
+    gap: 4px 8px;
+    font-size: var(--t-micro);
+  }
+  .bar .rail {
+    height: 8px;
+  }
 }
 .rail--quiet {
   --fill: var(--rate-3);
@@ -980,6 +1048,12 @@ th[aria-sort="descending"] .sorthead::after {
 .seg__btn[aria-pressed="true"] {
   background: var(--ink);
   color: var(--paper-0);
+}
+@media (max-width: 640px) {
+  .seg__btn {
+    min-height: 40px;
+    padding-inline: 16px;
+  }
 }
 /* One capsule that slides (src/scripts/seg.ts) takes over from the filled option. It is a black layer with
    its own white labels, clipped to the chosen option, so a label turns white exactly where the black is. */
@@ -1033,6 +1107,19 @@ th[aria-sort="descending"] .sorthead::after {
   overflow-wrap: anywhere;
 }
 
+@media (max-width: 640px) {
+  .spec > div {
+    min-height: 44px;
+    padding-block: 9px;
+  }
+  .spec dt {
+    font-size: var(--t-micro);
+  }
+  .spec dd {
+    font-size: var(--t-small);
+  }
+}
+
 /* ---------- tables: a head, rows, one line between them ---------- */
 
 .data {
@@ -1082,11 +1169,10 @@ th[aria-sort="descending"] .sorthead::after {
 .data__action {
   text-align: right !important;
 }
-/* on a narrow screen each row becomes a label and value list */
+/* on a narrow screen each row is its name, then its values two to a line, each under its label */
 @media (max-width: 820px) {
   .data--stack,
   .data--stack tbody,
-  .data--stack tr,
   .data--stack th,
   .data--stack td {
     display: block;
@@ -1100,31 +1186,32 @@ th[aria-sort="descending"] .sorthead::after {
     clip-path: inset(50%);
   }
   .data--stack tbody tr {
-    padding-block: var(--s-4);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px var(--s-4);
+    padding-block: 14px;
   }
   .data--stack tbody th,
   .data--stack tbody td {
-    padding: 6px 0;
+    padding: 0;
+    overflow-wrap: anywhere;
   }
   .data--stack tbody th {
+    grid-column: 1 / -1;
     font-size: var(--t-body);
-  }
-  .data--stack td[data-label] {
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--s-3);
-    align-items: center;
   }
   .data--stack td[data-label]::before {
     content: attr(data-label);
+    display: block;
     color: var(--ink-3);
+    font-size: 0.8125rem;
     font-weight: 700;
   }
   .data--stack .data__action:empty {
     display: none;
   }
   .data--stack .data__action {
-    padding-top: 14px !important;
+    grid-column: 1 / -1;
     text-align: left !important;
   }
   .data--stack .data__action .btn {
@@ -1218,19 +1305,25 @@ th[aria-sort="descending"] .sorthead::after {
   }
 }
 @media (max-width: 560px) {
+  /* title, one value and the sign on one line */
   .fold__head {
-    grid-template-columns: minmax(0, 1fr) 24px;
-    gap: 6px var(--s-3);
-    padding: 18px var(--s-4);
+    grid-template-columns: minmax(0, 1fr) auto 20px;
+    gap: 10px;
+    min-height: 52px;
+    padding: 10px var(--s-4);
   }
-  .fold__sign {
-    grid-area: 1 / 2;
+  .fold__title {
+    font-size: var(--t-body);
   }
   .fold__meta {
-    grid-column: 1;
+    font-size: var(--t-micro);
+  }
+  .fold__sign svg {
+    width: 20px;
+    height: 20px;
   }
   .fold__body {
-    padding: var(--s-2) var(--s-4) var(--s-4);
+    padding: 4px var(--s-4) var(--s-4);
   }
 }
 
@@ -1244,8 +1337,8 @@ th[aria-sort="descending"] .sorthead::after {
   line-height: 1.1;
 }
 @media (max-width: 760px) {
-  .pagehead h1 {
-    font-size: 2.25rem;
+  .pagehead {
+    padding-block: var(--s-4);
   }
 }
 .pagehead .lead {
@@ -1300,8 +1393,22 @@ th[aria-sort="descending"] .sorthead::after {
 }
 @media (max-width: 640px) {
   .fence {
-    padding: var(--s-4);
+    padding: 14px;
     border-radius: var(--r-row);
+  }
+  .sections > section > h2,
+  .sectionhead {
+    margin-bottom: var(--s-3);
+  }
+  .sectionhead {
+    gap: 10px;
+  }
+  .sectionhead h2 {
+    gap: 8px;
+  }
+  .sample {
+    padding: 1px 7px;
+    font-size: 0.625rem;
   }
 }
 

@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Request a company
+    url: https://onhold.fyi/request/
+    about: Ask for a company to be added.
   - name: Add a report from the site
     url: https://onhold.fyi/report/
     about: The site's form has sliders and fills this in for you.

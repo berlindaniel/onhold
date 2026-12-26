@@ -1,7 +1,7 @@
 /** What the controls of the report form say about themselves: the bot share in words, the stars in words, fields that only some answers need. */
-import { DUEL, STARS, shareWords } from '../lib/ask.ts';
+import { DUEL, LEFT, STARS, shareWords } from '../lib/ask.ts';
 import type { RatingField } from '../lib/ask.ts';
-import type { Answers } from './report-answers.ts';
+import { needed, type Answers } from './report-answers.ts';
 
 export function reportControls(form: HTMLFormElement, answers: Answers) {
   const find = <T extends HTMLElement>(selector: string) => form.querySelector<T>(selector)!;
@@ -26,7 +26,27 @@ export function reportControls(form: HTMLFormElement, answers: Answers) {
     find('[data-duel]').toggleAttribute('data-single', person !== bot);
   }
 
+  const waits = [...form.querySelectorAll<HTMLButtonElement>('[data-wait]')];
+  for (const button of waits) button.addEventListener('click', () => {
+    answers.set('minutes_to_human', Number(button.dataset.wait));
+    answers.changed('minutes_to_human');
+  });
+
+  /** The bar over the form. Its words wait for the end, when what is left is little. */
+  function left() {
+    // until they say otherwise a person was reached, so the bar never runs back
+    const none = answers.read('reached_human') === false;
+    const asked = answers.fields.filter((field) => needed(field) && !(none && ['minutes_to_human', 'rating_people'].includes(field)) && !(answers.read('ai_share') === 0 && field === 'rating_automation'));
+    const open = asked.filter((field) => answers.read(field) === null || answers.problem(field) !== null).length;
+    const line = find('[data-left-line]');
+    line.querySelector<HTMLElement>('.rail')!.style.setProperty('--value', String((1 - open / asked.length) * 100));
+    line.querySelector('[data-left-text]')!.textContent = LEFT(open);
+  }
+
   function refresh() {
+    left();
+    const wait = answers.read('minutes_to_human');
+    for (const button of waits) button.setAttribute('aria-pressed', String(wait !== null && Number(button.dataset.wait) === wait));
     const share = answers.expected('ai_share');
     const words = share === null ? 'Slide to answer' : shareWords(Number(share));
     find('[data-out="ai_share"]').textContent = words;

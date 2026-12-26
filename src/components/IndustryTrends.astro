@@ -346,18 +346,51 @@ const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(fi
     font-size: var(--t-micro);
   }
   @media (max-width: 640px) {
+    .pulse {
+      gap: 14px;
+    }
+    .pulse__pick {
+      gap: 8px;
+    }
+    /* three figures side by side, each under its name */
     .pulse__key {
-      gap: var(--s-3) var(--s-4);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px 8px;
+    }
+    .pulse__key p:not(.pulse__when) {
+      flex-wrap: wrap;
+      gap: 0 6px;
+    }
+    .pulse__name {
+      font-size: var(--t-micro);
+      white-space: nowrap;
     }
     .pulse__key .num {
-      font-size: var(--t-h3);
+      flex-basis: 100%;
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+    }
+    .swatch--line {
+      width: 16px;
+      height: 8px;
+      border-width: 2px;
     }
     .pulse__key .pulse__when {
-      width: 100%;
+      grid-column: 1 / -1;
       margin-left: 0;
+      font-size: var(--t-micro);
+    }
+    .pulse__plot {
+      height: 200px;
     }
     .pulse__chart {
-      gap: 12px 6px;
+      gap: 8px 6px;
     }
     .pulse__days span:nth-child(2),
     .pulse__days span:nth-child(3) {

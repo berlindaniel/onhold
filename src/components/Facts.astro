@@ -56,11 +56,29 @@ const parts = (value: string) => value.split(/(\b(?:1-)?\d{3}-\d{3}-\d{4}\b)/).m
     font-weight: 700;
   }
   @media (max-width: 640px) {
+    .facts {
+      gap: var(--s-4);
+    }
+    /* the drawing stands beside the question and its answer */
+    .fact {
+      position: relative;
+      gap: 2px;
+      min-height: 40px;
+      padding-left: 60px;
+    }
+    .fact dt,
+    .fact dd {
+      font-size: var(--t-body);
+    }
     .fact__scene {
-      width: 58px;
+      position: absolute;
+      top: 2px;
+      left: 0;
+      width: 48px;
     }
     .fact dd {
-      padding-left: 72px;
+      padding-left: 0;
+      color: var(--ink-2);
     }
   }
 </style>

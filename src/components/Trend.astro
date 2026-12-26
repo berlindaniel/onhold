@@ -8,12 +8,15 @@ import Change from './Change.astro';
 import Icon from './Icon.astro';
 import ScaleKey from './ScaleKey.astro';
 import { DEFAULT_RANGE, RANGES, SERIES, SPAN, change, height, joins, path, summary, type Trend } from '../lib/trend.ts';
+import { MEASURES } from '../lib/measures.ts';
 import { tone } from '../lib/scale.ts';
 
 interface Props {
   trend: Trend;
 }
 const { trend } = Astro.props;
+/** The three measures at the top of the page: on a phone they already gave their change there. */
+const LEADS = new Set<string>(MEASURES.map((m) => m.id));
 const last = trend.days.at(-1)!;
 const first = trend.days.at(-1 - DEFAULT_RANGE.span)!;
 const cells = SERIES.map((s) => {
@@ -49,7 +52,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
 
   <div class="trend__grid" data-grid tabindex="0" role="group" aria-label="Trend graphs. Left and right arrow keys select a day.">
     {cells.map(({ s, sample, now, top, moved }) => (
-      <div class:list={['tcell', sample && 'tcell--sample']} data-cell>
+      <div class:list={['tcell', sample && 'tcell--sample', s.ends && 'tcell--wide', LEADS.has(s.id) && 'tcell--lead']} data-cell>
         <h3 class="tcell__label">{s.label} {sample && <span class="sample">Sample</span>}</h3>
         <p class="tcell__figure">
           <span class="num" data-value>{top?.value ?? 'No data'}</span>
@@ -72,6 +75,9 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     ))}
   </div>
 
+  {/* on a phone all graphs share these dates, printed once */}
+  <p class="trend__dates" aria-hidden="true"><span data-from-shared>{first.day}</span> – {last.day}</p>
+
   <div class="trend__foot">
     <ScaleKey label="Line color" />
     <slot />
@@ -91,6 +97,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     const end = days.length - 1;
     const grid = root.querySelector<HTMLElement>('[data-grid]')!;
     const say = root.querySelector<HTMLElement>('[data-say]')!;
+    const shared = root.querySelector<HTMLElement>('[data-from-shared]')!;
     const ranges = [...root.querySelectorAll<HTMLButtonElement>('[data-span]')];
     const cells = [...root.querySelectorAll<HTMLElement>('[data-cell]')].map((cell) => {
       const part = (name: string) => cell.querySelector<HTMLElement>(`[data-${name}]`)!;
@@ -124,6 +131,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     }
     function setRange() {
       root.style.setProperty('--zoom', String(end / span));
+      shared.textContent = days[end - span];
       cells.forEach((cell, k) => {
         cell.from.textContent = days[end - span];
         // a line needs two days: say why there is none
@@ -365,6 +373,9 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
   :is(.dot, .cross, .tcell__note)[hidden] {
     display: none;
   }
+  .trend__dates {
+    display: none;
+  }
   .trend__foot {
     display: flex;
     flex-wrap: wrap;
@@ -378,25 +389,127 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     .trend__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    /* five graphs in twos: the one that names both ends of its axis takes the last row */
+    .tcell--wide {
+      grid-column: 1 / -1;
+      order: 1;
+    }
   }
+  /* a phone: the same pairs, closer and lower */
   @media (max-width: 640px) {
     .trend__grid {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
-    }
-    .tcell {
-      padding: var(--s-4);
+      gap: 8px;
       border-radius: var(--r-row);
     }
+    .tcell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-content: start;
+      gap: 0 6px;
+      padding: 10px 12px 12px 10px;
+      border-radius: var(--r-row);
+    }
+    .tcell__label {
+      grid-column: 1 / -1;
+      flex-wrap: nowrap;
+      gap: 6px;
+      min-height: 22px;
+      font-size: var(--t-micro);
+      white-space: nowrap;
+    }
+    .tcell__figure {
+      flex-wrap: wrap;
+      gap: 0 4px;
+      margin-top: 0;
+    }
+    .tcell__figure .num {
+      font-size: 1.375rem;
+    }
+    .tcell__unit,
+    .tcell__day {
+      font-size: 0.8125rem;
+    }
+    .tcell__unit--tight {
+      margin-left: -3px;
+    }
+    .tcell__day {
+      flex-basis: 100%;
+      margin-left: 0;
+      color: var(--ink-3);
+      line-height: 1.3;
+    }
+    .tcell__change {
+      min-height: 0;
+      margin-top: 5px;
+    }
+    .tcell--lead .tcell__change {
+      display: none;
+    }
+    .tcell__change :global(.change) {
+      gap: 5px;
+      min-height: 0;
+      font-size: 0.8125rem;
+    }
+    .tcell__change :global(.change__disc) {
+      width: 18px;
+      height: 18px;
+    }
+    .tcell__change :global(.change__disc svg) {
+      width: 12px;
+      height: 12px;
+    }
+    .tcell__change :global(.change__span) {
+      display: none;
+    }
+    .tcell__chart {
+      grid-column: 1 / -1;
+      grid-template-columns: 22px minmax(0, 1fr);
+      gap: 0 6px;
+      margin-top: 14px;
+    }
+    .tcell__scale,
+    .end {
+      font-size: 0.75rem;
+    }
     .tcell__plot {
-      height: 120px;
+      height: 92px;
+    }
+    .tcell__dates {
+      display: none;
+    }
+    .trend__dates {
+      display: block;
+      margin-top: 8px;
+      color: var(--ink-3);
+      font-size: 0.8125rem;
+      text-align: center;
+    }
+    .trend .sectionhead {
+      flex-wrap: nowrap;
+    }
+    .trend .seg__btn {
+      min-height: 36px;
+      padding-inline: 12px;
+    }
+    .trend__foot {
+      gap: 6px var(--s-4);
+      margin-top: 10px;
+    }
+  }
+  @media (max-width: 360px) {
+    .trend .sectionhead {
+      flex-wrap: wrap;
     }
     .trend .seg {
       width: 100%;
     }
     .trend .seg__btn {
       flex: 1;
-      padding: 0 8px;
+      padding-inline: 8px;
+    }
+    .tcell__label {
+      flex-wrap: wrap;
+      gap: 0 6px;
     }
   }
 </style>

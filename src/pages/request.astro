@@ -1,0 +1,163 @@
+---
+/** Ask for a company. It goes to the database (shared/request.ts), and `pnpm company-requests` lists what people want. */
+import Base from '../layouts/Base.astro';
+import { BACKEND } from '../lib/backend.ts';
+import { companies, href } from '../lib/data.ts';
+import { NAME_MAX, SITE_MAX } from '../../shared/request.ts';
+
+const here = companies().map(({ facts }) => ({ slug: facts.slug, short: facts.shortName, names: [facts.shortName, facts.name] }));
+---
+<Base title="Request a company | Onhold" description="Ask Onhold to add a company and its customer service." current="help">
+  <div class="wrap page">
+    <header class="pagehead">
+      <h1>Request a company</h1>
+    </header>
+
+    <section class="panel card" aria-live="polite">
+      {BACKEND ? (
+        <form data-request data-endpoint={BACKEND.request} data-sitekey={BACKEND.siteKey} data-home={href('/')} novalidate>
+          <label class="row" for="name">
+            <span class="row__label">Company name</span>
+            <input class="field" id="name" name="name" maxlength={NAME_MAX} autocomplete="off" aria-describedby="request-error" />
+          </label>
+          <label class="row" for="site">
+            <span class="row__label">Website <span class="dim">(optional)</span></span>
+            <input class="field" id="site" name="site" type="url" inputmode="url" maxlength={SITE_MAX} autocomplete="off" autocapitalize="off" spellcheck="false" />
+          </label>
+          <div class="bottest" data-bot-test></div>
+          <p class="error" id="request-error" data-error role="alert" hidden></p>
+          <button class="btn btn--call" type="submit">Send request</button>
+        </form>
+        <noscript>
+          <style is:inline>[data-request] { display: none !important; }</style>
+          <p>This form needs JavaScript, which is turned off in your browser.</p>
+        </noscript>
+        <div class="done" data-done hidden>
+          <h2 tabindex="-1">We’ve received your request</h2>
+          <p>We’ll use it to decide which companies to add next.</p>
+          <p class="done__go"><button class="btn btn--quiet" type="button" data-again>Request another company</button> <a class="btn btn--quiet" href={href('/')}>See all companies</a></p>
+        </div>
+      ) : (
+        <p>Company requests are closed right now.</p>
+      )}
+    </section>
+    <script type="application/json" is:inline data-here set:html={JSON.stringify(here).replace(/</g, '\\u003c')} />
+  </div>
+
+  <script>
+    import { botTest } from '../lib/bot-test.ts';
+
+    const REFUSED: Record<number, string> = {
+      400: 'Please enter the company’s name.',
+      403: 'The check that you’re a person didn’t go through. Please try once more.',
+      429: 'We’ve received too many requests from your connection at once. Please wait a minute and send it again.',
+    };
+    const BROKE = 'Something broke on our end and your request didn’t go through. Please try again in a few minutes.';
+    const key = (name: string) => name.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const here = JSON.parse(document.querySelector('[data-here]')!.textContent!) as { slug: string; short: string; names: string[] }[];
+    const form = document.querySelector<HTMLFormElement>('[data-request]');
+    if (form) {
+      const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement;
+      const error = form.querySelector<HTMLElement>('[data-error]')!;
+      const button = form.querySelector('button')!;
+      const done = document.querySelector<HTMLElement>('[data-done]')!;
+      const bot = botTest(form.querySelector<HTMLElement>('[data-bot-test]')!, form.dataset.sitekey!, { quiet: true });
+      const fail = (...message: (string | Node)[]) => { error.replaceChildren(...message); error.hidden = false; };
+      let id = crypto.randomUUID();
+      // the search on the list of companies hands over what was typed there
+      field('name').value = new URLSearchParams(location.search).get('name') ?? '';
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (button.disabled) return;
+        error.hidden = true;
+        const name = field('name').value.trim();
+        if (key(name).length < 2) { fail(REFUSED[400]); return field('name').focus(); }
+        const known = here.find((company) => company.names.some((other) => key(other) === key(name)));
+        if (known) return fail('Onhold already covers ', Object.assign(document.createElement('a'), { href: `${form.dataset.home}c/${known.slug}/`, textContent: known.short }), '.');
+        button.disabled = true;
+        try {
+          const token = await bot.ready().catch(() => null);
+          if (!token) return fail(REFUSED[403]);
+          const response = await fetch(form.dataset.endpoint!, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ id, name, site: field('site').value.trim(), token }),
+            signal: AbortSignal.timeout(30_000),
+          }).finally(() => bot.reset());
+          if (!response.ok) return fail(REFUSED[response.status] ?? BROKE);
+          form.hidden = true;
+          done.hidden = false;
+          done.querySelector('h2')!.focus();
+        } catch {
+          fail('The connection dropped, so we can’t tell whether your request arrived. Please send it again. It won’t be counted twice.');
+        } finally {
+          button.disabled = false;
+        }
+      });
+      done.querySelector('[data-again]')!.addEventListener('click', () => {
+        id = crypto.randomUUID();
+        form.reset();
+        field('name').value = '';
+        done.hidden = true;
+        form.hidden = false;
+        field('name').focus();
+      });
+    }
+  </script>
+</Base>
+
+<style>
+  .page {
+    padding-bottom: var(--s-8);
+  }
+  .card {
+    max-width: 740px;
+    padding: var(--s-6);
+  }
+  form {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4);
+  }
+  form[hidden],
+  .done[hidden] {
+    display: none;
+  }
+  .row {
+    display: grid;
+    gap: 12px;
+    width: 100%;
+  }
+  .row__label {
+    font-weight: 700;
+  }
+  .error {
+    padding: 14px 20px;
+    border: 1.5px solid var(--ink-2);
+    border-radius: var(--r-well);
+    font-size: var(--t-small);
+  }
+  .bottest:empty,
+  .error[hidden] {
+    display: none;
+  }
+  .done {
+    display: grid;
+    gap: var(--s-3);
+  }
+  .done h2:focus {
+    outline: none;
+  }
+  .done__go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: var(--s-2);
+  }
+  @media (max-width: 700px) {
+    .card {
+      padding: var(--s-4);
+    }
+  }
+</style>

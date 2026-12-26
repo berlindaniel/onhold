@@ -2,8 +2,10 @@
 import { SEND } from '../lib/ask.ts';
 import type { Field } from '../lib/ask.ts';
 import { botTest } from '../lib/bot-test.ts';
+import { clockAnswers, type Clock } from '../lib/clock.ts';
 import type { Draft } from '../../shared/draft.ts';
 import { review } from './draft.ts';
+import { keep as store, recall } from './kept.ts';
 import { reportAnswers } from './report-answers.ts';
 import { reportCard } from './report-card.ts';
 import { reportControls } from './report-controls.ts';
@@ -39,6 +41,10 @@ const bot = botEl && botTest(botEl.querySelector('[data-bot-widget]')!, form.dat
 
 const wanted = [...form.querySelector<HTMLSelectElement>('select[name="company"]')!.options].find((o) => o.value && o.value === new URLSearchParams(location.search).get('company'))?.value;
 let saved = load() ?? fresh();
+/** A hold clock the visitor just stopped (clock.ts). It fills in what it measured, once. */
+const kept = recall<Clock>('clock');
+const timed = kept?.to ? kept : null;
+if (timed) store('clock', null);
 // a link from another company's page starts another report
 if (wanted && saved.answers.company && saved.answers.company !== wanted) saved = fresh();
 let sent = false;
@@ -79,8 +85,16 @@ if (wanted) {
   // used once: after a reload the saved answers count, whatever company they are about by then
   history.replaceState(null, '', location.pathname);
 }
+if (timed) {
+  for (const [field, value] of Object.entries(clockAnswers(timed))) answers.set(field as Field, value);
+  // the hour goes along with the report, so it has to show
+  form.querySelector<HTMLDetailsElement>('[data-extras]')!.open = true;
+}
 answers.changed();
+if (timed) keep();
 if (!checked.draft) steps.begin();
+// the clock has begun the form already, so that is where to go on
+if (timed) form.scrollIntoView({ block: 'start' });
 answers.onChange(keep);
 page.removeAttribute('data-loading');
 

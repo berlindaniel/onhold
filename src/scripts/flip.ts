@@ -6,10 +6,12 @@
  * so what is left closes up from nearby and the list is never empty.
  */
 const EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+/** A row can be out of the list by its own attribute or by the styles of a small screen. */
+const drawn = (row: HTMLElement) => row.getClientRects().length > 0;
 
 export function flip(rows: HTMLElement[], reach = Infinity): () => void {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
-  const before = new Map(rows.map((row) => [row, row.hidden ? null : row.getBoundingClientRect()]));
+  const before = new Map(rows.map((row) => [row, drawn(row) ? row.getBoundingClientRect() : null]));
 
   const moving = new Set(rows.filter((row) => row.dataset.moving));
 
@@ -18,7 +20,7 @@ export function flip(rows: HTMLElement[], reach = Infinity): () => void {
       delete row.dataset.moving;
       for (const old of row.getAnimations()) if (old.id === 'flip') old.cancel();
     }
-    const moves = rows.filter((row) => !row.hidden).map((row) => ({ row, from: before.get(row)?.top ?? null, left: before.get(row)?.left ?? 0, box: row.getBoundingClientRect() }));
+    const moves = rows.filter(drawn).map((row) => ({ row, from: before.get(row)?.top ?? null, left: before.get(row)?.left ?? 0, box: row.getBoundingClientRect() }));
     let order = 0;
     for (const { row, from, left, box } of moves.sort((a, b) => a.box.top - b.box.top)) {
       const seen = (top: number) => top < innerHeight && top + box.height > 0;

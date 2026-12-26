@@ -1,9 +1,11 @@
 /** Sends the report, then turns the page into its receipt. */
-import { REFUSED, SEND } from '../lib/ask.ts';
+import { REFUSED, SEND, TOTAL } from '../lib/ask.ts';
 import type { BotTest } from '../lib/bot-test.ts';
 import type { Answers } from './report-answers.ts';
 import type { Saved } from './report-saved.ts';
+import { keep, recall } from './kept.ts';
 import { calm } from './report-steps.ts';
+import { sharePicture } from './share-picture.ts';
 
 const number = (value: unknown) => (typeof value === 'number' ? value : null);
 
@@ -106,6 +108,11 @@ export function receipt(page: HTMLElement, answers: Answers, code: string) {
     link.click();
     URL.revokeObjectURL(link.href);
   });
+  const sent = recall<number[]>('sent') ?? [];
+  sent.push(Number(answers.read('minutes_to_human') ?? 0));
+  keep('sent', sent);
+  find('total').textContent = TOTAL(sent.length, sent.reduce((sum, minutes) => sum + minutes, 0));
+  void sharePicture(page.querySelector('[data-picture]')!, answers);
   void standing(page, slug);
 }
 
@@ -118,9 +125,11 @@ async function standing(page: HTMLElement, slug: string) {
     const count = ((await response.json()) as { window?: { reports?: unknown } }).window?.reports;
     const minimum = Number(page.dataset.minimum);
     if (typeof count !== 'number' || count >= minimum) return;
+    // the file is from before this report came in
+    const now = count + 1;
     const el = page.querySelector<HTMLElement>('[data-receipt-standing]')!;
-    el.querySelector('[data-receipt-standing-count]')!.textContent = `${count} of ${minimum}`;
-    el.querySelector<HTMLElement>('.rail')!.style.setProperty('--value', String((count / minimum) * 100));
+    el.querySelector('[data-receipt-standing-count]')!.textContent = `${now} of ${minimum}`;
+    el.querySelector<HTMLElement>('.rail')!.style.setProperty('--value', String((now / minimum) * 100));
     el.hidden = false;
   } catch { /* the receipt stands without it */ }
 }

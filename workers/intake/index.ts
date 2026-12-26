@@ -1,6 +1,6 @@
 /**
- * The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, and the help
- * with filling it in, POST /v1/drafts.
+ * The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, the help
+ * with filling it in, POST /v1/drafts, the way an answer to the AI debate gets in, POST /v1/votes, and the way to ask for a company, POST /v1/requests.
  *
  *   1. the request must come from the site
  *   2. the rate limit (approximate here, exact in the database)
@@ -15,6 +15,9 @@
  * kept: the visitor checks the answers and sends them as a report like any other. Without ANTHROPIC_API_KEY it is off
  * and the rest works as before. The hard stop on cost is the monthly limit of the key's own workspace, in the Claude Console.
  *
+ * A vote passes 1 to 4 with a limit of its own, and goes on the same queue. So does a request for a company, with the
+ * limit of a report and without the sender's address.
+ *
  * This Worker cannot reach the database.
  * Secrets (.dev.vars locally, `wrangler secret put` hosted): TURNSTILE_SECRET_KEY, QUEUE_KEY, ANTHROPIC_API_KEY (optional).
  * Variable: SITE_URLS, full site addresses, comma-separated.
@@ -24,21 +27,24 @@ import { codeDay, codeSecret } from '../../shared/delete-code.ts';
 import { DraftRequest, STORY_MIN_WORDS, wordCount } from '../../shared/draft.ts';
 import { Deletion, Submission } from '../../shared/report.ts';
 import { clean, fingerprint, redact } from '../../shared/comment.ts';
-import { seal, sha256, type DeleteMessage, type Message } from '../../shared/message.ts';
+import { seal, sha256, type DeleteMessage, type Message, type RequestMessage, type VoteMessage } from '../../shared/message.ts';
+import { CompanyRequest } from '../../shared/request.ts';
+import { Vote } from '../../shared/vote.ts';
 import { draft, type Listed } from './draft.ts';
 import { SKILLS } from './skills.ts';
 
 interface Env {
-  REPORTS: Queue<Message | DeleteMessage>;
+  REPORTS: Queue<Message | DeleteMessage | VoteMessage | RequestMessage>;
   LIMITER: RateLimit;
   DRAFT_LIMITER: RateLimit;
+  VOTE_LIMITER: RateLimit;
   SITE_URLS: string;
   TURNSTILE_SECRET_KEY: string;
   QUEUE_KEY: string;
   ANTHROPIC_API_KEY?: string;
 }
 
-const PATHS = ['/v1/reports', '/v1/deletions', '/v1/drafts'];
+const PATHS = ['/v1/reports', '/v1/deletions', '/v1/drafts', '/v1/votes', '/v1/requests'];
 const DAY = 86_400_000;
 
 /** The site publishes its list of companies. Kept for ten minutes in a running Worker. */
@@ -102,7 +108,7 @@ export default {
       const address = request.headers.get('cf-connecting-ip');
       if (!address) throw new Error('Visitor address missing');
       const from = network(address);
-      const limiter = path === '/v1/drafts' ? env.DRAFT_LIMITER : env.LIMITER;
+      const limiter = path === '/v1/drafts' ? env.DRAFT_LIMITER : path === '/v1/votes' ? env.VOTE_LIMITER : env.LIMITER;
       if (!(await limiter.limit({ key: from })).success) return answer(429, 'Report limit reached');
 
       const raw = await request.text();
@@ -118,6 +124,24 @@ export default {
         if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
         await env.REPORTS.send({ delete: { day: codeDay(code), hash: await sha256(codeSecret(code)) } });
         return answer(202, 'Deletion received');
+      }
+
+      if (path === '/v1/votes') {
+        const vote = Vote.safeParse(body);
+        if (!vote.success) return answer(400, 'Vote not valid');
+        const { id, topic, first, token } = vote.data;
+        if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
+        await env.REPORTS.send({ vote: { id, at: now, topic, first, sealed: await seal(from, env.QUEUE_KEY, id) } });
+        return answer(202, 'Vote received');
+      }
+
+      if (path === '/v1/requests') {
+        const wanted = CompanyRequest.safeParse(body);
+        if (!wanted.success) return answer(400, 'Request not valid');
+        const { id, name, site: website, token } = wanted.data;
+        if (!(await passedBotTest(token, env.TURNSTILE_SECRET_KEY, local))) return answer(403, 'Bot test failed');
+        await env.REPORTS.send({ request: { id, at: now, name: clean(name), site: clean(website) } });
+        return answer(202, 'Request received');
       }
 
       if (path === '/v1/drafts') {

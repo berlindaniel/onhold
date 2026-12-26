@@ -25,13 +25,14 @@
     "workers:jobs": "wrangler dev -c workers/jobs/wrangler.jsonc --port 8788 --inspector-port 9231 --test-scheduled",
     "snapshot": "node pipeline/snapshot.ts",
     "export": "node pipeline/export.ts",
+    "company-requests": "node pipeline/company-requests.ts",
     "review-reports": "node pipeline/review-reports.ts",
     "pull-reports": "node pipeline/pull-reports.ts",
     "check-backend": "node pipeline/check-backend.ts",
     "docs:update": "node pipeline/docs.ts",
     "docs:check": "node pipeline/docs.ts --check",
     "prepare": "git config core.hooksPath .githooks || true",
-    "test": "node --test pipeline/test/issue-flags.test.ts pipeline/test/comment.test.ts pipeline/test/collect.test.ts pipeline/test/draft.test.ts pipeline/test/industry.test.ts pipeline/test/guide.test.ts",
+    "test": "node --test pipeline/test/issue-flags.test.ts pipeline/test/comment.test.ts pipeline/test/collect.test.ts pipeline/test/draft.test.ts pipeline/test/industry.test.ts pipeline/test/guide.test.ts pipeline/test/play.test.ts",
     "test:backend": "node --test --test-concurrency=1 pipeline/test/backend.test.ts pipeline/test/export.test.ts"
   },
   "engines": {

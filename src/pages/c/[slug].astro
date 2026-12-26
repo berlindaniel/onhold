@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Change from '../../components/Change.astro';
 import Fold from '../../components/Fold.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
+import Goal from '../../components/Goal.astro';
 import Guides from '../../components/Guides.astro';
 import Icon from '../../components/Icon.astro';
 import LiveReports from '../../components/LiveReports.astro';
@@ -154,6 +155,7 @@ const peers: Bar[] = cfpb
               {primary?.area && <div><dt>Serves</dt><dd>{primary.area} <a href="#lines">Other numbers</a></dd></div>}
               <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
+              {primary && <div><dt>Hold clock</dt><dd><button class="btn btn--quiet btn--small" type="button" data-clock-start data-company={f.slug} data-name={f.shortName}><Icon name="clock" /> Start</button></dd></div>}
               <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
               <div><dt>Source</dt><dd>{primary ? <SourceKeys refs={primary.sources} /> : 'None'}</dd></div>
             </dl>
@@ -165,7 +167,7 @@ const peers: Bar[] = cfpb
               <div><dt>Name</dt><dd>{f.chat.available
                 ? <>{f.chat.name ?? `${f.shortName} chat`}<span class="detail">{f.chat.surfaces.map((surface) => SURFACE[surface]).join(' + ') || 'Location not confirmed'}</span></>
                 : f.coverageNote ? 'Not confirmed' : 'None found'}</dd></div>
-              {f.chat.url && <div><dt>Link</dt><dd><a href={f.chat.url} rel="noopener">{host(f.chat.url)}</a></dd></div>}
+              {f.chat.url && <div class="chatlink"><dt>Link</dt><dd><a href={f.chat.url} rel="noopener">{host(f.chat.url)}</a></dd></div>}
               <div><dt>Human hours</dt><dd>{f.chat.available ? <OpenHours hours={f.chat.humanHours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={c.door.chat} label={DOOR[c.door.chat]} text small /></dd></div>
               <div><dt>Transfer to human</dt><dd><Glyph kind={tri(f.chat.humanHandoff).kind} label={tri(f.chat.humanHandoff).label} text small /></dd></div>
@@ -183,14 +185,15 @@ const peers: Bar[] = cfpb
       <section id="ratings" aria-labelledby="ratings-title">
         <div class="sectionhead">
           <h2 id="ratings-title">Customer reports {sample && <span class="sample">Sample</span>}</h2>
-          <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>
+          {stats && !sample && <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>}
         </div>
+        {(sample || !stats) && <Goal company={c} />}
         {stats ? (
           <div class:list={['reports', 'fence', !sample && 'fence--cited']}>
             <div class="trio trio--bars">
               <Bars title="Rating by category" rows={categories} />
               <Bars title="Result" rows={results} />
-              <Bars title="Median wait by channel" rows={waits} />
+              <Bars title="Median wait" rows={waits} />
             </div>
             {sample && (
               <p class="samplenote">
@@ -219,7 +222,7 @@ const peers: Bar[] = cfpb
           {f.phones.length > 0 && (
             <Fold title="Phone numbers" id="lines">
               <Fragment slot="meta">{f.phones.length}</Fragment>
-              <table class="data data--stack">
+              <table class="data data--stack lines">
                 <thead><tr><th scope="col">Department</th><th scope="col">Number</th><th scope="col">Hours</th><th scope="col">Source</th></tr></thead>
                 <tbody>
                   {f.phones.map((line) => (
@@ -489,6 +492,9 @@ const peers: Bar[] = cfpb
     padding-block: 9px;
     white-space: nowrap;
   }
+  .daily thead th {
+    white-space: normal;
+  }
   /* the date stays in view while the table scrolls sideways */
   .daily tr > :first-child {
     position: sticky;
@@ -571,63 +577,261 @@ const peers: Bar[] = cfpb
     font-weight: 700;
   }
 
-  @media (max-width: 1180px) {
-    .company {
-      flex-wrap: wrap;
-    }
-  }
   /* the longest single word, UnitedHealthcare, on the narrowest phone */
   @media (max-width: 360px) {
     .company h1 {
-      font-size: 1.75rem;
+      font-size: 1.5rem;
     }
   }
+  /* two charts to a row; the long one takes a row of its own, its bars two to a line */
   @media (max-width: 960px) {
     .trio--bars {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-6);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--s-6) var(--s-5);
+    }
+    .trio--bars > :global(:first-child) {
+      grid-column: 1 / -1;
+    }
+    .trio--bars > :global(:first-child .bars) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--s-5);
     }
   }
   @media (max-width: 820px) {
-    .trio:not(.trio--bars),
-    .duo,
     .columns :global(.bars) {
       grid-template-columns: minmax(0, 1fr);
     }
-    .duo .spec > div {
-      min-height: 60px;
-    }
-    /* measures: label and figure on one line, bar beneath */
+    /* the three measures stay side by side: label, figure, bar and change line up across them */
     .trio:not(.trio--bars) {
       gap: 12px;
+      grid-template-rows: repeat(3, auto);
     }
     .trio__cell {
-      position: relative;
-      gap: 0;
-      padding: var(--s-4);
+      display: grid;
+      grid-template-rows: subgrid;
+      grid-row: span 3;
+      gap: 8px;
+      padding: 12px;
       border-radius: var(--r-row);
     }
     .trio__label {
-      position: absolute;
-      top: var(--s-4);
-      left: var(--s-4);
-      min-height: 40px;
+      align-content: start;
+      gap: 3px 6px;
+      min-height: 0;
+      font-size: var(--t-small);
+    }
+    .trio__cell :global(.measure) {
+      gap: 8px;
     }
     .trio__cell :global(.measure__figure) {
-      justify-content: flex-end;
-      min-height: 40px;
+      flex-wrap: wrap;
+      gap: 4px;
     }
     .trio__cell :global(.measure__figure .num) {
-      font-size: 2.25rem;
+      font-size: 2rem;
     }
-    .trio__cell :global(.change) {
-      margin-top: 14px;
+    .trio__cell :global(.measure__unit) {
+      font-size: var(--t-micro);
+    }
+    .trio__cell :global(.measure .rail) {
+      height: 12px;
+    }
+
+    /* Phone beside Chat. A label stands above its value, and the same rows line up across the two. */
+    .duo {
+      grid-template-rows: repeat(7, auto);
+      gap: 0 12px;
+    }
+    .duo__cell,
+    .duo__cell .spec {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      gap: 0;
+    }
+    .duo__cell {
+      grid-row: 1 / -1;
+      padding: 12px 14px 4px;
+      border-radius: var(--r-row);
+    }
+    .duo__cell .spec {
+      grid-row: 2 / -1;
+    }
+    .duo .spec > div {
+      display: block;
+      min-height: 0;
+      padding-block: 8px;
+    }
+    /* a second row (Serves, Link) is there for some companies only; the last four always are */
+    .duo .spec > :nth-last-child(5) { grid-row: 2; }
+    .duo .spec > :nth-last-child(4) { grid-row: 3; }
+    .duo .spec > :nth-last-child(3) { grid-row: 4; }
+    .duo .spec > :nth-last-child(2) { grid-row: 5; }
+    .duo .spec > :last-child { grid-row: 6; }
+    .duo .spec > :first-child { grid-row: 1; }
+    /* the address follows the name of the chat, so the number beside it gets no empty row */
+    .duo .spec > .chatlink {
+      padding-top: 0;
+      border-top: 0;
+    }
+    .chatlink dt {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .duo h3 {
+      gap: 8px;
+      font-size: var(--t-lead);
+    }
+    .duo h3 :global(svg) {
+      width: 20px;
+      height: 20px;
     }
   }
-  /* the longest label, Availability Score, wraps beside its figure */
+  @media (max-width: 640px) {
+    .crumbs {
+      padding-top: 6px;
+      font-size: var(--t-micro);
+    }
+    .company {
+      gap: 10px 12px;
+      padding-block: 6px var(--s-5);
+    }
+    .company > :global(.logo) {
+      --tall: 40px;
+    }
+    .trio:not(.trio--bars),
+    .duo {
+      column-gap: 8px;
+    }
+    .trio__cell {
+      padding: 10px;
+    }
+    .trio__label,
+    .trio__cell :global(.change),
+    .trio__cell :global(.measure__unit) {
+      font-size: 0.8125rem;
+    }
+    .trio__label {
+      line-height: 1.3;
+    }
+    .trio__cell :global(.measure__figure .num) {
+      font-size: 1.75rem;
+    }
+    /* the arrow leads the words like a letter, so three narrow lines hold the change and its period */
+    .trio__cell :global(.change) {
+      display: block;
+      min-height: 0;
+    }
+    .trio__cell :global(.change > *) {
+      vertical-align: middle;
+    }
+    .trio__cell :global(.change__disc) {
+      display: inline-grid;
+      width: 16px;
+      height: 16px;
+    }
+    .trio__cell :global(.change__disc svg) {
+      width: 11px;
+      height: 11px;
+    }
+    .trio__cell :global(.change__span) {
+      display: block;
+    }
+    /* a tap on the number calls it, a long press copies it */
+    .number .btn {
+      display: none;
+    }
+    .number .num {
+      display: inline-block;
+      padding-block: 2px;
+      white-space: nowrap;
+    }
+    .duo .spec dt {
+      font-size: 0.8125rem;
+    }
+    .duo .spec :global(.openhours__line) {
+      margin-top: 0;
+      font-size: var(--t-micro);
+    }
+    .reports {
+      gap: var(--s-4);
+    }
+    .trio--bars {
+      gap: var(--s-5) var(--s-4);
+    }
+    /* the page opens with the same button */
+    #ratings .sectionhead .btn {
+      display: none;
+    }
+    .daily {
+      min-width: 440px;
+    }
+    .daily :is(th, td) {
+      padding-block: 6px;
+      padding-right: 10px;
+      font-size: 0.8125rem;
+    }
+    .lines td :global(.openhours__line) {
+      margin-top: 0;
+      font-size: var(--t-micro);
+    }
+    /* number, title, then who published it and when it was checked */
+    .sources tbody tr {
+      grid-template-columns: 22px auto 1fr;
+      gap: 0 10px;
+      padding-block: 9px;
+    }
+    .sources tbody td {
+      color: var(--ink-3);
+      font-size: var(--t-micro);
+    }
+    .sources tbody td::before {
+      display: none !important;
+    }
+    .sources tbody th {
+      grid-column: 2 / -1;
+      font-size: var(--t-small);
+    }
+    .sources tbody th + td {
+      grid-column: 2;
+    }
+    .sources tbody td:last-child {
+      white-space: nowrap;
+    }
+  }
+  /* number, hours and source on one line, wherever the longest number fits */
+  @media (min-width: 375px) and (max-width: 640px) {
+    .lines tbody tr {
+      grid-template-columns: 118px minmax(0, 1fr) 46px;
+      gap: 6px 10px;
+      padding-block: 11px;
+    }
+    .lines tbody td {
+      font-size: var(--t-micro);
+    }
+  }
   @media (max-width: 360px) {
-    .trio:not(.trio--bars) .trio__cell:first-child .trio__label {
-      max-width: 6.5em;
+    .trio__cell :global(.measure__figure .num) {
+      font-size: 1.5rem;
+    }
+    .duo__cell {
+      padding-inline: 11px;
+    }
+    .duo .spec dd {
+      font-size: var(--t-micro);
+    }
+    :is(.duo .spec dd, .data--stack td) :global(.door) {
+      gap: 7px;
+    }
+    :is(.duo .spec dd, .data--stack td) :global(.glyph) {
+      width: 24px;
+      height: 24px;
+    }
+    .trio--bars :global(.bar) {
+      font-size: 0.8125rem;
     }
   }
   /* six short values stay a table: two lines of three */
@@ -647,8 +851,8 @@ const peers: Bar[] = cfpb
     .log tbody tr {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 4px 12px;
-      padding-block: 16px;
+      gap: 1px 12px;
+      padding-block: 10px;
     }
     .log tbody td {
       padding: 0;

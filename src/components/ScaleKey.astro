@@ -35,9 +35,17 @@ const { label } = Astro.props;
     height: 10px;
     border-radius: var(--r-pill);
   }
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
+    .scalekey {
+      gap: 8px;
+      font-size: var(--t-micro);
+    }
     .scalekey__label {
-      flex-basis: 100%;
+      margin-right: 4px;
+    }
+    .scalekey__steps i {
+      width: 18px;
+      height: 8px;
     }
   }
 </style>

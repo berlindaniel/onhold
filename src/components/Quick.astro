@@ -268,7 +268,7 @@ const ready = prompts(f);
       width: auto;
     }
   }
-  /* two rows of two */
+  /* two rows of two, a phone included: the number is the wider half of the first */
   @media (max-width: 900px) {
     .quick {
       flex-wrap: wrap;
@@ -281,14 +281,24 @@ const ready = prompts(f);
     .menu__panel--wide {
       grid-template-columns: minmax(0, 1fr);
     }
+    .quick {
+      gap: 8px;
+    }
     .quick__item--report,
     .quick__item--call {
-      flex-basis: 100%;
+      flex-basis: auto;
     }
-  }
-  @media (max-width: 360px) {
-    .quick__item > .menu:only-child > .btn {
+    .quick .btn:not(.btn--small) {
+      min-height: 46px;
       padding-inline: 14px;
+      font-size: var(--t-small);
+    }
+    .quick__item--call > .btn:not(:last-child) {
+      padding-inline: 12px 8px;
+      gap: 7px;
+    }
+    .quick__item--call .menu:not(:only-child) > .btn {
+      padding-inline: 8px 12px;
     }
   }
   @media (max-width: 640px) {

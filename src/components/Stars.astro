@@ -180,9 +180,13 @@ const STAR = 'M12 2.700l2.850 5.900 6.450.9-4.700 4.520 1.140 6.420L12 17.350l-5
     stroke: var(--ink);
   }
   @media (max-width: 640px) {
+    .stars {
+      gap: 6px;
+    }
     .stars__pick {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
+      gap: 0;
     }
     .stars__row {
       width: calc(100% + 12px);

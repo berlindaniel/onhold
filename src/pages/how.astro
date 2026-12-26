@@ -41,7 +41,7 @@ const NUMBERS: Fact[] = [
     </header>
     <div class="sections">
       <section aria-label="Three steps">
-        <Frames frames={STEPS} />
+        <Frames frames={STEPS} row />
         <div class="how__go">
           <a class="btn btn--go btn--big" href={href('/#chart')}><Icon name="search" /> Choose a company</a>
         </div>
@@ -50,7 +50,7 @@ const NUMBERS: Fact[] = [
       <section aria-labelledby="report-title">
         <h2 id="report-title">Why your report matters</h2>
         <p class="how__lead">Any company can say that its customer service is great. But, to date, there is no real-time, crowd-sourced index that holds them to it.</p>
-        <Frames frames={REPORT} />
+        <Frames frames={REPORT} row />
         {BACKEND?.draft && <p class="how__note">If you don’t want to fill in the form yourself, you can describe what happened out loud. Our AI tooling will populate the form on your behalf, and you can put the finishing touches on it before submitting.</p>}
         <div class="how__go">
           <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
@@ -79,5 +79,18 @@ const NUMBERS: Fact[] = [
   .how__note {
     margin-top: var(--s-5);
     font-size: var(--t-lead);
+  }
+  @media (max-width: 640px) {
+    .how__go,
+    .how__note {
+      margin-top: var(--s-4);
+    }
+    .how__lead {
+      margin-bottom: var(--s-4);
+    }
+    .how__lead,
+    .how__note {
+      font-size: var(--t-body);
+    }
   }
 </style>

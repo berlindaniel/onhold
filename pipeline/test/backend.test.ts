@@ -247,6 +247,7 @@ test('nobody deletes a report without its code', async () => {
 });
 
 test('the public cannot write, moderate, run jobs or read private columns', async () => {
+  for (const name of ['ingest_votes', 'debate_figures']) await assert.rejects(rpc(name, name === 'ingest_votes' ? { items: [] } : {}));
   const denied = (error: { status?: number }) => { assert.ok([401, 403, 404].includes(error.status!), String(error.status)); return true; };
   for (const [name, body] of [
     ['ingest_batch', { items: [] }], ['archive_lot', {}], ['delete_by_code', { codes: [] }], ['score_reports', {}], ['refresh_stats', {}], ['maintain', {}],
@@ -361,6 +362,100 @@ test('the modeling view never uses a snapshot from the day of the contact or lat
   assert.ok(features.length > 0);
   assert.ok(features.every((f) => f.prior_day === null || String(f.prior_day) < String(f.contacted_on)));
   assert.ok(DB_URL);
+});
+
+/** Through the intake Worker, like the debate. */
+const vote = (body: Record<string, unknown>, s: Sender = {}) =>
+  fetch(`${INTAKE}/v1/votes`, {
+    method: 'POST',
+    headers: { origin: s.origin ?? SITE, 'content-type': 'application/json', 'cf-connecting-ip': s.address ?? address() },
+    body: JSON.stringify({ id: randomUUID(), topic: 'pay', first: true, token: s.token ?? 'test', ...body }),
+  }).then(async (r) => { await r.text(); return r.status; });
+const totals = async (topic: string): Promise<[number, number]> => {
+  const [row] = await sql<Row[]>`select coalesce(sum(firsts), 0)::integer as firsts, coalesce(sum(total), 0)::integer as total from intake.vote_days where topic = ${topic}`;
+  return [row.firsts, row.total];
+};
+/** Votes leave no trace of the test behind: the rows go, and the day is counted down again. */
+async function unvote(ids: string[]) {
+  await sql`with gone as (delete from intake.votes where id in ${sql(ids)} returning topic, day, first)
+    update intake.vote_days d set firsts = d.firsts - g.firsts, total = d.total - g.total
+    from (select topic, day, count(*) filter (where first) as firsts, count(*) as total from gone group by topic, day) g
+    where g.topic = d.topic and g.day = d.day`;
+  await sql`delete from intake.vote_days where total = 0`;
+}
+
+test('a vote counts once, however often the site or the queue sends it, and is published', async () => {
+  const before = await totals('pay');
+  const [yes, no] = [randomUUID(), randomUUID()];
+  try {
+    for (let i = 0; i < 3; i++) assert.equal(await vote({ id: yes }), 202);
+    assert.equal(await vote({ id: no, first: false }), 202);
+    await until(async () => (await totals('pay'))[1] >= before[1] + 2, 'votes counted');
+    await sleep(2000);
+    assert.deepEqual(await totals('pay'), [before[0] + 1, before[1] + 2]);
+    await fetch(`${JOBS}/__scheduled?cron=*+*+*+*+*`);
+    const file = await (await fetch(`${JOBS}/v1/debate.json`)).json() as Record<string, [string, number, number][]>;
+    assert.equal(file.pay.reduce((sum, [, , total]) => sum + total, 0), before[1] + 2);
+    assert.deepEqual(file.pay.map(([day]) => day), file.pay.map(([day]) => day).sort());
+  } finally {
+    await unvote([yes, no]);
+  }
+});
+
+test('one network cannot vote without end, and bad votes do not get in', async () => {
+  const from = address();
+  const items = Array.from({ length: 14 }, () => ({ id: randomUUID(), at: new Date().toISOString(), topic: 'testing', first: true, address: from }));
+  try {
+    await sql`select public.ingest_votes(${sql.json(items.slice(0, 8))})`;
+    await sql`select public.ingest_votes(${sql.json(items)})`;
+    assert.deepEqual(await totals('testing'), [10, 10]);
+    assert.equal(await vote({}, { token: '' }), 403);
+    assert.equal(await vote({}, { origin: 'https://example.com' }), 403);
+    for (const over of [{ topic: 'testing' }, { first: 'yes' }, { id: '1' }]) assert.equal(await vote(over), 400, JSON.stringify(over));
+    assert.deepEqual((await sql`select network from intake.votes where topic = 'testing'`).filter((r) => r.network.includes(from)), []);
+  } finally {
+    await unvote(items.map((i) => i.id));
+  }
+});
+
+test('votes older than 30 days go, and the figures stay', async () => {
+  const id = randomUUID();
+  const at = new Date(Date.now() - 31 * 86_400_000).toISOString();
+  await sql`select public.ingest_votes(${sql.json([{ id, at, topic: 'testing', first: true, address: address() }])})`;
+  try {
+    await sql`select public.maintain()`;
+    assert.equal((await sql`select 1 from intake.votes where id = ${id}`).length, 0);
+    assert.deepEqual(await totals('testing'), [1, 1]);
+  } finally {
+    await sql`delete from intake.vote_days where topic = 'testing'`;
+  }
+});
+
+test('a company request is one row a company, counted once each, and a maintainer can mark it', async () => {
+  const ask = (body: Record<string, unknown>) => fetch(`${INTAKE}/v1/requests`, {
+    method: 'POST',
+    headers: { origin: SITE, 'content-type': 'application/json', 'cf-connecting-ip': address() },
+    body: JSON.stringify({ id: randomUUID(), name: 'Test-Co Wanted', site: '', token: 'test', ...body }),
+  }).then(async (r) => { await r.text(); return r.status; });
+  const row = async () => (await sql<Row[]>`select * from intake.company_requests where key = 'testcowanted'`)[0];
+  try {
+    const id = randomUUID();
+    assert.equal(await ask({ id }), 202);
+    assert.equal(await ask({ id }), 202);
+    assert.equal(await ask({ name: ' test co  WANTED ', site: 'testco.example' }), 202);
+    await until(async () => (await row())?.requests >= 2, 'request stored');
+    await sleep(1500);
+    const stored = await row();
+    assert.deepEqual([stored.requests, stored.site, stored.status], [2, 'testco.example', 'new']);
+    for (const over of [{ name: 'x' }, { name: 'x'.repeat(81) }, { id: '1' }]) assert.equal(await ask(over), 400, JSON.stringify(over));
+    assert.equal(await ask({ token: '' }), 403);
+    await assert.rejects(rpc('company_requests', {}), 'the public cannot read them');
+    assert.ok((await rpc<Row[]>('company_requests', { state: 'new' }, true)).some((r) => r.name === stored.name));
+    assert.deepEqual(await rpc('mark_company_requests', { names: ['TEST CO wanted'], state: 'planned' }, true), [stored.name]);
+    assert.equal((await row()).status, 'planned');
+  } finally {
+    await sql`delete from intake.company_requests where key = 'testcowanted'`;
+  }
 });
 
 test('reports older than 90 days move to the archive, figures stay, and the delete code ends', async () => {

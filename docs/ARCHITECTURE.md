@@ -10,7 +10,7 @@ switched on.
 ```
 site (Astro, static files on Cloudflare)
   │ POST /v1/drafts   a told story ──► intake Worker ──► Claude ──► a filled-in form, back to the visitor
-  │ POST /v1/reports
+  │ POST /v1/reports, /v1/votes, /v1/requests
   ▼
 intake Worker ──► queue onhold-reports ──► consumer Worker ──► Postgres (Supabase, via Hyperdrive)
                      └► onhold-reports-dead                        │
@@ -61,7 +61,9 @@ intake before merging: the site goes out by itself, and an older intake refuses 
 3. **Scoring** (`score_reports()`, run by the jobs Worker). Adds flags, then publishes the report or holds it for a person.
 4. **Rollups** (`refresh_stats()`). Recomputes only the company-days that changed, into `intake.day_stats`.
 5. **Publishing.** The jobs Worker writes `v1/companies.json` and `v1/companies/<slug>.json` to R2, cached for 60 seconds.
-   The company page shows them in "Last 30 days" beside the figures built into the page.
+   The company page shows them in "Last 30 days" beside the figures built into the page. The index reads
+   `v1/companies.json` every minute while it is in view, then up to five company files whose counts changed, and lists the
+   three newest reports (`src/scripts/feed.ts`).
 6. **Archive** (`archive_lot()`, run by the jobs Worker). After 90 days a report leaves the database for a gzipped JSONL
    file in `onhold-archive`, one file per day, or several for a busy day. Reports waiting for a decision stay. Rollups stay.
 7. **Deletion by the reporter.** The receipt shows a code once: the day of receipt and 256 random bits made in the browser
@@ -72,6 +74,26 @@ intake before merging: the site goes out by itself, and an older intake refuses 
 8. **Removal by a maintainer**, on request: `select intake.erase('<report id>')`. An archived report is a line in
    `reports/<day>/`, in the file named after the first digits of its id, or `all`. Nothing proves who sent a report
    except its code, so a company asking for a removal is not a reason to do it.
+
+### Votes in the AI debate
+
+An answer goes to `POST /v1/votes` (`shared/vote.ts`) and takes the way of a report: site check, a rate limit of its own (20 a
+minute per network), bot test, queue, `ingest_votes()`. The browser chooses the vote's id, so a retry counts once.
+
+- `intake.vote_days` holds the totals per question and day, for good. `intake.votes` holds one row an answer for 30 days, to
+  spot repeats: at most 10 answers per question, network and day (`intake.limits.votes_per_network_day`). The network is a
+  salted hash, as for reports.
+- The jobs Worker writes `v1/debate.json`, `{question: [[day, first answers, all answers], ...]}`, when it has changed.
+- The site works out the line (`src/lib/poll.ts`). The survey counts as 100 answers given on the first day. Every answer loses
+  weight evenly and drops out after 270 days (`MAX_AGE`). If that leaves less than 100 answers' worth (`ENOUGH`), older ones fill
+  the gap, the newest of them first. Each day on the line is worked out as of that day, so the past doesn't change. The stored daily
+  totals are raw, so none of these numbers needs a change to the data.
+
+### Requests for a company
+
+`/request/` sends a name and maybe a website to `POST /v1/requests` (`shared/request.ts`), with the same checks as a report.
+`ingest_company_requests()` keeps one row a company in `intake.company_requests`, however the name is spelled, with how often it
+was asked for and where it stands (new, planned, added, declined). Nothing about who asked is kept.
 
 ### Telling the story instead
 
@@ -146,7 +168,7 @@ Buyers get data only. A purchase never changes a score, a weight or a moderation
 | Where | Holds | Public |
 | --- | --- | --- |
 | `public.reports` (monthly partitions) | one row per report, no identity | published rows, some columns |
-| `intake` schema | salted network hashes, raw comments, receipts, rollups, thresholds | no |
+| `intake` schema | salted network hashes, raw comments, receipts, rollups, votes, company requests, thresholds | no |
 | `crawl` schema | collector history and fact versions | no |
 | `export` schema | views, release log, export ids | no |
 | R2 `onhold-public` | published company files | through the jobs Worker |
@@ -155,17 +177,18 @@ Buyers get data only. A purchase never changes a score, a weight or a moderation
 | `data/` in git | curated facts, latest observations, public record, sample reports, daily snapshots | yes |
 
 Retention: reports 90 days in the database, then the archive; network hashes 90 days, raw comments 90 days (longer while held for review), network salts about three days,
-refused rows 30 days.
+refused rows and single votes 30 days. Daily totals of reports (`intake.day_stats`), daily snapshots (`company_snapshots`) and daily
+totals of votes stay for good, so graphs keep their history when the rows behind them go.
 
 ## Access
 
 | Role | May |
 | --- | --- |
 | anonymous (public key) | read published columns |
-| `onhold_worker` | ingest, delete by code, score, roll up, read live figures, archive, housekeeping |
+| `onhold_worker` | ingest reports, votes and company requests, delete by code, score, roll up, read live figures, archive, housekeeping |
 | `onhold_crawler` | read and write `crawl` |
 | `onhold_export` | read the three export views, record a release |
-| secret key | moderate, take snapshots |
+| secret key | moderate, take snapshots, read and mark company requests |
 
 ## Capacity
 
@@ -208,8 +231,8 @@ module, or edits a Worker's configuration, without a change to the text above. I
 
 | Worker | What it is |
 | --- | --- |
-| `workers/consumer` | Takes reports off the queue in batches and stores them, and deletes reports by their delete code. (reads `onhold-reports`, database) |
-| `workers/intake` | The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, and the help with filling it in, POST /v1/drafts. (`api.onhold.fyi`, writes `onhold-reports`) |
+| `workers/consumer` | Takes reports off the queue in batches and stores them, deletes reports by their delete code, counts votes in the AI debate, and keeps the companies people ask for. (reads `onhold-reports`, database) |
+| `workers/intake` | The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, the help with filling it in, POST /v1/drafts, the way an answer to the AI debate gets in, POST /v1/votes, and the way to ask for a company, POST /v1/requests. (`api.onhold.fyi`, writes `onhold-reports`) |
 | `workers/jobs` | Every minute: score new reports, rebuild the figures that changed, write the files the site reads, and move reports older than 90 days to the archive. (`live.onhold.fyi`, cron `* * * * *`, cron `23 3 * * *`, R2 `onhold-public`, R2 `onhold-archive`, database) |
 
 ### Shared code
@@ -221,7 +244,9 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `shared/draft.ts` | A told story turned into report answers: what the form sends, what the model may answer, and the check between them. |
 | `shared/message.ts` | The queue messages, and the sealing of its private part. |
 | `shared/report.ts` | What the report form sends. |
+| `shared/request.ts` | A company someone wants on Onhold. |
 | `shared/spoken.ts` | Reads the numbers in spoken words, to check a proposed answer against the quote it rests on: "an hour and a half" can be 90 minutes and cannot be 900. |
+| `shared/vote.ts` | One answer in the AI debate, as the site sends it. |
 
 ### Database migrations
 
@@ -238,6 +263,8 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `supabase/migrations/20261224140000_no_delete_code.sql` | No delete code. |
 | `supabase/migrations/20261224150000_more_industries.sql` | Insurance, utilities and travel. |
 | `supabase/migrations/20261225100000_delete_code.sql` | The delete code again, without the openings of the first one. |
+| `supabase/migrations/20261226100000_debate_votes.sql` | Answers in the AI debate. |
+| `supabase/migrations/20261226110000_company_requests.sql` | Companies people ask for. |
 
 ### Pipeline scripts
 
@@ -248,6 +275,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `pipeline/check-issue.ts` | Look for signs of fake reporting in a report sent as a GitHub issue. |
 | `pipeline/check-steps.ts` | Reads the pages behind the tap-by-tap guides again and lists every button name that is no longer on its page. |
 | `pipeline/collect.ts` | Collector: fetch each company's seed pages and record what is on them. |
+| `pipeline/company-requests.ts` | The companies people asked for on /request/, the most wanted first. |
 | `pipeline/db-env.ts` | Settings for the local backend. |
 | `pipeline/docs.ts` | Keeps docs/ARCHITECTURE.md in step with the code. |
 | `pipeline/export.ts` | Builds one release of the data products: JSONL and Parquet files, a manifest and a data card. |
