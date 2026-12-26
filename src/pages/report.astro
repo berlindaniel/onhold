@@ -7,7 +7,7 @@ import ReportStage from '../components/ReportStage.astro';
 import Select from '../components/Select.astro';
 import Stars from '../components/Stars.astro';
 import StoryBox from '../components/StoryBox.astro';
-import { ASK, BAR, CHANNELS, DAYS, DAY_OR_MORE, HEARD, OUTCOMES, REQUESTS, SEND, STEPS, WAYS } from '../lib/ask.ts';
+import { ASK, BAR, CHANNELS, DAYS, DAY_OR_MORE, HEARD, OUTCOMES, REQUESTS, SEND, STEPS, WAITS, WAYS } from '../lib/ask.ts';
 import { ASKS_DATA_USE, BACKEND, LIVE_URL } from '../lib/backend.ts';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { MIN_SCORE_N } from '../lib/scoring.ts';
@@ -19,7 +19,7 @@ const list = companies()
   .map(({ facts }) => ({ value: facts.slug, label: facts.shortName, detail: INDUSTRIES[facts.industry].label, logo: facts.slug, search: facts.name }))
   .sort((a, b) => a.label.localeCompare(b.label));
 const OUTCOME_ICON = { resolved: 'yes', partial: 'partial', unresolved: 'no' } as const;
-const ADD_COMPANY = `${REPO_URL}/issues/new?template=add-company.yml`;
+const ADD_COMPANY = href('/request/');
 const entries = <K extends string>(words: Record<K, string>) => Object.entries(words) as [K, string][];
 ---
 <Base
@@ -37,6 +37,10 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
         {BACKEND?.draft && <StoryBox endpoint={BACKEND.draft} />}
 
         <form class="form" data-report-form data-repo={REPO_URL} data-endpoint={BACKEND?.submit} data-consent={CONSENT_VERSION} data-sitekey={BACKEND?.siteKey} data-dimensions={JSON.stringify(RATING_DIMENSIONS.map(({ id, label }) => [id, label]))} data-ways={JSON.stringify(Object.fromEntries(REACHED_BY.map((way) => [way.id, way.label])))} autocomplete="off" novalidate>
+          <div class="left" data-left-line>
+            <span class="rail" aria-hidden="true"></span>
+            <p role="status" data-left-text></p>
+          </div>
           <div class="stages">
             <ReportStage {...STEPS[0]} n={1}>
               <Ask field="company" for="company" label={ASK.company.label} hint={BACKEND ? undefined : 'You need a GitHub account to send it.'}>
@@ -73,6 +77,9 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
                 </div>
               </Ask>
               <Ask field="minutes_to_human" {...ASK.minutes_to_human}>
+                <div class="chips">
+                  {WAITS.map(([minutes, label]) => <button class="pick" type="button" aria-pressed="false" data-wait={minutes}>{label}</button>)}
+                </div>
                 <div class="wait">
                   <label class="wait__part"><input class="field" type="number" name="wait_hours" inputmode="numeric" min="0" max="24" /> hours</label>
                   <label class="wait__part"><input class="field" type="number" name="wait_minutes" inputmode="numeric" min="0" max="1440" /> minutes</label>
@@ -184,7 +191,7 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
         <section class="receipt__part" aria-label="What happens now">
           <p class="receipt__lead">Most reports appear on <span data-company-name></span>’s page within a few minutes.</p>
           <div class="receipt__standing" data-receipt-standing hidden>
-            <p><span>Reports toward a real score</span> <span class="num" data-receipt-standing-count></span></p>
+            <p><span>Reports toward a real score, with yours</span> <span class="num" data-receipt-standing-count></span></p>
             <span class="rail" aria-hidden="true"></span>
           </div>
         </section>
@@ -195,6 +202,17 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
           <div class="receipt__actions">
             <button class="btn btn--quiet btn--small" type="button" data-receipt-copy><Icon name="copy" /> <span>Copy code</span></button>
             <button class="btn btn--quiet btn--small" type="button" data-receipt-save>Save as a file</button>
+          </div>
+        </section>
+        <section class="receipt__part receipt__picture" aria-labelledby="picture-title" data-picture hidden>
+          <canvas role="img" width="1080" height="1080"></canvas>
+          <div class="receipt__part">
+            <h2 id="picture-title">Share your wait</h2>
+            <p data-receipt-total></p>
+            <div class="receipt__actions">
+              <button class="btn btn--quiet btn--small" type="button" data-picture-share hidden><Icon name="share" /> Share</button>
+              <button class="btn btn--quiet btn--small" type="button" data-picture-save>Save the picture</button>
+            </div>
           </div>
         </section>
         <div class="receipt__actions">
@@ -245,6 +263,29 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
   .stages {
     border: 1.5px solid var(--edge);
     border-radius: var(--r-panel);
+  }
+  /* how much of the form is answered; the words come once the end is near */
+  .left {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 24px;
+    margin-bottom: 12px;
+    padding-inline: 10px;
+  }
+  .left .rail {
+    flex: 1;
+  }
+  .left .rail::before {
+    transition: width 420ms var(--ease-out);
+  }
+  .left p {
+    font-size: var(--t-small);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .left p:empty {
+    display: none;
   }
   .small,
   .missing,
@@ -307,6 +348,30 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
   .chip--n span {
     min-width: 52px;
     justify-content: center;
+  }
+  .pick {
+    min-height: 44px;
+    padding: 6px 18px;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: var(--paper-1);
+    color: var(--ink-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+    line-height: 1.25;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 160ms var(--ease-out);
+  }
+  .pick:hover {
+    background: var(--paper-2);
+    color: var(--ink);
+  }
+  .pick:active {
+    scale: 0.97;
+  }
+  .pick[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper-0);
   }
   .chip :global(svg) {
     width: 18px;
@@ -644,6 +709,9 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
   .receipt__standing[hidden] {
     display: none;
   }
+  .receipt__standing .num {
+    white-space: nowrap;
+  }
   .receipt__standing p {
     display: flex;
     justify-content: space-between;
@@ -656,6 +724,24 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     padding: var(--s-5);
   }
   .receipt__code h2 {
+    font-size: var(--t-h3);
+  }
+  .receipt__picture {
+    grid-template-columns: 240px minmax(0, 1fr);
+    align-items: center;
+  }
+  .receipt__picture[hidden],
+  .receipt__picture [hidden] {
+    display: none;
+  }
+  .receipt__picture canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--r-row);
+  }
+  .receipt__picture h2 {
     font-size: var(--t-h3);
   }
   .receipt code {
@@ -707,7 +793,8 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     .chips {
       gap: 8px;
     }
-    .chip span {
+    .chip span,
+    .pick {
       padding-inline: 14px;
     }
     .ratings {
@@ -721,6 +808,10 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     }
     .receipt__code {
       padding: 14px;
+    }
+    .receipt__picture {
+      grid-template-columns: 132px minmax(0, 1fr);
+      gap: var(--s-3);
     }
     .send .btn,
     .receipt__part > .receipt__actions .btn--call {

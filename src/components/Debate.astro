@@ -1,0 +1,337 @@
+---
+/**
+ * The questions people disagree on (src/lib/debate.ts). A visitor answers first and sees the figure after, so the figure
+ * doesn't answer for them. The share starts at a published survey and moves with every answer (src/scripts/debate.ts).
+ * `daily` shows one at a time, a different one each day, for the home page. Without JavaScript the surveys are there to read.
+ */
+import Icon from './Icon.astro';
+import { BACKEND, LIVE_URL } from '../lib/backend.ts';
+import { href } from '../lib/data.ts';
+import { TOPICS } from '../lib/debate.ts';
+import { START } from '../lib/poll.ts';
+
+interface Props {
+  daily?: boolean;
+}
+const { daily = false } = Astro.props;
+const Heading = daily ? 'h2' : 'h3';
+---
+<div class:list={['debate', daily && 'debate--daily']} data-debate data-endpoint={BACKEND?.vote} data-sitekey={BACKEND?.siteKey} data-live={LIVE_URL}>
+  {TOPICS.map((topic, i) => (
+    <article class="topic panel" id={daily ? undefined : `debate-${topic.id}`} data-topic={topic.id} data-survey={topic.survey?.share} data-current={daily && i === 0 ? '' : undefined} aria-labelledby={`topic-${topic.id}`}>
+      <Heading class="topic__question" id={`topic-${topic.id}`}>{topic.question}</Heading>
+      <div class="topic__answers" role="group" aria-labelledby={`topic-${topic.id}`}>
+        {topic.answers.map((answer, n) => <button class="topic__answer" type="button" aria-pressed="false" data-answer={n}><span>{answer}</span><Icon name="yes" /></button>)}
+      </div>
+      <div class="topic__result" tabindex="-1" data-result>
+        <p class="topic__said" data-said hidden={!topic.survey}><span class="num" data-share>{topic.survey && `${topic.survey.share}%`}</span> {topic.result}</p>
+        <div class="topic__trend" data-trend>
+          <ul class="topic__scale" aria-hidden="true"><li>100</li><li>50</li><li>0</li></ul>
+          <div class="topic__plot" tabindex="0" role="group" aria-label="Trend. Left and right arrow keys select a day." data-plot>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-line /></svg>
+            <span class="topic__dot" data-dot></span>
+          </div>
+          <p class="topic__dates" aria-hidden="true"><span>{START}</span><span data-to></span></p>
+          <p class="visually-hidden" aria-live="polite" data-say></p>
+        </div>
+        {topic.news && <p class="topic__news">{topic.news.text} <a href={topic.news.source.url} rel="noopener">{topic.news.source.text}</a></p>}
+        <dl class="topic__basis">
+          {topic.survey && <div><dt>Starting point</dt><dd>{topic.survey.share}%, <a href={topic.survey.source.url} rel="noopener">{topic.survey.source.text}</a></dd></div>}
+          <div data-count><dt>Onhold answers</dt><dd class="num" data-votes>0</dd></div>
+        </dl>
+      </div>
+    </article>
+  ))}
+  {daily && (
+    <script is:inline>
+      // before the first paint, so that no other question flashes by
+      (() => {
+        const topics = [...document.currentScript.parentElement.querySelectorAll('[data-topic]')];
+        const now = new Date();
+        const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+        topics.forEach((topic, i) => topic.toggleAttribute('data-current', i === day % topics.length));
+      })();
+    </script>
+    <p class="debate__on" data-on hidden>
+      <button class="btn btn--quiet btn--small" type="button" data-next>Next question</button>
+      <a href={`${href('/ai-vs-human/')}#debate`}>All questions</a>
+    </p>
+  )}
+  <div class="debate__bot" data-debate-bot></div>
+  <noscript><style is:inline>.topic__answers, .topic__trend, [data-count] { display: none !important; } .topic__result { display: grid !important; }</style></noscript>
+</div>
+
+<script>
+  import '../scripts/debate.ts';
+</script>
+
+<style>
+  .debate {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .topic {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s-3);
+    padding: var(--s-4);
+  }
+  .topic__question {
+    font-size: var(--t-h3);
+    font-weight: 800;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .topic__question:focus {
+    outline: none;
+  }
+  .topic__answers {
+    display: grid;
+    gap: 8px;
+  }
+  .topic__answer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 52px;
+    padding: 8px 20px;
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-pill);
+    background: var(--paper-0);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 160ms var(--ease-out);
+  }
+  .topic__answer:active {
+    scale: 0.98;
+  }
+  .topic__answer:hover:enabled,
+  .topic__answer[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--paper-0);
+  }
+  .topic__answer:disabled {
+    cursor: default;
+  }
+  .topic__answer :global(svg) {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    visibility: hidden;
+  }
+  .topic__answer[aria-pressed="true"] :global(svg) {
+    visibility: visible;
+  }
+  /* answered: the choice that was not made steps back */
+  .topic[data-answered] .topic__answer:not([aria-pressed="true"]) {
+    border-color: var(--edge);
+    color: var(--ink-2);
+  }
+  .topic__result {
+    display: none;
+    gap: 10px;
+  }
+  .topic[data-answered] .topic__result {
+    display: grid;
+  }
+  .topic__result:focus {
+    outline: none;
+  }
+  .topic__result [hidden] {
+    display: none;
+  }
+  /* the same graph as the trends of a company: three grid lines, a 3px line, dates below */
+  .topic__trend {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    margin-block: 10px 2px;
+  }
+  .topic__scale {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-block: -0.7em;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+    line-height: 1.4;
+    text-align: right;
+  }
+  .topic__plot {
+    position: relative;
+    height: 112px;
+    background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px calc((100% - 1px) / 2));
+    cursor: crosshair;
+    touch-action: pan-y;
+  }
+  .topic__plot svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .topic__plot path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .topic[data-fresh] .topic__plot svg {
+    animation: line-in 900ms cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  @keyframes line-in {
+    from { clip-path: inset(-12px 100% -12px -2px); }
+    to { clip-path: inset(-12px -12px -12px -2px); }
+  }
+  .topic__dot {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    margin: -7px;
+    border: 2px solid var(--paper-0);
+    border-radius: 50%;
+    background: var(--ink);
+    pointer-events: none;
+  }
+  .topic__dates {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
+  }
+  .topic__basis {
+    display: grid;
+    gap: 2px;
+    color: var(--ink-2);
+    font-size: var(--t-micro);
+    line-height: 1.45;
+  }
+  .topic__basis div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+  }
+  .topic__basis dt {
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  .topic__basis .num {
+    font-weight: 700;
+  }
+  .topic__news {
+    font-size: var(--t-small);
+    line-height: 1.45;
+  }
+  /* shows only when Cloudflare wants the visitor to do something */
+  .debate__bot:empty {
+    display: none;
+  }
+  .topic[data-fresh] .topic__result p {
+    animation: topic-in 420ms var(--ease-out) backwards;
+  }
+  @keyframes topic-in {
+    from { opacity: 0; translate: 0 8px; }
+  }
+  .topic__said {
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .topic__said .num {
+    font-size: var(--t-h2);
+    line-height: 1;
+  }
+  /* home: one question, as large as a headline, with its answers side by side */
+  .debate--daily {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .debate--daily .topic {
+    align-content: space-between;
+    padding: var(--s-5);
+  }
+  .debate--daily .topic__question {
+    font-size: var(--t-h1);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+  }
+  .debate--daily .topic__answer {
+    min-height: 64px;
+    padding-inline: 26px;
+    font-size: var(--t-lead);
+  }
+  .debate--daily .topic:not([data-current]) {
+    display: none;
+  }
+  .debate--daily .topic__answers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .debate__on {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .debate__on[hidden] {
+    display: none;
+  }
+  @media (max-width: 1080px) {
+    .debate:not(.debate--daily) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 700px) {
+    .debate:not(.debate--daily) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+    .topic {
+      gap: 12px;
+      padding: 14px;
+      border-radius: var(--r-row);
+    }
+    .topic__question {
+      font-size: 1.1875rem;
+    }
+    .debate--daily .topic {
+      padding: var(--s-3) 14px 14px;
+    }
+    .debate--daily .topic__question {
+      font-size: var(--t-h2);
+    }
+    .debate--daily .topic__answer {
+      min-height: 52px;
+      padding-inline: 16px;
+      font-size: var(--t-body);
+    }
+    /* side by side, each as wide as its words need */
+    .topic__answers,
+    .debate--daily .topic__answers {
+      display: flex;
+      flex-wrap: wrap;
+    }
+    .topic__answer {
+      flex: 1 1 auto;
+      justify-content: center;
+      min-height: 48px;
+      padding: 6px 14px;
+      font-size: var(--t-small);
+    }
+    .topic__answer :global(svg) {
+      display: none;
+    }
+    .topic__said {
+      font-size: var(--t-small);
+    }
+  }
+</style>

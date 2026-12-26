@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Change from '../../components/Change.astro';
 import Fold from '../../components/Fold.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
+import Goal from '../../components/Goal.astro';
 import Guides from '../../components/Guides.astro';
 import Icon from '../../components/Icon.astro';
 import LiveReports from '../../components/LiveReports.astro';
@@ -154,6 +155,7 @@ const peers: Bar[] = cfpb
               {primary?.area && <div><dt>Serves</dt><dd>{primary.area} <a href="#lines">Other numbers</a></dd></div>}
               <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
               <div><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
+              {primary && <div><dt>Hold clock</dt><dd><button class="btn btn--quiet btn--small" type="button" data-clock-start data-company={f.slug} data-name={f.shortName}><Icon name="clock" /> Start</button></dd></div>}
               <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
               <div><dt>Source</dt><dd>{primary ? <SourceKeys refs={primary.sources} /> : 'None'}</dd></div>
             </dl>
@@ -183,8 +185,9 @@ const peers: Bar[] = cfpb
       <section id="ratings" aria-labelledby="ratings-title">
         <div class="sectionhead">
           <h2 id="ratings-title">Customer reports {sample && <span class="sample">Sample</span>}</h2>
-          <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>
+          {stats && !sample && <a class="btn btn--quiet btn--small" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>}
         </div>
+        {(sample || !stats) && <Goal company={c} />}
         {stats ? (
           <div class:list={['reports', 'fence', !sample && 'fence--cited']}>
             <div class="trio trio--bars">

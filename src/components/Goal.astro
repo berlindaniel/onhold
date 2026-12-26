@@ -1,0 +1,95 @@
+---
+/**
+ * How far one company is from a score made of real reports, with the two ways to add to it. The count at build time is a
+ * floor: LiveReports.astro raises it from the live file.
+ */
+import Icon from './Icon.astro';
+import { href, type Company } from '../lib/data.ts';
+import { MIN_SCORE_N } from '../lib/scoring.ts';
+interface Props {
+  company: Company;
+}
+const { facts: f, real } = Astro.props.company;
+const count = Math.min(real.counted, MIN_SCORE_N);
+---
+<div class="goal panel" data-goal data-minimum={MIN_SCORE_N}>
+  <div class="goal__bar">
+    <p class="goal__line"><a href={href('/method/#score')}>Reports toward a real score</a> <span class="num" data-goal-count>{count} of {MIN_SCORE_N}</span></p>
+    <ol class="goal__slots" aria-hidden="true">{Array.from({ length: MIN_SCORE_N }, (_, i) => <li class:list={[i < count && 'is-in']}></li>)}</ol>
+  </div>
+  <div class="goal__go">
+    <a class="btn btn--call" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>
+    <button class="btn btn--quiet" type="button" data-clock-start data-company={f.slug} data-name={f.shortName}><Icon name="clock" /> I’m on hold now</button>
+  </div>
+</div>
+
+<style>
+  .goal {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--s-4) var(--s-6);
+    align-items: center;
+    margin-bottom: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+  }
+  .goal__bar {
+    display: grid;
+    gap: 10px;
+  }
+  .goal__line {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--s-3);
+    font-size: var(--t-lead);
+    font-weight: 800;
+  }
+  /* one slot for each report that is needed */
+  .goal__slots {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 5px;
+  }
+  .goal__slots li {
+    height: 20px;
+    border-radius: 7px;
+    background: var(--paper-3);
+    transition: background-color 300ms var(--ease-out);
+  }
+  .goal__slots :global(li.is-in) {
+    background: var(--ink);
+  }
+  .goal__go {
+    display: flex;
+    gap: 12px;
+  }
+  @media (max-width: 1000px) {
+    .goal {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 640px) {
+    .goal {
+      padding: 14px;
+      border-radius: var(--r-row);
+    }
+    .goal__line {
+      font-size: var(--t-body);
+    }
+    .goal__go {
+      gap: 8px;
+    }
+    .goal__go .btn {
+      flex: 1 1 auto;
+      gap: 6px;
+      padding-inline: 10px;
+      font-size: var(--t-small);
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 360px) {
+    .goal__go .btn :global(svg) {
+      display: none;
+    }
+  }
+</style>

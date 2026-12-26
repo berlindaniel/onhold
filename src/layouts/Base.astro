@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import HoldClock from '../components/HoldClock.astro';
 import Icon from '../components/Icon.astro';
 import MenuRow from '../components/MenuRow.astro';
 import Travel from '../components/Travel.astro';
@@ -89,11 +90,12 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
           <li><a href={href('/method/')}>Our Methods</a></li>
           <li><a href={href('/privacy/')}>Privacy</a></li>
           <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Data correction</a></li>
-          <li><a href={`${REPO_URL}/issues/new?template=add-company.yml`}>Company request</a></li>
+          <li><a href={href('/request/')}>Company request</a></li>
           <li><a href={REPO_URL}>Source data</a></li>
         </ul>
       </div>
     </footer>
+    <HoldClock />
 
     <script>
       import '../scripts/live.ts';

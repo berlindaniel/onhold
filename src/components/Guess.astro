@@ -1,0 +1,258 @@
+---
+/**
+ * A guessing game about facts that are already on the site (src/lib/rounds.ts): who answers a company's phone, who makes
+ * it easier to reach a person, and which bank paid customers back. Every answer links to where the fact is shown.
+ * It needs its script, so without one the section stays out of the page.
+ */
+import Glyph from './Glyph.astro';
+import Icon from './Icon.astro';
+import { href, type Company } from '../lib/data.ts';
+import { ROUNDS, players } from '../lib/rounds.ts';
+interface Props {
+  companies: Company[];
+}
+const files = import.meta.glob<string>('../assets/logos/*.svg', { eager: true, query: '?url&no-inline', import: 'default' });
+const all = players(Astro.props.companies).map((p) => ({ ...p, logo: files[`../assets/logos/${p.slug}.svg`] ?? null }));
+const WHO = [['person', 'A person'], ['menu', 'A menu'], ['ai', 'AI']] as const;
+---
+<div class="game panel" data-game data-home={href('/')} hidden>
+  <div class="game__head">
+    <ol class="game__dots" aria-hidden="true">{Array.from({ length: ROUNDS }, () => <li></li>)}</ol>
+    <p class="game__best" data-best hidden></p>
+  </div>
+  <div class="game__round" data-round>
+    <h3 class="game__question" tabindex="-1" data-question></h3>
+    <div class="game__choices" role="group" aria-label="Answers" data-choices></div>
+    <div class="game__reveal" data-reveal hidden>
+      <p class="game__said" role="status"><span class="visually-hidden" data-verdict></span> <span data-said></span></p>
+      <p class="game__more"><a data-proof>Source</a></p>
+      <button class="btn btn--go" type="button" data-on>Next</button>
+    </div>
+  </div>
+  <div class="game__end" data-end hidden>
+    <p class="game__score" tabindex="-1" data-score></p>
+    <p class="game__why">Only customers can tell us how long they waited and whether it helped.</p>
+    <div class="game__go">
+      <a class="btn btn--call" href={href('/report/')}><Icon name="flag" /> File a report</a>
+      <button class="btn btn--quiet" type="button" data-again>Play again</button>
+    </div>
+  </div>
+  <template data-who>{WHO.map(([kind, label]) => <button class="choice" type="button" data-pick={kind}><Glyph kind={kind} label="" /><span class="choice__name">{label}</span><span class="choice__fact"></span></button>)}</template>
+  <template data-pair><button class="choice" type="button"><span class="choice__logo"></span><span class="choice__name"></span><span class="choice__fact"></span></button></template>
+  <script type="application/json" is:inline data-players set:html={JSON.stringify(all).replace(/</g, '\\u003c')} />
+</div>
+
+<script>
+  import '../scripts/guess.ts';
+</script>
+
+<style>
+  .game {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+    min-height: 400px;
+    align-content: start;
+    padding: var(--s-5);
+  }
+  .game[hidden],
+  .game [hidden] {
+    display: none;
+  }
+  .game__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 24px;
+  }
+  .game__dots {
+    display: flex;
+    gap: 6px;
+  }
+  .game__dots li {
+    width: 34px;
+    height: 10px;
+    border-radius: var(--r-pill);
+    background: var(--paper-3);
+  }
+  .game__dots li[data-now] {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .game__dots li[data-hit="yes"] {
+    background: var(--open);
+  }
+  .game__dots li[data-hit="no"] {
+    background: var(--closed);
+  }
+  .game__best {
+    color: var(--ink-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .game__round,
+  .game__end {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .game__question,
+  .game__score {
+    font-size: var(--t-h2);
+    font-weight: 800;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .game__question:focus,
+  .game__score:focus {
+    outline: none;
+  }
+  .game__choices {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: var(--s-3);
+  }
+  .game__choices :global(.choice) {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 12px;
+    min-height: 168px;
+    padding: var(--s-3);
+    border: 2px solid var(--edge);
+    border-radius: var(--r-row);
+    background: var(--paper-0);
+    font-size: var(--t-lead);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out), scale 160ms var(--ease-out);
+  }
+  .game__choices :global(.choice:not(:disabled):hover) {
+    border-color: var(--ink);
+    background: var(--paper-1);
+  }
+  .game__choices :global(.choice:not(:disabled):active) {
+    scale: 0.98;
+  }
+  .game__choices :global(.choice:disabled) {
+    color: inherit;
+    cursor: default;
+  }
+  .game__choices :global(.choice__logo) {
+    display: grid;
+    place-items: center;
+    height: 56px;
+  }
+  .game__choices :global(.choice__logo img) {
+    max-width: 130px;
+    height: 56px;
+    object-fit: contain;
+  }
+  .game__choices :global(.choice__logo span) {
+    color: var(--ink-2);
+    font-size: 2.25rem;
+  }
+  .game__choices :global(.choice__fact) {
+    min-height: 1.5em;
+    color: var(--ink-2);
+    font-size: var(--t-small);
+    font-weight: 700;
+  }
+  .game__choices :global(.choice[data-right]) {
+    border-color: var(--open);
+  }
+  .game__choices :global(.choice[data-right] .choice__fact) {
+    color: var(--open);
+  }
+  .game__choices :global(.choice[data-wrong]) {
+    border-color: var(--closed);
+  }
+  .game__choices :global(.choice[data-wrong] .choice__fact) {
+    color: var(--closed);
+  }
+  .game__choices :global(.choice:disabled:not([data-right], [data-wrong])) {
+    border-color: var(--line);
+  }
+  .game__reveal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px var(--s-4);
+    animation: reveal 320ms var(--ease-out);
+  }
+  @keyframes reveal {
+    from { opacity: 0; translate: 0 8px; }
+  }
+  .game__said {
+    flex: 1 1 320px;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .game__more {
+    font-size: var(--t-small);
+  }
+  .game__why {
+    max-width: 62ch;
+    font-size: var(--t-lead);
+  }
+  .game__go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .game {
+      gap: var(--s-3);
+      min-height: 372px;
+      padding: 14px;
+      border-radius: var(--r-row);
+    }
+    .game__round,
+    .game__end {
+      gap: var(--s-3);
+    }
+    .game__question,
+    .game__score {
+      min-height: 2.4em;
+      font-size: 1.3125rem;
+    }
+    .game__score {
+      min-height: 0;
+    }
+    .game__choices {
+      gap: 8px;
+    }
+    .game__choices :global(.choice) {
+      gap: 8px;
+      min-height: 138px;
+      padding: 8px;
+      border-radius: var(--r-well);
+      font-size: var(--t-body);
+    }
+    .game__choices :global(.choice__logo img) {
+      max-width: 96px;
+      height: 44px;
+    }
+    .game__choices :global(.choice__fact) {
+      font-size: var(--t-micro);
+      line-height: 1.3;
+    }
+    .game__said {
+      flex-basis: 100%;
+      font-size: var(--t-body);
+    }
+    .game__reveal .btn {
+      margin-left: auto;
+    }
+    .game__why {
+      font-size: var(--t-body);
+    }
+    .game__dots li {
+      width: 28px;
+      height: 8px;
+    }
+  }
+</style>

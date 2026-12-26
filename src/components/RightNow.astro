@@ -1,0 +1,126 @@
+---
+/**
+ * What is happening at this moment: how many phone lines are open, which one closes next, and the newest reports. The
+ * lines are read from the hours in the list of companies on the same page, the reports from the jobs Worker
+ * (src/scripts/feed.ts). A row without anything to say stays hidden, so nothing here is ever made up.
+ */
+import { LIVE_URL } from '../lib/backend.ts';
+import { href } from '../lib/data.ts';
+import { ENDED } from '../lib/ask.ts';
+import { REQUEST } from '../lib/labels.ts';
+---
+<section class="now panel" aria-labelledby="now-title" data-now data-live={LIVE_URL} data-home={href('/')} data-labels={JSON.stringify({ request: REQUEST, outcome: ENDED })}>
+  <h2 class="now__title" id="now-title">Right now <span class="now__time num" data-now-time></span></h2>
+  <dl class="now__rows">
+    <div class="now__row" data-now-open hidden>
+      <dt data-now-open-label>Phone lines open</dt>
+      <dd class="num" data-now-share></dd>
+      <span class="rail" aria-hidden="true"></span>
+    </div>
+    <div class="now__row now__row--next" data-now-next hidden>
+      <dt data-now-next-label></dt>
+      <dd><a data-now-next-link></a> <span class="dim" data-now-next-time></span></dd>
+    </div>
+    <div class="now__row now__row--reports" data-now-reports hidden>
+      <dt>Latest reports</dt>
+      <dd><ul data-now-list role="list"></ul></dd>
+    </div>
+  </dl>
+  <noscript><p>This list needs JavaScript.</p></noscript>
+</section>
+
+<script>
+  import '../scripts/now.ts';
+</script>
+
+<style>
+  .now {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 6px;
+    padding: var(--s-4);
+  }
+  .now__title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--s-3);
+    font-size: var(--t-h3);
+    line-height: 1.25;
+  }
+  .now__time {
+    color: var(--ink-3);
+    font-size: var(--t-small);
+  }
+  .now__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px var(--s-3);
+    padding-block: 12px;
+    font-size: var(--t-small);
+  }
+  .now__row[hidden] {
+    display: none;
+  }
+  .now__row + .now__row {
+    border-top: 1px solid var(--line);
+  }
+  .now__row dt {
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  .now__row dd {
+    font-weight: 700;
+  }
+  .now__row .rail {
+    flex: 1 0 100%;
+    --fill: var(--open);
+  }
+  .now__row .rail::before {
+    transition: width 700ms var(--ease-out);
+  }
+  .now__row--reports dd {
+    flex: 1 0 100%;
+  }
+  .now__row--reports ul {
+    display: grid;
+    gap: 8px;
+  }
+  .now__row--reports :global(li) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--s-3);
+  }
+  .now__row--reports :global(li span) {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  /* a report that arrives while someone is looking */
+  .now__row--reports :global(li[data-new]) {
+    animation: arrive 900ms var(--ease-out);
+  }
+  @keyframes arrive {
+    from { opacity: 0; translate: 0 -12px; }
+  }
+  @media (max-width: 700px) {
+    .now {
+      padding: 12px 14px;
+      border-radius: var(--r-row);
+    }
+    .now__title {
+      font-size: 1.1875rem;
+    }
+    .now__row {
+      padding-block: 9px;
+    }
+    /* the list of companies is what a phone should reach first */
+    .now__row .rail,
+    .now__row--next {
+      display: none;
+    }
+  }
+</style>

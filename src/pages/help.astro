@@ -4,19 +4,20 @@ import Base from '../layouts/Base.astro';
 import Fold from '../components/Fold.astro';
 import Picks from '../components/Picks.astro';
 import { BACKEND } from '../lib/backend.ts';
+import { HOURLY } from '../lib/clock.ts';
+import { SURVEY_WEIGHT } from '../lib/poll.ts';
 import { CODE_DAYS } from '../../shared/delete-code.ts';
 import { REPO_URL, href } from '../lib/data.ts';
 import type { SceneName } from '../lib/plain.ts';
 import { MIN_SCORE_DAYS, MIN_SCORE_N } from '../lib/scoring.ts';
 
 const CORRECTION = `${REPO_URL}/issues/new?template=correction.yml`;
-const REQUEST = `${REPO_URL}/issues/new?template=add-company.yml`;
 
 const PICKS: { href: string; name: string; scene: SceneName }[] = [
   { href: href('/#chart'), name: 'Get help from a company', scene: 'person' },
   { href: href('/report/'), name: 'Tell others how it went', scene: 'rate' },
   { href: CORRECTION, name: 'Fix something that’s wrong', scene: 'write' },
-  { href: REQUEST, name: 'Ask us to add a company', scene: 'store' },
+  { href: href('/request/'), name: 'Ask us to add a company', scene: 'store' },
 ];
 
 /** `links` follow the answer. */
@@ -28,8 +29,10 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
     questions: [
       { id: 'what', q: 'What is Onhold?', a: 'Onhold shows you the most direct way to reach a real person at a company, and what other customers experienced when they tried.', links: [[href('/how/'), 'How to use Onhold']] },
       { id: 'part', q: 'Do you work for these companies?', a: 'No. We can’t see your account, change your booking or send you money.' },
-      { id: 'cost', q: 'Do I need an account?', a: BACKEND ? 'No. You only need a free GitHub account to correct a fact or request a company.' : 'Not to read. To send a report, correct a fact or request a company, you’ll need a free GitHub account.', links: [[href('/privacy/'), 'Privacy']] },
+      { id: 'cost', q: 'Do I need an account?', a: BACKEND ? 'No. You only need a free GitHub account to correct a fact.' : 'Not to read. To send a report or correct a fact, you’ll need a free GitHub account.', links: [[href('/privacy/'), 'Privacy']] },
       { id: 'numbers', q: 'Where do the phone numbers come from?', a: 'The companies’ own pages and other public pages. Tap any source number on a company page to see exactly where a fact came from.', links: [[href('/method/#collect'), 'How we collect facts']] },
+      { id: 'clock', q: 'What is the hold clock?', a: `It times your wait while you’re on the phone, then fills in your report when a person answers. We value your time at $${HOURLY.usd.toFixed(2)} an hour, the average US hourly pay in ${HOURLY.month}.`, links: [[HOURLY.url, 'US Bureau of Labor Statistics']] },
+      { id: 'debate', q: 'Where do the AI debate percentages come from?', a: `Each percentage starts at the result of a published survey, which counts as ${SURVEY_WEIGHT} answers. Every answer on Onhold then moves it. Newer answers count more than older ones, and an answer stops counting after nine months unless there are too few new ones. The people who answer here choose to take part, so they may not match the whole country.`, links: [[href('/ai-vs-human/') + '#debate', 'The AI debate']] },
       { id: 'unknown', q: 'What does “Not confirmed” mean?', a: 'We couldn’t find a source that says either way.' },
     ],
   },

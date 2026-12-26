@@ -32,6 +32,8 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 4. Consumer ratings and reviews of support contacts, including how often refunds, changes and other complex requests succeed.
 5. A guide: the documented routes to an agent, most direct first, then one entry per common request with its method, deadlines and fees.
 
+It is built to make visitors want to take part (owner's request, 2026-12-25: "a more gamified, live-updating, compelling platform" with a "clear provocative edge"): a daily question on AI in customer service with a running count of the answers, a guessing game about cited facts, a clock for people who are on hold, and live reports. The edge comes from questions and sourced figures, never from a claim about a company.
+
 It also sets the two kinds of help side by side on `/ai-vs-human/`, as the owner laid it out on 2026-12-24: industry trends (the share handled by AI against people, with average quality on the same days), an interactive map of who answers first at each company, and how to keep holding companies accountable with resources on Onhold and beyond it.
 
 Every company carries the same three measures: **Availability Score** (cited facts), **Speed** and **Quality** (consumer reports).
@@ -52,7 +54,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 
 ## Capabilities and Constraints
 
-- The published site is static. Reports go to a separate backend; visitors have no accounts.
+- The published site is static. Reports go to a separate backend; visitors have no accounts. The hold clock, best game and past waits are kept in the visitor's browser and never sent; `/privacy/` has a button that clears them. Debate answers are counted per day, without a name. Requests for a company go to the database (owner's request, 2026-12-25).
 - A visitor can tell the story out loud or type it, and AI fills in the report form from it (owner's request, 2026-12-24). The visitor checks every answer before sending. AI never writes in a visitor's name: the comment holds only their own sentences.
 - Public GitHub repo; Cloudflare hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.

@@ -15,7 +15,7 @@ if (intake) {
 /** Telling the story out loud. Its own switch: the Worker needs a model key first, and the site deploys by itself. */
 const dictation = import.meta.env.PUBLIC_DICTATION === 'on';
 export const BACKEND = siteKey && intake
-  ? { submit: `${intake}/v1/reports`, remove: `${intake}/v1/deletions`, draft: dictation ? `${intake}/v1/drafts` : null, siteKey }
+  ? { submit: `${intake}/v1/reports`, remove: `${intake}/v1/deletions`, vote: `${intake}/v1/votes`, request: `${intake}/v1/requests`, draft: dictation ? `${intake}/v1/drafts` : null, siteKey }
   : null;
 
 /**

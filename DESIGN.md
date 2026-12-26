@@ -299,11 +299,12 @@ M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular nu
 
 - One centred wrap, 1320px, 44px sides (16px on phones).
 - Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (44px on phones).
-- **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company, then six columns: Availability Score, Who answers, Speed, Quality, Phone status, Route to human. Rows are at least 128px tall.
-- **Index at 1080px and under:** the same table in three columns, no cards. A row is the company, then two lines of three: Availability, Speed, Quality over Who answers, Phone status, Route to human. The headings stand in the same places and dock under the tabs, so each label is on screen once and still sorts. At 820px and under the company stands above its two lines, and the search tucks under the tabs. The list opens with 10 rows and "Show all companies" (`SHORT` in `index.astro`). A search or an industry shows every match, Back returns to the open list, and without JavaScript every row shows. The headings stay put on a screen under 500px tall.
-- **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (three equal cells), Who you'll get (one path each for phone and chat), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (three equal charts), Reference (folds).
+- **Index:** centred headline between the two bars of the pause mark, intro with File a report and I’m on hold now, a band with one debate question beside Right now, then industry tabs and a fixed table that opens with 10 rows at every width. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company, then six columns: Availability Score, Who answers, Speed, Quality, Phone status, Route to human. Rows are at least 128px tall.
+- **Index at 1080px and under:** the same table in three columns, no cards. A row is the company, then two lines of three: Availability, Speed, Quality over Who answers, Phone status, Route to human. The headings stand in the same places and dock under the tabs, so each label is on screen once and still sorts. At 820px and under the company stands above its two lines, and the search tucks under the tabs. The list opens with 10 rows and "Show all companies" at every width (`SHORT` in `index.astro`). A search or an industry shows every match, Back returns to the open list, and without JavaScript every row shows. The headings stay put on a screen under 500px tall.
+- **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (three equal cells), Who you'll get (one path each for phone and chat), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (reports toward a real score, then three equal charts), Reference (folds).
 - **Top bar:** three tabs, How to use Onhold, File a report, Help center (owner's request, 2026-12-24). The index has none selected; the wordmark leads there. Our Methods, Privacy, corrections and requests are in the footer and the Help center.
 - **How to use Onhold:** three numbered pictures, why a report matters, what the numbers mean. **Help center:** four big choices, then questions in folds.
+- **AI vs. Human, in order:** The AI debate, Industry trends, Guessing game, Who answers first (the map), Hold companies accountable.
 - **Our Methods:** a rail of five steps, one on screen at a time: Collect, Score, Route, Reports, Correct. Each opens with a short explainer, then one list, table or worked example. The rest is folded under it. **Report form:** six steps in one outlined list, one open at a time, plus a 420px list of what follows (owner's request, 2026-12-23).
 - **Phones keep things side by side** (owner's request, 2026-12-25): pages are dense and short, a label is said once, and graphs never stand one to a row. The three measures stay three across, Phone and Chat stay two across in Who answers first and in Contact, and trend graphs, report charts and guide choices pair up. What the page has already said at the top (the change of the three measures, the File a report button, source keys in the paths) is not repeated lower down.
 - At 820px tables marked `data--stack` become one block per row: its name, then its values two to a line, each under its label.
@@ -317,7 +318,7 @@ Flat. Surfaces are told apart by tone and space. No shadows, blur or gradients.
 
 ## Motion
 
-Motion shows that two things are the same thing. Figures may move and grow but never count, so no wrong number is ever on screen.
+Motion shows that two things are the same thing. Figures may move and grow but never count, so no wrong number is ever on screen. The hold clock is the one figure that runs, because it measures real time.
 
 - **Row to page (the focal moment):** logo, name, three figures and three bars travel from an index row to the head of the company page and back (560ms, 420ms on the way back). The old page clears first and the new one comes in when the parts are nearly home, so a figure never lies over other text. Cross-document view transition, names in `src/components/Travel.astro`. Browsers without it change pages as usual.
 - **Opening:** the pause mark holds for 200ms, then its bars part and uncover the headline, and the first rows draw their bars. Only for a visitor who arrives from outside the site.
@@ -383,7 +384,29 @@ Every score on the index opens a box behind it (owner's request, 2026-12-24). It
 One disc for every step (`.stepdisc`): ringed ahead, filled when current, ticked when passed. The way forward is the ink button (`.btn--go`).
 - **Rail:** equal columns joined by a line that fills. Used by Our Methods. Names hide on phones, where the step heading carries them.
 - **Order:** a numbered list of name and one descriptor, for things that happen in a fixed sequence. `stack` for a narrow column.
-- **Report form:** five steps. A question appears when the one before it is answered. A finished step closes to its answers on one line with Change. Next names what is missing. A card beside the form fills in as they answer and becomes the receipt; on phones it shows only there.
+- **Report form:** five steps. A question appears when the one before it is answered. A finished step closes to its answers on one line with Change. Next names what is missing. A step opens the next one by itself after its last answer is tapped, once, and never for someone on a keyboard. The wait has seven chips (No wait to 2 hours) above its two fields. The last step says how many questions are left. A card beside the form fills in as they answer and becomes the receipt; on phones it shows only there.
+
+### Hold clock (`HoldClock.astro`, `src/lib/clock.ts`)
+A bar docked at the bottom of every page while someone is on hold. It starts from "I’m on hold now", or offers itself after a tap on a company's number. It shows the time, the company and what the time is worth at average US hourly earnings (Help center, `#clock`). "A person answered" and "I gave up" stop it and open the report form with the company, day, hour, channel, result and wait filled in. Closing it leaves an Undo for 8 seconds. The two bars of its pause mark fill once a minute. While it runs its button is the only yellow one.
+
+### AI debate (`Debate.astro`, `src/lib/debate.ts`, `src/lib/poll.ts`)
+One card per question people disagree on: two answers, then the share, its trend and where it started. The visitor answers first, so the figure doesn't answer for them. An answer is final. The index shows one question a day.
+The share starts at a published survey on the day Onhold went live (2026-12-24), and every answer on Onhold moves it (owner's request, 2026-12-25). The survey counts as 100 answers. Answers and the survey lose weight evenly and drop out after nine months, unless fewer than 100 would be left (owner's request, 2026-12-25). A question without a survey shows a share from 10 answers on. The graph is the one the company trends use, 0 to 100 with an ink line, since no answer is the good one. The survey and the number of Onhold answers always stand under it, and the Help center explains how the two are put together. Every survey figure is read at its source before it is added.
+
+### Right now (`RightNow.astro`)
+Phone lines open as a share, the next line to close, and the three newest reports, checked every minute while the page is in view. A row with nothing to say stays hidden. On phones only the share and the reports show.
+
+### Guessing game (`Guess.astro`, `src/lib/rounds.ts`)
+Five rounds about facts already on the site: who answers the phone, which of two companies makes it easier to reach a person, which paid customers back more often. Only confirmed facts are asked about, the two sides are always clearly apart, and every answer links to its source. Sample figures are never used.
+
+### Reports toward a real score (`Goal.astro`)
+Ten slots, filled by real reports only, with File a report and I’m on hold now beside them. It goes away once the company has a real score.
+
+### Findings (`Proof.astro`, `src/lib/findings.ts`)
+Three large figures over a short line and a link to their source. Computed from cited facts at build time.
+
+### Shared picture (`src/scripts/share-picture.ts`)
+A square drawn in the browser after a report is sent: the wait between the two bars of the pause mark, the bot's share, onhold.fyi. It states what the visitor reported and nothing else, and leaves the device only when they share or save it.
 
 ### Told report (`StoryBox.astro`, `Heard.astro`)
 A box above the form takes the story, spoken or typed (owner's request, 2026-12-24). After it is read, all five steps stand open and a bar at the bottom counts what is left, jumps to the next one, and turns into Send my report at zero.

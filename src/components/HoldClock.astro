@@ -1,0 +1,207 @@
+---
+/**
+ * The hold clock, docked at the bottom of every page while it runs (src/scripts/clock.ts). It starts from any
+ * [data-clock-start] button, and offers itself when a visitor taps a company's phone number. Stopping it opens the
+ * report form with the wait already filled in.
+ */
+import Icon from './Icon.astro';
+import { href } from '../lib/data.ts';
+---
+<aside class="clock" aria-label="Hold clock" data-clock data-report={href('/report/')} hidden>
+  <svg class="clock__mark" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="12" fill="var(--person)" />
+    {[9.5, 18].map((x) => <rect class="clock__track" x={x} y="8" width="4.5" height="16" rx="2.25" />)}
+    {[9.5, 18].map((x, i) => <rect class="clock__fill" style={`--i:${i}`} x={x} y="8" width="4.5" height="16" rx="2.25" />)}
+  </svg>
+
+  <div class="clock__offer" data-clock-offer hidden>
+    <p data-clock-ask></p>
+    <button class="btn btn--call btn--small" type="button" data-clock-yes></button>
+  </div>
+
+  <div class="clock__run" data-clock-run hidden>
+    <div class="clock__read">
+      <p class="clock__time num" role="timer" aria-label="Time on hold" data-clock-time>0:00</p>
+      <p class="clock__about"><span data-clock-who>On hold</span> <a href={href('/help/#clock')}><span class="num" data-clock-worth>$0.00</span> of your time</a></p>
+    </div>
+    <div class="clock__go">
+      <button class="btn btn--quiet btn--small clock__add" type="button" data-clock-add>Add 5 min</button>
+      <button class="btn btn--quiet btn--small" type="button" data-clock-stop="no">I gave up</button>
+      <button class="btn btn--call btn--small" type="button" data-clock-stop="yes">A person answered</button>
+    </div>
+  </div>
+
+  <button class="clock__close" type="button" aria-label="Close the hold clock" data-clock-close><Icon name="no" /></button>
+  <p class="visually-hidden" role="status" data-clock-say></p>
+</aside>
+
+<script>
+  import '../scripts/clock.ts';
+</script>
+
+<style>
+  .clock {
+    view-transition-name: hold-clock;  /* it stays put while the page under it changes */
+    position: fixed;
+    inset: auto 0 16px;
+    z-index: 7;
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    width: fit-content;
+    max-width: calc(100vw - 24px);
+    margin-inline: auto;
+    padding: 12px 10px 12px 16px;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-panel);
+    background: var(--paper-0);
+    animation: clock-in 420ms var(--ease-out);
+  }
+  .clock[hidden],
+  .clock [hidden] {
+    display: none;
+  }
+  @keyframes clock-in {
+    from { translate: 0 calc(100% + 24px); }
+  }
+  .clock__mark {
+    flex: none;
+    width: 44px;
+    height: 44px;
+  }
+  .clock__track {
+    fill: color-mix(in oklab, var(--person-ink) 28%, var(--person));
+  }
+  /* each minute fills the two bars of the pause mark, one after the other */
+  .clock__fill {
+    fill: var(--person-ink);
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    transform: scaleY(clamp(0, calc(var(--minute, 0) * 2 - var(--i)), 1));
+  }
+  .clock__offer,
+  .clock__run,
+  .clock__go {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .clock__offer p {
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .clock__run {
+    gap: var(--s-5);
+  }
+  .clock__go {
+    gap: 8px;
+  }
+  .clock__time {
+    font-size: var(--t-h2);
+    line-height: 1.05;
+  }
+  .clock__about {
+    display: flex;
+    gap: 4px 12px;
+    color: var(--ink-2);
+    font-size: var(--t-micro);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .clock__close {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+  }
+  .clock__close:hover {
+    background: var(--paper-2);
+  }
+  .clock__close :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* one yellow button in sight: while the clock runs it is "A person answered" */
+  :global(html[data-holding] main .btn--call:not([type="submit"])) {
+    background: var(--ink);
+    color: var(--paper-0);
+  }
+  :global(html[data-holding]) {
+    scroll-padding-bottom: 130px;
+  }
+  :global(html[data-holding] body) {
+    padding-bottom: 104px;
+  }
+  /* the bar under a told report sits above the clock */
+  :global(html[data-holding] [data-bar]) {
+    bottom: 104px !important;
+  }
+
+  @media (max-width: 760px) {
+    .clock {
+      inset-block-end: 8px;
+      gap: 10px;
+      width: calc(100vw - 16px);
+      max-width: none;
+      padding: 10px;
+      border-radius: var(--r-row);
+    }
+    .clock__mark {
+      width: 40px;
+      height: 40px;
+      align-self: start;
+    }
+    .clock__offer {
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: var(--t-small);
+    }
+    .clock__run {
+      flex: 1;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-width: 0;
+    }
+    .clock__read {
+      flex: 1 1 100%;
+      padding-right: 44px;
+    }
+    .clock__time {
+      font-size: 1.625rem;
+    }
+    .clock__about {
+      flex-wrap: wrap;
+      gap: 0 10px;
+    }
+    /* three answers on one line, under the figures and as wide as the clock */
+    .clock__go {
+      flex: 1;
+      gap: 6px;
+      margin-left: -50px;
+    }
+    .clock__go .btn {
+      flex: 1 1 auto;
+      min-height: 44px;
+      padding-inline: 8px;
+      white-space: nowrap;
+    }
+    .clock:has(.clock__run:not([hidden])) .clock__close {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+    :global(html[data-holding] body) {
+      padding-bottom: 136px;
+    }
+    :global(html[data-holding] [data-bar]) {
+      bottom: 132px !important;
+    }
+  }
+</style>

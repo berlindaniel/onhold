@@ -18,6 +18,9 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           <div><dt>Account</dt><dd>None</dd></div>
           <div><dt>Advertising</dt><dd>None</dd></div>
           <div><dt>Analytics</dt><dd>No analytics or tracking</dd></div>
+          <div><dt>Kept in your browser</dt><dd>Your hold clock, best game, past waits and a copy of your AI debate answers stay in your browser. <button class="btn btn--quiet btn--small" type="button" data-clear>Clear them</button></dd></div>
+          <div><dt>AI debate</dt><dd>We count your answer without your name. We keep your network address in unreadable form for 30 days, to limit repeat answers.</dd></div>
+          <div><dt>Company requests</dt><dd>We keep the company name and website, and nothing about you.</dd></div>
           <div><dt>Access logs</dt><dd>Our hosting company logs your network address.</dd></div>
         </dl>
       </section>
@@ -95,6 +98,16 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
       </section>
     </div>
   </div>
+
+  <script>
+    import { KEPT, keep } from '../scripts/kept.ts';
+
+    const button = document.querySelector<HTMLButtonElement>('[data-clear]')!;
+    button.addEventListener('click', () => {
+      for (const name of Object.keys(KEPT) as (keyof typeof KEPT)[]) keep(name, null);
+      button.textContent = 'Cleared';
+    });
+  </script>
 </Base>
 
 <style>

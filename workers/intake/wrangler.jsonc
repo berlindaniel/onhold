@@ -10,7 +10,9 @@
   "ratelimits": [
     { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } },
     // Each draft is a paid model call.
-    { "name": "DRAFT_LIMITER", "namespace_id": "1002", "simple": { "limit": 4, "period": 60 } }
+    { "name": "DRAFT_LIMITER", "namespace_id": "1002", "simple": { "limit": 4, "period": 60 } },
+    // Enough to answer every question of the debate, a few people to a network.
+    { "name": "VOTE_LIMITER", "namespace_id": "1003", "simple": { "limit": 20, "period": 60 } }
   ],
   // workers/intake/skills/*.md, read by the model
   "rules": [{ "type": "Text", "globs": ["**/*.md"], "fallthrough": true }],

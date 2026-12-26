@@ -89,6 +89,16 @@ the announcement. The ones to watch: Cox (bought by Charter in August 2026), Dis
 Duke Energy (plans to combine its Carolinas and Progress utilities on 2027-01-01, so their phone numbers may change) and Dominion
 Energy (sale to NextEra expected to close in the second half of 2027).
 
+## Companies people ask for
+
+```sh
+pnpm company-requests                          # new requests, the most wanted first (--all for every one)
+pnpm company-requests planned "Acme Air"       # or added, declined, new; add --dry-run to change nothing
+```
+
+The requests come from `/request/` and sit in `intake.company_requests`. For the hosted database, set its address and secret key as for
+`pnpm snapshot`. The three rules above still decide what is listed.
+
 ## Adding a company
 
 1. Copy `data/companies/_example.json` to `data/companies/<slug>.json`.
@@ -189,6 +199,8 @@ reports never enter the repository. Raise `SCORING_VERSION` when a scoring rule 
 | Recorded only | scores that do not match, unusual wait: honest reports raise these often |
 | Score minimum | 10 reports received on 7 different days |
 
+Votes in the AI debate: 20 a minute per network at intake, the bot test, and 10 per question, network and day in the database.
+
 The volume thresholds are ratios to the company's own usual traffic, in `intake.thresholds`. The committed values are
 starting points: tune the hosted copy with SQL so that the live values are not public. A flag is a reason to look, not
 proof.
@@ -221,7 +233,8 @@ Done on 2026-12-24, with the `workers` login only. For a new project:
 4. **Turnstile:** create a widget for `onhold.fyi`. It covers `www` as well.
 5. **Secrets**, with `wrangler secret put -c workers/<name>/wrangler.jsonc`: intake `TURNSTILE_SECRET_KEY` and
    `QUEUE_KEY`; consumer `QUEUE_KEY` (the same value). Make the key with `openssl rand -hex 32`.
-6. **Deploy:** `wrangler deploy -c workers/<name>/wrangler.jsonc` for intake, consumer and jobs.
+6. **Deploy:** `wrangler deploy -c workers/<name>/wrangler.jsonc` for consumer, jobs and intake, in this order: the consumer has to
+   know a kind of message before intake sends one. Migrations come before the Workers, and the site comes last.
 7. **First snapshot:** `pnpm snapshot` with the hosted address and secret key, then
    `pnpm check-backend https://onhold.fyi/`.
 8. **GitHub:** variables `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_KEY`, `PUBLIC_TURNSTILE_SITE_KEY`,

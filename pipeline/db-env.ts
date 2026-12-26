@@ -9,7 +9,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT } from './lib/io.ts';
 
@@ -42,7 +42,8 @@ writeFileSync(join(ROOT, '.env.development.local'), [
   'PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000AA',
   'PUBLIC_INTAKE_URL=http://localhost:8787',
   'PUBLIC_LIVE_URL=http://localhost:8788',
-  'PUBLIC_DICTATION=on',
+  // the site offers to read a told story only when the local Worker has a model key for it
+  `PUBLIC_DICTATION=${/^ANTHROPIC_API_KEY=\S/m.test(readFileSync(join(ROOT, 'workers/intake/.dev.vars'), 'utf8')) ? 'on' : 'off'}`,
   '',
 ].join('\n'), { mode: 0o600 });
 console.log(`Wrote .env.development.local for ${url}`);

@@ -1,20 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import Debate from '../components/Debate.astro';
 import Glyph from '../components/Glyph.astro';
 import Help from '../components/Help.astro';
 import Icon from '../components/Icon.astro';
 import LineStatus from '../components/LineStatus.astro';
 import Logo from '../components/Logo.astro';
 import Measure from '../components/Measure.astro';
+import Proof from '../components/Proof.astro';
+import RightNow from '../components/RightNow.astro';
 import ScaleKey from '../components/ScaleKey.astro';
 import ScoreBox from '../components/ScoreBox.astro';
-import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
+import { INDUSTRIES, companies, href } from '../lib/data.ts';
+import { findings } from '../lib/findings.ts';
 import { ANSWER, LANES } from '../lib/first-answer.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
 import { MEASURES, measures } from '../lib/measures.ts';
 import type { Hours } from '../lib/hours.ts';
 
 const all = companies();
+const found = findings(all);
 const industries = Object.entries(INDUSTRIES).filter(([id]) => all.some((c) => c.facts.industry === id));
 const anySample = all.some((c) => c.stats?.sample);
 /** Ordering companies by report figures only means something once real reports exist. Sample figures then sort last. */
@@ -33,7 +38,7 @@ const HELP = {
 const HEADLINE = ['Get help.', 'Help others.'];
 const INTRO = 'Onhold helps you find the most direct way to a real person at large companies. Every report improves the experience for the next person and holds companies accountable to objective ratings.';
 
-/** Under 1080px the list opens with its first rows, so what follows it is in reach. A search or an industry shows every match. */
+/** The list opens with its first rows, so what follows it is in reach. A search or an industry shows every match. */
 const SHORT = 10;
 
 const ORDER = LANES.map((lane) => lane.id);
@@ -66,7 +71,16 @@ const rows = all.map((c) => {
         <span class="hold__bar hold__bar--end" aria-hidden="true"></span>
       </div>
       <p>{INTRO}</p>
+      <div class="intro__go">
+        <a class="btn btn--call" href={href('/report/')}><Icon name="flag" /> File a report</a>
+        <button class="btn btn--quiet" type="button" data-clock-start><Icon name="clock" /> I’m on hold now</button>
+      </div>
     </header>
+
+    <div class="today">
+      <Debate daily />
+      <RightNow />
+    </div>
 
     <div class="board" data-board>
       <script is:inline>if (!history.state?.all) document.currentScript.parentElement.dataset.short = '';</script>
@@ -158,7 +172,7 @@ const rows = all.map((c) => {
       <p class="empty" data-empty hidden>
         <span>We may not cover that company yet.</span>
         <button type="button" class="btn btn--quiet btn--small" data-clear>Show all</button>
-        <a class="btn btn--quiet btn--small" href={`${REPO_URL}/issues/new?template=add-company.yml`}>Request it</a>
+        <a class="btn btn--quiet btn--small" href={href('/request/')} data-request>Request it</a>
       </p>
     </div>
 
@@ -168,11 +182,13 @@ const rows = all.map((c) => {
       <h2 id="record-title">Why we track customer service</h2>
       <div class="record__words">
         <p>Companies rarely publish how long you’ll wait, or how often a bot can’t help. Onhold keeps a public record of it.</p>
-        <p class="record__go">
-          <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
-          <a class="btn btn--quiet btn--big" href={href('/ai-vs-human/')}>See who answers</a>
-        </p>
       </div>
+      <div class="record__proof"><Proof found={found} /></div>
+      <p class="record__go">
+        <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
+        <a class="btn btn--quiet btn--big" href={href('/ai-vs-human/')}>See who answers</a>
+        <a class="btn btn--quiet btn--big" href={`${href('/ai-vs-human/')}#game`}>Guessing game</a>
+      </p>
     </section>
 
     <section class="defs" aria-labelledby="key-title">
@@ -219,6 +235,7 @@ const rows = all.map((c) => {
     const table = document.querySelector<HTMLTableElement>('[data-chart]')!;
     const body = table.tBodies[0];
     const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+    const wanted = empty.querySelector<HTMLAnchorElement>('[data-request]')!;
     const buttons = [...document.querySelectorAll<HTMLButtonElement>('.seg__btn')];
     const search = document.querySelector<HTMLInputElement>('[data-find]')!;
     const board = document.querySelector<HTMLElement>('[data-board]')!;
@@ -239,6 +256,8 @@ const rows = all.map((c) => {
       }
       board.toggleAttribute('data-short', short && industry === 'all' && !query);
       empty.hidden = shown > 0;
+      // what was typed is the name to ask for
+      wanted.search = shown ? '' : new URLSearchParams({ name: search.value.trim() }).toString();
       said.textContent = shown === 1 ? '1 company matches.' : `${shown} companies match.`;
       toFirstRow();
       move();
@@ -470,6 +489,48 @@ const rows = all.map((c) => {
     }
   }
 
+  .intro__go {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: var(--s-2);
+  }
+  .today {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--s-4);
+    margin-bottom: var(--s-6);
+  }
+  @media (max-width: 900px) {
+    .today {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin-bottom: var(--s-3);
+    }
+  }
+  @media (max-width: 640px) {
+    .intro__go {
+      flex-wrap: nowrap;
+      gap: 8px;
+      width: 100%;
+      margin-top: 0;
+    }
+    .intro__go .btn {
+      flex: 1 1 auto;
+      gap: 7px;
+      padding-inline: 8px;
+      font-size: var(--t-small);
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .intro__go .btn :global(svg) {
+      display: none;
+    }
+  }
+
   /* Rows change order here: the browser must not scroll along with one of them. */
   .board {
     overflow-anchor: none;
@@ -583,6 +644,16 @@ const rows = all.map((c) => {
 
   .more {
     display: none;
+  }
+  /* the rows after the first SHORT */
+  .board[data-short] .index tbody tr:nth-child(n + 11) {
+    display: none;
+  }
+  .board[data-short] .more {
+    display: grid;
+    justify-content: center;
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
   }
   .who__way {
     display: none;
@@ -788,11 +859,14 @@ const rows = all.map((c) => {
     max-width: 62ch;
     font-size: var(--t-lead);
   }
+  .record__proof,
+  .record__go {
+    grid-column: 1 / -1;
+  }
   .record__go {
     display: flex;
     flex-wrap: wrap;
     gap: var(--s-3);
-    margin-top: var(--s-3);
   }
   @media (max-width: 900px) {
     .record {
@@ -823,6 +897,9 @@ const rows = all.map((c) => {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: var(--s-2);
       margin-top: 0;
+    }
+    .record__go .btn:last-child {
+      grid-column: 1 / -1;
     }
     .record__go .btn {
       min-height: 48px;
@@ -998,15 +1075,8 @@ const rows = all.map((c) => {
       width: 17px;
       height: 17px;
     }
-
-    /* the rows after the first SHORT */
-    .board[data-short] .index tbody tr:nth-child(n + 11) {
-      display: none;
-    }
     .board[data-short] .more {
-      display: grid;
-      padding-top: var(--s-4);
-      border-top: 1px solid var(--line);
+      justify-content: stretch;
     }
   }
   /* narrower: the company stands above its two lines */
@@ -1089,12 +1159,16 @@ const rows = all.map((c) => {
     }
   }
   @media (max-width: 360px) {
+    .index thead th:nth-child(4) :global(.help) {
+      left: -60px;
+    }
     .index thead th,
     .index tbody :global(.status-detail) {
       font-size: 0.75rem;
     }
     .index thead .sorthead {
-      gap: 2px;
+      gap: 0;
+      letter-spacing: -0.02em;
     }
   }
   /* a phone on its side has no height to spare */
