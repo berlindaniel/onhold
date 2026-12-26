@@ -51,7 +51,7 @@ const WHO = [['person', 'A person'], ['menu', 'A menu'], ['ai', 'AI']] as const;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--s-4);
-    min-height: 400px;
+    min-height: 422px;  /* with its answer, so the page below stays put */
     align-content: start;
     padding: var(--s-5);
   }
@@ -206,7 +206,7 @@ const WHO = [['person', 'A person'], ['menu', 'A menu'], ['ai', 'AI']] as const;
   @media (max-width: 640px) {
     .game {
       gap: var(--s-3);
-      min-height: 372px;
+      min-height: 380px;
       padding: 14px;
       border-radius: var(--r-row);
     }

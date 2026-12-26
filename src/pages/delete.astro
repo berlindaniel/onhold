@@ -17,10 +17,10 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           <label class="row" for="code">
             <span class="row__label">Delete code</span>
             <span class="row__hint">The code we gave you after you sent your report. It works for {CODE_DAYS} days.</span>
-            <input class="field" id="code" name="code" autocomplete="off" spellcheck="false" autocapitalize="off" />
+            <input class="field" id="code" name="code" aria-describedby="delete-error" autocomplete="off" spellcheck="false" autocapitalize="off" />
           </label>
           <div class="bottest" data-bot-test></div>
-          <p class="error" data-error role="alert" hidden></p>
+          <p class="error" id="delete-error" data-error role="alert" hidden></p>
           <button class="btn btn--call" type="submit">Delete report</button>
         </form>
         <noscript>
@@ -29,7 +29,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           <p>This form needs JavaScript, which is turned off in your browser. You can also <a href={href('/privacy/#request-title')}>ask us to delete your report</a>.</p>
         </noscript>
         <div class="done" data-done hidden>
-          <h2>We’ve received your code</h2>
+          <h2 tabindex="-1">We’ve received your code</h2>
           <p>If it matches a report, that report will be gone within a few minutes. This page can’t tell you whether it matched.</p>
         </div>
       ) : (
@@ -57,7 +57,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
       const fail = (...message: (string | Node)[]) => { error.replaceChildren(...message); error.hidden = false; };
       const code = new FormData(form).get('code')!.toString().trim().toLowerCase();
       error.hidden = true;
-      if (!DELETE_CODE.test(code)) return fail(NOT_A_CODE);
+      if (!DELETE_CODE.test(code)) { fail(NOT_A_CODE); return form.querySelector<HTMLInputElement>('#code')!.focus(); }
       if (Date.now() - Date.parse(codeDay(code)) > (CODE_DAYS + 1) * 86_400_000) {
         return fail(`That code has expired. Codes work for ${CODE_DAYS} days, but you can still `, Object.assign(document.createElement('a'), { href: form.dataset.ask, textContent: 'ask us to delete your report' }), '.');
       }
@@ -72,7 +72,9 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
         });
         if (!response.ok) return fail(REFUSED[response.status] ?? 'Something broke on our end and we didn’t get your code. Please try again in a few minutes.');
         form.hidden = true;
-        document.querySelector<HTMLElement>('[data-done]')!.hidden = false;
+        const done = document.querySelector<HTMLElement>('[data-done]')!;
+        done.hidden = false;
+        done.querySelector('h2')!.focus();
       } catch {
         fail('The connection dropped, so we can’t tell whether your code arrived. Please send it again. Sending it twice does no harm.');
       } finally {
@@ -89,7 +91,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
   }
   .card {
     max-width: 740px;
-    padding: var(--s-6);
+    padding: var(--s-5);
   }
   form {
     display: grid;
@@ -105,7 +107,6 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
     width: 100%;
   }
   .row__label {
-    font-size: var(--t-small);
     font-weight: 700;
   }
   .row__hint {
@@ -116,8 +117,12 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
     display: grid;
     gap: var(--s-3);
   }
-  .done[hidden] {
+  .done[hidden],
+  .error[hidden] {
     display: none;
+  }
+  .done h2:focus {
+    outline: none;
   }
   .bottest {
     min-height: 65px;
@@ -128,5 +133,10 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
     border: 1.5px solid var(--ink-2);
     border-radius: var(--r-well);
     font-size: var(--t-small);
+  }
+  @media (max-width: 700px) {
+    .card {
+      padding: var(--s-4);
+    }
   }
 </style>

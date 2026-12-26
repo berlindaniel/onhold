@@ -1,0 +1,125 @@
+---
+/** Find your company: a name is typed, the list narrows to it, and its page opens with the way to its guides. */
+import Icon from './Icon.astro';
+import LineStatus from './LineStatus.astro';
+import Logo from './Logo.astro';
+import MenuRow from './MenuRow.astro';
+import { INDUSTRIES, type Company } from '../lib/data.ts';
+import type { Hours } from '../lib/hours.ts';
+interface Props {
+  company: Company;
+  /** companies listed before it, which go as the name is typed */
+  others: Company[];
+}
+const { company: { facts }, others } = Astro.props;
+const line = facts.phones.find((p) => p.primary)!;
+---
+<div class="find">
+  <span class="find__icon"><Icon name="search" /></span>
+  <span class="find__field" data-field><span class="find__hint" data-hint>Company name</span><span class="find__typed">{[...facts.shortName].map((letter) => <span data-letter>{letter}</span>)}</span></span>
+  <div class="list" data-list>
+    {others.map((c) => <div data-other><MenuRow name={c.facts.shortName} detail={INDUSTRIES[c.facts.industry].label} logo={c.facts.slug} /></div>)}
+    <div class="list__found" data-found><MenuRow name={facts.shortName} detail={INDUSTRIES[facts.industry].label} logo={facts.slug} /></div>
+  </div>
+</div>
+<div class="company">
+  <div class="company__name">
+    <span data-to-logo><Logo slug={facts.slug} name={facts.shortName} /></span>
+    <span class="company__title" data-after>{facts.shortName}</span>
+  </div>
+  <div class="company__go" data-after>
+    <span class="btn btn--quiet"><Icon name="phone" /> {line.display}</span>
+    <span class="btn btn--quiet guides" data-guides>Guides <Icon name="down" /></span>
+  </div>
+  <div data-after><LineStatus hours={line.hours as Hours} /></div>
+</div>
+
+<style>
+  .find {
+    position: relative;
+    z-index: 2;
+  }
+  .find__icon {
+    position: absolute;
+    top: 14px;
+    left: 18px;
+    color: var(--ink-3);
+  }
+  .find__icon :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+  .find__field {
+    display: grid;
+    align-items: center;
+    height: 48px;
+    padding-left: 50px;
+    border: 1.5px solid var(--edge);
+    border-radius: var(--r-pill);
+    font-size: var(--t-body);
+  }
+  .find__field > * {
+    grid-area: 1 / 1;
+  }
+  .find__hint {
+    color: var(--ink-3);
+    opacity: 0;
+  }
+  .find__typed {
+    white-space: pre;
+  }
+  .list {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    overflow: hidden;
+    padding: 6px;
+    border: 2px solid var(--ink);
+    border-radius: 20px;
+    background: var(--paper-0);
+    opacity: 0;
+  }
+  .list :global(.menu-row) {
+    min-height: 50px;
+  }
+  .list__found {
+    border-radius: 14px;
+  }
+  .company {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+    padding-top: var(--s-5);
+  }
+  .company__name {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .company__title {
+    font-size: var(--t-h1);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .company__go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .guides {
+    background: var(--ink);
+    color: var(--paper-0);
+  }
+  @media (max-width: 640px) {
+    .company {
+      padding-top: var(--s-4);
+      min-height: 172px;
+    }
+    .company__go .btn {
+      flex: 1 1 auto;
+      padding-inline: 14px;
+      font-size: var(--t-small);
+    }
+  }
+</style>

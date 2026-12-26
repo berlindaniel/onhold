@@ -406,6 +406,14 @@ input, textarea {
   }
 }
 
+/* links on a line of their own are as easy to hit as the ones in the footer; the text stays where it is */
+@media (max-width: 760px) {
+  :is(.crumbs, .samplenote, .proof__link, .missing) a {
+    padding-block: 7px;
+    margin-block: -7px;
+  }
+}
+
 /* ---------- buttons: capsules ---------- */
 
 .btn {
@@ -740,6 +748,7 @@ input, textarea {
   border: 1.5px solid var(--edge);
   border-radius: var(--r-control);
   background-color: var(--paper-0);
+  color: var(--ink);
   font-weight: 500;
   transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
 }
@@ -752,6 +761,13 @@ input, textarea {
 .field:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 1px;
+}
+.field::-webkit-search-cancel-button {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314130f' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m7 7 10 10m0-10L7 17'/%3E%3C/svg%3E") center / 20px;
+  cursor: pointer;
 }
 textarea.field {
   padding-block: 14px;
@@ -1372,7 +1388,7 @@ th[aria-sort="descending"] .sorthead::after {
 
 /* synthetic data sits in a dashed frame, and nothing else does */
 .fence {
-  padding: var(--s-6);
+  padding: var(--s-5);
   border: 1.5px dashed var(--edge);
   border-radius: var(--r-panel);
 }

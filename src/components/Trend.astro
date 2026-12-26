@@ -192,7 +192,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     width: 0;
     height: 0;
   }
-  /* five equal cells from the left, in line with the measures above */
+  /* three equal cells. Label, figure, change and graph stand level across a row, also where a label takes two lines */
   .trend__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -200,6 +200,11 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     border-radius: var(--r-panel);
   }
   .tcell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    grid-row: span 4;
+    row-gap: 0;
     padding: var(--s-5);
     border: 1.5px solid var(--edge);
     border-radius: var(--r-panel);
@@ -210,8 +215,9 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
   .tcell__label {
     display: flex;
     flex-wrap: wrap;
+    align-content: start;
     align-items: center;
-    gap: 12px;
+    gap: 6px 12px;
     min-height: 28px;
     font-size: var(--t-lead);
     font-weight: 800;
@@ -250,6 +256,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     margin-top: 10px;
   }
   .tcell__chart {
+    grid-row: 4;
     display: grid;
     grid-template-columns: 28px minmax(0, 1fr);
     gap: 12px 10px;
@@ -397,20 +404,17 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
       border-radius: var(--r-row);
     }
     .tcell {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      align-content: start;
-      gap: 0 6px;
       padding: 10px 12px 12px 10px;
       border-radius: var(--r-row);
     }
     .tcell__label {
-      grid-column: 1 / -1;
-      flex-wrap: nowrap;
-      gap: 6px;
+      gap: 0 4px;
       min-height: 22px;
       font-size: var(--t-micro);
-      white-space: nowrap;
+    }
+    .tcell__label .sample {
+      padding-inline: 4px;
+      letter-spacing: 0.02em;
     }
     .tcell__figure {
       flex-wrap: wrap;
@@ -441,6 +445,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
       display: none;
     }
     .tcell__change :global(.change) {
+      flex-wrap: nowrap;
       gap: 5px;
       min-height: 0;
       font-size: 0.8125rem;
@@ -457,7 +462,6 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
       display: none;
     }
     .tcell__chart {
-      grid-column: 1 / -1;
       grid-template-columns: 22px minmax(0, 1fr);
       gap: 0 6px;
       margin-top: 14px;
@@ -501,10 +505,6 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     .trend .seg__btn {
       flex: 1;
       padding-inline: 8px;
-    }
-    .tcell__label {
-      flex-wrap: wrap;
-      gap: 0 6px;
     }
   }
 </style>

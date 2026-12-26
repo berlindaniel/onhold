@@ -32,7 +32,7 @@ const ROWS = ['rating_people', 'rating_automation', 'rating_overall'] as const;
     {ROWS.map((field) => (
       <div data-card-stars={field}>
         <dt>{STARS[field].label}</dt>
-        <dd><span class:list={['card__stars', `card__stars--${field}`]} aria-hidden="true"></span> <span class="num" data-value>–</span></dd>
+        <dd><span class:list={['card__stars', `card__stars--${field}`]} aria-hidden="true"></span> <span class="num" data-value data-blank>–</span></dd>
       </div>
     ))}
     <div><dt>Outcome</dt><dd data-card-outcome data-blank>–</dd></div>
