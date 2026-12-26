@@ -274,7 +274,6 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     gap: var(--s-3);
     min-height: 24px;
     margin-bottom: 12px;
-    padding-inline: 10px;
   }
   .left .rail {
     flex: 1;
@@ -654,6 +653,10 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
   .side {
     position: sticky;
     top: var(--s-5);
+  }
+  /* level with the outline of the form: 24px of progress and the 12px under it */
+  .main:not(:has(:global(.story))) + .side {
+    margin-top: 36px;
   }
 
   /* nothing shows here unless Cloudflare wants the visitor to do something */

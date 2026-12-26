@@ -54,7 +54,9 @@ export function reportCard(card: HTMLElement, form: HTMLFormElement, answers: An
       row.hidden = answers.skipped(field) && (answers.read('reached_human') !== null || field !== 'rating_people');
       const value = number(field);
       row.style.setProperty('--on', String(value ?? 0));
-      row.querySelector('[data-value]')!.textContent = value === null ? '–' : `${value} of 5`;
+      const figure = row.querySelector('[data-value]')!;
+      figure.textContent = value === null ? '–' : `${value} of 5`;
+      figure.toggleAttribute('data-blank', value === null);
     }
     const outcome = answers.read('outcome') as Report['outcome'] | null;
     const times = number('contacts');

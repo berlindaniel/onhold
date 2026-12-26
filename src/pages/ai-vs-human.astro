@@ -106,9 +106,16 @@ const BEYOND: Resource[] = [
   .part h3 {
     margin-bottom: var(--s-3);
   }
+  /* one set of columns for the pictures and the links under them */
+  section > :global(.frames--row) {
+    column-gap: var(--s-4);
+  }
+  section > :global(.frames--row .frame__text) {
+    padding-right: var(--s-4);
+  }
   .resources {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 10px var(--s-4);
   }
   .resources :global(.menu-row) {
     height: 100%;
@@ -147,11 +154,17 @@ const BEYOND: Resource[] = [
     font-weight: 500;
   }
   @media (max-width: 1080px) {
-    .resources {
+    .part:last-child .resources {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   @media (max-width: 700px) {
+    section > :global(.frames--row) {
+      column-gap: 10px;
+    }
+    section > :global(.frames--row .frame__text) {
+      padding-right: 0;
+    }
     .part {
       margin-top: var(--s-5);
     }
@@ -160,7 +173,8 @@ const BEYOND: Resource[] = [
       font-size: var(--t-lead);
     }
     /* one outlined list in place of a box for each */
-    .resources {
+    .part .resources,
+    .part:last-child .resources {
       grid-template-columns: minmax(0, 1fr);
       gap: 0;
       overflow: hidden;

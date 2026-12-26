@@ -1,0 +1,90 @@
+---
+/** File a report: three of the questions on the report form, each asked once the one before it is answered. */
+import { ASK, OUTCOMES, STARS } from '../lib/ask.ts';
+import { good, tone } from '../lib/scale.ts';
+const STAR = 'M12 2.700l2.850 5.900 6.450.9-4.700 4.520 1.140 6.420L12 17.350l-5.740 3.090 1.140-6.420L2.700 9.500l6.450-.9Z';
+const GIVEN = 4;
+const QUESTIONS = [
+  { ask: ASK.reached_human.label, choices: ['Yes', 'No'] },
+  { ask: ASK.outcome.label, choices: Object.values(OUTCOMES) },
+];
+---
+<div class="form">
+  {QUESTIONS.map(({ ask, choices }) => (
+    <div class="q" data-q>
+      <p>{ask}</p>
+      <div class="q__chips">{choices.map((choice, i) => <span class:list={['chip', i === 0 && 'chip--on']} data-target={i === 0 ? '' : undefined}>{choice}</span>)}</div>
+    </div>
+  ))}
+  <div class="q" data-q>
+    <p>{STARS.rating_overall.ask}</p>
+    <div class="q__stars" style={`--fill:${tone(good.rating(GIVEN))}`}>
+      {[1, 2, 3, 4, 5].map((n) => <svg class:list={[n <= GIVEN && 'on']} viewBox="0 0 24 24" data-target={n === GIVEN ? '' : undefined} data-star={n <= GIVEN ? '' : undefined}><path d={STAR} /></svg>)}
+    </div>
+  </div>
+</div>
+
+<style>
+  .form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-evenly;
+    gap: 12px;
+  }
+  .q {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 8px var(--s-3);
+    min-height: 44px;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .q__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding-inline: 18px;
+    border-radius: var(--r-pill);
+    background: var(--paper-1);
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+  .chip--on {
+    background: var(--ink);
+    color: var(--paper-0);
+  }
+  .q__stars {
+    display: flex;
+    gap: 6px;
+    margin-left: -3px;
+  }
+  .q__stars svg {
+    width: 36px;
+    height: 36px;
+    fill: var(--paper-0);
+    stroke: var(--edge);
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+  }
+  .q__stars .on {
+    fill: var(--fill);
+    stroke: var(--fill);
+  }
+  @media (max-width: 640px) {
+    .q {
+      grid-template-columns: minmax(0, 1fr);
+      font-size: var(--t-body);
+    }
+    .q__stars svg {
+      width: 32px;
+      height: 32px;
+    }
+  }
+</style>

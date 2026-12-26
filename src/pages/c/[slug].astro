@@ -160,31 +160,30 @@ const peers: Bar[] = cfpb
           <div class="panel duo__cell">
             <h3><Icon name="phone" /> Phone</h3>
             <dl class="spec">
-              <div><dt>Number</dt><dd>{primary
+              <div class="at-name"><dt>Number</dt><dd>{primary
                 ? <span class="number"><a class="num" href={`tel:${primary.number}`}>{primary.display}</a> <button class="btn btn--quiet btn--small" type="button" data-copy={primary.display}><Icon name="copy" /> <span role="status" data-copy-label>Copy</span><span class="visually-hidden"> number</span></button></span>
                 : f.phones.length > 0
                   ? <>Main number not confirmed <a class="nowrap" href="#lines">Other numbers</a></>
                   : <>{f.coverageNote ? 'Not confirmed' : 'None found'} <a href={f.seeds[0]} rel="noopener">{host(f.seeds[0])}</a></>}</dd></div>
-              {primary?.area && <div><dt>Serves</dt><dd>{primary.area} <a href="#lines">Other numbers</a></dd></div>}
-              <div><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
-              <div><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
-              {primary && <div><dt>Hold clock</dt><dd><button class="btn btn--quiet btn--small" type="button" data-clock-start data-company={f.slug} data-name={f.shortName}><Icon name="clock" /> Start</button></dd></div>}
-              <div><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
-              <div><dt>Source</dt><dd>{primary ? <SourceKeys refs={primary.sources} /> : 'None'}</dd></div>
+              {primary?.area && <div class="at-area"><dt>Serves</dt><dd>{primary.area} <a href="#lines">Other numbers</a></dd></div>}
+              <div class="at-hours"><dt>Hours</dt><dd>{primary ? <OpenHours hours={primary.hours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
+              <div class="at-answer"><dt>Answered by</dt><dd><Glyph kind={c.door.phone} label={DOOR[c.door.phone]} text small /></dd></div>
+              <div class="at-transfer"><dt>Callback</dt><dd><Glyph kind={tri(primary?.callback ?? null).kind} label={tri(primary?.callback ?? null).label} text small /></dd></div>
+              <div class="at-source"><dt>Source</dt><dd>{primary ? <SourceKeys refs={primary.sources} /> : 'None'}</dd></div>
+              {primary && <div class="at-clock"><dt>Hold clock</dt><dd><button class="btn btn--quiet btn--small" type="button" data-clock-start data-company={f.slug} data-name={f.shortName}><Icon name="clock" /> Start</button></dd></div>}
             </dl>
           </div>
 
           <div class="panel duo__cell" id="chat">
             <h3><Icon name="chat" /> Chat</h3>
             <dl class="spec">
-              <div><dt>Name</dt><dd>{f.chat.available
+              <div class="at-name"><dt>Name</dt><dd>{f.chat.available
                 ? <>{f.chat.name ?? `${f.shortName} chat`}<span class="detail">{f.chat.surfaces.map((surface) => SURFACE[surface]).join(' + ') || 'Location not confirmed'}</span></>
-                : f.coverageNote ? 'Not confirmed' : 'None found'}</dd></div>
-              {f.chat.url && <div class="chatlink"><dt>Link</dt><dd><a href={f.chat.url} rel="noopener">{host(f.chat.url)}</a></dd></div>}
-              <div><dt>Human hours</dt><dd>{f.chat.available ? <OpenHours hours={f.chat.humanHours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
-              <div><dt>Answered by</dt><dd><Glyph kind={c.door.chat} label={DOOR[c.door.chat]} text small /></dd></div>
-              <div><dt>Transfer to human</dt><dd><Glyph kind={tri(f.chat.humanHandoff).kind} label={tri(f.chat.humanHandoff).label} text small /></dd></div>
-              <div><dt>Source</dt><dd>{f.chat.sources.length ? <SourceKeys refs={f.chat.sources} /> : 'None'}</dd></div>
+                : f.coverageNote ? 'Not confirmed' : 'None found'}{f.chat.url && <a class="chatlink" href={f.chat.url} rel="noopener">{host(f.chat.url)}</a>}</dd></div>
+              <div class="at-hours"><dt>Human hours</dt><dd>{f.chat.available ? <OpenHours hours={f.chat.humanHours as Hours} /> : f.coverageNote ? 'Not confirmed' : 'None'}</dd></div>
+              <div class="at-answer"><dt>Answered by</dt><dd><Glyph kind={c.door.chat} label={DOOR[c.door.chat]} text small /></dd></div>
+              <div class="at-transfer"><dt>Transfer to human</dt><dd><Glyph kind={tri(f.chat.humanHandoff).kind} label={tri(f.chat.humanHandoff).label} text small /></dd></div>
+              <div class="at-source"><dt>Source</dt><dd>{f.chat.sources.length ? <SourceKeys refs={f.chat.sources} /> : 'None'}</dd></div>
             </dl>
           </div>
         </div>
@@ -550,19 +549,44 @@ const peers: Bar[] = cfpb
     font-size: var(--t-small);
   }
 
-  /* two equal cells with the same rows */
+  /* two equal cells with the same rows, level across the two: Hours beside Human hours, Callback beside Transfer to human */
   .duo {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s-4);
+    grid-template-rows: repeat(8, auto);
+    gap: 0 var(--s-4);
+  }
+  .duo__cell,
+  .duo__cell .spec {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    gap: 0;
   }
   .duo__cell {
-    display: grid;
-    align-content: start;
-    gap: var(--s-3);
+    grid-row: 1 / -1;
     padding: var(--s-5);
   }
+  .duo__cell .spec {
+    grid-row: 2 / -1;
+  }
+  .at-name { grid-row: 1; }
+  .at-area { grid-row: 2; }
+  .at-hours { grid-row: 3; }
+  .at-answer { grid-row: 4; }
+  .at-transfer { grid-row: 5; }
+  .at-source { grid-row: 6; }
+  .at-clock { grid-row: 7; }
+  /* a number for one area says so in a row of its own; the name of the chat takes the height of both */
+  .duo:has(.at-area) #chat .at-name { grid-row: 1 / 3; }
+  .chatlink {
+    display: block;
+    width: fit-content;
+    margin-block: -1px -5px;
+    padding-block: 5px;
+  }
   .duo h3 {
+    margin-bottom: var(--s-3);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -652,6 +676,7 @@ const peers: Bar[] = cfpb
     }
     .trio__cell {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       grid-template-rows: subgrid;
       grid-row: span 3;
       gap: 8px;
@@ -666,6 +691,10 @@ const peers: Bar[] = cfpb
     }
     .trio__cell :global(.measure) {
       gap: 8px;
+    }
+    /* a change on two lines does not push its neighbour down */
+    .trio__cell :global(.change) {
+      align-content: start;
     }
     .trio__cell :global(.measure__figure) {
       flex-wrap: wrap;
@@ -683,50 +712,20 @@ const peers: Bar[] = cfpb
 
     /* Phone beside Chat. A label stands above its value, and the same rows line up across the two. */
     .duo {
-      grid-template-rows: repeat(7, auto);
       gap: 0 12px;
     }
-    .duo__cell,
-    .duo__cell .spec {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: subgrid;
-      gap: 0;
-    }
     .duo__cell {
-      grid-row: 1 / -1;
       padding: 12px 14px 4px;
       border-radius: var(--r-row);
-    }
-    .duo__cell .spec {
-      grid-row: 2 / -1;
     }
     .duo .spec > div {
       display: block;
       min-height: 0;
       padding-block: 8px;
     }
-    /* a second row (Serves, Link) is there for some companies only; the last four always are */
-    .duo .spec > :nth-last-child(5) { grid-row: 2; }
-    .duo .spec > :nth-last-child(4) { grid-row: 3; }
-    .duo .spec > :nth-last-child(3) { grid-row: 4; }
-    .duo .spec > :nth-last-child(2) { grid-row: 5; }
-    .duo .spec > :last-child { grid-row: 6; }
-    .duo .spec > :first-child { grid-row: 1; }
-    /* the address follows the name of the chat, so the number beside it gets no empty row */
-    .duo .spec > .chatlink {
-      padding-top: 0;
-      border-top: 0;
-    }
-    .chatlink dt {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
     .duo h3 {
       gap: 8px;
+      margin-bottom: 4px;
       font-size: var(--t-lead);
     }
     .duo h3 :global(svg) {
@@ -859,7 +858,12 @@ const peers: Bar[] = cfpb
   }
   @media (max-width: 360px) {
     .trio__cell :global(.measure__figure .num) {
-      font-size: 1.5rem;
+      font-size: 1.375rem;
+    }
+    .trio__label,
+    .trio__cell :global(.change) {
+      font-size: 0.75rem;
+      letter-spacing: -0.02em;
     }
     .duo__cell {
       padding-inline: 11px;

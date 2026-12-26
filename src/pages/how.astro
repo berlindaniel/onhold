@@ -1,39 +1,53 @@
 ---
-/** How the site works, in three steps drawn like the guides, so a visitor who has read one can read the other. */
+/**
+ * How the site works, shown rather than described: three steps, each beside a screen that acts it out. The path runs
+ * from finding a company straight to reporting; the guide is a stop beside it, for who needs help;
+ * then one report followed from the form to the next customer.
+ */
 import Base from '../layouts/Base.astro';
-import Facts from '../components/Facts.astro';
-import Frames from '../components/Frames.astro';
 import Icon from '../components/Icon.astro';
+import Screen from '../components/Screen.astro';
+import ShowFind from '../components/ShowFind.astro';
+import ShowGuide from '../components/ShowGuide.astro';
+import ShowReport from '../components/ShowReport.astro';
+import ShowTrip from '../components/ShowTrip.astro';
 import { BACKEND } from '../lib/backend.ts';
-import { href } from '../lib/data.ts';
-import type { Frame } from '../lib/guide.ts';
-import type { Fact } from '../lib/plain.ts';
+import { companies, href, type Company } from '../lib/data.ts';
+import { journeys } from '../lib/guide.ts';
 
-const STEPS: Frame[] = [
-  { scene: 'search', text: 'Find your company' },
-  { scene: 'list', text: 'Follow its guide, one step at a time' },
-  { scene: 'rate', text: 'File a report to say how it went' },
+const STEPS = {
+  find: 'Find your company',
+  guide: 'Follow its guide, one step at a time',
+  report: 'File a report to say how it went',
+};
+const TRIP: [string, string, string] = [
+  BACKEND ? 'Software checks it for spam and private details' : 'We read it and check it for private details',
+  'It goes on the company’s page, latest at the top',
+  'Other customers can read it before they call',
 ];
-const REPORT: Frame[] = [
-  { scene: 'check', text: BACKEND ? 'Software checks it for spam and private details' : 'We read it and check it for private details' },
-  { scene: 'megaphone', text: 'It goes on the company’s page, latest at the top' },
-  { scene: 'person', text: 'Other customers can read it before they call' },
-];
-const fact = (scene: Fact['scene'], question: string, text: string): Fact => ({ scene, question, answers: [{ about: null, text }] });
-const NUMBERS: Fact[] = [
-  fact('list', 'Overall Score', 'Outcomes, availability and speed in one number, on a 0-100 scale. Outcomes count the most.'),
-  fact('person', 'Availability Score', 'How easy it is to reach a human, on a 0-100 scale. Uses an objective formula.'),
-  fact('clock', 'Speed', 'Average number of minutes customers waited to reach a person.'),
-  fact('rate', 'Quality', 'Average customer rating, on a 1-5 scale.'),
-  fact('ring', 'Who answers', 'A person, chatbot, etc.'),
-  fact('call', 'Phone status', 'Open or closed, based on published hours.'),
-  fact('open', 'Route to human', 'The most direct way to reach a person.'),
-  fact('info', 'Sample', 'Made-up numbers. They go away once we have enough real reports.'),
-];
+
+/** The first three taps of a guide, when they are taps on named buttons. */
+function taps(c: Company) {
+  for (const guide of journeys(c.facts)) {
+    for (const way of guide.steps.flatMap((step) => step.ways)) {
+      const frames = way.frames.slice(0, 3);
+      if (frames.length === 3 && frames[1].button && frames[2].button) return { title: guide.title, frames };
+    }
+  }
+  return null;
+}
+/** The pictures show a real company with its real facts: Amazon while it has what they need, else the next that does. */
+const listed = companies().sort((a, b) => a.facts.shortName.localeCompare(b.facts.shortName));
+const fits = listed.filter((c) => taps(c) && c.facts.phones.some((p) => p.primary && p.hours.kind !== 'unknown'));
+const shown = fits.find((c) => c.facts.slug === 'amazon') ?? fits[0];
+if (!shown) throw new Error('No company has the facts that the pictures on How to use Onhold are made of.');
+const at = listed.indexOf(shown);
+const others = listed.slice(Math.max(0, at - 2), at);
+const guide = taps(shown)!;
 ---
 <Base
   title="How to use Onhold | Onhold"
-  description={`Look up a company, follow its guide to a person, then report how it went.${BACKEND ? ' No account needed.' : ''}`}
+  description={`Look up a company, follow its guide if you need help, then report how it went.${BACKEND ? ' No account needed.' : ''}`}
   current="how"
 >
   <div class="wrap how">
@@ -41,35 +55,190 @@ const NUMBERS: Fact[] = [
       <h1>How to use Onhold</h1>
     </header>
     <div class="sections">
-      <section aria-label="Three steps">
-        <Frames frames={STEPS} row />
-        <div class="how__go">
-          <a class="btn btn--go btn--big" href={href('/#chart')}><Icon name="search" /> Choose a company</a>
-        </div>
-      </section>
+      <ol class="path" aria-label="Three steps">
+        <li class="step">
+          <span class="step__n" aria-hidden="true">1</span>
+          <div class="step__words">
+            <h2>{STEPS.find}</h2>
+            <a class="btn btn--go btn--big" href={href('/#chart')}><Icon name="search" /> Choose a company</a>
+          </div>
+          <div class="step__screen"><Screen show="find" name={STEPS.find}><ShowFind company={shown} others={others} /></Screen></div>
+        </li>
+        <li class="step step--aside">
+          <span class="branch" aria-hidden="true"></span>
+          <span class="step__n" aria-hidden="true">2</span>
+          <div class="step__words">
+            <h2>{STEPS.guide} <span class="step__optional">Optional</span></h2>
+            <p>Use the guide only if you need help finding the right resource.</p>
+            <a class="btn btn--quiet" href={href('/report/')}>Skip to your report <Icon name="arrow" /></a>
+          </div>
+          <div class="step__screen"><Screen show="guide" name={STEPS.guide}><ShowGuide title={guide.title} frames={guide.frames} /></Screen></div>
+        </li>
+        <li class="step">
+          <span class="step__n" aria-hidden="true">3</span>
+          <div class="step__words">
+            <h2>{STEPS.report}</h2>
+            {BACKEND?.draft && <p>If you don’t want to fill in the form yourself, you can describe what happened out loud. Our AI tooling will populate the form on your behalf, and you can put the finishing touches on it before submitting.</p>}
+            <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
+          </div>
+          <div class="step__screen"><Screen show="report" name={STEPS.report}><ShowReport /></Screen></div>
+        </li>
+      </ol>
 
       <section aria-labelledby="report-title">
         <h2 id="report-title">Why your report matters</h2>
         <p class="how__lead">Any company can say that its customer service is great. But, to date, there is no real-time, crowd-sourced index that holds them to it.</p>
-        <Frames frames={REPORT} row />
-        {BACKEND?.draft && <p class="how__note">If you don’t want to fill in the form yourself, you can describe what happened out loud. Our AI tooling will populate the form on your behalf, and you can put the finishing touches on it before submitting.</p>}
-        <div class="how__go">
-          <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
-        </div>
-      </section>
-
-      <section aria-labelledby="numbers-title">
-        <h2 id="numbers-title">What each score and label means</h2>
-        <Facts facts={NUMBERS} />
-        <p class="how__note"><a href={href('/method/')}>Our Methods</a></p>
+        <ShowTrip stops={TRIP} />
       </section>
     </div>
   </div>
+
+  <script>
+    import '../scripts/shows.ts';
+  </script>
 </Base>
 
 <style>
-  .how__go {
-    margin-top: var(--s-6);
+  .path {
+    --disc: 48px;
+    display: grid;
+    gap: var(--s-7);
+  }
+  .step {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--disc) minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--s-4);
+  }
+  .step__n {
+    display: grid;
+    place-items: center;
+    width: var(--disc);
+    height: var(--disc);
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper-0);
+    font-size: var(--t-h3);
+    font-weight: 800;
+  }
+  .step__words {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: var(--s-5);
+    padding: 5px var(--s-4) 0 0;
+  }
+  .step h2 {
+    text-wrap: balance;
+  }
+  .step__screen {
+    grid-area: 1 / 3;
+  }
+  /* a step arrives when the page gets to it: its number, its words, its button, then its screen (shows.ts says when) */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .step__n,
+    .branch,
+    .step__words > *,
+    .step__screen {
+      animation: step-in 560ms var(--ease-out) calc(80ms + var(--i, 0) * 130ms) backwards;
+    }
+    .step__n {
+      animation-name: step-number;
+    }
+    .branch {
+      animation-name: step-branch;
+    }
+    .step--aside .step__n { --i: 1; }
+    .step__words > * { --i: 2; }
+    .step__words > :nth-child(2) { --i: 3; }
+    .step__words > :nth-child(3) { --i: 4; }
+    .step__screen { --i: 5; }
+    .step:global(.is-waiting) :is(.step__n, .branch, .step__words > *, .step__screen) {
+      animation: none;
+      opacity: 0;
+    }
+  }
+  @keyframes step-in {
+    from { opacity: 0; translate: 32px 0; }
+  }
+  @keyframes step-number {
+    from { opacity: 0; scale: 0.4; }
+  }
+  @keyframes step-branch {
+    from { clip-path: inset(0 100% 0 0); }
+  }
+  .step__words p {
+    max-width: 34ch;
+    font-size: var(--t-lead);
+    line-height: 1.45;
+  }
+  .step__optional {
+    display: block;
+    width: fit-content;
+    margin-top: 12px;
+    padding: 5px 14px;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-pill);
+    font-size: var(--t-small);
+    line-height: 1.3;
+    vertical-align: middle;
+  }
+  /* an optional step stands beside the path, on a branch of its own */
+  .step--aside .step__n {
+    grid-area: 1 / 2;
+    border: 3px solid var(--ink);
+    background: var(--paper-0);
+    color: var(--ink);
+  }
+  .step--aside .step__words {
+    grid-area: 1 / 2;
+    padding: 5px 0 0 calc(var(--disc) + 16px);
+  }
+  .branch {
+    position: absolute;
+    top: calc(var(--disc) / 2 - 2px);
+    left: calc(var(--disc) / 2 + 8px);
+    width: calc(var(--disc) / 2 + var(--s-4) - 14px);
+    border-top: 4px dotted var(--ink);
+  }
+  /* the path from one step to the next, drawn as the page goes by */
+  .step:not(:last-child)::before,
+  .step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--disc) + 10px);
+    bottom: calc(var(--s-7) * -1 + 10px);
+    left: calc(var(--disc) / 2 - 2px);
+    width: 4px;
+    border-radius: 2px;
+    background: var(--paper-3);
+  }
+  .step:not(:last-child)::after {
+    background: var(--ink);
+    transform-origin: 50% 0;
+  }
+  /* it goes past the optional step without a stop */
+  .step:has(+ .step--aside)::before,
+  .step:has(+ .step--aside)::after {
+    bottom: calc(var(--s-7) * -1);
+  }
+  .step.step--aside::before,
+  .step.step--aside::after {
+    top: -2px;
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .step:not(:last-child)::after {
+        animation: path-draw linear both;
+        /* its end keeps to the height at which a step arrives */
+        --reach: view(block 0% 35%);
+        animation-timeline: var(--reach); /* as a variable: the minifier would fold it into `animation`, where it is not valid */
+        animation-range: entry-crossing 0% entry-crossing 100%;
+      }
+    }
+  }
+  @keyframes path-draw {
+    from { transform: scaleY(0); }
   }
   .how__lead {
     max-width: 62ch;
@@ -77,20 +246,67 @@ const NUMBERS: Fact[] = [
     font-size: var(--t-h3);
     line-height: 1.45;
   }
-  .how__note {
-    margin-top: var(--s-5);
-    font-size: var(--t-lead);
+  @media (max-width: 1080px) {
+    .step {
+      grid-template-columns: var(--disc) minmax(0, 1fr);
+      gap: var(--s-4);
+    }
+    .step__screen {
+      grid-area: 2 / 2;
+    }
+    .step__optional {
+      display: inline-block;
+      margin-top: 0;
+    }
   }
   @media (max-width: 640px) {
-    .how__go,
-    .how__note {
-      margin-top: var(--s-4);
+    .path {
+      --disc: 34px;
+      gap: var(--s-6);
+    }
+    .step {
+      gap: 12px 10px;
+    }
+    .step__n {
+      font-size: var(--t-body);
+    }
+    /* the words, the screen, then the button: each as wide as the phone */
+    .step__words {
+      display: contents;
+    }
+    .step h2 {
+      align-self: center;
+    }
+    .step__screen,
+    .step__words > :not(h2) {
+      grid-area: auto / 1 / auto / -1;
+    }
+    .step__words > .btn {
+      order: 1;
+    }
+    .step--aside .step__n,
+    .step--aside h2 {
+      grid-area: auto;
+    }
+    .step__words p {
+      max-width: none;
+      font-size: var(--t-body);
+    }
+    /* whoever can skip a step hears it before the step */
+    .step--aside .step__words > .btn {
+      order: 0;
+    }
+    .branch {
+      display: none;
+    }
+    .step::before,
+    .step::after {
+      display: none;
     }
     .how__lead {
       margin-bottom: var(--s-4);
     }
-    .how__lead,
-    .how__note {
+    .how__lead {
       font-size: var(--t-body);
     }
   }

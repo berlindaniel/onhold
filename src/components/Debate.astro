@@ -13,25 +13,27 @@ import { START } from '../lib/poll.ts';
   {TOPICS.map((topic) => (
     <article class="topic panel" id={`debate-${topic.id}`} data-topic={topic.id} data-survey={topic.survey?.share} aria-labelledby={`topic-${topic.id}`}>
       <h3 class="topic__question" id={`topic-${topic.id}`}>{topic.question}</h3>
-      <div class="topic__answers" role="group" aria-labelledby={`topic-${topic.id}`}>
-        {topic.answers.map((answer, n) => <button class="topic__answer" type="button" aria-pressed="false" data-answer={n}><span>{answer}</span><Icon name="yes" /></button>)}
-      </div>
-      <div class="topic__result" tabindex="-1" data-result>
-        <p class="topic__said" data-said hidden={!topic.survey}><span class="num" data-share>{topic.survey && `${topic.survey.share}%`}</span> {topic.result}</p>
-        <div class="topic__trend" data-trend>
-          <ul class="topic__scale" aria-hidden="true"><li>100</li><li>50</li><li>0</li></ul>
-          <div class="topic__plot" tabindex="0" role="group" aria-label="Trend. Left and right arrow keys select a day." data-plot>
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-line /></svg>
-            <span class="topic__dot" data-dot></span>
-          </div>
-          <p class="topic__dates" aria-hidden="true"><span>{START}</span><span data-to></span></p>
-          <p class="visually-hidden" aria-live="polite" data-say></p>
+      <div class="topic__body">
+        <div class="topic__answers" role="group" aria-labelledby={`topic-${topic.id}`}>
+          {topic.answers.map((answer, n) => <button class="topic__answer" type="button" aria-pressed="false" data-answer={n}><span>{answer}</span><Icon name="yes" /></button>)}
         </div>
-        {topic.news && <p class="topic__news">{topic.news.text} <a href={topic.news.source.url} rel="noopener">{topic.news.source.text}</a></p>}
-        <dl class="topic__basis">
-          {topic.survey && <div><dt>Starting point</dt><dd>{topic.survey.share}%, <a href={topic.survey.source.url} rel="noopener">{topic.survey.source.text}</a></dd></div>}
-          <div data-count><dt>Onhold answers</dt><dd class="num" data-votes>0</dd></div>
-        </dl>
+        <div class="topic__result" tabindex="-1" data-result>
+          <p class="topic__said" data-said hidden={!topic.survey}><span class="num" data-share>{topic.survey && `${topic.survey.share}%`}</span> {topic.result}</p>
+          <div class="topic__trend" data-trend>
+            <ul class="topic__scale" aria-hidden="true"><li>100</li><li>50</li><li>0</li></ul>
+            <div class="topic__plot" tabindex="0" role="group" aria-label="Trend. Left and right arrow keys select a day." data-plot>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path data-line /></svg>
+              <span class="topic__dot" data-dot></span>
+            </div>
+            <p class="topic__dates" aria-hidden="true"><span>{START}</span><span data-to></span></p>
+            <p class="visually-hidden" aria-live="polite" data-say></p>
+          </div>
+          {topic.news && <p class="topic__news">{topic.news.text} <a href={topic.news.source.url} rel="noopener">{topic.news.source.text}</a></p>}
+          <dl class="topic__basis">
+            {topic.survey && <div><dt>Starting point</dt><dd>{topic.survey.share}%, <a href={topic.survey.source.url} rel="noopener">{topic.survey.source.text}</a></dd></div>}
+            <div data-count><dt>Onhold answers</dt><dd class="num" data-votes>0</dd></div>
+          </dl>
+        </div>
       </div>
     </article>
   ))}
@@ -52,9 +54,17 @@ import { START } from '../lib/poll.ts';
   .topic {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    align-content: start;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
     gap: var(--s-3);
     padding: var(--s-4);
+  }
+  /* the answers of a row stand level, however long its questions are */
+  .topic__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: inherit;
   }
   .topic__question {
     font-size: var(--t-h3);

@@ -1,0 +1,108 @@
+---
+/** Follow its guide: the first taps of a real guide, each lit when its turn comes and ticked when it is done. */
+import Icon from './Icon.astro';
+import Scene from './Scene.astro';
+import Tap from './Tap.astro';
+import type { Frame } from '../lib/guide.ts';
+interface Props {
+  title: string;
+  frames: Frame[];
+}
+const { title, frames } = Astro.props;
+---
+<div class="guide">
+  <p class="guide__title">{title}</p>
+  <ol class="guide__steps">
+    {frames.map((frame) => (
+      <li class="tapstep" data-tapstep>
+        <span class="tapstep__scene" data-target>{frame.button ? <Tap label={frame.button} /> : <Scene name={frame.scene} />}</span>
+        <p class="tapstep__text"><span class="tapstep__done"><span data-tick><Icon name="yes" /></span></span> <span>{frame.text}</span></p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: space-between;
+    gap: var(--s-3);
+  }
+  .guide__title {
+    font-size: var(--t-h3);
+    font-weight: 800;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .guide__steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--s-4);
+  }
+  .tapstep {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 12px;
+  }
+  .tapstep__scene {
+    max-width: 168px;
+  }
+  .tapstep__text {
+    display: flex;
+    gap: 9px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+  .tapstep__text > :last-child {
+    min-width: 0;
+  }
+  .tapstep__done {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .tapstep__done :global(svg) {
+    display: block;
+    width: 16px;
+    height: 16px;
+    stroke-width: 3;
+  }
+  @media (max-width: 640px) {
+    .guide__title {
+      font-size: var(--t-lead);
+    }
+    .guide__steps {
+      gap: 10px;
+    }
+    .tapstep {
+      gap: 8px;
+    }
+    .tapstep__text {
+      display: grid;
+      gap: 6px;
+      font-size: var(--t-small);
+      line-height: 1.3;
+    }
+  }
+  /* too narrow for three words side by side: each picture beside its line */
+  @media (max-width: 360px) {
+    .guide__steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .tapstep {
+      grid-template-columns: 84px minmax(0, 1fr);
+      align-items: center;
+      gap: 14px;
+    }
+    .tapstep__text {
+      display: flex;
+    }
+  }
+</style>

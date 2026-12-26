@@ -1,0 +1,114 @@
+---
+/**
+ * A drawn screen of the site for How to use Onhold. What is on it acts itself out once when it comes into view
+ * (src/scripts/shows.ts), and again when asked. The words beside a screen say the same, so its content is hidden from
+ * screen readers and cannot be reached. Without the script, and with reduced motion, it shows how the step ends.
+ */
+import Icon from './Icon.astro';
+interface Props {
+  /** which part shows.ts plays here */
+  show: string;
+  /** what the replay button calls it */
+  name: string;
+}
+const { show, name } = Astro.props;
+---
+<div class="screen" data-show={show}>
+  <div class="screen__bar">
+    <svg class="screen__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="12" fill="var(--person)" /><rect x="9.5" y="8" width="4.5" height="16" rx="2.25" fill="var(--person-ink)" /><rect x="18" y="8" width="4.5" height="16" rx="2.25" fill="var(--person-ink)" /></svg>
+    <button class="screen__again" type="button" aria-label={`Play again: ${name}`} hidden data-again><Icon name="again" /></button>
+  </div>
+  <div class="screen__in" aria-hidden="true" inert>
+    <slot />
+    <span class="hand" data-hand><i data-press></i><svg class="scene" viewBox="0 0 24 28"><path d="M3 2l5 23 5.500-7 8.500-1.500Z" /></svg></span>
+  </div>
+</div>
+
+<style>
+  .screen {
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    border-radius: var(--r-row);
+    background: var(--paper-0);
+  }
+  .screen__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding-inline: 16px 4px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .screen__mark {
+    width: 24px;
+    height: 24px;
+  }
+  .screen__again {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out);
+  }
+  .screen__again[hidden] {
+    display: none;
+  }
+  .screen__again:hover {
+    background: var(--paper-2);
+  }
+  .screen__again:focus-visible {
+    outline-offset: -4px;
+  }
+  .screen__again :global(svg) {
+    width: 22px;
+    height: 22px;
+  }
+  .screen__in {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 316px;
+    padding: var(--s-5);
+  }
+  /* the pointer is only there while it moves */
+  .hand {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 30px;
+    opacity: 0;
+  }
+  .hand svg {
+    position: relative;
+    display: block;
+    stroke-width: 2.4;
+  }
+  .hand i {
+    position: absolute;
+    top: -21px;
+    left: -19px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--person);
+    opacity: 0;
+  }
+  @media (max-width: 640px) {
+    .screen__bar {
+      height: 46px;
+      padding-left: 12px;
+    }
+    .screen__in {
+      height: auto;
+      padding: 14px 14px 20px;
+    }
+    .hand {
+      width: 24px;
+    }
+  }
+</style>
