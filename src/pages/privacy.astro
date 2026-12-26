@@ -117,12 +117,26 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
   }
   /* Whole sentences need the full width on a phone. */
   @media (max-width: 560px) {
-    .sections .panel {
-      padding: var(--s-4) var(--s-5);
+    .sections {
+      gap: var(--s-6);
     }
+    .sections h2 {
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+    .sections .panel {
+      padding: 4px 14px;
+    }
+    /* a short answer stays on the line of its label */
     .sections .spec > div {
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--s-1);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 10px;
+      min-height: 0;
+    }
+    .sections dd {
+      line-height: 1.45;
     }
   }
 </style>

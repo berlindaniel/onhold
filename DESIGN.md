@@ -286,25 +286,28 @@ These rules hold for labels only. Sentences, wherever they stand, follow `docs/V
 
 M PLUS Rounded 1c (self-hosted, 500, 700, 800) for words and figures, tabular numerals. Data figures use `.num`.
 
-- **Index headline** (800, 7.6vw from 4rem to 5.75rem; 12.5vw on phones): two lines at every width, between the two bars.
-- **Guides:** step heading H1 size (H2 on phones), captions and choices H3 size, answers Lead. Nothing a visitor must read is smaller than Lead.
-- **Display** (800, 3.5rem; 2.25rem on phones): the page heading everywhere else.
-- **H2** (800, 2rem): section headings. **H3** (1.375rem): panel headings.
+- **Index headline** (800, 7.6vw from 4rem to 5.75rem; 10.8vw on phones): two lines at every width, between the two bars.
+- **Guides:** step heading H1 size (H2 on phones), captions and choices H3 size, answers Lead. Nothing a visitor must read is smaller than Lead. On phones captions, checklists and words to say are Lead, and tags and answers Body.
+- **Display** (800, 3.5rem; 2rem on phones): the page heading everywhere else.
+- **H2** (800, 2rem; 1.5rem on phones): section headings. **H3** (1.375rem; 1.25rem on phones): panel headings.
 - **Lead** (1.125rem): fold titles, chart titles. Company names in the index are H3 size at 800.
 - **Body** (1rem, 700): values in a label and value list.
 - **Small** (0.9375rem): table cells, labels, bars. **Micro** (0.875rem): column heads and sub-lines.
-- **Measure figure** (800, 6rem on a company page; 2.25rem there on phones; 2rem in the index).
+- **Measure figure** (800, 6rem on a company page; 1.75rem there on phones; 2rem in the index; 1.25rem there on phones).
 
 ## Layout
 
-- One centred wrap, 1320px, 44px sides (20px on phones).
-- Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (60px on phones).
-- **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company, then six columns: Availability Score, Who answers, Speed, Quality, Phone status, Route to human. Rows are at least 128px tall. At 1080px and under each row is a card: company, three equal measures, two equal facts. A select takes over sorting.
+- One centred wrap, 1320px, 44px sides (16px on phones).
+- Spacing scale 4, 10, 16, 24, 32, 44, 72, 128px, stepping down at 760px and under. Sections sit 72px apart (44px on phones).
+- **Index:** centred headline between the two bars of the pause mark, intro and industry tabs, then a fixed table. The tabs and column headings dock at the top while the list scrolls, with a Top button whose pause mark fills with progress. Company, then six columns: Availability Score, Who answers, Speed, Quality, Phone status, Route to human. Rows are at least 128px tall.
+- **Index at 1080px and under:** the same table in three columns, no cards. A row is the company, then two lines of three: Availability, Speed, Quality over Who answers, Phone status, Route to human. The headings stand in the same places and dock under the tabs, so each label is on screen once and still sorts. At 820px and under the company stands above its two lines, and the search tucks under the tabs. The list opens with 10 rows and "Show all companies" (`SHORT` in `index.astro`). A search or an industry shows every match, Back returns to the open list, and without JavaScript every row shows. The headings stay put on a screen under 500px tall.
 - **Company page, in order:** name with quick actions (File a report, number, Chat, Guides), measures (three equal cells), Who you'll get (one path each for phone and chat), Trends, Contact (Phone and Chat, two equal panels with the same five rows), Guides (choices, then one step at a time), Customer reports (three equal charts), Reference (folds).
 - **Top bar:** three tabs, How to use Onhold, File a report, Help center (owner's request, 2026-12-24). The index has none selected; the wordmark leads there. Our Methods, Privacy, corrections and requests are in the footer and the Help center.
 - **How to use Onhold:** three numbered pictures, why a report matters, what the numbers mean. **Help center:** four big choices, then questions in folds.
 - **Our Methods:** a rail of five steps, one on screen at a time: Collect, Score, Route, Reports, Correct. Each opens with a short explainer, then one list, table or worked example. The rest is folded under it. **Report form:** six steps in one outlined list, one open at a time, plus a 420px list of what follows (owner's request, 2026-12-23).
-- Three and two column groups stack at 820px. Tables marked `data--stack` turn into label and value lists at 820px.
+- **Phones keep things side by side** (owner's request, 2026-12-25): pages are dense and short, a label is said once, and graphs never stand one to a row. The three measures stay three across, Phone and Chat stay two across in Who answers first and in Contact, and trend graphs, report charts and guide choices pair up. What the page has already said at the top (the change of the three measures, the File a report button, source keys in the paths) is not repeated lower down.
+- At 820px tables marked `data--stack` become one block per row: its name, then its values two to a line, each under its label.
+- A field is at least 16px on phones, or iOS zooms the page when it is tapped.
 - Every grid column that holds data is `minmax(0, 1fr)`, so long values wrap and never widen the page. Checked down to 320px.
 - Buttons and fields are 52px tall, small buttons 42px.
 
@@ -328,7 +331,7 @@ Motion shows that two things are the same thing. Figures may move and grow but n
 
 ## Shapes
 
-- Pill (999px) for buttons, tabs, fields, tags, keys and bars. Well (20px) for text areas. Row (24px) for folds and phone cards. Panel (32px) for panels.
+- Pill (999px) for buttons, tabs, fields, tags, keys and bars. Well (20px) for text areas. Row (24px; 18px on phones) for folds. Panel (32px; 22px on phones) for panels.
 - **Solid:** a source confirms it. **Hatched bar:** a check no source could settle. **Hatched star, chip or slider:** our guess, waiting for a tap. **Dashed disc:** not confirmed. **Dashed frame** (1.5px Edge): synthetic data.
 - Icons are one authored set on a 24px grid. Focus is a 2px ink outline.
 
@@ -355,15 +358,15 @@ Every dropdown is one construct (owner's request, 2026-12-23): company search, p
 - The index has its search field in the Company heading, which filters the table with every letter (owner's request, 2026-12-23). As cards, that heading stays above the list.
 
 ### Quick menus (`Quick.astro`)
-Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row. At 760px and under File a report and the number each have a row of their own.
+Number, Chat and Guides at the top of a company page each open a menu (owner's request, 2026-12-23). One is open at a time. Escape, a choice or a click outside closes it. The number itself still calls in one tap; its menu has a joined button. At 1180px and under the buttons share a row and every menu is as wide as that row. On phones they stand two by two: File a report and the number, then Chat and Guides. When the number does not fit beside it, each takes a row.
 File a report is first, yellow, and the one button without a menu (owner's request, 2026-12-24). It opens the report form with the company selected.
 Rows are name, detail and one status: line status, first response or method. Chat has two halves: the company's documented chat and message options, and a prompt for an AI agent. The prompt is built from cited facts, shown in full and editable, then opened in ChatGPT, Claude, Grok or Perplexity. Gemini takes no prompt from a link, so the prompt is copied and the button says Paste.
 
 ### Guides (`Guides.astro`)
 For someone who has never done this before (owner's request, 2026-12-24). Every guide of every company has the same parts in the same places:
-1. **Choice** (`Picks.astro`): "What do you need help with?" and one big row per guide, with its drawing. The address holds the open guide, so the browser's Back button returns here.
+1. **Choice** (`Picks.astro`): "What do you need help with?" and one big row per guide, with its drawing (on phones a tile, two to a row, drawing over name). The address holds the open guide, so the browser's Back button returns here.
 2. **Step:** a heading, then numbered pictures with one thing to do in each (`Frames.astro`), one yellow button that does it, and the documented facts as questions with answers (`Facts.astro`). When there is more than one way to do it, "Choose one way" shows them one at a time, the best first.
-   - **A tap** (`Tap.astro`) is a screen with the real name of the button on it, in yellow, and the same words beside it. Up to three pictures stand in a row, four when there are more, one under the other on a phone. With more than three, the yellow button stands in the first picture.
+   - **A tap** (`Tap.astro`) is a screen with the real name of the button on it, in yellow, and the same words beside it. Up to three pictures stand in a row, four when there are more, one under the other on a phone. Outside the guides, three short pictures stay side by side on a phone (`row`). With more than three, the yellow button stands in the first picture.
    - **A gap** is a dashed question mark: "We don’t have the next step yet". Nothing comes after it but the way to a person. Never "Follow the steps".
 3. **Way on:** Next, or a question: "Did you reach a person?", "Did it work?". No leads to the next step. Yes ends the guide and asks for a report. So does the last No.
 Requests run Get your things, Know the rules, the request itself, Wait for the answer, Get more help. A step without documented facts is left out, except the first, the request and the last. Talk to a person has one step per route, most direct first.
@@ -393,19 +396,19 @@ The person and the bot stand side by side with the same five words, so the two c
 - **Our Methods:** every part keeps its address (`/method/#availability`), which opens its step. Steps out of sight are still found by the browser's search in the page. Availability Score shows one company's points per check.
 
 ### Industry trends (`IndustryTrends.astro`)
-On `/ai-vs-human/` (owner's request, 2026-12-24): the share handled by AI and menus against people, with average quality laid over it on the same days. Ink rises from the bottom, yellow fills the rest, and quality is a white line with an ink edge. Both scales start at 0 and end at their most, 100% and 5, so neither is stretched to make a point. Three figures on top are the key: the average of the range, or the day under the pointer. One control picks the industry, the other the range (6m to start). Every company counts the same. Sample and real figures never mix: the dashed frame and the Sample tag stay until 3 companies of an industry have real figures.
+On `/ai-vs-human/` (owner's request, 2026-12-24): the share handled by AI and menus against people, with average quality laid over it on the same days. Ink rises from the bottom, yellow fills the rest, and quality is a white line with an ink edge. Both scales start at 0 and end at their most, 100% and 5, so neither is stretched to make a point. Three figures on top are the key, side by side at every width: the average of the range, or the day under the pointer. One control picks the industry, the other the range (6m to start). Every company counts the same. Sample and real figures never mix: the dashed frame and the Sample tag stay until 3 companies of an industry have real figures.
 
 ### Answer map (`AnswerMap.astro`)
-Who answers first at every company (owner's request, 2026-12-24). One territory per industry, one tile per company, coloured by the answer: Person yellow, Menu grey, AI ink, Not confirmed dashed, None found hatched. A small mark on each tile says the same without colour. Chat and Phone turn the tiles over. The key picks out one answer and dims the rest. A tile opens a card with both answers, the shortcut, the number and links to the guide, the sources and the report form. One Tab stop per territory, arrow keys inside it. Without scripts the map shows chat and each tile leads to the company's page.
+Who answers first at every company (owner's request, 2026-12-24). One territory per industry, one tile per company (six to a row on phones), coloured by the answer: Person yellow, Menu grey, AI ink, Not confirmed dashed, None found hatched. A small mark on each tile says the same without colour. Chat and Phone turn the tiles over. The key picks out one answer and dims the rest. A tile opens a card with both answers, the shortcut, the number and links to the guide, the sources and the report form. One Tab stop per territory, arrow keys inside it. Without scripts the map shows chat and each tile leads to the company's page.
 
 ### Paths (`WhoAnswers.astro`)
-What happens after you call or open the chat, left to right: you, who answers, the handover, a person. A solid line is confirmed, a dotted one is not. A "?" stop links to the report form.
+What happens after you call or open the chat, left to right: you, who answers, the handover, a person. A solid line is confirmed, a dotted one is not. A "?" stop links to the report form. At 700px and under the two paths run down the page side by side.
 
 ### Trend graphs (`Trend.astro`)
 One small graph per measure: Availability Score, Speed, Quality, Human vs automated, Resolved. All are drawn the same way: a 3px line, three grid lines with their values, the average of the range above, the first and last date below. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
 Human vs automated names both ends of its axis: More human up, More automated down.
 One range control sets every graph: 1d, 1w, 1mo (default), 6m, 1yr. Values are daily, so 1d is the day before and the latest. Pointer, touch and arrow keys choose a day on all graphs at once, and each prints its value and that date in place of the average. A graph without data on that day keeps its average. A range without data prints the last recorded value and its date. Days without data have no value: a dotted line of the same weight and colours joins the days on either side (owner's request, 2026-12-23), and the section says "Dotted line = no data". Nothing is drawn after the last recorded day. A graph with fewer than two days in range says so, such as "Record start 2026-12-23".
-Three equal columns filled from the left (owner's request, 2026-12-23), two at 960px, one at 640px. Every graph sits on white: a solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to the Daily values table and the spec close the section.
+Three equal columns filled from the left (owner's request, 2026-12-23), two at 960px and under, phones included. There Human vs automated takes the last row alone, because it names both ends of its axis. On phones the plot is 92px tall and the dates are printed once under all graphs. Every graph sits on white: a solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to the Daily values table and the spec close the section.
 
 ### Spec list (`.spec`)
 A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Source row holds the keys and comes last.
@@ -414,7 +417,7 @@ A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Sou
 Fixed equal columns, micro heads in Ink 3, one Line rule between rows. Sortable heads carry an arrow. The report log stays compact on phones: two lines of three values.
 
 ### Fold (`Fold.astro`)
-Rows of one outlined list, parted by hairlines. Each is a native `details`: title, one meta value (method, count or score), chevron. At least 72px tall when closed. A link to anything inside a closed fold opens it (`src/scripts/reveal.ts`).
+Rows of one outlined list, parted by hairlines. Each is a native `details`: title, one meta value (method, count or score), chevron. At least 72px tall when closed (52px on phones). A link to anything inside a closed fold opens it (`src/scripts/reveal.ts`).
 
 ### Role discs (`Glyph.astro`)
 Human (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashed). Yes, Partial and No for facts. Always beside a text label.
@@ -423,7 +426,7 @@ Human (yellow), Menu (white with a black ring), AI (black), Not confirmed (dashe
 Six tiers in a fixed order: Direct answer, Callback, Phone shortcut, Chat transfer, Staffed channel, Main line. The index shows the first tier a company documents. The Talk to a person guide steps through all of them, one route per step, with hours and one action. A documented shortcut is the second picture of its step ("Press 0").
 
 ### Company logos (`Logo.astro`)
-Files in `src/assets/logos/`, named by company slug, with origins in `SOURCES.md` there. No tile, tint or border. Centred in a 64 by 42px box in the index; 76px tall on a company page (52px on phones).
+Files in `src/assets/logos/`, named by company slug, with origins in `SOURCES.md` there. No tile, tint or border. Centred in a 64 by 42px box in the index; 76px tall on a company page (40px on phones). In the index on phones the box is 44 by 26px.
 
 ### Line status (`LineStatus.astro`)
 Open, Closed or Hours unknown, with the next change under it. Worked out in the browser from published hours.

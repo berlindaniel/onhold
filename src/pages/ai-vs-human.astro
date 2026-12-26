@@ -62,7 +62,7 @@ const BEYOND: Resource[] = [
 
       <section aria-labelledby="account-title">
         <h2 id="account-title">Hold companies accountable</h2>
-        <Frames frames={LOOP} />
+        <Frames frames={LOOP} row />
         {([['On Onhold', HERE], ['Beyond Onhold', BEYOND]] as const).map(([title, rows]) => (
           <div class="part">
             <h3>{title}</h3>
@@ -131,8 +131,42 @@ const BEYOND: Resource[] = [
     }
   }
   @media (max-width: 700px) {
+    .part {
+      margin-top: var(--s-5);
+    }
+    .part h3 {
+      margin-bottom: 8px;
+      font-size: var(--t-lead);
+    }
+    /* one outlined list in place of a box for each */
     .resources {
       grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      overflow: hidden;
+      border: 1.5px solid var(--edge);
+      border-radius: var(--r-row);
+    }
+    .resources li + li {
+      border-top: 1px solid var(--line);
+    }
+    .resources :global(.menu-row) {
+      gap: 10px;
+      min-height: 54px;
+      padding: 7px 14px;
+      border: 0;
+      border-radius: 0;
+      font-size: var(--t-small);
+      line-height: 1.3;
+    }
+    .resources :global(.menu-row:focus-visible) {
+      outline-offset: -3px;
+    }
+    .resources :global(.menu-row__detail),
+    .reply {
+      font-size: var(--t-micro);
+    }
+    .reply small {
+      font-size: 0.8125rem;
     }
   }
 </style>

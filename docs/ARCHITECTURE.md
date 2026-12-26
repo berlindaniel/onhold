@@ -208,8 +208,8 @@ module, or edits a Worker's configuration, without a change to the text above. I
 
 | Worker | What it is |
 | --- | --- |
-| `workers/consumer` | Takes reports off the queue in batches and stores them, and deletes reports by their delete code. (reads `onhold-reports`, database) |
-| `workers/intake` | The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, and the help with filling it in, POST /v1/drafts. (`api.onhold.fyi`, writes `onhold-reports`) |
+| `workers/consumer` | Takes reports off the queue in batches and stores them, deletes reports by their delete code, counts votes in the AI debate, and keeps the companies people ask for. (reads `onhold-reports`, database) |
+| `workers/intake` | The only way a report gets in, POST /v1/reports, the way its sender takes it out, POST /v1/deletions, the help with filling it in, POST /v1/drafts, the way an answer to the AI debate gets in, POST /v1/votes, and the way to ask for a company, POST /v1/requests. (`api.onhold.fyi`, writes `onhold-reports`) |
 | `workers/jobs` | Every minute: score new reports, rebuild the figures that changed, write the files the site reads, and move reports older than 90 days to the archive. (`live.onhold.fyi`, cron `* * * * *`, cron `23 3 * * *`, R2 `onhold-public`, R2 `onhold-archive`, database) |
 
 ### Shared code
@@ -221,7 +221,9 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `shared/draft.ts` | A told story turned into report answers: what the form sends, what the model may answer, and the check between them. |
 | `shared/message.ts` | The queue messages, and the sealing of its private part. |
 | `shared/report.ts` | What the report form sends. |
+| `shared/request.ts` | A company someone wants on Onhold. |
 | `shared/spoken.ts` | Reads the numbers in spoken words, to check a proposed answer against the quote it rests on: "an hour and a half" can be 90 minutes and cannot be 900. |
+| `shared/vote.ts` | One answer in the AI debate, as the site sends it. |
 
 ### Database migrations
 
@@ -238,6 +240,8 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `supabase/migrations/20261224140000_no_delete_code.sql` | No delete code. |
 | `supabase/migrations/20261224150000_more_industries.sql` | Insurance, utilities and travel. |
 | `supabase/migrations/20261225100000_delete_code.sql` | The delete code again, without the openings of the first one. |
+| `supabase/migrations/20261226100000_debate_votes.sql` | Answers in the AI debate. |
+| `supabase/migrations/20261226110000_company_requests.sql` | Companies people ask for. |
 
 ### Pipeline scripts
 
@@ -248,6 +252,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `pipeline/check-issue.ts` | Look for signs of fake reporting in a report sent as a GitHub issue. |
 | `pipeline/check-steps.ts` | Reads the pages behind the tap-by-tap guides again and lists every button name that is no longer on its page. |
 | `pipeline/collect.ts` | Collector: fetch each company's seed pages and record what is on them. |
+| `pipeline/company-requests.ts` | The companies people asked for on /request/, the most wanted first. |
 | `pipeline/db-env.ts` | Settings for the local backend. |
 | `pipeline/docs.ts` | Keeps docs/ARCHITECTURE.md in step with the code. |
 | `pipeline/export.ts` | Builds one release of the data products: JSONL and Parquet files, a manifest and a data card. |

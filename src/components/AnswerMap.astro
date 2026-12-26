@@ -570,20 +570,75 @@ export type MapData = typeof data;
     }
   }
   @media (max-width: 640px) {
+    .map {
+      gap: 10px;
+    }
+    .map__head {
+      gap: 8px;
+    }
+    .map__key {
+      gap: 0 2px;
+      margin-left: -4px;
+    }
+    .key {
+      gap: 6px;
+      padding: 0 10px 0 4px;
+      font-size: var(--t-micro);
+    }
+    .key__swatch,
+    .key__swatch :global(.glyph) {
+      width: 24px;
+      height: 24px;
+    }
+    .key__swatch {
+      border-radius: 7px;
+    }
+    .map__lands {
+      gap: 8px;
+    }
     .land {
       flex-basis: 100%;
-      padding: 12px 12px 14px;
+      padding: 8px 10px 10px;
+      border-radius: 14px;
+    }
+    .land__name {
+      margin-bottom: 6px;
+      font-size: var(--t-small);
     }
     .land__tiles {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .spot,
+    .spot__link {
+      border-radius: 12px;
+    }
+    .spot__link {
+      gap: 2px;
+      padding: 4px 4px 3px;
     }
     .spot__plate {
-      height: 42px;
-      padding: 0 3px;
+      height: 34px;
+      padding: 0 2px;
+      border-radius: 9px;
+    }
+    .spot__plate :global(.logo) {
+      --tall: 24px;
+    }
+    .spot__answer,
+    .spot__answer :global(.glyph) {
+      height: 17px;
+    }
+    .spot__answer :global(.glyph svg) {
+      width: 15px;
+      height: 15px;
     }
     .spot__word {
       font-size: 0.625rem;
+      letter-spacing: -0.05em;
+    }
+    .spot__plate:has(.spot__word) {
+      padding: 0;
     }
     .card {
       inset: auto 0 0;

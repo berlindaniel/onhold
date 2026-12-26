@@ -170,6 +170,14 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
     padding-left: 46px;
     font-size: var(--t-small);
   }
+  @media (max-width: 860px) {
+    .jump__input {
+      min-height: 44px;
+      padding-left: 42px;
+      /* iOS zooms the page into smaller fields */
+      font-size: 1rem;
+    }
+  }
   .jump__input::-webkit-search-cancel-button {
     appearance: none;
     width: 20px;

@@ -143,8 +143,23 @@ const { endpoint } = Astro.props;
   }
   @media (max-width: 640px) {
     .story {
-      padding: var(--s-4) var(--s-3);
+      padding: 14px;
       border-radius: var(--r-row);
+    }
+    .story__part {
+      gap: 10px;
+    }
+    .story__hint {
+      margin-top: 2px;
+      font-size: var(--t-small);
+      line-height: 1.45;
+    }
+    .story__text {
+      min-height: 92px;
+      font-size: var(--t-body);
+    }
+    .story__or {
+      padding-block: 0;
     }
     .story__actions .btn {
       flex: 1 1 100%;

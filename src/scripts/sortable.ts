@@ -9,8 +9,6 @@
  * data-sort is "num" or "text"; data-dir is the direction of the first click (default asc).
  * Each cell gives its sort value in data-v, read at click time so live values sort correctly.
  * Cells with an empty data-v sink to the bottom in both directions.
- * A <select data-sort-for="table-id"> with "column:dir" options drives the same sort
- * where the headings are hidden (the card layout on small screens).
  */
 type Dir = 'asc' | 'desc';
 
@@ -34,12 +32,6 @@ function sortTable(table: HTMLTableElement, column: number, dir: Dir) {
     if (!cell.dataset.sort) continue;
     cell.setAttribute('aria-sort', cell === th ? (dir === 'asc' ? 'ascending' : 'descending') : 'none');
   }
-  table.dataset.sortedBy = `${column}:${dir}`;
-  const select = table.id ? document.querySelector<HTMLSelectElement>(`select[data-sort-for="${table.id}"]`) : null;
-  if (select && [...select.options].some((o) => o.value === `${column}:${dir}`)) {
-    select.value = `${column}:${dir}`;
-    select.dispatchEvent(new Event('onhold:sync'));
-  }
   table.dispatchEvent(new CustomEvent('onhold:sorted', { bubbles: true }));
 }
 
@@ -54,13 +46,5 @@ for (const table of document.querySelectorAll<HTMLTableElement>('table[data-sort
       const dir: Dir = sorted === 'none' ? first : sorted === 'ascending' ? 'desc' : 'asc';
       sortTable(table, column, dir);
     });
-  });
-}
-
-for (const select of document.querySelectorAll<HTMLSelectElement>('select[data-sort-for]')) {
-  select.addEventListener('change', () => {
-    const table = document.getElementById(select.dataset.sortFor!) as HTMLTableElement | null;
-    const [column, dir] = select.value.split(':');
-    if (table) sortTable(table, Number(column), dir as Dir);
   });
 }
