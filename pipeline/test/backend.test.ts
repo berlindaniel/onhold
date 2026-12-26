@@ -458,6 +458,37 @@ test('a company request is one row a company, counted once each, and a maintaine
   }
 });
 
+test('filing time is added to the total of the day, once a report, and not kept with it', async () => {
+  await clean();
+  const total = async () => (await sql<{ reports: number; seconds: number }[]>`select coalesce(sum(reports), 0)::integer as reports, coalesce(sum(seconds), 0)::integer as seconds from intake.filing_days`)[0];
+  const before = await total();
+  const timed = [item({}, { seconds: 100 }), item({}, { seconds: 200 })];
+  try {
+    await ingest([...timed, item(), item({}, { seconds: 5 }), item({}, { seconds: 'x' }), item({ rating_overall: 9 }, { seconds: 300 })]);
+    await ingest(timed);
+    const after = await total();
+    assert.deepEqual([after.reports - before.reports, after.seconds - before.seconds], [2, 300], 'only plausible times of stored reports, and once');
+    assert.ok(!('seconds' in (await rowOf(timed[0].id))));
+    const [{ figures }] = await sql<{ figures: { reports: number; seconds: number } }[]>`select public.filing_time() as figures`;
+    assert.deepEqual(figures, after);
+    await assert.rejects(rpc('filing_time', {}), 'only the Worker reads it');
+    // the way from the form: intake Worker, queue, consumer
+    const id = randomUUID();
+    const response = await fetch(`${INTAKE}/v1/reports`, {
+      method: 'POST',
+      headers: { origin: SITE, 'content-type': 'application/json', 'cf-connecting-ip': address() },
+      body: JSON.stringify({ id, report: report(), token: 'test', website: '', seconds: 150, delete_code: secret(), consent: { version: 1, publish: true, model: false, commercial: false } }),
+    });
+    assert.equal(response.status, 202);
+    await until(() => rowOf(id), 'timed report stored');
+    assert.equal((await total()).seconds - after.seconds, 150);
+  } finally {
+    await clean();
+    await sql`delete from intake.filing_days`;
+    if (before.reports) await sql`insert into intake.filing_days (day, reports, seconds) values (current_date, ${before.reports}, ${before.seconds})`;
+  }
+});
+
 test('reports older than 90 days move to the archive, figures stay, and the delete code ends', async () => {
   const cron = () => fetch(`${JOBS}/__scheduled?cron=*+*+*+*+*`).catch(() => { throw new Error(`No jobs Worker at ${JOBS}. Run pnpm workers:jobs`); });
   await clean();

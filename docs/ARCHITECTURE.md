@@ -88,6 +88,14 @@ minute per network), bot test, queue, `ingest_votes()`. The browser chooses the 
   the gap, the newest of them first. Each day on the line is worked out as of that day, so the past doesn't change. The stored daily
   totals are raw, so none of these numbers needs a change to the data.
 
+### Time to file a report
+
+The form adds up the time between taps and keys, a pause counting as a minute at most, and sends the seconds with the report.
+`ingest_batch()` adds them to `intake.filing_days` (reports and seconds per day) when the report is stored, and leaves out times
+under 20 seconds or over an hour. The time of a single report is not kept. The jobs Worker publishes `filing_time()` as
+`v1/filing.json`: the last 90 days, or all time while those hold fewer than 10 reports. The home page shows an estimate until
+there are 10 (`src/lib/filing.ts`).
+
 ### Requests for a company
 
 `/request/` sends a name and maybe a website to `POST /v1/requests` (`shared/request.ts`), with the same checks as a report.
@@ -177,7 +185,7 @@ Buyers get data only. A purchase never changes a score, a weight or a moderation
 
 Retention: reports 90 days in the database, then the archive; network hashes 90 days, raw comments 90 days (longer while held for review), network salts about three days,
 refused rows and single votes 30 days. Daily totals of reports (`intake.day_stats`), daily snapshots (`company_snapshots`) and daily
-totals of votes stay for good, so graphs keep their history when the rows behind them go.
+totals of votes and of filing time stay for good, so graphs keep their history when the rows behind them go.
 
 ## Access
 
@@ -264,6 +272,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `supabase/migrations/20261225100000_delete_code.sql` | The delete code again, without the openings of the first one. |
 | `supabase/migrations/20261226100000_debate_votes.sql` | Answers in the AI debate. |
 | `supabase/migrations/20261226110000_company_requests.sql` | Companies people ask for. |
+| `supabase/migrations/20261226120000_filing_time.sql` | How long people take to fill in a report, for the average on the home page. |
 
 ### Pipeline scripts
 

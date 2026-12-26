@@ -160,7 +160,7 @@ export default {
       if ((body as { website?: unknown } | null)?.website) return received();
       const parsed = Submission.safeParse(body);
       if (!parsed.success) return answer(400, 'Report not accepted');
-      const { id, report, token, delete_code, consent } = parsed.data;
+      const { id, report, token, delete_code, seconds, consent } = parsed.data;
       // The database refuses these too, but by then the visitor has been thanked.
       const age = Date.parse(now.slice(0, 10)) - Date.parse(report.contacted_on);
       if (age < -DAY || age > 365 * DAY) return answer(400, 'Report not accepted');
@@ -183,6 +183,7 @@ export default {
         },
         sealed: await seal(from, env.QUEUE_KEY, id),
         delete_hash: delete_code ? await sha256(delete_code) : null,
+        seconds,
         consent: { version: consent.version, model: consent.model, commercial: consent.commercial },
       });
       return received();

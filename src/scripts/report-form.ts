@@ -50,6 +50,15 @@ if (wanted && saved.answers.company && saved.answers.company !== wanted) saved =
 let sent = false;
 let told = '';
 
+/** Adds the time since the last tap or key. A pause counts as a minute at most, so a form left open doesn't grow. */
+let last = Date.now();
+function spend() {
+  const now = Date.now();
+  saved.spent = (saved.spent ?? 0) + Math.min(now - last, 60_000);
+  last = now;
+}
+for (const type of ['pointerdown', 'keydown']) form.addEventListener(type, spend, { passive: true });
+
 const box = page.querySelector<HTMLElement>('[data-story]');
 const story = box && bot && storyBox(box, bot, {
   drafted(draft: Draft, from: string) {
@@ -116,6 +125,7 @@ form.addEventListener('submit', async (event) => {
   if (busy) return;
   if (checked.draft ? checked.left().length : !steps.checkAll()) return;
   if (!bot) return void window.open(issue(), '_blank', 'noopener');
+  spend();
   sending(true);
   const result = await send(form, answers, bot, saved);
   sending(false);

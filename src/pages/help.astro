@@ -5,6 +5,7 @@ import Fold from '../components/Fold.astro';
 import Picks from '../components/Picks.astro';
 import { BACKEND } from '../lib/backend.ts';
 import { HOURLY } from '../lib/clock.ts';
+import { MIN_TIMED, SECONDS_EACH, SECONDS_SOURCE, questions } from '../lib/filing.ts';
 import { SURVEY_WEIGHT } from '../lib/poll.ts';
 import { CODE_DAYS } from '../../shared/delete-code.ts';
 import { REPO_URL, href } from '../lib/data.ts';
@@ -52,6 +53,7 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
     id: 'reports',
     questions: [
       { id: 'file', q: 'How do I file a report?', a: 'Choose the company and answer a few short questions.', links: [[href('/report/'), 'File a report']] },
+      { id: 'filing', q: 'How do you know how long it takes to file a report?', a: `The time on the home page starts as an estimate. The form asks up to ${questions()} questions, and Pew Research Center finds that an ordinary survey question takes about ${SECONDS_EACH} seconds to answer. Once ${MIN_TIMED} reports have been timed, we show their average instead.`, links: [[SECONDS_SOURCE, 'Pew Research Center']] },
       ...(BACKEND?.draft
         ? [{ id: 'aloud', q: 'Can I describe what happened out loud?', a: 'Yes. Our AI tooling will populate the form on your behalf, and you can change anything before submitting.', links: [[href('/report/'), 'File a report'], [href('/privacy/#aloud-title'), 'What happens to what you say']] } as Question]
         : []),

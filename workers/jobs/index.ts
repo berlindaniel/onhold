@@ -7,6 +7,7 @@
  *   GET /v1/companies.json          every company's 30-day figures
  *   GET /v1/companies/<slug>.json   one company: figures, recent reports, what worked
  *   GET /v1/debate.json             the AI debate: answers per question and day
+ *   GET /v1/filing.json             how long reports take to fill in: how many were timed, and their seconds together
  */
 import postgres from 'postgres';
 
@@ -34,13 +35,15 @@ async function publish(env: Env, sql: postgres.Sql, changed: string[] | null) {
   await put('v1/companies.json', all.map(({ body: { recent: _, worked: __, ...figures } }) => figures));
 }
 
-/** Votes per question and day, written when they have changed. */
-async function publishDebate(env: Env, sql: postgres.Sql) {
-  const [{ figures }] = await sql<{ figures: Record<string, unknown> }[]>`select public.debate_figures() as figures`;
-  const body = JSON.stringify(figures);
-  const before = await env.FILES.get('v1/debate.json');
-  if (before && (await before.text()) === body) return;
-  await env.FILES.put('v1/debate.json', body, { httpMetadata: { contentType: 'application/json' } });
+/** Votes per question and day, and the time reports take. Written when they have changed. */
+async function publishTotals(env: Env, sql: postgres.Sql) {
+  const [totals] = await sql<Record<'debate' | 'filing', unknown>[]>`select public.debate_figures() as debate, public.filing_time() as filing`;
+  for (const [name, figures] of Object.entries(totals)) {
+    const [key, body] = [`v1/${name}.json`, JSON.stringify(figures)];
+    const before = await env.FILES.get(key);
+    if (before && (await before.text()) === body) continue;
+    await env.FILES.put(key, body, { httpMetadata: { contentType: 'application/json' } });
+  }
 }
 
 const archived = (day: string, part: string) => `reports/${day}/${part}.jsonl.gz`;
@@ -85,7 +88,7 @@ export default {
       const [{ changed }] = await sql<{ changed: string[] }[]>`select to_json(public.refresh_stats()) as changed`;
       if (daily || changed.length) await publish(env, sql, daily ? null : changed);
       for (let lots = 0; lots < ARCHIVE_LOTS && (await archive(env, sql)); ) lots++;
-      await publishDebate(env, sql);
+      await publishTotals(env, sql);
     } finally {
       ctx.waitUntil(sql.end());
     }
@@ -95,7 +98,7 @@ export default {
     const headers = { 'access-control-allow-origin': '*', 'cache-control': 'public, max-age=60' };
     if (request.method !== 'GET') return new Response(null, { status: 405 });
     const key = new URL(request.url).pathname.slice(1);
-    const file = /^v1\/(companies\.json|debate\.json|companies\/[a-z0-9-]+\.json)$/.test(key) ? await env.FILES.get(key) : null;
+    const file = /^v1\/(companies\.json|debate\.json|filing\.json|companies\/[a-z0-9-]+\.json)$/.test(key) ? await env.FILES.get(key) : null;
     return file
       ? new Response(file.body, { headers: { ...headers, 'content-type': 'application/json', etag: file.httpEtag } })
       : new Response(null, { status: 404, headers: { 'access-control-allow-origin': '*' } });
