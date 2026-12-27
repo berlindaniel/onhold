@@ -31,7 +31,10 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
   <div class="wrap page" data-report-page data-loading data-home={href('/')} data-live={LIVE_URL} data-minimum={MIN_SCORE_N} data-thanks="Thank you. We’ve received your report." data-delete-url={new URL(href('/delete/'), Astro.site).href}>
     <header class="pagehead">
       <h1>Tell us how it went</h1>
-      <p class="lead" data-filing={LIVE_URL} data-takes>Takes about <span data-value>{estimate()}</span> <span data-unit>minutes</span></p>
+      <div class="under" data-takes>
+        <p class="lead" data-filing={LIVE_URL}>Takes about <span data-value>{estimate()}</span> <span data-unit>minutes</span></p>
+        <a class="under__filed" href={href('/your-reports/')} data-filed hidden>See all your reports<Icon name="right" /></a>
+      </div>
     </header>
 
     <div class="layout" data-working>
@@ -192,6 +195,10 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
       <div class="receipt__rest">
         <section class="receipt__part" aria-label="What happens now">
           <p class="receipt__lead">Most reports appear on <span data-company-name></span>’s page within a few minutes.</p>
+          <div class="receipt__actions">
+            <a class="btn btn--call" data-receipt-link href={href('/')}><span>Go to <span data-company-name></span>’s page</span></a>
+            <a class="btn btn--quiet" href={href('/report/')}>File another report</a>
+          </div>
           <div class="receipt__standing" data-receipt-standing hidden>
             <p><span>Reports toward a real score, with yours</span> <span class="num" data-receipt-standing-count></span></p>
             <span class="rail" aria-hidden="true"></span>
@@ -217,10 +224,6 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
             </div>
           </div>
         </section>
-        <div class="receipt__actions">
-          <a class="btn btn--call" data-receipt-link href={href('/')}><span>Go to <span data-company-name></span>’s page</span></a>
-          <a class="btn btn--quiet" href={href('/report/')}>File another report</a>
-        </div>
       </div>
     </div>
 
@@ -258,6 +261,28 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
   }
   .page :global(.pagehead) {
     padding-bottom: var(--s-3);
+  }
+  .under {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px var(--s-4);
+  }
+  .under__filed {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font-weight: 700;
+  }
+  .under__filed :global(svg) {
+    width: 20px;
+    height: 20px;
+    /* the drawing has room around it: its tip ends where the page does */
+    margin-right: -6px;
+  }
+  .under__filed[hidden] {
+    display: none;
   }
   .stake {
     margin-bottom: var(--s-5);
@@ -786,6 +811,13 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     }
   }
   @media (max-width: 640px) {
+    /* the time and the link share one line, so the form stays where it is */
+    .under {
+      column-gap: 8px;
+    }
+    .under__filed {
+      font-size: var(--t-small);
+    }
     .duel {
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s-4);
@@ -844,6 +876,16 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     .chip--n span {
       min-width: 46px;
       padding-inline: 12px;
+    }
+  }
+  @media (max-width: 410px) {
+    .under:has(.under__filed:not([hidden])) .lead {
+      font-size: var(--t-small);
+    }
+  }
+  @media (max-width: 370px) {
+    .under:has(.under__filed:not([hidden])) :is(.lead, .under__filed) {
+      font-size: var(--t-micro);
     }
   }
 </style>

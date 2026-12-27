@@ -6,6 +6,7 @@ import { TOPICS } from '../../src/lib/debate.ts';
 import { ENOUGH, MAX_AGE, MIN_VOTES, START, count, history, path, withOwn, type VoteDays } from '../../src/lib/poll.ts';
 import { TOPIC_IDS } from '../../shared/vote.ts';
 import { MIN_TIMED, average, estimate, questions } from '../../src/lib/filing.ts';
+import { recent, type Filed } from '../../src/lib/filed.ts';
 import { findings } from '../../src/lib/findings.ts';
 import { APART, ROUNDS, deal, players } from '../../src/lib/rounds.ts';
 
@@ -119,4 +120,15 @@ test('the time to file a report is an estimate until enough reports have been ti
   assert.equal(average({ reports: MIN_TIMED - 1, seconds: 4000 }), null);
   assert.equal(average({ reports: MIN_TIMED, seconds: MIN_TIMED * 130 }), 2);
   assert.equal(average({ reports: MIN_TIMED, seconds: MIN_TIMED * 21 }), 1, 'never zero minutes');
+});
+
+test('your reports covers 90 days of filing, newest contact first', () => {
+  const on = (day: string, contacted_on = day): Filed => ({
+    key: day, day, contacted_on, company: 'delta', request: 'refund', channel: 'phone', reached_human: true, minutes_to_human: 75, outcome: 'partial', rating_overall: 4,
+  });
+  const now = Date.parse('2026-12-26T20:00:00Z');
+  const days = (...filed: Filed[]) => recent(filed, now).map(({ day }) => day);
+  assert.deepEqual(days(on('2026-09-27'), on('2026-12-26'), on('2026-09-26')), ['2026-12-26', '2026-09-27']);
+  // a late report about an old contact is still a recent report
+  assert.deepEqual(days(on('2026-12-26', '2026-03-01'), on('2026-12-20')), ['2026-12-20', '2026-12-26']);
 });

@@ -54,7 +54,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 
 ## Capabilities and Constraints
 
-- The published site is static. Reports go to a separate backend; visitors have no accounts. The hold clock, best game and past waits are kept in the visitor's browser and never sent; `/privacy/` has a button that clears them. Debate answers are counted per day, without a name. Requests for a company go to the database (owner's request, 2026-12-25).
+- The published site is static. Reports go to a separate backend; visitors have no accounts. The hold clock, best game, past waits and the reports filed in the last 90 days (without their comments; owner's request, 2026-12-26) are kept in the visitor's browser and never sent; `/privacy/` has a button that clears them. Debate answers are counted per day, without a name. Requests for a company go to the database (owner's request, 2026-12-25).
 - A visitor can tell the story out loud or type it, and AI fills in the report form from it (owner's request, 2026-12-24). The visitor checks every answer before sending. AI never writes in a visitor's name: the comment holds only their own sentences.
 - Public GitHub repo; Cloudflare hosting.
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.

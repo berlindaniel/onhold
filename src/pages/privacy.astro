@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { ASKS_DATA_USE, BACKEND } from '../lib/backend.ts';
 import { REPO_URL, href } from '../lib/data.ts';
+import { FILED_DAYS } from '../lib/filed.ts';
 import { CODE_DAYS } from '../../shared/delete-code.ts';
 ---
 <Base title="Privacy | Onhold" description="What Onhold collects when you visit or send a report, who else can see it, and how to have it deleted.">
@@ -18,7 +19,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           <div><dt>Account</dt><dd>None</dd></div>
           <div><dt>Advertising</dt><dd>None</dd></div>
           <div><dt>Analytics</dt><dd>No analytics or tracking</dd></div>
-          <div><dt>Kept in your browser</dt><dd>Your hold clock, best game, past waits and a copy of your AI debate answers stay in your browser. <button class="btn btn--quiet btn--small" type="button" data-clear>Clear them</button></dd></div>
+          <div><dt>Kept in your browser</dt><dd>Your hold clock, best game, past waits, reports from the last {FILED_DAYS} days (without the comments) and a copy of your AI debate answers stay in your browser. <button class="btn btn--quiet btn--small" type="button" data-clear>Clear them</button></dd></div>
           <div><dt>Unsent report</dt><dd>Your answers stay in the browser tab until you send the report or close the tab.</dd></div>
           <div><dt>AI debate</dt><dd>We count your answer without your name. We keep your network address in unreadable form for 30 days, to limit repeat answers.</dd></div>
           <div><dt>Company requests</dt><dd>We keep the company name and website, and nothing about you.</dd></div>

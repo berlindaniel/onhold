@@ -34,6 +34,7 @@ const ICONS = {
   again: { body: '<path d="M5.500 12a6.500 6.500 0 1 0 2.300-5"/><path d="M8.300 3.200 7.600 7.200l4 .6"/>' },
   share: { body: '<path d="M12 15V4m-4 3.800L12 4l4 3.800"/><path d="M6.500 11.500H6a1.500 1.500 0 0 0-1.500 1.500v5.500A1.500 1.500 0 0 0 6 20h12a1.500 1.500 0 0 0 1.500-1.500V13a1.500 1.500 0 0 0-1.500-1.500h-.5"/>' },
   down: { body: '<path d="m6.500 9.500 5.500 5.500 5.500-5.500"/>' },
+  right: { body: '<path d="m9.500 6.500 5.500 5.500-5.500 5.500"/>' },
 } as const;
 const icon = ICONS[Astro.props.name] as { solid?: boolean; body: string };
 ---
