@@ -25,7 +25,8 @@
       "quality": null,
       "agentShare": null,
       "agentRate": null,
-      "resolvedRate": null
+      "resolvedRate": null,
+      "nps": null
     },
     {
       "day": "2026-12-25",
@@ -38,7 +39,8 @@
       "quality": null,
       "agentShare": null,
       "agentRate": null,
-      "resolvedRate": null
+      "resolvedRate": null,
+      "nps": null
     },
     {
       "day": "2026-12-26",
@@ -51,7 +53,22 @@
       "quality": null,
       "agentShare": null,
       "agentRate": null,
-      "resolvedRate": null
+      "resolvedRate": null,
+      "nps": null
+    },
+    {
+      "day": "2026-12-27",
+      "scoringVersion": 2,
+      "availability": 80,
+      "automationFirst": 75,
+      "staffedHours": 168,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null,
+      "nps": null
     }
   ]
 }
