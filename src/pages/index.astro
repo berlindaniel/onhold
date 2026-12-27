@@ -163,7 +163,7 @@ const rows = all.map((c) => {
               <td class="index__who" data-label="Who answers" data-v={ORDER.indexOf(c.door.chat) * 10 + ORDER.indexOf(c.door.phone)}>
                 <ul role="list">
                   {(['phone', 'chat'] as const).map((channel) => (
-                    <li class={`who--${c.door[channel]}`}><span class="who__role" aria-hidden="true"><Glyph kind={c.door[channel]} label="" small /></span><span class="who__way" aria-hidden="true"><Icon name={channel} /></span><span><small>{channel === 'phone' ? 'Phone' : 'Chat'}</small> {ANSWER[c.door[channel]]}</span></li>
+                    <li class={`who--${c.door[channel]}`}><span class="who__role" aria-hidden="true"><Glyph kind={c.door[channel]} label="" small /></span><span><small>{channel === 'phone' ? 'Phone' : 'Chat'}</small> {ANSWER[c.door[channel]]}</span></li>
                   ))}
                 </ul>
               </td>
@@ -209,6 +209,7 @@ const rows = all.map((c) => {
       <h2 id="record-title">Why we track customer service</h2>
       <div class="record__words">
         <p>Companies rarely publish how long you’ll wait, or how often a bot can’t help. Onhold keeps a public record of it.</p>
+        <p><a href={href('/why/')}>Why we built Onhold</a></p>
       </div>
       <div class="record__proof"><Proof found={found} /></div>
       <p class="record__go">
@@ -687,9 +688,6 @@ const rows = all.map((c) => {
     padding-top: var(--s-4);
     border-top: 1px solid var(--line);
   }
-  .who__way {
-    display: none;
-  }
   .find {
     display: flex;
     align-items: center;
@@ -938,8 +936,8 @@ const rows = all.map((c) => {
     }
   }
 
-  /* No room for eight columns. A row is the company and its Overall Score, then two lines of three, and the headings stand in the same
-     places above them, docked under the tabs. So a label is there once, not once per company. */
+  /* One line per company at every width (global.css). Who answers and Route to human leave first, then Phone status, and a
+     phone keeps the Overall Score, Speed and Quality. The headings dock under the tabs. */
   @media (max-width: 1180px) {
     .seg {
       max-width: 100%;
@@ -961,58 +959,26 @@ const rows = all.map((c) => {
       border-bottom: 1px solid var(--edge);
       background: var(--paper-0);
     }
-    .index thead th:nth-child(6) :global(.help) {
+    .index {
+      --cols: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr));
+    }
+    .index tr > :is(:nth-child(4), :nth-child(8)) {
+      display: none;
+    }
+    .index thead th:is(:nth-child(6), :nth-child(7)) :global(.help) {
       right: 0;
       left: auto;
     }
     .index__head {
-      flex-direction: row;
-      align-items: center;
-      min-height: 28px;
+      line-height: 24px;
     }
     .index__long {
       display: none;
     }
-    .index td:nth-child(2) > :global(.score) {
-      max-width: 220px;
-    }
     .index--mixed .index__tag {
       margin-top: 6px;
     }
-    .index__who ul {
-      gap: 1px;
-    }
-    .index__who li {
-      gap: 6px;
-      min-height: 19px;
-      font-size: 0.8125rem;
-    }
-    .who__role {
-      display: none;
-    }
-    /* the icon says it; a screen reader still gets the word */
-    .index__who small {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .who__way {
-      display: inline-flex;
-      flex: none;
-      color: var(--ink-3);
-    }
-    .who__way :global(svg) {
-      width: 14px;
-      height: 14px;
-    }
-    .index__who :is(.who--unknown, .who--none) {
-      color: var(--ink-3);
-      font-weight: 500;
-    }
-    .index tbody :global(.status),
-    .index__route {
+    .index tbody :global(.status) {
       font-size: 0.8125rem;
     }
     .index tbody :global(.status) {
@@ -1025,27 +991,54 @@ const rows = all.map((c) => {
       font-size: 0.8125rem;
       line-height: 19px;
     }
-    .index__route {
-      gap: 7px;
-      min-height: 38px;
-      line-height: 1.2;
-    }
-    .index__route .disc {
-      width: 30px;
-      height: 30px;
-    }
-    .index__route .disc :global(svg) {
-      width: 17px;
-      height: 17px;
-    }
     .board[data-short] .more {
       justify-content: stretch;
     }
   }
-  /* narrower: the company and its Overall Score stand above the two lines */
+  /* the search stands beside its heading, and every heading is level with it */
+  @media (min-width: 821px) and (max-width: 1180px) {
+    .index thead th:not(:first-child) {
+      padding-top: 8px;
+    }
+    .find__input {
+      padding-right: 8px;
+    }
+  }
+  @media (max-width: 920px) {
+    .index {
+      --cols: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
+    }
+    .index tr > :nth-child(7) {
+      display: none;
+    }
+  }
   @media (max-width: 820px) {
     .dock {
       height: 56px;
+    }
+    /* tight enough that the next tab shows: the strip scrolls */
+    .dock .seg__btn {
+      padding-inline: 13px;
+    }
+    /* the search has a line of its own above the headings, and tucks under the tabs while the headings stay */
+    .index thead {
+      top: 6px;
+      padding-top: 0;
+    }
+    .index thead tr {
+      position: relative;
+      padding-top: 54px;
+    }
+    .index thead th:first-child {
+      position: static;
+    }
+    .index thead th:not(:first-child) :global(.help) {
+      right: 0;
+      left: auto;
+    }
+    .find__field {
+      position: absolute;
+      inset: 0 0 auto;
     }
     .find__input {
       min-height: 44px;
@@ -1056,76 +1049,47 @@ const rows = all.map((c) => {
     .find__input:focus-visible {
       outline-offset: -1.5px;
     }
-    /* the search tucks under the tabs, and the headings stay */
-    .index thead {
-      top: 6px;
-      padding-top: 0;
+  }
+  @media (max-width: 640px) {
+    .index {
+      --cols: minmax(0, 1fr) repeat(3, 58px) 12px;
     }
-    .index thead tr {
-      row-gap: 0;
-    }
-    .index thead th:first-child {
-      padding-bottom: 6px;
-    }
-    .index thead th:nth-child(2) :global(.help) {
-      right: 0;
-      left: auto;
-    }
-    .index thead :is(.sorthead, .index__head) {
-      min-height: 24px;
-    }
-    .index thead .sorthead {
-      gap: 4px;
-      margin-inline: -5px;
-      padding: 0 5px;
-    }
-    .index thead th:first-child .sorthead {
-      min-height: 44px;
+    .index tr > :nth-child(3) {
+      display: none;
     }
     .index__head {
-      flex-wrap: nowrap;
-      gap: 4px;
+      flex-flow: column;
+      align-items: flex-start;
+      gap: 0;
     }
     .index__head .sample {
-      padding-inline: 4px;
+      padding-inline: 5px;
       letter-spacing: 0.02em;
     }
-    .find {
-      flex: 1;
-      gap: 10px;
+    /* a tap anywhere on the row opens the company, which shows how each score is made */
+    .index :global(.score) {
+      pointer-events: none;
     }
-    /* tight enough that the next tab shows: the strip scrolls */
-    .dock .seg__btn {
-      padding-inline: 13px;
+    .index :global(.score)::after {
+      display: none;
     }
-    .index__route .disc {
-      width: 26px;
-      height: 26px;
-    }
-    .index__route .disc :global(svg) {
-      width: 15px;
-      height: 15px;
+    /* the only scale of 100 on the row needs no "/ 100"; a screen reader still gets it */
+    .index td:nth-child(2) :global(.measure__unit) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
-  @media (max-width: 360px) {
-    .index thead th:nth-child(5) :global(.help) {
-      left: -60px;
+  @media (max-width: 380px) {
+    .index {
+      --cols: minmax(0, 1fr) repeat(3, 54px) 12px;
     }
-    .index thead th,
-    .index tbody :global(.status-detail) {
-      font-size: 0.75rem;
-    }
-    .index thead .sorthead {
-      gap: 0;
-      letter-spacing: -0.02em;
-    }
-    .index__head {
-      gap: 3px;
-    }
-    .index__head .sample {
-      padding-inline: 3px;
-      font-size: 0.5625rem;
-      letter-spacing: 0;
+  }
+  @media (max-width: 340px) {
+    .index {
+      --cols: minmax(0, 1fr) 50px 54px 54px 8px;
     }
   }
   /* a phone on its side has no height to spare */

@@ -2,9 +2,9 @@
 import type { Company } from './data.ts';
 import { CATEGORY, CHANNEL } from './labels.ts';
 import { overallParts } from './measures.ts';
-import { points } from './overall.ts';
+import { OVERALL_PARTS } from './overall.ts';
 import { reportStats } from './scoring.ts';
-import { DEFAULT_RANGE, WINDOW, trend, type SeriesId } from './trend.ts';
+import { WINDOW, trend, type SeriesId } from './trend.ts';
 
 /** The reports behind one figure. `rows` are what it is made of: [label, reports, value]. */
 interface Basis {
@@ -14,9 +14,9 @@ interface Basis {
   also: [string, string][];
 }
 export interface ScoreData {
-  /** points per part of the Overall Score as printed; null for a part no source settles */
-  overall: (string | null)[] | null;
-  /** points of the seven checks in order; -1 when no source settles one */
+  /** each part of the Overall Score from 0 to 100; null for a part no source settles. What a part weighs stays out of the page. */
+  overall: (number | null)[] | null;
+  /** the seven checks in order, 0 to 100; -1 when no source settles one */
   checks: number[];
   checked: string;
   sample: boolean;
@@ -29,16 +29,13 @@ export interface ScoreData {
 const back = (day: string, n: number) => new Date(Date.parse(day) - n * 86_400_000).toISOString().slice(0, 10);
 
 /**
- * The reports a figure on the index rests on. It is the average of the daily values of the past month, and each daily
- * value covers the WINDOW days before it. Without a value in that month it is the last one recorded.
+ * The reports a figure rests on: those of the WINDOW days that end on the last day with a value.
  */
 function behind(c: Company, id: SeriesId) {
   const all = c.stats?.sample ? [...c.reports, ...c.sampleHistory] : c.reports;
-  const days = trend(c)?.days ?? [];
-  const known = days.slice(-1 - DEFAULT_RANGE.span).filter((d) => d.values[id] !== null);
-  const last = known.at(-1) ?? days.findLast((d) => d.values[id] !== null);
+  const last = trend(c)?.days.findLast((d) => d.values[id] !== null);
   if (!last) return c.reports;
-  const from = back((known[0] ?? last).day, WINDOW - 1);
+  const from = back(last.day, WINDOW - 1);
   return all.filter((r) => r.date >= from && r.date <= last.day);
 }
 
@@ -63,8 +60,8 @@ export function scoreData(c: Company): ScoreData {
     };
   };
   return {
-    overall: overallParts(c)?.map((p, i, all) => (i === all.length - 1 && p === 0 && c.door.index === null ? null : points(p))) ?? null,
-    checks: c.reach.checks.map((x) => (x.status === 'unconfirmed' ? -1 : x.points)),
+    overall: overallParts(c)?.map((p, i, all) => (i === all.length - 1 && p === 0 && c.door.index === null ? null : Math.round((p / OVERALL_PARTS[i].max) * 100))) ?? null,
+    checks: c.reach.checks.map((x) => (x.status === 'unconfirmed' ? -1 : Math.round((x.points / x.max) * 100))),
     checked: c.facts.checkedAt,
     sample: Boolean(c.stats?.sample),
     real: c.real.counted,

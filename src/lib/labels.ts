@@ -1,5 +1,5 @@
 /** Display names. Descriptors only: no sentences, no commas. */
-import type { CompanyFile, RatingDimension, ReachedBy, Report } from '../../pipeline/schema.ts';
+import type { CompanyFile, RatingDimension, Report } from '../../pipeline/schema.ts';
 
 /** Where a chat or assistant lives. */
 export const SURFACE: Record<CompanyFile['chat']['surfaces'][number], string> = {
@@ -45,7 +45,4 @@ export const CATEGORY: Record<RatingDimension, { label: string; measures: string
   resolution: { label: 'Result', measures: 'How much of what they asked for they got' },
   people: { label: 'Human help', measures: 'How much the person helped' },
   automation: { label: 'Bot or menu', measures: 'How much the bot or menu helped' },
-};
-export const WAY: Record<ReachedBy, string> = {
-  answered: 'Direct answer', asked: 'Spoken or typed request', key: 'Key press', callback: 'Callback', handed: 'Transfer', other: 'Other',
 };

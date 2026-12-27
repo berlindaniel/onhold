@@ -114,7 +114,7 @@ test('findings are shares of what a source confirms', () => {
 });
 
 test('the time to file a report is an estimate until enough reports have been timed', () => {
-  assert.equal(questions(), 16);
+  assert.equal(questions(), 17);
   assert.equal(estimate(), 3);
   assert.equal(average(null), null);
   assert.equal(average({ reports: MIN_TIMED - 1, seconds: 4000 }), null);

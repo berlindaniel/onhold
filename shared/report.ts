@@ -33,9 +33,11 @@ export const SentReport = z.object({
   rating_resolution: rating,
   rating_people: rating.nullable(),
   rating_automation: rating.nullable(),
+  /** 0 to 10, for NPS. Null from a form that was opened before the question existed. */
+  recommend: z.number().int().min(0).max(10).nullable().default(null),
   comment: z.string().max(COMMENT_MAX).nullable(),
 });
-export type SentReport = z.infer<typeof SentReport>;
+export type SentReport = z.input<typeof SentReport>;
 
 export const Submission = z.object({
   /** chosen by the sender, so that sending twice stores once */

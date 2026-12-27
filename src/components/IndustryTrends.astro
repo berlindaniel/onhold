@@ -1,31 +1,61 @@
 ---
 /**
- * AI and menus against people over time, with the average rating laid over them on the same days.
+ * Whole industries: who answers first today, from cited facts, then AI and menus against people over time, with the average
+ * rating laid over them on the same days. The graph holds real customer reports only and starts with them: nothing stands in for the past.
  * Both scales start at zero and end at their most, 100% and 5 stars, so neither is stretched to make a point.
  * The three figures on top are the key. They show the average of the range, or the day the visitor points at.
  */
-import { INDUSTRY_RANGE, INDUSTRY_RANGES, QUALITY_MAX, industryTrends, mean } from '../lib/industry.ts';
+import Icon from './Icon.astro';
+import { INDUSTRY_RANGES, QUALITY_MAX, firstAnswers, industryTrends, mean, openRange } from '../lib/industry.ts';
 import { full, line, under } from '../lib/bands.ts';
 import { SPAN } from '../lib/trend.ts';
-import type { Company } from '../lib/data.ts';
+import { href, type Company } from '../lib/data.ts';
+import { ANSWER } from '../lib/first-answer.ts';
 
 interface Props {
   companies: Company[];
 }
 const data = industryTrends(Astro.props.companies);
 const first = data?.lines[0];
+const range = data ? openRange(data.lines) : INDUSTRY_RANGES[0];
+const answers = firstAnswers(Astro.props.companies);
+const KINDS = ['ai', 'menu', 'person', 'unknown'] as const;
+const checked = Astro.props.companies.map((c) => c.facts.checkedAt.slice(0, 10)).sort().at(-1);
 const stars = (values: (number | null)[]) => values.map((v) => (v === null ? null : (v / QUALITY_MAX) * 100));
 const percent = (v: number | null) => (v === null ? 'No data' : `${Math.round(v)}%`);
-const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(first.quality, INDUSTRY_RANGE.span) };
+const top = first && { ai: mean(first.ai, range.span), quality: mean(first.quality, range.span) };
 ---
+<div class="first">
+  <h3>Who answers first today</h3>
+  <table class="shares">
+    <thead><tr><th scope="col">Industry</th><td aria-hidden="true"></td>{KINDS.map((k) => <th scope="col"><span class={`shares__key shares__key--${k}`} aria-hidden="true"></span>{ANSWER[k]}</th>)}</tr></thead>
+    <tbody>
+      {answers.map((row) => (
+        <tr>
+          <th scope="row">{row.label}</th>
+          <td class="shares__bar" aria-hidden="true"><span>{KINDS.map((k) => row[k] > 0 && <i class={`shares__key--${k}`} style={`flex-grow:${row[k].toFixed(2)}`}></i>)}</span></td>
+          {KINDS.map((k) => <td class="num">{Math.round(row[k])}%</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="first__note">Share of phone lines and chats, from cited sources. Last checked {checked}.</p>
+</div>
+<h3 class="over">Customer reports over time</h3>
+{!(data && first) && (
+  <div class="panel begin">
+    <p>This graph starts once three companies in an industry have enough customer reports, then adds a point every day.</p>
+    <a class="btn btn--call" href={href('/report/')}><Icon name="flag" /> File a report</a>
+  </div>
+)}
 {data && first && top && (
-  <div class:list={['fence', 'pulse', !first.sample && 'fence--cited']} data-pulse data-values={JSON.stringify(data)} style={`--zoom:${SPAN / INDUSTRY_RANGE.span}`}>
+  <div class:list={['fence', 'pulse', 'fence--cited']} data-pulse data-values={JSON.stringify(data)} style={`--zoom:${SPAN / range.span}`}>
     <div class="pulse__pick">
       <div class="seg" role="group" aria-label="Industry">
         {data.lines.map((l, i) => <button type="button" class="seg__btn" data-line={l.id} aria-pressed={String(i === 0)}>{l.label}</button>)}
       </div>
       <div class="seg" role="group" aria-label="Time range">
-        {INDUSTRY_RANGES.map((r) => <button type="button" class="seg__btn" data-span={r.span} aria-label={r.name} aria-pressed={String(r === INDUSTRY_RANGE)}>{r.id}</button>)}
+        {INDUSTRY_RANGES.map((r) => <button type="button" class="seg__btn" data-span={r.span} aria-label={r.name} aria-pressed={String(r === range)}>{r.id}</button>)}
       </div>
     </div>
 
@@ -33,7 +63,7 @@ const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(fi
       <p><span class="swatch swatch--ai" aria-hidden="true"></span><span class="pulse__name">AI + menus</span> <span class="num" data-ai>{percent(top.ai)}</span></p>
       <p><span class="swatch swatch--human" aria-hidden="true"></span><span class="pulse__name">Human</span> <span class="num" data-human>{percent(top.ai === null ? null : 100 - Math.round(top.ai))}</span></p>
       <p><span class="swatch swatch--line" aria-hidden="true"></span><span class="pulse__name">Quality</span> <span class="num" data-quality>{top.quality === null ? 'No data' : `${top.quality.toFixed(1)} / 5`}</span></p>
-      <p class="pulse__when"><span class="sample" data-sample hidden={!first.sample}>Sample</span> <span data-when>{INDUSTRY_RANGE.id} average</span></p>
+      <p class="pulse__when"><span data-when>{range.id} average</span></p>
     </div>
 
     <div class="pulse__chart">
@@ -53,11 +83,11 @@ const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(fi
         <p class="pulse__none" data-none hidden>No data in this range</p>
       </div>
       <ul class="pulse__scale pulse__scale--stars" aria-hidden="true"><li>5</li><li>2.5</li><li>0</li></ul>
-      <p class="pulse__days" aria-hidden="true">{[0, 1, 2, 3].map((k) => <span data-day-tick>{data.days[SPAN - Math.round((INDUSTRY_RANGE.span * (3 - k)) / 3)]}</span>)}</p>
+      <p class="pulse__days" aria-hidden="true">{[0, 1, 2, 3].map((k) => <span data-day-tick>{data.days[SPAN - Math.round((range.span * (3 - k)) / 3)]}</span>)}</p>
     </div>
     <p class="visually-hidden" aria-live="polite" data-say></p>
     <div class="visually-hidden"><table>
-      <caption>Average by industry over the past month{first.sample ? ', sample data' : ''}</caption>
+      <caption>Average by industry over the past month</caption>
       <thead><tr><th scope="col">Industry</th><th scope="col">AI and menus</th><th scope="col">Human</th><th scope="col">Quality out of 5</th></tr></thead>
       <tbody>{data.lines.map((l) => { const ai = mean(l.ai, 30); return <tr><th scope="row">{l.label}</th><td>{percent(ai)}</td><td>{percent(ai === null ? null : 100 - Math.round(ai))}</td><td>{mean(l.quality, 30)?.toFixed(1) ?? 'No data'}</td></tr>; })}</tbody>
     </table></div>
@@ -131,8 +161,6 @@ const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(fi
       root!.style.setProperty('--zoom', String(end / span));
       ticks.forEach((tick, k) => (tick.textContent = days[end - Math.round((span * (ticks.length - 1 - k)) / (ticks.length - 1))]));
       part('none').hidden = shown.ai.slice(end - span).some((v) => v !== null);
-      part('sample').hidden = !shown.sample;
-      root!.classList.toggle('fence--cited', !shown.sample);
       picked = null;
       figures();
     }
@@ -166,6 +194,141 @@ const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(fi
 </script>
 
 <style>
+  .shares {
+    width: 100%;
+    margin-top: var(--s-4);
+    border-collapse: collapse;
+  }
+  .shares :is(th, td) {
+    padding: 0 0 0 var(--s-3);
+    font-size: var(--t-small);
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .shares thead :is(th, td) {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--edge);
+    color: var(--ink-2);
+    font-size: var(--t-micro);
+  }
+  .shares tbody tr {
+    height: 52px;
+    border-bottom: 1px solid var(--line);
+  }
+  .shares tr > :first-child {
+    padding-left: 0;
+    text-align: left;
+  }
+  .shares tbody th {
+    font-size: var(--t-body);
+    font-weight: 800;
+  }
+  .shares .shares__bar {
+    width: 48%;
+  }
+  .shares__bar span {
+    display: flex;
+    gap: 2px;
+    height: 22px;
+    overflow: hidden;
+    border-radius: var(--r-pill);
+  }
+  .shares__bar i {
+    flex: 1 1 0;
+  }
+  .shares__key {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    border-radius: 4px;
+    vertical-align: -2px;
+  }
+  .shares__key--ai { background: var(--ink); }
+  .shares__key--menu { background: var(--paper-0); box-shadow: inset 0 0 0 2px var(--ink); }
+  .shares__key--person { background: var(--person); }
+  /* hatched: no source settles it */
+  .shares__key--unknown { background: repeating-linear-gradient(135deg, var(--edge) 0 1.5px, var(--paper-1) 1.5px 6px); }
+  .first__note {
+    margin-top: 12px;
+    color: var(--ink-2);
+    font-size: var(--t-small);
+  }
+  .over {
+    margin: var(--s-6) 0 var(--s-4);
+  }
+  .begin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3) var(--s-5);
+    padding: var(--s-5);
+  }
+  .begin p {
+    max-width: 56ch;
+    font-size: var(--t-lead);
+  }
+  @media (max-width: 640px) {
+    .shares,
+    .shares :is(thead, tbody) {
+      display: block;
+    }
+    /* the bar takes a line of its own under its figures */
+    .shares tr {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 38px 46px 52px 62px;
+      align-items: end;
+    }
+    .shares tbody tr {
+      height: auto;
+      gap: 6px 0;
+      padding-block: 10px;
+    }
+    .shares :is(th, td) {
+      padding: 0;
+    }
+    .shares thead :is(th, td) {
+      padding-bottom: 8px;
+      border: 0;
+      font-size: 0.75rem;
+      line-height: 1.25;
+      white-space: normal;
+    }
+    .shares thead tr {
+      border-bottom: 1px solid var(--edge);
+    }
+    .shares thead td {
+      display: none;
+    }
+    .shares__key {
+      display: block;
+      width: 12px;
+      height: 12px;
+      margin: 0 0 4px auto;
+    }
+    .shares tbody th {
+      font-size: var(--t-small);
+    }
+    .shares .shares__bar {
+      grid-area: 2 / 1 / auto / -1;
+      width: auto;
+    }
+    .shares__bar span {
+      height: 14px;
+    }
+    .over {
+      margin: var(--s-5) 0 12px;
+    }
+    .begin {
+      padding: 16px 14px;
+      border-radius: var(--r-row);
+    }
+    .begin p {
+      font-size: var(--t-body);
+    }
+  }
   .pulse {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -209,9 +372,6 @@ const top = first && { ai: mean(first.ai, INDUSTRY_RANGE.span), quality: mean(fi
     color: var(--ink-2);
     font-size: var(--t-small);
     font-weight: 700;
-  }
-  .pulse__when .sample[hidden] {
-    display: none;
   }
   .swatch {
     flex: none;

@@ -5,12 +5,13 @@
 import type { APIRoute } from 'astro';
 import { companies } from '../lib/data.ts';
 import { overallParts } from '../lib/measures.ts';
-import { OVERALL_PARTS, points, sum } from '../lib/overall.ts';
+import { OVERALL_PARTS, sum } from '../lib/overall.ts';
 
-/** Null until a company has enough reports. `sample` says whether the reports behind it are synthetic. */
+/** Each part is 0 to 100, as on the site: how much it counts is not published here (owner's request, 2026-12-26).
+ * Null until a company has enough reports. `sample` says whether the reports behind it are synthetic. */
 function overall(c: ReturnType<typeof companies>[number]) {
   const parts = overallParts(c);
-  return parts && { score: Math.round(sum(parts)), sample: Boolean(c.stats?.sample), parts: OVERALL_PARTS.map(({ id, max }, i) => ({ id, points: Number(points(parts[i])), max })) };
+  return parts && { score: Math.round(sum(parts)), sample: Boolean(c.stats?.sample), parts: OVERALL_PARTS.map(({ id, max }, i) => ({ id, score: Math.round((parts[i] / max) * 100) })) };
 }
 
 export const GET: APIRoute = () => {
@@ -22,7 +23,7 @@ export const GET: APIRoute = () => {
       scores: {
         overall: overall(c),
         reach: c.reach.score,
-        reachChecks: c.reach.checks.map(({ id, points, max, status, detail }) => ({ id, points, max, status, detail })),
+        reachChecks: c.reach.checks.map(({ id, points, max, status, detail }) => ({ id, score: Math.round((points / max) * 100), status, detail })),
         frontDoor: c.door,
       },
       collector: {

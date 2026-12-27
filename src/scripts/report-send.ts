@@ -32,6 +32,7 @@ export function report(answers: Answers) {
     rating_resolution: read('rating_resolution'),
     rating_people: read('rating_people'),
     rating_automation: read('rating_automation'),
+    recommend: read('recommend'),
     comment: read('comment'),
   };
 }

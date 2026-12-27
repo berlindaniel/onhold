@@ -1,35 +1,50 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { full, line, under } from '../../src/lib/bands.ts';
-import { companies } from '../../src/lib/data.ts';
-import { industryTrends, mean } from '../../src/lib/industry.ts';
-import { trend } from '../../src/lib/trend.ts';
+import { companies, type Company } from '../../src/lib/data.ts';
+import { firstAnswers, industryTrends, mean, openRange } from '../../src/lib/industry.ts';
 
 const all = companies();
-const { days, lines } = industryTrends(all)!;
+/** A company as it looks once its daily snapshots hold real figures: `days` of them, ending on its last day. */
+function reported(c: Company, days: number, agentShare: number, quality: number): Company {
+  const last = Date.parse('2027-01-31');
+  const snapshots = Array.from({ length: days }, (_, i) => ({
+    day: new Date(last - (days - 1 - i) * 86_400_000).toISOString().slice(0, 10), scoringVersion: 2, availability: 70, automationFirst: 100, staffedHours: 168,
+    reports: 12, waitMinutes: 9, quality, agentShare, agentRate: 80, resolvedRate: 60,
+  }));
+  return { ...c, reports: [], stats: null, sampleHistory: [], snapshots };
+}
+const airlines = all.filter((c) => c.facts.industry === 'airline');
 
-test('every industry has a line, with one value per day', () => {
-  assert.deepEqual(lines.map((l) => l.id).sort(), ['all', ...new Set(all.map((c) => c.facts.industry))].sort());
-  for (const l of lines) {
-    assert.equal(l.ai.length, days.length);
-    assert.equal(l.quality.length, days.length);
-    for (const v of l.ai) assert.ok(v === null || (v >= 0 && v <= 100));
-    for (const v of l.quality) assert.ok(v === null || (v >= 1 && v <= 5));
+test('made-up reports never draw an industry', () => {
+  const sampled = all.filter((c) => c.stats?.sample);
+  assert.equal(industryTrends(sampled), null);
+  // nor do they join the real ones
+  const mixed = [...airlines.slice(0, 3).map((c) => reported(c, 5, 40, 4)), ...airlines.slice(3).filter((c) => c.stats?.sample)];
+  const line = industryTrends(mixed)!.lines.find((l) => l.id === 'airline')!;
+  assert.equal(line.ai.at(-1), 60);
+  assert.equal(line.quality.at(-1), 4);
+});
+
+test('an industry starts with its third company, and gains a day with every snapshot', () => {
+  const real = (n: number, days: number) => airlines.slice(0, n).map((c, i) => reported(c, days, 20 + 30 * i, 3 + i / 2));
+  assert.equal(industryTrends(real(2, 5)), null);
+  for (const days of [5, 6, 40]) {
+    const { lines, days: axis } = industryTrends(real(3, days))!;
+    assert.deepEqual(lines.map((l) => l.id), ['all', 'airline']);
+    assert.equal(lines[1].ai.length, axis.length);
+    assert.equal(lines[1].ai.filter((v) => v !== null).length, days);
+    // the plain average of the three: 100 - (20 + 50 + 80) / 3
+    assert.equal(lines[1].ai.at(-1), 50);
+    assert.equal(lines[1].quality.at(-1), 3.5);
+    assert.equal(openRange(lines).id, days > 31 ? '6m' : days > 8 ? '1mo' : '1w');
   }
 });
 
-test('a day is the plain average of its companies', () => {
-  const travel = all.filter((c) => c.facts.industry === 'travel').map((c) => trend(c)!.days.find((d) => d.day === days.at(-1))?.values.agent ?? null).filter((v) => v !== null);
-  const human = travel.reduce((a, b) => a + b, 0) / travel.length;
-  assert.ok(Math.abs(lines.find((l) => l.id === 'travel')!.ai.at(-1)! - (100 - human)) < 0.06);
-});
-
-test('sample and real figures never mix', () => {
-  const anyReal = all.some((c) => c.stats && !c.stats.sample);
-  if (!anyReal) assert.ok(lines.every((l) => l.sample));
-  // two companies with real figures are too few: the industry keeps its sample
-  const few = all.filter((c) => c.facts.industry === 'airline');
-  assert.equal(industryTrends(few)!.lines.find((l) => l.id === 'airline')!.sample, few.filter((c) => c.stats && !c.stats.sample).length < 3);
+test('who answers first adds up to 100 percent in every industry', () => {
+  const rows = firstAnswers(all);
+  assert.equal(rows[0].id, 'all');
+  for (const r of rows) assert.ok(Math.abs(r.ai + r.menu + r.person + r.unknown - 100) < 1e-9, r.id);
 });
 
 test('gaps stay gaps in the drawing', () => {

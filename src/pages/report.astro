@@ -7,7 +7,7 @@ import ReportStage from '../components/ReportStage.astro';
 import Select from '../components/Select.astro';
 import Stars from '../components/Stars.astro';
 import StoryBox from '../components/StoryBox.astro';
-import { ASK, BAR, CHANNELS, DAYS, DAY_OR_MORE, HEARD, OUTCOMES, REQUESTS, SEND, STEPS, WAITS, WAYS } from '../lib/ask.ts';
+import { ASK, BAR, CHANNELS, DAYS, DAY_OR_MORE, HEARD, LIKELY, OUTCOMES, REQUESTS, SEND, STEPS, WAITS, WAYS } from '../lib/ask.ts';
 import { ASKS_DATA_USE, BACKEND, LIVE_URL } from '../lib/backend.ts';
 import { INDUSTRIES, REPO_URL, companies, href } from '../lib/data.ts';
 import { estimate } from '../lib/filing.ts';
@@ -33,7 +33,7 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
       <h1>Tell us how it went</h1>
       <div class="under" data-takes>
         <p class="lead" data-filing={LIVE_URL}>Takes about <span data-value>{estimate()}</span> <span data-unit>minutes</span></p>
-        <a class="under__filed" href={href('/your-reports/')} data-filed hidden>See all your reports<Icon name="right" /></a>
+        <a class="under__filed" href={href('/your-reports/')}>See all your reports<Icon name="right" /></a>
       </div>
     </header>
 
@@ -130,6 +130,11 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
                   <Stars field="rating_resolution" />
                 </div>
                 <Stars field="rating_overall" size="large" />
+                <Ask field="recommend" {...ASK.recommend} hint={`0 is “${LIKELY[0]}” and 10 is “${LIKELY[1]}.”`} radio>
+                  <div class="likely">
+                    {Array.from({ length: 11 }, (_, n) => <label class="chip"><input type="radio" name="recommend" value={n} /><span>{n}</span></label>)}
+                  </div>
+                </Ask>
               </div>
             </ReportStage>
 
@@ -281,9 +286,6 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     /* the drawing has room around it: its tip ends where the page does */
     margin-right: -6px;
   }
-  .under__filed[hidden] {
-    display: none;
-  }
   .stake {
     margin-bottom: var(--s-5);
     font-size: var(--t-lead);
@@ -371,6 +373,18 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     line-height: 1.25;
     cursor: pointer;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), scale 160ms var(--ease-out);
+  }
+  /* one row from 0 to 10, and two on a phone, where a row would leave no room for a thumb */
+  .likely {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 640px;
+  }
+  .likely .chip span {
+    justify-content: center;
+    width: 100%;
+    padding-inline: 0;
   }
   .chip--n span {
     min-width: 52px;
@@ -822,6 +836,9 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
       grid-template-columns: minmax(0, 1fr);
       gap: var(--s-4);
     }
+    .likely {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
     .more__fields {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -879,12 +896,12 @@ const entries = <K extends string>(words: Record<K, string>) => Object.entries(w
     }
   }
   @media (max-width: 410px) {
-    .under:has(.under__filed:not([hidden])) .lead {
+    .under .lead {
       font-size: var(--t-small);
     }
   }
   @media (max-width: 370px) {
-    .under:has(.under__filed:not([hidden])) :is(.lead, .under__filed) {
+    .under :is(.lead, .under__filed) {
       font-size: var(--t-micro);
     }
   }

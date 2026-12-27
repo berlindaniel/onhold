@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { companies } from '../../src/lib/data.ts';
 import { MEASURES, measures, overallParts } from '../../src/lib/measures.ts';
 import { OVERALL_PARTS, overallPoints, sum, type OverallInput } from '../../src/lib/overall.ts';
-import { DEFAULT_RANGE, SERIES, average, trend } from '../../src/lib/trend.ts';
+import { SERIES, latest, trend } from '../../src/lib/trend.ts';
 
 const BEST: OverallInput = { quality: 5, resolved: 100, availability: 100, speed: 0, human: 100, automationFirst: 0 };
 const WORST: OverallInput = { quality: 1, resolved: 0, availability: 0, speed: 30, human: 0, automationFirst: 100 };
@@ -37,7 +37,7 @@ test('every company shows one Overall Score: the same on its graph, in its measu
     const parts = overallParts(c);
     const shown = measures(c).overall;
     assert.equal(shown.value, parts && String(Math.round(sum(parts))), name);
-    const graph = trend(c) && average(trend(c)!.days, series, DEFAULT_RANGE);
+    const graph = trend(c) && latest(trend(c)!.days, series);
     if (graph) assert.ok(Math.abs(graph.value - sum(parts!)) < 1e-9, name);
     parts?.forEach((points, i) => assert.ok(points >= 0 && points <= OVERALL_PARTS[i].max, `${name} ${OVERALL_PARTS[i].id}`));
     // made-up reports are behind it, so it says so

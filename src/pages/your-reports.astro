@@ -46,7 +46,7 @@ const figure = (value: string, unit: string, fill = 0, rated = 0) => ({ value, u
               {companies().map(({ facts }) => (
                 <span class="index__company" data-is={facts.slug} data-v={facts.shortName.toLowerCase()}>
                   <Logo slug={facts.slug} name={facts.shortName} />
-                  <a class="index__link" href={href(`/c/${facts.slug}/`)}>{facts.shortName}</a>
+                  <a class="index__link" href={href(`/c/${facts.slug}/`)}>{facts.shortName.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</a>
                 </span>
               ))}
             </th>
@@ -54,7 +54,7 @@ const figure = (value: string, unit: string, fill = 0, rated = 0) => ({ value, u
               {[1, 2, 3, 4, 5].map((n) => <div data-is={n}><Measure value={figure(String(n), '/ 5', (n / 5) * 100, good.rating(n))} compact /></div>)}
             </td>
             <td data-cell="minutes_to_human">
-              <span class="dim" data-is="null" data-v="">No wait time</span>
+              <span class="dim" data-is="null" data-v="">No human</span>
               <div data-wait><Measure value={figure('0', 'min')} compact /></div>
             </td>
             <td data-cell="reached_human">
@@ -158,18 +158,74 @@ const figure = (value: string, unit: string, fill = 0, rated = 0) => ({ value, u
       padding-bottom: 4px;
       border-bottom: 1px solid var(--edge);
     }
+    .index {
+      --cols: minmax(0, 1.7fr) repeat(6, minmax(0, 1fr));
+    }
+    /* whether they reached a person shows in the wait */
+    .index tr > :nth-child(4) {
+      display: none;
+    }
     .index__route {
-      gap: 6px;
-      min-height: 20px;
+      gap: 8px;
+      font-size: 0.875rem;
+    }
+  }
+  @media (max-width: 1060px) {
+    .index {
+      --cols: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
+    }
+    .index tr > :is(:nth-child(6), :nth-child(7)) {
+      display: none;
+    }
+  }
+  @media (max-width: 640px) {
+    .index {
+      --cols: minmax(0, 1fr) 54px 80px 46px 12px;
+    }
+    .index thead th:last-child {
+      display: none;
+    }
+    /* two reports about one company are told apart by the date under its name */
+    .index tbody tr {
+      align-content: center;
+      row-gap: 2px;
+    }
+    .index tbody td:last-child {
+      grid-area: 2 / 1;
+    }
+    .index tbody td:last-child .index__route {
+      padding-left: 44px;
+      color: var(--ink-3);
       font-size: 0.8125rem;
+      font-weight: 500;
+    }
+    .index tbody td:not(:last-child),
+    .index tbody tr::after {
+      grid-row: 1 / span 2;
     }
     .index :global(.glyph) {
-      width: 20px;
-      height: 20px;
+      display: none;
     }
-    .index :global(.glyph svg) {
-      width: 13px;
-      height: 13px;
+    .index__route,
+    .index .dim {
+      font-size: 0.8125rem;
+    }
+  }
+  @media (max-width: 380px) {
+    .index tbody td:last-child .index__route {
+      padding-left: 0;
+    }
+  }
+  @media (max-width: 340px) {
+    .index {
+      --cols: minmax(0, 1fr) 44px 79px 40px 8px;
+    }
+    .index thead th {
+      font-size: 0.75rem;
+    }
+    .index thead .sorthead {
+      gap: 1px;
+      letter-spacing: -0.02em;
     }
   }
 </style>

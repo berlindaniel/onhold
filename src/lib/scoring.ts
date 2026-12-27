@@ -354,13 +354,13 @@ export const REACH_SHORT: Record<string, string> = {
   messaging: 'Staffed messages', 'in-person': 'In person', access: 'Accessibility service',
 };
 
-/** The Availability rubric as shown on the method page. Keep in step with reach() above. */
+/** The checks of the Availability Score, in order. Keep in step with reach() above. */
 export const REACH_RUBRIC = [
-  { id: 'phone', max: 25, label: 'Publishes a customer service phone number', rule: 'The company publishes a general customer service number.' },
-  { id: 'hours', max: 15, label: 'Hours the main line is staffed', rule: 'Points go up with the hours a week the main line is staffed. If the hours aren’t published, it earns 0.' },
-  { id: 'chat', max: 20, label: 'Chat can reach a human agent', rule: 'A source confirms that the chat can transfer you to a person.' },
-  { id: 'callback', max: 10, label: 'Offers a call back', rule: 'You can ask for a call back or schedule a call.' },
-  { id: 'messaging', max: 10, label: 'Text or social messages answered by people', rule: 'A source confirms that people answer texts, messages or social media.' },
-  { id: 'in-person', max: 10, label: 'In-person help', rule: 'You can get help at a store, a branch or a service desk.' },
-  { id: 'access', max: 10, label: 'Accessibility route', rule: 'The company offers TTY, relay or sign language service.' },
+  { id: 'phone', max: 25, label: 'Publishes a customer service phone number' },
+  { id: 'hours', max: 15, label: 'Hours the main line is staffed' },
+  { id: 'chat', max: 20, label: 'Chat can reach a human agent' },
+  { id: 'callback', max: 10, label: 'Offers a call back' },
+  { id: 'messaging', max: 10, label: 'Text or social messages answered by people' },
+  { id: 'in-person', max: 10, label: 'In-person help' },
+  { id: 'access', max: 10, label: 'Accessibility route' },
 ] as const;
