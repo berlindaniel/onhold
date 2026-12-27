@@ -1,0 +1,175 @@
+---
+/**
+ * The reports this visitor filed from this browser, in the table of the index. Every value a cell can have is in the
+ * template row, marked data-is, and the script keeps the one that fits.
+ */
+import Base from '../layouts/Base.astro';
+import Glyph from '../components/Glyph.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import Measure from '../components/Measure.astro';
+import { companies, href } from '../lib/data.ts';
+import { FILED_DAYS } from '../lib/filed.ts';
+import { CHANNEL, OUTCOME, OUTCOME_ORDER, REQUEST } from '../lib/labels.ts';
+import { good } from '../lib/scale.ts';
+
+const GLYPH = { resolved: 'yes', partial: 'partial', unresolved: 'no' } as const;
+const HUMAN = [['true', 'person', 'Reached'], ['false', 'none', 'Not reached']] as const;
+const figure = (value: string, unit: string, fill = 0, rated = 0) => ({ value, unit, fill, good: rated, sample: false });
+---
+<Base title="Your reports | Onhold" description={`The reports you filed on Onhold in the last ${FILED_DAYS} days.`} current="report">
+  <div class="wrap page">
+    <header class="pagehead">
+      <h1>Your reports</h1>
+      <p class="lead">Last {FILED_DAYS} days</p>
+    </header>
+
+    <table class="data index" data-filed data-sortable hidden>
+      <caption class="visually-hidden">Reports you filed. Sortable by column.</caption>
+      <colgroup><col class="index__first" /><col span="7" /></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" data-sort="text"><button type="button" class="sorthead">Company</button></th>
+          <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead">Overall</button></th>
+          <th scope="col" data-sort="num"><button type="button" class="sorthead">Wait</button></th>
+          <th scope="col" data-sort="text"><button type="button" class="sorthead">Human</button></th>
+          <th scope="col" data-sort="num"><button type="button" class="sorthead">Outcome</button></th>
+          <th scope="col" data-sort="text"><button type="button" class="sorthead">Request</button></th>
+          <th scope="col" data-sort="text"><button type="button" class="sorthead">Channel</button></th>
+          <th scope="col" data-sort="text" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead">Date</button></th>
+        </tr>
+      </thead>
+      <tbody>
+        <template>
+          <tr>
+            <th scope="row" data-cell="company">
+              {companies().map(({ facts }) => (
+                <span class="index__company" data-is={facts.slug} data-v={facts.shortName.toLowerCase()}>
+                  <Logo slug={facts.slug} name={facts.shortName} />
+                  <a class="index__link" href={href(`/c/${facts.slug}/`)}>{facts.shortName}</a>
+                </span>
+              ))}
+            </th>
+            <td data-cell="rating_overall">
+              {[1, 2, 3, 4, 5].map((n) => <div data-is={n}><Measure value={figure(String(n), '/ 5', (n / 5) * 100, good.rating(n))} compact /></div>)}
+            </td>
+            <td data-cell="minutes_to_human">
+              <span class="dim" data-is="null" data-v="">No wait time</span>
+              <div data-wait><Measure value={figure('0', 'min')} compact /></div>
+            </td>
+            <td data-cell="reached_human">
+              {HUMAN.map(([is, kind, label]) => <span class="index__route" data-is={is} data-v={label}><Glyph kind={kind} label="" small /> {label}</span>)}
+            </td>
+            <td data-cell="outcome">
+              {OUTCOME_ORDER.map((id, i) => <span class="index__route" data-is={id} data-v={i}><Glyph kind={GLYPH[id]} label="" small /> {OUTCOME[id]}</span>)}
+            </td>
+            <td data-cell="request">{Object.entries(REQUEST).map(([id, label]) => <span class="index__route" data-is={id} data-v={label}>{label}</span>)}</td>
+            <td data-cell="channel">{Object.entries(CHANNEL).map(([id, label]) => <span class="index__route" data-is={id} data-v={label}>{label}</span>)}</td>
+            <td data-cell="contacted_on"><span class="index__route" data-day></span></td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+
+    <div class="none" data-none hidden>
+      <p>You haven’t filed a report from this browser in the last {FILED_DAYS} days.</p>
+      <a class="btn btn--call" href={href('/report/')}><Icon name="flag" /> File a report</a>
+    </div>
+    <noscript><p>This page needs JavaScript, which is turned off in your browser.</p></noscript>
+  </div>
+
+  <script>
+    import type { Filed } from '../lib/filed.ts';
+    import { good, tone } from '../lib/scale.ts';
+    import { filed } from '../scripts/filed.ts';
+    import { flip } from '../scripts/flip.ts';
+
+    /** The wait bar runs from 0 to an hour, as on the index (WAIT_SCALE in measures.ts, which reads the data files). */
+    const HOUR = 60;
+    const day = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    const table = document.querySelector<HTMLTableElement>('table[data-filed]')!;
+    const body = table.tBodies[0];
+    const template = body.querySelector('template')!;
+    const blank = template.content.querySelector('tr')!;
+    template.remove();
+
+    function rowOf(report: Filed): HTMLTableRowElement | null {
+      const row = blank.cloneNode(true) as HTMLTableRowElement;
+      for (const cell of row.cells) {
+        const value = String(report[cell.dataset.cell as keyof Filed]);
+        const options = [...cell.querySelectorAll<HTMLElement>('[data-is]')];
+        const fits = options.find((option) => option.dataset.is === value);
+        for (const option of options) if (option !== fits) option.remove();
+        cell.dataset.v = fits?.dataset.v ?? value;
+      }
+      // a company that is no longer listed has no page to go to
+      if (!row.querySelector('.index__link')) return null;
+      const wait = row.querySelector<HTMLElement>('[data-wait]')!;
+      const minutes = report.minutes_to_human;
+      if (minutes === null) wait.remove();
+      else {
+        const whole = minutes >= 1440;
+        wait.querySelector('.num')!.textContent = whole ? '24+' : String(minutes);
+        wait.querySelector('.measure__unit')!.textContent = whole ? 'hours' : 'min';
+        const rail = wait.querySelector<HTMLElement>('.rail')!;
+        rail.style.setProperty('--value', String(Math.min(100, (minutes / HOUR) * 100)));
+        rail.style.setProperty('--fill', tone(good.wait(minutes)));
+      }
+      row.querySelector('[data-day]')!.textContent = day.format(Date.parse(report.contacted_on));
+      return row;
+    }
+
+    const rows = filed().map(rowOf).filter((row) => row !== null);
+    body.append(...rows);
+    table.hidden = !rows.length;
+    document.querySelector<HTMLElement>('[data-none]')!.hidden = rows.length > 0;
+
+    let move = () => {};
+    table.addEventListener('onhold:sorting', () => { move = flip([...body.rows]); });
+    table.addEventListener('onhold:sorted', () => move());
+    // The company name is the real link. A click anywhere else on its row follows it.
+    body.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement;
+      if (target.closest('a') || window.getSelection()?.toString()) return;
+      target.closest('tr')?.querySelector<HTMLAnchorElement>('.index__link')?.click();
+    });
+  </script>
+</Base>
+
+<style>
+  .page {
+    padding-bottom: var(--s-8);
+  }
+  .index[hidden],
+  .none[hidden] {
+    display: none;
+  }
+  .index__first {
+    width: 20%;
+  }
+  .none {
+    display: grid;
+    justify-items: start;
+    gap: var(--s-4);
+  }
+  @media (max-width: 1180px) {
+    .index thead {
+      display: block;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--edge);
+    }
+    .index__route {
+      gap: 6px;
+      min-height: 20px;
+      font-size: 0.8125rem;
+    }
+    .index :global(.glyph) {
+      width: 20px;
+      height: 20px;
+    }
+    .index :global(.glyph svg) {
+      width: 13px;
+      height: 13px;
+    }
+  }
+</style>

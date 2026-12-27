@@ -39,6 +39,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
   </div>
 
   <script>
+    import { forgetFiled } from '../scripts/filed.ts';
     import { CHECK_GONE, botTest } from '../lib/bot-test.ts';
     import { CODE_DAYS, DELETE_CODE, codeDay } from '../../shared/delete-code.ts';
 
@@ -71,6 +72,7 @@ import { CODE_DAYS } from '../../shared/delete-code.ts';
           signal: AbortSignal.timeout(30_000),
         });
         if (!response.ok) return fail(REFUSED[response.status] ?? 'Something broke on our end and we didn’t get your code. Please try again in a few minutes.');
+        void forgetFiled(code);
         form.hidden = true;
         const done = document.querySelector<HTMLElement>('[data-done]')!;
         done.hidden = false;

@@ -1,9 +1,9 @@
 /**
- * What stays in the visitor's own browser between visits: the hold clock, their answers to the debate, the best game and
- * the waits they reported. The answers are counted on the server as well (debate.ts). The privacy page lists it all and
- * can clear it.
+ * What stays in the visitor's own browser between visits: the hold clock, their answers to the debate, the best game,
+ * the waits they reported and the reports they filed lately (filed.ts). The answers are counted on the server as well
+ * (debate.ts). The privacy page lists it all and can clear it.
  */
-export const KEPT = { clock: 'onhold:clock', debate: 'onhold:debate', game: 'onhold:game', sent: 'onhold:sent' } as const;
+export const KEPT = { clock: 'onhold:clock', debate: 'onhold:debate', game: 'onhold:game', sent: 'onhold:sent', reports: 'onhold:reports' } as const;
 type Name = keyof typeof KEPT;
 
 export function recall<T>(name: Name): T | null {

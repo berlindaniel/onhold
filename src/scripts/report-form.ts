@@ -5,6 +5,7 @@ import { botTest } from '../lib/bot-test.ts';
 import { clockAnswers, type Clock } from '../lib/clock.ts';
 import type { Draft } from '../../shared/draft.ts';
 import { review } from './draft.ts';
+import { filed, remember } from './filed.ts';
 import { keep as store, recall } from './kept.ts';
 import { reportAnswers } from './report-answers.ts';
 import { reportCard } from './report-card.ts';
@@ -21,6 +22,7 @@ const steps = reportSteps(form, answers);
 const checked = review(form, answers, steps);
 reportControls(form, answers);
 reportCard(page.querySelector('[data-card]')!, form, answers);
+page.querySelector<HTMLElement>('[data-filed]')!.hidden = !filed().length;
 
 const botEl = page.querySelector<HTMLElement>('[data-bot-test]');
 let from: Element | null = null;
@@ -132,7 +134,9 @@ form.addEventListener('submit', async (event) => {
   if ('problem' in result) return fail(result.problem);
   sent = true;
   forget();
-  receipt(page, answers, `${result.day.replaceAll('-', '')}-${saved.secret}`);
+  const code = `${result.day.replaceAll('-', '')}-${saved.secret}`;
+  void remember(answers, result.day, code);
+  receipt(page, answers, code);
 });
 
 /** Without a backend a report is a GitHub issue. Headings and options match .github/ISSUE_TEMPLATE/report.yml, which the ingester reads. */
