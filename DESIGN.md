@@ -446,7 +446,7 @@ NPS has a row of its own under them, because it isn't part of the Overall Score 
 Three equal columns, rows of two at 1080px and under, phones included. A solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to Daily values and Our Methods close the section.
 
 ### Why we built Onhold (`why.astro`)
-The founders' own story, in their words (2026-12-26). Its three pictures and two bars repeat only what the text says. Text changes are theirs.
+A post, not a page of parts (owner's request, 2026-12-26: no visuals, centered, quoted sections that appear while reading). One centered column of 40rem at 20px, with lines of the story set large and wider than the text. Ink runs down each passage as it comes up the screen, and the case manager's answer comes back four times. Without support for scroll timelines, or with reduced motion, everything is there from the start. Every fact is the founders' own.
 
 ### Spec list (`.spec`)
 A `dl` of label (2 parts) and value (3 parts), one Line rule between rows. A Source row holds the keys and comes last.
