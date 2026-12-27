@@ -34,7 +34,7 @@ Onhold is a stats-oriented aggregator of how companies' customer support actuall
 
 It is built to make visitors want to take part (owner's request, 2026-12-25: "a more gamified, live-updating, compelling platform" with a "clear provocative edge"): questions on AI in customer service with a running count of the answers, a guessing game about cited facts, a clock for people who are on hold, and live reports. The edge comes from questions and sourced figures, never from a claim about a company.
 
-It also sets the two kinds of help side by side on `/ai-vs-human/`, as the owner laid it out on 2026-12-24: industry trends (the share handled by AI against people, with average quality on the same days), an interactive map of who answers first at each company, and how to keep holding companies accountable with resources on Onhold and beyond it.
+It also sets the two kinds of help side by side on `/ai-vs-human/`, as the owner laid it out on 2026-12-24: industry trends (who answers first today from cited facts, then the share handled by AI against people with average quality on the same days, from real reports only), an interactive map of who answers first at each company, and how to keep holding companies accountable with resources on Onhold and beyond it.
 
 Every company carries an **Overall Score** (owner's request, 2026-12-25) and the same three measures: **Availability Score** (cited facts), **Speed** and **Quality** (consumer reports). The Overall Score is an absolute number from 0 to 100 with fixed weights: outcomes count the most, then availability and speed equally, then everything else.
 
@@ -44,7 +44,7 @@ Success means a visitor can decide how to contact a company, or whether to pick 
 
 ## Positioning
 
-Review sites rate the whole company. Onhold rates only the support flow, separates sourced facts from opinion, and publishes the evidence, the method and the collection pipeline in the open. **(inferred)**
+Review sites rate the whole company. Onhold rates only the support flow, separates sourced facts from opinion, publishes the evidence, and explains its method without printing the formula (owner's request, 2026-12-26). **(inferred)**
 
 ## Operating Context
 
@@ -82,7 +82,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 2. Every figure shows its source, sample size and date.
 3. On the customer's side and fair to companies: say plainly what a bad call feels like, but take no points off for using automation, and say nothing about one company that its sources or reports do not show. Publish corrections and replies.
 4. Answer the immediate question first: how do I reach someone who can fix this, right now?
-5. The method and the data are public and repeatable.
+5. The data and its sources are public. The method is explained well enough to trust, without weights, limits or the signs of a fake report (owner's request, 2026-12-26).
 6. A guide never invents a tip. Its routes and shortcuts come from cited sources by one fixed rule for every company; reports are shown apart from it, counted and labeled.
 
 ## Accessibility & Inclusion

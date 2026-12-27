@@ -28,7 +28,7 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
     title: 'Using Onhold',
     id: 'using',
     questions: [
-      { id: 'what', q: 'What is Onhold?', a: 'Onhold shows you the most direct way to reach a real person at a company, and what other customers experienced when they tried.', links: [[href('/how/'), 'How to use Onhold']] },
+      { id: 'what', q: 'What is Onhold?', a: 'Onhold shows you the most direct way to reach a real person at a company, and what other customers experienced when they tried.', links: [[href('/how/'), 'How to use Onhold'], [href('/why/'), 'Why we built Onhold']] },
       { id: 'part', q: 'Do you work for these companies?', a: 'No. We can’t see your account, change your booking or send you money.' },
       { id: 'cost', q: 'Do I need an account?', a: BACKEND ? 'No. You only need a free GitHub account to correct a fact.' : 'Not to read. To send a report or correct a fact, you’ll need a free GitHub account.', links: [[href('/privacy/'), 'Privacy']] },
       { id: 'numbers', q: 'Where do the phone numbers come from?', a: 'The companies’ own pages and other public pages. Tap any source number on a company page to see exactly where a fact came from.', links: [[href('/method/#collect'), 'How we collect facts']] },
@@ -41,9 +41,10 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
     title: 'Scores',
     id: 'scores',
     questions: [
-      { id: 'score', q: 'How is a score made?', a: 'Tap any score on the list of companies to see what went into it.', links: [[href('/method/#score'), 'All scoring rules']] },
-      { id: 'overall', q: 'What is the Overall Score?', a: 'It is one number from 0 to 100 for a company’s customer service. Outcomes count the most. Availability and speed come next and count equally. Human help and who answers first count the least.', links: [[href('/method/#overall'), 'How the points add up']] },
-      { id: 'sample', q: 'What does “Sample” mean?', a: `Those numbers are made up. We replace them once a company has ${MIN_SCORE_N} real reports from ${MIN_SCORE_DAYS} different days within a month.`, links: [[href('/method/#sample'), 'How the sample is made']] },
+      { id: 'score', q: 'How is a score made?', a: 'Tap any score on the list of companies to see what went into it.', links: [[href('/method/#score'), 'How scoring works']] },
+      { id: 'overall', q: 'What is the Overall Score?', a: 'It is one number from 0 to 100 for a company’s customer service. Outcomes count the most. Availability and speed come next and count equally. Human help and who answers first count the least.', links: [[href('/method/#overall'), 'What goes into each score']] },
+      { id: 'nps', q: 'What is NPS?', a: 'NPS® (Net Promoter Score) shows how likely customers are to recommend a company. It is the share who answer 9 or 10 out of 10, minus the share who answer 0 to 6, so it runs from −100 to 100. It doesn’t count toward the Overall Score. NPS is a registered trademark of Bain & Company, NICE Systems and Fred Reichheld.', links: [['https://nps.bain.com/resources/trademarks-and-licensing', 'Bain & Company']] },
+      { id: 'sample', q: 'What does “Sample” mean?', a: `Those numbers are made up. We replace them once a company has ${MIN_SCORE_N} real reports from ${MIN_SCORE_DAYS} different days within a month.`, links: [[href('/method/#sample'), 'More about sample data']] },
       { id: 'pay', q: 'Can a company pay for a better score?', ...(BACKEND
         ? { a: 'No. Nobody can pay to change a score or remove a report. We may sell totals based on published reports, but buyers have no say in the scores.', links: [[href('/privacy/#use-title'), 'What we may sell']] as [string, string][] }
         : { a: 'No. Nobody can pay to change a score or remove a report.' }) },
@@ -58,7 +59,7 @@ const GROUPS: { title: string; id: string; questions: Question[] }[] = [
       ...(BACKEND?.draft
         ? [{ id: 'aloud', q: 'Can I describe what happened out loud?', a: 'Yes. Our AI tooling will populate the form on your behalf, and you can change anything before submitting.', links: [[href('/report/'), 'File a report'], [href('/privacy/#aloud-title'), 'What happens to what you say']] } as Question]
         : []),
-      { id: 'bots', q: 'Why do you ask about bots?', a: 'To show how much of customer service is automated, and whether it actually helps. Using AI doesn’t change a company’s Availability Score, Speed or Quality. It can change up to 10 of the 100 points in the Overall Score.' },
+      { id: 'bots', q: 'Why do you ask about bots?', a: 'To show how much of customer service is automated, and whether it actually helps. Using AI doesn’t change a company’s Availability Score, Speed or Quality. It counts a little toward the Overall Score.' },
       BACKEND
         ? { id: 'name', q: 'Will people see my name?', a: 'No. We don’t ask for your name or email. Anyone can read your comment, so leave private details out of it.' }
         : { id: 'name', q: 'Will people see my name?', a: 'People see the name of the GitHub account you send it with. Please leave names, account numbers and phone numbers out of your comment.' },

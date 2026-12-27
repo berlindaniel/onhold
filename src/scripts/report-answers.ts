@@ -11,7 +11,7 @@ export type Value = string | number | boolean;
 
 const FIELDS: Field[] = [
   'company', 'request', 'channel', 'contacted_on', 'reached_human', 'minutes_to_human', 'ai_share', 'reached_by', 'outcome', 'contacts',
-  'rating_people', 'rating_automation', 'rating_access', 'rating_speed', 'rating_resolution', 'rating_overall',
+  'rating_people', 'rating_automation', 'rating_access', 'rating_speed', 'rating_resolution', 'rating_overall', 'recommend',
   'comment', 'contacted_hour', 'total_minutes', 'cost_usd',
 ];
 const OPTIONAL = new Set<Field>(['reached_by', 'comment', 'contacted_hour', 'total_minutes', 'cost_usd']);
@@ -65,7 +65,7 @@ export function reportAnswers(form: HTMLFormElement) {
       case 'contacted_hour': return input(field).value ? Number(input(field).value.slice(0, 2)) : null;
       case 'total_minutes':
       case 'cost_usd': return numberIn(field);
-      default: return picked(field) ? (field.startsWith('rating_') ? Number(picked(field)) : picked(field)) : null;
+      default: return picked(field) ? (field.startsWith('rating_') || field === 'recommend' ? Number(picked(field)) : picked(field)) : null;
     }
   }
   const read = (field: Field): Value | null => (pending.has(field) || skipped(field) ? null : shown(field));

@@ -4,15 +4,15 @@
  * Phone status and Route to human are left out, because the Availability Score already counts staffed hours and routes.
  * The public record is left out, because only some industries have one.
  */
-import { WAIT_POOR, good } from './scale.ts';
+import { good } from './scale.ts';
 
-/** The weights add up to 100. Our Methods prints this list. */
+/** The weights add up to 100. Pages say in words which part counts more and never print them (owner's request, 2026-12-26). */
 export const OVERALL_PARTS = [
-  { id: 'outcomes', label: 'Outcomes', max: 40, rule: 'Half comes from the Quality score and half from the share of problems that were fixed.' },
-  { id: 'availability', label: 'Availability', max: 25, rule: 'The Availability Score.' },
-  { id: 'speed', label: 'Speed', max: 25, rule: `The wait for a person. No wait earns every point, and ${WAIT_POOR} minutes or more earns 0.` },
-  { id: 'human', label: 'Human help', max: 5, rule: 'How much of the help came from people instead of menus, bots and AI.' },
-  { id: 'first', label: 'Who answers first', max: 5, rule: 'A person earns every point, a menu earns half and AI earns 0. We average phone and chat. If neither is confirmed, it earns 0.' },
+  { id: 'outcomes', label: 'Outcomes', max: 40 },
+  { id: 'availability', label: 'Availability', max: 25 },
+  { id: 'speed', label: 'Speed', max: 25 },
+  { id: 'human', label: 'Human help', max: 5 },
+  { id: 'first', label: 'Who answers first', max: 5 },
 ] as const;
 
 export interface OverallInput {
@@ -45,5 +45,3 @@ export function overallPoints({ quality, resolved, availability, speed, human, a
   return OVERALL_PARTS.map(({ max }, i) => reached[i] * max);
 }
 export const sum = (points: number[]) => points.reduce((a, b) => a + b, 0);
-/** Points as printed: one decimal, and none when it is 0. */
-export const points = (value: number) => String(Number(value.toFixed(1)));

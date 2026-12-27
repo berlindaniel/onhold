@@ -5,7 +5,7 @@
 import type { RatingDimension, ReachedBy, Report } from '../../pipeline/schema.ts';
 import type { DraftField } from '../../shared/draft.ts';
 
-export type Field = DraftField | 'comment';
+export type Field = DraftField | 'comment' | 'recommend';
 export type RatingField = `rating_${RatingDimension}`;
 
 export const STEPS = [
@@ -28,6 +28,7 @@ export const ASK = {
   reached_by: { label: 'How did you reach the person?' },
   outcome: { label: 'Did your problem get fixed?' },
   contacts: { label: 'How many times did you have to contact them?' },
+  recommend: { label: 'How likely are you to recommend them to a friend?' },
   comment: { label: 'Your comment' },
   contacted_hour: { label: 'What time did you contact them?' },
   total_minutes: { label: 'Total time you spent (minutes)' },
@@ -40,7 +41,7 @@ export const SHORT: Record<Field, string> = {
   reached_human: 'whether you reached a person', minutes_to_human: 'your wait', ai_share: 'how much was a bot', reached_by: 'how you reached a person',
   outcome: 'whether it got fixed', contacts: 'how many times you contacted them', rating_people: 'your rating of the person', rating_automation: 'your rating of the bot',
   rating_access: 'your rating for getting through', rating_speed: 'your rating for speed', rating_resolution: 'your rating for the result', rating_overall: 'your overall rating',
-  comment: 'your comment', contacted_hour: 'the time', total_minutes: 'your total time', cost_usd: 'the fees',
+  recommend: 'how likely you are to recommend them', comment: 'your comment', contacted_hour: 'the time', total_minutes: 'your total time', cost_usd: 'the fees',
 };
 
 export const REQUESTS: Record<Report['request'], string> = {
@@ -70,6 +71,8 @@ export const STARS: Record<RatingField, { label: string; ask: string; words: rea
   rating_resolution: { label: 'Result', ask: 'Did you get what you asked for?', words: ['Nothing', 'Not much', 'Some of it', 'Most of it', 'All of it'] },
   rating_overall: { label: 'Overall', ask: 'How was it from start to finish?', words: ['Awful', 'Bad', 'Okay', 'Good', 'Great'] },
 };
+/** The two ends of the scale from 0 to 10, as NPS words them. */
+export const LIKELY = ['Not at all likely', 'Extremely likely'] as const;
 export const DUEL = {
   bot: 'You only need to rate the bot.',
   person: 'You only need to rate the person.',

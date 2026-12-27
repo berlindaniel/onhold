@@ -23,14 +23,14 @@ import { ROOT, parseArgs } from './lib/io.ts';
 import { connect } from './lib/crawl-db.ts';
 
 /** Raise when a column is added, removed or changes meaning. */
-const SCHEMA_VERSION = 2;
+const SCHEMA_VERSION = 3;
 
 const DATASETS = {
   company_day: { from: 'export.company_day', columns: '*', where: '' },
   support_flows: { from: 'export.support_flows', columns: '*', where: '' },
   report_rows: {
     from: 'export.report_base',
-    columns: 'id, schema_version, company, industry, week, day_part, request, channel, ai_share, reached_human, reached_by, contacts, outcome, minutes_to_human, total_minutes, cost_band, rating_overall, rating_access, rating_speed, rating_resolution, rating_people, rating_automation, comment, consent_version',
+    columns: 'id, schema_version, company, industry, week, day_part, request, channel, ai_share, reached_human, reached_by, contacts, outcome, minutes_to_human, total_minutes, cost_band, rating_overall, rating_access, rating_speed, rating_resolution, rating_people, rating_automation, recommend, comment, consent_version',
     where: 'where consent_commercial',
     archived: 'consent_commercial',
   },

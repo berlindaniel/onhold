@@ -49,8 +49,8 @@ export function reportSteps(form: HTMLFormElement, answers: Answers) {
         const ask = answers.asks.get(field)!;
         const skip = answers.skipped(field);
         ask.hidden = skip || (!together && !known);
-        // the stars come as one set, so none of them waits for another
-        if (!skip && !field.startsWith('rating_')) known &&= !answers.open(field);
+        // the stars and the last question come as one set, so none of them waits for another
+        if (!skip && !field.startsWith('rating_') && field !== 'recommend') known &&= !answers.open(field);
       }
       for (const group of stage.el.querySelectorAll<HTMLElement>('[data-with]')) group.hidden = !together && !known;
       const done = !openIn(stage).length;

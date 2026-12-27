@@ -416,6 +416,8 @@ export const Snapshot = z.object({
   /** share of reports that reached an agent, 0 to 100 */
   agentRate: z.number().nullable(),
   resolvedRate: z.number().nullable(),
+  /** -100 to 100. Days before 2026-12-27 have none */
+  nps: z.number().min(-100).max(100).nullable().optional(),
 });
 export const SnapshotsFile = z.object({ slug: z.string(), snapshots: z.array(Snapshot) });
 export type Snapshot = z.infer<typeof Snapshot>;

@@ -333,6 +333,34 @@ test('no figures below ten reports on seven days', async () => {
   assert.equal((await compare(mixed(40, () => ({ contacted_on: today })))).quality, null, 'one day');
 });
 
+test('NPS: from the form to the snapshot, only answers count, and one busy day cannot decide it', async () => {
+  await clean();
+  assert.equal((await send({ recommend: 9 })).recommend, 9);
+  assert.equal((await send()).recommend, null, 'a form opened before the question existed');
+  for (const recommend of [-1, 11, 4.5]) assert.equal(await submit(report({ recommend })), 400);
+
+  const nps = async (rows: Row[]) => {
+    await clean();
+    await insert(rows);
+    await refresh();
+    return (await sql<{ nps: number | null }[]>`select round(nps, 1)::float8 as nps from intake.window_stats(${A}, ${today})`)[0].nps;
+  };
+  // 5 of 10 say 9 or 10, 3 say 6 or less
+  const ten = [10, 9, 9, 10, 9, 8, 7, 6, 0, 3];
+  const answered = mixed(10, (i) => ({ recommend: ten[i] }));
+  assert.equal(await nps(answered), 20);
+  assert.equal(await nps([...answered, ...mixed(20)]), 20, 'reports without an answer change nothing');
+  assert.equal(await nps([...answered.slice(1), ...mixed(20)]), null, 'nine answers are too few');
+  assert.equal(await nps(mixed(12, (i) => ({ recommend: 10, contacted_on: daysAgo(i % 6) }))), null, 'six different days');
+  const flooded = await nps([...answered, ...mixed(50, () => ({ recommend: 0, contacted_on: daysAgo(3), received_on: daysAgo(10) }))]);
+  // the flood of 50 weighs 5: (5 - 3 - 5) of 15
+  assert.equal(flooded, -20);
+
+  await nps(answered);
+  await rpc('take_snapshot', { facts: [{ company: A, name: 'Test A', industry: 'airline', scoring_version: 1, availability: 50, automation_first: null, staffed_hours: null }] }, true);
+  assert.equal(Number((await sql`select nps from public.company_snapshots where company = ${A} and day = ${today}`)[0].nps), 20);
+});
+
 test('one busy day cannot decide a score, and the database and the site agree', async () => {
   const honest = mixed(12, () => ({ rating_overall: 2 }));
   const flood = mixed(50, () => ({ rating_overall: 5, contacted_on: daysAgo(3), received_on: daysAgo(10), minutes_to_human: 0, reached_human: true, reached_by: 'asked', rating_people: 5 }));

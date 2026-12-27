@@ -132,7 +132,7 @@ These are defined twice, in `intake.recompute()` and in `dayWeights()` in `src/l
 Change both together and raise `SCORING_VERSION`.
 
 The built pages show sample figures for a company until one of its daily snapshots has a real one (`src/lib/data.ts`).
-The industry trends on `/ai-vs-human/` average the same daily snapshots (`src/lib/industry.ts`). An industry shows its sample until 3 of its companies have real figures.
+The industry trends on `/ai-vs-human/` average the same daily snapshots (`src/lib/industry.ts`). They never use sample figures: an industry has no line until 3 of its companies have real ones.
 
 ## Collection
 
@@ -277,6 +277,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `supabase/migrations/20261226100000_debate_votes.sql` | Answers in the AI debate. |
 | `supabase/migrations/20261226110000_company_requests.sql` | Companies people ask for. |
 | `supabase/migrations/20261226120000_filing_time.sql` | How long people take to fill in a report, for the average on the home page. |
+| `supabase/migrations/20261226130000_nps.sql` | NPS: how likely people are to recommend a company, from 0 to 10. |
 
 ### Pipeline scripts
 

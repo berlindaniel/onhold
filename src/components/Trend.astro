@@ -1,46 +1,68 @@
 ---
 /**
- * One small graph per measure, all drawn the same way, and one range for all of them.
- * The number on top is the average of the range. Point at a day on any graph, or use the arrow keys: every graph
- * shows that day, and one without data that day keeps its average.
+ * The scores of a company, each once, as a graph over time (owner's request, 2026-12-26: one source of the data, with the
+ * latest score marked in the pane). The Overall Score has a tier of its own. Below it stand the scores that feed it, one
+ * column for each group in the order it counts. One range serves every graph. Point at a day on any of them, or use the
+ * arrow keys: every graph shows that day.
  */
 import Change from './Change.astro';
-import Icon from './Icon.astro';
+import Glyph from './Glyph.astro';
 import ScaleKey from './ScaleKey.astro';
-import { DEFAULT_RANGE, RANGES, SERIES, SPAN, change, height, joins, path, summary, type Trend } from '../lib/trend.ts';
-import { MEASURES } from '../lib/measures.ts';
+import { href, type Company } from '../lib/data.ts';
+import { ANSWER } from '../lib/first-answer.ts';
+import { DEFAULT_RANGE, RANGES, SERIES, SPAN, change, height, joins, latest, path, type SeriesId, type Trend } from '../lib/trend.ts';
 import { tone } from '../lib/scale.ts';
 
 interface Props {
+  company: Company;
   trend: Trend;
 }
-const { trend } = Astro.props;
-/** The measures at the top of the page: on a phone they already gave their change there. */
-const LEADS = new Set<string>(MEASURES.map((m) => m.id));
+const { company, trend } = Astro.props;
 const last = trend.days.at(-1)!;
-const first = trend.days.at(-1 - DEFAULT_RANGE.span)!;
-const cells = SERIES.map((s) => {
-  const values = trend.days.map((d) => d.values[s.id]);
+/** Opens on a month, or on a week while the Overall Score has less than a week behind it: a short line in a wide pane says little. */
+const scored = trend.days.filter((d) => d.values.overall !== null).length;
+const open = scored > 0 && scored <= 8 ? RANGES.find((r) => r.span === 7)! : DEFAULT_RANGE;
+const first = trend.days.at(-1 - open.span)!;
+
+/** In the order they count. What each one weighs is not printed (owner's request, 2026-12-26). */
+const GROUPS: { id: string; name: string; counts: string; series: SeriesId[] }[] = [
+  { id: 'outcomes', name: 'Outcomes', counts: 'Count the most', series: ['quality', 'resolved'] },
+  { id: 'access', name: 'Availability and speed', counts: 'Count equally', series: ['availability', 'speed'] },
+  { id: 'human', name: 'Human help', counts: 'Counts the least', series: ['agent'] },
+];
+/** Overall first, then as the groups list them. */
+const rated = trend.days.some((d) => d.values.nps !== null);
+const ORDER: SeriesId[] = ['overall', ...GROUPS.flatMap((g) => g.series), ...(rated ? ['nps' as const] : [])];
+const cells = ORDER.map((id) => {
+  const s = SERIES.find((x) => x.id === id)!;
+  const values = trend.days.map((d) => d.values[id]);
+  const percent = s.unit.startsWith('%') ? '%' : '';
+  const now = latest(trend.days, s);
+  const moved = change(trend.days, s);
   return {
     s,
-    // a record shorter than a month says so once, under the measure at the top of the page
-    moved: change(trend.days, s),
+    moved: moved && !('from' in moved) ? moved : null,
     sample: trend.sample && !s.cited,
-    now: last.values[s.id],
-    top: summary(trend.days, s, DEFAULT_RANGE),
-    tops: Object.fromEntries(RANGES.map((r) => [r.span, summary(trend.days, s, r)])),
-    start: trend.days.find((d) => d.values[s.id] !== null)?.day ?? null,
+    now: now && { text: s.value(now.value) + percent, level: height(s, now.value), day: now.day },
+    unit: s.unit.replace('%', '').trim(),
     at: values.map((v) => (v === null ? null : Number(height(s, v).toFixed(1)))),
-    shown: values.map((v) => (v === null ? null : s.value(v))),
+    shown: values.map((v) => (v === null ? null : s.value(v) + percent)),
   };
 });
-const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, shown, tops, start }) => ({ at, shown, tops, start })) };
+type Cell = (typeof cells)[number];
+const cellOf = (id: SeriesId) => cells.find((x) => x.s.id === id)!;
+const top = cellOf('overall');
+const data = { days: trend.days.map((d) => d.day), series: cells.map(({ s, at, shown, unit }) => ({ label: s.label, at, shown, unit })) };
+const doors = [['Phone', company.door.phone], ['Chat', company.door.chat]] as const;
+
+/** Where the latest score stands in the pane, and its color. */
+const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:${tone(c.now.level)}` : undefined);
 ---
-<div class="trend" data-trend data-values={JSON.stringify(data)} style={`--zoom:${SPAN / DEFAULT_RANGE.span}`}>
+<div class="trend" data-trend data-values={JSON.stringify(data)} style={`--zoom:${SPAN / open.span}`}>
   <div class="sectionhead">
-    <h2 id="trend-title">Trends</h2>
+    <h2 id="scores-title">Scores</h2>
     <div class="seg" role="group" aria-label="Time range of all graphs">
-      {RANGES.map((r) => <button type="button" class="seg__btn" data-span={r.span} aria-label={r.name} aria-pressed={String(r === DEFAULT_RANGE)}>{r.id}</button>)}
+      {RANGES.map((r) => <button type="button" class="seg__btn" data-span={r.span} aria-label={r.name} aria-pressed={String(r === open)}>{r.id}</button>)}
     </div>
   </div>
 
@@ -50,33 +72,84 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     </linearGradient>
   </svg>
 
-  <div class="trend__grid" data-grid tabindex="0" role="group" aria-label="Trend graphs. Left and right arrow keys select a day.">
-    {cells.map(({ s, sample, now, top, moved }) => (
-      <div class:list={['tcell', sample && 'tcell--sample', LEADS.has(s.id) && 'tcell--lead']} data-cell>
-        <h3 class="tcell__label">{s.label} {sample && <span class="sample">Sample</span>}</h3>
-        <p class="tcell__figure">
-          <span class="num" data-value>{top?.value ?? 'No data'}</span>
-          <span class:list={['tcell__unit', s.unit.startsWith('%') && 'tcell__unit--tight']}>{top && s.unit}</span>
-          <span class="tcell__day" data-day>{top?.note}</span>
-        </p>
-        <div class="tcell__change">{moved && !('from' in moved) && <Change value={moved} />}</div>
-        <div class="tcell__chart">
-          <ul class="tcell__scale" aria-hidden="true">{s.ticks.map((t) => <li>{t}</li>)}</ul>
-          <div class="tcell__plot" data-plot>
-            <svg viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none" aria-hidden="true"><path class="line line--join" d={joins(trend.days, s)} /><path class="line" d={path(trend.days, s)} /></svg>
-            {s.ends && <><span class="end end--top"><Icon name="arrow" /> {s.ends[0]}</span><span class="end end--bottom"><Icon name="arrow" /> {s.ends[1]}</span></>}
-            <span class="cross" data-cross hidden></span>
-            <span class="dot" data-dot style={now === null ? undefined : `left:100%;top:${100 - height(s, now)}%;--tone:${tone(height(s, now))}`} hidden={now === null}></span>
-            <span class="tcell__note" data-note hidden></span>
+  <div class="tiers" data-grid tabindex="0" role="group" aria-label="Score graphs. Left and right arrow keys select a day.">
+    {[top].map((c) => (
+      <div class:list={['lead', c.sample && 'is-sample']} data-cell>
+        <div class="lead__head">
+          <h3 class="lead__label">{c.s.label} {c.sample && <span class="sample">Sample</span>}</h3>
+          {c.moved && <Change value={c.moved} />}
+        </div>
+        <div class="graph">
+          <ul class="graph__scale" aria-hidden="true">{c.s.ticks.map((t) => <li>{t}</li>)}</ul>
+          <div class="graph__plot" data-plot>
+            <svg viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none" aria-hidden="true"><path class="line line--join" d={joins(trend.days, c.s)} /><path class="line" d={path(trend.days, c.s)} /></svg>
+            <span class="cross" data-cross hidden></span><span class="dot dot--pick" data-pick hidden></span><span class="tip" data-tip hidden></span>
+            {c.now && c.now.day === last.day && <span class="dot" style={at(c)}></span>}
+            <span class="graph__note" data-note hidden></span>
           </div>
-          <p class="tcell__dates" aria-hidden="true"><span data-from>{first.day}</span><span>{last.day}</span></p>
+          <p class="end" style={at(c)}>
+            {c.now ? <><span class="num" data-part="overall-figure">{c.now.text}</span> <span class="end__unit">{c.unit}</span>{c.now.day !== last.day && <span class="end__unit">{c.now.day}</span>}</> : <span class="end__unit">No score yet</span>}
+          </p>
+          <p class="graph__dates" aria-hidden="true"><span data-from>{first.day}</span><span>{last.day}</span></p>
         </div>
       </div>
     ))}
-  </div>
 
-  {/* on a phone all graphs share these dates, printed once */}
-  <p class="trend__dates" aria-hidden="true"><span data-from-shared>{first.day}</span> – {last.day}</p>
+    <h3 class="made">What goes into it</h3>
+    <div class="groups">
+      {GROUPS.map((g) => (
+        <div class="group">
+          <div class="group__head"><h4>{g.name}</h4><p>{g.counts}</p></div>
+          {g.series.map(cellOf).map((c) => (
+            <div class:list={['factor', c.sample && 'is-sample']} data-cell>
+              <h5 class="factor__label">{c.s.label} {c.sample && <span class="sample">Sample</span>}</h5>
+              <div class="graph graph--small">
+                <ul class="graph__scale" aria-hidden="true">{c.s.ticks.map((t) => <li>{t}</li>)}</ul>
+                <div class="graph__plot" data-plot>
+                  <svg viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none" aria-hidden="true"><path class="line line--join" d={joins(trend.days, c.s)} /><path class="line" d={path(trend.days, c.s)} /></svg>
+                  <span class="cross" data-cross hidden></span><span class="dot dot--pick" data-pick hidden></span><span class="tip" data-tip hidden></span>
+                  {c.now && c.now.day === last.day && <span class="dot" style={at(c)}></span>}
+                  <span class="graph__note" data-note hidden></span>
+                </div>
+                <p class="end" style={at(c)}>
+                  {c.now ? <><span class="num" data-part={`${c.s.id}-figure`}>{c.now.text}</span> <span class="end__unit">{c.unit}</span>{c.now.day !== last.day && <span class="end__unit">{c.now.day}</span>}</> : <span class="end__unit">No data yet</span>}
+                </p>
+              </div>
+            </div>
+          ))}
+          {g.id === 'human' && (
+            <div class="factor">
+              <h5 class="factor__label">Who answers first</h5>
+              <dl class="doors">
+                {doors.map(([name, kind]) => <div><dt>{name}</dt><dd>{kind === 'none' ? ANSWER.none : <Glyph kind={kind} label={ANSWER[kind]} text small />}</dd></div>)}
+              </dl>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+
+    {rated ? [cellOf('nps')].map((c) => (
+      <div class="factor nps" data-cell>
+        <h3 class="factor__label">{c.s.label} <a href={href('/help/#nps')}>What is NPS?</a></h3>
+        <div class="graph graph--small">
+          <ul class="graph__scale" aria-hidden="true">{c.s.ticks.map((t) => <li>{t}</li>)}</ul>
+          <div class="graph__plot" data-plot>
+            <svg viewBox={`0 0 ${SPAN} 100`} preserveAspectRatio="none" aria-hidden="true"><path class="line line--join" d={joins(trend.days, c.s)} /><path class="line" d={path(trend.days, c.s)} /></svg>
+            <span class="cross" data-cross hidden></span><span class="dot dot--pick" data-pick hidden></span><span class="tip" data-tip hidden></span>
+            {c.now!.day === last.day && <span class="dot" style={at(c)}></span>}
+            <span class="graph__note" data-note hidden></span>
+          </div>
+          <p class="end" style={at(c)}><span class="num">{c.now!.text}</span>{c.now!.day !== last.day && <span class="end__unit">{c.now!.day}</span>}</p>
+        </div>
+      </div>
+    )) : (
+      <div class="factor nps nps--none">
+        <h3 class="factor__label">NPS <a href={href('/help/#nps')}>What is NPS?</a></h3>
+        <p>Not enough reports yet</p>
+      </div>
+    )}
+  </div>
 
   <div class="trend__foot">
     <ScaleKey label="Line color" />
@@ -90,54 +163,50 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
 
   interface Values {
     days: string[];
-    series: { at: (number | null)[]; shown: (string | null)[]; tops: Record<string, { value: string; note: string } | null>; start: string | null }[];
+    series: { label: string; at: (number | null)[]; shown: (string | null)[]; unit: string }[];
   }
   for (const root of document.querySelectorAll<HTMLElement>('[data-trend]')) {
     const { days, series } = JSON.parse(root.dataset.values!) as Values;
     const end = days.length - 1;
     const grid = root.querySelector<HTMLElement>('[data-grid]')!;
     const say = root.querySelector<HTMLElement>('[data-say]')!;
-    const shared = root.querySelector<HTMLElement>('[data-from-shared]')!;
+    const from = root.querySelector<HTMLElement>('[data-from]')!;
     const ranges = [...root.querySelectorAll<HTMLButtonElement>('[data-span]')];
     const cells = [...root.querySelectorAll<HTMLElement>('[data-cell]')].map((cell) => {
       const part = (name: string) => cell.querySelector<HTMLElement>(`[data-${name}]`)!;
-      return { label: cell.querySelector('h3')!.firstChild!.textContent!.trim(), plot: part('plot'), value: part('value'), unit: cell.querySelector<HTMLElement>('.tcell__unit')!, day: part('day'), cross: part('cross'), dot: part('dot'), note: part('note'), from: part('from') };
+      return { plot: part('plot'), cross: part('cross'), dot: part('pick'), tip: part('tip'), note: part('note') };
     });
     let span = Number(ranges.find((b) => b.getAttribute('aria-pressed') === 'true')!.dataset.span);
-    /** Index of the chosen day; null shows the average of the range. */
+    /** Index of the chosen day; null shows only the latest score. */
     let picked: number | null = null;
 
-    function draw() {
-      const i = picked ?? end;
-      const x = `${100 - ((end - i) / span) * 100}%`;
-      cells.forEach((cell, k) => {
-        const { at, shown, tops } = series[k];
-        const level = at[i];
-        const top = tops[span];
-        const chosen = picked !== null && shown[i] !== null;
-        if (top) cell.value.textContent = chosen ? shown[i] : top.value;
-        if (top) cell.day.textContent = chosen ? days[i] : top.note;
-        cell.cross.hidden = picked === null;
-        cell.cross.style.left = cell.dot.style.left = x;
-        cell.dot.hidden = level === null;
-        if (level === null) return;
-        cell.dot.style.top = `${100 - level}%`;
-        cell.dot.style.setProperty('--tone', tone(level));
-      });
-    }
     function pick(i: number | null) {
       picked = i === null ? null : Math.min(end, Math.max(end - span, i));
-      draw();
+      const x = picked === null ? 0 : 100 - ((end - picked) / span) * 100;
+      cells.forEach(({ cross, dot, tip }, k) => {
+        const level = picked === null ? null : series[k].at[picked];
+        cross.hidden = tip.hidden = picked === null;
+        dot.hidden = level === null;
+        if (picked === null) return;
+        cross.style.left = dot.style.left = tip.style.left = `${x}%`;
+        // the label slides along its own width, so it never leaves the graph
+        tip.style.translate = `${-x}%`;
+        tip.replaceChildren(Object.assign(document.createElement('b'), { textContent: series[k].shown[picked] ?? 'No data' }), ` ${days[picked]}`);
+        if (level === null) return;
+        dot.style.top = `${100 - level}%`;
+        dot.style.setProperty('--tone', tone(level));
+      });
     }
     function setRange() {
       root.style.setProperty('--zoom', String(end / span));
-      shared.textContent = days[end - span];
-      cells.forEach((cell, k) => {
-        cell.from.textContent = days[end - span];
+      from.textContent = days[end - span];
+      cells.forEach(({ note }, k) => {
         // a line needs two days: say why there is none
-        const points = series[k].at.slice(end - span).filter((v) => v !== null).length;
-        cell.note.hidden = points > 1;
-        cell.note.textContent = points === 1 && series[k].start === days[end] ? `Record start ${days[end]}` : points ? '1 day of data' : 'No data in range';
+        const known = series[k].at.slice(end - span).filter((v) => v !== null).length;
+        const start = series[k].at.findIndex((v) => v !== null);
+        const young = k === 0 && known > 1 && start > end - span;
+        note.hidden = known > 1 && !young;
+        note.textContent = young ? `Record starts ${days[start]}` : known ? '1 day of data' : 'No data in range';
       });
       pick(null);
     }
@@ -152,6 +221,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
       // A touch leaves the plot when the finger lifts; keep the chosen day on screen.
       plot.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') pick(null); });
     }
+    document.addEventListener('pointerdown', (event) => { if (picked !== null && !grid.contains(event.target as Node)) pick(null); });
     grid.addEventListener('blur', () => pick(null));
     grid.addEventListener('keydown', (event) => {
       const now = picked ?? end;
@@ -159,7 +229,7 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
       if (next === undefined) return;
       event.preventDefault();
       pick(next);
-      say.textContent = `${days[picked!]}. ${cells.map((cell) => `${cell.label} ${cell.value.textContent} ${cell.unit.textContent}`.trim().replace(' %', '%') + (cell.day.textContent === days[picked!] ? '' : ` ${cell.day.textContent}`)).join('. ')}`;
+      say.textContent = `${days[picked!]}. ${series.map((s) => `${s.label} ${s.shown[picked!] === null ? 'no data' : `${s.shown[picked!]} ${s.unit}`}`.trim()).join('. ')}`;
     });
 
     const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -167,22 +237,11 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
       if (Number(button.dataset.span) === span) return;
       for (const other of ranges) other.setAttribute('aria-pressed', String(other === button));
       span = Number(button.dataset.span);
-      grid.classList.remove('is-waiting');
       setRange();
       // the start date belongs to the new scale: it shows once the lines are there
-      if (!calm.matches) for (const { from } of cells) from.animate({ opacity: [0, 0, 1] }, { duration: 520 });
+      if (!calm.matches) from.animate({ opacity: [0, 0, 1] }, { duration: 520 });
     });
     setRange();
-
-    // The lines are drawn day by day, once, when the graphs are first seen.
-    if (!calm.matches && grid.getBoundingClientRect().top > innerHeight * 0.75) {
-      grid.classList.add('is-waiting');
-      new IntersectionObserver(([entry], seen) => {
-        if (!entry.isIntersecting) return;
-        grid.classList.remove('is-waiting');
-        seen.disconnect();
-      }, { rootMargin: '0px 0px -25% 0px' }).observe(grid);
-    }
   }
 </script>
 
@@ -192,77 +251,115 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     width: 0;
     height: 0;
   }
-  /* three equal cells. Label, figure, change and graph stand level across a row, also where a label takes two lines */
-  .trend__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--s-4);
+  .tiers {
     border-radius: var(--r-panel);
   }
-  .tcell {
+  /* the first tier: the one number, on the widest graph of the page */
+  .lead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-5);
+    padding: var(--s-5);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-panel);
+  }
+  .lead__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px var(--s-4);
+  }
+  .group__head :is(h4, p),
+  .factor__label {
+    margin: 0;
+  }
+  .lead__label,
+  .factor__label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    font-weight: 800;
+  }
+  .lead__label {
+    font-size: var(--t-h3);
+  }
+  .made {
+    margin: var(--s-6) 0 var(--s-4);
+    font-weight: 800;
+  }
+  /* the second tier: a column for each group. Names, labels and graphs stand level across the three */
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto auto auto;
+    gap: var(--s-4);
+  }
+  .group {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: subgrid;
-    grid-row: span 4;
-    row-gap: 0;
-    padding: var(--s-5);
-    border: 1.5px solid var(--edge);
-    border-radius: var(--r-panel);
+    grid-row: span 3;
   }
-  .tcell--sample {
-    border-style: dashed;
-  }
-  .tcell__label {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: start;
-    align-items: center;
-    gap: 6px 12px;
-    min-height: 28px;
+  .group__head h4 {
     font-size: var(--t-lead);
     font-weight: 800;
   }
-  .tcell__figure {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    margin-top: 8px;
-    white-space: nowrap;
-  }
-  .tcell__figure .num {
-    font-size: var(--t-h2);
-    line-height: 1.2;
-  }
-  .tcell--sample .num {
-    color: var(--ink-3);
-    font-weight: 700;
-  }
-  .tcell__unit {
-    color: var(--ink-3);
-    font-size: var(--t-small);
-    font-weight: 700;
-  }
-  .tcell__unit--tight {
-    margin-left: -4px;
-  }
-  .tcell__day {
-    margin-left: auto;
+  .group__head p {
     color: var(--ink-2);
-    font-size: var(--t-micro);
+    font-size: var(--t-small);
+  }
+  .factor {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--s-4);
+    padding: var(--s-4);
+    border: 1.5px solid var(--edge);
+    border-radius: var(--r-row);
+  }
+  .is-sample {
+    border-style: dashed;
+  }
+  .factor__label {
+    font-size: var(--t-body);
+  }
+
+  /* beside the Overall Score, not in it */
+  .nps {
+    margin-top: var(--s-6);
+  }
+  .nps .factor__label a {
+    font-size: var(--t-small);
+    font-weight: 500;
+  }
+  .nps--none {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px var(--s-4);
+  }
+  .nps--none p {
+    color: var(--ink-3);
     font-weight: 700;
   }
-  .tcell__change {
-    min-height: 26px;
-    margin-top: 10px;
+  .nps .graph--small {
+    grid-template-columns: 40px minmax(0, 1fr) 72px;
   }
-  .tcell__chart {
-    grid-row: 4;
+
+  /* scale, line, and the latest score at the end of the line */
+  .graph {
     display: grid;
-    grid-template-columns: 28px minmax(0, 1fr);
-    gap: 12px 10px;
-    margin-top: var(--s-4);
+    grid-template-columns: 30px minmax(0, 1fr) 150px;
+    gap: 14px 12px;
   }
-  .tcell__scale {
+  .graph--small {
+    grid-template-columns: 26px minmax(0, 1fr) 62px;
+    column-gap: 10px;
+  }
+  .graph__scale {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -272,21 +369,71 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     line-height: 1.4;
     text-align: right;
   }
-  .tcell__plot {
+  .graph__plot {
     position: relative;
-    height: 160px;
+    height: clamp(220px, 24vw, 300px);
     background: repeating-linear-gradient(var(--line) 0 1px, transparent 1px calc((100% - 1px) / 2));
     cursor: crosshair;
     touch-action: pan-y;
   }
-  .tcell__plot svg {
+  .graph--small .graph__plot {
+    height: 132px;
+  }
+  .graph__plot svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     overflow: visible;
-    clip-path: inset(-12px -12px -12px -2px);
-    transition: clip-path 1100ms cubic-bezier(0.5, 0, 0.2, 1);
+    clip-path: inset(-12px -2px -12px -2px);
+  }
+  .end {
+    --half: 2.9rem;
+    position: relative;
+    align-self: start;
+    top: clamp(var(--half), var(--y, 50%), 100% - var(--half));
+    height: 100%;
+    margin-left: 8px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .end > * {
+    display: block;
+  }
+  .end .num {
+    margin-top: calc(var(--half) * -1);
+    font-size: 5rem;
+    letter-spacing: -0.03em;
+  }
+  .end__unit {
+    margin-top: 4px;
+    color: var(--ink-3);
+    font-size: var(--t-body);
+    font-weight: 700;
+    white-space: normal;
+  }
+  .graph--small .end {
+    --half: 1.4rem;
+    margin-left: 2px;
+  }
+  .graph--small .end .num {
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+  }
+  .graph--small .end__unit {
+    margin-top: 2px;
+    font-size: var(--t-micro);
+  }
+  .is-sample .end .num {
+    color: var(--ink-3);
+    font-weight: 700;
+  }
+  .graph__dates {
+    grid-column: 2;
+    display: flex;
+    justify-content: space-between;
+    color: var(--ink-3);
+    font-size: var(--t-micro);
   }
   /* one line over the whole year; a range is a zoom on its last day */
   .line {
@@ -301,36 +448,12 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     transform: scaleX(var(--zoom));
     transition: transform 520ms var(--ease-out);
   }
+  .lead .line {
+    stroke-width: 5;
+  }
   /* days without data: round dots of the same weight */
   .line--join {
     stroke-dasharray: 0 7;
-  }
-  /* the two directions of an axis that runs between two things */
-  .end {
-    position: absolute;
-    left: 0;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    color: var(--ink-2);
-    font-size: var(--t-micro);
-    font-weight: 700;
-    line-height: 1;
-    pointer-events: none;
-  }
-  .end--top {
-    top: 7px;
-  }
-  .end--bottom {
-    bottom: 7px;
-  }
-  .end :global(svg) {
-    width: 16px;
-    height: 16px;
-    rotate: -90deg;
-  }
-  .end--bottom :global(svg) {
-    rotate: 90deg;
   }
   .cross {
     position: absolute;
@@ -342,6 +465,8 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
   }
   .dot {
     position: absolute;
+    top: var(--y);
+    left: 100%;
     width: 14px;
     height: 14px;
     margin: -7px;
@@ -349,39 +474,50 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     border-radius: 50%;
     background: var(--tone);
     pointer-events: none;
-    transition: scale 320ms var(--ease-out) 900ms;
   }
-  @media screen {
-    .is-waiting .tcell__plot svg {
-      clip-path: inset(-12px 100% -12px -2px);
-      transition: none;
-    }
-    .is-waiting .dot {
-      scale: 0;
-      transition: none;
-    }
+  .lead .dot {
+    width: 22px;
+    height: 22px;
+    margin: -11px;
+    border-width: 3px;
   }
-  .tcell__note {
+  .tip {
     position: absolute;
-    bottom: 30px;
+    bottom: calc(100% + 4px);
+    z-index: 1;
+    padding: 4px 10px;
+    border-radius: var(--r-pill);
+    background: var(--ink);
+    color: var(--paper-0);
+    font-size: var(--t-micro);
+    font-weight: 500;
+    line-height: 1.3;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .graph__note {
+    position: absolute;
+    bottom: 12px;
     left: 0;
     color: var(--ink-3);
     font-size: var(--t-micro);
     font-weight: 700;
     pointer-events: none;
   }
-  .tcell__dates {
-    grid-column: 2;
-    display: flex;
-    justify-content: space-between;
+  :is(.dot, .cross, .tip, .graph__note)[hidden] {
+    display: none;
+  }
+  .doors > div {
+    padding-block: 10px;
+  }
+  .doors > div + div {
+    border-top: 1px solid var(--line);
+  }
+  .doors dt {
+    margin-bottom: 4px;
     color: var(--ink-3);
     font-size: var(--t-micro);
-  }
-  :is(.dot, .cross, .tcell__note)[hidden] {
-    display: none;
-  }
-  .trend__dates {
-    display: none;
+    font-weight: 700;
   }
   .trend__foot {
     display: flex;
@@ -392,107 +528,134 @@ const data = { days: trend.days.map((d) => d.day), series: cells.map(({ at, show
     margin-top: var(--s-4);
   }
 
-  @media (max-width: 960px) {
-    .trend__grid {
+  /* no room for three columns: a group is a row, its two graphs side by side */
+  @media (max-width: 1080px) {
+    .groups {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: var(--s-5);
+    }
+    .group {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: none;
+      grid-row: auto;
+      gap: 12px var(--s-4);
+    }
+    .group__head {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 12px;
     }
   }
-  /* a phone: the same pairs, closer and lower */
   @media (max-width: 640px) {
-    .trend__grid {
-      gap: 8px;
-      border-radius: var(--r-row);
-    }
-    .tcell {
-      padding: 10px 12px 12px 10px;
-      border-radius: var(--r-row);
-    }
-    .tcell__label {
-      gap: 0 4px;
-      min-height: 22px;
-      font-size: var(--t-micro);
-    }
-    .tcell__label .sample {
-      padding-inline: 4px;
-      letter-spacing: 0.02em;
-    }
-    .tcell__figure {
-      flex-wrap: wrap;
-      gap: 0 4px;
-      margin-top: 0;
-    }
-    .tcell__figure .num {
-      font-size: 1.375rem;
-    }
-    .tcell__unit,
-    .tcell__day {
-      font-size: 0.8125rem;
-    }
-    .tcell__unit--tight {
-      margin-left: -3px;
-    }
-    .tcell__day {
-      flex-basis: 100%;
-      margin-left: 0;
-      color: var(--ink-3);
-      line-height: 1.3;
-    }
-    .tcell__change {
-      min-height: 0;
-      margin-top: 5px;
-    }
-    .tcell--lead .tcell__change {
-      display: none;
-    }
-    .tcell__change :global(.change) {
-      flex-wrap: nowrap;
-      gap: 5px;
-      min-height: 0;
-      font-size: 0.8125rem;
-    }
-    .tcell__change :global(.change__disc) {
-      width: 18px;
-      height: 18px;
-    }
-    .tcell__change :global(.change__disc svg) {
-      width: 12px;
-      height: 12px;
-    }
-    .tcell__change :global(.change__span) {
-      display: none;
-    }
-    .tcell__chart {
-      grid-template-columns: 22px minmax(0, 1fr);
-      gap: 0 6px;
-      margin-top: 14px;
-    }
-    .tcell__scale,
-    .end {
-      font-size: 0.75rem;
-    }
-    .tcell__plot {
-      height: 92px;
-    }
-    .tcell__dates {
-      display: none;
-    }
-    .trend__dates {
-      display: block;
-      margin-top: 8px;
-      color: var(--ink-3);
-      font-size: 0.8125rem;
-      text-align: center;
-    }
     .trend .sectionhead {
       flex-wrap: nowrap;
     }
     .trend .seg__btn {
       min-height: 36px;
-      padding-inline: 12px;
+      padding-inline: 11px;
+    }
+    .lead {
+      gap: 18px;
+      padding: 14px;
+      border-radius: var(--r-row);
+    }
+    .lead__label {
+      font-size: var(--t-lead);
+    }
+    .graph {
+      grid-template-columns: 24px minmax(0, 1fr) 76px;
+      gap: 10px 8px;
+    }
+    .graph__plot {
+      height: 170px;
+    }
+    .graph__scale,
+    .graph__dates {
+      font-size: 0.75rem;
+    }
+    .end {
+      --half: 1.8rem;
+      margin-left: 6px;
+    }
+    .end .num {
+      font-size: 3rem;
+    }
+    .end__unit {
+      font-size: var(--t-micro);
+    }
+    .made {
+      margin: var(--s-5) 0 12px;
+    }
+    .groups {
+      gap: 20px;
+    }
+    .group {
+      gap: 8px;
+    }
+    .group__head h4 {
+      font-size: var(--t-body);
+    }
+    .group__head p {
+      font-size: var(--t-micro);
+    }
+    .factor {
+      gap: 14px;
+      padding: 12px 10px 14px 14px;
+    }
+    .nps {
+      margin-top: 20px;
+    }
+    /* a tag under one label keeps the graph beside it level */
+    .factor__label {
+      gap: 2px 6px;
+      align-content: start;
+      min-height: 42px;
+      font-size: var(--t-micro);
+    }
+    .factor__label .sample {
+      padding-inline: 5px;
+      letter-spacing: 0.02em;
+    }
+    /* the height, the color and the number at its end say it without a scale */
+    .graph--small {
+      grid-template-columns: minmax(0, 1fr) 46px;
+      column-gap: 10px;
+    }
+    .graph--small .graph__scale {
+      display: none;
+    }
+    .nps .factor__label {
+      min-height: 0;
+    }
+    .nps .graph--small {
+      grid-template-columns: minmax(0, 1fr) 60px;
+    }
+    .graph--small .graph__plot {
+      height: 84px;
+    }
+    .graph--small .end {
+      --half: 1.1rem;
+      margin-left: 0;
+    }
+    .graph--small .end .num {
+      font-size: 1.375rem;
+    }
+    .graph--small .end__unit {
+      font-size: 0.8125rem;
+    }
+    .graph--small .tip {
+      padding-inline: 7px;
+      font-size: 0.75rem;
+    }
+    .doors > div {
+      padding-block: 6px;
     }
     .trend__foot {
       gap: 6px var(--s-4);
-      margin-top: 10px;
+      margin-top: 12px;
     }
   }
   @media (max-width: 360px) {

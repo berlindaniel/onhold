@@ -1,7 +1,6 @@
 ---
 import Bars, { type Bar } from '../../components/Bars.astro';
 import Base from '../../layouts/Base.astro';
-import Change from '../../components/Change.astro';
 import Fold from '../../components/Fold.astro';
 import Glyph, { type GlyphKind } from '../../components/Glyph.astro';
 import Goal from '../../components/Goal.astro';
@@ -9,7 +8,6 @@ import Guides from '../../components/Guides.astro';
 import Icon from '../../components/Icon.astro';
 import LiveReports from '../../components/LiveReports.astro';
 import Logo from '../../components/Logo.astro';
-import Measure from '../../components/Measure.astro';
 import OpenHours from '../../components/OpenHours.astro';
 import Quick from '../../components/Quick.astro';
 import SourceKeys from '../../components/SourceKeys.astro';
@@ -19,11 +17,11 @@ import { INDUSTRIES, REPO_URL, companies, formatDate, href, pct } from '../../li
 import { journeys } from '../../lib/guide.ts';
 import type { Hours } from '../../lib/hours.ts';
 import { CATEGORY, CHANNEL, CHANNEL_TYPE, DOOR, OUTCOME, OUTCOME_ORDER, REQUEST, SURFACE } from '../../lib/labels.ts';
-import { MEASURES, WAIT_SCALE, measures, overallParts } from '../../lib/measures.ts';
-import { OVERALL_PARTS, points } from '../../lib/overall.ts';
+import { WAIT_SCALE, measures, overallParts } from '../../lib/measures.ts';
+import { OVERALL_PARTS } from '../../lib/overall.ts';
 import { good } from '../../lib/scale.ts';
 import { REACH_SHORT } from '../../lib/scoring.ts';
-import { SERIES, TABLE_DAYS, change, format, trend } from '../../lib/trend.ts';
+import { SERIES, TABLE_DAYS, format, trend } from '../../lib/trend.ts';
 
 export function getStaticPaths() {
   return companies().map((c) => ({ params: { slug: c.facts.slug } }));
@@ -33,6 +31,8 @@ const c = companies().find((x) => x.facts.slug === Astro.params.slug)!;
 const f = c.facts;
 const m = measures(c);
 const history = trend(c);
+/** The columns of Daily values. NPS joins once there is one. */
+const series = SERIES.filter((s) => s.id !== 'nps' || history?.days.some((d) => d.values.nps !== null));
 const primary = f.phones.find((p) => p.primary) ?? null;
 const sourceIds = Object.keys(f.sources).sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
@@ -63,11 +63,12 @@ const waits: Bar[] = stats
 const overall: Bar[] = (overallParts(c) ?? []).map((got, i) => {
   const { id, label, max } = OVERALL_PARTS[i];
   const open = id === 'first' && got === 0 && c.door.index === null;
-  return { label, value: open ? 'Not confirmed' : `${points(got)} / ${max}`, fill: (got / max) * 100, good: good.score(got, max), open };
+  // from 0 to 100 each: what a part weighs is not printed (owner's request, 2026-12-26)
+  return { label, value: open ? 'Not confirmed' : `${Math.round((got / max) * 100)} / 100`, fill: (got / max) * 100, good: good.score(got, max), open };
 });
 const checks: Bar[] = c.reach.checks.map((check) => ({
   label: REACH_SHORT[check.id],
-  value: check.status === 'unconfirmed' ? 'Not confirmed' : `${check.points} / ${check.max}`,
+  value: check.status === 'unconfirmed' ? 'Not confirmed' : `${Math.round((check.points / check.max) * 100)} / 100`,
   fill: check.status === 'unconfirmed' ? 0 : (check.points / check.max) * 100,
   good: good.score(check.points, check.max),
   open: check.status === 'unconfirmed',
@@ -106,7 +107,7 @@ const peers: Bar[] = cfpb
 <Base
   title={`${f.shortName} customer service | Onhold`}
   description={`How to reach a person at ${f.shortName}. ${primary ? `Main number: ${primary.display}. ` : ''}Step-by-step guides, published hours and where every fact came from.`}
-  landing="measures"
+  landing="scores"
 >
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">
@@ -122,16 +123,18 @@ const peers: Bar[] = cfpb
     </header>
 
     <div class="sections">
-      <section id="measures" aria-label="Measures">
-        <ul class="trio trio--measures">
-          {MEASURES.map((x) => (
-            <li class:list={['trio__cell', m[x.id].sample && 'trio__cell--sample']}>
-              <h2 class="trio__label">{x.label} {m[x.id].sample && <span class="sample">Sample</span>}</h2>
-              <Measure value={m[x.id]} part={x.id} />
-              {history && <Change value={change(history.days, SERIES.find((s) => s.id === x.id)!)} />}
-            </li>
-          ))}
-        </ul>
+      <section id="scores" aria-labelledby="scores-title">
+        {history ? (
+          <Trend company={c} trend={history}>
+            <p class="samplenote">
+              <span>Dotted line: no data</span>
+              <a href="#daily">Daily values</a>
+              <a href={href('/method/#score')}>Our Methods</a>
+            </p>
+          </Trend>
+        ) : (
+          <><h2 id="scores-title">Scores</h2><p>We record the first scores of a new company within a day.</p></>
+        )}
         {f.coverageNote && (
           <p class="coverage"><Glyph kind="unknown" label="Limited data" text small /> <span>We couldn’t read this company’s support pages.</span></p>
         )}
@@ -141,18 +144,6 @@ const peers: Bar[] = cfpb
         <h2 id="who-title">Who answers first</h2>
         <WhoAnswers company={c} />
       </section>
-
-      {history && (
-        <section id="trend" aria-labelledby="trend-title">
-          <Trend trend={history}>
-            <p class="samplenote">
-              <span>Dotted line: no data</span>
-              <a href="#daily">Daily values</a>
-              <a href={href('/method/#trend')}>Trends method</a>
-            </p>
-          </Trend>
-        </section>
-      )}
 
       <section aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
@@ -351,10 +342,10 @@ const peers: Bar[] = cfpb
               <Fragment slot="meta">{TABLE_DAYS} days {history.sample && <span class="sample">Sample</span>}</Fragment>
               <div class="wide" tabindex="0" role="region" aria-label="Daily values table">
                 <table class="data daily">
-                  <thead><tr><th scope="col">Date</th>{SERIES.map((s) => <th scope="col">{s.label}</th>)}</tr></thead>
+                  <thead><tr><th scope="col">Date</th>{series.map((s) => <th scope="col">{s.label}</th>)}</tr></thead>
                   <tbody>
                     {history.days.slice(-TABLE_DAYS).reverse().map((d) => (
-                      <tr><th scope="row">{d.day}</th>{SERIES.map((s) => <td>{d.values[s.id] === null ? <span class="dim">–</span> : format(s, d.values[s.id]!)}</td>)}</tr>
+                      <tr><th scope="row">{d.day}</th>{series.map((s) => <td>{d.values[s.id] === null ? <span class="dim">–</span> : format(s, d.values[s.id]!)}</td>)}</tr>
                     ))}
                   </tbody>
                 </table>
@@ -464,20 +455,11 @@ const peers: Bar[] = cfpb
   @media screen and (prefers-reduced-motion: no-preference) {
     .company > :global(.logo img) { view-transition-name: company-logo; }
     .company__name { view-transition-name: company-name; }
-    .trio__cell :global([data-part="overall-figure"]) { view-transition-name: overall-figure; }
-    .trio__cell :global([data-part="overall-bar"]) { view-transition-name: overall-bar; }
-    .trio__cell :global([data-part="availability-figure"]) { view-transition-name: availability-figure; }
-    .trio__cell :global([data-part="speed-figure"]) { view-transition-name: speed-figure; }
-    .trio__cell :global([data-part="quality-figure"]) { view-transition-name: quality-figure; }
-    .trio__cell :global([data-part="availability-bar"]) { view-transition-name: availability-bar; }
-    .trio__cell :global([data-part="speed-bar"]) { view-transition-name: speed-bar; }
-    .trio__cell :global([data-part="quality-bar"]) { view-transition-name: quality-bar; }
-    :global(.is-opening) .trio__cell :global(.rail)::before {
-      animation: read 900ms var(--ease-out) 120ms backwards;
-    }
-    .trio__cell:nth-child(2) :global(.rail)::before { animation-delay: 210ms !important; }
-    .trio__cell:nth-child(3) :global(.rail)::before { animation-delay: 300ms !important; }
-    .trio__cell:nth-child(4) :global(.rail)::before { animation-delay: 390ms !important; }
+    /* the figures land at the end of their lines */
+    :global(#scores [data-part="overall-figure"]) { view-transition-name: overall-figure; }
+    :global(#scores [data-part="availability-figure"]) { view-transition-name: availability-figure; }
+    :global(#scores [data-part="speed-figure"]) { view-transition-name: speed-figure; }
+    :global(#scores [data-part="quality-figure"]) { view-transition-name: quality-figure; }
   }
 
   /* three equal cells */
@@ -485,38 +467,6 @@ const peers: Bar[] = cfpb
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s-4);
-  }
-  /* the Overall Score leads: beside the three it is made of, or on a row of its own above them */
-  .trio--measures {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  @media (max-width: 1180px) {
-    .trio--measures {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .trio--measures > :first-child {
-      grid-column: 1 / -1;
-    }
-  }
-  .trio__cell {
-    display: grid;
-    align-content: start;
-    gap: var(--s-4);
-    padding: var(--s-5);
-    border: 1.5px solid var(--edge);
-    border-radius: var(--r-panel);
-  }
-  .trio__cell--sample {
-    border-style: dashed;
-  }
-  .trio__label {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    min-height: 28px;
-    font-size: var(--t-lead);
-    letter-spacing: 0;
   }
   .trio--bars {
     gap: var(--s-7);
@@ -669,47 +619,6 @@ const peers: Bar[] = cfpb
     .columns :global(.bars) {
       grid-template-columns: minmax(0, 1fr);
     }
-    /* the three measures stay side by side: label, figure, bar and change line up across them */
-    .trio:not(.trio--bars) {
-      gap: 12px;
-      grid-template-rows: repeat(6, auto);
-    }
-    .trio__cell {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: subgrid;
-      grid-row: span 3;
-      gap: 8px;
-      padding: 12px;
-      border-radius: var(--r-row);
-    }
-    .trio__label {
-      align-content: start;
-      gap: 3px 6px;
-      min-height: 0;
-      font-size: var(--t-small);
-    }
-    .trio__cell :global(.measure) {
-      gap: 8px;
-    }
-    /* a change on two lines does not push its neighbour down */
-    .trio__cell :global(.change) {
-      align-content: start;
-    }
-    .trio__cell :global(.measure__figure) {
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-    .trio__cell :global(.measure__figure .num) {
-      font-size: 2rem;
-    }
-    .trio__cell :global(.measure__unit) {
-      font-size: var(--t-micro);
-    }
-    .trio__cell :global(.measure .rail) {
-      height: 12px;
-    }
-
     /* Phone beside Chat. A label stands above its value, and the same rows line up across the two. */
     .duo {
       gap: 0 12px;
@@ -745,43 +654,8 @@ const peers: Bar[] = cfpb
     .company > :global(.logo) {
       --tall: 40px;
     }
-    .trio:not(.trio--bars),
     .duo {
       column-gap: 8px;
-    }
-    .trio__cell {
-      padding: 10px;
-    }
-    .trio__label,
-    .trio__cell :global(.change),
-    .trio__cell :global(.measure__unit) {
-      font-size: 0.8125rem;
-    }
-    .trio__label {
-      line-height: 1.3;
-    }
-    .trio__cell :global(.measure__figure .num) {
-      font-size: 1.75rem;
-    }
-    /* the arrow leads the words like a letter, so three narrow lines hold the change and its period */
-    .trio__cell :global(.change) {
-      display: block;
-      min-height: 0;
-    }
-    .trio__cell :global(.change > *) {
-      vertical-align: middle;
-    }
-    .trio__cell :global(.change__disc) {
-      display: inline-grid;
-      width: 16px;
-      height: 16px;
-    }
-    .trio__cell :global(.change__disc svg) {
-      width: 11px;
-      height: 11px;
-    }
-    .trio__cell :global(.change__span) {
-      display: block;
     }
     /* a tap on the number calls it, a long press copies it */
     .number .btn {
@@ -857,14 +731,6 @@ const peers: Bar[] = cfpb
     }
   }
   @media (max-width: 360px) {
-    .trio__cell :global(.measure__figure .num) {
-      font-size: 1.375rem;
-    }
-    .trio__label,
-    .trio__cell :global(.change) {
-      font-size: 0.75rem;
-      letter-spacing: -0.02em;
-    }
     .duo__cell {
       padding-inline: 11px;
     }

@@ -20,8 +20,8 @@ export const DraftRequest = z.object({
   token: z.string().max(2048),
 });
 
-/** The parts of a report a story can answer. The comment travels on its own. */
-export const DRAFT_FIELDS = SentReport.omit({ comment: true }).keyof().options;
+/** The parts of a report a story can answer. The comment travels on its own, and nobody guesses whether someone would recommend a company. */
+export const DRAFT_FIELDS = SentReport.omit({ comment: true, recommend: true }).keyof().options;
 export type DraftField = (typeof DRAFT_FIELDS)[number];
 
 /** What the model returns. A list and not an object, so a thing that was never said is simply not in it. */

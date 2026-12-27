@@ -72,6 +72,8 @@ export function windowStats(reports: Report[], day: string, min = { count: MIN_S
   };
 }
 
+const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}`;
+
 /**
  * `good` is the height on the graph. `ticks` are the values at the top, the middle and the bottom; `ends` name the two
  * directions when the axis runs between two things. `change` words a difference: its unit, decimals and what up and down mean.
@@ -83,9 +85,11 @@ export const SERIES = [
   { id: 'quality', label: 'Quality', cited: false, scale: '1–5', unit: '/ 5', value: (v: number) => v.toFixed(1), good: (v: number) => good.rating(v), ticks: ['5', '3', '1'], change: { unit: 'pts', digits: 1, up: '', down: '' }, ends: null },
   { id: 'agent', label: 'Human vs automated', cited: false, scale: '100% human to 100% automated', unit: '% human', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: 'more human', down: 'less human' }, ends: ['More human', 'More automated'] },
   { id: 'resolved', label: 'Problems fixed', cited: false, scale: '0–100%', unit: '%', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  // stands beside the scores and counts toward none of them; never made up, so it has no sample
+  { id: 'nps', label: 'NPS', cited: true, scale: '-100 to 100', unit: '', value: (v: number) => signed(Math.round(v)), good: (v: number) => (v + 100) / 2, ticks: ['+100', '0', '−100'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
 ] as const;
 type Series = (typeof SERIES)[number];
-export const format = (s: Series, v: number) => `${s.value(v)}${s.unit.startsWith('%') ? '' : ' '}${s.unit}`;
+export const format = (s: Series, v: number) => `${s.value(v)}${s.unit.startsWith('%') ? '' : ' '}${s.unit}`.trim();
 export const height = (s: Series, v: number) => Math.min(100, Math.max(0, s.good(v)));
 export type SeriesId = (typeof SERIES)[number]['id'];
 
@@ -125,6 +129,7 @@ function build(c: Company): Trend | null {
       quality: stats?.quality ?? null,
       speed: stats?.waitMinutes ?? null,
       resolved: stats?.resolvedRate ?? null,
+      nps: snapshot?.nps ?? null,
     };
     const parts = overallPoints({ ...values, human: values.agent, automationFirst: snapshot?.automationFirst ?? null });
     return { day, values: { overall: parts && sum(parts), ...values }, parts };
@@ -150,17 +155,10 @@ export function joins(days: TrendDay[], s: Series): string {
   return known.slice(1).map((to, k) => (to.i - known[k].i > 1 ? `M${known[k].i} ${known[k].y}L${to.i} ${to.y}` : '')).join('');
 }
 
-/** The mean of the daily values in the range, or the last recorded value when the range has none. */
-export function average(days: TrendDay[], s: Series, range: (typeof RANGES)[number]): { value: number; note: string } | null {
-  const known = days.slice(-1 - range.span).map((d) => d.values[s.id]).filter((v) => v !== null);
-  if (known.length) return { value: known.reduce((a, b) => a + b, 0) / known.length, note: `${range.id} average` };
+/** The latest value on record: the one number shown for a measure, everywhere (owner's request, 2026-12-26). It already covers WINDOW days. */
+export function latest(days: TrendDay[], s: Series): { value: number; day: string } | null {
   const last = days.findLast((d) => d.values[s.id] !== null);
-  return last ? { value: last.values[s.id]!, note: `Last ${last.day}` } : null;
-}
-/** The number above a graph, as shown. */
-export function summary(days: TrendDay[], s: Series, range: (typeof RANGES)[number]): { value: string; note: string } | null {
-  const top = average(days, s, range);
-  return top && { value: s.value(top.value), note: top.note };
+  return last ? { value: last.values[s.id]!, day: last.day } : null;
 }
 
 export interface Change {

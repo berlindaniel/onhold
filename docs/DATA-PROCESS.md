@@ -313,6 +313,7 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 | Overall Score, 0 to 100 | curated facts and reports, or sample reports | `overallPoints()` in `src/lib/overall.ts` |
 | Availability Score, 0 to 100 (`reach` in code) | curated facts only | `reach()` in `src/lib/scoring.ts` |
 | Speed, Quality | reports, or sample reports | `measures()` in `src/lib/measures.ts` |
+| NPS, -100 to 100 | reports only, never samples | `intake.window_stats()`, kept in the daily snapshots |
 | What answers first | curated facts only | `frontDoor()` |
 | Ratings and report figures | reports, or sample reports | `reportStats()` |
 | Guide: agent routes | curated facts only | `personRoutes()` in `src/lib/guide.ts` |
@@ -322,7 +323,7 @@ Synthetic reports never enter the database. Until real reports exist, `data/repo
 | AI agent prompts | curated facts only | `prompts()` in `src/lib/prompts.ts` |
 | Public record | CFPB / DOT as published | `pipeline/public-record.ts` |
 
-Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`) together.
+Change a rule in `scoring.ts` and its list (`REACH_RUBRIC`) together. The site and `data.json` give each check and part from 0 to 100, and Our Methods says in words what counts most. The weights below stay out of both (owner's request, 2026-12-26).
 
 ### Overall Score
 
@@ -334,13 +335,28 @@ Change a rule in `scoring.ts` and the method page's rubric table (`REACH_RUBRIC`
 | Human help | 5 | People gave all of the help | Menus, bots and AI gave all of it |
 | Who answers first | 5 | A person, by phone and in chat | AI, or not confirmed |
 
-- Points run in a straight line between the two ends. They are added up per day, and the score shown is the average of the days over one month.
+- Points run in a straight line between the two ends. They are added up per day, and the score shown is the latest day's (`latest()` in `src/lib/trend.ts`). The report figures of a day cover the 30 days before it.
 - It is absolute: a company's score never depends on how others do.
 - It needs every report figure. Without one there is no score, and the weights don't shift. A first answer that isn't confirmed earns 0.
 - Phone status and Route to human are left out, because the Availability Score already counts staffed hours and routes. The public record is left out, because only some industries have one.
 - It carries the Sample tag for as long as the company's reports are samples.
 - The index opens with the highest Overall Score first, samples included. Once a real score exists, sample scores rank last. The Availability Score settles a tie.
-- It is worked out at build time from the daily snapshots and is not stored. Changing a weight therefore redraws its past, so say so on the method page when you do. `SCORING_VERSION` covers the stored figures only.
+- It is worked out at build time from the daily snapshots and is not stored. Changing a weight therefore redraws its past, so say so in the pull request when you do. `SCORING_VERSION` covers the stored figures only.
+
+### NPS
+
+The report form asks how likely someone is to recommend the company, from 0 to 10 (`recommend`). NPS is the share of 9s and 10s
+less the share of 0s to 6s, over the 30 days before. It follows the rules of every other figure: 10 answers from 7 days, and a
+capped day. Reports sent before the question existed have no answer and don't count. It is not part of the Overall Score, and
+the AI that reads a told story never guesses it. Bain & Company asks for the mark and its owners to be named: the Help center does.
+
+### Industry trends
+
+Both parts of the section on `/ai-vs-human/` come from `src/lib/industry.ts`, and neither uses sample reports.
+
+- **Who answers first today** counts the phone lines and chats of an industry by what answers them (`frontDoor()`), from curated facts.
+- **Customer reports over time** averages the daily snapshots of the companies with real figures. An industry needs 3 of them (`MIN_COMPANIES`). It gains a day with every nightly snapshot, without any change by hand.
+- The past before the first reports stays empty. Neither BLS, the Census Bureau nor ACSI publishes a series of AI against human customer service by industry (looked for on 2026-12-26), and ACSI forbids promotional use of its scores without written consent.
 
 ## Guides
 

@@ -1,0 +1,90 @@
+---
+/**
+ * Why we built Onhold: the founders' own story, in their words (2026-12-26). Keep the text close to what they wrote and
+ * show them any change. The pictures and bars only repeat what the story says.
+ */
+import Base from '../layouts/Base.astro';
+import Frames from '../components/Frames.astro';
+import Icon from '../components/Icon.astro';
+import { href } from '../lib/data.ts';
+import type { Frame } from '../lib/guide.ts';
+
+const TRIED: Frame[] = [
+  { scene: 'type', text: 'Multiple bot chats' },
+  { scene: 'ring', text: 'Long holds and hang-ups' },
+  { scene: 'person', text: 'A human case manager', words: 'I’m looking into it' },
+];
+const HOURS = [
+  { label: 'Waiting on the host', value: '72 hours', share: 100 },
+  { label: 'Airbnb’s refund request process', value: '36+ hours', share: 50 },
+];
+---
+<Base title="Why we built Onhold | Onhold" description="The personal story behind Onhold, and what we want it to become.">
+  <div class="wrap">
+    <article class="why">
+      <header class="pagehead"><h1>Why we built Onhold</h1></header>
+      <p class="why__lead">It starts with a personal story. We felt helpless when troubleshooting an Airbnb issue.</p>
+      <p>The host was unresponsive, waiting out our refund request by treading water and fielding maintenance requests on multiple dysfunctional amenities over 72 hours. We just wanted to get out of the broken-down place and rebook.</p>
+      <p>Airbnb agents could not help quickly enough. After multiple bot chats, and Tier 1 support calls resulting in long holds and hang-ups, we finally got a human case manager who couldn’t do anything but say “I’m looking into it” repeatedly.</p>
+      <div class="why__wide"><Frames frames={TRIED} row /></div>
+      <p>We felt hostage to the long tail of Airbnb’s 36+ hour customer refund request process, and unable to move on with our vacation.</p>
+      <ul class="bars why__hours" aria-label="Hours">
+        {HOURS.map((h) => <li class="bar"><span class="bar__label">{h.label}</span><span class="bar__value num">{h.value}</span><span class="rail" style={`--value:${h.share};--fill:var(--ink)`} aria-hidden="true"></span></li>)}
+      </ul>
+      <p>Ultimately, we want brands to be held accountable when they leave customers with the short end of the support stick, and rewarded when they drive fast, successful outcomes.</p>
+      <p class="why__end">That’s where Onhold comes into play. It can become the de facto realtime, crowd-sourced, non-pay-to-play customer success visualization provider.</p>
+      <p class="why__go">
+        <a class="btn btn--call btn--big" href={href('/report/')}><Icon name="flag" /> File a report</a>
+        <a class="btn btn--quiet btn--big" href={href('/method/')}>Our Methods</a>
+      </p>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .why {
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    gap: var(--s-5);
+    padding-bottom: var(--s-8);
+  }
+  .why .pagehead {
+    padding-bottom: 0;
+  }
+  .why > p {
+    font-size: var(--t-lead);
+    line-height: 1.65;
+  }
+  .why > :is(.why__lead, .why__end) {
+    font-size: var(--t-h3);
+    font-weight: 800;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+  .why__wide {
+    padding-block: var(--s-3);
+  }
+  .why__hours {
+    padding-block: var(--s-3);
+  }
+  .why__hours .bar {
+    font-size: var(--t-body);
+  }
+  .why__hours .rail {
+    height: 22px;
+  }
+  .why__go {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: var(--s-3);
+  }
+  @media (max-width: 640px) {
+    .why {
+      gap: var(--s-4);
+    }
+    .why > :is(.why__lead, .why__end) {
+      font-size: 1.25rem;
+    }
+  }
+</style>
