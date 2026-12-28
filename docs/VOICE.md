@@ -19,7 +19,6 @@ They cut and rewrote text themselves on 2026-12-24. Follow the pattern everywher
 - A heading or step is a noun: "Collection", not "Collect data".
 - A definition is one short, plain phrase: "How easy it is to reach a human, on a 0-100 scale."
 - One idea to a sentence. Say what the reader gets, not how the page works.
-- Say "Sample" once with its tag. Don't repeat that the numbers are made up.
 - When one box repeats across cells or measures, a change to one is a change to all.
 - Never cut what a reader needs before sending something: what becomes public, what to leave out, how to delete it.
 
@@ -42,7 +41,7 @@ They cut and rewrote text themselves on 2026-12-24. Follow the pattern everywher
 9. Labels take one to four words and no full stop: "Reached a person".
 10. An error says what happened, then what to do.
 11. "Not confirmed" never counts as AI or as a person.
-12. Sample numbers never support a claim about a company.
+12. Never print a made-up number, or claim something about a company from too few reports.
 13. AI on this site never writes in a customer's name. A comment made from a dictated story uses only the customer's own sentences.
 
 ## Never

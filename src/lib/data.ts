@@ -6,7 +6,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { CompanyFile, ObservedFile, PublicRecord, ReportsFile, SnapshotsFile, type Report, type Snapshot } from '../../pipeline/schema.ts';
 import { verify, type Verification } from '../../pipeline/lib/drift.ts';
-import { countedReports, frontDoor, pickReports, reach, reportStats, type FrontDoorSummary, type Reach, type ReportStats } from './scoring.ts';
+import { countedReports, enoughReports, frontDoor, reach, reportStats, type FrontDoorSummary, type Reach, type ReportStats } from './scoring.ts';
 
 // ONHOLD_DATA lets tests and design work point the build at a fixture directory.
 const DATA = process.env.ONHOLD_DATA ?? join(process.cwd(), 'data');
@@ -20,8 +20,6 @@ export interface Company {
   record: PublicRecord | null;
   reports: Report[];
   stats: ReportStats | null;
-  /** older synthetic reports; they draw the trend graphs while `stats` is a sample, and count nowhere else */
-  sampleHistory: Report[];
   /** published real reports of the past 30 days */
   real: { counted: number };
   /** daily history, oldest first; empty until the first snapshot is pulled */
@@ -54,12 +52,10 @@ export function companies(): Company[] {
       const observed = readIf(join(DATA, 'observed', `${slug}.json`), ObservedFile);
       const record = readIf(join(DATA, 'public-record', `${slug}.json`), PublicRecord);
       const real = readIf(join(DATA, 'reports', `${slug}.json`), ReportsFile)?.reports ?? [];
-      const sample = readIf(join(DATA, 'reports-sample', `${slug}.json`), ReportsFile)?.reports ?? [];
       const snapshots = readIf(join(DATA, 'snapshots', `${slug}.json`), SnapshotsFile)?.snapshots ?? [];
-      // Real reports stay out of this repository, but the daily figures made from them are here. Once a company has had
-      // one, the graphs and scores read those, and the sample is gone for good.
+      // Reports in the database stay out of this repository, but the daily figures made from them are in the snapshots.
       const scored = snapshots.some((s) => s.quality !== null);
-      const reports = scored ? real : pickReports(real, sample);
+      const reports = scored || enoughReports(real) ? real : [];
       return {
         facts,
         observed,
@@ -67,7 +63,6 @@ export function companies(): Company[] {
         record,
         reports,
         stats: reportStats(reports),
-        sampleHistory: readIf(join(DATA, 'reports-sample', 'history', `${slug}.json`), ReportsFile)?.reports ?? [],
         real: { counted: Math.max(countedReports(real), snapshots.at(-1)?.reports ?? 0) },
         snapshots,
         reach: reach(facts),

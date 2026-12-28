@@ -14,14 +14,15 @@ import Select from '../components/Select.astro';
 import { INDUSTRIES, REPO_URL, companies, href, type Company } from '../lib/data.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
 import { hoursLines, type Hours } from '../lib/hours.ts';
-import { MEASURES, measures } from '../lib/measures.ts';
+import { MEASURES, anyScore, measures } from '../lib/measures.ts';
 import { tone } from '../lib/scale.ts';
 import { scoreData } from '../lib/score-box.ts';
 import { OVERALL_PARTS } from '../lib/overall.ts';
 import { MIN_SCORE_DAYS, MIN_SCORE_N, REACH_RUBRIC, REACH_SHORT } from '../lib/scoring.ts';
 
 const all = companies();
-const anySample = all.some((c) => c.stats?.sample);
+/** The measure on screen at first: the Availability Score, until a company has an Overall Score. */
+const opening = anyScore(all) ? 'overall' : 'availability';
 
 /**
  * One step on screen at a time. `id` is the address of the step: /method/#score
@@ -32,7 +33,7 @@ const STEPS = [
   { id: 'collect', name: 'Collection', title: 'Collection', intro: "Onhold brings customer support links, user guides, help pages, and more all together in one place. Tap any source number on a company page to see exactly where our facts came from." },
   { id: 'score', name: 'Scoring', title: 'Scoring', intro: "We score brands so that they can be held externally accountable for their customer support quality. The algorithm prioritizes whether you can easily reach a human, how long the engagement takes, and whether you got the result you needed." },
   { id: 'route', name: 'Routing', title: 'Routing', intro: "Sometimes you just need a person. We rank every documented way to reach one, from a direct answer down to the main phone line. Open Talk to a person on any company page, start with the first route and only move down the list if you need to." },
-  { id: 'reports', name: 'Reports', title: 'Reports', intro: `Help improve Onhold by reporting your experience with us. Every report is checked before it counts towards ratings, and a person reviews anything that looks off, so fakes and pile-ons have a hard time moving a score.${anySample ? ' Until enough real reports arrive, you’ll see labeled sample data.' : ''}` },
+  { id: 'reports', name: 'Reports', title: 'Reports', intro: `Help improve Onhold by reporting your experience with us. Every report is checked before it counts towards ratings, and a person reviews anything that looks off, so fakes and pile-ons have a hard time moving a score.` },
   { id: 'limits', name: 'Corrections', title: 'Corrections', intro: "Phone numbers, links, and policies can change quickly, so sometimes we’ll get it wrong. Spot something off? Send us a correction with a source. The team reviews it and the fix joins a public history that anyone can check." },
 ];
 
@@ -61,8 +62,8 @@ const EXAMPLES = Object.fromEntries(listed.map((c) => {
   return [c.facts.slug, {
     name: c.facts.shortName,
     traces: traces(c),
-    tops: MEASURES.map(({ id }) => ({ value: m[id].value, unit: m[id].unit, sample: m[id].sample, fill: m[id].fill, tone: tone(m[id].good) })),
-    overall: box.overall ?? OVERALL_PARTS.map(() => null),
+    tops: MEASURES.map(({ id }) => ({ value: m[id].value, unit: m[id].unit, fill: m[id].fill, tone: tone(m[id].good) })),
+    overall: box.overall,
     checks: box.checks.map((v) => (v < 0 ? null : v)),
     tiers: [...new Set(personRoutes(c.facts).map((r) => r.tier))],
   }];
@@ -77,7 +78,7 @@ const LOOKS: Record<(typeof MEASURES)[number]['id'], { made: string; parts?: str
   speed: { made: 'We take the middle wait to reach a person, so one very long call can’t distort it.', facts: [['Comes from', 'Customer reports from the past 30 days'], ['Better value', 'Lower']] },
   quality: { made: 'We average how customers rated the whole experience, from 1 to 5.', facts: [['Comes from', 'Customer reports from the past 30 days'], ['Better value', 'Higher']] },
 };
-const shown = (v: number | null) => (v === null ? 'Not confirmed' : `${v} / 100`);
+const shown = (values: (number | null)[] | null, i: number) => (!values ? 'No data' : values[i] === null ? 'Not confirmed' : `${values[i]} / 100`);
 
 /** What happens to a report, by the kind of report. True of the code; which signs we look for is not told. */
 const CASES = [
@@ -139,23 +140,24 @@ const CASES = [
               <div class="try panel" id="measures">
                 <div class="try__head">
                   <div class="seg" role="group" aria-label="Measure">
-                    {MEASURES.map((m, i) => <button type="button" class="seg__btn" data-measure={m.id} aria-pressed={String(i === 0)} aria-controls={m.id}>{m.label.replace(' Score', '')}</button>)}
+                    {MEASURES.map((m, i) => <button type="button" class="seg__btn" data-measure={m.id} aria-pressed={String(m.id === opening)} aria-controls={m.id}>{m.label.replace(' Score', '')}</button>)}
                   </div>
                   <div class="pick" data-example-slot></div>
                 </div>
-                <div class="looks">{MEASURES.map(({ id, label }, k) => (
-                  <div class="look" id={id} data-panel>
+                <div class="looks" data-opening={opening}>{MEASURES.map(({ id, label }, k) => (
+                  <div class:list={['look', id === opening && 'look--first']} id={id} data-panel>
                     <div class="look__side">
-                      <h3>{label} <span class="sample" data-top-sample={k} hidden={!first.tops[k].sample}>Sample</span></h3>
-                      <p class="look__figure"><span class="num" data-top={k}>{first.tops[k].value ?? 'No data'}</span> <span>{first.tops[k].unit}</span></p>
+                      <h3>{label}</h3>
+                      <p class="look__figure"><span class="num" data-top={k}>{first.tops[k].value ?? 'No data'}</span> <span>{first.tops[k].value === null ? '' : first.tops[k].unit}</span></p>
                       <span class="rail" data-top-bar={k} style={`--value:${first.tops[k].fill};--fill:${first.tops[k].tone}`} aria-hidden="true"></span>
                       <p>{LOOKS[id].made}</p>
                     </div>
                     {LOOKS[id].parts ? (
                       <ul class="bars" aria-label={`What goes into the ${label}`} data-parts={id === 'overall' ? 'overall' : 'checks'}>
                         {LOOKS[id].parts!.map((name, i) => {
-                          const v = (id === 'overall' ? first.overall : first.checks)[i];
-                          return <li class="bar"><span class="bar__label">{name}</span><span class="bar__value num">{shown(v)}</span><span class:list={['rail', v === null && 'rail--open']} style={`--value:${v ?? 0};--fill:${tone(v ?? 0)}`} aria-hidden="true"></span></li>;
+                          const values = id === 'overall' ? first.overall : first.checks;
+                          const v = values?.[i] ?? null;
+                          return <li class="bar"><span class="bar__label">{name}</span><span class="bar__value num">{shown(values, i)}</span><span class:list={['rail', v === null && 'rail--open']} style={`--value:${v ?? 0};--fill:${tone(v ?? 0)}`} aria-hidden="true"></span></li>;
                         })}
                       </ul>
                     ) : (
@@ -202,12 +204,6 @@ const CASES = [
                 <Fold title="When reports become a score" id="enough">
                   <p class="reply">A company needs {MIN_SCORE_N} reports from {MIN_SCORE_DAYS} different days within a month. Reports come from people who chose to send one, so this isn’t a scientific survey.</p>
                 </Fold>
-                {anySample && (
-                  <Fold title="Sample data" id="sample">
-                    <Fragment slot="meta"><span class="sample">Sample</span></Fragment>
-                    <p class="reply">Sample numbers are made up at random and say nothing about a company. They stand in for customer reports until a company has enough real ones. Phone numbers, hours, guides and the Availability Score are always real.</p>
-                  </Fold>
-                )}
               </div>
             )}
 
@@ -295,7 +291,7 @@ const CASES = [
       steps[n].querySelector<HTMLElement>('h2')!.focus({ preventScroll: true });
       if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
     }
-    /** Links from other pages point at one part of a step, such as #availability or #sample. */
+    /** Links from other pages point at one part of a step, such as #availability or #enough. */
     function follow() {
       const target = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
       const n = steps.findIndex((step) => target && step.contains(target));
@@ -322,8 +318,8 @@ const CASES = [
     interface Example {
       name: string;
       traces: { value: string; source: string | null; url: string | null; publisher: string; checked: string }[];
-      tops: { value: string | null; unit: string; sample: boolean; fill: number; tone: string }[];
-      overall: (number | null)[];
+      tops: { value: string | null; unit: string; fill: number; tone: string }[];
+      overall: (number | null)[] | null;
       checks: (number | null)[];
       tiers: string[];
     }
@@ -353,13 +349,12 @@ const CASES = [
         const figure = root.querySelector<HTMLElement>(`[data-top="${k}"]`)!;
         figure.textContent = top.value ?? 'No data';
         figure.nextElementSibling!.textContent = top.value === null ? '' : top.unit;
-        root.querySelector<HTMLElement>(`[data-top-sample="${k}"]`)!.hidden = !top.sample;
         paint(root.querySelector(`[data-top-bar="${k}"]`)!, top.fill, top.tone);
       });
       for (const id of ['overall', 'checks'] as const) root.querySelectorAll(`[data-parts="${id}"] .bar`).forEach((row, i) => {
-        const v = company[id][i];
+        const v = company[id]?.[i] ?? null;
         const rail = row.querySelector<HTMLElement>('.rail')!;
-        row.querySelector('.bar__value')!.textContent = v === null ? 'Not confirmed' : `${v} / 100`;
+        row.querySelector('.bar__value')!.textContent = !company[id] ? 'No data' : v === null ? 'Not confirmed' : `${v} / 100`;
         rail.classList.toggle('rail--open', v === null);
         paint(rail, v ?? 0, tone(v ?? 0));
       });
@@ -379,7 +374,7 @@ const CASES = [
     example.addEventListener('change', draw);
     addEventListener('pageshow', draw);
 
-    measure('overall');
+    measure(root.querySelector<HTMLElement>('[data-opening]')!.dataset.opening!);
     show(0);
     follow();
   </script>
@@ -394,7 +389,7 @@ const CASES = [
   }
   /* before the script runs, and without it, only the first step leads */
   .stage:not(:where(#collect)),
-  .look:not(:where(#overall)) {
+  .look:not(:where(.look--first)) {
     display: none;
   }
   .method[data-ready] .stage:not([hidden]) {
@@ -529,9 +524,6 @@ const CASES = [
     align-items: center;
     gap: 6px 12px;
   }
-  .look .sample[hidden] {
-    display: none;
-  }
   .look__figure {
     display: flex;
     align-items: baseline;
@@ -544,9 +536,6 @@ const CASES = [
     font-size: 4rem;
     letter-spacing: -0.03em;
     line-height: 1;
-  }
-  .look:has(.sample:not([hidden])) .look__figure .num {
-    color: var(--ink-3);
   }
   .look__side > .rail {
     height: 18px;

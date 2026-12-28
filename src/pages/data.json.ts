@@ -8,16 +8,16 @@ import { overallParts } from '../lib/measures.ts';
 import { OVERALL_PARTS, sum } from '../lib/overall.ts';
 
 /** Each part is 0 to 100, as on the site: how much it counts is not published here (owner's request, 2026-12-26).
- * Null until a company has enough reports. `sample` says whether the reports behind it are synthetic. */
+ * Null until a company has enough reports. */
 function overall(c: ReturnType<typeof companies>[number]) {
   const parts = overallParts(c);
-  return parts && { score: Math.round(sum(parts)), sample: Boolean(c.stats?.sample), parts: OVERALL_PARTS.map(({ id, max }, i) => ({ id, score: Math.round((parts[i] / max) * 100) })) };
+  return parts && { score: Math.round(sum(parts)), parts: OVERALL_PARTS.map(({ id, max }, i) => ({ id, score: Math.round((parts[i] / max) * 100) })) };
 }
 
 export const GET: APIRoute = () => {
   const body = {
     generatedAt: new Date().toISOString(),
-    license: 'Facts are sourced as cited per company. Sample reports are synthetic and marked sample: true.',
+    license: 'Facts are sourced as cited per company.',
     companies: companies().map((c) => ({
       ...c.facts,
       scores: {

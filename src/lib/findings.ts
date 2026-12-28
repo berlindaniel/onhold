@@ -1,4 +1,4 @@
-/** What the facts say about all companies together. Counted at build time from cited facts, never from sample reports. */
+/** What the facts say about all companies together. Counted at build time from cited facts. */
 import type { Company } from './data.ts';
 
 const share = (part: number, whole: number) => (whole ? Math.round((part / whole) * 100) : 0);

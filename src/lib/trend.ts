@@ -2,8 +2,8 @@
  * The trend graphs: one per measure, all drawn the same way, one point per day.
  * Height is how good the value is, from 0 (poor) to 100 (good), by the same rule that colours the bars.
  *
- * The Overall Score is worked out per day from the others (overall.ts). Availability comes from daily snapshots. The report lines come from the same snapshots once a company has real
- * reports. Until then they are worked out from the sample reports, by the same rules, and tagged SAMPLE.
+ * The Overall Score is worked out per day from the others (overall.ts). Every line comes from the daily snapshots, so a report line starts
+ * on the first day with enough reports.
  * A day with no data has no value: nothing is filled in or carried forward. A dotted line joins the days on either side.
  */
 import type { Report } from '../../pipeline/schema.ts';
@@ -28,9 +28,7 @@ export const DEFAULT_RANGE = RANGES[2];
 export const SPAN = Math.max(...RANGES.map((r) => r.span));
 /** Rows of the Daily values table. */
 export const TABLE_DAYS = 30;
-/** Sample lines only have to show what the graph looks like, so they start earlier than real ones. */
-const SAMPLE_MIN = { count: 3, days: 1 };
-const MIN_WAITS = 3;
+export const MIN_WAITS = 3;
 
 export interface WindowStats {
   reports: number;
@@ -55,11 +53,11 @@ function weightsOf(reports: Report[]) {
 }
 
 /** Report figures for the 30 days ending on `day`. Keep in step with intake.window_stats() in supabase/migrations. */
-export function windowStats(reports: Report[], day: string, min = { count: MIN_SCORE_N, days: MIN_SCORE_DAYS }): WindowStats {
+export function windowStats(reports: Report[], day: string): WindowStats {
   const from = addDays(day, 1 - WINDOW);
   const list = reports.filter((r) => r.date >= from && r.date <= day && receivedOn(r) <= day);
   const weights = weightsOf(reports);
-  const enough = list.reduce((sum, r) => sum + weights.get(r)!, 0) >= min.count - 1e-9 && reportDays(list) >= min.days;
+  const enough = list.reduce((sum, r) => sum + weights.get(r)!, 0) >= MIN_SCORE_N - 1e-9 && reportDays(list) >= MIN_SCORE_DAYS;
   const waits = list.filter((r) => r.minutesToHuman !== null).map((r) => ({ value: r.minutesToHuman!, weight: weights.get(r)! }));
   const average = (of: (r: Report) => number) => weightedMean(list.map((r) => ({ value: of(r), weight: weights.get(r)! })));
   return {
@@ -79,14 +77,14 @@ const signed = (n: number) => `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}
  * directions when the axis runs between two things. `change` words a difference: its unit, decimals and what up and down mean.
  */
 export const SERIES = [
-  { id: 'overall', label: 'Overall Score', cited: false, scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
-  { id: 'availability', label: 'Availability Score', cited: true, scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
-  { id: 'speed', label: 'Speed', cited: false, scale: `0–${WAIT_POOR} min (longer waits show as ${WAIT_POOR})`, unit: 'min', value: (v: number) => String(Math.round(v)), good: (v: number) => good.wait(v), ticks: ['0', String(WAIT_POOR / 2), String(WAIT_POOR)], change: { unit: 'min', digits: 0, up: 'slower', down: 'faster' }, ends: null },
-  { id: 'quality', label: 'Quality', cited: false, scale: '1–5', unit: '/ 5', value: (v: number) => v.toFixed(1), good: (v: number) => good.rating(v), ticks: ['5', '3', '1'], change: { unit: 'pts', digits: 1, up: '', down: '' }, ends: null },
-  { id: 'agent', label: 'Human vs automated', cited: false, scale: '100% human to 100% automated', unit: '% human', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: 'more human', down: 'less human' }, ends: ['More human', 'More automated'] },
-  { id: 'resolved', label: 'Problems fixed', cited: false, scale: '0–100%', unit: '%', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
-  // stands beside the scores and counts toward none of them; never made up, so it has no sample
-  { id: 'nps', label: 'NPS', cited: true, scale: '-100 to 100', unit: '', value: (v: number) => signed(Math.round(v)), good: (v: number) => (v + 100) / 2, ticks: ['+100', '0', '−100'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  { id: 'overall', label: 'Overall Score', scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  { id: 'availability', label: 'Availability Score', scale: '0–100', unit: '/ 100', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  { id: 'speed', label: 'Speed', scale: `0–${WAIT_POOR} min (longer waits show as ${WAIT_POOR})`, unit: 'min', value: (v: number) => String(Math.round(v)), good: (v: number) => good.wait(v), ticks: ['0', String(WAIT_POOR / 2), String(WAIT_POOR)], change: { unit: 'min', digits: 0, up: 'slower', down: 'faster' }, ends: null },
+  { id: 'quality', label: 'Quality', scale: '1–5', unit: '/ 5', value: (v: number) => v.toFixed(1), good: (v: number) => good.rating(v), ticks: ['5', '3', '1'], change: { unit: 'pts', digits: 1, up: '', down: '' }, ends: null },
+  { id: 'agent', label: 'Human vs automated', scale: '100% human to 100% automated', unit: '% human', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: 'more human', down: 'less human' }, ends: ['More human', 'More automated'] },
+  { id: 'resolved', label: 'Problems fixed', scale: '0–100%', unit: '%', value: (v: number) => String(Math.round(v)), good: (v: number) => good.score(v), ticks: ['100', '50', '0'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
+  // stands beside the scores and counts toward none of them
+  { id: 'nps', label: 'NPS', scale: '-100 to 100', unit: '', value: (v: number) => signed(Math.round(v)), good: (v: number) => (v + 100) / 2, ticks: ['+100', '0', '−100'], change: { unit: 'pts', digits: 0, up: '', down: '' }, ends: null },
 ] as const;
 type Series = (typeof SERIES)[number];
 export const format = (s: Series, v: number) => `${s.value(v)}${s.unit.startsWith('%') ? '' : ' '}${s.unit}`.trim();
@@ -102,8 +100,6 @@ export interface TrendDay {
 export interface Trend {
   /** oldest first; SPAN + 1 days */
   days: TrendDay[];
-  /** the report lines are synthetic */
-  sample: boolean;
 }
 
 /** Worked out once per company: the index and its score boxes both ask for it. */
@@ -115,26 +111,23 @@ export function trend(c: Company): Trend | null {
 function build(c: Company): Trend | null {
   const last = [c.snapshots.at(-1)?.day, c.reports[0]?.date].filter((d): d is string => Boolean(d)).sort().at(-1);
   if (!last) return null;
-  const sample = Boolean(c.stats?.sample);
   const taken = new Map(c.snapshots.map((s) => [s.day, s]));
-  const reports = sample ? [...c.reports, ...c.sampleHistory] : c.reports;
   const length = SPAN + 1;
   const days = Array.from({ length }, (_, i): TrendDay => {
     const day = addDays(last, i - length + 1);
     const snapshot = taken.get(day);
-    const stats = sample ? windowStats(reports, day, SAMPLE_MIN) : snapshot;
     const values = {
       availability: snapshot?.availability ?? null,
-      agent: stats?.agentShare ?? null,
-      quality: stats?.quality ?? null,
-      speed: stats?.waitMinutes ?? null,
-      resolved: stats?.resolvedRate ?? null,
+      agent: snapshot?.agentShare ?? null,
+      quality: snapshot?.quality ?? null,
+      speed: snapshot?.waitMinutes ?? null,
+      resolved: snapshot?.resolvedRate ?? null,
       nps: snapshot?.nps ?? null,
     };
     const parts = overallPoints({ ...values, human: values.agent, automationFirst: snapshot?.automationFirst ?? null });
     return { day, values: { overall: parts && sum(parts), ...values }, parts };
   });
-  return days.some((d) => Object.values(d.values).some((v) => v !== null)) ? { days, sample } : null;
+  return days.some((d) => Object.values(d.values).some((v) => v !== null)) ? { days } : null;
 }
 
 /** SVG path, one unit per day across and 0 to 100 up. Days without data break the line; a day alone gets zero length, so its round cap shows. */

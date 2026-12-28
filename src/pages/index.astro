@@ -12,7 +12,7 @@ import { INDUSTRIES, companies, href } from '../lib/data.ts';
 import { findings } from '../lib/findings.ts';
 import { ANSWER, LANES } from '../lib/first-answer.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
-import { MEASURES, anyRealScore, measures } from '../lib/measures.ts';
+import { MEASURES, anyScore, measures } from '../lib/measures.ts';
 import type { Hours } from '../lib/hours.ts';
 import { MIN_SCORE_N } from '../lib/scoring.ts';
 
@@ -20,11 +20,11 @@ const all = companies();
 const found = findings(all);
 const industries = Object.entries(INDUSTRIES).filter(([id]) => all.some((c) => c.facts.industry === id));
 /**
- * The list has two layouts and picks one at each build (owner's request, 2026-12-26). Until a company has an Overall Score made
- * of real reports, it shows cited facts only and opens with the highest Availability Score. From the first real score on it has
- * all seven columns and opens with the highest Overall Score. A sample figure is never on this page.
+ * The list has two layouts and picks one at each build (owner's request, 2026-12-26). Until a company has an Overall Score,
+ * it shows cited facts only and opens with the highest Availability Score. From the first score on it has
+ * all seven columns and opens with the highest Overall Score.
  */
-const scored = anyRealScore(all);
+const scored = anyScore(all);
 
 /** What a column shows, previewed from its heading, in the owner's words (2026-12-24). Phone status and Route to human need none. */
 const HELP = {
@@ -50,8 +50,8 @@ const SHORT = 10;
 
 const ORDER = LANES.map((lane) => lane.id);
 
-/** The highest Overall Score comes first (owner's request, 2026-12-25). A company without a real one has no rank. */
-const ranked = ({ overall }: ReturnType<typeof measures>) => (overall.value === null || overall.sample ? null : Number(overall.value));
+/** The highest Overall Score comes first (owner's request, 2026-12-25). A company without one has no rank. */
+const ranked = ({ overall }: ReturnType<typeof measures>) => (overall.value === null ? null : Number(overall.value));
 
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
@@ -154,7 +154,7 @@ const rows = all.map((c) => {
               </th>
               {scored && (
                 <td class="c-overall" data-label="Overall Score" data-v={ranked(m) ?? ''}>
-                  {m.overall.sample
+                  {m.overall.value === null
                     ? <span class="index__toward"><span class="num">{Math.min(c.real.counted, MIN_SCORE_N)} of {MIN_SCORE_N}</span> reports</span>
                     : <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="overall"><Measure value={m.overall} compact part="overall" /><span class="visually-hidden">How this score was made</span></button>}
                 </td>
@@ -168,8 +168,8 @@ const rows = all.map((c) => {
                 </ul>
               </td>
               {scored && (['speed', 'quality'] as const).map((id) => (
-                <td class={`c-${id}`} data-label={MEASURES.find((x) => x.id === id)!.label} data-v={m[id].sample ? '' : m[id].value ?? ''}>
-                  {m[id].sample
+                <td class={`c-${id}`} data-label={MEASURES.find((x) => x.id === id)!.label} data-v={m[id].value ?? ''}>
+                  {m[id].value === null
                     ? <span class="dim">No data</span>
                     : <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score={id}><Measure value={m[id]} compact part={id} /><span class="visually-hidden">How this score was made</span></button>}
                 </td>

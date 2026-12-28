@@ -15,7 +15,7 @@ export async function publishedReports(): Promise<Map<string, Report[]>> {
   const found = new Map<string, Report[]>();
   for (const r of rows) {
     const report = {
-      id: `db-${r.id}`, sample: false, date: r.contacted_on, receivedOn: r.received_on, contactedHour: r.contacted_hour,
+      id: `db-${r.id}`, date: r.contacted_on, receivedOn: r.received_on, contactedHour: r.contacted_hour,
       request: r.request, channel: r.channel, aiShare: r.ai_share, reachedHuman: r.reached_human, minutesToHuman: r.minutes_to_human, reachedBy: r.reached_by,
       outcome: r.outcome, contacts: r.contacts, totalMinutes: r.total_minutes, costUsd: r.cost_usd,
       ratings: { overall: r.rating_overall, access: r.rating_access, speed: r.rating_speed, resolution: r.rating_resolution, people: r.rating_people, automation: r.rating_automation },

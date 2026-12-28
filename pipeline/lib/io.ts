@@ -32,8 +32,6 @@ export const paths = {
   observed: (slug: string) => join(DATA, 'observed', `${slug}.json`),
   publicRecord: (slug: string) => join(DATA, 'public-record', `${slug}.json`),
   reports: (slug: string) => join(DATA, 'reports', `${slug}.json`),
-  sampleReports: (slug: string) => join(DATA, 'reports-sample', `${slug}.json`),
-  sampleHistory: (slug: string) => join(DATA, 'reports-sample', 'history', `${slug}.json`),
   snapshots: (slug: string) => join(DATA, 'snapshots', `${slug}.json`),
   dotManual: () => join(DATA, 'public-record', '_dot.json'),
 };

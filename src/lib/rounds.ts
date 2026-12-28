@@ -1,6 +1,6 @@
 /**
  * The guessing game. Every answer is a fact that is already on the site: who picks up the phone, the Availability Score,
- * or how often a complaint to the CFPB ended with money back. Sample figures never become a question.
+ * or how often a complaint to the CFPB ended with money back.
  */
 import type { Company } from './data.ts';
 

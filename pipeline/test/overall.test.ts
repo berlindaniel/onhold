@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { companies } from '../../src/lib/data.ts';
-import { MEASURES, anyRealScore, measures, overallParts } from '../../src/lib/measures.ts';
+import { MEASURES, anyScore, measures, overallParts } from '../../src/lib/measures.ts';
 import { OVERALL_PARTS, overallPoints, sum, type OverallInput } from '../../src/lib/overall.ts';
 import { SERIES, latest, trend } from '../../src/lib/trend.ts';
 
@@ -40,17 +40,20 @@ test('every company shows one Overall Score: the same on its graph, in its measu
     const graph = trend(c) && latest(trend(c)!.days, series);
     if (graph) assert.ok(Math.abs(graph.value - sum(parts!)) < 1e-9, name);
     parts?.forEach((points, i) => assert.ok(points >= 0 && points <= OVERALL_PARTS[i].max, `${name} ${OVERALL_PARTS[i].id}`));
-    // made-up reports are behind it, so it says so
-    assert.equal(shown.sample, Boolean(c.stats?.sample), name);
   }
   assert.equal(MEASURES[0].id, 'overall');
 });
 
-test('the first real Overall Score brings back every column of the index, and a sample never does', () => {
-  // what data.ts makes of a company once a daily snapshot has figures from real reports
-  const [some, ...rest] = companies().filter((c) => c.stats?.sample && c.snapshots.length);
-  if (!some) return;  // every company has real reports by now
-  assert.equal(anyRealScore([some, ...rest]), false);
+test('a company has no report figure before its daily snapshots do, and the first Overall Score opens every column of the index', () => {
+  const [some, ...rest] = companies().filter((c) => c.snapshots.length && c.snapshots.every((s) => s.quality === null));
+  if (!some) return;  // every company has enough reports by now
+  for (const c of [some, ...rest]) {
+    const { overall, availability, speed, quality } = measures(c);
+    assert.deepEqual([overall.value, speed.value, quality.value], [null, null, null], c.facts.slug);
+    assert.notEqual(availability.value, null, c.facts.slug);
+  }
+  assert.equal(anyScore([some, ...rest]), false);
+  // what data.ts makes of a company once a daily snapshot has figures
   const day = { ...some.snapshots.at(-1)!, reports: 12, waitMinutes: 9, quality: 3.4, agentShare: 55, agentRate: 70, resolvedRate: 60 };
-  assert.equal(anyRealScore([{ ...some, reports: [], stats: null, snapshots: [...some.snapshots.slice(0, -1), day] }, ...rest]), true);
+  assert.equal(anyScore([{ ...some, reports: [], stats: null, snapshots: [...some.snapshots.slice(0, -1), day] }, ...rest]), true);
 });

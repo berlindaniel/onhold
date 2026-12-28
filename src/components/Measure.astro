@@ -12,7 +12,7 @@ interface Props {
 }
 const { value: m, compact = false, part } = Astro.props;
 ---
-<span class:list={['measure', compact && 'measure--compact', m.sample && 'measure--sample']}>
+<span class:list={['measure', compact && 'measure--compact']}>
   <span class="measure__figure">
     {m.value === null
       ? <span class="dim">No data</span>

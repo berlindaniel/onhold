@@ -1,11 +1,12 @@
 ---
 /**
- * How far one company is from a score made of real reports, with the two ways to add to it. The count at build time is a
+ * How far one company is from an Overall Score, with the two ways to add to it. The count at build time is a
  * floor: LiveReports.astro raises it from the live file.
  */
 import Icon from './Icon.astro';
 import { href, type Company } from '../lib/data.ts';
-import { MIN_SCORE_N } from '../lib/scoring.ts';
+import { MIN_SCORE_DAYS, MIN_SCORE_N } from '../lib/scoring.ts';
+import { MIN_WAITS } from '../lib/trend.ts';
 interface Props {
   company: Company;
 }
@@ -14,8 +15,9 @@ const count = Math.min(real.counted, MIN_SCORE_N);
 ---
 <div class="goal panel" data-goal data-minimum={MIN_SCORE_N}>
   <div class="goal__bar">
-    <p class="goal__line"><a href={href('/method/#score')}>Reports toward a real score</a> <span class="num" data-goal-count>{count} of {MIN_SCORE_N}</span></p>
+    <p class="goal__line"><a href={href('/method/#score')}>Reports toward an Overall Score</a> <span class="num" data-goal-count>{count} of {MIN_SCORE_N}</span></p>
     <ol class="goal__slots" aria-hidden="true">{Array.from({ length: MIN_SCORE_N }, (_, i) => <li class:list={[i < count && 'is-in']}></li>)}</ol>
+    <p class="goal__full" data-goal-full hidden={count < MIN_SCORE_N}>The score also needs reports from {MIN_SCORE_DAYS} different days, and {MIN_WAITS} of them with a wait for a person.</p>
   </div>
   <div class="goal__go">
     <a class="btn btn--call" href={`${href('/report/')}?company=${f.slug}`}><Icon name="flag" /> File a report</a>
@@ -29,7 +31,6 @@ const count = Math.min(real.counted, MIN_SCORE_N);
     grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--s-4) var(--s-6);
     align-items: center;
-    margin-bottom: var(--s-4);
     padding: var(--s-4) var(--s-5);
   }
   .goal__bar {
@@ -42,6 +43,12 @@ const count = Math.min(real.counted, MIN_SCORE_N);
     gap: var(--s-3);
     font-size: var(--t-lead);
     font-weight: 800;
+  }
+  .goal__line .num {
+    white-space: nowrap;
+  }
+  .goal__full {
+    font-size: var(--t-small);
   }
   /* one slot for each report that is needed */
   .goal__slots {
