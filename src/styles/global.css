@@ -408,7 +408,7 @@ input, textarea {
 
 /* links on a line of their own are as easy to hit as the ones in the footer; the text stays where it is */
 @media (max-width: 760px) {
-  :is(.crumbs, .samplenote, .proof__link, .missing) a {
+  :is(.crumbs, .graphnote, .proof__link, .missing) a {
     padding-block: 7px;
     margin-block: -7px;
   }
@@ -679,22 +679,6 @@ input, textarea {
   font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
-}
-/* Synthetic data always wears this, and nothing else does. */
-.sample {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px 10px;
-  border: 1.5px dashed var(--ink-3);
-  border-radius: var(--r-pill);
-  color: var(--ink);
-  font-size: 0.6875rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  line-height: 1.5;
-  text-transform: uppercase;
-  white-space: nowrap;
-  vertical-align: middle;
 }
 
 /* ---------- source keys ---------- */
@@ -981,11 +965,6 @@ th[aria-sort="descending"] .sorthead::after {
   .measure--compact .rail {
     height: 8px;
   }
-}
-/* synthetic figures step back from sourced ones */
-.measure--sample .num {
-  color: var(--ink-3);
-  font-weight: 700;
 }
 
 /* ---------- the one chart: label and value, bar beneath ---------- */
@@ -1553,17 +1532,10 @@ th[aria-sort="descending"] .sorthead::after {
 /* synthetic data sits in a dashed frame, and nothing else does */
 .fence {
   padding: var(--s-5);
-  border: 1.5px dashed var(--edge);
+  border: 1.5px solid var(--edge);
   border-radius: var(--r-panel);
 }
-.fence--cited {
-  border-style: solid;
-}
-.fence:not(.fence--cited) .num {
-  color: var(--ink-3);
-  font-weight: 700;
-}
-.samplenote {
+.graphnote {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -1585,10 +1557,6 @@ th[aria-sort="descending"] .sorthead::after {
   }
   .sectionhead h2 {
     gap: 8px;
-  }
-  .sample {
-    padding: 1px 7px;
-    font-size: 0.625rem;
   }
 }
 

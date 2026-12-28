@@ -12,19 +12,9 @@ function reported(c: Company, days: number, agentShare: number, quality: number)
     day: new Date(last - (days - 1 - i) * 86_400_000).toISOString().slice(0, 10), scoringVersion: 2, availability: 70, automationFirst: 100, staffedHours: 168,
     reports: 12, waitMinutes: 9, quality, agentShare, agentRate: 80, resolvedRate: 60,
   }));
-  return { ...c, reports: [], stats: null, sampleHistory: [], snapshots };
+  return { ...c, reports: [], stats: null, snapshots };
 }
 const airlines = all.filter((c) => c.facts.industry === 'airline');
-
-test('made-up reports never draw an industry', () => {
-  const sampled = all.filter((c) => c.stats?.sample);
-  assert.equal(industryTrends(sampled), null);
-  // nor do they join the real ones
-  const mixed = [...airlines.slice(0, 3).map((c) => reported(c, 5, 40, 4)), ...airlines.slice(3).filter((c) => c.stats?.sample)];
-  const line = industryTrends(mixed)!.lines.find((l) => l.id === 'airline')!;
-  assert.equal(line.ai.at(-1), 60);
-  assert.equal(line.quality.at(-1), 4);
-});
 
 test('an industry starts with its third company, and gains a day with every snapshot', () => {
   const real = (n: number, days: number) => airlines.slice(0, n).map((c, i) => reported(c, days, 20 + 30 * i, 3 + i / 2));

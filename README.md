@@ -18,10 +18,6 @@ Onhold is a stats-first record of customer support. For each company it shows:
 
 Facts, public record and reports are stored and shown apart. Only the Overall Score combines facts with reports, and it always shows the points behind it. The public record is never scored.
 
-> **Sample data.** No real consumer reports exist yet. The reports sections currently show synthetic
-> sample reports, tagged `Sample` everywhere they appear. They are drawn from one random distribution
-> shared by all companies and say nothing about any of them. See [docs/DATA-PROCESS.md](docs/DATA-PROCESS.md#sample-reports).
-
 ## Run it
 
 Needs Node 24 or newer and pnpm.
@@ -42,7 +38,6 @@ pnpm collect                     # re-read every company's contact pages (add --
 pnpm collect delta chase         # only these companies
 pnpm read-page <url> [pattern]   # print one page's text the way the collector reads it
 pnpm public-record               # pull CFPB complaint aggregates (add --dry-run to write nothing)
-pnpm sample-reports              # regenerate synthetic sample reports
 pnpm refresh                     # collect + public-record + validate
 ```
 

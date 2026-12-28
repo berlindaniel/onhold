@@ -15,7 +15,7 @@ import { good } from '../lib/scale.ts';
 
 const GLYPH = { resolved: 'yes', partial: 'partial', unresolved: 'no' } as const;
 const HUMAN = [['true', 'person', 'Reached'], ['false', 'none', 'Not reached']] as const;
-const figure = (value: string, unit: string, fill = 0, rated = 0) => ({ value, unit, fill, good: rated, sample: false });
+const figure = (value: string, unit: string, fill = 0, rated = 0) => ({ value, unit, fill, good: rated });
 ---
 <Base title="Your reports | Onhold" description={`The reports you filed on Onhold in the last ${FILED_DAYS} days.`} current="report">
   <div class="wrap page">

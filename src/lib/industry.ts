@@ -39,7 +39,7 @@ export function industryTrends(all: Company[]): { days: string[]; lines: Industr
   const byDay = new Map(known.map(({ trend: t }) => [t, new Map(t.days.map((d) => [d.day, d.values]))]));
 
   function build(id: string, label: string, members: Trend[]): IndustryLine | null {
-    const used = members.filter((t) => !t.sample && t.days.some((d) => d.values.agent !== null));
+    const used = members.filter((t) => t.days.some((d) => d.values.agent !== null));
     if (used.length < MIN_COMPANIES) return null;
     const mean = (day: string, of: 'agent' | 'quality') => {
       const values = used.map((t) => byDay.get(t)!.get(day)?.[of] ?? null).filter((v) => v !== null);

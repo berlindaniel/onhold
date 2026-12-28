@@ -134,8 +134,8 @@ is reached, drafts fail and the form still works by hand.
 These are defined twice, in `intake.recompute()` and in `dayWeights()` in `src/lib/scoring.ts`. A test compares them.
 Change both together and raise `SCORING_VERSION`.
 
-The page of a company shows sample figures until one of its daily snapshots has a real one (`src/lib/data.ts`). The home page and the link previews never show them.
-The industry trends on `/ai-vs-human/` average the same daily snapshots (`src/lib/industry.ts`). They never use sample figures: an industry has no line until 3 of its companies have real ones.
+The page of a company shows report figures from the first daily snapshot that has them. Until then it leads with the Availability Score.
+The industry trends on `/ai-vs-human/` average the same daily snapshots (`src/lib/industry.ts`). An industry has no line until 3 of its companies have report figures.
 
 ## Collection
 
@@ -186,7 +186,7 @@ Buyers get data only. A purchase never changes a score, a weight or a moderation
 | R2 `onhold-public` | published company files | through the jobs Worker |
 | R2 `onhold-archive` | reports older than 90 days, without network hash or raw comment | no |
 | R2 `onhold-exports` | releases | no |
-| `data/` in git | curated facts, latest observations, public record, sample reports, daily snapshots | yes |
+| `data/` in git | curated facts, latest observations, public record, daily snapshots | yes |
 
 Retention: reports 90 days in the database, then the archive; network hashes 90 days, raw comments 90 days (longer while held for review), network salts about three days,
 refused rows and single votes 30 days. Daily totals of reports (`intake.day_stats`), daily snapshots (`company_snapshots`) and daily
@@ -297,7 +297,6 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `pipeline/export.ts` | Builds one release of the data products: JSONL and Parquet files, a manifest and a data card. |
 | `pipeline/ingest-report.ts` | Turn one GitHub issue (opened from the site's report form or the issue template) into a Report in data/reports/<slug>.json. |
 | `pipeline/load-facts.ts` | Copies the curated company files into crawl.facts, one row per version. |
-| `pipeline/make-sample-reports.ts` | Synthetic sample reports -> data/reports-sample/<slug>.json Older ones for the trend graphs only -> data/reports-sample/history/<slug>.json |
 | `pipeline/previews.ts` | Draws the picture beside every shared link: photographs the pages under dist/preview/ and leaves only the pictures. |
 | `pipeline/propose-facts.ts` | Asks Claude for candidate facts on each company's seed pages. |
 | `pipeline/public-record.ts` | Official datasets -> data/public-record/<slug>.json |

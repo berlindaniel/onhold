@@ -94,7 +94,6 @@ export function parseIssue(meta: IssueMeta): ParsedIssue {
 
   const report = Report.parse({
     id: `gh-${meta.number}`,
-    sample: false,
     date,
     receivedOn: meta.receivedOn,
     request, channel, aiShare,

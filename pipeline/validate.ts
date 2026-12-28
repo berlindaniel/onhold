@@ -79,12 +79,8 @@ for (const slug of slugs) {
     if (days.some((day, i) => i > 0 && day <= days[i - 1])) fail(slug, 'snapshots must be one per day, oldest first');
   }
 
-  for (const [path, mustBeSample] of [[paths.reports(slug), false], [paths.sampleReports(slug), true], [paths.sampleHistory(slug), true]] as const) {
-    if (!existsSync(path)) continue;
-    const file = parse<ReportsFile>(ReportsFile, path, slug);
-    if (!file) continue;
-    for (const r of file.reports) {
-      if (r.sample !== mustBeSample) fail(slug, `report ${r.id} has sample=${r.sample} in ${mustBeSample ? 'reports-sample' : 'reports'}/`);
+  if (existsSync(paths.reports(slug))) {
+    for (const r of parse<ReportsFile>(ReportsFile, paths.reports(slug), slug)?.reports ?? []) {
       if (!r.reachedHuman && r.minutesToHuman !== null) fail(slug, `report ${r.id}: minutesToHuman must be null when no human was reached`);
       if (!r.reachedHuman && r.reachedBy !== null) fail(slug, `report ${r.id}: reachedBy must be null when no human was reached`);
       if (r.aiShare === 0 && r.ratings.automation !== null) fail(slug, `report ${r.id}: ratings.automation must be null when no automation was involved`);

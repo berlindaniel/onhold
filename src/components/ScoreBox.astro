@@ -17,9 +17,7 @@ const data = {
   parts: OVERALL_PARTS.map((x) => x.label),
   checks: REACH_RUBRIC.map((x) => REACH_SHORT[x.id]),
   companies: Object.fromEntries(Astro.props.companies.map((c) => {
-    const { sample, ...box } = scoreData(c);
-    // a sample never reaches the index
-    return [c.facts.slug, { name: c.facts.shortName, ...box, ...(sample && { overall: null, speed: null, quality: null }) }];
+    return [c.facts.slug, { name: c.facts.shortName, ...scoreData(c) }];
   })),
 };
 export type ScoreBoxData = typeof data;

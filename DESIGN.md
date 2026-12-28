@@ -81,12 +81,6 @@ typography:
     fontWeight: 800
     lineHeight: 1
     fontFeature: "tnum"
-  sample-label:
-    fontFamily: "M PLUS Rounded 1c, ui-rounded, Hiragino Maru Gothic ProN, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 800
-    lineHeight: 1.5
-    letterSpacing: "0.08em"
 rounded:
   pill: "999px"
   chip: "999px"
@@ -163,11 +157,6 @@ components:
     typography: "{typography.micro}"
     rounded: "{rounded.chip}"
     padding: "5px 14px"
-  sample:
-    textColor: "{colors.ink}"
-    typography: "{typography.sample-label}"
-    rounded: "{rounded.pill}"
-    padding: "3px 10px"
   source-key:
     backgroundColor: "{colors.paper-3}"
     textColor: "{colors.ink-2}"
@@ -268,8 +257,8 @@ These rules hold for labels only. Sentences, wherever they stand, follow `docs/V
 - **Line Open Green** (`open`) and **Line Closed Red** (`closed`): live open and closed status, as text and dot.
 - **Scale** (`scale-0` #c8321c, `scale-1` #e8711a, `scale-2` #eaa400, `scale-3` #6fa814, `scale-4` #15803d; 0 poor, 4 good): every bar that runs from poor to good, and the picked stars on the report form (the person's are yellow, the bot's are ink). Mixed without steps in `src/lib/scale.ts`. Marks only, never text.
 - **Paper 0** page, every card, fields, quiet buttons. **Paper 1** tracks of range and tab controls, chips, hover. **Paper 2** stronger hover, chosen option, tags. **Paper 3** bar tracks and source keys.
-- **Line** (#e6e3da): the rule between rows of a table or list. **Edge** (#8f8b80): field outlines and the dashed sample frame.
-- **Ink** main text, bars of plain amounts, anything selected. **Ink 2** secondary text. **Ink 3** labels, column heads, sample figures. Ink 3 is not for text on Paper 3.
+- **Line** (#e6e3da): the rule between rows of a table or list. **Edge** (#8f8b80): field outlines and card outlines.
+- **Ink** main text, bars of plain amounts, anything selected. **Ink 2** secondary text. **Ink 3** labels, column heads. Ink 3 is not for text on Paper 3.
 - **Rate 3** (#8f8b80): comparison bars. **Rate 2**: the outline of a "No" disc.
 
 ### Named Rules
@@ -280,7 +269,7 @@ These rules hold for labels only. Sentences, wherever they stand, follow `docs/V
 
 **The Shape First Rule.** No meaning rests on colour alone. Discs differ by symbol and fill, open is a filled dot and closed a ring.
 
-**The Grey Sample Rule.** Sourced figures are ink at 800. Synthetic figures are Ink 3 at 700 with a SAMPLE tag, and their columns cannot be sorted. They never appear on the index or in a link preview (owner's request, 2026-12-26).
+**The Real Figures Rule.** Every figure rests on a cited source or on customer reports. A figure without enough reports is not shown (owner's request, 2026-12-27).
 
 ## Typography
 
@@ -443,10 +432,11 @@ What happens after you call or open the chat, left to right: you, who answers, t
 
 ### Score graphs (`Trend.astro`)
 The only place a company page shows its scores (owner's request, 2026-12-26: a single source of the data, no overview figures). The Overall Score leads on a tier of its own. Under it stands what goes into it, in order of importance: Outcomes (Quality, Problems fixed), Availability and speed, Human help (Human vs automated, Who answers first).
+Until a company has an Overall Score, the Availability Score leads and the reports still needed are counted under it (`Goal.astro`). The groups appear with the first report figure (owner's request, 2026-12-27).
 All graphs are drawn the same way: a line, three grid lines with their values, and the latest value at the end of the line. Height is how good the value is, so up is better on every graph and Speed has 0 min at the top. The line takes the red to green scale by height, by the same rule as the bars.
-One range control sets every graph: 1d, 1w, 1mo, 6m, 1yr. It opens on 1mo, or on 1w while the record of the Overall Score is 8 days or shorter. Values are daily. Pointer, touch and arrow keys choose a day on all graphs at once, and each prints its value on that day. A dotted line joins the days on either side of a gap (owner's request, 2026-12-23). A record that starts inside the range prints its first date.
-NPS has a row of its own under them, because it isn't part of the Overall Score (owner's request for NPS, 2026-12-26). It has no sample: until there are enough answers the row says so, and then it holds a graph like the others.
-Three equal columns, rows of two at 1080px and under, phones included. A solid outline and ink for recorded values, a dashed outline and grey for sample values. The colour key and the links to Daily values and Our Methods close the section.
+One range control sets every graph: 1d, 1w, 1mo, 6m, 1yr. It opens on 1mo, or on 1w while the record of the first graph is 8 days or shorter. Values are daily. Pointer, touch and arrow keys choose a day on all graphs at once, and each prints its value on that day. A dotted line joins the days on either side of a gap (owner's request, 2026-12-23). A record that starts inside the range prints its first date.
+NPS has a row of its own under them, because it isn't part of the Overall Score (owner's request for NPS, 2026-12-26). Until there are enough answers the row says so, and then it holds a graph like the others.
+Three equal columns, rows of two at 1080px and under, phones included. The colour key and the links to Daily values and Our Methods close the section.
 
 ### Why we built Onhold (`why.astro`)
 A post, not a page of parts (owner's request, 2026-12-26: no visuals, centered, quoted sections that appear while reading). One centered column of 40rem at 20px, with lines of the story set large and wider than the text. Ink runs down each passage as it comes up the screen, and the case manager's answer comes back four times. Without support for scroll timelines, or with reduced motion, everything is there from the start. Every fact is the founders' own.
@@ -485,8 +475,8 @@ The one thing to do next is yellow (`.btn--call`), the way on in a set of steps 
 - **Do** give every company page the same rows in the same order, with "None" or "Not confirmed" where data is missing.
 - **Do** print the value beside every bar.
 - **Do** fold detail that most visitors will not need.
-- **Do** tag every synthetic figure SAMPLE.
-- **Do** set every card on white inside a 1.5px outline: solid Edge, or dashed Edge for sample data (owner's request, 2026-12-23).
+- **Do** leave a figure out until reports support it. Never show a made-up one.
+- **Do** set every card on white inside a 1.5px solid Edge outline.
 
 ### Don't:
 - **Don't** write sentences where data stands. Plain sentences belong to the guides, How to use Onhold and the Help center. Prose from the research (chat notes, AI statements) stays in the data file, linked from Sources.

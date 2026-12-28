@@ -159,8 +159,6 @@ export interface GroupStat<K extends string> {
 
 export interface ReportStats {
   n: number;
-  /** true when every report counted is a synthetic sample */
-  sample: boolean;
   counts: Record<Report['outcome'], number>;
   resolvedRate: number;
   partialRate: number;
@@ -244,10 +242,8 @@ export function weightedMedian(items: { value: number; weight: number }[]): numb
   return low!;
 }
 
-/** Real reports replace the sample once enough of them count. Until then a score would rest on a few people. */
-export function pickReports(real: Report[], sample: Report[]): Report[] {
-  return countedReports(real) >= MIN_SCORE_N && reportDays(real) >= MIN_SCORE_DAYS ? real : sample;
-}
+/** With fewer reports than this a score would rest on a few people, so there is none. */
+export const enoughReports = (reports: Report[]) => countedReports(reports) >= MIN_SCORE_N && reportDays(reports) >= MIN_SCORE_DAYS;
 
 /** A breakdown row needs this many reports before it shows an average. */
 export const MIN_REQUEST_N = 3;
@@ -304,7 +300,6 @@ export function reportStats(reports: Report[]): ReportStats | null {
   const [overall, ...dimensions] = RATING_DIMENSIONS.map(({ id, label }) => dimensionStat(reports, weights, id, label));
   return {
     n,
-    sample: reports.every((r) => r.sample),
     counts,
     resolvedRate: average((r) => Number(r.outcome === 'resolved')),
     partialRate: average((r) => Number(r.outcome === 'partial')),

@@ -49,7 +49,7 @@ const top = first && { ai: mean(first.ai, range.span), quality: mean(first.quali
   </div>
 )}
 {data && first && top && (
-  <div class:list={['fence', 'pulse', 'fence--cited']} data-pulse data-values={JSON.stringify(data)} style={`--zoom:${SPAN / range.span}`}>
+  <div class="fence pulse" data-pulse data-values={JSON.stringify(data)} style={`--zoom:${SPAN / range.span}`}>
     <div class="pulse__pick">
       <div class="seg" role="group" aria-label="Industry">
         {data.lines.map((l, i) => <button type="button" class="seg__btn" data-line={l.id} aria-pressed={String(i === 0)}>{l.label}</button>)}

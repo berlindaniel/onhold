@@ -2,11 +2,13 @@
 /**
  * The scores of a company, each once, as a graph over time (owner's request, 2026-12-26: one source of the data, with the
  * latest score marked in the pane). The Overall Score has a tier of its own. Below it stand the scores that feed it, one
- * column for each group in the order it counts. One range serves every graph. Point at a day on any of them, or use the
+ * column for each group in the order it counts. Until there is an Overall Score, the Availability Score leads, with the reports
+ * still needed under it, and a report figure appears once it has a value (owner's request, 2026-12-27). One range serves every graph. Point at a day on any of them, or use the
  * arrow keys: every graph shows that day.
  */
 import Change from './Change.astro';
 import Glyph from './Glyph.astro';
+import Goal from './Goal.astro';
 import ScaleKey from './ScaleKey.astro';
 import { href, type Company } from '../lib/data.ts';
 import { ANSWER } from '../lib/first-answer.ts';
@@ -19,20 +21,25 @@ interface Props {
 }
 const { company, trend } = Astro.props;
 const last = trend.days.at(-1)!;
-/** Opens on a month, or on a week while the Overall Score has less than a week behind it: a short line in a wide pane says little. */
-const scored = trend.days.filter((d) => d.values.overall !== null).length;
-const open = scored > 0 && scored <= 8 ? RANGES.find((r) => r.span === 7)! : DEFAULT_RANGE;
+const has = (id: SeriesId) => trend.days.some((d) => d.values[id] !== null);
+const scored = has('overall');
+const lead: SeriesId = scored ? 'overall' : 'availability';
+/** Opens on a month, or on a week while the first graph has less than a week behind it: a short line in a wide pane says little. */
+const known = trend.days.filter((d) => d.values[lead] !== null).length;
+const open = known > 0 && known <= 8 ? RANGES.find((r) => r.span === 7)! : DEFAULT_RANGE;
 const first = trend.days.at(-1 - open.span)!;
 
 /** In the order they count. What each one weighs is not printed (owner's request, 2026-12-26). */
-const GROUPS: { id: string; name: string; counts: string; series: SeriesId[] }[] = [
+const ALL: { id: string; name: string; counts: string; series: SeriesId[] }[] = [
   { id: 'outcomes', name: 'Outcomes', counts: 'Count the most', series: ['quality', 'resolved'] },
   { id: 'access', name: 'Availability and speed', counts: 'Count equally', series: ['availability', 'speed'] },
   { id: 'human', name: 'Human help', counts: 'Counts the least', series: ['agent'] },
 ];
-/** Overall first, then as the groups list them. */
-const rated = trend.days.some((d) => d.values.nps !== null);
-const ORDER: SeriesId[] = ['overall', ...GROUPS.flatMap((g) => g.series), ...(rated ? ['nps' as const] : [])];
+/** Nothing to show in the groups before the first report figure. */
+const GROUPS = has('quality') ? ALL.map((g) => ({ ...g, series: g.series.filter((id) => id !== lead) })) : [];
+/** The leading score first, then as the groups list them. */
+const rated = has('nps');
+const ORDER: SeriesId[] = [lead, ...GROUPS.flatMap((g) => g.series), ...(rated ? ['nps' as const] : [])];
 const cells = ORDER.map((id) => {
   const s = SERIES.find((x) => x.id === id)!;
   const values = trend.days.map((d) => d.values[id]);
@@ -42,7 +49,6 @@ const cells = ORDER.map((id) => {
   return {
     s,
     moved: moved && !('from' in moved) ? moved : null,
-    sample: trend.sample && !s.cited,
     now: now && { text: s.value(now.value) + percent, level: height(s, now.value), day: now.day },
     unit: s.unit.replace('%', '').trim(),
     at: values.map((v) => (v === null ? null : Number(height(s, v).toFixed(1)))),
@@ -51,7 +57,7 @@ const cells = ORDER.map((id) => {
 });
 type Cell = (typeof cells)[number];
 const cellOf = (id: SeriesId) => cells.find((x) => x.s.id === id)!;
-const top = cellOf('overall');
+const top = cellOf(lead);
 const data = { days: trend.days.map((d) => d.day), series: cells.map(({ s, at, shown, unit }) => ({ label: s.label, at, shown, unit })) };
 const doors = [['Phone', company.door.phone], ['Chat', company.door.chat]] as const;
 
@@ -74,9 +80,9 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
 
   <div class="tiers" data-grid tabindex="0" role="group" aria-label="Score graphs. Left and right arrow keys select a day.">
     {[top].map((c) => (
-      <div class:list={['lead', c.sample && 'is-sample']} data-cell>
+      <div class="lead" data-cell>
         <div class="lead__head">
-          <h3 class="lead__label">{c.s.label} {c.sample && <span class="sample">Sample</span>}</h3>
+          <h3 class="lead__label">{c.s.label}</h3>
           {c.moved && <Change value={c.moved} />}
         </div>
         <div class="graph">
@@ -88,21 +94,23 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
             <span class="graph__note" data-note hidden></span>
           </div>
           <p class="end" style={at(c)}>
-            {c.now ? <><span class="num" data-part="overall-figure">{c.now.text}</span> <span class="end__unit">{c.unit}</span>{c.now.day !== last.day && <span class="end__unit">{c.now.day}</span>}</> : <span class="end__unit">No score yet</span>}
+            {c.now ? <><span class="num" data-part={`${lead}-figure`}>{c.now.text}</span> <span class="end__unit">{c.unit}</span>{c.now.day !== last.day && <span class="end__unit">{c.now.day}</span>}</> : <span class="end__unit">No score yet</span>}
           </p>
           <p class="graph__dates" aria-hidden="true"><span data-from>{first.day}</span><span>{last.day}</span></p>
         </div>
       </div>
     ))}
 
-    <h3 class="made">What goes into it</h3>
-    <div class="groups">
+    {!scored && <div class="toward"><Goal company={company} /></div>}
+
+    {GROUPS.length > 0 && <h3 class="made">{scored ? 'What goes into it' : 'Customer reports'}</h3>}
+    {GROUPS.length > 0 && <div class="groups">
       {GROUPS.map((g) => (
         <div class="group">
           <div class="group__head"><h4>{g.name}</h4><p>{g.counts}</p></div>
           {g.series.map(cellOf).map((c) => (
-            <div class:list={['factor', c.sample && 'is-sample']} data-cell>
-              <h5 class="factor__label">{c.s.label} {c.sample && <span class="sample">Sample</span>}</h5>
+            <div class="factor" data-cell>
+              <h5 class="factor__label">{c.s.label}</h5>
               <div class="graph graph--small">
                 <ul class="graph__scale" aria-hidden="true">{c.s.ticks.map((t) => <li>{t}</li>)}</ul>
                 <div class="graph__plot" data-plot>
@@ -127,7 +135,7 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
           )}
         </div>
       ))}
-    </div>
+    </div>}
 
     {rated ? [cellOf('nps')].map((c) => (
       <div class="factor nps" data-cell>
@@ -143,7 +151,7 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
           <p class="end" style={at(c)}><span class="num">{c.now!.text}</span>{c.now!.day !== last.day && <span class="end__unit">{c.now!.day}</span>}</p>
         </div>
       </div>
-    )) : (
+    )) : GROUPS.length > 0 && (
       <div class="factor nps nps--none">
         <h3 class="factor__label">NPS <a href={href('/help/#nps')}>What is NPS?</a></h3>
         <p>Not enough reports yet</p>
@@ -285,6 +293,9 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
   .lead__label {
     font-size: var(--t-h3);
   }
+  .toward {
+    margin-top: var(--s-4);
+  }
   .made {
     margin: var(--s-6) 0 var(--s-4);
     font-weight: 800;
@@ -318,9 +329,6 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
     padding: var(--s-4);
     border: 1.5px solid var(--edge);
     border-radius: var(--r-row);
-  }
-  .is-sample {
-    border-style: dashed;
   }
   .factor__label {
     font-size: var(--t-body);
@@ -423,10 +431,6 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
   .graph--small .end__unit {
     margin-top: 2px;
     font-size: var(--t-micro);
-  }
-  .is-sample .end .num {
-    color: var(--ink-3);
-    font-weight: 700;
   }
   .graph__dates {
     grid-column: 2;
@@ -614,10 +618,6 @@ const at = (c: Cell) => (c.now ? `--y:${(100 - c.now.level).toFixed(1)}%;--tone:
       align-content: start;
       min-height: 42px;
       font-size: var(--t-micro);
-    }
-    .factor__label .sample {
-      padding-inline: 5px;
-      letter-spacing: 0.02em;
     }
     /* the height, the color and the number at its end say it without a scale */
     .graph--small {

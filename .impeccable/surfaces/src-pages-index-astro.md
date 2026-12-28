@@ -10,8 +10,8 @@ related_targets: ["src/pages/c/[slug].astro","src/pages/report.astro","src/pages
 - **Scope:** `/` (index of companies), `/c/<slug>/` (one company: measures, contact, guide, customer reports, reference), `/report/` (report form), `/method/` (method specification), `/how/` (how to use the site), `/help/` (questions and answers).
 - **Mode:** Operate. Visitors arrive with one company in mind and a problem to fix, or to compare brands.
 - **Audience and job:** a consumer about to contact support, or choosing between brands. Job: learn within a minute the quality, speed and availability of a brand's customer service, and how to get what they need from it.
-- **Proof on hand:** curated facts with sources per company, crawler confirmations, CFPB complaint aggregates, labeled sample reports.
-- **Constraints:** static site on Cloudflare at `onhold.fyi`; no client framework; every figure shows source or sample status.
+- **Proof on hand:** curated facts with sources per company, crawler confirmations, CFPB complaint aggregates.
+- **Constraints:** static site on Cloudflare at `onhold.fyi`; no client framework; every figure shows its source.
 - **Owner's pins, in force:** white backgrounds with black accents to suit the yellow pause mark; generous space; each company's freestanding logo beside its name on the index and its own page; rounded face and shapes; lists that sort by column. Added 2026-12-23: "eliminate all sentence-like text and hokey slogans. pure descriptors, avoid commas and catchphrases. talk like you're bound to industrial spec code language", and "prefer simple graphs, charts, space in the layout, lists/tables, and symmetrical/easy to view constructs". This retires the earlier slogan, charter, mission line, loop, hover labels, dot plot, week strips and route lines.
 - **Owner's decisions, 2026-12-23:** Speed and Quality stay visible while synthetic, tagged SAMPLE and not sortable; "Reach" is named "Availability"; AI statements and chat and channel notes live in the data files, not on pages.
 

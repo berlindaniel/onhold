@@ -11,8 +11,6 @@ export interface MeasureValue {
   fill: number;
   /** 0 poor to 100 good, for the bar colour */
   good: number;
-  /** true when the figure comes from synthetic sample reports */
-  sample: boolean;
 }
 
 /** The wait bar runs from 0 to this many minutes. */
@@ -37,14 +35,13 @@ export function overallParts(c: Company): number[] | null {
 }
 
 /**
- * Whether any company has an Overall Score made of real reports. The index shows cited facts only until then, and has every
+ * Whether any company has an Overall Score, which takes enough reports. The index shows cited facts only until then, and has every
  * column from then on (owner's request, 2026-12-26).
  */
-export const anyRealScore = (all: Company[]) => all.some((c) => { const { overall } = measures(c); return overall.value !== null && !overall.sample; });
+export const anyScore = (all: Company[]) => all.some((c) => overallParts(c) !== null);
 
 /** Speed and Quality are the last numbers on their graphs, so the site never shows two values for one measure. */
 export function measures(c: Company): Record<(typeof MEASURES)[number]['id'], MeasureValue> {
-  const sample = Boolean(c.stats?.sample);
   const history = trend(c);
   const newest = (id: SeriesId) => (history ? latest(history.days, SERIES.find((s) => s.id === id)!)?.value ?? null : null);
   // no daily record yet: all reports
@@ -53,9 +50,9 @@ export function measures(c: Company): Record<(typeof MEASURES)[number]['id'], Me
   const parts = overallParts(c);
   const overall = parts && Math.round(sum(parts));
   return {
-    overall: { value: overall === null ? null : String(overall), unit: '/ 100', fill: overall ?? 0, good: good.score(overall ?? 0), sample },
-    availability: { value: String(c.reach.score), unit: '/ 100', fill: c.reach.score, good: good.score(c.reach.score), sample: false },
-    speed: { value: minutes === null ? null : String(Math.round(minutes)), unit: 'min', fill: minutes === null ? 0 : Math.min(100, (minutes / WAIT_SCALE) * 100), good: good.wait(minutes ?? 0), sample },
-    quality: { value: mean === null ? null : mean.toFixed(1), unit: '/ 5', fill: mean === null ? 0 : (mean / 5) * 100, good: good.rating(mean ?? 1), sample },
+    overall: { value: overall === null ? null : String(overall), unit: '/ 100', fill: overall ?? 0, good: good.score(overall ?? 0) },
+    availability: { value: String(c.reach.score), unit: '/ 100', fill: c.reach.score, good: good.score(c.reach.score) },
+    speed: { value: minutes === null ? null : String(Math.round(minutes)), unit: 'min', fill: minutes === null ? 0 : Math.min(100, (minutes / WAIT_SCALE) * 100), good: good.wait(minutes ?? 0) },
+    quality: { value: mean === null ? null : mean.toFixed(1), unit: '/ 5', fill: mean === null ? 0 : (mean / 5) * 100, good: good.rating(mean ?? 1) },
   };
 }
