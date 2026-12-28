@@ -207,7 +207,21 @@ totals of votes and of filing time stay for good, so graphs keep their history w
 Design target: 5 million reports a day, about 60 a second on average and 600 at peak.
 
 Measured on one laptop with `pipeline/bench-db.ts`, database only, 300,000 reports on one day: ingest about 34,000 a
-second, scoring about 16,000 a second, and about 1.7 KB of disk per report with its indexes and private rows. The Workers, queue and a hosted database have **not** been load tested.
+second, scoring about 16,000 a second, and about 1.7 KB of disk per report with its indexes and private rows.
+
+Measured on the live system on 2026-12-28, from one computer in the US:
+
+| What | Load | Result |
+| --- | --- | --- |
+| Site pages | 3,000 requests, 100 at once | about 600 a second, median 0.15 s, 95% within 0.26 s, no errors |
+| Live figures (`live.onhold.fyi`) | 3,000 requests, 100 at once | about 980 a second, median 0.10 s, 95% within 0.13 s, no errors |
+| Invalid reports to intake | 500 requests, 50 at once | all refused: 480 by the rate limit, 20 by the schema check |
+| Database intake | 8,000 random reports for 5 made-up companies, 4 writers, batches of 100 | stored in about 5 s, none refused |
+| Scoring and publishing (jobs Worker) | the same 8,000 | in the live figures about 20 s after the start; site pages stayed at a median of 0.04 s |
+
+The request rates are what one computer could send, not a ceiling. The database grew by about 10 MB, or 1.2 KB a report; these reports
+had fewer comments and private rows than real ones. The reports went straight to `ingest_batch()`, because the bot test keeps a script out of
+the form. So Turnstile, the queue and the consumer Worker have **not** been load tested.
 
 ### Cost a month
 
@@ -231,7 +245,7 @@ address off the site first (`SUPPORT_EMAIL` in `src/lib/data.ts`).
 
 - Backups of the database. `supabase backups list` showed none on 2026-12-26. Daily snapshots, vote totals and archived reports
   also exist outside it; reports of the last 90 days, rollups and company requests don't.
-- Load test of the hosted system. Do it before a promotion that could bring many visitors at once.
+- Load test of the queue and the consumer Worker. The rest of the hosted system was tested on 2026-12-28 (see Capacity).
 - A scheduled host for the export job.
 - Legal review of the privacy notice, terms and data sale before commercial consent is collected.
 
