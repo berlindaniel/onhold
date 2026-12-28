@@ -270,7 +270,7 @@ Done on 2026-12-24, with the `workers` login only. For a new project:
 Delete the test reports afterwards with their codes, which tests the delete page too.
 
 Before the form asks for model training or sale: have the privacy notice, terms and wording reviewed, then set
-`ASKS_DATA_USE` in `src/lib/backend.ts`. Before a large promotion: load test.
+`ASKS_DATA_USE` in `src/lib/backend.ts`. Load test results are in [ARCHITECTURE.md](ARCHITECTURE.md#capacity).
 
 With the variables set, reports sent as GitHub issues are not read. To go back, delete the variables and deploy.
 
