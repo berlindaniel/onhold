@@ -4,7 +4,7 @@ import HoldClock from '../components/HoldClock.astro';
 import Icon from '../components/Icon.astro';
 import MenuRow from '../components/MenuRow.astro';
 import Travel from '../components/Travel.astro';
-import { INDUSTRIES, REPO_URL, companies, formatDate, href } from '../lib/data.ts';
+import { INDUSTRIES, REPO_URL, SUPPORT_EMAIL, companies, formatDate, href } from '../lib/data.ts';
 
 interface Props {
   title: string;
@@ -102,6 +102,7 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
           <li><a href={`${REPO_URL}/issues/new?template=correction.yml`}>Data correction</a></li>
           <li><a href={href('/request/')}>Company request</a></li>
           <li><a href={REPO_URL}>Source data</a></li>
+          <li><a href={`mailto:${SUPPORT_EMAIL}`}>Contact us</a></li>
         </ul>
       </div>
     </footer>
