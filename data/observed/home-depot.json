@@ -1,11 +1,11 @@
 {
   "slug": "home-depot",
-  "runAt": "2026-12-24T22:02:28.432Z",
+  "runAt": "2026-12-28T09:30:11.249Z",
   "pages": [
     {
       "url": "https://ir.homedepot.com/investor-resources/contact-investor-relations",
       "finalUrl": "https://ir.homedepot.com/investor-resources/contact-investor-relations",
-      "fetchedAt": "2026-12-24T22:02:25.461Z",
+      "fetchedAt": "2026-12-28T09:30:08.334Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -79,7 +79,7 @@
     {
       "url": "https://ir.homedepot.com/investor-resources/investor-documents",
       "finalUrl": "https://ir.homedepot.com/investor-resources/investor-documents",
-      "fetchedAt": "2026-12-24T22:02:26.968Z",
+      "fetchedAt": "2026-12-28T09:30:09.743Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

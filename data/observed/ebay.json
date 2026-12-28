@@ -1,0 +1,66 @@
+{
+  "slug": "ebay",
+  "runAt": "2026-12-28T09:28:51.117Z",
+  "pages": [
+    {
+      "url": "https://www.ebay.com/help/home",
+      "finalUrl": "https://www.ebay.com/help/home",
+      "fetchedAt": "2026-12-28T09:28:48.162Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "eBay Customer Service",
+      "contentHash": "8e20e104c09c985b",
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Returns and refunds",
+          "url": "https://www.ebay.com/help/returns-refunds"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210",
+      "finalUrl": null,
+      "fetchedAt": "2026-12-28T09:28:50.591Z",
+      "status": null,
+      "outcome": "disallowed",
+      "via": "http",
+      "title": null,
+      "contentHash": null,
+      "phones": [],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": false
+      },
+      "note": "robots.txt disallows https://www.ebay.com/splashui/captcha?ap=1&appName=orch&ru=https%3A%2F%2Fwww.ebay.com%2Fhelp%2Fpolicies%2Febay-money-back-guarantee-policy%2Febay-money-back-guarantee-policy%3Fid%3D4210&iid=87ff094a-f332-4302-8885-5607481ea265&iim=uNC4yNDB&iia=yzYuMTM1Ji&iiz=VaKLjE5NA**kst"
+    }
+  ]
+}

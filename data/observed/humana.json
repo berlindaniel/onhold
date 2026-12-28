@@ -1,11 +1,11 @@
 {
   "slug": "humana",
-  "runAt": "2026-12-24T22:47:46.278Z",
+  "runAt": "2026-12-28T09:30:22.948Z",
   "pages": [
     {
       "url": "https://www.humana.com/contact-us",
       "finalUrl": "https://www.humana.com/contact-us",
-      "fetchedAt": "2026-12-24T22:47:34.617Z",
+      "fetchedAt": "2026-12-28T09:30:11.317Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -71,7 +71,7 @@
     {
       "url": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
       "finalUrl": "https://www.humana.com/member/member-rights/disenrollment-and-cancellation",
-      "fetchedAt": "2026-12-24T22:47:36.106Z",
+      "fetchedAt": "2026-12-28T09:30:12.884Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -141,7 +141,7 @@
     {
       "url": "https://www.humana.com/member/exceptions-and-appeals",
       "finalUrl": "https://www.humana.com/member/exceptions-and-appeals",
-      "fetchedAt": "2026-12-24T22:47:37.588Z",
+      "fetchedAt": "2026-12-28T09:30:14.422Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -186,7 +186,7 @@
     {
       "url": "https://www.humana.com/legal/disclaimer-and-licensure",
       "finalUrl": "https://www.humana.com/legal/disclaimer-and-licensure",
-      "fetchedAt": "2026-12-24T22:47:40.572Z",
+      "fetchedAt": "2026-12-28T09:30:17.364Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",

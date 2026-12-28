@@ -1,11 +1,11 @@
 {
   "slug": "cash-app",
-  "runAt": "2026-12-24T22:02:48.418Z",
+  "runAt": "2026-12-28T09:27:00.844Z",
   "pages": [
     {
       "url": "https://cash.app/us/en/legal/tos",
       "finalUrl": "https://cash.app/us/en/legal/tos",
-      "fetchedAt": "2026-12-24T22:02:31.602Z",
+      "fetchedAt": "2026-12-28T09:26:44.101Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -49,7 +49,7 @@
     {
       "url": "https://cash.app/help/contact",
       "finalUrl": "https://cash.app/help/contact",
-      "fetchedAt": "2026-12-24T22:02:36.161Z",
+      "fetchedAt": "2026-12-28T09:26:48.689Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -98,7 +98,7 @@
     {
       "url": "https://cash.app/help",
       "finalUrl": "https://cash.app/help",
-      "fetchedAt": "2026-12-24T22:02:42.654Z",
+      "fetchedAt": "2026-12-28T09:26:55.071Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",

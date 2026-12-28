@@ -1,11 +1,11 @@
 {
   "slug": "t-mobile",
-  "runAt": "2026-12-24T22:02:23.088Z",
+  "runAt": "2026-12-28T09:33:26.023Z",
   "pages": [
     {
       "url": "https://www.t-mobile.com/contact-us",
       "finalUrl": "https://www.t-mobile.com/contact-us",
-      "fetchedAt": "2026-12-24T22:02:18.605Z",
+      "fetchedAt": "2026-12-28T09:33:21.579Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -112,7 +112,7 @@
     {
       "url": "https://www.t-mobile.com/support/account/cancel-service",
       "finalUrl": "https://www.t-mobile.com/support/account/cancel-service",
-      "fetchedAt": "2026-12-24T22:02:20.233Z",
+      "fetchedAt": "2026-12-28T09:33:23.092Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -150,7 +150,7 @@
     {
       "url": "https://www.t-mobile.com/support",
       "finalUrl": "https://www.t-mobile.com/support",
-      "fetchedAt": "2026-12-24T22:02:21.581Z",
+      "fetchedAt": "2026-12-28T09:33:24.537Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

@@ -1,11 +1,11 @@
 {
   "slug": "pge",
-  "runAt": "2026-12-24T22:38:46.223Z",
+  "runAt": "2026-12-28T09:31:56.982Z",
   "pages": [
     {
       "url": "https://www.pge.com/en/contact-us.html",
       "finalUrl": "https://www.pge.com/en/contact-us.html",
-      "fetchedAt": "2026-12-24T22:38:40.333Z",
+      "fetchedAt": "2026-12-28T09:31:51.073Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -94,7 +94,7 @@
     {
       "url": "https://www.pge.com/en/newsroom/safety-action-center/safety-resources/safety-action-center-faqs.html",
       "finalUrl": "https://www.pge.com/en/newsroom/safety-action-center/safety-resources/safety-action-center-faqs.html",
-      "fetchedAt": "2026-12-24T22:38:41.844Z",
+      "fetchedAt": "2026-12-28T09:31:52.507Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -146,7 +146,7 @@
     {
       "url": "https://www.pge.com/en/contact-us/report-an-emergency.html",
       "finalUrl": "https://www.pge.com/en/contact-us/report-an-emergency.html",
-      "fetchedAt": "2026-12-24T22:38:43.324Z",
+      "fetchedAt": "2026-12-28T09:31:55.195Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -196,7 +196,7 @@
     {
       "url": "https://www.pge.com/en/contact-us/report-an-issue.html",
       "finalUrl": "https://www.pge.com/en/contact-us/report-an-issue.html",
-      "fetchedAt": "2026-12-24T22:38:44.701Z",
+      "fetchedAt": "2026-12-28T09:31:55.495Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

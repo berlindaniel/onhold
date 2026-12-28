@@ -1,11 +1,11 @@
 {
   "slug": "xcel-energy",
-  "runAt": "2026-12-24T22:39:24.580Z",
+  "runAt": "2026-12-28T09:35:16.751Z",
   "pages": [
     {
       "url": "https://co.my.xcelenergy.com/s/billing-payment/bill-backer",
       "finalUrl": "https://co.my.xcelenergy.com/s/billing-payment/bill-backer",
-      "fetchedAt": "2026-12-24T22:38:56.447Z",
+      "fetchedAt": "2026-12-28T09:34:46.799Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -69,7 +69,7 @@
     {
       "url": "https://mn.my.xcelenergy.com/s/billing-payment/bill-backer",
       "finalUrl": "https://mn.my.xcelenergy.com/s/billing-payment/bill-backer",
-      "fetchedAt": "2026-12-24T22:39:04.916Z",
+      "fetchedAt": "2026-12-28T09:34:55.741Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -133,7 +133,7 @@
     {
       "url": "https://co.my.xcelenergy.com/customersupport/s/contactsupport",
       "finalUrl": "https://co.my.xcelenergy.com/customersupport/s/contactsupport",
-      "fetchedAt": "2026-12-24T22:39:11.792Z",
+      "fetchedAt": "2026-12-28T09:35:02.980Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -209,7 +209,7 @@
     {
       "url": "https://co.my.xcelenergy.com/customersupport/s/article/How-can-I-contact-the-Xcel-Energy-Claims-Department",
       "finalUrl": "https://co.my.xcelenergy.com/customersupport/s/article/How-can-I-contact-the-Xcel-Energy-Claims-Department",
-      "fetchedAt": "2026-12-24T22:39:18.459Z",
+      "fetchedAt": "2026-12-28T09:35:10.252Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",

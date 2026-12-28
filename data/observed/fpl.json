@@ -1,11 +1,11 @@
 {
   "slug": "fpl",
-  "runAt": "2026-12-24T22:38:41.447Z",
+  "runAt": "2026-12-28T09:29:06.526Z",
   "pages": [
     {
       "url": "https://www.fpl.com/support/contact.html",
       "finalUrl": "https://www.fpl.com/support/contact.html",
-      "fetchedAt": "2026-12-24T22:38:34.078Z",
+      "fetchedAt": "2026-12-28T09:28:59.037Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -48,7 +48,7 @@
     {
       "url": "https://www.fpl.com/northwest/support/contact-us.html",
       "finalUrl": "https://www.fpl.com/northwest/support/contact-us.html",
-      "fetchedAt": "2026-12-24T22:38:35.479Z",
+      "fetchedAt": "2026-12-28T09:29:00.439Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -90,7 +90,7 @@
     {
       "url": "https://www.fpl.com/support/report-concerns.html",
       "finalUrl": "https://www.fpl.com/support/report-concerns.html",
-      "fetchedAt": "2026-12-24T22:38:36.944Z",
+      "fetchedAt": "2026-12-28T09:29:01.937Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -127,7 +127,7 @@
     {
       "url": "https://www.fpl.com/support/contact/general-support/topic-not-listed.html",
       "finalUrl": "https://www.fpl.com/support/contact/general-support/topic-not-listed.html",
-      "fetchedAt": "2026-12-24T22:38:38.450Z",
+      "fetchedAt": "2026-12-28T09:29:03.514Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -169,7 +169,7 @@
     {
       "url": "https://www.fpl.com/reliability/power-disturbances/claims-policy.html",
       "finalUrl": "https://www.fpl.com/reliability/power-disturbances/claims-policy.html",
-      "fetchedAt": "2026-12-24T22:38:39.936Z",
+      "fetchedAt": "2026-12-28T09:29:05.010Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

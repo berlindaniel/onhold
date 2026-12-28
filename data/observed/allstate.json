@@ -1,11 +1,11 @@
 {
   "slug": "allstate",
-  "runAt": "2026-12-24T22:39:01.011Z",
+  "runAt": "2026-12-28T09:25:21.632Z",
   "pages": [
     {
       "url": "https://www.allstate.com/help-support/contact",
       "finalUrl": "https://www.allstate.com/help-support/contact",
-      "fetchedAt": "2026-12-24T22:38:54.355Z",
+      "fetchedAt": "2026-12-28T09:25:14.984Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -51,7 +51,7 @@
     {
       "url": "https://www.allstate.com/help-support/contact/call-center",
       "finalUrl": "https://www.allstate.com/help-support/contact/call-center",
-      "fetchedAt": "2026-12-24T22:38:56.359Z",
+      "fetchedAt": "2026-12-28T09:25:17.105Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -97,7 +97,7 @@
     {
       "url": "https://www.allstate.com/help-support/claims",
       "finalUrl": "https://www.allstate.com/help-support/claims",
-      "fetchedAt": "2026-12-24T22:38:57.683Z",
+      "fetchedAt": "2026-12-28T09:25:18.335Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -161,7 +161,7 @@
     {
       "url": "https://www.allstate.com/roadside-assistance",
       "finalUrl": "https://www.allstate.com/roadside-assistance",
-      "fetchedAt": "2026-12-24T22:38:59.684Z",
+      "fetchedAt": "2026-12-28T09:25:20.372Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

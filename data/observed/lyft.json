@@ -1,11 +1,11 @@
 {
   "slug": "lyft",
-  "runAt": "2026-12-24T22:49:51.027Z",
+  "runAt": "2026-12-28T09:30:56.729Z",
   "pages": [
     {
       "url": "https://help.lyft.com/hc/en-us",
       "finalUrl": "https://help.lyft.com/hc/en-us",
-      "fetchedAt": "2026-12-24T22:49:46.094Z",
+      "fetchedAt": "2026-12-28T09:30:52.092Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -38,7 +38,7 @@
     {
       "url": "https://help.lyft.com/hc/en-us/all/articles/5533816871-service-animal-policy-riders",
       "finalUrl": "https://help.lyft.com/hc/en-us/all/articles/5533816871-service-animal-policy-riders",
-      "fetchedAt": "2026-12-24T22:49:47.608Z",
+      "fetchedAt": "2026-12-28T09:30:53.610Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -72,7 +72,7 @@
     {
       "url": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
       "finalUrl": "https://help.lyft.com/hc/en-us/all/articles/115012922687-Cancel-and-no-show-policy-for-riders",
-      "fetchedAt": "2026-12-24T22:49:49.235Z",
+      "fetchedAt": "2026-12-28T09:30:55.764Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

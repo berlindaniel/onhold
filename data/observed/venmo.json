@@ -1,11 +1,11 @@
 {
   "slug": "venmo",
-  "runAt": "2026-12-24T22:02:55.359Z",
+  "runAt": "2026-12-28T09:34:20.612Z",
   "pages": [
     {
       "url": "https://help.venmo.com/cs/contact-us",
       "finalUrl": "https://help.venmo.com/cs/contact-us",
-      "fetchedAt": "2026-12-24T22:02:48.618Z",
+      "fetchedAt": "2026-12-28T09:34:14.200Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -56,7 +56,7 @@
     {
       "url": "https://help.venmo.com/cs/articles/venmo-credit-card-security-vhel278",
       "finalUrl": "https://help.venmo.com/cs/articles/venmo-credit-card-security-vhel278",
-      "fetchedAt": "2026-12-24T22:02:50.257Z",
+      "fetchedAt": "2026-12-28T09:34:15.611Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -101,7 +101,7 @@
     {
       "url": "https://www.venmo.com/legal/us-user-agreement",
       "finalUrl": "https://venmo.com/legal/us-user-agreement",
-      "fetchedAt": "2026-12-24T22:02:52.256Z",
+      "fetchedAt": "2026-12-28T09:34:17.671Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

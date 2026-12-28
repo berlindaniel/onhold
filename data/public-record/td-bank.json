@@ -1,18 +1,18 @@
 {
   "slug": "td-bank",
-  "fetchedAt": "2026-12-24T21:57:04.773Z",
+  "fetchedAt": "2026-12-28T09:36:12.492Z",
   "cfpb": {
     "company": "TD BANK US HOLDING COMPANY",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 6479,
+    "complaints": 6481,
     "timelyRate": 1,
-    "reliefRate": 0.24712460063897765,
-    "monetaryReliefRate": 0.11980830670926518,
+    "reliefRate": 0.2470456723091664,
+    "monetaryReliefRate": 0.11977004152028106,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 4713
+        "count": 4715
       },
       {
         "label": "Closed with non-monetary relief",
@@ -34,11 +34,11 @@
       },
       {
         "label": "Credit reporting or other personal consumer reports",
-        "count": 1636
+        "count": 1637
       },
       {
         "label": "Credit card",
-        "count": 1506
+        "count": 1507
       },
       {
         "label": "Debt collection",
@@ -64,7 +64,7 @@
       },
       {
         "label": "Problem with a purchase shown on your statement",
-        "count": 410
+        "count": 411
       }
     ],
     "url": "https://www.consumerfinance.gov/data-research/consumer-complaints/search/?company=TD+BANK+US+HOLDING+COMPANY&date_received_min=2025-12-01&date_received_max=2026-11-30&tab=List"

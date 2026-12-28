@@ -1,11 +1,11 @@
 {
   "slug": "alaska",
-  "runAt": "2026-12-24T21:58:36.360Z",
+  "runAt": "2026-12-28T09:25:09.953Z",
   "pages": [
     {
       "url": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
       "finalUrl": "https://www.alaskaair.com/content/about-us/help-contact/contact-us",
-      "fetchedAt": "2026-12-24T21:58:32.831Z",
+      "fetchedAt": "2026-12-28T09:25:06.411Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -103,7 +103,7 @@
     {
       "url": "https://www.alaskaair.com/content/about-us/help-contact",
       "finalUrl": "https://www.alaskaair.com/content/about-us/help-contact",
-      "fetchedAt": "2026-12-24T21:58:35.321Z",
+      "fetchedAt": "2026-12-28T09:25:09.128Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

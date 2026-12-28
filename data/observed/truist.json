@@ -1,11 +1,11 @@
 {
   "slug": "truist",
-  "runAt": "2026-12-24T22:02:31.432Z",
+  "runAt": "2026-12-28T09:33:40.033Z",
   "pages": [
     {
       "url": "https://www.truist.com/contact",
       "finalUrl": "https://www.truist.com/contact",
-      "fetchedAt": "2026-12-24T22:02:26.987Z",
+      "fetchedAt": "2026-12-28T09:33:35.583Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -111,7 +111,7 @@
     {
       "url": "https://www.truist.com/fraud-and-security/report-fraud",
       "finalUrl": "https://www.truist.com/fraud-and-security/report-fraud",
-      "fetchedAt": "2026-12-24T22:02:28.444Z",
+      "fetchedAt": "2026-12-28T09:33:37.062Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -179,7 +179,7 @@
     {
       "url": "https://www.truist.com/contact/products-and-services-directory",
       "finalUrl": "https://www.truist.com/contact/products-and-services-directory",
-      "fetchedAt": "2026-12-24T22:02:29.928Z",
+      "fetchedAt": "2026-12-28T09:33:38.565Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

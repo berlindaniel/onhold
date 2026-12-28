@@ -1,11 +1,11 @@
 {
   "slug": "marriott",
-  "runAt": "2026-12-24T22:38:59.777Z",
+  "runAt": "2026-12-28T09:31:15.735Z",
   "pages": [
     {
       "url": "https://www.marriott.com/help/global-phone-reservation-numbers.mi",
       "finalUrl": "https://www.marriott.com/help/global-phone-reservation-numbers.mi",
-      "fetchedAt": "2026-12-24T22:38:39.824Z",
+      "fetchedAt": "2026-12-28T09:30:56.872Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -205,7 +205,7 @@
     {
       "url": "https://www.marriott.com/help/loyalty-customer-support.mi",
       "finalUrl": "https://www.marriott.com/help/loyalty-customer-support.mi",
-      "fetchedAt": "2026-12-24T22:38:41.852Z",
+      "fetchedAt": "2026-12-28T09:30:59.339Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -267,7 +267,7 @@
     {
       "url": "https://help.marriott.com/s/article/customer-support-contact-details",
       "finalUrl": "https://help.marriott.com/s/article/customer-support-contact-details",
-      "fetchedAt": "2026-12-24T22:38:45.238Z",
+      "fetchedAt": "2026-12-28T09:31:02.314Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -312,7 +312,7 @@
     {
       "url": "https://help.marriott.com/s/article/reservations-phone-number",
       "finalUrl": "https://help.marriott.com/s/article/reservations-phone-number",
-      "fetchedAt": "2026-12-24T22:38:53.244Z",
+      "fetchedAt": "2026-12-28T09:31:09.155Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",

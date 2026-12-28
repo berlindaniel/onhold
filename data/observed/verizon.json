@@ -1,16 +1,16 @@
 {
   "slug": "verizon",
-  "runAt": "2026-12-24T22:02:59.897Z",
+  "runAt": "2026-12-28T09:34:34.925Z",
   "pages": [
     {
       "url": "https://www.verizon.com/support/contact-us/",
       "finalUrl": "https://www.verizon.com/digital/nsa/nos/ui/ngd/contactus",
-      "fetchedAt": "2026-12-24T22:02:48.341Z",
+      "fetchedAt": "2026-12-28T09:34:23.920Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
       "title": "Contact us",
-      "contentHash": "1b876abe03c0903f",
+      "contentHash": "d9da95411bbe05c0",
       "phones": [
         {
           "number": "+18338374966",
@@ -57,7 +57,7 @@
     {
       "url": "https://www.verizon.com/support/disconnect-cancel-mobile/",
       "finalUrl": "https://www.verizon.com/support/disconnect-cancel-mobile/",
-      "fetchedAt": "2026-12-24T22:02:55.250Z",
+      "fetchedAt": "2026-12-28T09:34:30.286Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -114,7 +114,7 @@
     {
       "url": "https://www.verizon.com/support/residential/account/manage-service/cancel",
       "finalUrl": "https://www.verizon.com/support/residential/account/manage-service/cancel",
-      "fetchedAt": "2026-12-24T22:02:55.583Z",
+      "fetchedAt": "2026-12-28T09:34:30.436Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -169,7 +169,7 @@
     {
       "url": "https://www.verizon.com/accessibility/",
       "finalUrl": "https://www.verizon.com/accessibility/",
-      "fetchedAt": "2026-12-24T22:02:56.975Z",
+      "fetchedAt": "2026-12-28T09:34:31.900Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -236,7 +236,7 @@
     {
       "url": "https://www.verizon.com/about/account-security/overview",
       "finalUrl": "https://www.verizon.com/about/account-security/overview",
-      "fetchedAt": "2026-12-24T22:02:58.494Z",
+      "fetchedAt": "2026-12-28T09:34:33.632Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

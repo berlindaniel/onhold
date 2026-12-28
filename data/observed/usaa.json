@@ -1,16 +1,16 @@
 {
   "slug": "usaa",
-  "runAt": "2026-12-24T22:38:41.515Z",
+  "runAt": "2026-12-28T09:34:13.862Z",
   "pages": [
     {
       "url": "https://www.usaa.com/support/",
       "finalUrl": "https://www.usaa.com/support/",
-      "fetchedAt": "2026-12-24T22:38:34.089Z",
+      "fetchedAt": "2026-12-28T09:34:06.260Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "USAA Customer Service and Support | USAA",
-      "contentHash": "03c574c728ea49e6",
+      "contentHash": "e89dc1b039d38149",
       "phones": [
         {
           "number": "+12105318722",
@@ -116,7 +116,7 @@
     {
       "url": "https://www.usaa.com/support/insurance/claims/",
       "finalUrl": "https://www.usaa.com/support/insurance/claims/",
-      "fetchedAt": "2026-12-24T22:38:35.614Z",
+      "fetchedAt": "2026-12-28T09:34:07.800Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -158,7 +158,7 @@
     {
       "url": "https://www.usaa.com/support/insurance/claims/roadside-assistance/",
       "finalUrl": "https://www.usaa.com/support/insurance/claims/roadside-assistance/",
-      "fetchedAt": "2026-12-24T22:38:37.066Z",
+      "fetchedAt": "2026-12-28T09:34:09.338Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -200,7 +200,7 @@
     {
       "url": "https://www.usaa.com/support/insurance/auto/cancel/",
       "finalUrl": "https://www.usaa.com/support/insurance/auto/cancel/",
-      "fetchedAt": "2026-12-24T22:38:38.541Z",
+      "fetchedAt": "2026-12-28T09:34:10.800Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -234,7 +234,7 @@
     {
       "url": "https://www.usaa.com/support/security/report-fraud/",
       "finalUrl": "https://www.usaa.com/support/security/report-fraud/",
-      "fetchedAt": "2026-12-24T22:38:40.020Z",
+      "fetchedAt": "2026-12-28T09:34:12.543Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

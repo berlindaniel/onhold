@@ -1,11 +1,11 @@
 {
   "slug": "pnc",
-  "runAt": "2026-12-24T22:02:37.314Z",
+  "runAt": "2026-12-28T09:32:03.040Z",
   "pages": [
     {
       "url": "https://www.pnc.com/en/customer-service/contact-us.html",
       "finalUrl": "https://www.pnc.com/en/customer-service/contact-us.html",
-      "fetchedAt": "2026-12-24T22:02:31.415Z",
+      "fetchedAt": "2026-12-28T09:31:57.061Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -112,7 +112,7 @@
     {
       "url": "https://www.pnc.com/en/security-privacy/reporting-fraud.html",
       "finalUrl": "https://www.pnc.com/en/security-privacy/reporting-fraud.html",
-      "fetchedAt": "2026-12-24T22:02:32.809Z",
+      "fetchedAt": "2026-12-28T09:31:59.524Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -227,7 +227,7 @@
     {
       "url": "https://www.pnc.com/en/customer-service/card-management.html",
       "finalUrl": "https://www.pnc.com/en/customer-service/card-management.html",
-      "fetchedAt": "2026-12-24T22:02:34.360Z",
+      "fetchedAt": "2026-12-28T09:32:00.087Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -296,7 +296,7 @@
     {
       "url": "https://www.pnc.com/en/personal-banking/banking/services/telephone-banking-services.html",
       "finalUrl": "https://www.pnc.com/en/personal-banking/banking/services/telephone-banking-services.html",
-      "fetchedAt": "2026-12-24T22:02:35.796Z",
+      "fetchedAt": "2026-12-28T09:32:01.551Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

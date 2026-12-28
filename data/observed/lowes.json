@@ -1,11 +1,11 @@
 {
   "slug": "lowes",
-  "runAt": "2026-12-24T22:03:11.546Z",
+  "runAt": "2026-12-28T09:30:52.043Z",
   "pages": [
     {
       "url": "https://corporate.lowes.com/contact-us",
       "finalUrl": "https://corporate.lowes.com/contact-us",
-      "fetchedAt": "2026-12-24T22:03:09.170Z",
+      "fetchedAt": "2026-12-28T09:30:49.345Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

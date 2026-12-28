@@ -1,34 +1,34 @@
 {
   "slug": "bank-of-america",
-  "fetchedAt": "2026-12-24T21:56:05.137Z",
+  "fetchedAt": "2026-12-28T09:35:37.849Z",
   "cfpb": {
     "company": "BANK OF AMERICA, NATIONAL ASSOCIATION",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 25621,
-    "timelyRate": 0.9931306350259552,
-    "reliefRate": 0.3023844080447854,
-    "monetaryReliefRate": 0.254488907319096,
+    "complaints": 25618,
+    "timelyRate": 0.9931298305878679,
+    "reliefRate": 0.30218145761031234,
+    "monetaryReliefRate": 0.2542968104445546,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 16806
+        "count": 16874
       },
       {
         "label": "Closed with monetary relief",
-        "count": 6137
+        "count": 6155
       },
       {
         "label": "In progress",
-        "count": 1506
+        "count": 1414
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 1155
+        "count": 1159
       },
       {
         "label": "Untimely response",
-        "count": 17
+        "count": 16
       }
     ],
     "topProducts": [
@@ -38,7 +38,7 @@
       },
       {
         "label": "Credit card",
-        "count": 6776
+        "count": 6774
       },
       {
         "label": "Credit reporting or other personal consumer reports",
@@ -46,7 +46,7 @@
       },
       {
         "label": "Debt collection",
-        "count": 2012
+        "count": 2011
       }
     ],
     "topIssues": [
@@ -56,7 +56,7 @@
       },
       {
         "label": "Problem with a purchase shown on your statement",
-        "count": 3145
+        "count": 3143
       },
       {
         "label": "Incorrect information on your report",

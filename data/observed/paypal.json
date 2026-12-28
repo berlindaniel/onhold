@@ -1,18 +1,23 @@
 {
   "slug": "paypal",
-  "runAt": "2026-12-23T05:50:20.264Z",
+  "runAt": "2026-12-28T09:31:50.927Z",
   "pages": [
     {
       "url": "https://www.paypal.com/us/cshelp/contact-us",
       "finalUrl": "https://www.paypal.com/us/cshelp/contact-us",
-      "fetchedAt": "2026-12-23T05:50:13.806Z",
+      "fetchedAt": "2026-12-28T09:31:40.079Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "PayPal Contact Us | PayPal US",
-      "contentHash": "9744dbc44e51dcab",
+      "contentHash": "d26948c53d14536e",
       "phones": [],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -27,14 +32,19 @@
     {
       "url": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
       "finalUrl": "https://www.paypal.com/us/cshelp/article/how-do-i-contact-paypal-customer-service--help378",
-      "fetchedAt": "2026-12-23T05:50:16.174Z",
+      "fetchedAt": "2026-12-28T09:31:42.200Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How do I contact PayPal customer service? | PayPal US",
-      "contentHash": "72858426443c6013",
+      "contentHash": "cd6e1c9a58327a34",
       "phones": [],
       "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": true,
@@ -48,13 +58,13 @@
     },
     {
       "url": "https://www.paypal.com/us/security/report-fraud",
-      "finalUrl": "https://www.paypal.com/us/security/report-suspicious-activity",
-      "fetchedAt": "2026-12-23T05:33:46.784Z",
+      "finalUrl": "https://www.paypal.com/us/security/report-suspicious-activity?YWRzZGRjb29raWU%3D=t1uDELykE6_tgGXMkXzAn9oUOjTgN_YxwtdS3cNJwIAFfTQzygNaXz87myYZm_kii1D35x1_mJpcIbaPjQKxBR0QkCR53jhi4rzRSqjRV_SnhLYm2zTJru26G26OMJvL",
+      "fetchedAt": "2026-12-28T09:31:43.604Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Report Suspicious Activity | PayPal US",
-      "contentHash": "69264dec3ca21ce9",
+      "contentHash": "4d6dfdf8ab556554",
       "phones": [
         {
           "number": "+18443734961",
@@ -108,6 +118,11 @@
       "hoursMentions": [
         "If you need to speak with someone about your PayPal account, you can call us from 8 AM to 8 PM CST, daily."
       ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -117,21 +132,26 @@
         "tty": false,
         "community": false
       },
-      "note": "Last read 2026-12-23; latest attempt: blocked"
+      "note": null
     },
     {
       "url": "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072",
       "finalUrl": "https://www.paypal.com/us/cshelp/article/what-is-paypal-assistant-and-what-can-it-do-help1072",
-      "fetchedAt": "2026-12-23T05:50:18.750Z",
+      "fetchedAt": "2026-12-28T09:31:46.564Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "What is PayPal Assistant and what can it do? | PayPal US",
-      "contentHash": "e248d24419929ce5",
+      "contentHash": "1ac1ffd156039951",
       "phones": [],
       "hoursMentions": [
         "Agents are available every day between 6AM and 6PM"
       ],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [],
+      "options": [],
       "chatVendors": [],
       "signals": {
         "liveChat": false,
@@ -140,6 +160,84 @@
         "textSupport": false,
         "tty": false,
         "community": false
+      },
+      "note": null
+    },
+    {
+      "url": "https://www.paypal.com/us/legalhub/paypal/useragreement-full",
+      "finalUrl": "https://www.paypal.com/us/legalhub/paypal/useragreement-full",
+      "fetchedAt": "2026-12-28T09:31:49.236Z",
+      "status": 200,
+      "outcome": "ok",
+      "via": "http",
+      "title": "PAYPAL USER AGREEMENT",
+      "contentHash": "82297cee4b89204f",
+      "phones": [
+        {
+          "number": "+18882211161",
+          "display": "888-221-1161",
+          "via": "text",
+          "context": "contacting us through the PayPal Help Center, or by calling PayPal at (888) 221-1161. If you order us to stop one of these payments 3 Business Days or mor"
+        },
+        {
+          "number": "+18446299108",
+          "display": "844-629-9108",
+          "via": "text",
+          "context": "s at www.paypal.com, by contacting customer support, by calling us at 1-844-629-9108, or by replying STOP to a message. The frequency of messages may vary"
+        },
+        {
+          "number": "+18662752677",
+          "display": "866-275-2677",
+          "via": "text",
+          "context": "on & Innovation offers assistance with its complaint form by phone at 866-275-2677. If you are a California resident, you have a right to receive commun"
+        },
+        {
+          "number": "+18003422762",
+          "display": "800-342-2762",
+          "via": "text",
+          "context": "0 East Gaines Street, Tallahassee, Florida, 32399, or by telephone at 1-800-342-2762. Translation of agreement Any translation of this user agreement is p"
+        }
+      ],
+      "hoursMentions": [],
+      "emails": [],
+      "socials": [],
+      "textCodes": [],
+      "taskLinks": [
+        {
+          "task": "refund",
+          "label": "Refunds, Reversals and Chargebacks",
+          "url": "https://www.paypal.com/us/legalhub/paypal/useragreement-full"
+        },
+        {
+          "task": "dispute",
+          "label": "High Volume Dispute fees",
+          "url": "https://www.paypal.com/us/legalhub/paypal/useragreement-full"
+        },
+        {
+          "task": "dispute",
+          "label": "Dispute fee",
+          "url": "https://www.paypal.com/us/webapps/mpp/merchant-fees?locale.x=en_US"
+        },
+        {
+          "task": "dispute",
+          "label": "Notice of Dispute",
+          "url": "https://internal.paypalinc.com/us/legalhub/paypal/pp-notice-dispute"
+        },
+        {
+          "task": "complaint",
+          "label": "https://dfpi.ca.gov/file-a-complaint/",
+          "url": "https://dfpi.ca.gov/file-a-complaint/"
+        }
+      ],
+      "options": [],
+      "chatVendors": [],
+      "signals": {
+        "liveChat": false,
+        "virtualAssistant": false,
+        "callback": false,
+        "textSupport": false,
+        "tty": false,
+        "community": true
       },
       "note": null
     }

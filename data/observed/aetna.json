@@ -1,11 +1,11 @@
 {
   "slug": "aetna",
-  "runAt": "2026-12-24T22:47:45.303Z",
+  "runAt": "2026-12-28T09:25:00.785Z",
   "pages": [
     {
       "url": "https://www.aetna.com/individuals-families/member-rights-resources/member-services.html",
       "finalUrl": "https://www.aetna.com/individuals-families/member-rights-resources/member-services.html",
-      "fetchedAt": "2026-12-24T22:47:37.816Z",
+      "fetchedAt": "2026-12-28T09:24:53.226Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -71,7 +71,7 @@
     {
       "url": "https://www.aetna.com/medicare/contact-member-services.html",
       "finalUrl": "https://www.aetna.com/medicare/contact-member-services.html",
-      "fetchedAt": "2026-12-24T22:47:39.245Z",
+      "fetchedAt": "2026-12-28T09:24:55.223Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -150,7 +150,7 @@
     {
       "url": "https://www.aetna.com/medicare/contact-us/complaint-grievance.html",
       "finalUrl": "https://www.aetna.com/medicare/contact-us/complaint-grievance.html",
-      "fetchedAt": "2026-12-24T22:47:40.836Z",
+      "fetchedAt": "2026-12-28T09:24:56.845Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -227,7 +227,7 @@
     {
       "url": "https://www.aetna.com/accessibility/accessibility-services.html",
       "finalUrl": "https://www.aetna.com/accessibility/accessibility-services.html",
-      "fetchedAt": "2026-12-24T22:47:43.001Z",
+      "fetchedAt": "2026-12-28T09:24:57.752Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -278,7 +278,7 @@
     {
       "url": "https://www.aetna.com/medicare/contact-us/print-forms.html",
       "finalUrl": "https://www.aetna.com/medicare/contact-us/print-forms.html",
-      "fetchedAt": "2026-12-24T22:47:43.758Z",
+      "fetchedAt": "2026-12-28T09:24:59.257Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

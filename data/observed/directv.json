@@ -1,11 +1,11 @@
 {
   "slug": "directv",
-  "runAt": "2026-12-24T21:58:38.746Z",
+  "runAt": "2026-12-28T09:28:24.178Z",
   "pages": [
     {
       "url": "https://www.directv.com/customer-service",
       "finalUrl": "https://www.directv.com/customer-service",
-      "fetchedAt": "2026-12-24T21:58:32.807Z",
+      "fetchedAt": "2026-12-28T09:28:18.147Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -42,7 +42,7 @@
     {
       "url": "https://www.directv.com/support/article/000093538",
       "finalUrl": "https://www.directv.com/support/article/000093538",
-      "fetchedAt": "2026-12-24T21:58:34.320Z",
+      "fetchedAt": "2026-12-28T09:28:19.730Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -92,7 +92,7 @@
     {
       "url": "https://www.directv.com/support/article/000098196",
       "finalUrl": "https://www.directv.com/support/article/000098196",
-      "fetchedAt": "2026-12-24T21:58:35.777Z",
+      "fetchedAt": "2026-12-28T09:28:21.245Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -139,7 +139,7 @@
     {
       "url": "https://www.directv.com/corporate/accessibility/",
       "finalUrl": "https://www.directv.com/corporate/accessibility/",
-      "fetchedAt": "2026-12-24T21:58:37.240Z",
+      "fetchedAt": "2026-12-28T09:28:22.750Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

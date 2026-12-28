@@ -1,16 +1,16 @@
 {
   "slug": "costco",
-  "runAt": "2026-12-24T22:02:12.192Z",
+  "runAt": "2026-12-28T09:28:02.429Z",
   "pages": [
     {
       "url": "https://www.costco.com/f/-/member-privileges-conditions",
       "finalUrl": "https://www.costco.com/f/-/member-privileges-conditions",
-      "fetchedAt": "2026-12-24T22:02:03.037Z",
+      "fetchedAt": "2026-12-28T09:27:53.373Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Member Privileges and Conditions | Costco",
-      "contentHash": "21c14e1f111b44a4",
+      "contentHash": "2c7182aff05a2f68",
       "phones": [
         {
           "number": "+18007742678",
@@ -83,12 +83,12 @@
         "tty": false,
         "community": false
       },
-      "note": null
+      "note": "Last read 2026-12-24; latest attempt: blocked"
     },
     {
       "url": "https://productsupport.costco.com/customer/article/calluscostco/",
       "finalUrl": "https://productsupport.costco.com/customer/article/calluscostco/",
-      "fetchedAt": "2026-12-24T22:02:06.719Z",
+      "fetchedAt": "2026-12-28T09:27:57.298Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -127,12 +127,12 @@
     {
       "url": "https://www.costco.com/Pharmacy/pharmacy-customer-service.html",
       "finalUrl": "https://www.costco.com/Pharmacy/pharmacy-customer-service.html",
-      "fetchedAt": "2026-12-24T22:02:08.786Z",
+      "fetchedAt": "2026-12-28T09:27:58.873Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Customer Service | Costco",
-      "contentHash": "9875e1879ff1e549",
+      "contentHash": "b761c352f37139f3",
       "phones": [
         {
           "number": "+18006076861",
@@ -172,7 +172,7 @@
     {
       "url": "https://www.costcotravel.com/info/contact-us",
       "finalUrl": "https://www.costcotravel.com/info/contact-us",
-      "fetchedAt": "2026-12-24T22:02:10.229Z",
+      "fetchedAt": "2026-12-28T09:28:00.113Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

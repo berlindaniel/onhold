@@ -1,16 +1,16 @@
 {
   "slug": "best-buy",
-  "runAt": "2026-12-24T22:02:25.330Z",
+  "runAt": "2026-12-28T09:26:22.245Z",
   "pages": [
     {
       "url": "https://www.bestbuy.com/contact-us",
       "finalUrl": "https://www.bestbuy.com/contact-us",
-      "fetchedAt": "2026-12-24T22:02:07.307Z",
+      "fetchedAt": "2026-12-28T09:26:17.418Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact Us",
-      "contentHash": "a1ee04ef43f8eaac",
+      "contentHash": "f5dc82ab35167df2",
       "phones": [
         {
           "number": "+18882378289",
@@ -43,12 +43,12 @@
     {
       "url": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
       "finalUrl": "https://www.bestbuy.com/site/help-topics/return-exchange-policy/pcmcat260800050014.c?id=pcmcat260800050014",
-      "fetchedAt": "2026-12-24T22:02:13.444Z",
+      "fetchedAt": "2026-12-28T09:26:19.326Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Best Buy Return & Exchange Policy - Best Buy",
-      "contentHash": "eb74d001b642000a",
+      "contentHash": "0ebf7bcb56b46888",
       "phones": [
         {
           "number": "+18882378289",
@@ -89,12 +89,12 @@
     {
       "url": "https://www.bestbuy.com/site/services/computer-tablet-services/pcmcat138100050019.c?id=pcmcat138100050019",
       "finalUrl": "https://www.bestbuy.com/site/services/computer-tablet-services/pcmcat138100050019.c?id=pcmcat138100050019",
-      "fetchedAt": "2026-12-24T22:02:21.425Z",
+      "fetchedAt": "2026-12-28T09:26:20.833Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Computer, Laptop & Tablet Repairs & Services by Geek Squad - Best Buy",
-      "contentHash": "6837dc6a023f9515",
+      "contentHash": "d41966156b65a819",
       "phones": [
         {
           "number": "+18004335778",

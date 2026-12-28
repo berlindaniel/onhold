@@ -1,18 +1,18 @@
 {
   "slug": "us-bank",
-  "fetchedAt": "2026-12-24T21:57:15.379Z",
+  "fetchedAt": "2026-12-28T09:36:25.606Z",
   "cfpb": {
     "company": "U.S. BANCORP",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 7432,
+    "complaints": 7433,
     "timelyRate": 1,
-    "reliefRate": 0.29468013468013465,
-    "monetaryReliefRate": 0.07892255892255892,
+    "reliefRate": 0.29460078093442843,
+    "monetaryReliefRate": 0.07890130604550963,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 5237
+        "count": 5239
       },
       {
         "label": "Closed with non-monetary relief",
@@ -24,7 +24,7 @@
       },
       {
         "label": "In progress",
-        "count": 7
+        "count": 6
       }
     ],
     "topProducts": [

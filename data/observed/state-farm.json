@@ -1,11 +1,11 @@
 {
   "slug": "state-farm",
-  "runAt": "2026-12-24T22:38:40.230Z",
+  "runAt": "2026-12-28T09:33:12.286Z",
   "pages": [
     {
       "url": "https://www.statefarm.com/contact-us",
       "finalUrl": "https://www.statefarm.com/contact-us",
-      "fetchedAt": "2026-12-24T22:38:34.120Z",
+      "fetchedAt": "2026-12-28T09:33:06.081Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -142,7 +142,7 @@
     {
       "url": "https://www.statefarm.com/customer-care/faqs/insurance",
       "finalUrl": "https://www.statefarm.com/customer-care/faqs/insurance",
-      "fetchedAt": "2026-12-24T22:38:35.498Z",
+      "fetchedAt": "2026-12-28T09:33:07.578Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -194,7 +194,7 @@
     {
       "url": "https://www.statefarm.com/claims/home-and-property",
       "finalUrl": "https://www.statefarm.com/claims/home-and-property",
-      "fetchedAt": "2026-12-24T22:38:37.372Z",
+      "fetchedAt": "2026-12-28T09:33:09.253Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -247,7 +247,7 @@
     {
       "url": "https://www.statefarm.com/claims/get-roadside-assistance",
       "finalUrl": "https://www.statefarm.com/claims/get-roadside-assistance",
-      "fetchedAt": "2026-12-24T22:38:39.030Z",
+      "fetchedAt": "2026-12-28T09:33:10.798Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

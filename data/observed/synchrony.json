@@ -1,11 +1,11 @@
 {
   "slug": "synchrony",
-  "runAt": "2026-12-24T22:02:53.346Z",
+  "runAt": "2026-12-28T09:33:21.438Z",
   "pages": [
     {
       "url": "https://www.synchrony.com/help/contact-us",
       "finalUrl": "https://www.synchrony.com/help/contact-us",
-      "fetchedAt": "2026-12-24T22:02:50.266Z",
+      "fetchedAt": "2026-12-28T09:33:18.547Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -157,7 +157,7 @@
     {
       "url": "https://www.synchrony.com/banking/contact-synchrony-bank",
       "finalUrl": "https://www.synchrony.com/banking/contact-synchrony-bank",
-      "fetchedAt": "2026-12-24T22:02:51.640Z",
+      "fetchedAt": "2026-12-28T09:33:20.054Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

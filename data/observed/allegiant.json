@@ -1,6 +1,6 @@
 {
   "slug": "allegiant",
-  "runAt": "2026-12-24T22:02:06.627Z",
+  "runAt": "2026-12-28T09:25:14.798Z",
   "pages": [
     {
       "url": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Launches-Travel-with-Confidence-Policy-Offering-Flexible-Travel-Options-to-Remove-Uncertainty-from-Travel-Planning/default.aspx",
@@ -41,7 +41,7 @@
         "tty": false,
         "community": false
       },
-      "note": null
+      "note": "Last read 2026-12-24; latest attempt: blocked"
     },
     {
       "url": "https://ir.allegiantair.com/news/news-details/2026/Allegiant-Completes-Acquisition-of-Sun-Country-Airlines-Creating-the-Leading-Leisure-Focused-U-S--Airline/default.aspx",
@@ -75,17 +75,17 @@
         "tty": false,
         "community": false
       },
-      "note": null
+      "note": "Last read 2026-12-24; latest attempt: blocked"
     },
     {
       "url": "https://bishopairport.org/flights/flights-overview/airlines-and-reservations/allegiant",
       "finalUrl": "https://bishopairport.org/flights/flights-overview/airlines-and-reservations/allegiant",
-      "fetchedAt": "2026-12-24T22:02:04.958Z",
+      "fetchedAt": "2026-12-28T09:25:13.112Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Allegiant | Flint Bishop Airport",
-      "contentHash": "ed2f5ba326726625",
+      "contentHash": "3cb6ba5f04efa9a5",
       "phones": [
         {
           "number": "+17025058888",

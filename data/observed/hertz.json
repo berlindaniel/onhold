@@ -1,16 +1,16 @@
 {
   "slug": "hertz",
-  "runAt": "2026-12-24T22:50:07.719Z",
+  "runAt": "2026-12-28T09:29:56.443Z",
   "pages": [
     {
       "url": "https://hertz.my.site.com/supporthub/article/What-Hertz-support-numbers-are-available-for-specific-types-of-assistance",
       "finalUrl": "https://hertz.my.site.com/supporthub/article/What-Hertz-support-numbers-are-available-for-specific-types-of-assistance",
-      "fetchedAt": "2026-12-24T22:49:47.558Z",
+      "fetchedAt": "2026-12-28T09:29:37.411Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
       "title": "What Hertz support numbers are available for specific types of assistance?",
-      "contentHash": "cae37c6366c2106e",
+      "contentHash": "805ef562aa0f10e6",
       "phones": [
         {
           "number": "+18775998916",
@@ -66,12 +66,12 @@
     {
       "url": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-cannot-view-my-reservation-online-on-Hertz",
       "finalUrl": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-cannot-view-my-reservation-online-on-Hertz",
-      "fetchedAt": "2026-12-24T22:49:53.534Z",
+      "fetchedAt": "2026-12-28T09:29:43.469Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
       "title": "Cannot View Reservation",
-      "contentHash": "e6c3450beea0a736",
+      "contentHash": "49f37f9daa1757df",
       "phones": [
         {
           "number": "+18775998916",
@@ -138,12 +138,12 @@
     {
       "url": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-need-roadside-assistance",
       "finalUrl": "https://hertz.my.site.com/supporthub/article/What-do-I-do-if-I-need-roadside-assistance",
-      "fetchedAt": "2026-12-24T22:49:59.922Z",
+      "fetchedAt": "2026-12-28T09:29:49.178Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
       "title": "Roadside Assistance",
-      "contentHash": "8b0005f2873705de",
+      "contentHash": "bd4aaeb644fb316c",
       "phones": [
         {
           "number": "+18775998916",
@@ -205,7 +205,7 @@
     {
       "url": "https://www.hertz.com/rentacar/reservation/reviewmodifycancel/templates/rentalTerms.jsp?KEYWORD=CANCELLATIONUSA&EOAG=LAX",
       "finalUrl": "https://www.hertz.com/rentacar/reservation/reviewmodifycancel/templates/rentalTerms.jsp?KEYWORD=CANCELLATIONUSA&EOAG=LAX",
-      "fetchedAt": "2026-12-24T22:50:06.013Z",
+      "fetchedAt": "2026-12-28T09:29:54.791Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

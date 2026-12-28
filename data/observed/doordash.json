@@ -1,11 +1,11 @@
 {
   "slug": "doordash",
-  "runAt": "2026-12-24T22:04:25.529Z",
+  "runAt": "2026-12-28T09:28:41.520Z",
   "pages": [
     {
       "url": "https://help.doordash.com/en-us/consumers/subcategory/general",
       "finalUrl": "https://help.doordash.com/en-us/consumers/subcategory/general",
-      "fetchedAt": "2026-12-24T22:04:20.833Z",
+      "fetchedAt": "2026-12-28T09:28:36.970Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -45,7 +45,7 @@
     {
       "url": "https://help.doordash.com/es-us/consumers",
       "finalUrl": "https://help.doordash.com/es-us/consumers",
-      "fetchedAt": "2026-12-24T22:04:22.457Z",
+      "fetchedAt": "2026-12-28T09:28:38.571Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -91,7 +91,7 @@
     {
       "url": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
       "finalUrl": "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
-      "fetchedAt": "2026-12-24T22:04:23.867Z",
+      "fetchedAt": "2026-12-28T09:28:39.950Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

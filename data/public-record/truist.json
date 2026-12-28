@@ -1,18 +1,18 @@
 {
   "slug": "truist",
-  "fetchedAt": "2026-12-24T21:57:10.837Z",
+  "fetchedAt": "2026-12-28T09:36:19.071Z",
   "cfpb": {
     "company": "TRUIST FINANCIAL CORPORATION",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 6041,
-    "timelyRate": 0.999503393477901,
-    "reliefRate": 0.09843249620765211,
-    "monetaryReliefRate": 0.03775493005225013,
+    "complaints": 6040,
+    "timelyRate": 0.9995033112582782,
+    "reliefRate": 0.09850143121737666,
+    "monetaryReliefRate": 0.03788516585283718,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 5349
+        "count": 5354
       },
       {
         "label": "Closed with non-monetary relief",
@@ -20,17 +20,17 @@
       },
       {
         "label": "Closed with monetary relief",
-        "count": 224
+        "count": 225
       },
       {
         "label": "In progress",
-        "count": 108
+        "count": 101
       }
     ],
     "topProducts": [
       {
         "label": "Checking or savings account",
-        "count": 2455
+        "count": 2454
       },
       {
         "label": "Credit reporting or other personal consumer reports",

@@ -1,11 +1,11 @@
 {
   "slug": "progressive",
-  "runAt": "2026-12-24T22:38:54.147Z",
+  "runAt": "2026-12-28T09:32:09.756Z",
   "pages": [
     {
       "url": "https://www.progressive.com/contact-us/",
       "finalUrl": "https://www.progressive.com/contact-us/",
-      "fetchedAt": "2026-12-24T22:38:48.176Z",
+      "fetchedAt": "2026-12-28T09:32:03.217Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -92,7 +92,7 @@
     {
       "url": "https://www.progressive.com/claims/roadside-assistance/",
       "finalUrl": "https://www.progressive.com/claims/roadside-assistance/",
-      "fetchedAt": "2026-12-24T22:38:49.689Z",
+      "fetchedAt": "2026-12-28T09:32:04.797Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -142,7 +142,7 @@
     {
       "url": "https://www.progressive.com/auto/faq/",
       "finalUrl": "https://www.progressive.com/auto/faq/",
-      "fetchedAt": "2026-12-24T22:38:51.145Z",
+      "fetchedAt": "2026-12-28T09:32:06.256Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -203,7 +203,7 @@
     {
       "url": "https://www.progressive.com/claims/",
       "finalUrl": "https://www.progressive.com/claims/",
-      "fetchedAt": "2026-12-24T22:38:52.681Z",
+      "fetchedAt": "2026-12-28T09:32:07.842Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

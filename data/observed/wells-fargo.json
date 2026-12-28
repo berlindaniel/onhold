@@ -1,11 +1,11 @@
 {
   "slug": "wells-fargo",
-  "runAt": "2026-12-24T22:02:22.035Z",
+  "runAt": "2026-12-28T09:34:44.774Z",
   "pages": [
     {
       "url": "https://www.wellsfargo.com/help/contact-us/",
       "finalUrl": "https://www.wellsfargo.com/help/contact-us/",
-      "fetchedAt": "2026-12-24T22:02:15.856Z",
+      "fetchedAt": "2026-12-28T09:34:39.013Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -220,7 +220,7 @@
     {
       "url": "https://www.wellsfargo.com/privacy-security/fraud/report/",
       "finalUrl": "https://www.wellsfargo.com/privacy-security/fraud/report/",
-      "fetchedAt": "2026-12-24T22:02:17.363Z",
+      "fetchedAt": "2026-12-28T09:34:40.280Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -289,7 +289,7 @@
     {
       "url": "https://www.wellsfargo.com/help/feedback/",
       "finalUrl": "https://www.wellsfargo.com/help/feedback/",
-      "fetchedAt": "2026-12-24T22:02:18.787Z",
+      "fetchedAt": "2026-12-28T09:34:41.774Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -326,7 +326,7 @@
     {
       "url": "https://www.wellsfargo.com/help/credit-cards/credit-card-faqs/",
       "finalUrl": "https://www.wellsfargo.com/help/credit-cards/credit-card-faqs/",
-      "fetchedAt": "2026-12-24T22:02:20.338Z",
+      "fetchedAt": "2026-12-28T09:34:43.201Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

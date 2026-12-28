@@ -1,16 +1,16 @@
 {
   "slug": "samsung",
-  "runAt": "2026-12-24T22:04:22.150Z",
+  "runAt": "2026-12-28T09:32:16.013Z",
   "pages": [
     {
       "url": "https://www.samsung.com/us/support/contact/",
       "finalUrl": "https://www.samsung.com/us/support/contact/",
-      "fetchedAt": "2026-12-24T22:04:16.137Z",
+      "fetchedAt": "2026-12-28T09:32:10.010Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact Us | Official Samsung Support US",
-      "contentHash": "307ad1f046854a75",
+      "contentHash": "978e0e74f7921cb1",
       "phones": [
         {
           "number": "+18007267864",
@@ -57,12 +57,12 @@
     {
       "url": "https://www.samsung.com/us/support/samsung-care-plus/faqs/",
       "finalUrl": "https://www.samsung.com/us/support/samsung-care-plus/faqs/",
-      "fetchedAt": "2026-12-24T22:04:17.620Z",
+      "fetchedAt": "2026-12-28T09:32:11.477Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Samsung Care+: FAQ - Get Answers About Assistance | Samsung US",
-      "contentHash": "71957d9e7802f662",
+      "contentHash": "92eabe7a4e0d0baf",
       "phones": [
         {
           "number": "+18663719501",
@@ -114,12 +114,12 @@
     {
       "url": "https://www.samsung.com/us/support/chat/",
       "finalUrl": "https://www.samsung.com/us/support/chat/",
-      "fetchedAt": "2026-12-24T22:04:19.194Z",
+      "fetchedAt": "2026-12-28T09:32:12.980Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Samsung US | Chat Bot",
-      "contentHash": "68cfc283df196356",
+      "contentHash": "6430d3853af836bf",
       "phones": [],
       "hoursMentions": [],
       "emails": [],
@@ -154,7 +154,7 @@
     {
       "url": "https://order-help.us.samsung.com/page/chat",
       "finalUrl": "https://order-help.us.samsung.com/page/chat",
-      "fetchedAt": "2026-12-24T22:04:20.699Z",
+      "fetchedAt": "2026-12-28T09:32:14.761Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

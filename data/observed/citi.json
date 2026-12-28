@@ -1,11 +1,11 @@
 {
   "slug": "citi",
-  "runAt": "2026-12-24T21:58:48.593Z",
+  "runAt": "2026-12-28T09:27:26.027Z",
   "pages": [
     {
       "url": "https://online.citi.com/US/nga/contactus",
       "finalUrl": "https://online.citi.com/US/nga/contactus",
-      "fetchedAt": "2026-12-24T21:58:34.369Z",
+      "fetchedAt": "2026-12-28T09:27:12.377Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -72,7 +72,7 @@
     {
       "url": "https://online.citi.com/US/nga/security-center",
       "finalUrl": "https://online.citi.com/US/nga/security-center",
-      "fetchedAt": "2026-12-24T21:58:40.825Z",
+      "fetchedAt": "2026-12-28T09:27:18.410Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -117,7 +117,7 @@
     {
       "url": "https://www.cardbenefits.citi.com/en/Products/Fraud-Early-Warning",
       "finalUrl": "https://www.cardbenefits.citi.com/en/Products/Fraud-Early-Warning",
-      "fetchedAt": "2026-12-24T21:58:47.201Z",
+      "fetchedAt": "2026-12-28T09:27:24.635Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

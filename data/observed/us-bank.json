@@ -1,11 +1,11 @@
 {
   "slug": "us-bank",
-  "runAt": "2026-12-24T22:02:45.036Z",
+  "runAt": "2026-12-28T09:34:06.199Z",
   "pages": [
     {
       "url": "https://www.usbank.com/customer-service/knowledge-base/KB0069914.html",
       "finalUrl": "https://www.usbank.com/customer-service/knowledge-base/KB0069914.html",
-      "fetchedAt": "2026-12-24T22:02:37.551Z",
+      "fetchedAt": "2026-12-28T09:33:58.697Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -119,7 +119,7 @@
     {
       "url": "https://www.usbank.com/customer-service/knowledge-base/KB0280106.html",
       "finalUrl": "https://www.usbank.com/customer-service/knowledge-base/KB0280106.html",
-      "fetchedAt": "2026-12-24T22:02:39.029Z",
+      "fetchedAt": "2026-12-28T09:34:00.504Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -171,7 +171,7 @@
     {
       "url": "https://www.usbank.com/customer-service/online-security.html",
       "finalUrl": "https://www.usbank.com/customer-service/online-security.html",
-      "fetchedAt": "2026-12-24T22:02:40.493Z",
+      "fetchedAt": "2026-12-28T09:34:01.547Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -215,7 +215,7 @@
     {
       "url": "https://www.usbank.com/financial-education/secure/check-fraud-prevention.html",
       "finalUrl": "https://www.usbank.com/financial-education/secure/check-fraud-prevention.html",
-      "fetchedAt": "2026-12-24T22:02:41.945Z",
+      "fetchedAt": "2026-12-28T09:34:03.066Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -253,7 +253,7 @@
     {
       "url": "https://www.usbank.com/customer-service/personal-banking/home-loans.html",
       "finalUrl": "https://www.usbank.com/customer-service/personal-banking/home-loans.html",
-      "fetchedAt": "2026-12-24T22:02:43.466Z",
+      "fetchedAt": "2026-12-28T09:34:04.555Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

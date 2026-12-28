@@ -1,22 +1,22 @@
 {
   "slug": "american-express",
-  "fetchedAt": "2026-12-24T21:55:56.196Z",
+  "fetchedAt": "2026-12-28T09:35:34.772Z",
   "cfpb": {
     "company": "AMERICAN EXPRESS COMPANY",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
     "complaints": 11999,
     "timelyRate": 0.9897491457621469,
-    "reliefRate": 0.2439106332941374,
-    "monetaryReliefRate": 0.11120443473878716,
+    "reliefRate": 0.24381032312211498,
+    "monetaryReliefRate": 0.11112043642467478,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 9002
+        "count": 9010
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 1580
+        "count": 1581
       },
       {
         "label": "Closed with monetary relief",
@@ -24,7 +24,7 @@
       },
       {
         "label": "In progress",
-        "count": 93
+        "count": 84
       }
     ],
     "topProducts": [

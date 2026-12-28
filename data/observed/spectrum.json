@@ -1,11 +1,11 @@
 {
   "slug": "spectrum",
-  "runAt": "2026-12-24T21:59:47.075Z",
+  "runAt": "2026-12-28T09:32:52.863Z",
   "pages": [
     {
       "url": "https://www.spectrum.com/contact-us",
       "finalUrl": "https://www.spectrum.com/contact-spectrum?opredirect=contact-us",
-      "fetchedAt": "2026-12-24T21:59:36.899Z",
+      "fetchedAt": "2026-12-28T09:32:42.212Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -62,7 +62,7 @@
     {
       "url": "https://www.spectrum.com/policies/annual-notice",
       "finalUrl": "https://www.spectrum.com/policies/annual-notice",
-      "fetchedAt": "2026-12-24T21:59:39.788Z",
+      "fetchedAt": "2026-12-28T09:32:45.313Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -258,7 +258,7 @@
     {
       "url": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
       "finalUrl": "https://www.spectrum.com/mobile/contact-spectrum-mobile",
-      "fetchedAt": "2026-12-24T21:59:41.288Z",
+      "fetchedAt": "2026-12-28T09:32:46.685Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -313,12 +313,12 @@
     {
       "url": "https://community.spectrum.net/discussion/173794/new-to-the-spectrum-community-please-take-a-moment-to-review-the-following-important-information",
       "finalUrl": "https://community.spectrum.net/discussion/173794/new-to-the-spectrum-community-please-take-a-moment-to-review-the-following-important-information",
-      "fetchedAt": "2026-12-24T21:59:43.705Z",
+      "fetchedAt": "2026-12-28T09:32:49.182Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "New to the Spectrum Community? Please take a moment to review the following important information! — Spectrum Community",
-      "contentHash": "b5774b78dbb4f02b",
+      "contentHash": "78bacdcc0d6af40c",
       "phones": [
         {
           "number": "+18557077328",
@@ -353,7 +353,7 @@
     {
       "url": "https://corporate.charter.com/newsroom/spectrum-launches-new-disability-support-team",
       "finalUrl": "https://corporate.charter.com/newsroom/spectrum-launches-new-disability-support-team",
-      "fetchedAt": "2026-12-24T21:59:45.448Z",
+      "fetchedAt": "2026-12-28T09:32:50.997Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

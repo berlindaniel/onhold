@@ -1,36 +1,36 @@
 {
   "slug": "capital-one",
-  "fetchedAt": "2026-12-24T21:56:17.218Z",
+  "fetchedAt": "2026-12-28T09:35:42.964Z",
   "cfpb": {
     "company": "CAPITAL ONE FINANCIAL CORPORATION",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 36734,
+    "complaints": 36733,
     "timelyRate": 1,
-    "reliefRate": 0.16710573750034663,
-    "monetaryReliefRate": 0.06178419899614542,
+    "reliefRate": 0.1670818800863644,
+    "monetaryReliefRate": 0.06183911864031445,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 30035
+        "count": 30090
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 3798
+        "count": 3802
       },
       {
         "label": "Closed with monetary relief",
-        "count": 2228
+        "count": 2234
       },
       {
         "label": "In progress",
-        "count": 673
+        "count": 607
       }
     ],
     "topProducts": [
       {
         "label": "Credit card",
-        "count": 15370
+        "count": 15372
       },
       {
         "label": "Credit reporting or other personal consumer reports",
@@ -38,7 +38,7 @@
       },
       {
         "label": "Checking or savings account",
-        "count": 4653
+        "count": 4650
       },
       {
         "label": "Debt collection",
@@ -56,7 +56,7 @@
       },
       {
         "label": "Managing an account",
-        "count": 2929
+        "count": 2927
       },
       {
         "label": "Problem with a company's investigation into an existing problem",

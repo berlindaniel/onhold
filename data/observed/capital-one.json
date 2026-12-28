@@ -1,11 +1,11 @@
 {
   "slug": "capital-one",
-  "runAt": "2026-12-24T21:58:46.373Z",
+  "runAt": "2026-12-28T09:26:43.948Z",
   "pages": [
     {
       "url": "https://www.capitalone.com/help-center/contact-us/",
       "finalUrl": "https://www.capitalone.com/help-center/contact-us/",
-      "fetchedAt": "2026-12-24T21:58:38.972Z",
+      "fetchedAt": "2026-12-28T09:26:36.418Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -73,7 +73,7 @@
     {
       "url": "https://www.capitalone.com/bank/customer-service/",
       "finalUrl": "https://www.capitalone.com/bank/customer-service/",
-      "fetchedAt": "2026-12-24T21:58:40.419Z",
+      "fetchedAt": "2026-12-28T09:26:37.955Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -112,7 +112,7 @@
     {
       "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
       "finalUrl": "https://www.capitalone.com/help-center/contact-us/feedback/",
-      "fetchedAt": "2026-12-24T21:58:41.882Z",
+      "fetchedAt": "2026-12-28T09:26:39.400Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -157,7 +157,7 @@
     {
       "url": "https://www.capitalone.com/accessibility/",
       "finalUrl": "https://www.capitalone.com/accessibility/",
-      "fetchedAt": "2026-12-24T21:58:43.353Z",
+      "fetchedAt": "2026-12-28T09:26:40.883Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -198,7 +198,7 @@
     {
       "url": "https://www.capitalone.com/bank/security-fraud-protection/",
       "finalUrl": "https://www.capitalone.com/bank/security-fraud-protection/",
-      "fetchedAt": "2026-12-24T21:58:44.921Z",
+      "fetchedAt": "2026-12-28T09:26:42.387Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

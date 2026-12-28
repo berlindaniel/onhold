@@ -1,16 +1,16 @@
 {
   "slug": "google",
-  "runAt": "2026-12-24T22:04:24.391Z",
+  "runAt": "2026-12-28T09:29:35.697Z",
   "pages": [
     {
       "url": "https://support.google.com/fi/answer/6209387?hl=en",
       "finalUrl": "https://support.google.com/fi/answer/6209387?hl=en",
-      "fetchedAt": "2026-12-24T22:04:16.033Z",
+      "fetchedAt": "2026-12-28T09:29:26.701Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "What to do about a warranty issue - Google Fi Wireless Help",
-      "contentHash": "5b428a22a705ed48",
+      "contentHash": "873df669ff483f02",
       "phones": [
         {
           "number": "+18558363987",
@@ -50,7 +50,7 @@
     {
       "url": "https://store.google.com/us/magazine/locations?hl=en-US",
       "finalUrl": "https://store.google.com/us/magazine/locations?hl=en-US",
-      "fetchedAt": "2026-12-24T22:04:18.114Z",
+      "fetchedAt": "2026-12-28T09:29:28.792Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -102,7 +102,7 @@
     {
       "url": "https://fi.google.com/about/support-simple",
       "finalUrl": "https://fi.google.com/about/support-simple",
-      "fetchedAt": "2026-12-24T22:04:20.349Z",
+      "fetchedAt": "2026-12-28T09:29:31.464Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -136,12 +136,12 @@
     {
       "url": "https://support.google.com/accessibility/answer/7641084?hl=en",
       "finalUrl": "https://support.google.com/accessibility/answer/7641084?hl=en",
-      "fetchedAt": "2026-12-24T22:04:22.146Z",
+      "fetchedAt": "2026-12-28T09:29:33.520Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact the Google Disability Support team - Google Accessibility Help",
-      "contentHash": "dfb9c08049a8f822",
+      "contentHash": "e06d599b1141e450",
       "phones": [],
       "hoursMentions": [
         "You can get help in English from 4:00 AM to 7:00 PM Pacific time (PT), or 12:00 PM to 3:00 AM Greenwich Mean Time (GMT).",
@@ -168,7 +168,7 @@
     {
       "url": "https://about.google/company-info/contact-google/",
       "finalUrl": "https://about.google/company-info/contact-google/",
-      "fetchedAt": "2026-12-24T22:04:22.883Z",
+      "fetchedAt": "2026-12-28T09:29:34.253Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

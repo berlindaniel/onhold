@@ -1,11 +1,11 @@
 {
   "slug": "microsoft",
-  "runAt": "2026-12-24T22:04:20.757Z",
+  "runAt": "2026-12-28T09:31:26.701Z",
   "pages": [
     {
       "url": "https://support.microsoft.com/en-us/support/",
       "finalUrl": "https://support.microsoft.com/en-us/support/",
-      "fetchedAt": "2026-12-24T22:04:16.065Z",
+      "fetchedAt": "2026-12-28T09:31:21.974Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -267,7 +267,7 @@
     {
       "url": "https://support.microsoft.com/en-us/accounts-billing/manage/get-an-exchange-or-refund-on-devices-bought-from-microsoft",
       "finalUrl": "https://support.microsoft.com/en-us/accounts-billing/manage/get-an-exchange-or-refund-on-devices-bought-from-microsoft",
-      "fetchedAt": "2026-12-24T22:04:17.671Z",
+      "fetchedAt": "2026-12-28T09:31:23.580Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -334,12 +334,12 @@
     {
       "url": "https://www.microsoft.com/en-us/accessibility/disability-answer-desk",
       "finalUrl": "https://www.microsoft.com/en-us/accessibility/disability-answer-desk",
-      "fetchedAt": "2026-12-24T22:04:19.249Z",
+      "fetchedAt": "2026-12-28T09:31:25.103Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Disability Answer Desk Support | Microsoft Accessibility",
-      "contentHash": "7573509e39c2001c",
+      "contentHash": "86d623ae34aca607",
       "phones": [
         {
           "number": "+18009365900",

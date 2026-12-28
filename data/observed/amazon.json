@@ -1,21 +1,22 @@
 {
   "slug": "amazon",
-  "runAt": "2026-12-24T22:02:56.733Z",
+  "runAt": "2026-12-28T09:25:24.704Z",
   "pages": [
     {
       "url": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
       "finalUrl": "https://www.aboutamazon.com/news/company-news/contact-amazon-customer-service",
-      "fetchedAt": "2026-12-24T22:02:53.685Z",
+      "fetchedAt": "2026-12-28T09:25:21.747Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "How to contact Amazon customer service: A complete guide",
-      "contentHash": "fb6f21a3281b2e36",
+      "contentHash": "c4e1e22a947ea37f",
       "phones": [],
       "hoursMentions": [
         "How to contact Amazon Customer Service 24/7",
         "Get convenient service, your way, 24/7",
-        "You can connect with a friendly Customer Service associate 24/7 to solve any issue, large or small."
+        "You can connect with a friendly Customer Service associate 24/7 to solve any issue, large or small.",
+        "Amazon’s Health AI agent on the Amazon website and app offers free 24/7 access to virtual care for Prime members"
       ],
       "emails": [],
       "socials": [
@@ -46,12 +47,12 @@
     {
       "url": "https://www.aboutamazon.com/news/transportation/delivering-smiles-and-amazon-packages",
       "finalUrl": "https://www.aboutamazon.com/news/transportation/delivering-smiles-and-amazon-packages",
-      "fetchedAt": "2026-12-24T22:02:54.920Z",
+      "fetchedAt": "2026-12-28T09:25:23.176Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Delivering smiles and Amazon packages",
-      "contentHash": "3661a37afdd5b1fe",
+      "contentHash": "0efdf2265488d92d",
       "phones": [
         {
           "number": "+18882804331",

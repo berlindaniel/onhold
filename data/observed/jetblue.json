@@ -1,11 +1,11 @@
 {
   "slug": "jetblue",
-  "runAt": "2026-12-24T22:02:24.756Z",
+  "runAt": "2026-12-28T09:30:36.448Z",
   "pages": [
     {
       "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/intellectual-developmental-cognitive-disabilities",
       "finalUrl": "https://www.jetblue.com/at-the-airport/accessibility-assistance/intellectual-developmental-cognitive-disabilities",
-      "fetchedAt": "2026-12-24T22:02:11.332Z",
+      "fetchedAt": "2026-12-28T09:30:22.974Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -48,7 +48,7 @@
     {
       "url": "https://www.jetblue.com/help/bag-claims",
       "finalUrl": "https://www.jetblue.com/help/bag-claims",
-      "fetchedAt": "2026-12-24T22:02:12.897Z",
+      "fetchedAt": "2026-12-28T09:30:24.657Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -99,7 +99,7 @@
     {
       "url": "https://www.jetblue.com/at-the-airport/accessibility-assistance/accessibility-information",
       "finalUrl": "https://www.jetblue.com/at-the-airport/accessibility-assistance/accessibility-information",
-      "fetchedAt": "2026-12-24T22:02:14.310Z",
+      "fetchedAt": "2026-12-28T09:30:26.031Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -142,7 +142,7 @@
     {
       "url": "https://www.jetblue.com/help/receipts-and-itineraries",
       "finalUrl": "https://www.jetblue.com/help/receipts-and-itineraries",
-      "fetchedAt": "2026-12-24T22:02:15.812Z",
+      "fetchedAt": "2026-12-28T09:30:27.664Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -201,7 +201,7 @@
     {
       "url": "https://www.jetblue.com/contact-us",
       "finalUrl": "https://www.jetblue.com/contact-us",
-      "fetchedAt": "2026-12-24T22:02:18.898Z",
+      "fetchedAt": "2026-12-28T09:30:30.540Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",

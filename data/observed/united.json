@@ -1,11 +1,11 @@
 {
   "slug": "united",
-  "runAt": "2026-12-24T22:02:01.679Z",
+  "runAt": "2026-12-28T09:33:53.487Z",
   "pages": [
     {
       "url": "https://www.united.com/en/us/contact",
       "finalUrl": "https://www.united.com/en/us/contact",
-      "fetchedAt": "2026-12-24T22:01:54.783Z",
+      "fetchedAt": "2026-12-28T09:33:44.132Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -32,7 +32,7 @@
     {
       "url": "https://cloud.enews.united.com/text-messaging-terms.html",
       "finalUrl": "https://cloud.enews.united.com/text-messaging-terms.html",
-      "fetchedAt": "2026-12-24T22:01:57.947Z",
+      "fetchedAt": "2026-12-28T09:33:47.146Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -79,7 +79,7 @@
     {
       "url": "https://www.united.com/en/us/baggage/bag-help/",
       "finalUrl": "https://www.united.com/en/us/baggage/bag-help/",
-      "fetchedAt": "2026-12-24T22:01:59.853Z",
+      "fetchedAt": "2026-12-28T09:33:51.918Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

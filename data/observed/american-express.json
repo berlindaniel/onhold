@@ -1,11 +1,11 @@
 {
   "slug": "american-express",
-  "runAt": "2026-12-24T21:59:41.371Z",
+  "runAt": "2026-12-28T09:25:42.094Z",
   "pages": [
     {
       "url": "https://www.americanexpress.com/en-us/support/contacts/",
       "finalUrl": "https://www.americanexpress.com/en-us/support/contacts/",
-      "fetchedAt": "2026-12-24T21:59:36.924Z",
+      "fetchedAt": "2026-12-28T09:25:37.407Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -242,7 +242,7 @@
     {
       "url": "https://www.americanexpress.com/us/customer-service/faq.contact-american-express-overseas.html",
       "finalUrl": "https://www.americanexpress.com/us/customer-service/faq.contact-american-express-overseas.html",
-      "fetchedAt": "2026-12-24T21:59:38.422Z",
+      "fetchedAt": "2026-12-28T09:25:39.178Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -280,7 +280,7 @@
     {
       "url": "https://www.americanexpress.com/us/customer-service/",
       "finalUrl": "https://www.americanexpress.com/us/customer-service/",
-      "fetchedAt": "2026-12-24T21:59:39.958Z",
+      "fetchedAt": "2026-12-28T09:25:40.583Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

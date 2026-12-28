@@ -1,11 +1,11 @@
 {
   "slug": "comed",
-  "runAt": "2026-12-24T22:38:54.432Z",
+  "runAt": "2026-12-28T09:27:47.123Z",
   "pages": [
     {
       "url": "https://www.comed.com/my-account/customer-support/contact-us/contact-information",
       "finalUrl": "https://www.comed.com/my-account/customer-support/contact-us/contact-information",
-      "fetchedAt": "2026-12-24T22:38:35.468Z",
+      "fetchedAt": "2026-12-28T09:27:27.544Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -94,7 +94,7 @@
     {
       "url": "https://www.comed.com/my-account/customer-support/contact-us",
       "finalUrl": "https://www.comed.com/my-account/customer-support/contact-us",
-      "fetchedAt": "2026-12-24T22:38:41.989Z",
+      "fetchedAt": "2026-12-28T09:27:34.244Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -132,7 +132,7 @@
     {
       "url": "https://www.comed.com/outages/experiencing-an-outage",
       "finalUrl": "https://www.comed.com/outages/experiencing-an-outage",
-      "fetchedAt": "2026-12-24T22:38:48.344Z",
+      "fetchedAt": "2026-12-28T09:27:40.653Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",

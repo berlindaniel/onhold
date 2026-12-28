@@ -1,16 +1,16 @@
 {
   "slug": "cox",
-  "runAt": "2026-12-24T22:02:42.417Z",
+  "runAt": "2026-12-28T09:28:07.358Z",
   "pages": [
     {
       "url": "https://forums.cox.com/conversations/internet/connectivity/6af25be7a536d19d2e1e6267",
       "finalUrl": "https://forums.cox.com/conversations/internet/connectivity/6af25be7a536d19d2e1e6267",
-      "fetchedAt": "2026-12-24T22:02:36.116Z",
+      "fetchedAt": "2026-12-28T09:28:02.648Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "‎Connectivity | Cox Community",
-      "contentHash": "a6597b7eb90b414f",
+      "contentHash": "682784e2ac7ba09b",
       "phones": [
         {
           "number": "+18002343993",
@@ -44,12 +44,12 @@
     {
       "url": "https://forums.cox.com/conversations/phone/cox-landline-service/6ac70fdcbd498340fe4e91d5",
       "finalUrl": "https://forums.cox.com/conversations/phone/cox-landline-service/6ac70fdcbd498340fe4e91d5",
-      "fetchedAt": "2026-12-24T22:02:37.652Z",
+      "fetchedAt": "2026-12-28T09:28:04.197Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "‎Cox landline service | Cox Community",
-      "contentHash": "79ce07eb5fad8508",
+      "contentHash": "8e81278cb796aa5f",
       "phones": [
         {
           "number": "+18002343993",
@@ -83,7 +83,7 @@
     {
       "url": "https://www.cox.com/residential-shop/limited-accessibility.html",
       "finalUrl": "https://www.cox.com/residential-shop/limited-accessibility.html",
-      "fetchedAt": "2026-12-24T22:02:39.783Z",
+      "fetchedAt": "2026-12-28T09:28:05.791Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

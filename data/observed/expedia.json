@@ -1,11 +1,11 @@
 {
   "slug": "expedia",
-  "runAt": "2026-12-24T22:38:52.446Z",
+  "runAt": "2026-12-28T09:28:58.916Z",
   "pages": [
     {
       "url": "https://www.expediagroup.com/en-us/travel-with-us",
       "finalUrl": "https://www.expediagroup.com/en-us/travel-with-us",
-      "fetchedAt": "2026-12-24T22:38:49.533Z",
+      "fetchedAt": "2026-12-28T09:28:56.163Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -64,7 +64,7 @@
         "tty": false,
         "community": false
       },
-      "note": null
+      "note": "Last read 2026-12-24; latest attempt: blocked"
     }
   ]
 }

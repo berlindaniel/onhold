@@ -1,11 +1,11 @@
 {
   "slug": "avis",
-  "runAt": "2026-12-24T22:49:52.077Z",
+  "runAt": "2026-12-28T09:26:09.641Z",
   "pages": [
     {
       "url": "https://www.avis.com/en/customer-service/worldwide-telephone-numbers",
       "finalUrl": "https://www.avis.com/en/customer-service/worldwide-telephone-numbers",
-      "fetchedAt": "2026-12-24T22:49:46.121Z",
+      "fetchedAt": "2026-12-28T09:26:03.680Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -392,12 +392,12 @@
     {
       "url": "https://www.avis.com/en/customer-service",
       "finalUrl": "https://www.avis.com/en/customer-service",
-      "fetchedAt": "2026-12-24T22:49:47.632Z",
+      "fetchedAt": "2026-12-28T09:26:05.151Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Contact Us | Customer Service | Avis Rent a Car",
-      "contentHash": "c2be5b7aec379217",
+      "contentHash": "9f8246a1618f2d45",
       "phones": [
         {
           "number": "+18003527900",
@@ -437,12 +437,12 @@
     {
       "url": "https://www.avis.com/en/customer-service/faqs/usa/customer-service",
       "finalUrl": "https://www.avis.com/en/customer-service/faqs/usa/customer-service",
-      "fetchedAt": "2026-12-24T22:49:49.113Z",
+      "fetchedAt": "2026-12-28T09:26:06.670Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "Reservations FAQ | Avis Rent a Car",
-      "contentHash": "549ff583195989a3",
+      "contentHash": "b65404beaf30850a",
       "phones": [
         {
           "number": "+12345678871",
@@ -517,12 +517,12 @@
     {
       "url": "https://www.avis.com/en/customer-service/tty-and-tdd-information",
       "finalUrl": "https://www.avis.com/en/customer-service/tty-and-tdd-information",
-      "fetchedAt": "2026-12-24T22:49:50.601Z",
+      "fetchedAt": "2026-12-28T09:26:08.219Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
       "title": "TTY / TDD Information",
-      "contentHash": "f69981b9a54b6d21",
+      "contentHash": "00c4ab9dc699133d",
       "phones": [
         {
           "number": "+18006333469",

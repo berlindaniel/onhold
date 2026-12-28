@@ -1,11 +1,11 @@
 {
   "slug": "straight-talk",
-  "runAt": "2026-12-24T22:02:34.533Z",
+  "runAt": "2026-12-28T09:33:18.378Z",
   "pages": [
     {
       "url": "https://www.straighttalk.com/support/contact",
       "finalUrl": "https://www.straighttalk.com/support/contact",
-      "fetchedAt": "2026-12-24T22:02:28.622Z",
+      "fetchedAt": "2026-12-28T09:33:12.384Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -58,7 +58,7 @@
     {
       "url": "https://www.straighttalk.com/accessibility",
       "finalUrl": "https://www.straighttalk.com/accessibility",
-      "fetchedAt": "2026-12-24T22:02:30.086Z",
+      "fetchedAt": "2026-12-28T09:33:13.904Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -104,7 +104,7 @@
     {
       "url": "https://www.straighttalk.com/support/terms-conditions",
       "finalUrl": "https://www.straighttalk.com/support/terms-conditions",
-      "fetchedAt": "2026-12-24T22:02:31.571Z",
+      "fetchedAt": "2026-12-28T09:33:15.430Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -147,7 +147,7 @@
     {
       "url": "https://www.straighttalk.com/support",
       "finalUrl": "https://www.straighttalk.com/support",
-      "fetchedAt": "2026-12-24T22:02:33.079Z",
+      "fetchedAt": "2026-12-28T09:33:16.949Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

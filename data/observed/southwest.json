@@ -1,16 +1,16 @@
 {
   "slug": "southwest",
-  "runAt": "2026-12-24T21:59:08.568Z",
+  "runAt": "2026-12-28T09:32:42.120Z",
   "pages": [
     {
       "url": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
       "finalUrl": "https://support.southwest.com/helpcenter/article/More-phone-numbers-contact-options",
-      "fetchedAt": "2026-12-24T21:58:50.298Z",
+      "fetchedAt": "2026-12-28T09:32:23.757Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
       "title": "Contact Information | Southwest Airlines",
-      "contentHash": "27ce7bad91320923",
+      "contentHash": "2f13d5fe693090ca",
       "phones": [
         {
           "number": "+18004359792",
@@ -167,12 +167,12 @@
     {
       "url": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
       "finalUrl": "https://support.southwest.com/helpcenter/article/After-Your-Trip",
-      "fetchedAt": "2026-12-24T21:58:56.505Z",
+      "fetchedAt": "2026-12-28T09:32:29.989Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
       "title": "After Your Trip Contact Information | Southwest Airlines",
-      "contentHash": "16966a7c60b31858",
+      "contentHash": "2271525c9bceae8a",
       "phones": [
         {
           "number": "+18004359792",
@@ -239,12 +239,12 @@
     {
       "url": "https://support.southwest.com/helpcenter/contact-us",
       "finalUrl": "https://support.southwest.com/helpcenter/contact-us",
-      "fetchedAt": "2026-12-24T21:59:02.768Z",
+      "fetchedAt": "2026-12-28T09:32:36.036Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
       "title": "Contact Us | Southwest Airlines",
-      "contentHash": "ff3d164bf3e58221",
+      "contentHash": "57f25daeb5871975",
       "phones": [
         {
           "number": "+18004359792",

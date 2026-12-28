@@ -1,11 +1,11 @@
 {
   "slug": "frontier",
-  "runAt": "2026-12-24T22:02:02.923Z",
+  "runAt": "2026-12-28T09:29:11.472Z",
   "pages": [
     {
       "url": "https://www.flyfrontier.com/customer-service/",
       "finalUrl": "https://www.flyfrontier.com/customer-service/",
-      "fetchedAt": "2026-12-24T22:01:59.726Z",
+      "fetchedAt": "2026-12-28T09:29:06.787Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -63,7 +63,7 @@
     {
       "url": "https://faq.flyfrontier.com/help/how-do-i-contact-frontier-airlines",
       "finalUrl": "https://faq.flyfrontier.com/help/how-do-i-contact-frontier-airlines",
-      "fetchedAt": "2026-12-24T22:02:01.280Z",
+      "fetchedAt": "2026-12-28T09:29:08.287Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -186,8 +186,8 @@
     },
     {
       "url": "https://www.flyfrontier.com/refund-options/",
-      "finalUrl": "https://www.flyfrontier.com/refund-options/",
-      "fetchedAt": "2026-12-24T22:02:02.818Z",
+      "finalUrl": "https://www.flyfrontier.com/refund-options",
+      "fetchedAt": "2026-12-28T09:29:09.801Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

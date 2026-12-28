@@ -1,11 +1,11 @@
 {
   "slug": "walmart",
-  "runAt": "2026-12-24T22:02:04.161Z",
+  "runAt": "2026-12-28T09:34:38.549Z",
   "pages": [
     {
       "url": "https://corporate.walmart.com/about/contact",
       "finalUrl": "https://corporate.walmart.com/about/contact",
-      "fetchedAt": "2026-12-24T22:02:01.001Z",
+      "fetchedAt": "2026-12-28T09:34:34.977Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -51,7 +51,7 @@
     {
       "url": "https://corporate.walmart.com/financial-help-center",
       "finalUrl": "https://corporate.walmart.com/financial-help-center",
-      "fetchedAt": "2026-12-24T22:02:02.399Z",
+      "fetchedAt": "2026-12-28T09:34:36.472Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

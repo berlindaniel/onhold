@@ -1,11 +1,11 @@
 {
   "slug": "delta",
-  "runAt": "2026-12-24T22:01:59.544Z",
+  "runAt": "2026-12-28T09:28:18.070Z",
   "pages": [
     {
       "url": "https://www.delta.com/us/en/need-help/overview",
       "finalUrl": "https://www.delta.com/us/en/need-help/overview",
-      "fetchedAt": "2026-12-24T22:01:54.894Z",
+      "fetchedAt": "2026-12-28T09:28:13.581Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -212,7 +212,7 @@
     {
       "url": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
       "finalUrl": "https://www.delta.com/us/en/baggage/delayed-lost-damaged-baggage",
-      "fetchedAt": "2026-12-24T22:01:57.188Z",
+      "fetchedAt": "2026-12-28T09:28:15.285Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -264,7 +264,7 @@
     {
       "url": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance",
       "finalUrl": "https://www.delta.com/us/en/accessible-travel-services/additional-assistance",
-      "fetchedAt": "2026-12-24T22:01:58.121Z",
+      "fetchedAt": "2026-12-28T09:28:16.575Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

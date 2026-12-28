@@ -1,11 +1,11 @@
 {
   "slug": "unitedhealthcare",
-  "runAt": "2026-12-24T22:47:37.624Z",
+  "runAt": "2026-12-28T09:33:58.452Z",
   "pages": [
     {
       "url": "https://retiree.uhc.com/main",
       "finalUrl": "https://retiree.uhc.com/main",
-      "fetchedAt": "2026-12-24T22:47:31.124Z",
+      "fetchedAt": "2026-12-28T09:33:53.683Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -39,7 +39,7 @@
     {
       "url": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=PPO&Entity=PACIFICARE_PPO",
       "finalUrl": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=PPO&Entity=PACIFICARE_PPO",
-      "fetchedAt": "2026-12-24T22:47:32.699Z",
+      "fetchedAt": "2026-12-28T09:33:55.058Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -79,7 +79,7 @@
     {
       "url": "https://reportcard.opa.ca.gov/profile.aspx?Entity=PACIFICARE&EntityType=HMO",
       "finalUrl": "https://reportcard.opa.ca.gov/profile.aspx?Entity=PACIFICARE&EntityType=HMO",
-      "fetchedAt": "2026-12-24T22:47:34.031Z",
+      "fetchedAt": "2026-12-28T09:33:55.498Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -117,7 +117,7 @@
     {
       "url": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/BrochureJson?brochureNumber=73-890&year=2026",
       "finalUrl": "https://www.opm.gov/healthcare-insurance/healthcare/plan-information/plans/BrochureJson?brochureNumber=73-890&year=2026",
-      "fetchedAt": "2026-12-24T22:47:36.082Z",
+      "fetchedAt": "2026-12-28T09:33:56.747Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

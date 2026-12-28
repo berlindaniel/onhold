@@ -1,11 +1,11 @@
 {
   "slug": "metro",
-  "runAt": "2026-12-24T22:02:18.430Z",
+  "runAt": "2026-12-28T09:31:21.955Z",
   "pages": [
     {
       "url": "https://www.metrobyt-mobile.com/contact-us",
       "finalUrl": "https://www.metrobyt-mobile.com/contact-us",
-      "fetchedAt": "2026-12-24T22:02:12.418Z",
+      "fetchedAt": "2026-12-28T09:31:15.822Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -55,7 +55,7 @@
     {
       "url": "https://www.metrobyt-mobile.com/about/accessibility",
       "finalUrl": "https://www.metrobyt-mobile.com/about/accessibility",
-      "fetchedAt": "2026-12-24T22:02:13.864Z",
+      "fetchedAt": "2026-12-28T09:31:17.443Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -99,7 +99,7 @@
     {
       "url": "https://www.metrobyt-mobile.com/support",
       "finalUrl": "https://www.metrobyt-mobile.com/support",
-      "fetchedAt": "2026-12-24T22:02:15.309Z",
+      "fetchedAt": "2026-12-28T09:31:18.956Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -137,7 +137,7 @@
     {
       "url": "https://www.metrobyt-mobile.com/support/security/how-to-avoid-account-takeover-fraud",
       "finalUrl": "https://www.metrobyt-mobile.com/support/security/how-to-avoid-account-takeover-fraud",
-      "fetchedAt": "2026-12-24T22:02:16.797Z",
+      "fetchedAt": "2026-12-28T09:31:20.359Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

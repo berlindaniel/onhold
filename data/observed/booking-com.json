@@ -1,16 +1,16 @@
 {
   "slug": "booking-com",
-  "runAt": "2026-12-24T22:39:06.578Z",
+  "runAt": "2026-12-28T09:26:31.294Z",
   "pages": [
     {
       "url": "https://www.booking.com/customer-service.html",
       "finalUrl": "https://www.booking.com/customer-service.html",
-      "fetchedAt": "2026-12-24T22:38:53.995Z",
+      "fetchedAt": "2026-12-28T09:26:22.340Z",
       "status": 200,
       "outcome": "ok",
-      "via": "browser",
+      "via": "http",
       "title": "Booking.com Customer Service",
-      "contentHash": "e9c97c624d859d77",
+      "contentHash": "15ed7a2ffdf6a1ff",
       "phones": [],
       "hoursMentions": [
         "For anything urgent, you can call us 24/7 at a local or international phone number."
@@ -22,7 +22,7 @@
         {
           "task": "dispute",
           "label": "Partner dispute",
-          "url": "https://secure.booking.com/content/complaints.html"
+          "url": "https://secure.booking.com/content/complaints.html?label=gen173nr-10EhBjdXN0b21lcl9zZXJ2aWNlKIICOOgHSDNYBGiyAogBAZgBM7gBCsgBBdgBA-gBAfgBAYgCAagCAbgCv9bI2QbAAgHSAiRiYzZkMzUwOS04ODZiLTQ1OWEtOTE4MC0zYzcyZTZlOGZiMDPYAgHgAgE&sid=73e3bf445d2fd358b45c87f4023388d1"
         }
       ],
       "options": [],
@@ -40,12 +40,12 @@
     {
       "url": "https://www.booking.com/content/terms.html",
       "finalUrl": "https://www.booking.com/content/terms.html",
-      "fetchedAt": "2026-12-24T22:39:00.320Z",
-      "status": 200,
+      "fetchedAt": "2026-12-28T09:26:25.287Z",
+      "status": 202,
       "outcome": "ok",
       "via": "browser",
       "title": "Booking.com: Terms and Conditions.",
-      "contentHash": "fb720ef9e5e1ee75",
+      "contentHash": "ef715b22ea9974df",
       "phones": [
         {
           "number": "+18888503958",

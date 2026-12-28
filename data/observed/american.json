@@ -1,11 +1,11 @@
 {
   "slug": "american",
-  "runAt": "2026-12-24T22:02:11.239Z",
+  "runAt": "2026-12-28T09:25:37.363Z",
   "pages": [
     {
       "url": "https://www.aa.com/i18n/customer-service/contact-american/american-customer-service.jsp",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/american-customer-service.html",
-      "fetchedAt": "2026-12-24T22:01:54.834Z",
+      "fetchedAt": "2026-12-28T09:25:24.754Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -58,7 +58,7 @@
     {
       "url": "https://www.aa.com/i18n/customer-service/contact-american/reservations-and-ticket-changes.jsp",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/reservations-and-ticket-changes.html",
-      "fetchedAt": "2026-12-24T22:01:59.752Z",
+      "fetchedAt": "2026-12-28T09:25:29.380Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -214,7 +214,7 @@
     {
       "url": "https://www.aa.com/web/i18n/customer-service/contact-american/special-assistance.html",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/special-assistance.html",
-      "fetchedAt": "2026-12-24T22:02:04.505Z",
+      "fetchedAt": "2026-12-28T09:25:34.389Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -274,7 +274,7 @@
     {
       "url": "https://www.aa.com/web/i18n/customer-service/contact-american/aadvantage-customer-service.html",
       "finalUrl": "https://www.aa.com/web/i18n/customer-service/contact-american/aadvantage-customer-service.html",
-      "fetchedAt": "2026-12-24T22:02:08.503Z",
+      "fetchedAt": "2026-12-28T09:25:35.363Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

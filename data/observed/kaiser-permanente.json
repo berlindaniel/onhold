@@ -1,11 +1,11 @@
 {
   "slug": "kaiser-permanente",
-  "runAt": "2026-12-24T22:48:27.804Z",
+  "runAt": "2026-12-28T09:30:41.579Z",
   "pages": [
     {
       "url": "https://healthy.kaiserpermanente.org/support/change-plan-information",
       "finalUrl": "https://healthy.kaiserpermanente.org/support/change-plan-information",
-      "fetchedAt": "2026-12-24T22:48:23.213Z",
+      "fetchedAt": "2026-12-28T09:30:36.870Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -182,7 +182,7 @@
     {
       "url": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=HMO&Entity=KAISER_N",
       "finalUrl": "https://reportcard.opa.ca.gov/rc/profile.aspx?EntityType=HMO&Entity=KAISER_N",
-      "fetchedAt": "2026-12-24T22:48:24.632Z",
+      "fetchedAt": "2026-12-28T09:30:38.451Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -234,7 +234,7 @@
     {
       "url": "https://myhealth.kaiserpermanente.org/discover/contact/",
       "finalUrl": "https://myhealth.kaiserpermanente.org/discover/contact/",
-      "fetchedAt": "2026-12-24T22:48:26.187Z",
+      "fetchedAt": "2026-12-28T09:30:39.983Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -297,7 +297,7 @@
     {
       "url": "https://healthy.kaiserpermanente.org/get-care/traveling/costs-claims",
       "finalUrl": "https://healthy.kaiserpermanente.org/get-care/traveling/costs-claims",
-      "fetchedAt": "2026-12-24T22:48:27.651Z",
+      "fetchedAt": "2026-12-28T09:30:41.375Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

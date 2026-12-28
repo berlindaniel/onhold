@@ -1,11 +1,11 @@
 {
   "slug": "southern-california-edison",
-  "runAt": "2026-12-24T22:38:52.407Z",
+  "runAt": "2026-12-28T09:32:22.068Z",
   "pages": [
     {
       "url": "https://www.sce.com/customer-service-center/help-center/my-account/other/contact-sce",
       "finalUrl": "https://www.sce.com/customer-service-center/help-center/my-account/other/contact-sce",
-      "fetchedAt": "2026-12-24T22:38:46.368Z",
+      "fetchedAt": "2026-12-28T09:32:16.157Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -54,7 +54,7 @@
     {
       "url": "https://www.sce.com/outages-safety/report-outage-safety-issue",
       "finalUrl": "https://www.sce.com/outages-safety/report-outage-safety-issue",
-      "fetchedAt": "2026-12-24T22:38:47.874Z",
+      "fetchedAt": "2026-12-28T09:32:17.626Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -92,7 +92,7 @@
     {
       "url": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
       "finalUrl": "https://www.sce.com/customer-service-center/help-center/request-support/claims",
-      "fetchedAt": "2026-12-24T22:38:49.372Z",
+      "fetchedAt": "2026-12-28T09:32:19.065Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -185,7 +185,7 @@
     {
       "url": "https://www.sce.com/outages-safety/safety-resources-support/emergency-support-center",
       "finalUrl": "https://www.sce.com/outages-safety/safety-resources-support/emergency-support-center",
-      "fetchedAt": "2026-12-24T22:38:50.884Z",
+      "fetchedAt": "2026-12-28T09:32:20.596Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

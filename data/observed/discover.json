@@ -1,11 +1,11 @@
 {
   "slug": "discover",
-  "runAt": "2026-12-24T22:02:00.772Z",
+  "runAt": "2026-12-28T09:28:28.956Z",
   "pages": [
     {
       "url": "https://www.discover.com/credit-cards/contact-us/",
       "finalUrl": "https://www.discover.com/credit-cards/contact-us/",
-      "fetchedAt": "2026-12-24T22:01:54.774Z",
+      "fetchedAt": "2026-12-28T09:28:24.280Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -54,7 +54,7 @@
     {
       "url": "https://www.discover.com/online-banking/contact-us/",
       "finalUrl": "https://www.discover.com/online-banking/contact-us/",
-      "fetchedAt": "2026-12-24T22:01:56.330Z",
+      "fetchedAt": "2026-12-28T09:28:25.970Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -151,7 +151,7 @@
     {
       "url": "https://www.discover.com/personal-loans/contact-us/",
       "finalUrl": "https://www.discover.com/personal-loans/contact-us/",
-      "fetchedAt": "2026-12-24T22:01:57.933Z",
+      "fetchedAt": "2026-12-28T09:28:27.285Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -198,7 +198,7 @@
     {
       "url": "https://www.capitalone.com/help-center/contact-us/feedback/",
       "finalUrl": "https://www.capitalone.com/help-center/contact-us/feedback/",
-      "fetchedAt": "2026-12-24T22:01:59.346Z",
+      "fetchedAt": "2026-12-28T09:28:28.757Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

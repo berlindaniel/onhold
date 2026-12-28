@@ -1,11 +1,11 @@
 {
   "slug": "duke-energy",
-  "runAt": "2026-12-24T22:47:37.592Z",
+  "runAt": "2026-12-28T09:28:47.950Z",
   "pages": [
     {
       "url": "https://be-right-back.duke-energy.com/home",
       "finalUrl": "https://be-right-back.duke-energy.com/home",
-      "fetchedAt": "2026-12-24T22:47:31.706Z",
+      "fetchedAt": "2026-12-28T09:28:41.794Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -125,7 +125,7 @@
     {
       "url": "https://www.duke-energy.com/safety-and-preparedness/overhead-power-lines",
       "finalUrl": "https://www.duke-energy.com/safety-and-preparedness/overhead-power-lines",
-      "fetchedAt": "2026-12-24T22:47:33.013Z",
+      "fetchedAt": "2026-12-28T09:28:43.151Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -192,7 +192,7 @@
     {
       "url": "https://www.duke-energy.com/safety-and-preparedness/natural-gas-safety",
       "finalUrl": "https://www.duke-energy.com/safety-and-preparedness/natural-gas-safety",
-      "fetchedAt": "2026-12-24T22:47:34.751Z",
+      "fetchedAt": "2026-12-28T09:28:44.972Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -267,7 +267,7 @@
     {
       "url": "https://www.duke-energy.com/customer-service",
       "finalUrl": "https://www.duke-energy.com/customer-service",
-      "fetchedAt": "2026-12-24T22:47:36.314Z",
+      "fetchedAt": "2026-12-28T09:28:46.359Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

@@ -1,11 +1,11 @@
 {
   "slug": "cricket",
-  "runAt": "2026-12-24T22:02:35.897Z",
+  "runAt": "2026-12-28T09:28:13.437Z",
   "pages": [
     {
       "url": "https://www.cricketwireless.com/contactus",
       "finalUrl": "https://www.cricketwireless.com/contactus",
-      "fetchedAt": "2026-12-24T22:02:29.989Z",
+      "fetchedAt": "2026-12-28T09:28:07.538Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -54,7 +54,7 @@
     {
       "url": "https://www.cricketwireless.com/support",
       "finalUrl": "https://www.cricketwireless.com/support",
-      "fetchedAt": "2026-12-24T22:02:31.440Z",
+      "fetchedAt": "2026-12-28T09:28:08.922Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -94,7 +94,7 @@
     {
       "url": "https://www.cricketwireless.com/support/accessibility/hearing-aid-compatibility-and-tty",
       "finalUrl": "https://www.cricketwireless.com/support/accessibility/hearing-aid-compatibility-and-tty",
-      "fetchedAt": "2026-12-24T22:02:32.938Z",
+      "fetchedAt": "2026-12-28T09:28:10.455Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -150,7 +150,7 @@
     {
       "url": "https://www.cricketwireless.com/support/fraud-protection/fraud",
       "finalUrl": "https://www.cricketwireless.com/support/fraud-protection/fraud",
-      "fetchedAt": "2026-12-24T22:02:34.423Z",
+      "fetchedAt": "2026-12-28T09:28:12.033Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

@@ -1,11 +1,11 @@
 {
   "slug": "netflix",
-  "runAt": "2026-12-24T22:04:28.966Z",
+  "runAt": "2026-12-28T09:31:31.241Z",
   "pages": [
     {
       "url": "https://help.netflix.com/en/node/33335",
       "finalUrl": "https://help.netflix.com/en/node/33335",
-      "fetchedAt": "2026-12-24T22:04:24.840Z",
+      "fetchedAt": "2026-12-28T09:31:26.865Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -37,7 +37,7 @@
     {
       "url": "https://help.netflix.com/en/contactus",
       "finalUrl": "https://help.netflix.com/en/contactus",
-      "fetchedAt": "2026-12-24T22:04:25.988Z",
+      "fetchedAt": "2026-12-28T09:31:28.246Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -64,7 +64,7 @@
     {
       "url": "https://help.netflix.com/en/node/1019",
       "finalUrl": "https://help.netflix.com/en/node/1019",
-      "fetchedAt": "2026-12-24T22:04:27.450Z",
+      "fetchedAt": "2026-12-28T09:31:29.732Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

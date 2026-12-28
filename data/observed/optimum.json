@@ -1,11 +1,11 @@
 {
   "slug": "optimum",
-  "runAt": "2026-12-24T22:02:31.191Z",
+  "runAt": "2026-12-28T09:31:40.000Z",
   "pages": [
     {
       "url": "https://www.optimum.com/contact-us",
       "finalUrl": "https://www.optimum.com/contact-us",
-      "fetchedAt": "2026-12-24T22:02:23.212Z",
+      "fetchedAt": "2026-12-28T09:31:31.318Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -51,7 +51,7 @@
     {
       "url": "https://www.optimum.net/support/contact-us",
       "finalUrl": "https://www.optimum.net/support//contact-us/",
-      "fetchedAt": "2026-12-24T22:02:24.848Z",
+      "fetchedAt": "2026-12-28T09:31:32.926Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -134,7 +134,7 @@
     {
       "url": "https://www.optimum.com/accessibility",
       "finalUrl": "https://www.optimum.com/accessibility",
-      "fetchedAt": "2026-12-24T22:02:27.819Z",
+      "fetchedAt": "2026-12-28T09:31:35.971Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -244,12 +244,12 @@
         "tty": false,
         "community": false
       },
-      "note": null
+      "note": "Last read 2026-12-24; latest attempt: blocked"
     },
     {
       "url": "https://www.optimum.com/moving",
       "finalUrl": "https://www.optimum.com/moving",
-      "fetchedAt": "2026-12-24T22:02:31.095Z",
+      "fetchedAt": "2026-12-28T09:31:39.012Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

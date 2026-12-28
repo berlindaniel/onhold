@@ -1,11 +1,11 @@
 {
   "slug": "geico",
-  "runAt": "2026-12-24T22:38:47.887Z",
+  "runAt": "2026-12-28T09:29:19.121Z",
   "pages": [
     {
       "url": "https://www.geico.com/contact-us/phone/",
       "finalUrl": "https://www.geico.com/contact-us/phone/",
-      "fetchedAt": "2026-12-24T22:38:40.592Z",
+      "fetchedAt": "2026-12-28T09:29:11.675Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -102,7 +102,7 @@
     {
       "url": "https://www.geico.com/contact-us/",
       "finalUrl": "https://www.geico.com/contact-us/",
-      "fetchedAt": "2026-12-24T22:38:41.984Z",
+      "fetchedAt": "2026-12-28T09:29:13.110Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -179,7 +179,7 @@
     {
       "url": "https://www.geico.com/claims/",
       "finalUrl": "https://www.geico.com/claims/",
-      "fetchedAt": "2026-12-24T22:38:43.681Z",
+      "fetchedAt": "2026-12-28T09:29:14.957Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -224,7 +224,7 @@
     {
       "url": "https://www.geico.com/claims/after-fire-damage/",
       "finalUrl": "https://www.geico.com/claims/after-fire-damage/",
-      "fetchedAt": "2026-12-24T22:38:44.988Z",
+      "fetchedAt": "2026-12-28T09:29:16.455Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -272,7 +272,7 @@
     {
       "url": "https://www.geico.com/information/faq/cancel-insurance/",
       "finalUrl": "https://www.geico.com/information/faq/cancel-insurance/",
-      "fetchedAt": "2026-12-24T22:38:46.410Z",
+      "fetchedAt": "2026-12-28T09:29:17.616Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

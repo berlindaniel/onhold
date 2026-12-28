@@ -1,11 +1,11 @@
 {
   "slug": "con-edison",
-  "runAt": "2026-12-24T22:38:40.112Z",
+  "runAt": "2026-12-28T09:27:53.315Z",
   "pages": [
     {
       "url": "https://www.coned.com/en/contact-us",
       "finalUrl": "https://www.coned.com/en/contact-us",
-      "fetchedAt": "2026-12-24T22:38:34.201Z",
+      "fetchedAt": "2026-12-28T09:27:47.330Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -61,7 +61,7 @@
     {
       "url": "https://www.coned.com/en/services-and-outages/service-management-page",
       "finalUrl": "https://www.coned.com/en/services-and-outages/service-management-page",
-      "fetchedAt": "2026-12-24T22:38:35.642Z",
+      "fetchedAt": "2026-12-28T09:27:48.832Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -111,7 +111,7 @@
     {
       "url": "https://www.coned.com/en/safety/energy-safety/gas-safety",
       "finalUrl": "https://www.coned.com/en/safety/energy-safety/gas-safety",
-      "fetchedAt": "2026-12-24T22:38:37.103Z",
+      "fetchedAt": "2026-12-28T09:27:50.374Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -169,7 +169,7 @@
     {
       "url": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/special-services",
       "finalUrl": "https://www.coned.com/en/accounts-billing/payment-plans-assistance/special-services",
-      "fetchedAt": "2026-12-24T22:38:38.609Z",
+      "fetchedAt": "2026-12-28T09:27:51.808Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

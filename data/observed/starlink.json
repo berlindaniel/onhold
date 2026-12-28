@@ -1,11 +1,11 @@
 {
   "slug": "starlink",
-  "runAt": "2026-12-24T22:02:47.838Z",
+  "runAt": "2026-12-28T09:33:05.974Z",
   "pages": [
     {
       "url": "https://starlink.com/support/article/bdb63773-e93b-74e8-8e12-2da2fb6d534e",
       "finalUrl": "https://starlink.com/support/article/bdb63773-e93b-74e8-8e12-2da2fb6d534e",
-      "fetchedAt": "2026-12-24T22:02:36.152Z",
+      "fetchedAt": "2026-12-28T09:32:54.413Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",
@@ -87,7 +87,7 @@
     {
       "url": "https://starlink.com/support",
       "finalUrl": "https://starlink.com/support",
-      "fetchedAt": "2026-12-24T22:02:42.113Z",
+      "fetchedAt": "2026-12-28T09:33:00.267Z",
       "status": 200,
       "outcome": "ok",
       "via": "browser",

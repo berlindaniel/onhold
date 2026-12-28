@@ -1,11 +1,11 @@
 {
   "slug": "boost-mobile",
-  "runAt": "2026-12-24T22:02:09.430Z",
+  "runAt": "2026-12-28T09:26:36.326Z",
   "pages": [
     {
       "url": "https://help.boostmobile.com/docs/contact-our-support-teams",
       "finalUrl": "https://help.boostmobile.com/docs/contact-our-support-teams",
-      "fetchedAt": "2026-12-24T22:02:04.382Z",
+      "fetchedAt": "2026-12-28T09:26:31.458Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -65,7 +65,7 @@
     {
       "url": "https://www.boostmobile.com/about-us",
       "finalUrl": "https://www.boostmobile.com/about-us",
-      "fetchedAt": "2026-12-24T22:02:06.325Z",
+      "fetchedAt": "2026-12-28T09:26:33.189Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -117,7 +117,7 @@
     {
       "url": "https://help.boostmobile.com/docs/activation-specialists",
       "finalUrl": "https://help.boostmobile.com/docs/activation-specialists",
-      "fetchedAt": "2026-12-24T22:02:07.747Z",
+      "fetchedAt": "2026-12-28T09:26:34.686Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -162,7 +162,7 @@
     {
       "url": "https://help.boostmobile.com/docs/manage-your-account",
       "finalUrl": "https://help.boostmobile.com/docs/manage-your-account",
-      "fetchedAt": "2026-12-24T22:02:07.899Z",
+      "fetchedAt": "2026-12-28T09:26:35.527Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

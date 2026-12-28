@@ -1,11 +1,11 @@
 {
   "slug": "georgia-power",
-  "runAt": "2026-12-24T22:38:49.049Z",
+  "runAt": "2026-12-28T09:29:26.675Z",
   "pages": [
     {
       "url": "https://www.georgiapower.com/about/safety/fraud-protection.html",
       "finalUrl": "https://www.georgiapower.com/about/safety/fraud-protection.html",
-      "fetchedAt": "2026-12-24T22:38:41.679Z",
+      "fetchedAt": "2026-12-28T09:29:19.218Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -49,7 +49,7 @@
     {
       "url": "https://www.georgiapower.com/about/outages.html",
       "finalUrl": "https://www.georgiapower.com/about/outages.html",
-      "fetchedAt": "2026-12-24T22:38:43.082Z",
+      "fetchedAt": "2026-12-28T09:29:20.732Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -87,7 +87,7 @@
     {
       "url": "https://www.georgiapower.com/about/outages/restoration.html",
       "finalUrl": "https://www.georgiapower.com/about/outages/restoration.html",
-      "fetchedAt": "2026-12-24T22:38:44.555Z",
+      "fetchedAt": "2026-12-28T09:29:22.198Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -131,7 +131,7 @@
     {
       "url": "https://www.georgiapower.com/residential/billing-payment-options.html",
       "finalUrl": "https://www.georgiapower.com/residential/billing-payment-options.html",
-      "fetchedAt": "2026-12-24T22:38:46.070Z",
+      "fetchedAt": "2026-12-28T09:29:23.730Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -177,7 +177,7 @@
     {
       "url": "https://www.georgiapower.com/residential/billing-payment-options/understanding-deposits.html",
       "finalUrl": "https://www.georgiapower.com/residential/billing-payment-options/understanding-deposits.html",
-      "fetchedAt": "2026-12-24T22:38:47.572Z",
+      "fetchedAt": "2026-12-28T09:29:25.292Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

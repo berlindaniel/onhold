@@ -1,26 +1,26 @@
 {
   "slug": "pnc",
-  "fetchedAt": "2026-12-24T21:56:57.113Z",
+  "fetchedAt": "2026-12-28T09:36:05.723Z",
   "cfpb": {
     "company": "PNC Bank N.A.",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 4036,
+    "complaints": 4037,
     "timelyRate": 1,
-    "reliefRate": 0.10078997548351948,
-    "monetaryReliefRate": 0.08962135657858894,
+    "reliefRate": 0.10078146052277014,
+    "monetaryReliefRate": 0.08973322554567502,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 3301
-      },
-      {
-        "label": "In progress",
-        "count": 365
+        "count": 3337
       },
       {
         "label": "Closed with monetary relief",
-        "count": 329
+        "count": 333
+      },
+      {
+        "label": "In progress",
+        "count": 326
       },
       {
         "label": "Closed with non-monetary relief",
@@ -30,7 +30,7 @@
     "topProducts": [
       {
         "label": "Checking or savings account",
-        "count": 2341
+        "count": 2342
       },
       {
         "label": "Mortgage",
@@ -52,7 +52,7 @@
       },
       {
         "label": "Problem with a lender or other company charging your account",
-        "count": 305
+        "count": 306
       },
       {
         "label": "Incorrect information on your report",

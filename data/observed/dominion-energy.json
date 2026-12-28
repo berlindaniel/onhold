@@ -1,11 +1,11 @@
 {
   "slug": "dominion-energy",
-  "runAt": "2026-12-24T22:39:03.344Z",
+  "runAt": "2026-12-28T09:28:36.831Z",
   "pages": [
     {
       "url": "https://www.dominionenergy.com/virginia/customer-support",
       "finalUrl": "https://www.dominionenergy.com/virginia/customer-support",
-      "fetchedAt": "2026-12-24T22:38:55.795Z",
+      "fetchedAt": "2026-12-28T09:28:29.090Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -45,7 +45,7 @@
     {
       "url": "https://www.dominionenergy.com/virginia/report-outage-or-emergency",
       "finalUrl": "https://www.dominionenergy.com/virginia/report-outage-or-emergency",
-      "fetchedAt": "2026-12-24T22:38:57.427Z",
+      "fetchedAt": "2026-12-28T09:28:31.143Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -83,7 +83,7 @@
     {
       "url": "https://www.dominionenergy.com/south-carolina/customer-support",
       "finalUrl": "https://www.dominionenergy.com/south-carolina/customer-support",
-      "fetchedAt": "2026-12-24T22:38:58.864Z",
+      "fetchedAt": "2026-12-28T09:28:32.229Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -144,7 +144,7 @@
     {
       "url": "https://www.dominionenergy.com/south-carolina/report-outage-or-emergency",
       "finalUrl": "https://www.dominionenergy.com/south-carolina/report-outage-or-emergency",
-      "fetchedAt": "2026-12-24T22:39:00.360Z",
+      "fetchedAt": "2026-12-28T09:28:33.830Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -188,7 +188,7 @@
     {
       "url": "https://www.dominionenergy.com/north-carolina/customer-support",
       "finalUrl": "https://www.dominionenergy.com/north-carolina/customer-support",
-      "fetchedAt": "2026-12-24T22:39:01.853Z",
+      "fetchedAt": "2026-12-28T09:28:35.253Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

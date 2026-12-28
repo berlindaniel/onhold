@@ -1,40 +1,40 @@
 {
   "slug": "wells-fargo",
-  "fetchedAt": "2026-12-24T21:57:17.885Z",
+  "fetchedAt": "2026-12-28T09:36:33.147Z",
   "cfpb": {
     "company": "WELLS FARGO & COMPANY",
     "windowStart": "2025-12-01",
     "windowEnd": "2026-11-30",
-    "complaints": 23772,
-    "timelyRate": 0.9998738011105502,
-    "reliefRate": 0.20504151330993753,
-    "monetaryReliefRate": 0.08846186767097491,
+    "complaints": 23775,
+    "timelyRate": 0.9998738170347004,
+    "reliefRate": 0.20511067430134178,
+    "monetaryReliefRate": 0.08862490385437143,
     "responses": [
       {
         "label": "Closed with explanation",
-        "count": 18575
+        "count": 18602
       },
       {
         "label": "Closed with non-monetary relief",
-        "count": 2724
+        "count": 2726
       },
       {
         "label": "Closed with monetary relief",
-        "count": 2067
+        "count": 2074
       },
       {
         "label": "In progress",
-        "count": 406
+        "count": 373
       }
     ],
     "topProducts": [
       {
         "label": "Checking or savings account",
-        "count": 10508
+        "count": 10509
       },
       {
         "label": "Credit card",
-        "count": 3926
+        "count": 3928
       },
       {
         "label": "Credit reporting or other personal consumer reports",
@@ -60,7 +60,7 @@
       },
       {
         "label": "Problem with a purchase shown on your statement",
-        "count": 1486
+        "count": 1488
       },
       {
         "label": "Took or threatened to take negative or legal action",

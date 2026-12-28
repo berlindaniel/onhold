@@ -1,11 +1,11 @@
 {
   "slug": "target",
-  "runAt": "2026-12-24T22:02:29.804Z",
+  "runAt": "2026-12-28T09:33:30.883Z",
   "pages": [
     {
       "url": "https://corporate.target.com/about/contact-help",
       "finalUrl": "https://corporate.target.com/about/contact-help",
-      "fetchedAt": "2026-12-24T22:02:24.854Z",
+      "fetchedAt": "2026-12-28T09:33:26.048Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -84,7 +84,7 @@
     {
       "url": "https://www.target.com/help/contact-us/target-com-order-experience",
       "finalUrl": "https://www.target.com/help/contact-us/target-com-order-experience",
-      "fetchedAt": "2026-12-24T22:02:26.439Z",
+      "fetchedAt": "2026-12-28T09:33:27.684Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -128,7 +128,7 @@
     {
       "url": "https://www.target.com/help/contact-us/target-circle-card",
       "finalUrl": "https://www.target.com/help/contact-us/target-circle-card",
-      "fetchedAt": "2026-12-24T22:02:28.319Z",
+      "fetchedAt": "2026-12-28T09:33:29.454Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

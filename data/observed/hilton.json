@@ -1,11 +1,11 @@
 {
   "slug": "hilton",
-  "runAt": "2026-12-24T22:39:11.682Z",
+  "runAt": "2026-12-28T09:30:08.145Z",
   "pages": [
     {
       "url": "https://www.hilton.com/en/help-center/",
       "finalUrl": "https://www.hilton.com/en/help-center/",
-      "fetchedAt": "2026-12-24T22:38:59.981Z",
+      "fetchedAt": "2026-12-28T09:29:56.505Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -57,7 +57,7 @@
     {
       "url": "https://www.hilton.com/en/hilton-honors/support-faq/",
       "finalUrl": "https://www.hilton.com/en/hilton-honors/support-faq/",
-      "fetchedAt": "2026-12-24T22:39:01.490Z",
+      "fetchedAt": "2026-12-28T09:29:58.078Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -91,7 +91,7 @@
     {
       "url": "https://www.hilton.com/en/hilton-honors/terms/",
       "finalUrl": "https://www.hilton.com/en/hilton-honors/terms/",
-      "fetchedAt": "2026-12-24T22:39:03.458Z",
+      "fetchedAt": "2026-12-28T09:30:00.113Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -161,7 +161,7 @@
     {
       "url": "https://www.hilton.com/en/book/reservation/find/",
       "finalUrl": "https://www.hilton.com/en/book/reservation/find/",
-      "fetchedAt": "2026-12-24T22:39:04.652Z",
+      "fetchedAt": "2026-12-28T09:30:01.363Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",

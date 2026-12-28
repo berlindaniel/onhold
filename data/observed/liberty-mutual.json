@@ -1,11 +1,11 @@
 {
   "slug": "liberty-mutual",
-  "runAt": "2026-12-24T22:38:49.175Z",
+  "runAt": "2026-12-28T09:30:49.207Z",
   "pages": [
     {
       "url": "https://www.libertymutual.com/customer-support",
       "finalUrl": "https://www.libertymutual.com/customer-support",
-      "fetchedAt": "2026-12-24T22:38:41.723Z",
+      "fetchedAt": "2026-12-28T09:30:41.671Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -123,7 +123,7 @@
     {
       "url": "https://www.libertymutual.com/customer-support/frequently-asked-questions",
       "finalUrl": "https://www.libertymutual.com/customer-support/frequently-asked-questions",
-      "fetchedAt": "2026-12-24T22:38:43.256Z",
+      "fetchedAt": "2026-12-28T09:30:43.236Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -245,7 +245,7 @@
     {
       "url": "https://www.libertymutual.com/customer-support/claims-support",
       "finalUrl": "https://www.libertymutual.com/customer-support/claims-support",
-      "fetchedAt": "2026-12-24T22:38:44.690Z",
+      "fetchedAt": "2026-12-28T09:30:44.720Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -354,7 +354,7 @@
     {
       "url": "https://www.libertymutual.com/vehicle/auto-insurance/coverage/roadside-assistance",
       "finalUrl": "https://www.libertymutual.com/vehicle/auto-insurance/coverage/roadside-assistance",
-      "fetchedAt": "2026-12-24T22:38:46.182Z",
+      "fetchedAt": "2026-12-28T09:30:46.229Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
@@ -452,7 +452,7 @@
     {
       "url": "https://www.libertymutual.com/cancelling-your-policy",
       "finalUrl": "https://www.libertymutual.com/cancelling-your-policy",
-      "fetchedAt": "2026-12-24T22:38:47.653Z",
+      "fetchedAt": "2026-12-28T09:30:47.696Z",
       "status": 200,
       "outcome": "ok",
       "via": "http",
