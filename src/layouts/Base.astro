@@ -34,6 +34,7 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {Astro.url.pathname === href('/') && <meta name="google-site-verification" content="-S4VeZCUe50hENvUJ_i0wuXgddw2XUnaiCmej-jsbuw" />}
     <link rel="icon" type="image/svg+xml" href={href('/favicon.svg')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
