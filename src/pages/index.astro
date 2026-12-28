@@ -12,16 +12,19 @@ import { INDUSTRIES, companies, href } from '../lib/data.ts';
 import { findings } from '../lib/findings.ts';
 import { ANSWER, LANES } from '../lib/first-answer.ts';
 import { ROUTE_TIERS, personRoutes } from '../lib/guide.ts';
-import { MEASURES, measures } from '../lib/measures.ts';
+import { MEASURES, anyRealScore, measures } from '../lib/measures.ts';
 import type { Hours } from '../lib/hours.ts';
+import { MIN_SCORE_N } from '../lib/scoring.ts';
 
 const all = companies();
 const found = findings(all);
 const industries = Object.entries(INDUSTRIES).filter(([id]) => all.some((c) => c.facts.industry === id));
-const anySample = all.some((c) => c.stats?.sample);
-/** Ordering companies by Speed or Quality only means something once real reports exist. Sample figures then sort last. */
-const anyReal = all.some((c) => { const { quality } = measures(c); return quality.value !== null && !quality.sample; });
-const mixed = anySample && anyReal;
+/**
+ * The list has two layouts and picks one at each build (owner's request, 2026-12-26). Until a company has an Overall Score made
+ * of real reports, it shows cited facts only and opens with the highest Availability Score. From the first real score on it has
+ * all seven columns and opens with the highest Overall Score. A sample figure is never on this page.
+ */
+const scored = anyRealScore(all);
 
 /** What a column shows, previewed from its heading, in the owner's words (2026-12-24). Phone status and Route to human need none. */
 const HELP = {
@@ -47,11 +50,8 @@ const SHORT = 10;
 
 const ORDER = LANES.map((lane) => lane.id);
 
-/**
- * The list opens with the highest Overall Score (owner's request, 2026-12-25), also while every score is a sample.
- * Once there are real ones they come first, and a sample is never ranked among them.
- */
-const ranked = ({ overall }: ReturnType<typeof measures>) => (overall.value === null || (overall.sample && anyReal) ? null : Number(overall.value));
+/** The highest Overall Score comes first (owner's request, 2026-12-25). A company without a real one has no rank. */
+const ranked = ({ overall }: ReturnType<typeof measures>) => (overall.value === null || overall.sample ? null : Number(overall.value));
 
 const rows = all.map((c) => {
   const primary = c.facts.phones.find((p) => p.primary) ?? null;
@@ -64,8 +64,8 @@ const rows = all.map((c) => {
     // until the browser works out the live state: always-open lines first, unpublished hours last
     lineRank: !primary ? 3 : primary.hours.kind === 'always' ? 0 : primary.hours.kind === 'unknown' ? 2 : 1,
   };
-  // companies() already runs from the highest Availability Score, which settles a tie
-}).sort((a, b) => (ranked(b.m) ?? -1) - (ranked(a.m) ?? -1));
+  // the Availability Score settles a tie, and orders the list while there is no Overall Score
+}).sort((a, b) => (ranked(b.m) ?? -1) - (ranked(a.m) ?? -1) || b.c.reach.score - a.c.reach.score);
 ---
 <Base
   title={`${HEADLINE.join(' ')} | Onhold`}
@@ -113,9 +113,9 @@ const rows = all.map((c) => {
         </button>
       </div>
 
-      <table class:list={['data index', mixed && 'index--mixed']} id="chart" data-chart data-sortable>
+      <table class:list={['data index', !scored && 'index--cited']} id="chart" data-chart data-sortable>
         <caption class="visually-hidden">Company comparison. Sortable by column.</caption>
-        <colgroup><col class="index__first" /><col span="2" /><col class="index__whocol" /><col span="2" /><col class="index__linecol" /><col class="index__routecol" /></colgroup>
+        <colgroup><col class="index__first" /><col span={scored ? 2 : 1} /><col class="index__whocol" />{scored && <col span="2" />}<col class="index__linecol" /><col class="index__routecol" /></colgroup>
         <thead>
           <tr>
             <th scope="col" data-sort="text">
@@ -127,19 +127,16 @@ const rows = all.map((c) => {
                 </span>
               </span>
             </th>
-            <th scope="col" data-sort="num" data-dir="desc" aria-sort="descending">
-              <span class="index__head"><button type="button" class="sorthead" aria-describedby="help-overall"><span>Overall<span class="index__long"> Score</span></span></button> {anySample && !anyReal && <span class="sample">Sample</span>}</span>
-              <Help id="help-overall" text={HELP.overall} />
-            </th>
-            <th scope="col" data-sort="num" data-dir="desc"><button type="button" class="sorthead" aria-describedby="help-availability"><span>Availability<span class="index__long"> Score</span></span></button><Help id="help-availability" text={HELP.availability} /></th>
-            <th scope="col" data-sort="num"><button type="button" class="sorthead" aria-describedby="help-who">Who answers</button><Help id="help-who" text={HELP.who} /></th>
-            {(['speed', 'quality'] as const).map((id) => (
-              anyReal
-                ? <th scope="col" data-sort="num" data-dir={id === 'quality' ? 'desc' : 'asc'}><button type="button" class="sorthead" aria-describedby={`help-${id}`}>{MEASURES.find((x) => x.id === id)!.label}</button><Help id={`help-${id}`} text={HELP[id]} /></th>
-                : <th scope="col"><span class="index__head" tabindex="0" aria-describedby={`help-${id}`}>{MEASURES.find((x) => x.id === id)!.label} {anySample && <span class="sample">Sample</span>}</span><Help id={`help-${id}`} text={HELP[id]} /></th>
+            {scored && (
+              <th class="c-overall" scope="col" data-sort="num" data-dir="desc" aria-sort="descending"><button type="button" class="sorthead" aria-describedby="help-overall"><span>Overall<span class="index__long"> Score</span></span></button><Help id="help-overall" text={HELP.overall} /></th>
+            )}
+            <th class="c-availability" scope="col" data-sort="num" data-dir="desc" aria-sort={scored ? undefined : 'descending'}><button type="button" class="sorthead" aria-describedby="help-availability"><span>Availability<span class="index__long"> Score</span></span></button><Help id="help-availability" text={HELP.availability} /></th>
+            <th class="c-who" scope="col" data-sort="num"><button type="button" class="sorthead" aria-describedby="help-who">Who answers</button><Help id="help-who" text={HELP.who} /></th>
+            {scored && (['speed', 'quality'] as const).map((id) => (
+              <th class={`c-${id}`} scope="col" data-sort="num" data-dir={id === 'quality' ? 'desc' : 'asc'}><button type="button" class="sorthead" aria-describedby={`help-${id}`}>{MEASURES.find((x) => x.id === id)!.label}</button><Help id={`help-${id}`} text={HELP[id]} /></th>
             ))}
-            <th scope="col" data-sort="num"><button type="button" class="sorthead">Phone status</button></th>
-            <th scope="col" data-sort="num"><button type="button" class="sorthead">Route to human</button></th>
+            <th class="c-line" scope="col" data-sort="num"><button type="button" class="sorthead">Phone status</button></th>
+            <th class="c-route" scope="col" data-sort="num"><button type="button" class="sorthead">Route to human</button></th>
           </tr>
         </thead>
         <tbody>
@@ -155,30 +152,32 @@ const rows = all.map((c) => {
                   <a class="index__link" data-part="company-name" href={href(`/c/${c.facts.slug}/`)}>{c.facts.shortName.split(/(?<=[a-z])(?=[A-Z])/).map((part, i) => <>{i > 0 && <wbr />}{part}</>)}</a>
                 </span>
               </th>
-              <td data-label="Overall Score" data-v={ranked(m) ?? ''}>
-                <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="overall"><Measure value={m.overall} compact part="overall" /><span class="visually-hidden">How this score was made</span></button>
-                {m.overall.sample && <span class="sample index__tag">Sample</span>}
-              </td>
-              <td data-label="Availability Score" data-v={c.reach.score}><button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="availability"><Measure value={m.availability} compact part="availability" /><span class="visually-hidden">How this score was made</span></button></td>
-              <td class="index__who" data-label="Who answers" data-v={ORDER.indexOf(c.door.chat) * 10 + ORDER.indexOf(c.door.phone)}>
+              {scored && (
+                <td class="c-overall" data-label="Overall Score" data-v={ranked(m) ?? ''}>
+                  {m.overall.sample
+                    ? <span class="index__toward"><span class="num">{Math.min(c.real.counted, MIN_SCORE_N)} of {MIN_SCORE_N}</span> reports</span>
+                    : <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="overall"><Measure value={m.overall} compact part="overall" /><span class="visually-hidden">How this score was made</span></button>}
+                </td>
+              )}
+              <td class="c-availability" data-label="Availability Score" data-v={c.reach.score}><button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="availability"><Measure value={m.availability} compact part="availability" /><span class="visually-hidden">How this score was made</span></button></td>
+              <td class="c-who index__who" data-label="Who answers" data-v={ORDER.indexOf(c.door.chat) * 10 + ORDER.indexOf(c.door.phone)}>
                 <ul role="list">
                   {(['phone', 'chat'] as const).map((channel) => (
                     <li class={`who--${c.door[channel]}`}><span class="who__role" aria-hidden="true"><Glyph kind={c.door[channel]} label="" small /></span><span><small>{channel === 'phone' ? 'Phone' : 'Chat'}</small> {ANSWER[c.door[channel]]}</span></li>
                   ))}
                 </ul>
               </td>
-              <td data-label="Speed" data-v={m.speed.sample ? '' : m.speed.value ?? ''}>
-                <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="speed"><Measure value={m.speed} compact part="speed" /><span class="visually-hidden">How this score was made</span></button>
-                {m.speed.sample && <span class="sample index__tag">Sample</span>}
-              </td>
-              <td data-label="Quality" data-v={m.quality.sample ? '' : m.quality.value ?? ''}>
-                <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score="quality"><Measure value={m.quality} compact part="quality" /><span class="visually-hidden">How this score was made</span></button>
-                {m.quality.sample && <span class="sample index__tag">Sample</span>}
-              </td>
-              <td data-label="Phone status" data-live-sort data-v={lineRank}>
+              {scored && (['speed', 'quality'] as const).map((id) => (
+                <td class={`c-${id}`} data-label={MEASURES.find((x) => x.id === id)!.label} data-v={m[id].sample ? '' : m[id].value ?? ''}>
+                  {m[id].sample
+                    ? <span class="dim">No data</span>
+                    : <button type="button" class="score" aria-expanded="false" aria-controls="scorebox" data-score={id}><Measure value={m[id]} compact part={id} /><span class="visually-hidden">How this score was made</span></button>}
+                </td>
+              ))}
+              <td class="c-line" data-label="Phone status" data-live-sort data-v={lineRank}>
                 {primary ? <LineStatus hours={primary.hours as Hours} /> : <span class="dim">{c.facts.coverageNote ? 'Not confirmed' : 'No number'}</span>}
               </td>
-              <td data-label="Route to human" data-v={route ? route.rank : ROUTE_TIERS.length}>
+              <td class="c-route" data-label="Route to human" data-v={route ? route.rank : ROUTE_TIERS.length}>
                 {route
                   ? <span class="index__route"><span class="disc"><Icon name={route.icon} /></span> {route.tierLabel}</span>
                   : <span class="dim">None found</span>}
@@ -188,13 +187,6 @@ const rows = all.map((c) => {
         </tbody>
       </table>
       <p class="more"><button type="button" class="btn btn--quiet" data-more={SHORT}>Show all companies</button></p>
-      {anySample && (
-        <p class="samplenote">
-          <span class="sample">Sample</span>
-          <span>Made-up numbers until we have enough real reports</span>
-          <a href={href('/method/#sample')}>How we made them</a>
-        </p>
-      )}
       <ScoreBox companies={all} />
       <p class="empty" data-empty hidden>
         <span>We may not cover that company yet.</span>
@@ -438,9 +430,9 @@ const rows = all.map((c) => {
     :global(.is-opening) .index tbody :global(.rail)::before {
       animation: read 760ms var(--ease-out) calc(620ms + var(--row, 0) * 70ms + var(--col, 0) * 90ms) backwards;
     }
-    .index td:nth-child(3) { --col: 1; }
-    .index td:nth-child(5) { --col: 2; }
-    .index td:nth-child(6) { --col: 3; }
+    .index .c-availability { --col: 1; }
+    .index .c-speed { --col: 2; }
+    .index .c-quality { --col: 3; }
     .index tr:nth-child(2) { --row: 1; }
     .index tr:nth-child(3) { --row: 2; }
     .index tr:nth-child(n + 4) { --row: 3; }
@@ -644,13 +636,13 @@ const rows = all.map((c) => {
   .index :global(.rail)::before {
     transition: transform 720ms var(--ease-out);
   }
-  .index td:nth-child(3) :global(.rail)::before {
+  .index .c-availability :global(.rail)::before {
     transition-delay: 90ms;
   }
-  .index td:nth-child(5) :global(.rail)::before {
+  .index .c-speed :global(.rail)::before {
     transition-delay: 180ms;
   }
-  .index td:nth-child(6) :global(.rail)::before {
+  .index .c-quality :global(.rail)::before {
     transition-delay: 270ms;
   }
   .index .disc {
@@ -672,9 +664,6 @@ const rows = all.map((c) => {
     }
   }
 
-  .board .samplenote {
-    margin-top: var(--s-4);
-  }
   .more {
     display: none;
   }
@@ -717,7 +706,7 @@ const rows = all.map((c) => {
     padding-left: 38px;
     font-size: var(--t-small);
   }
-  .index thead th:has(:focus-visible, .index__head:focus) :global(.help) {
+  .index thead th:has(:focus-visible) :global(.help) {
     visibility: visible;
     opacity: 1;
     transition-delay: 120ms;
@@ -752,7 +741,20 @@ const rows = all.map((c) => {
   .index__routecol {
     width: 11%;
   }
-  /* the headings are read as one line: the labels start level, and tags and second lines hang below */
+  /* cited facts only: four columns share the room of seven */
+  .index--cited .index__first {
+    width: 28%;
+  }
+  .index--cited .index__whocol {
+    width: 20%;
+  }
+  .index--cited .index__linecol {
+    width: 19%;
+  }
+  .index--cited .index__routecol {
+    width: 15%;
+  }
+  /* the headings are read as one line: the labels start level, and second lines hang below */
   @media (min-width: 1181px) {
     .index thead th {
       padding-top: 10px;
@@ -761,16 +763,13 @@ const rows = all.map((c) => {
     .index thead th:first-child {
       padding-top: 0;
     }
-    .index thead th:nth-child(2) .sample {
-      margin-top: 2px;
-    }
-    .index thead th:nth-child(3) .sorthead > span {
+    .index thead .c-availability .sorthead > span {
       width: min-content;
     }
-    .index thead th:nth-child(3) .sorthead {
+    .index thead .c-availability .sorthead {
       align-items: flex-start;
     }
-    .index thead th:nth-child(3) .sorthead::after {
+    .index thead .c-availability .sorthead::after {
       margin-top: 4px;
     }
   }
@@ -820,22 +819,6 @@ const rows = all.map((c) => {
       height: 38px;
     }
   }
-  .index__head {
-    display: inline-flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-  }
-  .index__head .sample {
-    padding-inline: 9px;
-  }
-  /* both or neither: the two headings line up */
-  @media (max-width: 1365px) {
-    .index__head {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-  }
   .disc {
     display: grid;
     place-items: center;
@@ -850,12 +833,15 @@ const rows = all.map((c) => {
     width: 25px;
     height: 25px;
   }
-  /* on the desktop the heading carries the tag, until some rows are real */
-  .index:not(.index--mixed) .index__tag {
-    display: none;
+  /* how far a company is from its first score */
+  .index__toward {
+    color: var(--ink-3);
+    font-weight: 700;
+    line-height: 1.25;
   }
-  .index--mixed .index__tag {
-    margin-top: 10px;
+  .index__toward .num {
+    display: block;
+    color: var(--ink-2);
   }
   .empty {
     display: flex;
@@ -962,21 +948,18 @@ const rows = all.map((c) => {
     .index {
       --cols: minmax(0, 1.7fr) repeat(5, minmax(0, 1fr));
     }
-    .index tr > :is(:nth-child(4), :nth-child(8)) {
+    .index--cited {
+      --cols: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
+    }
+    .index:not(.index--cited) tr > :is(.c-who, .c-route) {
       display: none;
     }
-    .index thead th:is(:nth-child(6), :nth-child(7)) :global(.help) {
+    .index thead th:is(.c-quality, .c-line) :global(.help) {
       right: 0;
       left: auto;
     }
-    .index__head {
-      line-height: 24px;
-    }
     .index__long {
       display: none;
-    }
-    .index--mixed .index__tag {
-      margin-top: 6px;
     }
     .index tbody :global(.status) {
       font-size: 0.8125rem;
@@ -1008,7 +991,11 @@ const rows = all.map((c) => {
     .index {
       --cols: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr));
     }
-    .index tr > :nth-child(7) {
+    .index--cited {
+      --cols: minmax(0, 1.7fr) repeat(3, minmax(0, 1fr));
+    }
+    .index:not(.index--cited) tr > .c-line,
+    .index--cited tr > .c-route {
       display: none;
     }
   }
@@ -1054,17 +1041,15 @@ const rows = all.map((c) => {
     .index {
       --cols: minmax(0, 1fr) repeat(3, 58px) 12px;
     }
-    .index tr > :nth-child(3) {
+    .index--cited {
+      --cols: minmax(0, 1fr) 90px 98px 12px;
+    }
+    .index:not(.index--cited) tr > .c-availability,
+    .index--cited tr > .c-who {
       display: none;
     }
-    .index__head {
-      flex-flow: column;
-      align-items: flex-start;
-      gap: 0;
-    }
-    .index__head .sample {
-      padding-inline: 5px;
-      letter-spacing: 0.02em;
+    .index__toward {
+      font-size: 0.8125rem;
     }
     /* a tap anywhere on the row opens the company, which shows how each score is made */
     .index :global(.score) {
@@ -1074,7 +1059,8 @@ const rows = all.map((c) => {
       display: none;
     }
     /* the only scale of 100 on the row needs no "/ 100"; a screen reader still gets it */
-    .index td:nth-child(2) :global(.measure__unit) {
+    .index .c-overall :global(.measure__unit),
+    .index--cited .c-availability :global(.measure__unit) {
       position: absolute;
       width: 1px;
       height: 1px;
@@ -1086,10 +1072,16 @@ const rows = all.map((c) => {
     .index {
       --cols: minmax(0, 1fr) repeat(3, 54px) 12px;
     }
+    .index--cited {
+      --cols: minmax(0, 1fr) 86px 88px 12px;
+    }
   }
   @media (max-width: 340px) {
     .index {
       --cols: minmax(0, 1fr) 50px 54px 54px 8px;
+    }
+    .index--cited {
+      --cols: minmax(0, 1fr) 86px 88px 12px;
     }
   }
   /* a phone on its side has no height to spare */

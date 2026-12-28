@@ -173,13 +173,15 @@ pnpm dev                 # the report form now submits to the local backend
 pnpm test:backend        # needs db:start, workers:dev and workers:jobs
 ```
 
-### Daily watch
+### Watch
 
-`.github/workflows/watch.yml` runs every day at 14:07 UTC, or by hand from the Actions tab.
+`.github/workflows/watch.yml` looks every hour for work that waits for a person, and checks the live backend every day at 14:07 UTC. Both
+run by hand from the Actions tab.
 
 - It opens one GitHub issue, assigned to the owner, while something needs a person: reports to review, reports the database
   refused, or new company requests. The issue closes by itself on the next run after the work is done. For company requests that
   means marking them planned, added or declined. The repository is public, so the issue never says how many or which.
+- When another kind of work joins an open issue, a comment says so, and GitHub mails the owner again.
 - It fails, and GitHub mails the owner, when the live backend doesn't answer as it should (`pnpm check-backend`) or reports wait more
   than 30 minutes to be scored.
 
@@ -190,6 +192,14 @@ pnpm test:backend        # needs db:start, workers:dev and workers:jobs
 Most reports publish on their own. `pnpm review-reports` lists the held ones, their flags and the flagged waves.
 `publish` or `reject` take report ids, or `--company` with `--flag` for a whole wave. `--keep-comment` and
 `--drop-comment` decide comments the redactor was unsure of. Add `--dry-run` to see what would change.
+
+**On a day with many visitors** (a post that spreads, a news story), a wave of honest reports can look like a campaign and be held:
+
+1. The watch issue says that reports are waiting. `pnpm review-reports` shows the waves first, by company and flag.
+2. Read a sample of the wave. Honest reports differ in day, request, wait and wording. A campaign repeats itself.
+3. Publish or reject the wave with `--company` and `--flag`, first with `--dry-run`. Decide the odd ones by id.
+4. Come back while the wave lasts. A held report counts from the moment it is published, and the site redeploys once a day after
+   the snapshot. For the home page sooner, run the Daily snapshot workflow by hand.
 
 Redaction is by rules. It removes emails, links, numbers and codes, and holds text that looks like a name. It can miss
 a name, so read a sample of published comments.
@@ -340,7 +350,7 @@ Change a rule in `scoring.ts` and its list (`REACH_RUBRIC`) together. The site a
 - It needs every report figure. Without one there is no score, and the weights don't shift. A first answer that isn't confirmed earns 0.
 - Phone status and Route to human are left out, because the Availability Score already counts staffed hours and routes. The public record is left out, because only some industries have one.
 - It carries the Sample tag for as long as the company's reports are samples.
-- The index opens with the highest Overall Score first, samples included. Once a real score exists, sample scores rank last. The Availability Score settles a tie.
+- The index never shows a sample. It has cited facts only, highest Availability Score first, until one company has a real Overall Score. The next build then brings back every column, highest Overall Score first, and the companies without one follow by Availability Score.
 - It is worked out at build time from the daily snapshots and is not stored. Changing a weight therefore redraws its past, so say so in the pull request when you do. `SCORING_VERSION` covers the stored figures only.
 
 ### NPS

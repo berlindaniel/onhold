@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { companies } from '../../src/lib/data.ts';
-import { MEASURES, measures, overallParts } from '../../src/lib/measures.ts';
+import { MEASURES, anyRealScore, measures, overallParts } from '../../src/lib/measures.ts';
 import { OVERALL_PARTS, overallPoints, sum, type OverallInput } from '../../src/lib/overall.ts';
 import { SERIES, latest, trend } from '../../src/lib/trend.ts';
 
@@ -44,4 +44,13 @@ test('every company shows one Overall Score: the same on its graph, in its measu
     assert.equal(shown.sample, Boolean(c.stats?.sample), name);
   }
   assert.equal(MEASURES[0].id, 'overall');
+});
+
+test('the first real Overall Score brings back every column of the index, and a sample never does', () => {
+  // what data.ts makes of a company once a daily snapshot has figures from real reports
+  const [some, ...rest] = companies().filter((c) => c.stats?.sample && c.snapshots.length);
+  if (!some) return;  // every company has real reports by now
+  assert.equal(anyRealScore([some, ...rest]), false);
+  const day = { ...some.snapshots.at(-1)!, reports: 12, waitMinutes: 9, quality: 3.4, agentShare: 55, agentRate: 70, resolvedRate: 60 };
+  assert.equal(anyRealScore([{ ...some, reports: [], stats: null, snapshots: [...some.snapshots.slice(0, -1), day] }, ...rest]), true);
 });

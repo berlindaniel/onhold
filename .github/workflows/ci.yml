@@ -34,3 +34,7 @@ jobs:
         run: pnpm test
       - name: Build
         run: pnpm build
+      - name: Draw the link previews
+        env:
+          PREVIEW_BROWSER: chrome
+        run: pnpm previews

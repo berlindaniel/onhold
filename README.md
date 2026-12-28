@@ -30,6 +30,7 @@ Needs Node 24 or newer and pnpm.
 pnpm install
 pnpm dev          # http://localhost:4321/
 pnpm build        # static site in dist/
+pnpm previews     # after a build: the pictures beside shared links
 pnpm check        # type-check the pipeline and site code
 ```
 

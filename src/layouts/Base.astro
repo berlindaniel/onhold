@@ -15,8 +15,10 @@ interface Props {
   search?: boolean;
   /** id of the element that must be parsed before the first paint, so motion between pages has something to land on */
   landing?: string;
+  /** the picture beside a shared link: a company's slug, or Onhold's own (src/pages/preview/) */
+  preview?: { slug: string; alt: string };
 }
-const { title, description, current, search = true, landing } = Astro.props;
+const { title, description, current, search = true, landing, preview = { slug: 'onhold', alt: 'Onhold. Get help. Help others.' } } = Astro.props;
 const all = companies();
 const latestCheck = all.map((c) => c.facts.checkedAt).sort().at(-1);
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -37,6 +39,12 @@ const targets = [...all].sort((a, b) => a.facts.shortName.localeCompare(b.facts.
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Onhold" />
+    <meta property="og:image" content={new URL(href(`/preview/${preview.slug}.png`), Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={preview.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     {landing && <link rel="expect" href={`#${landing}`} blocking="render" />}
     <Travel />
   </head>

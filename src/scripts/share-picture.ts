@@ -76,7 +76,8 @@ export async function sharePicture(root: HTMLElement, answers: Answers) {
   if (!blob) return;
   const file = new File([blob], `onhold-${answers.read('company')}.png`, { type: 'image/png' });
   const share = root.querySelector<HTMLButtonElement>('[data-picture-share]')!;
-  const data = { files: [file], text: line };
+  // the link goes in the text: some apps drop a separate address when there is a file
+  const data = { files: [file], text: `${line} ${location.origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}/c/${answers.read('company')}/` };
   share.hidden = !navigator.canShare?.(data);
   // closing the share menu is no error
   share.addEventListener('click', () => void navigator.share(data).catch(() => {}));
