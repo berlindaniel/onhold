@@ -60,7 +60,7 @@ Review sites rate the whole company. Onhold rates only the support flow, separat
 - Scores must be reproducible from the data in the repo. Every score links to its inputs.
 - Launch decision (owner, 2026-12-27): no made-up figures anywhere. Scores appear once real reports support them, and until then the Availability Score leads. This replaces the labeled sample reports of the first days.
 - Terminology on the site: **Overall Score** (outcomes, availability, speed, human help and who answers first by fixed weights, 0 to 100; `src/lib/overall.ts`), **Availability Score** (documented human access and staffed hours, 0 to 100; called `reach` in code and data), **Answered by** (what answers first on each channel: human, menu or AI; `frontDoor` in code), **Human** (a person at the company; "agent" alone is not used, since visitors read it as AI), **Public record** (official complaint data), **Reports** (consumer ratings of one support contact).
-- Undecided: moderation policy at scale, company right-of-reply workflow beyond GitHub issues, coverage beyond the US.
+- Undecided: moderation policy at scale, company right-of-reply workflow beyond GitHub issues and email, coverage beyond the US.
 
 ## Brand Commitments
 

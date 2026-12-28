@@ -221,6 +221,12 @@ From list prices of 2026-12-24 and the measurements above. The largest database 
 
 The last row assumes Worker logs are sampled (`observability.head_sampling_rate`, about 0.01 at that size).
 
+## Email
+
+`support@onhold.fyi` is the only address. Cloudflare Email Routing forwards it to the owner's inbox, and replies come from that inbox.
+`pnpm exec wrangler email routing rules list onhold.fyi` shows the rule. Turning routing off removes the domain's mail records, so take the
+address off the site first (`SUPPORT_EMAIL` in `src/lib/data.ts`).
+
 ## Not built yet
 
 - Backups of the database. `supabase backups list` showed none on 2026-12-26. Daily snapshots, vote totals and archived reports

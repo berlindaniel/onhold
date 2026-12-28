@@ -81,6 +81,8 @@ export function href(path = '/'): string {
 
 export const REPO = 'berlindaniel/onhold';
 export const REPO_URL = `https://github.com/${REPO}`;
+/** Forwarded to the owner's inbox by Cloudflare Email Routing (docs/ARCHITECTURE.md). */
+export const SUPPORT_EMAIL = 'support@onhold.fyi';
 
 /** Dates print as YYYY-MM-DD. */
 export const formatDate = (iso: string) => iso.slice(0, 10);
