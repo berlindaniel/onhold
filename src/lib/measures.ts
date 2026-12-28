@@ -36,6 +36,12 @@ export function overallParts(c: Company): number[] | null {
   });
 }
 
+/**
+ * Whether any company has an Overall Score made of real reports. The index shows cited facts only until then, and has every
+ * column from then on (owner's request, 2026-12-26).
+ */
+export const anyRealScore = (all: Company[]) => all.some((c) => { const { overall } = measures(c); return overall.value !== null && !overall.sample; });
+
 /** Speed and Quality are the last numbers on their graphs, so the site never shows two values for one measure. */
 export function measures(c: Company): Record<(typeof MEASURES)[number]['id'], MeasureValue> {
   const sample = Boolean(c.stats?.sample);

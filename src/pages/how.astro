@@ -38,7 +38,7 @@ function taps(c: Company) {
   return null;
 }
 /** The pictures show a real company with its real facts: Amazon while it has what they need, else the next that does. */
-const listed = companies().sort((a, b) => a.facts.shortName.localeCompare(b.facts.shortName));
+const listed = [...companies()].sort((a, b) => a.facts.shortName.localeCompare(b.facts.shortName));
 const fits = listed.filter((c) => taps(c) && c.facts.phones.some((p) => p.primary && p.hours.kind !== 'unknown'));
 const shown = fits.find((c) => c.facts.slug === 'amazon') ?? fits[0];
 if (!shown) throw new Error('No company has the facts that the pictures on How to use Onhold are made of.');

@@ -16,7 +16,11 @@ const data = {
   base: href('/c/'),
   parts: OVERALL_PARTS.map((x) => x.label),
   checks: REACH_RUBRIC.map((x) => REACH_SHORT[x.id]),
-  companies: Object.fromEntries(Astro.props.companies.map((c) => [c.facts.slug, { name: c.facts.shortName, ...scoreData(c) }])),
+  companies: Object.fromEntries(Astro.props.companies.map((c) => {
+    const { sample, ...box } = scoreData(c);
+    // a sample never reaches the index
+    return [c.facts.slug, { name: c.facts.shortName, ...box, ...(sample && { overall: null, speed: null, quality: null }) }];
+  })),
 };
 export type ScoreBoxData = typeof data;
 ---
@@ -24,7 +28,6 @@ export type ScoreBoxData = typeof data;
   <div class="scorebox__head">
     <p class="visually-hidden" id="scorebox-title" data-title></p>
     <p class="scorebox__value num" data-value></p>
-    <span class="sample" data-sample>Sample</span>
     <button class="scorebox__close" type="button" aria-label="Close" data-close><Icon name="no" /></button>
   </div>
   <p class="scorebox__sub" data-sub>Factors</p>
@@ -89,7 +92,6 @@ export type ScoreBoxData = typeof data;
 
     const label = button.closest('td')!.dataset.label!;
     part('title').textContent = `${c.name}: ${label}`;
-    part('sample').hidden = id === 'availability' || !c.sample;
     part('value').textContent = button.querySelector('.measure__figure')!.textContent!.replace(/\s+/g, ' ').trim();
     part('sub').hidden = !['overall', 'availability'].includes(id) || !rows.length;
     part('rows').replaceChildren(...rows);

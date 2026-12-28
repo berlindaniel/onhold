@@ -44,6 +44,9 @@ export job (private host)  ──► export views  ──► JSONL + Parquet + m
 | `api.onhold.fyi` | intake Worker | `workers/intake/wrangler.jsonc` |
 | `live.onhold.fyi` | jobs Worker: published figures | `workers/jobs/wrangler.jsonc` |
 
+After each build, `pipeline/previews.ts` photographs the pages under `dist/preview/` with the runner's own Chrome and leaves only the
+pictures, which links to the site show when they are shared.
+
 Cloudflare creates the DNS records and certificates when each one is deployed. Intake accepts reports only from the two
 site addresses (`SITE_URLS`). GitHub keeps the code, the scheduled jobs and correction issues, and publishes the site on
 every push to `main`. The Workers are deployed by hand. When a change adds to what the form sends (`shared/report.ts`), deploy
@@ -131,7 +134,7 @@ is reached, drafts fail and the form still works by hand.
 These are defined twice, in `intake.recompute()` and in `dayWeights()` in `src/lib/scoring.ts`. A test compares them.
 Change both together and raise `SCORING_VERSION`.
 
-The built pages show sample figures for a company until one of its daily snapshots has a real one (`src/lib/data.ts`).
+The page of a company shows sample figures until one of its daily snapshots has a real one (`src/lib/data.ts`). The home page and the link previews never show them.
 The industry trends on `/ai-vs-human/` average the same daily snapshots (`src/lib/industry.ts`). They never use sample figures: an industry has no line until 3 of its companies have real ones.
 
 ## Collection
@@ -295,6 +298,7 @@ module, or edits a Worker's configuration, without a change to the text above. I
 | `pipeline/ingest-report.ts` | Turn one GitHub issue (opened from the site's report form or the issue template) into a Report in data/reports/<slug>.json. |
 | `pipeline/load-facts.ts` | Copies the curated company files into crawl.facts, one row per version. |
 | `pipeline/make-sample-reports.ts` | Synthetic sample reports -> data/reports-sample/<slug>.json Older ones for the trend graphs only -> data/reports-sample/history/<slug>.json |
+| `pipeline/previews.ts` | Draws the picture beside every shared link: photographs the pages under dist/preview/ and leaves only the pictures. |
 | `pipeline/propose-facts.ts` | Asks Claude for candidate facts on each company's seed pages. |
 | `pipeline/public-record.ts` | Official datasets -> data/public-record/<slug>.json |
 | `pipeline/pull-reports.ts` | Copy published reports and daily snapshots from the database into data/, where the site build reads them. |

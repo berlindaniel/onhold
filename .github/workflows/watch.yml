@@ -1,10 +1,12 @@
 name: Backend watch
 
-# Once a day: does the live backend answer as it should, and is something waiting for a person? A failed run means that something
-# is broken, and GitHub mails the maintainer. Work that is waiting opens one issue, which closes by itself when it is done.
+# Every hour: is something waiting for a person? Once a day: does the live backend answer as it should? A failed run means that
+# something is broken, and GitHub mails the maintainer. Work that is waiting opens one issue, which closes by itself when it is
+# done. New kinds of work are added as a comment, so that GitHub mails the maintainer again.
 on:
   schedule:
     - cron: '7 14 * * *'
+    - cron: '37 * * * *'
   workflow_dispatch:
 
 permissions:
@@ -47,12 +49,15 @@ jobs:
           if [ -n "$WAITING" ] && [ -z "$open" ]; then
             gh issue create --title "Onhold is waiting for a person" --body "$WAITING" --label waiting --assignee "$GITHUB_REPOSITORY_OWNER"
           elif [ -n "$WAITING" ]; then
-            gh issue edit "$open" --body "$WAITING"
+            if [ "$(gh issue view "$open" --json body -q .body | tr -d '\r')" != "$WAITING" ]; then
+              gh issue edit "$open" --body "$WAITING"
+              gh issue comment "$open" --body "What is waiting has changed."
+            fi
           elif [ -n "$open" ]; then
             gh issue close "$open" --comment "Nothing is waiting anymore."
           fi
       - name: Check the live backend
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && github.event.schedule != '37 * * * *' }}
         env:
           PUBLIC_INTAKE_URL: ${{ vars.PUBLIC_INTAKE_URL }}
           PUBLIC_LIVE_URL: ${{ vars.PUBLIC_LIVE_URL }}
