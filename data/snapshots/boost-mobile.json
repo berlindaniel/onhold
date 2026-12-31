@@ -84,6 +84,20 @@
       "agentRate": null,
       "resolvedRate": null,
       "nps": null
+    },
+    {
+      "day": "2026-12-31",
+      "scoringVersion": 2,
+      "availability": 65,
+      "automationFirst": 50,
+      "staffedHours": 112,
+      "reports": 0,
+      "waitMinutes": null,
+      "quality": null,
+      "agentShare": null,
+      "agentRate": null,
+      "resolvedRate": null,
+      "nps": null
     }
   ]
 }
